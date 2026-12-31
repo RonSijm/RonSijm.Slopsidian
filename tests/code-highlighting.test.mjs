@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-let directory, code, ReadingView, MarkdownPreviewRenderer;
+let directory, code, ReadingView, MarkdownPreviewRenderer, refreshEditorOptionViews;
 before(async () => {
   await mkdir(join(root, ".runtime"), { recursive: true });
   directory = await mkdtemp(join(root, ".runtime", "code-highlighting-"));
@@ -15,7 +15,7 @@ before(async () => {
   code = await import(pathToFileURL(outfile).href);
   const readingOutput = join(directory, "reading.mjs");
   await build({
-    stdin: { contents: 'export {ReadingView} from "./client/reading";export {MarkdownPreviewRenderer} from "./client/markdown-postprocessors";', resolveDir: root }, outfile: readingOutput, bundle: true, format: "esm", platform: "node", packages: "external", logLevel: "silent",
+    stdin: { contents: 'export {ReadingView} from "./client/reading";export {MarkdownPreviewRenderer} from "./client/markdown-postprocessors";export {refreshEditorOptionViews} from "./client/editor-options";', resolveDir: root }, outfile: readingOutput, bundle: true, format: "esm", platform: "node", packages: "external", logLevel: "silent",
     plugins: [{ name: "reading-lifecycle-dom", setup(build) {
       build.onResolve({ filter: /^(?:dompurify|\.\/(?:dom|icons|callout-styles|mermaid-renderer|note-embed|plugin))$/ }, args => ({ path: args.path, namespace: "reading-lifecycle" }));
       build.onLoad({ filter: /.*/, namespace: "reading-lifecycle" }, args => ({ contents: {
@@ -29,7 +29,7 @@ before(async () => {
       }[args.path] }));
     } }],
   });
-  ({ ReadingView, MarkdownPreviewRenderer } = await import(pathToFileURL(readingOutput).href));
+  ({ ReadingView, MarkdownPreviewRenderer, refreshEditorOptionViews } = await import(pathToFileURL(readingOutput).href));
 });
 after(async () => { if (directory) { await rm(directory, { recursive: true }); } });
 
@@ -368,7 +368,7 @@ function elementTreeWalker(root, whatToShow) {
   } };
 }
 class Element {
-  constructor(document, tag = "SPAN") { this.ownerDocument = document; this.tagName = tag; this.children = []; this.dataset = {}; this.classes = new Set(); }
+  constructor(document, tag = "SPAN") { this.ownerDocument = document; this.tagName = tag; this.children = []; this.dataset = {}; this.classes = new Set(); this.attributes = new Map(); }
   get classList() { const classes = this.classes; return { contains: name => classes.has(name), add: (...names) => names.forEach(name => classes.add(name)),
     toggle(name, enabled) { if (enabled ?? !classes.has(name)) { classes.add(name); return true; } classes.delete(name); return false; },
     [Symbol.iterator]: () => classes[Symbol.iterator]() }; }
@@ -389,7 +389,8 @@ class Element {
   appendChild(node) { this.append(node); return node; }
   replaceChildren(...nodes) { this.children.forEach(child => { child.parentElement = null; }); this.children = []; this.append(...nodes); }
   contains(target) { return this === target || this.children.some(child => child === target || child.contains?.(target)); }
-  setAttribute() {}
+  setAttribute(name, value) { this.attributes.set(name, String(value)); }
+  getAttribute(name) { return this.attributes.get(name) ?? null; }
   addEventListener() {}
   removeEventListener() {}
   remove() { if (this.parentElement) { const children = this.parentElement.children; children.splice(children.indexOf(this), 1); this.parentElement = null; } }
@@ -515,7 +516,7 @@ test("Reading startup completion decorates its owned code during vault restorati
   const previousDocument = globalThis.document;
   const document = { createElement: tag => new Element(document, tag.toUpperCase()), createTextNode: text => new TextNode(text), createDocumentFragment: () => new Element(document, "FRAGMENT"), createTreeWalker: elementTreeWalker };
   const container = document.createElement("div");
-  const app = { vault: { rootPath: "fixture-root" }, changingVault: true }; app.workspace = { app };
+  const app = { vault: { rootPath: "fixture-root" }, changingVault: true, configuration: { get: () => undefined } }; app.workspace = { app };
   const leaf = { id: "restored-leaf", workspace: app.workspace, getViewState() {} };
   globalThis.document = document;
   globalThis.codeHighlightingLifecycleSanitize = html => {
@@ -578,6 +579,41 @@ async function pendingReadingFixture() {
       if (previousSanitize === undefined) delete globalThis.codeHighlightingLifecycleSanitize; else globalThis.codeHighlightingLifecycleSanitize = previousSanitize;
     } };
 }
+
+test("accepted Editor option refresh retains same-content Reading code owners, isolates applications and retires with the renderer", async () => {
+  const previousDocument = globalThis.document, previousSanitize = globalThis.codeHighlightingLifecycleSanitize;
+  const document = { createElement: tag => new Element(document, tag.toUpperCase()), createTextNode: text => new TextNode(text), createDocumentFragment: () => new Element(document, "FRAGMENT"), createTreeWalker: elementTreeWalker };
+  const container = document.createElement("div"); container.isConnected = true;
+  const data = {}, app = { vault: { rootPath: "fixture-root" }, configuration: { get: (_scope, key) => data[key] } }; app.workspace = { app };
+  globalThis.document = document;
+  globalThis.codeHighlightingLifecycleSanitize = html => {
+    const match = /<pre data-slopsidian-source="([^"]+)"><code class="language-js">([\s\S]*?)<\/code><\/pre>/.exec(html); assert.ok(match);
+    const fragment = document.createDocumentFragment(), pre = document.createElement("pre"), code = document.createElement("code");
+    pre.dataset.slopsidianSource = match[1]; code.className = "language-js"; code.textContent = match[2]; pre.append(code); fragment.append(pre); return fragment;
+  };
+  let reading;
+  try {
+    reading = new ReadingView(app, container); const markdown = "```js\nconst retained = 42;\n```\n";
+    reading.render(markdown, "Options.md"); await reading.whenReady();
+    const original = container.querySelectorAll("pre[data-source-line] > code")[0], section = container.children[0];
+    data.rightToLeft = true; data.showIndentGuide = false;
+    refreshEditorOptionViews({ ...app }); assert.equal(container.getAttribute("dir"), "ltr", "A foreign application cannot broadcast into this renderer.");
+    refreshEditorOptionViews(app);
+    assert.equal(container.getAttribute("dir"), "rtl"); assert.equal(container.classList.contains("show-indentation-guide"), false);
+    assert.equal(container.children[0], section); assert.equal(container.querySelectorAll("pre[data-source-line] > code")[0], original);
+    assert.equal(original.dataset.codeHighlighted, "javascript");
+    data.propertiesInDocument = "source"; refreshEditorOptionViews(app);
+    assert.equal(container.children[0], section, "A property preference does not recreate a fragment with no YAML.");
+    data.strictLineBreaks = true; refreshEditorOptionViews(app); await reading.whenReady();
+    assert.notEqual(container.children[0], section); assert.equal(container.querySelectorAll("pre[data-source-line] > code")[0].textContent, "const retained = 42;\n");
+    await reading.clear(); data.rightToLeft = false; refreshEditorOptionViews(app);
+    assert.equal(container.children.length, 0, "A cleared renderer unsubscribes and cannot be revived by later accepted preferences.");
+  } finally {
+    await reading?.clear();
+    if (previousDocument === undefined) delete globalThis.document; else globalThis.document = previousDocument;
+    if (previousSanitize === undefined) delete globalThis.codeHighlightingLifecycleSanitize; else globalThis.codeHighlightingLifecycleSanitize = previousSanitize;
+  }
+});
 
 test("same-key Reading refresh preserves a pending focus request until the real deferred processor finishes", async () => {
   const f = await pendingReadingFixture();

@@ -27,12 +27,12 @@ before(async () => {
     "./workspace-window": 'export class PopoutError extends Error{constructor(reason,message){super(message);this.reason=reason}}; export function createSettingsWindowHost(){throw Error("Inject a window host in model tests")}',
   };
   // Only App's real guard registration/prepareLeave methods run; unrelated application services are not constructed.
-  const appDependencyNames = "getBrowserHost TFile Vault reportError BUILTIN_HOTKEYS HotkeyManager Keymap Scope MarkdownView Workspace WorkspaceLeaf WorkspaceSplit WorkspaceTabs WorkspaceSidedock CorePlugins MetadataCache SidebarViews OutgoingLinks registerDiscoveryViews TextFileView VaultConfiguration validateFileSetting InterfaceSettings Ribbon Bookmarks NamedWorkspaces FileManager MetadataTypeManager Properties Graphs Canvases PagePreviews SlashCommands Slides FormatConverter NoteComposer WebViewers Bases FileRecovery AudioRecorder registerImageView EditorStatus EditorSuggestions registerBuiltinSuggestions registerEditorSearchCommands registerEditorFoldCommands registerEditorSpellcheck refreshEditorPreferences ReadingView registerPrintExportCommands Cli ObsidianProtocolRegistry EmbedRegistry MarkdownAutosave Attachments Appearance SecretStorage copyObsidianFileUrl registerFileCopyMenu obsidianFileUrl activeDoc".split(" ");
+  const appDependencyNames = "getBrowserHost TFile Vault reportError BUILTIN_HOTKEYS HotkeyManager Keymap Scope MarkdownView Workspace WorkspaceLeaf WorkspaceSplit WorkspaceTabs WorkspaceSidedock CorePlugins MetadataCache SidebarViews OutgoingLinks registerDiscoveryViews TextFileView validateFileSetting VaultConfiguration InterfaceSettings Ribbon Bookmarks NamedWorkspaces FileManager MetadataTypeManager Properties Graphs Canvases PagePreviews SlashCommands Slides FormatConverter NoteComposer WebViewers Bases FileRecovery AudioRecorder registerImageView EditorStatus EditorSuggestions registerBuiltinSuggestions registerEditorSearchCommands registerEditorFoldCommands registerEditorSpellcheck refreshEditorPreferences ReadingView registerPrintExportCommands Cli ObsidianProtocolRegistry UriCallbacks EmbedRegistry MarkdownAutosave Attachments Appearance SecretStorage copyObsidianFileUrl registerFileCopyMenu registerFileWindowMenu obsidianFileUrl activeDoc registerFileMoveMenus registerNativeFileMenus runNativeFileAction canUseNativeFiles captureNativeFileAction registerEditorFormattingCommands".split(" ");
   await build({
     stdin: { contents: 'export {SettingsController} from "./client/settings-controller"; export {PopoutError} from "./client/workspace-window"; export {App} from "./client/app";', resolveDir: root },
     outfile, bundle: true, format: "esm", platform: "node", logLevel: "silent",
     plugins: [{ name: "settings-controller-host-model", setup(builder) {
-      builder.onResolve({ filter: /^\.\// }, args => args.importer.replaceAll("\\", "/").endsWith("/client/app.ts") && args.path !== "./editor-defaults"
+      builder.onResolve({ filter: /^\.\// }, args => args.importer.replaceAll("\\", "/").endsWith("/client/app.ts") && args.path !== "./editor-defaults" && args.path !== "./editor-options" && args.path !== "./editor-indentation"
         ? { path: args.path, namespace: "settings-controller-app-dependency" } : undefined);
       builder.onResolve({ filter: /^\.\/(contracts|dom|icons|ui|tooltips|workspace-window)$/ }, args => ({ path: args.path, namespace: "settings-controller-host-model" }));
       builder.onResolve({ filter: /^\.\/client\/workspace-window$/ }, () => ({ path: "./workspace-window", namespace: "settings-controller-host-model" }));
@@ -54,6 +54,7 @@ after(async () => {
 class Element extends EventTarget {
   constructor(doc, tag) {
     super(); this.ownerDocument = doc; this.tagName = tag.toUpperCase(); this.parentElement = null;
+    this.listeners = new Map();
     this.children = []; this.attributes = new Map(); this.ownText = ""; this.value = ""; this.hidden = false;
     this.disabled = false; this.checked = false; this.inert = false; this.scrollTop = 0; this.focuses = 0;
     this.dataset = new Proxy({}, {
@@ -68,6 +69,9 @@ class Element extends EventTarget {
     };
   }
   get id() { return this.attributes.get("id") ?? ""; }
+  addEventListener(type, listener, options) { super.addEventListener(type, listener, options); if (!this.listeners.has(type)) this.listeners.set(type, new Set()); this.listeners.get(type).add(listener); }
+  removeEventListener(type, listener, options) { super.removeEventListener(type, listener, options); this.listeners.get(type)?.delete(listener); }
+  discardEventListeners() { for (const [type,list] of this.listeners) for (const listener of list) super.removeEventListener(type,listener); this.listeners.clear(); for (const child of this.children) child.discardEventListeners(); }
   set id(value) { this.attributes.set("id", value); }
   get className() { return this.attributes.get("class") ?? ""; }
   set className(value) { this.attributes.set("class", value); }
@@ -155,7 +159,7 @@ const deferred = () => { let resolve, reject; const promise = new Promise((yes, 
 const flush = () => new Promise(resolve => setImmediate(resolve));
 const leaveApp = properties => Object.assign(Object.create(App.prototype), { leaveGuards: new Set(), firstLeaveGuards: new Set() }, properties);
 
-function fixture(t, { preference, native = false, blocked = false, initializationFailures = [], browserCloseDeferred = false, beforeController } = {}) {
+function fixture(t, { preference, native = false, blocked = false, initializationFailures = [], browserCloseDeferred = false, styleGates, discardSurfaceListeners = false, beforeController } = {}) {
   const saved = new Map(["document", "window", "HTMLElement", "HTMLDialogElement", "__settingsControllerReports"].map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
   const doc = new DocumentModel("main"), opener = doc.createElement("button"), dialog = doc.createElement("dialog");
   dialog.id = "settings-dialog";
@@ -169,6 +173,7 @@ function fixture(t, { preference, native = false, blocked = false, initializatio
   if (preference !== undefined) config.settingsPopoutWindow = preference;
   Object.assign(globalThis, { document: doc, window: doc.defaultView, HTMLElement: Element, HTMLDialogElement: Dialog, __settingsControllerReports: errors });
   const f = { doc, opener, dialog, dialogHost, originalHosts, sentinels, errors, bridge, trace, config,
+    rootNode: {}, adapterOwner: {}, configurationLease: {},
     surfaces: [], hostCalls: [], activations: [], initializationFailures: [...initializationFailures], browserCloseDeferred,
     updateGate: null, editorCloseGate: null, editorOpenGate: null, editorIdleGate: null,
     editorCloseEntered: deferred(), editorOpenEntered: deferred(), editorIdleEntered: deferred(), editorOpens: 0, editorCloses: 0,
@@ -177,8 +182,8 @@ function fixture(t, { preference, native = false, blocked = false, initializatio
     definitions: [{ name: "Use spaces", desc: "Convert whitespace indentation", aliases: ["tab expansion"] }], navigated: [],
   };
   const app = f.app = leaveApp({
-    vault: { rootPath: "vault-a", getConfig: key => config[key] }, changingVault: false,
-    configuration: { async read() { f.readCalls++; if (f.readFailure) throw f.readFailure; return { root: app.vault.rootPath, data: {} }; }, update(_name, mutate) {
+    vault: { rootPath: "vault-a", getConfig: key => config[key], getRoot: () => f.rootNode, getAdapterOwner: () => f.adapterOwner }, changingVault: false,
+    configuration: { getOwner: () => f.configurationLease, async read() { f.readCalls++; if (f.readFailure) throw f.readFailure; return { root: app.vault.rootPath, data: {} }; }, update(_name, mutate) {
       trace.push("write:start");
       return (f.updateGate?.promise ?? Promise.resolve()).then(() => { mutate(config); trace.push("write:done"); });
     } },
@@ -203,6 +208,7 @@ function fixture(t, { preference, native = false, blocked = false, initializatio
           } else if (!f.browserCloseDeferred) { this.confirmClosed(); }
         },
         confirmClosed() {
+          if (discardSurfaceListeners) root.discardEventListeners();
           this.closed = true;
           if (bridge) bridge.emit("slopsidian:settings-closed", this.name);
           for (const listener of listeners) listener();
@@ -212,6 +218,7 @@ function fixture(t, { preference, native = false, blocked = false, initializatio
         onResized() {}, focus() {},
         bounds: () => ({ x: 0, y: 0, width: 900, height: 700 }),
       };
+      if (styleGates) { const gate = styleGates.shift(); surface.whenStylesReady = () => gate?.promise ?? Promise.resolve(); }
       f.surfaces.push(surface); return surface;
     },
   };
@@ -274,12 +281,75 @@ test("default Settings uses one auxiliary surface and reuses its page without mo
   assert.deepEqual(f.errors, []);
 });
 
+test('separate Settings opens synchronously but renders its page only after current styles are ready',async t=>{
+  const styles=deferred(),f=fixture(t,{styleGates:[styles]});const opening=f.controller.open('editor');assert.equal(f.surfaces.length,1);await flush();assert.equal(f.editorOpens,0);styles.resolve();await opening;assert.equal(f.editorOpens,1);assert.equal(f.controller.selectedPage,'editor');assert.deepEqual(f.errors,[]);
+});
+test('failed style readiness falls back once, retires the failed surface and preserves the usable dialog',async t=>{
+  const styles=deferred(),f=fixture(t,{styleGates:[styles]});const opening=f.controller.open('editor');styles.reject(new PopoutError('unsupported','Styles unavailable'));await opening;assert.equal(f.dialog.open,true);assert.equal(f.controller.hostDocument,f.doc);assert.equal(f.editorOpens,1);assert.equal(f.surfaces[0].closeCalls,1);f.surfaces[0].confirmClosed();await flush();assert.equal(f.controller.isOpen,true);assert.equal(f.controller.selectedPage,'editor');assert.deepEqual(f.errors,[]);
+});
+test('closing Settings during stylesheet loading does not wait on that resource or revive its page',async t=>{
+  const styles=deferred(),f=fixture(t,{styleGates:[styles]});const opening=f.controller.open('editor');await f.controller.close();assert.equal(f.controller.isOpen,false);assert.equal(f.editorOpens,0);styles.resolve();await opening;assert.equal(f.editorOpens,0);assert.equal(f.dialog.open,false);assert.deepEqual(f.errors,[]);
+});
+for(const result of ['resolve','reject'])test(`a late style ${result} from a closed surface cannot replace a new Settings owner`,async t=>{
+  const styles=deferred(),replacement=deferred(),f=fixture(t,{styleGates:[styles,replacement]});replacement.resolve();const opening=f.controller.open('editor');await f.controller.close();await f.controller.open('files');if(result==='resolve')styles.resolve();else styles.reject(new PopoutError('unsupported','Old styles failed'));await opening;assert.equal(f.controller.selectedPage,'files');assert.equal(f.editorOpens,0);assert.equal(f.fileOpens,1);assert.equal(f.controller.hostDocument,f.surfaces[1].document);assert.equal(f.dialog.open,false);assert.deepEqual(f.errors,[]);
+});
+test('a changed vault during readiness cannot render the old requested page',async t=>{
+  const styles=deferred(),f=fixture(t,{styleGates:[styles]});const opening=f.controller.open('editor');f.app.vault.rootPath='vault-b';styles.resolve();await opening;assert.equal(f.editorOpens,0);assert.equal(f.dialog.open,false);assert.deepEqual(f.errors,[]);
+});
+
+test('ordinary navigation cannot render a style-dependent page before initial readiness',async t=>{
+  const styles=deferred(),f=fixture(t,{styleGates:[styles]});const opening=f.controller.open('editor');f.controller.containerEl.querySelector('[data-settings-nav-page=files]').click();await flush();assert.equal(f.editorOpens,0);assert.equal(f.fileOpens,0);styles.resolve();await opening;await flush();assert.equal(f.controller.selectedPage,'files');assert.equal(f.fileOpens,1);assert.deepEqual(f.errors,[]);
+});
+
+test('search activation waits for initial styles and a close can retire both waiting requests',async t=>{
+  const styles=deferred(),f=fixture(t,{styleGates:[styles]});const opening=f.controller.open('files');f.query('tab expansion');f.result().click();await flush();assert.equal(f.editorOpens,0);assert.equal(f.fileOpens,0);await f.controller.close();styles.resolve();await opening;await flush();assert.equal(f.controller.isOpen,false);assert.equal(f.editorOpens,0);assert.equal(f.fileOpens,0);assert.deepEqual(f.errors,[]);
+});
+
+test('reopening during initial styles rebuilds navigation for the cleared query and the new epoch',async t=>{
+  const first=deferred(),second=deferred(),f=fixture(t,{styleGates:[first,second]});first.resolve();await f.controller.open('editor');f.query('tab expansion');assert.equal(f.controller.containerEl.querySelector('#settings-nav-options').hidden,true);await f.controller.close();const opening=f.controller.open('files');assert.equal(f.controller.containerEl.querySelector('[data-settings-nav-search]').value,'');assert.equal(f.controller.containerEl.querySelector('#settings-nav-options').hidden,false);assert.equal(f.controller.containerEl.querySelector('[data-settings-search-results]').hidden,true);assert.equal(f.controller.selectedPage,null);f.controller.containerEl.querySelector('[data-settings-nav-page=editor]').click();await flush();assert.equal(f.editorOpens,1);second.resolve();await opening;await flush();assert.equal(f.controller.selectedPage,'editor');assert.equal(f.editorOpens,2);assert.deepEqual(f.errors,[]);
+});
+
+test('reopened search and Escape retain their behavior after Chromium discards the previous document listeners',async t=>{
+  const f=fixture(t,{discardSurfaceListeners:true});await f.controller.open('editor');f.query('tab expansion');await f.controller.close();await f.controller.open('editor');const input=f.query('tab expansion');assert.ok(f.result());const clear=new Event('keydown',{cancelable:true});Object.defineProperty(clear,'key',{value:'Escape'});input.dispatchEvent(clear);assert.equal(clear.defaultPrevented,true);assert.equal(input.value,'');assert.equal(f.controller.isOpen,true);const close=new Event('keydown',{cancelable:true});Object.defineProperty(close,'key',{value:'Escape'});f.controller.containerEl.dispatchEvent(close);await flush();assert.equal(f.controller.isOpen,false);assert.equal(close.defaultPrevented,true);assert.deepEqual(f.errors,[]);
+});
+
+test('the reused Close button remains single-action across repeated listener-discarding reopenings',async t=>{
+  const f=fixture(t,{discardSurfaceListeners:true});for(let i=0;i<3;i++){await f.controller.open('general');f.controller.containerEl.querySelector('[data-close-dialog=settings-dialog]').click();await flush();assert.equal(f.controller.isOpen,false);assert.equal(f.surfaces[i].closeCalls,1);}assert.deepEqual(f.errors,[]);
+});
+
 test("an explicit false preference uses the existing dialog and host exclusively", async t => {
   const f = fixture(t, { preference: false }); await f.controller.open("editor");
   assert.equal(f.hostCalls.length, 0); assert.equal(f.dialog.open, true); assert.equal(f.dialog.showCalls, 1);
   assert.equal(f.controller.containerEl.parentElement, f.dialogHost); assert.equal(f.controller.hostDocument, f.doc);
   await f.controller.open("editor"); assert.equal(f.dialog.showCalls, 1);
   await f.controller.close(); assert.equal(f.dialog.open, false); assert.equal(f.editorCloses, 1);
+});
+
+test("a delayed dialog close event cannot close reopened Settings but an actual external close still drains", async t => {
+  const f = fixture(t, { preference: false }), notifications = [];
+  // HTMLDialogElement.close queues its close event on a later task. Keep that
+  // task under explicit control rather than using the model's synchronous event.
+  f.dialog.close = function() {
+    if (!this.open) return;
+    this.open = false;
+    notifications.push(() => this.dispatchEvent(new Event("close")));
+  };
+  await f.controller.open("editor");
+  await f.controller.close();
+  assert.equal(notifications.length, 1);
+  await f.controller.open("files");
+  const control = f.controller.containerEl.querySelector("[data-settings-page-host]").children[0];
+  notifications.shift()(); await flush();
+  assert.equal(f.controller.isOpen, true);
+  assert.equal(f.dialog.open, true);
+  assert.equal(f.controller.selectedPage, "files");
+  assert.equal(control.isConnected, true);
+  assert.equal(f.fileCloses, 0);
+  f.dialog.close(); notifications.shift()(); await flush();
+  assert.equal(f.controller.isOpen, false);
+  assert.equal(f.fileCloses, 1);
+  assert.equal(f.trace.includes("write:start"), false);
+  assert.deepEqual(f.errors, []);
 });
 
 test("a blocked popup falls back to the original dialog with an explicit usable status", async t => {
@@ -313,6 +383,111 @@ test("Show more reveals remaining real matches without touching the selected for
   assert.equal(f.controller.containerEl.querySelector("[data-settings-search-more]"), null);
   assert.equal(more.isConnected, false); assert.equal(f.doc.activeElement, f.controller.containerEl.querySelector("[data-settings-nav-search]"));
   assert.equal(f.widget.parentElement, parent); assert.equal(f.editorOpens, 1); assert.equal(f.editorCloses, 0);
+});
+
+const sidebarKey = (f, target, key, extra = {}) => {
+  // Node's EventTarget does not bubble. Dispatch at the actual sidebar boundary
+  // and supply the focused target; the controller and resulting DOM are real.
+  const event = new Event("keydown", { cancelable: true, bubbles: true });
+  Object.defineProperties(event, { key: { value: key }, target: { value: target } });
+  Object.assign(event, extra);
+  f.controller.containerEl.querySelector(".settings-navigation").dispatchEvent(event);
+  return event;
+};
+
+test("an unmatched preference query never activates a hidden Options page", async t => {
+  const f = fixture(t, { preference: false }); await f.controller.open("editor");
+  const input = f.query("no-settings-match-9a7d"), draft = f.widget.value;
+  for (const key of ["Enter", "ArrowDown", "ArrowUp"]) {
+    const event = new Event("keydown", { cancelable: true }); Object.defineProperty(event, "key", { value: key });
+    input.dispatchEvent(event); await flush();
+    assert.equal(f.controller.selectedPage, "editor", key); assert.equal(f.editorCloses, 0, key);
+    assert.equal(f.widget.value, draft); assert.equal(f.navigated.length, 0);
+  }
+  assert.deepEqual(f.errors, []); assert.equal(f.trace.includes("write:start"), false);
+});
+
+test("page keyboard traversal uses only current visible buttons and does not activate while moving", async t => {
+  const f = fixture(t, { preference: false }); await f.controller.open("editor");
+  const input = f.query(""), buttons = f.controller.containerEl.querySelectorAll("[data-settings-nav-item]");
+  const [general, editor, files] = buttons; general.focus();
+  assert.equal(sidebarKey(f, general, "ArrowDown").defaultPrevented, true); assert.equal(f.doc.activeElement, editor);
+  assert.equal(sidebarKey(f, editor, "End").defaultPrevented, true); assert.equal(f.doc.activeElement, files);
+  files.disabled = true;
+  assert.equal(sidebarKey(f, editor, "End").defaultPrevented, true); assert.equal(f.doc.activeElement, editor);
+  assert.equal(sidebarKey(f, editor, "Home").defaultPrevented, true); assert.equal(f.doc.activeElement, general);
+  assert.equal(sidebarKey(f, general, "ArrowUp").defaultPrevented, true); assert.equal(f.doc.activeElement, input);
+  assert.equal(f.controller.selectedPage, "editor"); assert.equal(f.editorCloses, 0); assert.deepEqual(f.errors, []);
+});
+
+test("search keyboard traversal reaches real headers, preferences and Show more in their DOM order", async t => {
+  const f = fixture(t, { preference: false }); f.definitions = Array.from({ length: 5 }, (_, i) => ({ name: "Needle " + i }));
+  await f.controller.open("editor"); const input = f.query("needle");
+  const header = f.controller.containerEl.querySelector(".settings-search-heading");
+  const results = f.controller.containerEl.querySelectorAll(".settings-search-result");
+  const more = f.controller.containerEl.querySelector("[data-settings-search-more]"); results[0].focus();
+  sidebarKey(f, results[0], "ArrowUp"); assert.equal(f.doc.activeElement, header);
+  sidebarKey(f, header, "ArrowDown"); assert.equal(f.doc.activeElement, results[0]);
+  sidebarKey(f, results[0], "End"); assert.equal(f.doc.activeElement, more);
+  sidebarKey(f, more, "Home"); assert.equal(f.doc.activeElement, header);
+  sidebarKey(f, header, "ArrowUp"); assert.equal(f.doc.activeElement, input);
+  assert.equal(f.activations.length, 0); assert.equal(f.widget.value, "Draft before search"); assert.deepEqual(f.errors, []);
+});
+
+test("retained sidebar keys cannot target detached, hidden, composing, modified or closing controls", async t => {
+  const f = fixture(t, { preference: false }); await f.controller.open("editor");
+  const old = f.controller.containerEl.querySelector("[data-settings-nav-item]");
+  f.query("tab expansion"); const result = f.result(); result.focus();
+  const events = [sidebarKey(f, old, "ArrowDown"), sidebarKey(f, result, "ArrowDown", { isComposing: true }),
+    sidebarKey(f, result, "End", { ctrlKey: true }), sidebarKey(f, result, "Home", { altKey: true }), sidebarKey(f, result, "ArrowUp", { shiftKey: true })];
+  assert.ok(events.every(event => !event.defaultPrevented)); assert.equal(f.doc.activeElement, result);
+  f.editorIdleGate = deferred(); const closing = f.controller.close(); await f.editorIdleEntered.promise;
+  assert.equal(sidebarKey(f, result, "ArrowDown").defaultPrevented, false);
+  f.editorIdleGate.resolve(); await closing;
+  const input = f.controller.containerEl.querySelector("[data-settings-nav-search]");
+  const enter = new Event("keydown", { cancelable: true }); Object.defineProperty(enter, "key", { value: "Enter" }); input.dispatchEvent(enter); await flush();
+  assert.equal(enter.defaultPrevented, false); assert.deepEqual(f.errors, []);
+});
+
+test("Escape from a focused result clears search before a second Escape closes Settings", async t => {
+  const f = fixture(t, { preference: false }); await f.controller.open("editor");
+  const input = f.query("tab expansion"), result = f.result(); result.focus();
+  const escape = new Event("keydown", { cancelable: true }); Object.defineProperties(escape, { key: { value: "Escape" }, target: { value: result } });
+  f.controller.containerEl.dispatchEvent(escape); await flush();
+  assert.equal(escape.defaultPrevented, true); assert.equal(input.value, ""); assert.equal(f.doc.activeElement, input);
+  assert.equal(f.controller.isOpen, true); assert.equal(f.editorCloses, 0);
+  const close = new Event("keydown", { cancelable: true }); Object.defineProperties(close, { key: { value: "Escape" }, target: { value: input } });
+  f.controller.containerEl.dispatchEvent(close); await flush(); assert.equal(f.controller.isOpen, false); assert.deepEqual(f.errors, []);
+});
+
+test("page search groups show their full text-only parent context", async t => {
+  const f = fixture(t, { preference: false });
+  f.definitions = [{ type: "page", name: "Advanced", items: [{ type: "page", name: "Options <plain>", items: [{ name: "Needle target" }] }] }];
+  await f.controller.open("editor"); f.query("needle");
+  const header = f.controller.containerEl.querySelector(".settings-search-heading");
+  assert.equal(header.querySelector(".settings-search-breadcrumb").textContent, "Editor › Advanced");
+  assert.equal(header.querySelector(".settings-search-name").textContent, "Options <plain>");
+  assert.equal(header.getAttribute("aria-label"), "Editor › Advanced › Options <plain>");
+  assert.equal(f.editorOpens, 1); assert.equal(f.editorCloses, 0); assert.deepEqual(f.errors, []);
+});
+
+test("keyboard page activation retains the current form when its save drain refuses", async t => {
+  const f = fixture(t, { preference: false }); await f.controller.open("editor");
+  const input = f.query(""), draft = "Keep manual draft after refused navigation"; f.widget.value = draft;
+  f.editorIdleFailure = Error("Acknowledge this failed save before leaving");
+  const enter = new Event("keydown", { cancelable: true }); Object.defineProperty(enter, "key", { value: "Enter" }); input.dispatchEvent(enter); await flush();
+  assert.equal(enter.defaultPrevented, true); assert.equal(f.controller.selectedPage, "editor"); assert.equal(f.editorCloses, 0);
+  assert.equal(f.widget.value, draft); assert.equal(f.widget.isConnected, true); assert.equal(f.errors.length, 1); assert.match(f.status().textContent, /failed save/);
+  f.editorIdleFailure = null;
+});
+
+test("search text editing keeps Home, End and modified arrows under the input's ordinary behavior", async t => {
+  const f = fixture(t, { preference: false }); await f.controller.open("editor"); const input = f.query("tab expansion"); input.focus();
+  for (const [key, modifiers] of [["Home", {}], ["End", {}], ["ArrowDown", { shiftKey: true }], ["ArrowUp", { ctrlKey: true }]]) {
+    const event = new Event("keydown", { cancelable: true }); Object.defineProperty(event, "key", { value: key }); Object.assign(event, modifiers); input.dispatchEvent(event);
+    assert.equal(event.defaultPrevented, false); assert.ok(f.doc.activeElement === input);
+  }
+  assert.equal(input.value, "tab expansion"); assert.equal(f.activations.length, 0); assert.deepEqual(f.errors, []);
 });
 
 test("page transitions are serialized behind the current page save", async t => {
@@ -386,6 +561,68 @@ test("General preference writes drain before native close approval", async t => 
   assert.equal(finished, false, "Approval does not resolve the owning close waiter before CLOSED.");
   f.surfaces[0].confirmClosed(); await closing; assert.equal(f.controller.isOpen, false); assert.equal(finished, true);
   assert.deepEqual(f.trace, ["write:start", "write:done", "general:idle", "general:close"]);
+});
+
+for (const transition of ["closed", "replacement row", "different root", "same-root adapter owner", "configuration owner", "adopted document"]) test(`a retired General switch cannot dispatch into its ${transition} replacement`, async t => {
+  const f = fixture(t, { preference: false }); await f.controller.open("general");
+  const old = f.controller.containerEl.querySelector("[data-settings-popout]");
+  if (transition === "closed") { await f.controller.close(); }
+  else if (transition === "replacement row") { await f.controller.open("editor"); await f.controller.open("general"); }
+  else if (transition === "different root") { f.app.vault.rootPath = "vault-b"; }
+  else if (transition === "same-root adapter owner") { f.adapterOwner = {}; }
+  else if (transition === "configuration owner") { f.configurationLease = {}; }
+  else { new DocumentModel("foreign").body.append(f.controller.containerEl); }
+  old.click(); await flush();
+  assert.equal(f.trace.filter(value => value === "write:start").length, 0); assert.equal(f.config.settingsPopoutWindow, false);
+  assert.deepEqual(f.errors, []);
+});
+
+test("ordinary page navigation drains an accepted General save before replacing the switch", async t => {
+  const f = fixture(t, { preference: false }); await f.controller.open("general"); f.updateGate = deferred();
+  const toggle = f.controller.containerEl.querySelector("[data-settings-popout]"); toggle.click(); await flush();
+  assert.equal(toggle.disabled, true); const navigation = f.controller.open("editor"); await flush();
+  assert.equal(f.controller.selectedPage, "general"); assert.equal(toggle.isConnected, true); assert.equal(f.editorOpens, 0); assert.equal(f.config.settingsPopoutWindow, false);
+  f.updateGate.resolve(); await navigation;
+  assert.equal(f.config.settingsPopoutWindow, true); assert.equal(f.controller.selectedPage, "editor"); assert.equal(f.trace.filter(value => value === "write:start").length, 1);
+  await f.controller.open("general"); const current = f.controller.containerEl.querySelector("[data-settings-popout]"); assert.equal(current.getAttribute("aria-checked"), "true"); assert.deepEqual(f.errors, []);
+});
+
+test("a General intent rechecks its captured source inside a held configuration update", async t => {
+  const f = fixture(t, { preference: false }); await f.controller.open("general"); f.updateGate = deferred();
+  const old = f.controller.containerEl.querySelector("[data-settings-popout]"); old.click(); await flush(); f.adapterOwner = {};
+  f.status().textContent = "Current owner status"; f.updateGate.resolve(); await flush();
+  assert.equal(f.config.settingsPopoutWindow, false); assert.equal(old.disabled, true); assert.equal(f.status().textContent, "Current owner status");
+  assert.equal(f.errors.length, 1); assert.match(f.errors[0].message, /inactive vault|configuration owner/);
+});
+
+for (const outcome of ["success", "error"]) test(`late General ${outcome} cannot change a foreign source's status or disabled state`, async t => {
+  const f = fixture(t, { preference: false }); const gate = deferred();
+  f.app.configuration.update = (_name, mutate) => { f.trace.push("write:start"); mutate(f.config); return gate.promise; };
+  await f.controller.open("general"); const old = f.controller.containerEl.querySelector("[data-settings-popout]"); old.click(); await flush();
+  assert.equal(f.config.settingsPopoutWindow, true, "The old owned mutation was already acknowledged by this declared boundary");
+  f.configurationLease = {}; f.status().textContent = "New source keeps its own message";
+  if (outcome === "success") { gate.resolve(); } else { gate.reject(Error("Original source write failed after retirement")); }
+  await flush();
+  assert.equal(f.status().textContent, "New source keeps its own message"); assert.equal(old.disabled, true);
+  assert.equal(f.errors.length, outcome === "error" ? 1 : 0); if (outcome === "error") { assert.match(f.errors[0].message, /after retirement/); }
+});
+
+test("an explicitly recovered modal General switch remains usable after its auxiliary closes during a failed save", async t => {
+  const f = fixture(t, { preference: true }); await f.controller.open("general");
+  const toggle = f.controller.containerEl.querySelector("[data-settings-popout]"), surface = f.surfaces[0]; f.updateGate = deferred(); toggle.click(); await flush();
+  assert.equal(toggle.disabled, true); surface.window.closed = true; surface.confirmClosed(); f.updateGate.reject(Error("Controlled save failed as its auxiliary closed")); await flush(); await flush();
+  assert.equal(f.controller.isOpen, true); assert.ok(f.controller.hostDocument === f.doc); assert.equal(f.dialog.open, true); assert.equal(toggle.isConnected, true);
+  assert.equal(toggle.disabled, false); assert.equal(toggle.getAttribute("aria-checked"), "true"); assert.match(f.status().textContent, /Controlled save failed/); assert.ok(f.errors.some(error => error.message === "Controlled save failed as its auxiliary closed"));
+  f.updateGate = null; toggle.click(); await flush();
+  assert.equal(f.config.settingsPopoutWindow, false); assert.equal(f.trace.filter(value => value === "write:start").length, 2); assert.equal(toggle.getAttribute("aria-checked"), "false");
+});
+
+test("legitimate document recovery cannot rearm a General switch whose source owner retired", async t => {
+  const f = fixture(t, { preference: true }); await f.controller.open("general");
+  const toggle = f.controller.containerEl.querySelector("[data-settings-popout]"), surface = f.surfaces[0]; f.updateGate = deferred(); toggle.click(); await flush();
+  f.adapterOwner = {}; surface.window.closed = true; surface.confirmClosed(); f.updateGate.reject(Error("Controlled retired-source save failure")); await flush(); await flush();
+  assert.ok(f.controller.hostDocument === f.doc); assert.equal(toggle.disabled, true); f.updateGate = null; toggle.click(); await flush();
+  assert.equal(f.config.settingsPopoutWindow, true); assert.equal(f.trace.filter(value => value === "write:start").length, 1); assert.ok(f.errors.some(error => error.message === "Controlled retired-source save failure"));
 });
 
 test("a native close failure rejects its waiter, retains page ownership and drains new edits on retry", async t => {

@@ -1,18 +1,33 @@
 import { getBrowserHost, requestJson, type AdapterStat, type DeleteVaultFileResult, type FileEntry, type FileStat, type RenameVaultFileResult, type SystemTrashVaultFileResult, type SystemTrashVaultFolderResult, type TrashVaultFileResult, type VaultDocument, type VaultFileEdit, type VaultFileInfo, type VaultSnapshot } from "./contracts";
 import { Events } from "./events";
-import { decodeBinary, encodeBinary } from "./binary";
+import { AdapterStorage, type AdapterAcknowledgement } from "./adapter-storage";
+import { getVaultSourceEpoch, configureVaultConfiguration } from "./contracts";
+import { configurationDirectoryName } from "./config-directory";
+import { adapterPathContains, adapterPathVisible, prepareAdapterOperation, validateAdapterOperation, type AdapterOperation, type AdapterOperationRequest, type AdapterOperationReview, type AdapterOperationResult, type AdapterOperationSession } from "./adapter-operations";
+import { VaultResources } from "./vault-resources";
+import { HostError } from "./contracts";
+import { adapterFullPath, adapterFileUrl, readNativeLocalFile, makeNativeDirectory } from "./adapter-native";
+import { decodeBinary, encodeBinary, MAX_BINARY_BYTES } from "./binary";
+import { captureWriteOptions, type DataWriteOptions } from "./write-options";
 import { reportError } from "./dom";
 import { assertVaultWritable, TrashRestoreUnavailableError } from "./vault-io";
-import type { VaultTrashEntry, VaultTrashListing, VaultTrashPreview, VaultTrashRestoreItem, VaultTrashRestoreReview, VaultTrashRestoreResult } from "./contracts";
+import type { TrashVaultFolderResult, VaultTrashEntry, VaultTrashListing, VaultTrashPreview, VaultTrashRestoreItem, VaultTrashRestoreReview, VaultTrashRestoreResult } from "./contracts";
 import { EDITOR_DEFAULT_PREFERENCES } from "./editor-defaults";
+import { EDITOR_OPTIONS } from "./editor-options";
+import { EDITOR_INDENTATION } from "./editor-indentation";
+import type { VaultTrashItem, VaultTrashItemListing, VaultTrashItemInspection, VaultTrashItemCopy, VaultTrashItemsReview, VaultTrashItemReviewItem, VaultTrashItemRestoreResult } from "./trash-recovery-contracts";
+import { assertTrashItem, assertTrashItemListing, assertTrashItemInspection, assertTrashRestoreResult, TRASH_ITEM_LIMITS } from "./trash-recovery-model";
 
 const configurationDefaults: Readonly<Record<string, unknown>> = Object.freeze({
   ...EDITOR_DEFAULT_PREFERENCES,
-  newFileLocation: "root", newFileFolderPath: "/", openBehavior: "", newLinkFormat: "shortest", useMarkdownLinks: false, alwaysUpdateLinks: false, attachmentFolderPath: "/", trashOption: "local",
+  ...EDITOR_OPTIONS,
+  ...EDITOR_INDENTATION,
+  newFileLocation: "root", newFileFolderPath: "/", openBehavior: "", newLinkFormat: "shortest", useMarkdownLinks: false, alwaysUpdateLinks: false, attachmentFolderPath: "/", showUnsupportedFiles: false, promptDelete: true, deleteUnlinkedAttachments: "ask", trashOption: "system", userIgnoreFilters: null, uriCallbacks: false,
 });
 
 export function normalizePath(path: string): string {
   if (typeof path !== "string") { throw new Error("A vault path must be text."); }
+  if (/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/u.test(path)) { throw new Error("A vault path must be valid Unicode text."); }
   return path.replaceAll("\\", "/").replace(/\/+/g, "/").replace(/^\/|\/$/g, "").replace(/[\u00a0\u202f]/g, " ").normalize("NFC") || "/";
 }
 
@@ -45,105 +60,126 @@ export class TFile extends TAbstractFile {
 
 class VaultAdapter {
   constructor(protected readonly vault: Vault) {}
+  private readonly storage = new AdapterStorage({
+    current: () => ({ root: this.vault.rootPath, owner: this.vault.getAdapterOwner() }),
+    writable: path => this.vault.assertWritable("adapter-write", path),
+    changed: (path, document, created) => this.vault.acceptAdapterWrite(path, document, created),
+    queue: (path, run) => this.vault.enqueueFileOperation(path, run),
+    guard: path => { const file=this.vault.getFileByPath(path); return()=>{if(file&&(file.path!==path||this.vault.getFileByPath(path)!==file))throw new Error("The adapter file moved or its vault changed before writing.");}; },
+  });
+  private filePath(path: string, action: string): string {
+    path=normalizePath(path);
+    if(!this.vault.rootPath)throw new Error("Open a vault before accessing adapter files.");
+    if(path==="/"||this.vault.getAbstractFileByPath(path) instanceof TFolder)throw new Error("Adapter."+action+" requires a file; a folder already exists at that path: "+path);
+    return path;
+  }
+  getName(): string { return this.vault.getName(); }
+  getResourcePath(path: string): string { return this.vault.resources.path(normalizePath(path)); }
 
   async read(path: string): Promise<string> {
-    return (await this.vault.readDocument(path)).content;
-  }
-
-  async write(path: string, content: string): Promise<void> {
-    const file = this.vault.getAbstractFileByPath(path);
-    if (file instanceof TFile) {
-      await this.vault.modify(file, content);
-    } else {
-      await this.vault.create(path, content);
+    path=this.filePath(path,"read");
+    if(this.vault.readOnly){
+      if(path.split("/").some(segment=>segment.startsWith(".")))return this.storage.readText(path,true);
+      const document=await this.vault.readDocument(path);return(document.hasBom?"\ufeff":"")+document.content;
     }
+    return this.storage.readText(path);
   }
 
-  async exists(path: string): Promise<boolean> {
-    return await this.stat(path) !== null;
+  async write(path: string, content: string, options?: DataWriteOptions): Promise<void> {
+    path=this.filePath(path,"write");this.vault.assertWritable(this.vault.getFileByPath(path)?"modify":"create",path);await this.storage.writeText(path,content,options);
+  }
+
+  async exists(path: string, sensitive = false): Promise<boolean> {
+    const owner=this.vault.getAdapterOwner();
+    if (typeof sensitive !== "boolean") { throw new Error("The sensitive option must be Boolean."); }
+    path = normalizePath(path);
+    const stat=await this.stat(path);if(owner!==this.vault.getAdapterOwner())throw new Error("The selected vault changed while checking adapter existence.");
+    if (stat === null) { return false; }
+    if (!sensitive || path === "/") { return true; }
+    let parent = "/";
+    const parts = path.split("/");
+    for (let index = 0; index < parts.length; index++) {
+      let listing: { files: string[]; folders: string[] };
+      try { listing = await this.list(parent); }
+      catch (error) { if(owner!==this.vault.getAdapterOwner())throw new Error("The selected vault changed while checking adapter existence."); if (error instanceof HostError && error.status === 404) { return false; } throw error; }
+      if(owner!==this.vault.getAdapterOwner())throw new Error("The selected vault changed while checking adapter existence.");
+      const current = (parent === "/" ? "" : parent + "/") + parts[index];
+      if (index === parts.length - 1) { return listing.files.includes(current) || listing.folders.includes(current); }
+      if (!listing.folders.includes(current)) { return false; }
+      parent = current;
+    }
+    return false;
   }
 
   async stat(path: string): Promise<AdapterStat | null> {
+    const owner=this.vault.getAdapterOwner();
     const root = this.vault.rootPath;
     if (!root) { throw new Error("Open a vault before reading adapter metadata."); }
     const result = await requestJson<AdapterStat | null>("/api/adapter/stat?" + new URLSearchParams({ root, path: normalizePath(path) }));
-    if (this.vault.rootPath !== root) { throw new Error("The selected vault changed while reading adapter metadata."); }
+    if (this.vault.rootPath !== root || owner!==this.vault.getAdapterOwner()) { throw new Error("The selected vault changed while reading adapter metadata."); }
     return result;
   }
 
   async list(path: string): Promise<{ files: string[]; folders: string[] }> {
+    const owner=this.vault.getAdapterOwner();
     const root = this.vault.rootPath;
     if (!root) { throw new Error("Open a vault before listing adapter folders."); }
     const result = await requestJson<{ files: string[]; folders: string[] }>("/api/adapter/list?" + new URLSearchParams({ root, path: normalizePath(path) }));
-    if (this.vault.rootPath !== root) { throw new Error("The selected vault changed while listing adapter folders."); }
+    if (this.vault.rootPath !== root || owner!==this.vault.getAdapterOwner()) { throw new Error("The selected vault changed while listing adapter folders."); }
     return result;
   }
 
   async mkdir(path: string): Promise<void> {
-    this.vault.assertWritable("mkdir", path);
-    const relative = normalizePath(path);
-    if (!relative.split("/").some(segment => segment.startsWith("."))) {
-      await this.vault.createFolder(relative);
-      return;
-    }
-    const root = this.vault.rootPath;
-    if (!root) { throw new Error("Open a vault before creating adapter folders."); }
-    await requestJson<VaultSnapshot>("/api/adapter/folder", "POST", { root, path: relative });
-    if (this.vault.rootPath !== root) { throw new Error("The selected vault changed while creating adapter folders."); }
-  }
-
-  private entry(path: string, operation: string): TAbstractFile {
-    const entry = this.vault.getAbstractFileByPath(normalizePath(path));
-    if (!entry || entry instanceof TFolder && entry.isRoot()) {
-      throw new Error(`Adapter ${operation} only supports existing visible vault files and folders; hidden configuration paths and the vault root are not supported: ${path}`);
-    }
-    return entry;
+    await this.vault.adapterOperation({operation:"mkdir",path:normalizePath(path)});
   }
 
   async readBinary(path: string): Promise<ArrayBuffer> {
-    const file = this.entry(path, "readBinary");
-    if (!(file instanceof TFile)) { throw new Error("Adapter readBinary requires a file: " + path); }
-    return this.vault.readBinary(file);
+    path=this.filePath(path,"readBinary");const file=this.vault.getFileByPath(path);
+    return this.vault.readOnly&&file?this.vault.readBinary(file):this.storage.readBinary(path);
   }
 
-  async writeBinary(path: string, data: ArrayBuffer): Promise<void> {
-    this.vault.assertWritable("write-binary", path);
-    const existing = this.vault.getAbstractFileByPath(normalizePath(path));
-    if (existing instanceof TFile) { await this.vault.modifyBinary(existing, data); }
-    else if (existing) { throw new Error("A folder already exists at that path: " + path); }
-    else { await this.vault.createBinary(normalizePath(path), data); }
+  async writeBinary(path: string, data: ArrayBuffer, options?: DataWriteOptions): Promise<void> {
+    this.vault.assertWritable("write-binary",path);
+    await this.storage.writeBinary(this.filePath(path,"writeBinary"),data,options);
+  }
+
+  async append(path: string, data: string, options?: DataWriteOptions): Promise<void> {
+    path=this.filePath(path,"append");if(this.vault.getFileByPath(path))this.vault.assertWritable("process",path);await this.storage.appendText(path,data,options);
+  }
+
+  async appendBinary(path: string, data: ArrayBuffer, options?: DataWriteOptions): Promise<void> {
+    await this.storage.appendBinary(this.filePath(path,"appendBinary"),data,options);
+  }
+
+  async process(path: string, change: (content: string) => string, options?: DataWriteOptions): Promise<string> {
+    path=this.filePath(path,"process");if(this.vault.getFileByPath(path))this.vault.assertWritable("process",path);return this.storage.process(path,change,options);
   }
 
   async remove(path: string): Promise<void> {
-    const file = this.entry(path, "remove");
-    if (!(file instanceof TFile)) { throw new Error("Adapter remove requires a file; use rmdir for folders: " + path); }
-    await this.vault.delete(file, false);
+    await this.vault.adapterOperation({operation:"remove",path:normalizePath(path)});
   }
 
   async trashSystem(path: string): Promise<boolean> {
-    const file = this.entry(path, "trashSystem");
-    if (!(file instanceof TFile)) { throw new Error("Adapter trashSystem requires a file: " + path); }
-    if (!this.vault.supportsSystemTrash) { return false; }
-    await this.vault.trash(file, true);
+    path=normalizePath(path);validateAdapterOperation({operation:"trash-system",path});this.vault.assertWritable("trash",path);
+    if (!this.vault.supportsSystemTrash) { if(await this.stat(path)===null)throw new Error("The requested adapter entry does not exist: "+path);return false; }
+    await this.vault.adapterOperation({operation:"trash-system",path});
     return true;
   }
 
   async trashLocal(path: string): Promise<void> {
-    const file = this.entry(path, "trashLocal");
-    if (!(file instanceof TFile)) { throw new Error("Adapter trashLocal requires a file: " + path); }
-    await this.vault.trash(file, false);
+    await this.vault.adapterOperation({operation:"trash-local",path:normalizePath(path)});
   }
 
   async rmdir(path: string, recursive: boolean): Promise<void> {
-    const folder = this.entry(path, "rmdir");
-    if (!(folder instanceof TFolder)) { throw new Error("Adapter rmdir requires a folder: " + path); }
-    if (!recursive && folder.children.length) { throw new Error("The folder is not empty. Pass recursive to permanently delete its verified contents: " + path); }
-    await this.vault.delete(folder, true);
+    await this.vault.adapterOperation({operation:"rmdir",path:normalizePath(path),recursive});
   }
 
   async rename(from: string, to: string): Promise<void> {
-    const entry = this.entry(from, "rename");
-    await this.vault.rename(entry, normalizePath(to));
+    await this.vault.adapterOperation({operation:"rename",path:normalizePath(from),newPath:normalizePath(to)});
+  }
+
+  async copy(from: string, to: string): Promise<void> {
+    await this.vault.adapterOperation({operation:"copy",path:normalizePath(from),newPath:normalizePath(to)});
   }
 }
 
@@ -154,6 +190,10 @@ export interface DeleteVaultFolderResult { snapshot: VaultSnapshot; path: string
 export const FOLDER_OPERATION_FILE_LIMIT = 4096;
 
 export class FileSystemAdapter extends VaultAdapter {
+  static readLocalFile(path: string): Promise<ArrayBuffer> { return readNativeLocalFile(path); }
+  static mkdir(path: string): Promise<void> { return makeNativeDirectory(path); }
+  getFullPath(path: string): string { return adapterFullPath(this.getBasePath(), normalizePath(path)); }
+  getFilePath(path: string): string { return adapterFileUrl(this.getFullPath(path)); }
   getBasePath(): string {
     if (this.vault.readOnly) throw new Error("A GitHub vault has no local filesystem path.");
     if (!this.vault.rootPath) {
@@ -166,10 +206,16 @@ export class FileSystemAdapter extends VaultAdapter {
 class BrowserAdapter extends VaultAdapter {}
 
 interface FileManagement {
+  adapterOperation?(request: AdapterOperationRequest): Promise<void>;
   renameFile(file: TAbstractFile, path: string, updateLinks?: boolean): Promise<void>;
   trashFile(file: TAbstractFile, system?: boolean): Promise<void>;
   deleteFile(file: TAbstractFile): Promise<void>;
   createFolder(path: string): Promise<TFolder>;
+}
+export interface AdapterNamespaceChanges {
+  renamed: { file:TAbstractFile; oldPath:string }[];
+  removed: TAbstractFile[];
+  created: TAbstractFile[];
 }
 
 export class Vault extends Events {
@@ -182,7 +228,11 @@ export class Vault extends Events {
   }
 
   readonly adapter = getBrowserHost() ? new BrowserAdapter(this) : new FileSystemAdapter(this);
-  readonly configDir = ".obsidian";
+  readonly resources = new VaultResources(() => ({ root: this.rootPath, owner: this.root, readOnly: this.readOnly }));
+  private configDirectory = ".obsidian";
+  get configDir(): string { return this.configDirectory; }
+  private configurationSelection: string | null = null;
+  get configurationOwner(): string | null { return this.configurationSelection; }
   rootPath: string | null = null;
   readOnly = false;
   lazy = false;
@@ -192,22 +242,100 @@ export class Vault extends Events {
   private readonly files = new Map<string, TAbstractFile>();
   private readonly notifications = new Map<string, { kind: "create" | "modify"; version?: string; mtime: number; size: number }>();
   private readonly createdFolders = new WeakSet<TFolder>();
-  private readonly processing = new WeakMap<TFile, Promise<string>>();
+  private readonly processing = new Map<string, Promise<unknown>>();
   private root = new TFolder(this, "/");
+  private adapterOwner = {};
+  private adapterSourceEpoch = getVaultSourceEpoch();
+  getAdapterOwner(): object { const epoch=getVaultSourceEpoch();if(epoch!==this.adapterSourceEpoch){this.adapterSourceEpoch=epoch;this.adapterOwner={};}return this.adapterOwner; }
+  beginSelection(): void { this.adapterOwner={};this.resources.suspend(); }
 
-  constructor(private readonly onFilesChanged: () => Promise<void>, private readonly fileManager?: FileManagement, private readonly readConfiguration?: (key: string) => unknown, private readonly writeConfiguration?: (key: string, value: unknown) => Promise<void>) {
+  constructor(private readonly onFilesChanged: () => Promise<void>, private readonly fileManager?: FileManagement, private readonly readConfiguration?: (key: string) => unknown, private readonly writeConfiguration?: (key: string, value: unknown) => Promise<void>, private readonly adapterChanged?: (root: string, path: string) => Promise<void>) {
     super();
     this.files.set("", this.root);
   }
 
-  setSnapshot(snapshot: VaultSnapshot): void {
+  async acceptAdapterWrite(path: string, document: AdapterAcknowledgement, _created: boolean): Promise<void> {
+    if (document.root !== this.rootPath) { throw new Error("The adapter write belongs to a previous vault."); }
+    if (!path.split("/").some(segment => segment.startsWith("."))) {
+      const known = this.getFileByPath(path), prior = this.notifications.get(path);
+      await this.refresh();
+      if (document.root !== this.rootPath) { throw new Error("The selected vault changed after saving the adapter file."); }
+      const file = this.getFileByPath(path);
+      if (!file) { throw new Error("The saved adapter file is absent from the returned inventory."); }
+      this.notifyFileChanged(known ? "modify" : "create", file, document.version, prior === this.notifications.get(path));
+    }
+    await this.adapterChanged?.(document.root, path);
+  }
+
+  async adapterOperation(request: AdapterOperationRequest): Promise<void> {
+    validateAdapterOperation(request);this.assertWritable(this.adapterOperationName(request.operation),request.newPath??request.path);
+    const hiddenOnly=!adapterPathVisible(request.path)&&(!request.newPath||!adapterPathVisible(request.newPath));
+    if(!hiddenOnly&&this.fileManager?.adapterOperation)return this.fileManager.adapterOperation(request);
+    const operation=await this.prepareAdapterOperation(request),result=await operation.commit();
+    try{const changes=this.acceptAdapterNamespace(operation.review,result);await this.refreshAdapterConfiguration(operation.review);operation.current();this.publishAdapterChanges(changes,operation.review);await this.onFilesChanged();operation.current();}
+    catch(error){throw new Error("Adapter storage changed, but its inventory, configuration or event update failed. Inspect source and destination before retrying: "+request.path,{cause:error});}
+  }
+  private adapterOperationName(operation:AdapterOperation):string{return operation==="remove"||operation==="rmdir"?"delete":operation.startsWith("trash-")?"trash":operation;}
+  prepareAdapterOperation(request:AdapterOperationRequest):Promise<AdapterOperationSession>{
+    const root=this.rootPath,owner=this.getAdapterOwner();
+    if(!root)throw new Error("Open a vault before changing adapter paths.");
+    const current=():void=>{if(this.rootPath!==root||this.getAdapterOwner()!==owner)throw new Error("The selected vault changed during the adapter operation.");this.assertWritable(this.adapterOperationName(request.operation),request.newPath??request.path);};
+    return prepareAdapterOperation(root,request,current);
+  }
+  adapterSourceEntries(review:AdapterOperationReview):TAbstractFile[]{
+    const source=this.getAbstractFileByPath(review.path)??(!getBrowserHost()?this.getAbstractFileByPathInsensitive(review.path):null),path=source?.path??review.path;
+    return this.getAllLoadedFiles().filter(entry=>entry.path!=="/"&&adapterPathContains(path,entry.path));
+  }
+  acceptAdapterNamespace(review:AdapterOperationReview,result:AdapterOperationResult):AdapterNamespaceChanges{
+    const previous=this.getAllLoadedFiles(),before=new Set(previous),moves:{file:TAbstractFile;oldPath:string;newPath:string}[]=[];
+    const targetPath=(path:string,folder:boolean):string=>{
+      const candidates=folder?result.snapshot.folders??[]:result.snapshot.files.map(entry=>entry.path);
+      if(candidates.includes(path))return path;
+      const aliases=candidates.filter(candidate=>candidate.toLowerCase()===path.toLowerCase());
+      if(aliases.length!==1)throw new Error("The acknowledged adapter target is missing or ambiguous in its inventory: "+path);
+      return aliases[0];
+    };
+    if(review.operation==="rename"&&review.newPath&&review.newPath!==review.path){
+      const entries=this.adapterSourceEntries(review),source=entries.find(entry=>entry.path.toLowerCase()===review.path.toLowerCase())?.path??review.path;
+      for(const entry of entries){const target=review.newPath+entry.path.slice(source.length);if(adapterPathVisible(target))moves.push({file:entry,oldPath:entry.path,newPath:targetPath(target,entry instanceof TFolder)});}
+      for(const move of moves)this.files.delete(move.oldPath);
+      for(const move of moves){move.file.path=move.newPath;move.file.name=move.file.path.split("/").at(-1)!;this.files.set(move.file.path,move.file);const notice=this.notifications.get(move.oldPath);if(notice){this.notifications.delete(move.oldPath);this.notifications.set(move.file.path,notice);}}
+    }
+    this.setSnapshot(result.snapshot);const current=this.getAllLoadedFiles(),after=new Set(current);
+    return {renamed:moves.filter(move=>after.has(move.file)),removed:previous.filter(entry=>!after.has(entry)).sort((a,b)=>b.path.length-a.path.length),created:current.filter(entry=>!before.has(entry)).sort((a,b)=>a.path.length-b.path.length)};
+  }
+  async refreshAdapterConfiguration(review:AdapterOperationReview):Promise<void>{
+    const paths=new Set<string>();
+    if(review.operation!=="copy")paths.add(review.path);if(review.newPath)paths.add(review.newPath);
+    for(const file of review.files){if(review.operation!=="copy")paths.add(file.path);if(review.newPath)paths.add(review.newPath+file.path.slice(review.path.length));}
+    const errors:unknown[]=[];for(const path of paths){try{await this.adapterChanged?.(review.root,path);}catch(error){errors.push(error)}}
+    if(errors.length)throw new AggregateError(errors,"Adapter storage changed, but affected configuration could not be refreshed.");
+  }
+  publishAdapterChanges(changes:AdapterNamespaceChanges,review:AdapterOperationReview):void{
+    for(const entry of changes.removed)this.trigger("delete",entry);
+    for(const move of changes.renamed)this.trigger("rename",move.file,move.oldPath);
+    for(const entry of changes.created){if(entry instanceof TFolder)this.notifyFolderCreated(entry);else if(entry instanceof TFile){const original=review.files.find(file=>review.newPath+file.path.slice(review.path.length)===entry.path);this.notifyFileChanged("create",entry,original?.version);}}
+  }
+  async notifyAdapterInventory():Promise<void>{await this.onFilesChanged();}
+
+  setSnapshot(snapshot: VaultSnapshot, options: { select?: boolean } = {}): void {
+    const configDir = configurationDirectoryName(snapshot.configDir ?? ".obsidian");
+    if (snapshot.configurationOwner === null ? snapshot.root !== null : snapshot.configurationOwner !== undefined && (typeof snapshot.configurationOwner !== "string" || !snapshot.configurationOwner)) { throw new Error("The vault returned an invalid configuration selection."); }
+    const configurationOwner = snapshot.configurationOwner ?? null;
+    if (!options.select && this.rootPath !== null && this.rootPath === snapshot.root && (configDir !== this.configDir || configurationOwner !== this.configurationOwner)) {
+      throw new Error("This vault's configuration selection changed. Reload the vault before adopting its new inventory.");
+    }
     const previous = this.files;
     const entries = new Map<string, TAbstractFile>();
-    const sameVault = this.rootPath === snapshot.root;
+    const sameVault = this.rootPath === snapshot.root && this.configDir === configDir && this.configurationOwner === configurationOwner;
     if (!sameVault) {
       this.notifications.clear();
+      this.adapterOwner={};
     }
     this.rootPath = snapshot.root;
+    this.configDirectory = configDir;
+    this.configurationSelection = configurationOwner;
+    configureVaultConfiguration(snapshot.root, configurationOwner ?? undefined);
     this.readOnly = snapshot.readOnly === true;
     this.lazy = snapshot.lazy === true;
     this.indexComplete = snapshot.indexComplete === true;
@@ -258,6 +386,10 @@ export class Vault extends Events {
   }
 
   getName(): string { return this.name; }
+  getResourcePath(file: TFile): string {
+    if (!(file instanceof TFile) || file.vault !== this || this.getFileByPath(file.path) !== file) { throw new Error("The resource file no longer belongs to this vault."); }
+    return this.adapter.getResourcePath(file.path);
+  }
   getConfig(key: string): unknown {
     if (typeof key !== "string") { throw new Error("A configuration key must be text."); }
     if (!this.rootPath || !this.readConfiguration) { throw new Error("Open a vault with application configuration before reading its settings."); }
@@ -288,7 +420,7 @@ export class Vault extends Events {
     return matches[0] ?? null;
   }
 
-  getAvailablePath(prefix: string, extension: string): string {
+  getAvailablePath(prefix: string, extension = ""): string {
     const base = prefix.replaceAll("\\", "/");
     if (!base || base.split("/").some(part => !part || part === "." || part === "..") || /[<>:"|?*\u0000-\u001f]/.test(base) || /[\\/:<>".|?*\u0000-\u001f]/.test(extension)) {
       throw new Error("Choose a valid vault-relative file prefix and extension.");
@@ -297,6 +429,56 @@ export class Vault extends Events {
     let candidate = base + suffix;
     for (let index = 1; this.getAbstractFileByPathInsensitive(candidate); index++) { candidate = `${base} ${index}${suffix}`; }
     return candidate;
+  }
+
+  /** Copy stored bytes without saving or replacing any live source editor. */
+  async copy<T extends TAbstractFile>(file: T, newPath: string, acknowledged?: (copied: T) => void,
+    review?: { version?: string; manifest?: readonly FolderManifestEntry[]; folders?: readonly string[] }): Promise<T> {
+    this.assertWritable("copy", newPath);
+    const root = this.rootPath, adapter = this.adapter, vaultRoot = this.getRoot(), path = file?.path;
+    if (!root || !(file instanceof TFile || file instanceof TFolder) || file instanceof TFolder && file.isRoot()
+      || file.vault !== this || this.getAbstractFileByPath(path) !== file) { throw new Error("Copy a current non-root file or folder in the selected vault."); }
+    if (typeof newPath !== "string" || !newPath || /^[\\/]|^[A-Za-z]:/.test(newPath)) { throw new Error("Choose a relative vault path for the copy."); }
+    const destination = newPath.replaceAll("\\", "/"), folder = file instanceof TFolder;
+    const prior = new Map(this.notifications);
+    const result = await requestJson<{ snapshot: VaultSnapshot; sourcePath: string; path: string; folder: boolean; files: string[]; folders: string[] }>("/api/files/copy", "POST", {
+      root, path, newPath: destination, kind: folder ? "folder" : "file", version: review?.version, manifest: review?.manifest, folders: review?.folders,
+    });
+    const current = (): boolean => this.rootPath === root && !this.readOnly && this.adapter === adapter && this.getRoot() === vaultRoot && file.path === path && this.getAbstractFileByPath(path) === file;
+    try {
+      if (!current()
+        || result.snapshot.root !== root || result.sourcePath !== path || result.path !== destination || result.folder !== folder
+        || !Array.isArray(result.files) || !Array.isArray(result.folders)
+        || result.files.some(entry => typeof entry !== "string" || (folder ? !entry.startsWith(destination + "/") : entry !== destination))
+        || result.folders.some(entry => typeof entry !== "string" || !folder || entry !== destination && !entry.startsWith(destination + "/"))
+        || !folder && result.files.length !== 1 || folder && !result.folders.includes(destination)) { throw new Error("The original vault/source or returned inventory changed."); }
+      this.setSnapshot(result.snapshot);
+      const copied = this.getAbstractFileByPath(destination);
+      const requireCurrent = (): void => {
+        if (!current() || !copied || this.getAbstractFileByPath(destination) !== copied) { throw new Error("The original copy owner changed during its workspace update."); }
+      };
+      requireCurrent();
+      if (folder ? !(copied instanceof TFolder) : !(copied instanceof TFile)) { throw new Error("The returned copy has a different entry kind."); }
+      acknowledged?.(copied as T);
+      const folders = [...result.folders].sort((a, b) => a.split("/").length - b.split("/").length).map(path => this.getFolderByPath(path));
+      const files = result.files.map(path => this.getFileByPath(path));
+      for (const created of folders) {
+        requireCurrent();
+        if (!created || this.getFolderByPath(created.path) !== created) { throw new Error("A copied folder changed before its create event."); }
+        this.notifyFolderCreated(created);
+      }
+      for (const created of files) {
+        requireCurrent();
+        if (!created || this.getFileByPath(created.path) !== created) { throw new Error("A copied file changed before its create event."); }
+        this.notifyFileChanged("create", created, undefined, this.notifications.get(created.path) === prior.get(created.path));
+      }
+      requireCurrent();
+      await this.onFilesChanged();
+      requireCurrent();
+      return copied as T;
+    } catch (error) {
+      throw new Error(`The copy was created at '${destination}', but its workspace update failed. No automatic removal was attempted; refresh the original vault to check the copy.`, { cause: error });
+    }
   }
 
   async rename(file: TAbstractFile, path: string): Promise<void> {
@@ -338,12 +520,12 @@ export class Vault extends Events {
     return manifest;
   }
 
-  async moveFolder(folder: TFolder, path: string, manifest: readonly FolderManifestEntry[], edits: readonly VaultFileEdit[]): Promise<RenameVaultFolderResult> {
+  async moveFolder(folder: TFolder, path: string, manifest: readonly FolderManifestEntry[], edits: readonly VaultFileEdit[], folders?: readonly string[]): Promise<RenameVaultFolderResult> {
     this.assertWritable("rename", folder.path);
     const root = this.rootPath;
     const oldPath = folder.path;
     if (!root || folder.vault !== this || folder.isRoot() || this.files.get(oldPath) !== folder) { throw new Error("The folder is not in the selected vault or is the vault root."); }
-    const result = await requestJson<RenameVaultFolderResult>("/api/files/folders/rename", "POST", { root, path: oldPath, newPath: path, manifest, edits });
+    const result = await requestJson<RenameVaultFolderResult>("/api/files/folders/rename", "POST", { root, path: oldPath, newPath: path, manifest, edits, folders });
     if (this.rootPath !== root || result.snapshot.root !== root) { throw new Error("The folder moved in the previous vault, but the selected vault changed before its workspace could update."); }
     const target = result.snapshot.folders?.find(entry => entry.toLowerCase() === result.newPath.toLowerCase());
     if (result.oldPath !== oldPath || result.newPath.toLowerCase() !== path.toLowerCase() || !target || result.snapshot.folders?.some(entry => entry === oldPath && oldPath.toLowerCase() !== path.toLowerCase())) {
@@ -372,24 +554,35 @@ export class Vault extends Events {
     };
   }
 
-  async deleteFolder(folder: TFolder, manifest: readonly FolderManifestEntry[]): Promise<DeleteVaultFolderResult> {
+  async trashFolder(folder: TFolder, manifest: readonly FolderManifestEntry[], folders: readonly string[]): Promise<TrashVaultFolderResult> {
+    this.assertWritable("trash", folder.path);
+    const root = this.rootPath,path = folder.path;
+    if (!root || folder.vault !== this || folder.isRoot() || this.files.get(path) !== folder) { throw new Error("The folder is not in the selected vault or is the vault root; the root cannot be moved to trash."); }
+    const result = await requestJson<TrashVaultFolderResult>("/api/files/folders/trash", "POST", {root,path,manifest,folders});
+    if (this.rootPath !== root || result.snapshot.root !== root) { throw new Error("The folder moved to trash in the previous vault, but the selected vault changed before its workspace could update."); }
+    if (result.path !== path || !result.trashPath?.startsWith(".trash/") || result.snapshot.folders?.some(entry=>entry===path||entry.startsWith(path+"/"))
+      || result.snapshot.files.some(entry=>entry.path.startsWith(path+"/"))) { throw new Error("The host did not confirm the trashed folder's absence and stored trash path. Inspect both locations before retrying."); }
+    this.setSnapshot(result.snapshot);return result;
+  }
+
+  async deleteFolder(folder: TFolder, manifest: readonly FolderManifestEntry[], folders?: readonly string[]): Promise<DeleteVaultFolderResult> {
     this.assertWritable("delete", folder.path);
     const root = this.rootPath;
     const path = folder.path;
     if (!root || folder.vault !== this || folder.isRoot() || this.files.get(path) !== folder) { throw new Error("The folder is not in the selected vault or is the vault root; the root cannot be deleted."); }
-    const result = await requestJson<DeleteVaultFolderResult>("/api/files/folders/delete", "POST", { root, path, manifest });
+    const result = await requestJson<DeleteVaultFolderResult>("/api/files/folders/delete", "POST", { root, path, manifest, folders });
     if (this.rootPath !== root || result.snapshot.root !== root) { throw new Error("The folder was permanently deleted in the previous vault, but the selected vault changed before its workspace could update."); }
     if (result.path !== path || result.snapshot.folders?.includes(path) || result.snapshot.files.some(entry => entry.path.startsWith(path + "/"))) { throw new Error("The host did not confirm the permanently deleted folder's absence."); }
     this.setSnapshot(result.snapshot);
     return result;
   }
 
-  async systemTrashFolder(folder: TFolder, manifest: readonly FolderManifestEntry[]): Promise<SystemTrashVaultFolderResult> {
+  async systemTrashFolder(folder: TFolder, manifest: readonly FolderManifestEntry[], folders?: readonly string[]): Promise<SystemTrashVaultFolderResult> {
     this.assertWritable("system-trash", folder.path);
     const root = this.rootPath;
     const path = folder.path;
     if (!root || folder.vault !== this || folder.isRoot() || this.files.get(path) !== folder) { throw new Error("The folder is not in the selected vault or is the vault root; the root cannot be moved to the Recycle Bin."); }
-    const result = await requestJson<SystemTrashVaultFolderResult>("/api/files/folders/system-trash", "POST", { root, path, manifest });
+    const result = await requestJson<SystemTrashVaultFolderResult>("/api/files/folders/system-trash", "POST", { root, path, manifest, folders });
     if (this.rootPath !== root || result.snapshot.root !== root) { throw new Error("The folder moved to the system Recycle Bin in the previous vault, but the selected vault changed before its workspace could update."); }
     if (result.path !== path || result.snapshot.folders?.includes(path) || result.snapshot.files.some(entry => entry.path.startsWith(path + "/"))) { throw new Error("The host did not confirm the system-trashed folder's absence."); }
     this.setSnapshot(result.snapshot);
@@ -403,11 +596,71 @@ export class Vault extends Events {
   }
 
   async getFileInfo(file: TFile): Promise<VaultFileInfo> {
-    const root = this.rootPath;
+    const root = this.rootPath,owner=this.getAdapterOwner();
     if (!root || file.vault !== this || this.files.get(file.path) !== file) { throw new Error("The file is not in the selected vault."); }
     const result = await requestJson<VaultFileInfo>(`/api/files/info?root=${encodeURIComponent(root)}&path=${encodeURIComponent(file.path)}`);
-    if (this.rootPath !== root || result.root !== root || this.files.get(file.path) !== file) { throw new Error("The selected vault or file changed while reading its version."); }
+    if (this.rootPath !== root || owner!==this.getAdapterOwner() || result.root !== root || this.files.get(file.path) !== file) { throw new Error("The selected vault or file changed while reading its version."); }
     return result;
+  }
+
+  async listTrashItems(): Promise<VaultTrashItemListing> {
+    this.assertWritable("browse-local-trash-items"); const root = this.rootPath;
+    if (!root) throw new Error("Open a local vault before browsing its trash.");
+    const result = await requestJson<VaultTrashItemListing>("/api/files/trash/items/list?" + new URLSearchParams({ root }));
+    if (this.rootPath !== root) throw new Error("The selected vault changed while listing trash.");
+    assertTrashItemListing(result, root); return result;
+  }
+  async inspectTrashItem(entry: VaultTrashItem): Promise<VaultTrashItemInspection> {
+    this.assertWritable("inspect-local-trash-item", entry?.path); assertTrashItem(entry); const root = this.rootPath;
+    if (!root) throw new Error("Open a local vault before inspecting trash.");
+    const result = await requestJson<VaultTrashItemInspection>("/api/files/trash/items/inspect?" + new URLSearchParams({ root, path: entry.path, token: entry.token }));
+    this.assertWritable("inspect-local-trash-item", entry.path);
+    if (this.rootPath !== root) throw new Error("The selected vault changed while inspecting trash.");
+    assertTrashItemInspection(result, root, entry); return result;
+  }
+  async readTrashItemCopy(inspection: VaultTrashItemInspection): Promise<Uint8Array<ArrayBuffer>> {
+    this.assertWritable("download-trash-item-copy", inspection?.entry?.path); const root = this.rootPath;
+    if (!root) throw new Error("Open a local vault before downloading trash.");
+    assertTrashItemInspection(inspection, root, inspection.entry);
+    if (inspection.entry.kind !== "file" || inspection.entry.size! > TRASH_ITEM_LIMITS.copyBytes) throw new Error("Download copy supports individual files up to 16 MiB; every original remains in trash.");
+    const result = await requestJson<VaultTrashItemCopy>("/api/files/trash/items/copy?" + new URLSearchParams({ root, path: inspection.entry.path, token: inspection.entry.token, version: inspection.version }));
+    this.assertWritable("download-trash-item-copy", inspection.entry.path);
+    if (this.rootPath !== root || result.root !== root || result.entry?.path !== inspection.entry.path || result.entry?.token !== inspection.entry.token || result.entry?.kind !== "file" || result.entry?.size !== inspection.entry.size || result.version !== inspection.version) throw new Error("The checked copy belongs to a different file or vault.");
+    const bytes = decodeBinary(result.base64), version = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map(n => n.toString(16).padStart(2, "0")).join("");
+    this.assertWritable("download-trash-item-copy", inspection.entry.path);
+    if (this.rootPath !== root || version !== inspection.version || bytes.length !== inspection.entry.size) throw new Error("The exact copied bytes could not be verified; no download was issued.");
+    return bytes;
+  }
+  async reviewTrashItems(entries: readonly VaultTrashItem[], folder: TFolder): Promise<VaultTrashItemsReview> {
+    this.assertWritable("review-trash-items");
+    if (!this.supportsTrashRestore) throw new TrashRestoreUnavailableError();
+    const root = this.rootPath;
+    if (!root || folder.vault !== this || this.getFolderByPath(folder.path) !== folder || !entries.length || entries.length > TRASH_ITEM_LIMITS.selection || new Set(entries.map(e => e.path.toLowerCase())).size !== entries.length) throw new Error("Select 1–20 current trash roots and an existing destination folder.");
+    entries.forEach(assertTrashItem);
+    const result = await requestJson<VaultTrashItemsReview>("/api/files/trash/items/review", "POST", { root, folder: folder.path, entries: entries.map(entry => ({ path: entry.path, token: entry.token })) });
+    if (this.rootPath !== root || result.root !== root || result.folder !== folder.path || typeof result.token !== "string" || !result.token || !Array.isArray(result.items) || result.items.length !== entries.length) throw new Error("The trash review belongs to a different selection or vault.");
+    for (const [index, item] of result.items.entries()) {
+      const entry = entries[index], target = (folder.isRoot() ? "" : folder.path + "/") + entry.name;
+      if (item.trashPath !== entry.path || item.newPath !== target || item.kind !== entry.kind) throw new Error("The reviewed destination changed. Review all items again.");
+      assertTrashItemInspection({ root, entry, version: item.version, files: item.files, folders: item.folders, content: null, hasBom: false }, root, entry);
+    }
+    return result;
+  }
+  async restoreTrashItem(review: VaultTrashItemsReview, item: VaultTrashItemReviewItem, acknowledged?: (file: TAbstractFile) => void): Promise<VaultTrashItemRestoreResult> {
+    this.assertWritable("restore-trash-item", item?.newPath);
+    if (!this.supportsTrashRestore) throw new TrashRestoreUnavailableError();
+    const root = this.rootPath;
+    if (!root || review.root !== root || !review.items.some(i => i === item || i.trashPath === item.trashPath && i.newPath === item.newPath && i.kind === item.kind && i.version === item.version && JSON.stringify(i.files) === JSON.stringify(item.files) && JSON.stringify(i.folders) === JSON.stringify(item.folders))) throw new Error("The restore review no longer belongs to this item or vault.");
+    const result = await requestJson<VaultTrashItemRestoreResult>("/api/files/trash/items/restore", "POST", { root, token: review.token, path: item.trashPath });
+    if (this.rootPath !== root) throw new Error("The item was restored in the previous vault. Inspect both locations before retrying.");
+    assertTrashRestoreResult(result, root, item); this.setSnapshot(result.snapshot);
+    const restored = this.getAbstractFileByPath(item.newPath); if (!restored) throw new Error("The acknowledged restored item is missing from the current inventory. Inspect both locations.");
+    acknowledged?.(restored);
+    for (const path of (restored instanceof TFolder ? [item.newPath, ...result.folders] : []).sort((a,b) => a.split("/").length - b.split("/").length)) {
+      const folder = this.getFolderByPath(path); if (!folder) throw new Error("An acknowledged restored folder is missing from the inventory."); this.notifyFolderCreated(folder);
+    }
+    for (const entry of result.files) { const file = this.getFileByPath(entry.path); if (!file) throw new Error("An acknowledged restored file is missing from the inventory."); this.notifyFileChanged("create", file, entry.version, true); }
+    await this.onFilesChanged(); return result;
   }
 
   async listTrash(): Promise<VaultTrashListing> {
@@ -482,8 +735,10 @@ export class Vault extends Events {
     this.assertWritable("trash", file.path);
     const root = this.rootPath;
     if (!root || file.vault !== this || this.files.get(file.path) !== file) { throw new Error("The file is not in the selected vault."); }
-    const result = await requestJson<TrashVaultFileResult>("/api/files/trash", "POST", { root, path: file.path, version, edits });
+    const path = file.path;
+    const result = await requestJson<TrashVaultFileResult>("/api/files/trash", "POST", { root, path, version, edits });
     if (this.rootPath !== root || result.snapshot.root !== root) { throw new Error("The file moved to trash in the previous vault, but the selected vault changed before its workspace could update."); }
+    if (result.path !== path || !result.trashPath?.startsWith(".trash/") || result.snapshot.files.some(entry=>entry.path.toLowerCase()===path.toLowerCase())) { throw new Error("The host did not confirm the trashed file's absence and stored trash path. Inspect both locations before retrying."); }
     this.setSnapshot(result.snapshot);
     return result;
   }
@@ -547,12 +802,12 @@ export class Vault extends Events {
   }
 
   async readDocument(path: string): Promise<VaultDocument> {
-    const root = this.rootPath;
+    const root = this.rootPath,owner=this.getAdapterOwner();
     if (!root) {
       throw new Error("Open a vault before reading its files.");
     }
     const result = await requestJson<VaultDocument>(`/api/file?path=${encodeURIComponent(path)}&root=${encodeURIComponent(root)}`);
-    if (this.rootPath !== root) {
+    if (this.rootPath !== root || owner!==this.getAdapterOwner()) {
       throw new Error("The selected vault changed while reading this file.");
     }
     const file = this.files.get(result.file.path);
@@ -565,22 +820,38 @@ export class Vault extends Events {
   async read(file: TFile): Promise<string> { return (await this.readDocument(file.path)).content; }
   async cachedRead(file: TFile): Promise<string> { return this.read(file); }
 
-  process(file: TFile, change: (content: string) => string, options?: { ctime?: number; mtime?: number }): Promise<string> {
+  /** Shared path queue keeps adapter operations ordered across TFile discovery. */
+  enqueueFileOperation<T>(path: string, run: () => Promise<T>): Promise<T> {
+    const key = (this.rootPath ?? "") + "\0" + normalizePath(path).toLowerCase();
+    const operation = (this.processing.get(key) ?? Promise.resolve()).then(run, run);
+    this.processing.set(key, operation);
+    const remove = (): void => { if (this.processing.get(key) === operation) { this.processing.delete(key); } };
+    operation.then(remove, remove); return operation;
+  }
+
+  private queueFile<T>(file: TFile, action: (requireCurrent: () => void) => Promise<T>): Promise<T> {
+    if (!(file instanceof TFile) || file.vault !== this || this.getFileByPath(file.path) !== file) {
+      return Promise.reject(new Error("The file is not in the selected vault."));
+    }
+    const root = this.rootPath, path = file.path,owner=this.getAdapterOwner();
+    const requireCurrent = (): void => {
+      this.assertWritable("process", path);
+      if (!root || root !== this.rootPath || owner!==this.getAdapterOwner() || file.path !== path || this.getFileByPath(path) !== file) {
+        throw new Error("The file or selected vault changed before its contents could be processed.");
+      }
+    };
+    const run = (): Promise<T> => { requireCurrent(); return action(requireCurrent); };
+    return this.enqueueFileOperation(path, run);
+  }
+
+  process(file: TFile, change: (content: string) => string, options?: DataWriteOptions): Promise<string> {
     try { this.assertWritable("process", file?.path); } catch (error) { return Promise.reject(error); }
     if (!(file instanceof TFile) || file.vault !== this || this.getFileByPath(file.path) !== file || typeof change !== "function") {
       return Promise.reject(new Error("Vault.process requires a current file and a synchronous text callback."));
     }
-    if (options !== undefined && (!options || typeof options !== "object" || Array.isArray(options) || Object.keys(options).length)) {
-      return Promise.reject(new Error("Custom write options are not supported for Vault.process yet."));
-    }
-    const root = this.rootPath;
+    try { options = captureWriteOptions(options, !getBrowserHost()); } catch (error) { return Promise.reject(error); }
     const path = file.path;
-    const requireCurrent = (): void => {
-      if (!root || root !== this.rootPath || file.path !== path || this.getFileByPath(path) !== file) {
-        throw new Error("The file or selected vault changed before its text could be processed.");
-      }
-    };
-    const run = async (): Promise<string> => {
+    return this.queueFile(file, async requireCurrent => {
       requireCurrent();
       this.assertWritable("process", path);
       const document = await this.readDocument(path);
@@ -594,39 +865,59 @@ export class Vault extends Events {
         throw new Error("A Vault.process callback must return text synchronously.");
       }
       requireCurrent();
-      if (updated === document.content) { return updated; }
-      return (await this.writeDocument(path, updated, document.version, false)).content;
-    };
-    const operation = (this.processing.get(file) ?? Promise.resolve()).then(run, run);
-    this.processing.set(file, operation);
-    const remove = (): void => { if (this.processing.get(file) === operation) { this.processing.delete(file); } };
-    operation.then(remove, remove);
-    return operation;
+      if (updated === document.content && !options) { return updated; }
+      return (await this.writeDocument(path, updated, document.version, false, undefined, options)).content;
+    });
+  }
+
+  async append(file: TFile, data: string, options?: DataWriteOptions): Promise<void> {
+    if (typeof data !== "string") { throw new Error("Vault.append requires text."); }
+    await this.process(file, content => content + data, options);
+  }
+
+  async appendBinary(file: TFile, data: ArrayBuffer, options?: DataWriteOptions): Promise<void> {
+    this.assertWritable("append-binary", file?.path);
+    options = captureWriteOptions(options, !getBrowserHost());
+    if (!(data instanceof ArrayBuffer) || data.byteLength > MAX_BINARY_BYTES) { throw new Error("Binary files must be ArrayBuffers up to 16 MiB."); }
+    const addition = new Uint8Array(data.slice(0));
+    await this.queueFile(file, async requireCurrent => {
+      if (!addition.length && !options) { return; }
+      const current = await this.readBinaryDocument(file);
+      requireCurrent();
+      const before = decodeBinary(current.base64);
+      if (before.length + addition.length > MAX_BINARY_BYTES) { throw new Error("The appended binary file exceeds 16 MiB; nothing was written."); }
+      const bytes = new Uint8Array(before.length + addition.length);
+      bytes.set(before); bytes.set(addition, before.length);
+      await this.writeBinaryDocument(file, bytes.buffer, current.version, options);
+    });
   }
 
   async refresh(): Promise<void> {
-    const root = this.rootPath;
+    const root = this.rootPath,owner=this.getAdapterOwner();
     const snapshot = this.lazy ? await requestJson<VaultSnapshot>("/api/vault/refresh", "POST", { root }) : await requestJson<VaultSnapshot>("/api/vault");
-    if (snapshot.root !== root || this.rootPath !== root) {
+    if (snapshot.root !== root || this.rootPath !== root || owner!==this.getAdapterOwner()) {
       throw new Error("The selected vault changed while refreshing its files.");
     }
     this.setSnapshot(snapshot);
     await this.onFilesChanged();
   }
 
-  async writeDocument(path: string, content: string, version: string | null, create: boolean, acknowledged?: (document: VaultDocument) => void): Promise<VaultDocument> {
+  async writeDocument(path: string, content: string, version: string | null, create: boolean, acknowledged?: (document: VaultDocument) => void, options?: DataWriteOptions): Promise<VaultDocument> {
     this.assertWritable(create ? "create" : "write", path);
-    const root = this.rootPath;
+    options = captureWriteOptions(options, !getBrowserHost());
+    if (typeof content !== "string" || /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/u.test(content)) { throw new Error("File content must be a valid Unicode string."); }
+    const root = this.rootPath,owner=this.getAdapterOwner();
     if (!root) {
       throw new Error("Open a vault before writing its files.");
     }
     const previousNotification = this.notifications.get(path);
-    const result = await requestJson<VaultDocument>("/api/file", create ? "POST" : "PUT", { root, path, content, version });
+    const result = await requestJson<VaultDocument>("/api/file", create ? "POST" : "PUT", { root, path, content, version, options });
     // The host has acknowledged the write. Inventory or plugin cleanup can
     // still fail; a reviewed creator must retain this receipt and the file.
     acknowledged?.(structuredClone(result));
+    if(owner!==this.getAdapterOwner())throw new Error("The file was saved in the previous vault selection, but its context changed before its inventory could refresh.");
     const snapshot = await requestJson<VaultSnapshot>("/api/vault");
-    if (snapshot.root !== root || this.rootPath !== root) {
+    if (snapshot.root !== root || this.rootPath !== root || owner!==this.getAdapterOwner()) {
       throw new Error("The file was saved in the previous vault, but the selected vault changed before its inventory could refresh.");
     }
     this.setSnapshot(snapshot);
@@ -639,9 +930,10 @@ export class Vault extends Events {
     return result;
   }
 
-  async create(path: string, content: string, acknowledged?: (document: VaultDocument) => void): Promise<TFile> {
-    if (acknowledged) { await this.writeDocument(path, content, null, true, acknowledged); }
-    else { await this.writeDocument(path, content, null, true); }
+  async create(path: string, content: string, optionsOrAcknowledged?: DataWriteOptions | ((document: VaultDocument) => void)): Promise<TFile> {
+    const acknowledged = typeof optionsOrAcknowledged === "function" ? optionsOrAcknowledged : undefined;
+    const options = captureWriteOptions(acknowledged ? undefined : optionsOrAcknowledged, !getBrowserHost());
+    await this.writeDocument(path, content, null, true, acknowledged, options);
     const file = this.getAbstractFileByPath(path);
     if (!(file instanceof TFile)) {
       throw new Error("The host created a file but did not return it in the vault inventory.");
@@ -649,12 +941,13 @@ export class Vault extends Events {
     return file;
   }
 
-  async createBinary(path: string, data: ArrayBuffer): Promise<TFile> {
+  async createBinary(path: string, data: ArrayBuffer, options?: DataWriteOptions): Promise<TFile> {
     this.assertWritable("create-binary", path);
+    options = captureWriteOptions(options, !getBrowserHost());
     const root = this.rootPath;
     if (!root) { throw new Error("Open a vault before writing binary files."); }
     const previousNotification = this.notifications.get(path);
-    const result = await requestJson<VaultFileInfo>("/api/binary", "POST", { root, path, base64: encodeBinary(data) });
+    const result = await requestJson<VaultFileInfo>("/api/binary", "POST", { root, path, base64: encodeBinary(data), options });
     if (root !== this.rootPath || result.root !== root) { throw new Error("The binary file was saved in the previous vault; the selected vault changed before its inventory refreshed."); }
     await this.refresh();
     const file = this.getFileByPath(result.file.path);
@@ -663,18 +956,27 @@ export class Vault extends Events {
     return file;
   }
 
-  async modifyBinary(file: TFile, data: ArrayBuffer): Promise<void> {
+  async modifyBinary(file: TFile, data: ArrayBuffer, options?: DataWriteOptions): Promise<void> {
     this.assertWritable("modify-binary", file?.path);
-    const root = this.rootPath;
-    if (!root || file.vault !== this || this.getFileByPath(file.path) !== file) { throw new Error("The binary file is no longer in the selected vault."); }
+    options = captureWriteOptions(options, !getBrowserHost());
+    // Capture caller-owned bytes before the version read yields control.
+    if (!(data instanceof ArrayBuffer) || data.byteLength > MAX_BINARY_BYTES) { throw new Error("Binary files must be ArrayBuffers up to 16 MiB."); }
+    const captured = data.slice(0);
+    if (!(file instanceof TFile) || file.vault !== this || this.getFileByPath(file.path) !== file) { throw new Error("The binary file is no longer in the selected vault."); }
     const path = file.path;
-    const current = await requestJson<{ root: string; version: string }>(`/api/binary?path=${encodeURIComponent(path)}&root=${encodeURIComponent(root)}`);
-    this.assertWritable("modify-binary", path);
-    if (this.rootPath !== root || current.root !== root) { throw new Error("The selected vault changed while reading this binary file."); }
-    if (file.path !== path || this.getFileByPath(path) !== file) { throw new Error("The binary file changed while its replacement was being prepared. No replacement was written."); }
+    const current = await this.readBinaryDocument(file);
+    if (file.path !== path) { throw new Error("The binary file changed while its replacement was being prepared. No replacement was written."); }
+    await this.writeBinaryDocument(file, captured, current.version, options);
+  }
+
+  private async writeBinaryDocument(file: TFile, data: ArrayBuffer, version: string, options?: DataWriteOptions): Promise<void> {
+    this.assertWritable("modify-binary", file?.path);
+    const root = this.rootPath,owner=this.getAdapterOwner();
+    if (!root || !(file instanceof TFile) || file.vault !== this || this.getFileByPath(file.path) !== file) { throw new Error("The binary file is no longer in the selected vault."); }
+    const path = file.path;
     const previousNotification = this.notifications.get(path);
-    const result = await requestJson<VaultFileInfo>("/api/binary", "PUT", { root, path, base64: encodeBinary(data), version: current.version });
-    if (root !== this.rootPath || result.root !== root) { throw new Error("The binary file was saved in the previous vault; the selected vault changed before its inventory refreshed."); }
+    const result = await requestJson<VaultFileInfo>("/api/binary", "PUT", { root, path, base64: encodeBinary(data), version, options });
+    if (root !== this.rootPath || owner!==this.getAdapterOwner() || result.root !== root) { throw new Error("The binary file was saved in the previous vault; the selected vault changed before its inventory refreshed."); }
     await this.refresh();
     const saved = this.getFileByPath(result.file.path);
     if (!saved) { throw new Error("The saved binary file is missing from its vault inventory."); }
@@ -682,11 +984,17 @@ export class Vault extends Events {
   }
 
   async readBinary(file: TFile): Promise<ArrayBuffer> {
-    const root = this.rootPath;
-    if (!root || file.vault !== this || this.getFileByPath(file.path) !== file) { throw new Error("The binary file is no longer in the selected vault."); }
-    const result = await requestJson<{ root: string; base64: string }>(`/api/binary?path=${encodeURIComponent(file.path)}&root=${encodeURIComponent(root)}`);
-    if (this.rootPath !== root || result.root !== root) { throw new Error("The selected vault changed while reading this binary file."); }
-    return decodeBinary(result.base64).buffer;
+    return decodeBinary((await this.readBinaryDocument(file)).base64).buffer;
+  }
+
+  private async readBinaryDocument(file: TFile): Promise<{ root: string; base64: string; version: string }> {
+    const root = this.rootPath,owner=this.getAdapterOwner();
+    if (!root || !(file instanceof TFile) || file.vault !== this || this.getFileByPath(file.path) !== file) { throw new Error("The binary file is no longer in the selected vault."); }
+    const path = file.path;
+    const result = await requestJson<{ root: string; base64: string; version: string }>(`/api/binary?path=${encodeURIComponent(path)}&root=${encodeURIComponent(root)}`);
+    if (this.rootPath !== root || owner!==this.getAdapterOwner() || result.root !== root) { throw new Error("The selected vault changed while reading this binary file."); }
+    if (file.path !== path || this.getFileByPath(path) !== file) { throw new Error("The binary file changed while its replacement was being prepared. No replacement was written."); }
+    return result;
   }
 
   async editDocuments(edits: readonly VaultFileEdit[], accept: (documents: readonly VaultDocument[]) => void): Promise<VaultDocument[]> {
@@ -707,9 +1015,14 @@ export class Vault extends Events {
     return result.documents;
   }
 
-  async modify(file: TFile, content: string): Promise<void> {
+  async modify(file: TFile, content: string, options?: DataWriteOptions): Promise<void> {
     this.assertWritable("modify", file?.path);
-    const current = await this.readDocument(file.path);
-    await this.writeDocument(file.path, content, current.version, false);
+    options = captureWriteOptions(options, !getBrowserHost());
+    if (!(file instanceof TFile)) { throw new Error("The file is not in the selected vault."); }
+    const root = this.rootPath, path = file.path,owner=this.getAdapterOwner();
+    if (!root || file.vault !== this || this.getFileByPath(path) !== file) { throw new Error("The file is not in the selected vault."); }
+    const current = await this.readDocument(path);
+    if (root !== this.rootPath || owner!==this.getAdapterOwner() || file.path !== path || this.getFileByPath(path) !== file) { throw new Error("The file or selected vault changed before saving. Nothing was written."); }
+    await this.writeDocument(path, content, current.version, false, undefined, options);
   }
 }

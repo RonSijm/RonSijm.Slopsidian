@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "status": "passed-deterministic-own-posttask-scheduler-fixture",
+  "sources": {
+    "v4": "af60e5ff9b983998dd15841c6c517c94fc77ef34da1caf9126ef9b5d50ffa51f",
+    "v5": "d8267e12d65b6d7581f09211f09208163ce339bc426e0951c95ef98764c71758"
+  },
+  "cases": [
+    {
+      "version": "v4",
+      "mode": "original-race-red",
+      "status": "passed",
+      "expectedComplete": false,
+      "posttasks": 0,
+      "remainingEventIds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "barriers": null,
+      "record": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v4-original-race-red.json",
+      "recordSha256": "307b265480f6c0d022cbb9d74ae66c2b4536b0d73f5ef5a30394701e9c613059"
+    },
+    {
+      "version": "v5",
+      "mode": "fifo-completes-green",
+      "status": "passed",
+      "expectedComplete": true,
+      "posttasks": 5,
+      "remainingEventIds": [],
+      "barriers": 1,
+      "record": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v5-fifo-completes-green.json",
+      "recordSha256": "f9bba8a078e95e6be33d5e393f0b574b5b01876309bbd2170a1b72d6d548e69b"
+    },
+    {
+      "version": "v5",
+      "mode": "no-events",
+      "status": "passed",
+      "expectedComplete": true,
+      "posttasks": 0,
+      "remainingEventIds": [],
+      "barriers": 0,
+      "record": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v5-no-events.json",
+      "recordSha256": "017c17476525f2e8dfa8ce1d11c86976c2518cf221dded45d86fa206119a1e68"
+    },
+    {
+      "version": "v5",
+      "mode": "remaining-pending-refuses",
+      "status": "passed",
+      "expectedComplete": false,
+      "posttasks": 0,
+      "remainingEventIds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "barriers": 1,
+      "record": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v5-remaining-pending-refuses.json",
+      "recordSha256": "382393017b79c49fa6fe4da1da2290ae5e54521b2737c53ceb41255db5cbaf05"
+    },
+    {
+      "version": "v5",
+      "mode": "barrier-schedule-error",
+      "status": "passed",
+      "expectedComplete": false,
+      "posttasks": 0,
+      "remainingEventIds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "barriers": 1,
+      "record": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v5-barrier-schedule-error.json",
+      "recordSha256": "d7aec594a2a9736cd1f617d0c059f79632c6431adcc546a4f5361013c182a45a"
+    },
+    {
+      "version": "v4",
+      "mode": "null-window",
+      "status": "passed",
+      "originalCalls": 1,
+      "forbiddenCalls": 0,
+      "barriers": 0,
+      "record": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v4-null-window.json",
+      "recordSha256": "c84543ef499278e30dd4e4e6ad9ddcbddd0cb868d13156e38d484135976f7b83"
+    },
+    {
+      "version": "v5",
+      "mode": "null-window",
+      "status": "passed",
+      "originalCalls": 1,
+      "forbiddenCalls": 0,
+      "barriers": 0,
+      "record": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v5-null-window.json",
+      "recordSha256": "5352a1ece7a10b44519155c7ead32041cc1d6960e28c885a00daa9890359f07c"
+    }
+  ],
+  "scope": "Exact source-extracted event listener and live finish run against deterministic scheduler/snapshot/DOM ports; scalar null-window control invokes the full exact install function. V4 red is a reproduced collector completeness failure, V5 green is own callback FIFO completion; remaining/error controls still refuse completeness. No app, real browser/Notice lifecycle, writer, OS input or runtime acceptance."
+}

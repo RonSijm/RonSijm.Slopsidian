@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-all-review-create-observation-only-no-actor",
+  "sourceFingerprint": "df29818860c3ac7605e39927785969b1549d9136b118160c2c05f3d358a3ec4f",
+  "sourceInputs": 1417,
+  "before": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v8.mjs",
+    "sha256": "43c973497b6fe0682d5ef30e19fdaaab7d609fff7c1e323f3e2d07843e820aa3",
+    "bytes": 51439
+  },
+  "after": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v9.mjs",
+    "sha256": "03e144b2f1ecbc09d8f5e31c201b51e14fb8f3417627f3bf52458b640c39c06a",
+    "bytes": 52321
+  },
+  "observer": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observe-base-ui-actions-v3.mjs",
+    "sha256": "f94b80802270e048514501db8daaf981603a58758931335a17cbb9f2dad76aef",
+    "bytes": 19446
+  },
+  "guard": {
+    "before": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\exercise-unavailable-ui-guard-v2.mjs",
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\exercise-unavailable-ui-guard-v3.mjs",
+    "beforeSha256": "67ba65389474ff61ca843906327ffd8d7e75e5bbd5884dc1869a56893863ba13",
+    "sha256": "5ca0d563fd4348c6ee7e92664bbeebc5a2ae0581c53df3f2b673859a6dccc8b5",
+    "bytes": 13456
+  },
+  "edits": [
+    {
+      "before": "import {beginRetainedAckObservation} from 'file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/observe-retained-ack-v2.mjs';",
+      "after": "import {beginBaseUiActionObservation,observeBaseUiAction} from 'file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/observe-base-ui-actions-v3.mjs';"
+    },
+    {
+      "before": "/exercise-unavailable-ui-guard-v2.mjs",
+      "after": "/exercise-unavailable-ui-guard-v3.mjs"
+    },
+    {
+      "before": "await page.click(n('review'));await page.wait('document.querySelector('+q(n('create'))+')?.checkVisibility()===true&&!__bc.modal.busy','exact review');",
+      "after": "await observeBaseUiAction({page,out,report,save,kind:'review',delivery:'cdp',label:name??'default review'},async()=>{await page.click(n('review'));await page.wait('document.querySelector('+q(n('create'))+')?.checkVisibility()===true&&!__bc.modal.busy','exact review');});"
+    },
+    {
+      "before": "const retainedAckObserver=report.phase==='Acknowledged create retained after owner closes'?await beginRetainedAckObservation({page,out,report,save}):null;let retainedAckError;try{await page.click(n('create'));await page.wait('__bc.review.receipt.completed===true','strict actual writer acknowledgement');}catch(error){retainedAckError=error;throw error}finally{await retainedAckObserver?.finish(retainedAckError)}",
+      "after": "await observeBaseUiAction({page,out,report,save,kind:'create',delivery:'cdp',label:plan.path},async()=>{await page.click(n('create'));await page.wait('__bc.review.receipt.completed===true','strict actual writer acknowledgement');});"
+    },
+    {
+      "before": "await page.click(n('create'));await page.wait('__bc.held.entered','exact destination exists held')",
+      "after": "await observeBaseUiAction({page,out,report,save,kind:'create',delivery:'cdp',label:\"held refusal\"},async()=>{await page.click(n('create'));await page.wait('__bc.held.entered','exact destination exists held');})"
+    },
+    {
+      "before": "await page.click(n('create'));await page.wait('__bc.conflict.entered','fixed destination check held')",
+      "after": "await observeBaseUiAction({page,out,report,save,kind:'create',delivery:'cdp',label:\"fixed destination collision\"},async()=>{await page.click(n('create'));await page.wait('__bc.conflict.entered','fixed destination check held');})"
+    },
+    {
+      "before": "await page.click(n('create'));await page.wait('__bc.external.entered','external-version boundary held')",
+      "after": "await observeBaseUiAction({page,out,report,save,kind:'create',delivery:'cdp',label:\"external saved Base boundary\"},async()=>{await page.click(n('create'));await page.wait('__bc.external.entered','external-version boundary held');})"
+    },
+    {
+      "before": "await page.click(n('create'));await page.wait('__bc.rootConflict.entered','root destination check held')",
+      "after": "await observeBaseUiAction({page,out,report,save,kind:'create',delivery:'cdp',label:\"fixed root collision\"},async()=>{await page.click(n('create'));await page.wait('__bc.rootConflict.entered','root destination check held');})"
+    },
+    {
+      "before": " const task=async(name,expression,errorExpected=false)=>{const key=name+'-'+seq;await page.evaluate('(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t['+q(key)+']={done:false,error:null};void Promise.resolve().then(()=>('+expression+')).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()');await page.wait('__bcTasks['+q(key)+'].done',name+' completes',180000);const result=await page.evaluate('__bcTasks['+q(key)+']');(report.operations??=[]).push({name,errorExpected,result});await save();if(errorExpected)assert.ok(result.error,name+' must refuse');else assert.equal(result.error,null,name);return result};",
+      "after": " const task=async(name,expression,errorExpected=false)=>{const actionObserver=expression==='__bc.review.create()'?await beginBaseUiActionObservation({page,out,report,save,kind:'direct-create',delivery:'method',label:name}):null;let actionError;try{const key=name+'-'+seq;await page.evaluate('(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t['+q(key)+']={done:false,error:null};void Promise.resolve().then(()=>('+expression+')).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()');await page.wait('__bcTasks['+q(key)+'].done',name+' completes',180000);const result=await page.evaluate('__bcTasks['+q(key)+']');(report.operations??=[]).push({name,errorExpected,result});await save();if(errorExpected)assert.ok(result.error,name+' must refuse');else assert.equal(result.error,null,name);return result}catch(error){actionError=error;throw error}finally{await actionObserver?.finish(actionError)}};"
+    },
+    {
+      "before": "await page.evaluate('(()=>{__bc.modal.name.value=\"Rows/Window owner refused Ω\";__bc.modal.action.click();return true})()');await page.wait('!!__bc.modal.review&&!__bc.modal.busy','popout actual Review');",
+      "after": "await observeBaseUiAction({page,out,report,save,kind:'review',delivery:'original-programmatic-popout',label:'original popout Review'},async()=>{await page.evaluate('(()=>{__bc.modal.name.value=\"Rows/Window owner refused Ω\";__bc.modal.action.click();return true})()');await page.wait('!!__bc.modal.review&&!__bc.modal.busy','popout actual Review');});"
+    }
+  ],
+  "guardEdits": {
+    "addedImport": "import {observeBaseUiAction} from './observe-base-ui-actions-v3.mjs';\n",
+    "before": "    await page.click('[data-bases-note-creation] [data-bases-note-create]');\n    await page.wait('__bcUnavailableUiFaultV7.modal.isOpen&&__bcUnavailableUiFaultV7.modal.review===__bcUnavailableUiFaultV7.held&&__bcUnavailableUiFaultV7.modal.stale&&__bcUnavailableUiFaultV7.modal.action.disabled&&!__bcUnavailableUiFaultV7.modal.busy','same actual reviewed modal visibly invalidates synthetic unavailable authority');",
+    "after": "    await observeBaseUiAction({page,out,report,save,kind:'create',delivery:'cdp',label:'labelled synthetic inactive guard'},async()=>{\n    await page.click('[data-bases-note-creation] [data-bases-note-create]');\n    await page.wait('__bcUnavailableUiFaultV7.modal.isOpen&&__bcUnavailableUiFaultV7.modal.review===__bcUnavailableUiFaultV7.held&&__bcUnavailableUiFaultV7.modal.stale&&__bcUnavailableUiFaultV7.modal.action.disabled&&!__bcUnavailableUiFaultV7.modal.busy','same actual reviewed modal visibly invalidates synthetic unavailable authority');\n    });"
+  },
+  "byteExactDriverAndGuardReversalVerified": true,
+  "fixtures": [
+    {
+      "host": "native",
+      "files": 30,
+      "exactStrings": true,
+      "manifestSha256": "b5226d6b622653fdcc16103ff0863d59a970db505a96637c57776d728e07403e"
+    },
+    {
+      "host": "opfs",
+      "files": 30,
+      "exactStrings": true,
+      "manifestSha256": "0c41297f7bc2854134e8eae3fd25514a1e58c8518b0c98e97c014fd6a0355e0a"
+    }
+  ],
+  "controlledSources": 16,
+  "files": [
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\exercise-unavailable-ui-guard-v3.mjs",
+      "bytes": 13456,
+      "sha256": "5ca0d563fd4348c6ee7e92664bbeebc5a2ae0581c53df3f2b673859a6dccc8b5"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observe-base-ui-actions-v3.mjs",
+      "bytes": 19446,
+      "sha256": "f94b80802270e048514501db8daaf981603a58758931335a17cbb9f2dad76aef"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v9.mjs",
+      "bytes": 52321,
+      "sha256": "03e144b2f1ecbc09d8f5e31c201b51e14fb8f3417627f3bf52458b640c39c06a"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\hidden-session.mjs",
+      "bytes": 9428,
+      "sha256": "d45d784da9a0a062a560727649dd591aaf1c6d43af032d7fc9ec2f616eea7959"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\desktop\\error-log.cjs",
+      "bytes": 3215,
+      "sha256": "bbe7c802cb95ada3309da7e9a6e355a8afc72b57455c906a0c0143ee995e9512"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\bases-controls-scenarios.mjs",
+      "bytes": 41299,
+      "sha256": "04d02532b41474d279a171c7666bc603306fc86d7e4daa8305de491a2f168d1b"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\core-verification-inputs.mjs",
+      "bytes": 2838,
+      "sha256": "fd8a4e699e6e4d03aec9c2a509f61eb8ba79e4c1f7cddf793bf85caebdd32997"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\error-log-audit.mjs",
+      "bytes": 5704,
+      "sha256": "fdd46bda7d47fc27e7a19a5521d46b5137fbfe673d10266c514ea9ed91eaed8f"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\fixture-recents.mjs",
+      "bytes": 20614,
+      "sha256": "90b54b451a6e8fa6b9df757438d894b3b5e9173e86f02446970986193d34b159"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\performance\\browser-fixture.mjs",
+      "bytes": 3544,
+      "sha256": "81396e666f9bdfffc3652fe56ddd61f33c6c7922caa3a68aab5edb1a14b00e0d"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\performance\\cdp.mjs",
+      "bytes": 3825,
+      "sha256": "c4c9284e7426602ab01fb81219bddeac552317f6a7532e199f8d9448d89fd26f"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\serve-web.mjs",
+      "bytes": 4209,
+      "sha256": "1c487a85839db42d04eec94b7b54f3c82626199b0729ca7296beaf81fad93220"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\web-smoke-host.cjs",
+      "bytes": 6777,
+      "sha256": "58d1f2826abef69e6abeb770fef6015dcfbc5c441e7e28fd021b92e9e970e58f"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\web-smoke-popup-policy.cjs",
+      "bytes": 1623,
+      "sha256": "f645b2f9c31d39ce2bc3afb01e06a90e042f685457d7258c4751facede85386c"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\web-smoke-quit-trace.cjs",
+      "bytes": 2091,
+      "sha256": "8f9b06d2f1eb5ede3aecd070ed6e31dbfdfee9b2405e6df3a8cdfce3c44ac2bb"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\web-smoke-quit.cjs",
+      "bytes": 5196,
+      "sha256": "c53c68e05f4d3f881e164f19087c2e38cfc231af4e02b83c8d28240c70f8b7b1"
+    }
+  ],
+  "originalGroups": 29,
+  "originalAckCreates": 15,
+  "originalRawFiles": 48,
+  "originalOwnerWitnesses": 30,
+  "original60sReviewAndACKWaitsUnchanged": true,
+  "original10sNormalExitUnchanged": true,
+  "applicationHostsLaunched": false,
+  "coverage": [
+    "All existing review(name) calls: single original CDP Review gesture + original exact-review wait, including failed containing Source Save phase.",
+    "All create(plan) calls: single original CDP Create + unchanged strict actual writer acknowledgement wait.",
+    "Existing held-create pairs in refusal helper, fixed collision, external saved Base and fixed root collision; original waits stop at their original held boundary.",
+    "Existing task helper only for exact __bc.review.create() expression: direct method refusal/replay; explicitly no gesture is fabricated.",
+    "Existing programmatic popout Review action and original wait in its captured owner document; untrusted original DOM action remains labelled.",
+    "Existing labelled negative UI fault-port Create + original invalidation wait, through a reversible import/wrapper in its helper."
+  ],
+  "effects": [
+    "Per action, install and flush add owned CDP roundtrips and persistence/serialization work; passive layout and Notice reads can perturb timing.",
+    "Finite24DOM events/96unawaitedframes,32Notice records/8noticeerrors/4bindings,6actualmouse sends with separate errors/drop/pending fields; initial/final nullable reviews and exact modal/action/runOwner/rawflags are retained.",
+    "No additional production current/getAdapterOwner guard calls, semantic polls, input, expiry pauses, stability waits, fallback gestures or writer changes.",
+    "Every observation flushes in finally before global abort; original runtime assertions/outcomes remain primary. Original native29 remains pending-two-provider eligible; originalOPFSfailure remains unknown/excluded."
+  ]
+}

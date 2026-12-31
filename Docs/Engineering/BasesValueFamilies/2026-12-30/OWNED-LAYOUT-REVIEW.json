@@ -1,0 +1,113 @@
+{
+  "scope": "All5012 original data/config seed files match exact final bytes. The one declared added workspace JSON is independently classified, not treated as an original file.",
+  "initialCheckerFailure": {
+    "log": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\parallel-roadmap-2026-12-30c\\bases-semantics\\.runtime\\bases-value-families-2026-12-30\\verify-private-c6-first.log",
+    "manifestSha256": "0ffa3f76902f00c080145032628e77ed1211ebf6fc411bebb34deb5bd733df48",
+    "reason": "The draft verifier incorrectly required the baseline preclose workspace digest to equal the postclose physical file. Its baseline raw capture has digest/length only; the precise changed fields cannot be reconstructed. This correction retains both digests, verifies the entire final owned JSON and all original bytes, and does not relabel the old raw capture."
+  },
+  "rows": [
+    {
+      "label": "before",
+      "declaredOwnedPath": ".obsidian/vault-dotnet-workspace.json",
+      "preclose": {
+        "path": ".obsidian/vault-dotnet-workspace.json",
+        "bytes": 4102,
+        "sha256": "bb30f9f25fca59aa1eae483bd50cfdc0cb06253db2139ee7a12cd90710b936de"
+      },
+      "postclose": {
+        "bytes": 4098,
+        "sha256": "ab47213eb7ea3234d101fffec2bb2fc143ceb43b7ba8913cecb3e5ad2fed2138"
+      },
+      "postcloseVersion": 1,
+      "postcloseLeaves": [
+        {
+          "id": "1c40a871-c333-4da8-ab3a-50e3c4db17d6",
+          "type": "markdown",
+          "state": {
+            "file": "Peer.md",
+            "mode": "source",
+            "source": false
+          }
+        },
+        {
+          "id": "79fb7842-5b8b-4cb4-b5d2-3a6920c32e42",
+          "type": "bases",
+          "state": {
+            "view": "Table",
+            "file": "Large.base",
+            "search": "",
+            "page": 0,
+            "groupFolds": {
+              "version": 1,
+              "contexts": []
+            }
+          }
+        }
+      ],
+      "postcloseActive": "1c40a871-c333-4da8-ab3a-50e3c4db17d6",
+      "sourceDataFilesIndependentlyRehashedAfterClose": 5012,
+      "normalClose": true
+    },
+    {
+      "label": "after",
+      "declaredOwnedPath": ".obsidian/vault-dotnet-workspace.json",
+      "preclose": {
+        "path": ".obsidian/vault-dotnet-workspace.json",
+        "bytes": 7286,
+        "sha256": "6b8ae29779bb4d352aac1faa4f8d9c407b01fb7b0f57b0a0e4998f38aac8af3b"
+      },
+      "postclose": {
+        "bytes": 7286,
+        "sha256": "6b8ae29779bb4d352aac1faa4f8d9c407b01fb7b0f57b0a0e4998f38aac8af3b"
+      },
+      "postcloseVersion": 1,
+      "postcloseLeaves": [
+        {
+          "id": "dfd0c8ef-701f-4362-ab66-c3f62200f25c",
+          "type": "markdown",
+          "state": {
+            "file": "Peer.md",
+            "mode": "source",
+            "source": false
+          }
+        },
+        {
+          "id": "af080a54-efea-4738-980b-3f4d5cab618f",
+          "type": "bases",
+          "state": {
+            "view": "Table",
+            "file": "Large.base",
+            "search": "",
+            "page": 1,
+            "groupFolds": {
+              "version": 1,
+              "contexts": []
+            }
+          }
+        },
+        {
+          "id": "86d72ae0-1dbc-4bab-bc8f-59ed0dc2bd81",
+          "type": "markdown",
+          "state": {
+            "file": "Target.md",
+            "mode": "source",
+            "source": false
+          }
+        },
+        {
+          "id": "3f513fce-337a-4dd1-8a55-a94190fec742",
+          "type": "markdown",
+          "state": {
+            "mode": "preview",
+            "file": "Embed.md",
+            "source": false
+          }
+        }
+      ],
+      "postcloseActive": "dfd0c8ef-701f-4362-ab66-c3f62200f25c",
+      "sourceDataFilesIndependentlyRehashedAfterClose": 5012,
+      "normalClose": true
+    }
+  ],
+  "opfsScope": "Raw OPFS inventories were read from actual handles after public flush/drain and before acknowledged normal close. The Node directories are seed mirrors. A postexit raw OPFS workspace capture is not claimed."
+}

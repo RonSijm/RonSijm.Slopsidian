@@ -34,8 +34,8 @@ test('CSV and TSV use exact LF records, delimiter/quote/CRLF quoting, labels and
  const text='properties:\n  value: {displayName: "Value, label"}\n'+config();
  const data=table([file('Rows/Label.md',{value:'line "one",\r\nline\ttwo 😀',number:0,flag:false})],text);
  assert.deepEqual(data.headers,['name','Value, label','number','flag']);
- const csv=api.serializeBaseExport(data,'csv');assert.equal(csv.text,'name,"Value, label",number,flag\nLabel.md,"line ""one"",\r\nline\ttwo 😀",0,false');assert.equal(csv.bytes,Buffer.byteLength(csv.text));assert.equal(csv.protectedCells,0);
- assert.equal(api.serializeBaseExport(data,'tsv').text,'name\tValue, label\tnumber\tflag\nLabel.md\t"line ""one"",\r\nline\ttwo 😀"\t0\tfalse');
+ const csv=api.serializeBaseExport(data,'csv');assert.equal(csv.text,'name,"Value, label",number,flag\nLabel,"line ""one"",\r\nline\ttwo 😀",0,false');assert.equal(csv.bytes,Buffer.byteLength(csv.text));assert.equal(csv.protectedCells,0);
+ assert.equal(api.serializeBaseExport(data,'tsv').text,'name\tValue, label\tnumber\tflag\nLabel\t"line ""one"",\r\nline\ttwo 😀"\t0\tfalse');
  assert.equal(Object.isFrozen(data.rows[0][0]),true);assert.equal(Object.isFrozen(data.rows),true);
 });
 test('empty/null/list/date/link cells use the documented display contract without summary/group/cover rows',()=>{
@@ -167,7 +167,7 @@ function ownerFixture(t){
  t.after(()=>owner.modal?.close());return{...d,owner,version,file:fileObject};
 }
 test('a real Bases export owner uses the exact existing query snapshot and excludes late worker results after search/core retirement',async t=>{
- const f=ownerFixture(t);await api.BasesView.prototype.openExport.call(f.owner);await tick();assert.equal(f.Worker.instances.length,1);assert.equal(f.Worker.instances[0].request.export,true);assert.equal(f.Worker.instances[0].request.now,1);assert.ok(find(f.owner.modal.contentEl,'basesExportPreview').value.includes('A.md,one,1,'));
+ const f=ownerFixture(t);await api.BasesView.prototype.openExport.call(f.owner);await tick();assert.equal(f.Worker.instances.length,1);assert.equal(f.Worker.instances[0].request.export,true);assert.equal(f.Worker.instances[0].request.now,1);assert.ok(find(f.owner.modal.contentEl,'basesExportPreview').value.includes('A,one,1,'));
  api.BasesView.prototype.retireExport.call(f.owner);assert.equal(f.owner.modal,null);assert.equal(f.owner.exportQuery,null);assert.equal(f.owner.exportButton.disabled,true);
 });
 test('physical source versions and held root/path/session/view/provider changes fence export before worker or output',async t=>{

@@ -1,0 +1,10 @@
+{
+  "status": "evidence-verifier-status-assertion-corrected",
+  "before": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\verify-bases-native-d3-v8.mjs",
+  "beforeSha256": "5df1cc367e2ff0320c93960d801185d79cae632a7bd4f7121c2f151219098f71",
+  "after": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\verify-bases-native-d3-v8b.mjs",
+  "afterSha256": "ca4fb5c59e77ccdaf4a6038ed0163a343597a1756e57c36edfb8c0f5b9dca44e",
+  "beforeAssertion": "assert.match(refused.status,/Creation was not attempted.[sS]*Close and review again./);",
+  "afterAssertion": "assert.equal(refused.status,'Creation was not attempted. The base or its query changed. Close and review again.');",
+  "scope": "The new evidence-only verifier had an escaping typo in its added status regex. Replace it with exact equality to the actual product fixed invalidation message. All original runtime receipt/byte/owner/window/timeout and new negative-case checks remain unchanged. Failed verifier attempt retained; no app/runtime/driver/source change."
+}

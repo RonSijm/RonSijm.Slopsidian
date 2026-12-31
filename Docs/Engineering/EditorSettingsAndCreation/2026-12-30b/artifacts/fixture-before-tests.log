@@ -1,0 +1,54 @@
+✔ spellcheck defaults on but malformed saved values are explicitly disabled (165.2591ms)
+✔ a held older native context cannot dispatch after a newer request or clear that request's ownership (0.2915ms)
+✔ spelling attributes follow editability and mutation locks without changing CRLF text, selections or Undo (1.9572ms)
+✔ refreshing the actual Editor facade retains its state history and reads the accepted vault preference (0.9966ms)
+✔ native word targeting requires the entire exact clicked Unicode word with raw CRLF offsets (1.3464ms)
+✔ Editor settings use the opened version, preserve unknown data, and reject invalid or inactive writes (1.0967ms)
+✔ a refused versioned settings write keeps its baseline and a queued write cannot follow a vault change (0.2086ms)
+✔ closed and still-connected hidden Editor controls cannot save or adopt held open/Reload responses (0.6135ms)
+✔ native language initialization preserves choices, prefers the supported locale, and has a bounded English fallback (0.3584ms)
+✔ native dictionary info is scoped to an owned local main frame and never replaces document text (1.2016ms)
+✔ native context can arrive after its request; mismatched coordinates and stale contexts are unavailable (941.5794ms)
+✔ add-to-dictionary requires the current native token and cannot survive navigation, expiry or reuse (1.0516ms)
+✔ only registered same-owner popouts obtain dictionary context (0.501ms)
+✔ native management snapshots are bounded capabilities and never expose mutation without a persistent supported host (4.035ms)
+✔ language choices persist in the owned profile file, preserve opaque fields and restore on another install (12.9763ms)
+✔ unsupported, duplicate, empty and excessive language selections refuse before touching native choices or profile bytes (0.9804ms)
+✔ external preference or dictionary changes invalidate a reviewed management capability (1.8075ms)
+✔ an external language change during an awaited dictionary read cannot be overwritten by an older language snapshot (0.6705ms)
+✔ profile publication races refuse and restore the previous native language choice without overwriting external bytes (2.232ms)
+✔ custom-word add/remove calls are tested only with the explicit in-memory session double, with exact identities and single-use snapshots (0.8086ms)
+✔ navigation, explicit release, expiry, superseded review and window closing refuse held native spelling management writes (2.9306ms)
+✔ native management rechecks token expiry after queue admission and the awaited host dictionary read (0.4673ms)
+✔ legacy context adds serialize with dictionary review, revoke management capabilities and recheck the queued context (2.1976ms)
+✔ management refuses malformed profile files and oversized/unsupported native dictionary data without partial results (7.4447ms)
+✔ renderer management snapshots validate bounded native data without coercion and keep accepted arrays immutable (0.6242ms)
+✔ renderer management discards superseded replies but refreshes busy state when the final old read drains (0.313ms)
+✔ closing renderer controls drains an accepted mutation, invalidates spelling contexts and never adopts or revives its late UI (0.2743ms)
+✔ a dispatched mutation followed by a rejected or malformed review still invalidates retained contexts and requires Reload (0.5344ms)
+✖ the actual declarative settings render and later state refresh keep browser spelling management disabled with its host boundary visible (0.5858ms)
+✔ detached language checkboxes cannot change the current language draft after the filter rebuilds controls (0.5461ms)
+✔ unsupported native controls explicitly describe unavailable management without implying an empty dictionary (0.2771ms)
+✔ two synchronous Manage actions waiting for one old dialog drain create only one replacement modal (0.9808ms)
+✔ a held old spelling dialog drain cannot tear down a rapidly reopened Editor settings page (0.3298ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 32
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1293.0633
+
+✖ failing tests:
+
+test at tests\editor-spellcheck.test.mjs:439:1
+✖ the actual declarative settings render and later state refresh keep browser spelling management disabled with its host boundary visible (0.5858ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'size')
+      at EditorSpellcheckSettings.remapQueries (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/spellcheck-tests-kdJ8HX/spellcheck.mjs:2727:23)
+      at EditorSpellcheckSettings.update (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/spellcheck-tests-kdJ8HX/spellcheck.mjs:2715:10)
+      at EditorSpellcheckSettings.showSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/spellcheck-tests-kdJ8HX/spellcheck.mjs:2803:10)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/editor-spellcheck.test.mjs:444:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

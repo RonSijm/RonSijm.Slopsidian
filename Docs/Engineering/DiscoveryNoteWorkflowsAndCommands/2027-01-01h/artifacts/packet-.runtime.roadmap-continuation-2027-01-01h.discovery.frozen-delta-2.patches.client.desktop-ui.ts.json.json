@@ -1,0 +1,103 @@
+{
+  "path": "client/desktop-ui.ts",
+  "exactForward": true,
+  "exactReverse": true,
+  "edits": [
+    {
+      "before": "type Workspace, type WorkspaceLeaf } from \"./workspace\";",
+      "after": "type Workspace, type WorkspaceLeaf, type PaneType } from \"./workspace\";"
+    },
+    {
+      "before": "import { Notice } from \"./ui\";",
+      "after": "import { Keymap, Notice } from \"./ui\";\nimport { rankSwitcherItems } from \"./quick-switcher-model\";\nimport type { NavigationMatch } from \"./navigation-fuzzy\";"
+    },
+    {
+      "before": "  action: (newTab: boolean) => Promise<void>;",
+      "after": "  switcherMatch?: NavigationMatch;\n  switcherNameOffset?: number;\n  action: (newTab: PaneType) => Promise<void>;"
+    },
+    {
+      "before": "this.createSwitcherNote(query, event.ctrlKey).catch(reportError);",
+      "after": "this.createSwitcherNote(query, Keymap.isModEvent(event)).catch(reportError);"
+    },
+    {
+      "before": "this.choose(this.selection, event.ctrlKey).catch(reportError);",
+      "after": "this.choose(this.selection, this.picker.dataset.picker === \"files\" ? Keymap.isModEvent(event) : event.ctrlKey).catch(reportError);"
+    },
+    {
+      "before": "const open = async (newTab: boolean, alias?: string): Promise<void>",
+      "after": "const open = async (newTab: PaneType, alias?: string): Promise<void>"
+    },
+    {
+      "before": "await this.app.openFile(file.path, newTab ? \"tab\" : false);",
+      "after": "await this.app.openFile(file.path, newTab === true ? \"tab\" : newTab);"
+    },
+    {
+      "before": "const id = JSON.stringify([source.path, reference.link.link, reference.link.kind]);",
+      "after": "const id = reference.link.link;"
+    },
+    {
+      "before": "    const recentOnly = this.picker.dataset.picker === \"files\" && !query;\n    const scored = this.items.filter(item => recentOnly ? item.recent !== undefined && !item.downranked : query.length > 0 || item.alias === undefined && item.bookmark === undefined)\n      .map((item, index) => ({ item, index, score: recentOnly ? item.recent ?? null : matchScore(item.alias === undefined && item.bookmark === undefined ? `${item.name} ${item.detail}` : item.name, this.input.value) }))\n      .filter((entry): entry is { item: PickerItem; index: number; score: number } => entry.score !== null);\n    scored.sort((a, b) => Number(Boolean(a.item.downranked)) - Number(Boolean(b.item.downranked)) || a.score - b.score || a.index - b.index);\n    this.visible = scored.slice(0, 100).map(entry => entry.item);\n",
+      "after": "    if (files) {\n      this.visible = rankSwitcherItems(this.items, this.input.value).map(({ item, match, nameOffset }) => ({ ...item, switcherMatch: match ?? undefined, switcherNameOffset: nameOffset }));\n    } else {\n      const recentOnly = this.picker.dataset.picker === \"files\" && !query;\n      const scored = this.items.filter(item => recentOnly ? item.recent !== undefined && !item.downranked : query.length > 0 || item.alias === undefined && item.bookmark === undefined)\n        .map((item, index) => ({ item, index, score: recentOnly ? item.recent ?? null : matchScore(item.alias === undefined && item.bookmark === undefined ? `${item.name} ${item.detail}` : item.name, this.input.value) }))\n        .filter((entry): entry is { item: PickerItem; index: number; score: number } => entry.score !== null);\n      scored.sort((a, b) => Number(Boolean(a.item.downranked)) - Number(Boolean(b.item.downranked)) || a.score - b.score || a.index - b.index);\n      this.visible = scored.slice(0, 100).map(entry => entry.item);\n    }\n"
+    },
+    {
+      "before": "const ranges = pickerMatchRanges(ordinary ? `${item.name} ${item.detail}` : item.name, query);\n      appendPickerText(name, item.name, ranges);",
+      "after": "const ranges = files ? item.switcherMatch?.matches ?? [] : pickerMatchRanges(ordinary ? `${item.name} ${item.detail}` : item.name, query);\n      appendPickerText(name, item.name, ranges, files ? item.switcherNameOffset ?? 0 : 0);"
+    },
+    {
+      "before": "if (files) { appendPickerText(detail, item.detail, ordinary ? ranges : [], item.name.length + 1); }",
+      "after": "if (files) { appendPickerText(detail, item.detail, item.path && ordinary ? ranges : []); }"
+    },
+    {
+      "before": "this.choose(index, event.ctrlKey).catch(reportError);",
+      "after": "this.choose(index, files ? Keymap.isModEvent(event) : event.ctrlKey).catch(reportError);"
+    },
+    {
+      "before": "private async createSwitcherNote(query: string, newTab: boolean,",
+      "after": "private async createSwitcherNote(query: string, newTab: PaneType,"
+    },
+    {
+      "before": "await this.app.openFile(existing?.path ?? path, newTab ? \"tab\" : false);",
+      "after": "await this.app.openFile(existing?.path ?? path, newTab === true ? \"tab\" : newTab);"
+    },
+    {
+      "before": "private async choose(index: number, newTab: boolean):",
+      "after": "private async choose(index: number, newTab: PaneType):"
+    },
+    {
+      "before": "import { countWords, parseFrontMatterAliases, parseMarkdown, type HeadingCache } from \"./markdown\";",
+      "after": "import { parseFrontMatterAliases, parseMarkdown, type CachedMetadata, type HeadingCache } from \"./markdown\";\nimport { WordCountController } from \"./word-count-controller\";"
+    },
+    {
+      "before": "  private readonly autosave: MarkdownAutosaveUI;",
+      "after": "  private readonly autosave: MarkdownAutosaveUI;\n  private wordCounter: WordCountController | null = null;"
+    },
+    {
+      "before": "this.app.core.on(\"changed\", () => { Menu.dismiss(); this.updateCoreVisibility(); this.refreshSwitcher(); });",
+      "after": "this.app.core.on(\"changed\", () => { Menu.dismiss(); this.updateCoreVisibility(); this.refreshSwitcher(); this.updateWordCount(); });\n    document.addEventListener(\"selectionchange\", () => {\n      if (this.app.workspace.getActiveViewOfType(MarkdownView)?.getMode() === \"preview\") { this.updateWordCount(); }\n    });"
+    },
+    {
+      "before": "this.app.core.register(\"word-count\", () => () => element(\"editor-statistics\").replaceChildren());",
+      "after": "this.app.core.register(\"word-count\", () => () => { this.getWordCounter().reset(); element(\"editor-statistics\").replaceChildren(); }, this.getWordCounter());"
+    },
+    {
+      "before": "  updateEditorChrome(): void {",
+      "after": "  private getWordCounter(): WordCountController { return this.wordCounter ??= new WordCountController(this.app); }\n  private updateWordCount(view = this.app.workspace.getActiveViewOfType(MarkdownView), text = view?.file ? view.editor.getValue() : \"\", cache?: CachedMetadata): void {\n    if (!view?.file || !this.app.core.isEnabled(\"word-count\")) { this.wordCounter?.reset(); element(\"editor-statistics\").textContent = \"\"; return; }\n    const document = this.app.metadataCache.getDocument(view.file.path);\n    const metadata = cache ?? (document?.text === text ? document.cache : parseMarkdown(text));\n    const selection = view.getMode() === \"source\" ? view.editor.getSelection() : \"\";\n    // The retained UI counts rendered Reading selections as the whole source note.\n    const counted = selection || text.slice(metadata.frontmatterPosition?.end.offset ?? 0);\n    const { words, characters } = this.getWordCounter().updateCount(counted, Boolean(selection), view.file.path);\n    element(\"editor-statistics\").textContent = `${words} ${words === 1 ? \"word\" : \"words\"}   ${characters} ${characters === 1 ? \"character\" : \"characters\"}`;\n  }\n\n  updateEditorChrome(): void {"
+    },
+    {
+      "before": "    const selection = view?.getMode() === \"source\" ? view.editor.getSelection() : \"\";\n    const counted = selection || text.slice(cache.frontmatterPosition?.end.offset ?? 0);\n    if (view?.file && this.app.core.isEnabled(\"word-count\")) {\n      const words = countWords(counted), characters = counted.length;\n      element(\"editor-statistics\").textContent = `${words} ${words === 1 ? \"word\" : \"words\"}   ${characters} ${characters === 1 ? \"character\" : \"characters\"}`;\n    } else { element(\"editor-statistics\").textContent = \"\"; }\n",
+      "after": "    this.updateWordCount(view, text, cache);\n"
+    },
+    {
+      "before": "      if (event.shiftKey && this.picker.dataset.picker === \"files\") {",
+      "after": "      const create = event.shiftKey && !event.altKey && (!event.ctrlKey && !event.metaKey || Keymap.isModifier(event, \"Mod\") && !(event.ctrlKey && event.metaKey));\n      if (create && this.picker.dataset.picker === \"files\") {"
+    },
+    {
+      "before": "      row.addEventListener(\"mousedown\", event => { if (event.button === 0) { event.preventDefault(); } });",
+      "after": "      row.addEventListener(\"mousedown\", event => { if (event.button === 0 || files && event.button === 1) { event.preventDefault(); } });"
+    },
+    {
+      "before": "      row.addEventListener(\"click\", event => { if (owned()) { this.choose(index, files ? Keymap.isModEvent(event) : event.ctrlKey).catch(reportError); } });",
+      "after": "      row.addEventListener(\"click\", event => { if (owned()) { this.choose(index, files ? Keymap.isModEvent(event) : event.ctrlKey).catch(reportError); } });\n      if (files) { row.addEventListener(\"auxclick\", event => { if (event.button === 1 && owned()) { event.preventDefault(); this.choose(index, Keymap.isModEvent(event)).catch(reportError); } }); }"
+    }
+  ]
+}

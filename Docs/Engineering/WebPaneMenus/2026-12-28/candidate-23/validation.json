@@ -1,0 +1,1294 @@
+{
+  "status": "passed",
+  "issue": "Slopsidian-v16.14.12",
+  "issues": [
+    "Slopsidian-v16.14.12",
+    "Slopsidian-7re.8.1",
+    "Slopsidian-2d4"
+  ],
+  "parentsRemainOpen": [
+    "Slopsidian-v16.14",
+    "Slopsidian-7re.8",
+    "Slopsidian-17l.41"
+  ],
+  "sourceFingerprint": "8d735242cea74cabf1f6df657e48cd5e86bf448dd4c125d10dc3e3d4c04124b9",
+  "sourceInputs": 1179,
+  "buildSteps": [
+    {
+      "name": "typecheck",
+      "exitCode": 0
+    },
+    {
+      "name": "ui",
+      "exitCode": 0
+    },
+    {
+      "name": "native",
+      "exitCode": 0
+    },
+    {
+      "name": "wasm",
+      "exitCode": 0
+    },
+    {
+      "name": "verify-web",
+      "exitCode": 0
+    }
+  ],
+  "defaultModules": 292,
+  "defaultTests": {
+    "tests": 5711,
+    "pass": 5711,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "githubTests": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "nativeChecks": 64,
+  "newChecks": 10,
+  "currentScreenshots": 17,
+  "beforeScreenshots": 2,
+  "reviewedImages": 19,
+  "nativeWindowCount": 2,
+  "windowShow": 0,
+  "windowFocus": 0,
+  "focusedTests": 158,
+  "focusedModules": 12,
+  "browserPopupRegressions": {
+    "opfs": {
+      "status": "passed",
+      "checks": 36,
+      "sourceFingerprint": "8d735242cea74cabf1f6df657e48cd5e86bf448dd4c125d10dc3e3d4c04124b9",
+      "compiledIdentityUnchanged": true,
+      "menuCleanup": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true
+      },
+      "windowAudit": {
+        "status": "passed",
+        "records": 6,
+        "windows": 3,
+        "show": 0,
+        "focus": 0
+      },
+      "errors": 0,
+      "shutdown": {
+        "exitCode": 0,
+        "forced": false,
+        "acknowledged": true,
+        "exited": true
+      },
+      "protectedBytesUnchanged": true,
+      "layoutUnchanged": true,
+      "inventoryUnchanged": true,
+      "originalOwnersUnchanged": true,
+      "semanticWorkspaceExact": true,
+      "recentsExact": true,
+      "opaqueFieldsExact": true,
+      "historyExactExceptCurrentLocation": true,
+      "permittedHistoryLocationChanges": [],
+      "opfsCleanup": {
+        "installed": true,
+        "preparedClose": true,
+        "watchersCleared": true,
+        "sameEntry": true,
+        "directoryRemoved": true,
+        "storedHandleRemoved": true,
+        "chooserRestored": true
+      }
+    },
+    "readonly": {
+      "status": "passed",
+      "checks": 34,
+      "sourceFingerprint": "8d735242cea74cabf1f6df657e48cd5e86bf448dd4c125d10dc3e3d4c04124b9",
+      "compiledIdentityUnchanged": true,
+      "menuCleanup": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true
+      },
+      "windowAudit": {
+        "status": "passed",
+        "records": 6,
+        "windows": 3,
+        "show": 0,
+        "focus": 0
+      },
+      "errors": 0,
+      "shutdown": {
+        "exitCode": 0,
+        "forced": false,
+        "acknowledged": true,
+        "exited": true
+      }
+    }
+  },
+  "actualNote": "Docs/Engineering/WebPaneMenus/2026-12-28/candidate-23/created-article.md",
+  "stylesheetCounterfactual": {
+    "candidate": 19,
+    "sourceFingerprint": "8758da7b11ae6dfcf06b4c9e332013e9a1e68f78df055743413af3f551f024ab",
+    "observation": {
+      "sameLink": false,
+      "sameSheet": false,
+      "loaded": false
+    }
+  },
+  "observations": {
+    "status": "passed",
+    "baseline": false,
+    "checks": [
+      "Actual inactive Web tab offers the six painted reference rows without activating its peer.",
+      "The restored visible header ellipsis opens the real shared Web pane menu.",
+      "Actual zoom menu changes the native guest scale and reset restores 100%, preserving the independent editor state.",
+      "Actual Find menu focuses the offered Web pane and finds the two real native page matches without changing its peer draft.",
+      "Actual external-browser menu dispatch retains its offered native Web target at a declared recording boundary; no system browser is launched.",
+      "Actual Save to vault prepares the offered article Markdown in its owner document; Cancel writes no note.",
+      "Actual inactive popup menu captures its own article and opens the review in that popup while main has no dialog or draft changes.",
+      "Unrelated added/updated inline styles retain the actual loaded popup core link and CSSStyleSheet without an unstyled layout gap.",
+      "Actual popup Save creates the exact reviewed UTF-8 note and opens it in the source popup group; the independent draft and original saved bytes remain intact.",
+      "A hidden Web tab retains ordinary tab actions and omits its pane-specific page actions."
+    ],
+    "menus": [
+      {
+        "label": "main-inactive-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Find...",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Open in default browser",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Save to vault",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom in",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Reset zoom",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom out",
+            "disabled": false,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "main-zoom-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Find...",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Open in default browser",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Save to vault",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom in",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Reset zoom",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom out",
+            "disabled": false,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "main-reset-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Find...",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Open in default browser",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Save to vault",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom in",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Reset zoom",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom out",
+            "disabled": false,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "main-find-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Find...",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Open in default browser",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Save to vault",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom in",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Reset zoom",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom out",
+            "disabled": false,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "main-external-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Find...",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Open in default browser",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Save to vault",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom in",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Reset zoom",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom out",
+            "disabled": false,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "main-save-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Find...",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Open in default browser",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Save to vault",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom in",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Reset zoom",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom out",
+            "disabled": false,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "popup-inactive-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Find...",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Open in default browser",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Save to vault",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom in",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Reset zoom",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom out",
+            "disabled": false,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "popup-light-narrow-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Find...",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Open in default browser",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Save to vault",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom in",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Reset zoom",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom out",
+            "disabled": false,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "popup-save-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Find...",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Open in default browser",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Save to vault",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom in",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Reset zoom",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Zoom out",
+            "disabled": false,
+            "painted": true
+          }
+        ]
+      }
+    ],
+    "limits": [
+      "Synthetic local native Web viewer runs. Browser WASM intentionally has no native Web viewer provider.",
+      "Trusted hidden renderer input; no OS foreground, system clipboard, native picker or external browser launch."
+    ],
+    "initial": {
+      "main": "aacec4e7-29d4-4ef7-8069-57f94136d6b6",
+      "active": "369fcc5f-e084-4aaa-af6a-2725fe051f36",
+      "headerHidden": false,
+      "command": [
+        {
+          "id": "webviewer:save-to-vault",
+          "name": "Save to vault",
+          "icon": "lucide-file-down"
+        },
+        {
+          "id": "webviewer:zoom-in",
+          "name": "Zoom in",
+          "icon": "zoom-in"
+        },
+        {
+          "id": "webviewer:zoom-out",
+          "name": "Zoom out",
+          "icon": "zoom-out"
+        },
+        {
+          "id": "webviewer:zoom-reset",
+          "name": "Reset zoom",
+          "icon": "rotate-cw"
+        }
+      ]
+    },
+    "peer": {
+      "id": "369fcc5f-e084-4aaa-af6a-2725fe051f36"
+    },
+    "editorStateObservations": [
+      {
+        "sameAsInitial": true,
+        "themeTransitions": 0
+      },
+      {
+        "sameAsInitial": true,
+        "themeTransitions": 0
+      },
+      {
+        "sameAsInitial": true,
+        "themeTransitions": 0
+      },
+      {
+        "sameAsInitial": true,
+        "themeTransitions": 0
+      },
+      {
+        "sameAsInitial": true,
+        "themeTransitions": 0
+      },
+      {
+        "sameAsInitial": true,
+        "themeTransitions": 0
+      },
+      {
+        "sameAsInitial": true,
+        "themeTransitions": 0
+      },
+      {
+        "sameAsInitial": false,
+        "themeTransitions": 2
+      }
+    ],
+    "preserved": [
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      },
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      },
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      },
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      },
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      },
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      },
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      },
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      }
+    ],
+    "nativeInspection": {
+      "guestWebContentsId": 2,
+      "guestUrl": "http://127.0.0.1:56408/reader-menu",
+      "mainWindowId": 1,
+      "owners": [
+        {
+          "id": 1,
+          "main": true,
+          "title": "Slopsidian"
+        }
+      ],
+      "zoomFactor": 1.1,
+      "offscreen": true,
+      "backgroundThrottling": false,
+      "host": {
+        "contentSize": [
+          1400,
+          912
+        ],
+        "bounds": {
+          "x": 68,
+          "y": 0,
+          "width": 1400,
+          "height": 912
+        },
+        "viewBounds": null
+      }
+    },
+    "nativeScaleSamples": [
+      2.75,
+      2.5
+    ],
+    "nativeZoom": {
+      "before": 2.5,
+      "after": 2.75
+    },
+    "external": {
+      "records": [
+        {
+          "channel": "webviewer:request",
+          "id": "eb1fa862-768e-4ce7-b77c-85ef38a292ae",
+          "action": "external",
+          "url": "http://127.0.0.1:56408/reader-menu"
+        }
+      ],
+      "restored": true,
+      "systemBrowserLaunched": false,
+      "boundary": "Only final external browser IPC dispatch is recorded; no OS delivery claim."
+    },
+    "article": {
+      "documentOwn": true,
+      "markdown": "# A quiet place to read\n\nSource: [http://127\\.0\\.0\\.1:56408/reader\\-menu](<http://127.0.0.1:56408/reader-menu>)\n\nAuthor: Reader Fixture Author\n\nReadneedle begins the article\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\.\n\n## A second heading\n\nA readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\.\n\n> A thoughtful quotation\\.\n\n```\nconst answer = 42;\n```\n\nReadneedle appears again\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\.\n\n\\[Image: A calm riverside\\]\n\nA caption stays readable\\.\n\n| Season | Light |\n| --- | --- |\n| Autumn | Soft |\n\n[Continue the story](<http://127.0.0.1:56408/reader-next>) · Unsafe script link · [Blocked local endpoint](<http://127.0.0.1:56408/api/vault>)\n",
+      "path": "A quiet place to read.md"
+    },
+    "popup": {
+      "id": "b8968179-7d45-4574-8914-5deeddfb91d7",
+      "name": "slopsidian-popout-e2224c0a-a854-488d-90f6-a279f53ee8e7"
+    },
+    "popupArticle": {
+      "documentOwn": true,
+      "markdown": "# Another readable article\n\nSource: [http://127\\.0\\.0\\.1:56408/reader\\-next](<http://127.0.0.1:56408/reader-next>)\n\nAuthor: Reader Fixture Author\n\nReadneedle begins the article\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\.\n\n## A second heading\n\nA readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\.\n\n> A thoughtful quotation\\.\n\n```\nconst answer = 42;\n```\n\nReadneedle appears again\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\. A readable article keeps its structure while the surrounding menus fade away\\. This paragraph describes a walk beside the water, the changing light, and a conversation worth remembering\\. 中文 and 😀 remain part of the story\\.\n\n\\[Image: A calm riverside\\]\n\nA caption stays readable\\.\n\n| Season | Light |\n| --- | --- |\n| Autumn | Soft |\n\n[Continue the story](<http://127.0.0.1:56408/reader-next>) · Unsafe script link · [Blocked local endpoint](<http://127.0.0.1:56408/api/vault>)\n"
+    },
+    "stylesheetBefore": {
+      "href": "http://127.0.0.1:54586/app.lvf1qgaxs7.css",
+      "loaded": true
+    },
+    "stylesheetAfter": {
+      "sameLink": true,
+      "sameSheet": true,
+      "loaded": true
+    },
+    "stylesheetUpdated": {
+      "sameLink": true,
+      "sameSheet": true,
+      "loaded": true
+    },
+    "themeReconfigurations": [
+      {
+        "from": "obsidian",
+        "to": "moonstone",
+        "stateChanged": true,
+        "doc": true,
+        "selection": true,
+        "history": true,
+        "undo": true,
+        "redo": true
+      },
+      {
+        "from": "moonstone",
+        "to": "obsidian",
+        "stateChanged": true,
+        "doc": true,
+        "selection": true,
+        "history": true,
+        "undo": true,
+        "redo": true
+      }
+    ],
+    "emulatedViewports": [
+      {
+        "width": 420,
+        "height": 560,
+        "ratio": 1.0000000149011612
+      },
+      {
+        "width": 900,
+        "height": 700,
+        "ratio": 1.0000000149011612
+      }
+    ],
+    "created": {
+      "path": "Web menu captured article Ω.md",
+      "documentOwn": true,
+      "sourcePath": "http://127.0.0.1:56408/reader-next",
+      "bytes": 2850
+    },
+    "cleanup": {
+      "originalOwnersExact": true,
+      "ownedViewsReleased": true,
+      "activeRestored": true,
+      "layoutRestored": true,
+      "recentsRestored": true,
+      "layoutBefore": {
+        "version": 1,
+        "main": {
+          "id": "eceea0ec-51a4-4a71-864d-fb97a4cccc3f",
+          "type": "split",
+          "direction": "vertical",
+          "children": [
+            {
+              "id": "6eac07db-60b8-4386-a31c-4a2017e34bab",
+              "type": "tabs",
+              "children": [
+                {
+                  "id": "9165404c-236a-4aaf-a380-b3bdb9eead6b",
+                  "type": "leaf",
+                  "state": {
+                    "type": "empty",
+                    "state": {},
+                    "pinned": false
+                  }
+                }
+              ],
+              "currentTab": 0
+            }
+          ]
+        },
+        "active": "9165404c-236a-4aaf-a380-b3bdb9eead6b",
+        "left": {
+          "width": 300,
+          "collapsed": false
+        },
+        "right": {
+          "width": 300,
+          "collapsed": true
+        },
+        "views": {
+          "workspace-navigation": {
+            "lastMainLeaf": "9165404c-236a-4aaf-a380-b3bdb9eead6b",
+            "lastFile": null
+          }
+        }
+      },
+      "layoutAfter": {
+        "version": 1,
+        "main": {
+          "id": "eceea0ec-51a4-4a71-864d-fb97a4cccc3f",
+          "type": "split",
+          "direction": "vertical",
+          "children": [
+            {
+              "id": "6eac07db-60b8-4386-a31c-4a2017e34bab",
+              "type": "tabs",
+              "children": [
+                {
+                  "id": "9165404c-236a-4aaf-a380-b3bdb9eead6b",
+                  "type": "leaf",
+                  "state": {
+                    "type": "empty",
+                    "state": {},
+                    "pinned": false
+                  }
+                }
+              ],
+              "currentTab": 0
+            }
+          ]
+        },
+        "active": "9165404c-236a-4aaf-a380-b3bdb9eead6b",
+        "left": {
+          "width": 300,
+          "collapsed": false
+        },
+        "right": {
+          "width": 300,
+          "collapsed": true
+        },
+        "views": {
+          "workspace-navigation": {
+            "lastMainLeaf": "9165404c-236a-4aaf-a380-b3bdb9eead6b",
+            "lastFile": null
+          }
+        }
+      }
+    },
+    "realmAudit": {
+      "restored": true,
+      "records": [
+        {
+          "name": "slopsidian-popout-e2224c0a-a854-488d-90f6-a279f53ee8e7",
+          "errors": [],
+          "pageHidden": true
+        }
+      ]
+    }
+  },
+  "reference": {
+    "kind": "Retained default 1.15.1 static JS; not fresh latest-upstream runtime",
+    "appSha256": "31c39502ad7ca49b003ea3fb2fef5889b00160c0290e548e3cc5c6506b8c4d31",
+    "paneMenuOffset": 2594181,
+    "actions": [
+      [
+        "Save to vault",
+        "lucide-file-down",
+        "default"
+      ],
+      [
+        "Find...",
+        "lucide-file-search",
+        "action"
+      ],
+      [
+        "Open in default browser",
+        "lucide-globe-2",
+        "action"
+      ],
+      [
+        "Zoom in",
+        "zoom-in",
+        "zoom"
+      ],
+      [
+        "Reset zoom",
+        "rotate-cw",
+        "zoom"
+      ],
+      [
+        "Zoom out",
+        "zoom-out",
+        "zoom"
+      ]
+    ],
+    "header": "Original onOpen keeps its view-header visible with view-header-always-show; current source hides it and has no onPaneMenu override.",
+    "limits": "The existing independent native viewer and its extra toolbar remain distinct from full upstream chrome, private API or physical platform equivalence."
+  },
+  "limits": [
+    "Retained default 1.15.1 static reference, not a fresh latest-upstream runtime or pixel-equivalence comparison.",
+    "The existing independent native viewer and extra toolbar remain; complete upstream chrome, private APIs and native platform gestures stay open.",
+    "WASM intentionally has no native Web viewer provider. This feature has genuine native application evidence, not invented cross-host acceptance.",
+    "External-browser dispatch alone stops at a declared recording boundary; no OS browser, clipboard or native picker is accessed.",
+    "The native WebContentsView bitmap is captured separately: app-host CDP images show the reserved guest area rather than compositing guest pixels.",
+    "Unchanged linked CSS stays loaded across inline-style updates; real URL or source-order changes retain normal asynchronous loading behavior. This is not atomic loading for arbitrary theme replacements.",
+    "All windows and native guests are hidden/offscreen; narrow screenshots use CDP viewport emulation, not a physical mobile device or native-window resize; no deployment or remote integration acceptance."
+  ]
+}

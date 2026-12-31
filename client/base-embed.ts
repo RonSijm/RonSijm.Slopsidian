@@ -6,6 +6,8 @@ import type { TFile } from "./vault";
 import { parseLinktext, resolveLink, createLinkResolver } from "./links";
 import { BaseDocument, baseProperty, supportedBaseView, baseGroupRenderRows, baseListCellVisible, baseListRowVisible, type BaseResult, type BaseColumn, type BaseSummaryCell, type BaseRequest, type BaseResponse } from "./bases-model";
 import { baseQueryFiles, renderBaseValue } from "./base-embed-render";
+import { BaseRichRenderer } from "./bases-rich-render";
+import { baseExternalTarget, openBaseExternalUrl } from "./bases-navigation";
 import { BaseGroupFolds } from "./bases-group-state";
 import { BaseCardCoverLease, readBaseCardImage, type BaseCardBinaryImage } from "./bases-cards";
 import { baseTableValueContainer, styleBaseTable } from "./bases-table";
@@ -13,6 +15,10 @@ import { MAX_EMBED_DEPTH, MAX_EMBEDS_PER_VIEW } from "./note-embed-section";
 import type { EmbedScope } from "./note-embed";
 import { embeddedPropertyReview, embeddedPropertySurfaceAvailable, type EmbeddedPropertyOwner } from "./bases-embed-authoring";
 import { EmbeddedPropertyModal } from "./bases-embed-authoring-modal";
+import { BaseNoteCreationModal } from "./bases-note-creation-modal";
+import { baseNoteContext, BaseNoteSourceBinding } from "./bases-note-context";
+import { icon } from "./icons";
+import { leafMenuIntent } from "./leaf-menu-intent";
 
 export const MAX_BASE_EMBEDS_PER_VIEW = 8;
 const counts = new WeakMap<EmbedScope["budget"], number>();
@@ -67,6 +73,7 @@ export class BaseEmbed {
   private debounce: ReturnType<typeof setTimeout> | null = null;
   private settle: (() => void) | null = null;
   private covers: BaseCardCoverLease | null = null;
+  private richValues: BaseRichRenderer | null = null;
   private closed = false;
   private acquired = false;
   private reloadPending = true;
@@ -76,6 +83,12 @@ export class BaseEmbed {
   private propertyModal: EmbeddedPropertyModal | null = null;
   private savedBase: VaultDocument | null = null;
   private completeQuery = false;
+  private readonly createNote: HTMLButtonElement;
+  private creationQuery: { request: BaseRequest; source: BaseNoteSourceBinding } | null = null;
+  private creationModal: BaseNoteCreationModal | null = null;
+  private readonly creationDrains = new Set<Promise<void>>();
+  private readonly creationErrors: unknown[] = [];
+  private disposal: Promise<void> | null = null;
   ready: Promise<void> = Promise.resolve();
 
   constructor(private readonly options: BaseEmbedOptions) {
@@ -108,7 +121,10 @@ export class BaseEmbed {
     const viewLabel = doc.createElement("label"), searchLabel = doc.createElement("label");
     this.select = doc.createElement("select"); this.select.dataset.basesEmbedView = ""; this.select.setAttribute("aria-label", "Embedded base view"); viewLabel.append("View ", this.select);
     this.search = doc.createElement("input"); this.search.type = "search"; this.search.maxLength = 1024; this.search.dataset.basesEmbedSearch = ""; this.search.setAttribute("aria-label", "Search embedded base values"); searchLabel.append("Search ", this.search);
-    this.controls.append(viewLabel, searchLabel); this.status = doc.createElement("output"); this.status.className = "bases-status"; this.status.setAttribute("role", "status");
+    this.createNote = doc.createElement("button"); this.createNote.type = "button"; this.createNote.className = "text-icon-button"; this.createNote.dataset.basesEmbedCreate = ""; this.createNote.disabled = true;
+    const newIcon = doc.createElement("span"), newLabel = doc.createElement("span"); newIcon.className = "text-button-icon"; newIcon.append(icon("lucide-plus")); newLabel.className = "text-button-label"; newLabel.textContent = "New"; this.createNote.append(newIcon, newLabel); this.createNote.setAttribute("aria-label", "New");
+    this.createNote.addEventListener("click", () => { if (!this.createNote.disabled && this.interactive(this.createNote)) { try { this.openNoteCreation(); } catch (error) { this.status.textContent = error instanceof Error ? error.message : String(error); } } });
+    this.controls.append(viewLabel, searchLabel, this.createNote); this.status = doc.createElement("output"); this.status.className = "bases-status"; this.status.setAttribute("role", "status");
     this.results = doc.createElement("div"); this.results.className = "bases-table-container"; this.results.dataset.basesEmbedResults = "";
     this.pages = doc.createElement("div"); this.pages.className = "bases-pagination"; this.warnings = doc.createElement("div"); this.warnings.className = "bases-issues";
     host.replaceChildren(heading, hint, this.controls, this.status, this.warnings, this.results, this.pages);
@@ -158,7 +174,9 @@ export class BaseEmbed {
     this.results.replaceChildren(); this.pages.replaceChildren(); this.controls.hidden = true;
   }
   private stop(): void {
+    if (this.richValues) { this.owner.removeChild(this.richValues); this.richValues = null; }
     this.propertyModal?.close(); this.propertyModal = null; this.completeQuery = false;
+    this.creationModal?.invalidate(); this.creationModal?.close(); this.creationQuery = null; this.createNote.disabled = true;
     this.generation++; this.worker?.terminate(); this.worker = null;
     if (this.timer !== null) { clearTimeout(this.timer); this.timer = null; }
     if (this.debounce !== null) { clearTimeout(this.debounce); this.debounce = null; }
@@ -214,6 +232,12 @@ export class BaseEmbed {
     try {
       const files = baseQueryFiles(app), context = files.find(entry => entry.path === this.sourcePath);
       if (!context) { throw new Error("The containing note is no longer present in the selected vault."); }
+      const request: BaseRequest = { text: this.text, files, context, view: this.selected, search: this.search.value, page: this.page, serial: generation };
+      let creationSource: BaseNoteSourceBinding | null = null;
+      if (!app.vault.readOnly) {
+        try { creationSource = this.captureCreationSource(generation); this.createNote.title = "Review one new note without saving or changing this containing note."; }
+        catch (error) { this.createNote.title = error instanceof Error ? error.message : String(error); }
+      }
       const worker = this.worker = new Worker(new URL("js/bases-worker.js", this.options.host.ownerDocument.baseURI), { type: "module" });
       this.timer = setTimeout(() => { if (this.worker === worker) { const current = this.owned(generation); this.stop(); if (current) { this.fail("The embedded query exceeded its three-second worker deadline."); } } }, 3000);
       worker.addEventListener("message", (event: MessageEvent<BaseResponse>) => {
@@ -223,29 +247,31 @@ export class BaseEmbed {
         worker.terminate(); this.worker = null; if (this.timer !== null) { clearTimeout(this.timer); this.timer = null; }
         try {
           if ("error" in event.data) { this.fail(event.data.error); }
-          else { this.render(event.data.result, generation); this.options.host.dataset.slopsidianEmbedState = "ready"; }
+          else { this.creationQuery = creationSource ? { request, source: creationSource } : null; this.render(event.data.result, generation); this.options.host.dataset.slopsidianEmbedState = "ready"; }
         } catch (error) { this.covers?.dispose(); this.covers = null; this.fail(error); }
         finally { this.settle?.(); this.settle = null; }
       });
       worker.addEventListener("error", () => { if (this.worker === worker) { this.stop(); this.fail("The embedded base query worker failed."); } });
-      worker.postMessage({ text: this.text, files, context, view: this.selected, search: this.search.value, page: this.page, serial: generation } satisfies BaseRequest);
+      worker.postMessage(request);
     } catch (error) { this.stop(); this.fail(error); }
   }
 
   private render(result: BaseResult, generation: number): void {
     const doc = this.options.host.ownerDocument, view = this.model!.view(this.selected);
     this.completeQuery = result.errors.length === 0 && result.warnings.length === 0;
+    this.createNote.disabled = !this.creationAvailable();
     this.editProperties.disabled = !this.authoringAvailable(); this.editProperties.textContent = this.editingProperties ? "Done editing properties" : "Edit properties…";
     this.editProperties.setAttribute("aria-pressed", String(this.editingProperties));
     this.caption.textContent = this.editingProperties
       ? "Choose a supported note property to review its typed value in normal Source. The base configuration is unchanged."
-      : this.options.inline ? "Read-only inline base. Edit the fenced base source to change its configuration."
-        : "Read-only base preview. Open the base for configuration, or choose Edit properties for a separate target-note review.";
+      : this.options.inline ? "Create a separate note from this inline base; its containing source stays unchanged. Edit the fence to change configuration."
+        : "Create a separate note using this view's defaults. Open the base for configuration, or choose Edit properties for a target-note review.";
     this.page = result.page; this.results.replaceChildren(); this.pages.replaceChildren(); this.warnings.replaceChildren();
     this.results.dataset.basesEmbedLayout = view.type;
     this.status.textContent = `${result.total} rows · Page ${result.page + 1} of ${result.pages}` + (result.summaries.some(Boolean) ? ` · Summaries cover all ${result.total} rows` : "");
     for (const message of [...result.warnings, ...result.errors]) { const text = doc.createElement("p"); text.textContent = message; this.warnings.append(text); }
     const active = (node: HTMLElement): boolean => this.interactive(node, generation);
+    if (this.richValues) { this.owner.removeChild(this.richValues); this.richValues = null; }
     let group: string | null = null, target: HTMLElement | null = null;
     const table = view.type === "table" ? doc.createElement("table") : null;
     if (table) { table.className = "bases-table"; styleBaseTable(table, view.table!, result.columns.map(column => column.key), true); const head = doc.createElement("thead"), row = doc.createElement("tr"); for (const label of [...result.columns.map(column => column.label), "Open"]) { const th = doc.createElement("th"); th.scope = "col"; th.textContent = label; row.append(th); } head.append(row); table.append(head); this.results.append(table); }
@@ -287,7 +313,7 @@ export class BaseEmbed {
         const content = view.type === "table" ? baseTableValueContainer(cell as HTMLTableCellElement) : cell;
         if (view.type === "cards") { cell.className = "bases-card-property" + (index === 0 ? " bases-card-title" : ""); const label = doc.createElement("span"); label.className = "bases-card-label"; label.textContent = column.label; cell.append(label); }
         if (view.type === "list") { cell.className = "bases-list-value" + (primary ? " bases-list-primary" : ""); cell.setAttribute("aria-label", column.label); }
-        const valueNode = doc.createElement("span"); renderBaseValue(valueNode, column, row.path, value, { current: active, open: link => { void this.open(link).catch(error => this.fail(error)); } }); content.append(valueNode);
+        const valueNode = doc.createElement("span"); renderBaseValue(valueNode, column, row.path, value, { current: active, open: link => { void this.open(link).catch(error => this.fail(error)); }, rich: (node, rich) => { this.richValues ??= this.owner.addChild(new BaseRichRenderer(this.options.app, () => this.owned(generation))); this.richValues.render(node, rich, link => { void this.open(link).catch(error => this.fail(error)); }, () => this.presentationCurrent(node, generation), () => active(node)); } }); content.append(valueNode);
         if (this.editingProperties && baseProperty(column.key).kind === "note" && /\.md$/i.test(row.path)) {
           const edit = doc.createElement("button"); edit.type = "button"; edit.textContent = "Edit " + column.label; edit.className = "bases-embed-property-edit";
           edit.dataset.basesEmbedPropertyEdit = column.key; edit.dataset.basesEmbedPropertyPath = row.path; edit.setAttribute("aria-label", "Review " + column.label + " in " + row.path);
@@ -314,7 +340,13 @@ export class BaseEmbed {
     const doc = this.options.host.ownerDocument, row = doc.createElement(table ? "tr" : "div"); row.className = "bases-embed-summaries"; row.setAttribute("aria-label", label + " summaries");
     if (table) { const cell = doc.createElement("td"); cell.colSpan = columns.length + 1; row.append(cell); }
     const content = table ? row.firstElementChild! : row;
-    values.forEach((value, index) => { if (!value) { return; } const text = doc.createElement("span"); text.dataset.basesEmbedSummary = columns[index].key; text.textContent = `${label} · ${columns[index].label}: ${value.name}: ${value.text}`; if (value.error) { text.title = value.error; text.classList.add("bases-cell-error"); } content.append(text); }); return row;
+    values.forEach((value, index) => { if (!value) { return; } const text = doc.createElement("span"); text.dataset.basesEmbedSummary = columns[index].key; text.textContent = `${label} · ${columns[index].label}: ${value.name}: ${value.text}`; if (value.error) { text.title = value.error; text.classList.add("bases-cell-error"); }
+      if (value.rich || value.parts || value.link) {
+        text.textContent = `${label} · ${columns[index].label}: ${value.name}: `; const shown = doc.createElement("span"); text.append(shown); const generation = this.generation;
+        renderBaseValue(shown, columns[index], "", value, { current: node => this.interactive(node, generation), open: link => { void this.open(link).catch(error => this.fail(error)); },
+          rich: (node, rich) => { this.richValues ??= this.owner.addChild(new BaseRichRenderer(this.options.app, () => this.owned(generation))); this.richValues.render(node, rich, link => { void this.open(link).catch(error => this.fail(error)); }, () => this.presentationCurrent(node, generation), () => this.interactive(node, generation)); } });
+      }
+      content.append(text); }); return row;
   }
   private installCovers(generation: number): void {
     const { app } = this.options;
@@ -344,12 +376,63 @@ export class BaseEmbed {
   }
   private async open(link: string): Promise<void> {
     if (!this.owned() || !this.available()) { return; }
+    const external = baseExternalTarget(link), window = this.options.host.ownerDocument.defaultView;
+    if (external && window) { await openBaseExternalUrl(this.options.app, external, window); return; }
     const destination = resolveLink(this.options.app.vault.getFiles(), link, this.path)?.file;
     if (!destination || this.options.app.vault.getFileByPath(destination.path) !== destination) { throw new Error("The linked file is unavailable. Embedded bases do not create missing notes."); }
     const subpath = parseLinktext(link).subpath;
     await this.options.app.workspace.openLinkText(destination.path + subpath, this.path, true);
   }
   private async openBase(): Promise<void> { await this.open(this.path); }
+  private captureCreationSource(generation: number): BaseNoteSourceBinding {
+    const { app, host } = this.options, doc = host.ownerDocument, window = doc.defaultView, parent = host.parentElement, workspace = app.workspace;
+    const leaves = workspace.leaves().filter(leaf => leaf.view.containerEl.contains(host)).map(leaf => {
+      const view = leaf.view, root = leaf.getRoot(), parent = leaf.parent;
+      const markdown = view as typeof view & { file?: TFile | null; editor?: { cm: { state: { doc: unknown }; dom: HTMLElement }; getValue(): string }; session?: unknown };
+      return { leaf, view, root, parent, pinned: leaf.pinned, group: workspace.getGroup(leaf), intent: leafMenuIntent(leaf), file: markdown.file, editor: markdown.editor, cm: markdown.editor?.cm, text: markdown.editor?.getValue(), document: markdown.editor?.cm.state.doc, session: markdown.session };
+    });
+    const current = (): boolean => this.owned(generation) && this.available() && host.ownerDocument === doc && host.parentElement === parent && Boolean(window && !window.closed) && doc.defaultView === window && doc.body.isConnected
+      && !workspace.isChangingLayout && app.workspace === workspace && leaves.every(owner => {
+        const view = owner.view as typeof owner.view & { file?: TFile | null; editor?: { cm: { state: { doc: unknown }; dom: HTMLElement }; getValue(): string }; session?: unknown };
+        const tree = owner.root as { closeRequested?: boolean; releasing?: boolean };
+        return workspace.getLeafById(owner.leaf.id) === owner.leaf && owner.leaf.view === owner.view && owner.leaf.parent === owner.parent && owner.leaf.getRoot() === owner.root
+          && !tree.closeRequested && !tree.releasing && owner.leaf.pinned === owner.pinned && workspace.getGroup(owner.leaf) === owner.group && leafMenuIntent(owner.leaf) === owner.intent
+          && view.containerEl.ownerDocument === doc && view.containerEl.contains(host) && view.isLoaded && view.file === owner.file && view.session === owner.session
+          && view.editor === owner.editor && (!owner.editor || Boolean(owner.cm && view.editor?.cm === owner.cm && owner.cm.state.doc === owner.document && owner.cm.dom.isConnected && owner.editor.getValue() === owner.text));
+      });
+    return new BaseNoteSourceBinding(app, this.source!, current);
+  }
+  private creationAvailable(): boolean {
+    const { app } = this.options;
+    return Boolean(this.creationQuery && this.completeQuery && this.available() && this.owned() && !app.vault.readOnly && !app.workspace.isChangingLayout
+      && !app.workspace.isChangingFiles && this.creationQuery.source.current() && (!app.vault.lazy || app.vault.indexComplete));
+  }
+  private openNoteCreation(): void {
+    const { app, host } = this.options, query = this.creationQuery, model = this.model, text = this.text, selected = this.selected, search = this.search.value, page = this.page, generation = this.generation;
+    if (!query || !model || !this.creationAvailable() || !this.interactive(this.createNote)) throw new Error("Wait for a complete current embedded query before creating a note.");
+    app.vault.assertWritable("file-management");
+    const base = this.options.file, saved = this.savedBase, provider = app.core.getEnabledPluginById("bases");
+    const savedVersion = saved?.version, savedText = saved?.content, savedBom = saved?.hasBom === true;
+    const current = (owned: boolean): boolean => this.creationQuery === query && this.completeQuery && this.model === model && this.text === text && this.selected === selected
+      && this.search.value === search && this.page === page && this.owned(generation) && this.available() && app.core.getEnabledPluginById("bases") === provider
+      && !app.vault.readOnly && !app.workspace.isChangingLayout && (owned || !app.workspace.isChangingFiles && this.interactive(this.createNote, generation))
+      && query.source.current() && this.savedBase === saved && (!saved || saved.version === savedVersion && saved.content === savedText && (saved.hasBom === true) === savedBom)
+      && (!base || !app.workspace.sessions.get(base.path)?.dirty && !app.workspace.sessions.get(base.path)?.isSaving && !app.workspace.sessions.get(base.path)?.isReloading);
+    if (!current(false)) throw new Error("The embedded base, containing draft or source owner changed. Refresh its current view.");
+    this.creationModal?.close(); this.propertyModal?.close();
+    const context = baseNoteContext(app, { model, selected, files: query.request.files, context: query.request.context, placementPath: this.sourcePath, baselines: [query.source.baseline] });
+    const source = base ?? this.source!, suggestions = model.view(selected).order.flatMap(key => { const property = baseProperty(key); return property.kind === "note" ? [property.name] : []; });
+    const modal = new BaseNoteCreationModal(app, source, suggestions, query.source.text.includes("\r\n") ? "\r\n" : "\n", {
+      sourceKind: base ? undefined : "markdown-embed", current: owned => this.creationModal === modal && current(owned), savedSource: () => base ? saved : query.source.document,
+      verifySource: () => query.source.verify(), refresh: async () => { await app.metadataCache.refresh(); if (this.owned()) this.schedule(false); },
+      closed: () => {
+        if (this.creationModal === modal) this.creationModal = null;
+        const pending = modal.settled; this.creationDrains.add(pending);
+        void pending.then(() => this.creationDrains.delete(pending), error => { this.creationDrains.delete(pending); this.creationErrors.push(error); });
+      },
+    }, context.initial.defaults, { settings: context.settings, inferenceBaselines: context.initial.baselines, reinfer: context.infer, initialName: context.initialName, nameForFolder: context.nameForFolder });
+    this.creationModal = modal; modal.open(host.ownerDocument);
+  }
   private authoringAvailable(): boolean {
     const { app } = this.options;
     return !app.vault.readOnly && this.completeQuery && this.available() && this.options.scope.depth === 0 && embeddedPropertySurfaceAvailable(app, this.options.host, this.sourcePath);
@@ -374,10 +457,18 @@ export class BaseEmbed {
     this.propertyModal?.close();
     const modal = new EmbeddedPropertyModal(app, review, () => { if (this.propertyModal === modal) { this.propertyModal = null; } }); this.propertyModal = modal; modal.open();
   }
-  async dispose(): Promise<void> {
-    if (this.closed) { return Promise.resolve(); }
-    const pending = this.propertyModal?.settled; this.closed = true; this.stop(); const unloaded = this.owner.unload();
-    if (this.acquired) { this.acquired = false; this.options.scope.budget.used--; counts.set(this.options.scope.budget, (counts.get(this.options.scope.budget) ?? 1) - 1); }
-    await Promise.all([unloaded, pending]);
+  dispose(): Promise<void> {
+    if (this.disposal) return this.disposal;
+    let resolve!: () => void, reject!: (error: unknown) => void;
+    this.disposal = new Promise<void>((done, fail) => { resolve = done; reject = fail; });
+    // Publish the owned drain before closing children, whose callbacks may re-enter disposal.
+    void (async () => {
+      const pending = this.propertyModal?.settled; this.closed = true; this.stop(); const unloaded = this.owner.unload();
+      if (this.acquired) { this.acquired = false; this.options.scope.budget.used--; counts.set(this.options.scope.budget, (counts.get(this.options.scope.budget) ?? 1) - 1); }
+      await Promise.all([unloaded, pending]);
+      while (this.creationDrains.size) await Promise.allSettled([...this.creationDrains]);
+      if (this.creationErrors.length) throw new AggregateError(this.creationErrors, "Embedded note creation cleanup failed.");
+    })().then(resolve, reject);
+    return this.disposal;
   }
 }

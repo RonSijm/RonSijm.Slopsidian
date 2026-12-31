@@ -105,7 +105,7 @@ public sealed partial class VaultService
         try
         {
             RequireFileOperationRoot(request.Root);
-            var themeFolder = ".obsidian/themes/" + name + "/";
+            var themeFolder = configDir + "/themes/" + name + "/";
             var cssPath = Resolve(themeFolder + "theme.css", allowHidden: true);
             var manifestPath = Resolve(themeFolder + "manifest.json", allowHidden: true);
             var plan = new List<(string Path, byte[] Bytes, string? Expected, int Limit)>();
@@ -200,7 +200,7 @@ public sealed partial class VaultService
             }
 
             var resourceWrites = written.Count(write => write.Path != cssPath && write.Path != manifestPath);
-            return new AppearanceThemeInstall(RequireRoot(), name, ".obsidian/themes/" + name + "/theme.css", Version(css), css.Length, previous[cssPath] is not null, resourceWrites);
+            return new AppearanceThemeInstall(RequireRoot(), name, configDir + "/themes/" + name + "/theme.css", Version(css), css.Length, previous[cssPath] is not null, resourceWrites);
         }
         finally
         {

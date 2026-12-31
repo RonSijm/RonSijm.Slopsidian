@@ -315,6 +315,30 @@ public partial class Home() : IAsyncDisposable
     }
 
     [JSInvokable]
+    public async Task OnConfigurationDirectoryChanged(VaultSnapshot value)
+    {
+        if (value.Root != snapshot.Root || string.IsNullOrEmpty(value.Root)) { throw new VaultException("The vault changed before its configuration restart was acknowledged."); }
+        snapshot = value;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public async Task OnBrowserVaultSnapshotChanged(VaultSnapshot value)
+    {
+        // The metadata pass already read this complete inventory. Reuse it for
+        // the browser tree instead of issuing another full filesystem scan.
+        // A late callback must never replace a newly selected/read-only vault.
+        if (!Vault.IsBrowser || snapshot.ReadOnly || string.IsNullOrEmpty(snapshot.Root)
+            || value.Root != snapshot.Root || value.ReadOnly || value.Lazy)
+        {
+            return;
+        }
+
+        snapshot = value;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
     public async Task OnFileExplorerSortChanged(string root, string sortOrder)
     {
         if (root != snapshot.Root) { return; }

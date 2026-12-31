@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-strict-two-provider-all-action-verifier-with-explicit-domless-record",
+  "before": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\verify-bases-runtime-v8.mjs",
+    "sha256": "3c3c708fac9c63531f7f58c9868c0817154a66f3c4c1a6abf3f0449bc1940ff1",
+    "bytes": 20084
+  },
+  "after": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\verify-bases-runtime-v10.mjs",
+    "sha256": "e0232f3d3e68b0aa964e78bd09e7f9de0cd16b1b04aa64711ba27e1975289ad4",
+    "bytes": 19172
+  },
+  "edits": [
+    {
+      "before": "import assert from 'node:assert/strict';",
+      "after": "import assert from 'node:assert/strict';\nimport {verifyUiActionObservations} from './verify-ui-action-observations-v10.mjs';"
+    },
+    {
+      "before": "43c973497b6fe0682d5ef30e19fdaaab7d609fff7c1e323f3e2d07843e820aa3",
+      "after": "5f8a3228bc237d7d355899baeb4082ebaa3b592e6d457c59789afcb7f01d5fb6"
+    },
+    {
+      "before": "const observed=JSON.parse(await anchor(join(dir,'retained-ack-observations.json')));assert.equal(observed.status,'original-operation-acknowledged-observations-retained');assert.deepEqual(observed.errors,[]);const probe=observed.renderer;assert.ok(probe?.initial&&probe?.final);assert.deepEqual(probe.probeErrors,[]);assert.equal(probe.droppedEvents,0);assert.deepEqual(probe.pendingPosttasks,[]);assert.ok(probe.geometry.length>0&&probe.geometry.length<=96);assert.equal(probe.events.length,15);assert.deepEqual(observed.transport.map(entry=>entry.params.type),['mouseMoved','mousePressed','mouseReleased']);for(const entry of observed.transport){assert.equal(entry.sameThis,true);assert.equal(entry.params.x,observed.transport[0].params.x);assert.equal(entry.params.y,observed.transport[0].params.y)}for(const type of['pointerdown','mousedown','pointerup','mouseup','click']){const events=probe.events.filter(entry=>entry.kind==='event'&&entry.type===type);assert.deepEqual(events.map(entry=>entry.phase),['capture','bubble']);for(const event of events){assert.equal(event.isTrusted,true);assert.equal(event.createContainsTarget,true);assert.equal(event.defaultPrevented,false)}const post=probe.events.find(entry=>entry.kind==='posttask'&&entry.type===type);assert.ok(post);assert.equal(post.bubbleSeen,true);assert.equal(post.defaultPrevented,false)}assert.equal(probe.initial.identity.sameModalReview,true);assert.equal(probe.initial.identity.sameWriterReview,true);assert.equal(probe.initial.review.started,false);assert.equal(probe.initial.review.receipt.attempted,false);assert.equal(probe.initial.review.receipt.completed,false);assert.equal(probe.initial.review.receipt.document,null);const click=probe.events.find(entry=>entry.kind==='event'&&entry.type==='click'&&entry.phase==='bubble');assert.equal(click.snapshot.review.started,true);assert.equal(click.snapshot.modal.busy,true);assert.equal(probe.final.identity.sameModalReview,true);assert.equal(probe.final.review.closed,true);assert.equal(probe.final.review.receipt.completed,true);assert.equal(probe.final.review.receipt.document.path,'Rows/Retained ACK Ω.md');assert.equal(probe.final.writer.callsCount,1);assert.equal(probe.final.writer.acksCount,1);\n\n assert.ok(probe.initial.notice&&probe.final.notice&&probe.notice);assert.deepEqual(probe.notice.errors,[]);assert.equal(probe.notice.dropped,0);assert.equal(probe.notice.errorDropped,0);assert.equal(probe.notice.bindingDropped,0);assert.ok(probe.notice.records.length<=32&&probe.notice.bindings<=4);assert.ok([0,1].includes(probe.notice.initialContainerCount));if(probe.notice.initialContainerCount===1)assert.ok(probe.notice.bindings>=1);for(const frame of probe.geometry){assert.ok(frame.notice);assert.equal(typeof frame.modalClass,'string')}assert.equal(r.retainedAckObservation.probeErrors,0);assert.equal(r.retainedAckObservation.noticeProbeErrors,0);assert.equal(r.retainedAckObservation.noticeDropped,0);assert.equal(r.retainedAckObservation.noticeBindingDropped,0);\n",
+      "after": "const actionObservationVerification=await verifyUiActionObservations({report:r,reportPath:path,source,anchor});\n"
+    },
+    {
+      "before": "assert.match(refused.status,/Creation was not attempted.[sS]*Close and review again./);",
+      "after": "assert.equal(refused.status,'Creation was not attempted. The base or its query changed. Close and review again.');"
+    },
+    {
+      "before": "normalShutdown:true,acknowledgedTransportClose",
+      "after": "normalShutdown:true,actionObservationVerification,acknowledgedTransportClose"
+    },
+    {
+      "before": "const result={status:",
+      "after": "const proof10=JSON.parse(await anchor(join(directory,'all-action-driver-v10/proof-and-delta.json'))),proof9=JSON.parse(await anchor(join(directory,'all-action-driver-v9/proof-and-delta.json')));assert.equal(proof10.driver.sha256,driverHash);let reversed=(await anchor(join(options.opfs,'executed-collector.mjs'))).toString().replace('/observe-base-ui-actions-v4.mjs','/observe-base-ui-actions-v3.mjs').replace('/exercise-unavailable-ui-guard-v4.mjs','/exercise-unavailable-ui-guard-v3.mjs');assert.equal(sha(reversed),proof9.after.sha256);for(const edit of [...proof9.edits].reverse())reversed=reversed.replace(edit.after,()=>edit.before);assert.equal(sha(reversed),proof9.before.sha256);let guardReversed=(await anchor(proof10.guard.path)).toString().replace('./observe-base-ui-actions-v4.mjs','./observe-base-ui-actions-v3.mjs');assert.equal(sha(guardReversed),proof9.guard.sha256);guardReversed=guardReversed.slice(proof9.guardEdits.addedImport.length).replace(proof9.guardEdits.after,()=>proof9.guardEdits.before);assert.equal(sha(guardReversed),proof9.guard.beforeSha256);const helper4=(await anchor(proof10.observer.path)).toString();assert.equal(sha(helper4),proof10.observer.sha256);assert.equal(sha(helper4.replace(proof10.observer.addedExactText,'')),proof10.observer.beforeSha256);const nullFixture=JSON.parse(await anchor(join(directory,'all-action-driver-v10/null-window-fixture/proof.json')));assert.equal(nullFixture.status,'passed-bounded-null-window-observer-fixture');assert.equal(nullFixture.helper.sha256,proof10.observer.sha256);assert.equal(nullFixture.cases.length,2);for(const fixture of nullFixture.cases){assert.equal(fixture.originalCalls,1);assert.equal(fixture.forbiddenCalls,0);assert.equal(fixture.initialAndFinalPresent,true);assert.equal(fixture.ownedGlobalRemoved,true);await anchor(fixture.record)}\nconst result={status:"
+    }
+  ],
+  "byteExactReversalVerified": true,
+  "scope": "All original per-host29groups/15ACK/48rawfiles/30owner witnesses/first-free/query/type/create-only/exactbytes/errorjournals/normal10shidden checks preserved. Current source/config/session bindings remain mandatory. Every host must retain53complete unsaturated live-document observations plus one explicit null-window scalar expected direct-method refusal. Exact driver10→9→8 and guard4→3→2 reversal + helper4 earlybranch-only delta and toolingfixture validated. No app or product proof created before successful final current-source runs."
+}

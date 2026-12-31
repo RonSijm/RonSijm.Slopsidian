@@ -1,0 +1,239 @@
+✖ target boot refuses malformed app JSON before profile/token adoption and retains exact bytes (1792.8713ms)
+✖ target boot refuses non-object app document before profile/token adoption and retains exact bytes (1683.1114ms)
+✖ target boot refuses unsafe opaque app number before profile/token adoption and retains exact bytes (1560.3054ms)
+✖ target boot refuses non-Boolean core enablement before profile/token adoption and retains exact bytes (1345.863ms)
+✖ target boot refuses invalid legacy core list before profile/token adoption and retains exact bytes (1537.514ms)
+✖ target boot refuses malformed implemented core settings before profile/token adoption and retains exact bytes (1384.9664ms)
+✖ target boot refuses non-object implemented core settings before profile/token adoption and retains exact bytes (1310.1987ms)
+✖ target boot refuses invalid disabled core settings before profile/token adoption and retains exact bytes (1229.9363ms)
+✖ target boot refuses invalid legacy migration shape before profile/token adoption and retains exact bytes (1663.2167ms)
+✖ target boot refuses malformed managed workspace JSON before profile/token adoption and retains exact bytes (1539.1593ms)
+✖ target boot refuses invalid managed workspace schema before profile/token adoption and retains exact bytes (1213.1775ms)
+✔ target boot accepts legacy core flags, raw app imports and managed workspace without opening writes (1346.8102ms)
+✖ target boot rechecks an altered reviewed target before commit and leaves its old profile/config usable (1173.3799ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 1
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23867.8252
+
+✖ failing tests:
+
+test at tests\native-config-directory.test.mjs:324:44
+✖ target boot refuses malformed app JSON before profile/token adoption and retains exact bytes (1792.8713ms)
+  AssertionError [ERR_ASSERTION]: {"status":200,"data":{"root":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\native-config-tests-ScZZpe\\fixture-Gs4q8l\\Vault Ω","configDir":".target","configurationOwner":"3c2ef64e43584c4eb13da0ffb86df6d3","token":"1f6a44fa115f43dc8f647c516a0710a0","exists":true}}
+  
+  200 !== 422
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/native-config-directory.test.mjs:329:53)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\native-config-directory.test.mjs:324:44
+✖ target boot refuses non-object app document before profile/token adoption and retains exact bytes (1683.1114ms)
+  AssertionError [ERR_ASSERTION]: {"status":200,"data":{"root":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\native-config-tests-ScZZpe\\fixture-YJJcf8\\Vault Ω","configDir":".target","configurationOwner":"516a6c26687d4976bbcb178edbf23ee0","token":"6b3d37796e2e425cbda3ac88100a6bd9","exists":true}}
+  
+  200 !== 422
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/native-config-directory.test.mjs:329:53)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\native-config-directory.test.mjs:324:44
+✖ target boot refuses unsafe opaque app number before profile/token adoption and retains exact bytes (1560.3054ms)
+  AssertionError [ERR_ASSERTION]: {"status":200,"data":{"root":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\native-config-tests-ScZZpe\\fixture-5kcdN8\\Vault Ω","configDir":".target","configurationOwner":"6dc7d842735747e496ac7d1cd75d655e","token":"e6a256dc3cb74a17998e78b14abd09bd","exists":true}}
+  
+  200 !== 422
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/native-config-directory.test.mjs:329:53)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\native-config-directory.test.mjs:324:44
+✖ target boot refuses non-Boolean core enablement before profile/token adoption and retains exact bytes (1345.863ms)
+  AssertionError [ERR_ASSERTION]: {"status":200,"data":{"root":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\native-config-tests-ScZZpe\\fixture-xckAec\\Vault Ω","configDir":".target","configurationOwner":"70b3de1844a546d1966d3fdfe8cc8094","token":"3c21eaff59b54b2aa0bc3e7a0995807b","exists":true}}
+  
+  200 !== 422
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/native-config-directory.test.mjs:329:53)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\native-config-directory.test.mjs:324:44
+✖ target boot refuses invalid legacy core list before profile/token adoption and retains exact bytes (1537.514ms)
+  AssertionError [ERR_ASSERTION]: {"status":200,"data":{"root":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\native-config-tests-ScZZpe\\fixture-3EGIcC\\Vault Ω","configDir":".target","configurationOwner":"3cf9c6308b084a39aef365d82806f5fe","token":"6c79cc40d0234d819e8d66bfef97bc28","exists":true}}
+  
+  200 !== 422
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/native-config-directory.test.mjs:329:53)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\native-config-directory.test.mjs:324:44
+✖ target boot refuses malformed implemented core settings before profile/token adoption and retains exact bytes (1384.9664ms)
+  AssertionError [ERR_ASSERTION]: {"status":200,"data":{"root":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\native-config-tests-ScZZpe\\fixture-Ugj0NH\\Vault Ω","configDir":".target","configurationOwner":"0b5c83f66d1d45de9ff293a9710112c2","token":"b2b09af6f92b48ccacb36bb8af83ad57","exists":true}}
+  
+  200 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/native-config-directory.test.mjs:329:53)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\native-config-directory.test.mjs:324:44
+✖ target boot refuses non-object implemented core settings before profile/token adoption and retains exact bytes (1310.1987ms)
+  AssertionError [ERR_ASSERTION]: {"status":200,"data":{"root":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\native-config-tests-ScZZpe\\fixture-Ph32Zt\\Vault Ω","configDir":".target","configurationOwner":"ea01e51d678a44a181148febc7d0d366","token":"2d83d027cfbc47f5aec21858b271406e","exists":true}}
+  
+  200 !== 422
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/native-config-directory.test.mjs:329:53)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\native-config-directory.test.mjs:324:44
+✖ target boot refuses invalid disabled core settings before profile/token adoption and retains exact bytes (1229.9363ms)
+  AssertionError [ERR_ASSERTION]: {"status":200,"data":{"root":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\native-config-tests-ScZZpe\\fixture-XibUcQ\\Vault Ω","configDir":".target","configurationOwner":"e219280de5e54d819754d6075a17f4a7","token":"27e3133646b54d26892a4c5a79dfb19c","exists":true}}
+  
+  200 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/native-config-directory.test.mjs:329:53)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\native-config-directory.test.mjs:324:44
+✖ target boot refuses invalid legacy migration shape before profile/token adoption and retains exact bytes (1663.2167ms)
+  AssertionError [ERR_ASSERTION]: {"status":200,"data":{"root":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\native-config-tests-ScZZpe\\fixture-CtMrfF\\Vault Ω","configDir":".target","configurationOwner":"f21621216c58453595e5260c6f3275e0","token":"e761af3680d047d28507afb59e6f45da","exists":true}}
+  
+  200 !== 422
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/native-config-directory.test.mjs:329:53)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\native-config-directory.test.mjs:324:44
+✖ target boot refuses malformed managed workspace JSON before profile/token adoption and retains exact bytes (1539.1593ms)
+  AssertionError [ERR_ASSERTION]: {"status":200,"data":{"root":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\native-config-tests-ScZZpe\\fixture-GKAKt2\\Vault Ω","configDir":".target","configurationOwner":"e4e2f7a8976c4294a6a431f1a9cd7ba6","token":"9c66f3a9bf0c45a4b52250e90162ca57","exists":true}}
+  
+  200 !== 422
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/native-config-directory.test.mjs:329:53)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\native-config-directory.test.mjs:324:44
+✖ target boot refuses invalid managed workspace schema before profile/token adoption and retains exact bytes (1213.1775ms)
+  AssertionError [ERR_ASSERTION]: {"status":200,"data":{"root":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\native-config-tests-ScZZpe\\fixture-I7L4mu\\Vault Ω","configDir":".target","configurationOwner":"da900cc09fe54967addcfa3f889d0397","token":"c385a170933a4b0cb56fffb5eb389e9f","exists":true}}
+  
+  200 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/native-config-directory.test.mjs:329:53)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\native-config-directory.test.mjs:351:1
+✖ target boot rechecks an altered reviewed target before commit and leaves its old profile/config usable (1173.3799ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/native-config-directory.test.mjs:358:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -72,6 +72,8 @@ function traceObsidianImport(value: unknown): { imported: ImportedWorkspace; con
   let count = 0;
   const visit = (value: unknown, depth: number, kind?: string): Tree => {
     const node = object(value, "A workspace item");
+    if (node.stacked !== undefined && typeof node.stacked !== "boolean") { throw new Error("A tab group's stacked flag must be Boolean."); }
+    if (node.stacked === true && node.type !== "tabs") { throw new Error("Only a tab group may be stacked."); }
     if (depth > 64 || ++count > 4096 || typeof node.id !== "string" || !/^[a-zA-Z0-9_-]{1,64}$/.test(node.id) || identifiers.has(node.id)) {
       throw new Error("Workspace items need unique identifiers, within 4,096 items and 64 levels.");
     }
@@ -108,8 +110,7 @@ function traceObsidianImport(value: unknown): { imported: ImportedWorkspace; con
     if (node.type === "tabs") {
       const currentTab = node.currentTab ?? 0;
       if (!Number.isInteger(currentTab) || Number(currentTab) < 0 || Number(currentTab) >= node.children.length) { throw new Error("The selected workspace tab is out of range."); }
-      if (node.stacked === true) { warnings.add("Stacked tabs open as regular tabs; the original stacking preference is retained for export."); }
-      return { id: node.id, type: "tabs", ...dimension, currentTab: Number(currentTab), children: node.children.map(child => visit(child, depth + 1, "leaf") as LeafLayout) };
+      return { id: node.id, type: "tabs", ...dimension, ...(node.stacked === true ? { stacked: true } : {}), currentTab: Number(currentTab), children: node.children.map(child => visit(child, depth + 1, "leaf") as LeafLayout) };
     }
     if (node.type !== "split" || node.direction !== "horizontal" && node.direction !== "vertical") { throw new Error("Workspace splits need a horizontal or vertical direction."); }
     return { id: node.id, type: "split", ...dimension, direction: node.direction, children: node.children.map(child => {
@@ -136,7 +137,10 @@ function traceObsidianImport(value: unknown): { imported: ImportedWorkspace; con
       identifiers.add(node.id);
       if (++count > 4096) { throw new Error("A workspace may contain at most 4,096 items."); }
     }
-    return { width, collapsed: node.collapsed === true, ...(empty ? {} : { root: visit(node, 0, "split") as SplitLayout }) };
+    const root = empty ? undefined : visit(node, 0, "split") as SplitLayout;
+    const hasStacked = (part: SplitLayout | TabsLayout): boolean => part.type === "tabs" ? part.stacked === true : part.children.some(hasStacked);
+    if (root && hasStacked(root)) { throw new Error("Sidebar tab groups cannot be stacked."); }
+    return { width, collapsed: node.collapsed === true, ...(root ? { root } : {}) };
   };
   const left = side(original.left), right = side(original.right);
   const mainActive = [...leaves][0];
@@ -250,6 +254,9 @@ export function exportObsidianWorkspace(layout: WorkspaceLayout, template: unkno
     if (node.type === "tabs") {
       if (node.currentTab || prior && Object.hasOwn(prior, "currentTab")) { result.currentTab = node.currentTab; }
       else { delete result.currentTab; }
+      if (node.stacked) { result.stacked = true; }
+      else if (prior && Object.hasOwn(prior, "stacked")) { result.stacked = false; }
+      else { delete result.stacked; }
     } else { result.direction = node.direction; }
     return result;
   };

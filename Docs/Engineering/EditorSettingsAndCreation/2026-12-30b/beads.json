@@ -1,0 +1,813 @@
+{
+  "status": "verified-finite-children-closed",
+  "sourceFingerprint": "48b2424b9cc48a7c04bdbdf1df695185be31225a275928753f886e83bb110429",
+  "closed": [
+    {
+      "id": "Slopsidian-v16.14.22",
+      "title": "Markdown editor formatting, paragraph and insertion menus and commands",
+      "description": "The actual Markdown source/Live Preview context menu in client/workspace.ts currently offers only Cut/Copy/Paste/Select all. The supplied local Obsidian 1.12.7 app.js (cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851) also composes Formatting, Paragraph and Insert actions. Add a coherent supported group of actual inline formatting, line/heading/list/quote transforms and link/fenced block/callout/rule insertions with ordinary command-palette/default shortcut consumers.\n\nBind menu callbacks to the offered editor/file/session/document/vault/leaf intent, without activating or saving independent panes during menu composition. Refuse stale selections/documents/owners and read-only or mutation-locked writes; keep local selection/navigation available. Preserve existing public editor-menu contributions and guarded clipboard behavior. Use real CodeMirror transactions with one-action undo/redo, multiple-selection and newline-aware behavior.\n\nThis child covers only the implemented and measured supported editor action group. The broader contextual/menu inventory parent remains unchanged, including private/native menu families, token/link/spellcheck, table/footnote/clear-formatting nuances, mobile and physical OS delivery. Do not claim latest/full-upstream equivalence from supplied original component ports.\n",
+      "acceptance_criteria": "Actual Source and Live Preview menus, commands and default formatting shortcuts transform the exact offered/current editor. Verify checked/disabled rows, passive inactive composition, stale owner/selection/queued mutation refusal, one-action Undo/Redo, multiple selections and CRLF/mixed boundaries. Compare selected original components and capture readable light/dark/narrow states in hidden native and browser applications. Record remaining unsupported original families without weakening the parent scope.",
+      "status": "closed",
+      "priority": 1,
+      "issue_type": "feature",
+      "assignee": "RonSijm",
+      "owner": "RonSijm",
+      "created_at": "2026-12-30T18:58:03Z",
+      "created_by": "RonSijm",
+      "updated_at": "2026-12-30T21:12:28Z",
+      "started_at": "2026-12-30T18:58:12Z",
+      "closed_at": "2026-12-30T21:12:28Z",
+      "close_reason": "Completed24 supported Markdown Formatting/Paragraph/Insert actions, shared palette/default Ctrl+B/Ctrl+I/Ctrl+K commands and painted clipboard menu icons. Actual Source/LivePreview menus retain exact offered editor/file/session/document/selection/vault/leaf intent, passive inactive composition, dirty peer focus/history, read-only and mutation-lock refusal, one-action Undo/Redo, multi-selection and CRLF/mixed boundaries.41 meaningful CM/menu/clipboard/owner tests and469 selected original line/link/block comparisons pass. Actual C4 native+OPFS pass20groups/two hidden windows, with18 inspected principal dark/light/narrow images; two C8 before captures and superseded C1 focus/C3 visual-fixture failures are separate. Mobile/physical input, spellcheck/token/table/clear-formatting nuances and wider original menus remain on the parent.\n\nFinal C4 source 48b2424b9cc48a7c04bdbdf1df695185be31225a275928753f886e83bb110429/1389 passes all eight gates:19462 default+56 separate GitHub tests (19518 distinct), typecheck, UI/Debug/native package/WASM publish+verification. Three bounded roles pass85 actual functional groups in7 primary normal sessions/16 wholly hidden unfocused windows, with64 inspected principal images. Editor uses C4; Settings/Bases reports retain C3 91560f21... and exact raw two-epoch proof shows the only changed input is a39-byte spellcheck test-fixture initialization, with all assertions retained. Both1389-member archives, all1388 other raw inputs and7817 broader build inputs are bound. All1134 portable members/exact stage/no Data extras match.31 prior formal receipts, unchanged HEAD/empty staged diff and all4271 baseline dirty records remain retained. Durable guide:Code/Docs/Engineering/EditorSettingsAndCreation/2026-12-30b/README.md; manifest and recorded runtime epochs are authoritative. Selected supplied original1.12.7 methods/declared ports only, not latest/full-original bootstrap. Adapter native restart timeout is unresolved in Slopsidian-b98.9.2; its failed cohort and noncausal diagnostic are excluded from these three completed roles. No dependency/SDK/security-policy changes, source commits or remote sync. Broader roadmap and user goal remain active.\n",
+      "labels": [
+        "area-ui",
+        "remaining-work",
+        "roadmap"
+      ],
+      "dependencies": [
+        {
+          "id": "Slopsidian-v16.14",
+          "title": "Complete contextual file, tab, pane and window menu inventories",
+          "description": "Compare supported actions for the actual selected file/view/leaf rather than assuming a universal menu row count. Copy path/URL, view modes, Find/Replace, linking, group pinning and many file hooks are already delivered; audit remaining bookmark/history/window/export and contextual availability behavior.\n\nRemaining roadmap work: do not infer completion from an older fixed candidate score or a passing retry. Keep host limitations, version-specific evidence and intentional extensions explicit.\n\nProvenance: roadmap-backfill-2026-12-27; source checkout D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code; checkout HEAD f479a9f71551fdf40c50218e08dd44b943d55e3b. Source excerpts retain their original dated evidence and may mention narrower or superseded historical gaps; the normalized scope above controls this issue.\n\nSource evidence:\n\nDocs/Project/ROADMAP.md:3-5\nSHA-256 of source file: 0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b\n**2026-11-30 — tables, Bases, file actions and background validation:** direct rendered table editing/Undo, Reading/Live Preview table layout, compact Bases controls, inactive-tab Copy path/URL, global link-update choices, embedded PNG/JPEG HTML paste and selected neutral palettes are implemented within their recorded scope. 520 UI checks in 17 hidden collections, 5260 default tests across 267 modules +49 GitHub tests and all five build/check steps pass. Current accepted runs record zero foreground intrusions; the corrected earlier startup-dialog incident and unresolved isolated CLR startup failure remain retained. Broader UI/UX and roadmap work stay open. [Behavior, evidence and remaining work](../Engineering/TABLES-BASES-LINK-POLICIES-2026-11-29.md).\n\n**2026-11-29 — document actions and editing defaults:** linked view menus, Link/Unlink tab, group pinning and Back/Forward, normal-note paste/drop, Editor defaults and Appearance accent controls are implemented and checked against the retained default reference. 459 UI checks in 15 hidden collections, 4980 default tests across 258 modules +49 GitHub-vault tests and five build/check steps pass. 9 current images reviewed; 15265 foreground samples, zero intrusions. Narrow Bases toolbar/layout, table authoring, further menus/input and broader UI/UX parity remain open. [Behavior, evidence and remaining work](../Engineering/DOCUMENT-ACTIONS-EDITING-DEFAULTS-2026-11-29.md).\n\nDocs/Project/ROADMAP.md:54-67\nSHA-256 of source file: 0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b\n## Files, Outline and tab menu cleanup, 2026-11-28\n\nFiles/Outline secondary controls now live in real icon menus instead of extra More disclosures; sorting uses six checked renderer choices. Selected sidebar tabs and ordinary tabs support pointer/keyboard menus, with a separate onTabMenu hook for hidden tabs. 10 hidden collections / 187 checks, 4157 complete default tests in 230 modules, 49 GitHub checks and all five builds/verification steps pass. 15 current images are reviewed; 5576 foreground samples show zero intrusions. Full inventories, remaining presentation and broader UI/UX/roadmap acceptance stay open. [Behavior, evidence and remaining work](../Engineering/SIDEBAR-MENUS-2026-11-28.md).\n\n\n## Tab menu ownership and background validation, 2026-11-28\n\nInactive tabs keep Close/Pin/Move without hidden-pane hooks. Visible nonactive notes offer Add property/Export for their own owner without changing the active pane on menu opening; ordinary command guards remain authoritative on invocation. 11 hidden collections / 185 checks, 4137 complete default tests in 230 modules, 49 GitHub checks and all five build/verification steps pass. 9 selected current images are reviewed; 6838 foreground samples show zero intrusions. Files/Outline More presentation, complete inventories and the broader UI/UX/roadmap remain open. [Behavior, validation and remaining work](../Engineering/TAB-MENU-OWNERSHIP-2026-11-28.md).\n\n\n## Pane menus, core icons and sidebar defaults, 2026-11-28\n\nPane ellipses now open real sectioned menus with checked view modes, Find/Replace, file confirmations and view/file/leaf hooks. Core icons load without community plugins; plugin-free browser menu icons/checks now visibly paint. Fresh sidebars use 300px while saved widths remain authoritative. 11 current hidden collections / 179 checks, 4130 default tests in 230 modules, 49 GitHub checks and all five builds/verification steps pass. 13 images are reviewed and 7021 foreground samples show zero intrusions. Full menu inventories, More presentation, remaining UI/UX and the broader roadmap stay open. [Behavior, visual diagnosis and remaining work](../Engineering/PANE-MENUS-AND-ICONS-2026-11-28.md).\n\n\nDocs/Features/APPLICATION.md:1185\nSHA-256 of source file: a534aa45572f777afed99481343a0ebfcd1cccf2ec32eaba4e217dfdfba4d427\n| Context menus | Verified shared subset | Public DOM Menu/Item/Separator, actual file/editor events, pointer/keyboard dismissal and plugin extensions. Editor actions retain guarded clipboard/selection behavior. | Native/popout/private and complete tab menus, full hotkey scopes and visual equivalence. Actual clipboard permissions remain unverified; acceptance uses a bounded API fixture. |",
+          "acceptance_criteria": "Maintain a default-reference action matrix per owner/state, implement each supported remaining action with correct checked/disabled/keyboard/pointer/owner behavior, and verify inactive/hidden/pinned/read-only/popout contexts without unintended activation or writes.",
+          "notes": "Resumed after closing Slopsidian-dej.17. Found a concrete retained default-reference gap: reference 1.15.1 Back/Forward buttons offer nearest-first history menus and direct jumps; current Slopsidian had only one-step buttons. Implementing owner-bound DOM menus, direct serialized history selection, keyboard/Escape and renderer hold behavior, with current regression and three-host background runtime validation. Wider bookmark/window/export inventories remain open; this issue will not be closed for this subset.\nProgress 2026-12-27: bounded child Slopsidian-v16.14.1 is implemented, verified and closed. Back/Forward history menus now preserve owner/pin/group/history/file identities, allow direct jumps, support keyboard/Escape and guarded renderer hold/release, and avoid activating an inactive pane on menu opening. Frozen-source validation passed five builds, 5,500+49 tests and native/OPFS/cached-read-only application checks; twelve durable screenshots and full owner/state inventory are in Code/Docs/Engineering/CONTEXT-MENU-INVENTORY.md. Receipt SHA256 2937edc5a0d36901d3fcde8e0e8bceab3026ecfa6716445c0ea693e74a94a600. This parent remains in progress: finish measured bookmark, file/tab/pane/window/export inventories; historical custom-view titles/icons and modified-click duplication; broader read-only/popout/physical-platform and default-reference comparison. Settings inventory remains separate in Slopsidian-v16.15. Do not reopen delivered inline Bases or history menus from older gap text.\nProgress 2026-12-27: child Slopsidian-v16.14.2 is implemented, independently verified and closed. Actual saved-file/non-root-folder menus now offer Bookmark/Edit bookmark, with filled saved-file header indicators, fixed-target title-focused dialogs and stale file/provider/configuration/modal queue guards. Candidate-4 0bfa8033a9112781c293b5bb1aa72ac5a55a6f6017cdbec14f17a15a909a479f passed five build steps, 5514 default tests/280 modules +49 GitHub tests and native/OPFS/cached-read-only collections (16 bookmark checks; native 60 total), with zero window show/focus events. Seventeen durable captures and the current owner/state matrix are in Code/Docs/Engineering/CONTEXT-MENU-INVENTORY.md and BookmarkFileActions/2026-12-27. Receipt SHA256 6cb1afd3ebceecb75cdba5469f9a8b02c820091bf2cb7fd7d5e776b19278770f; all 1178 capsule outputs independently rehashed. Resume this parent for remaining per-view/custom-view/hidden-tab/window/export/external-application inventories, historical custom-view labels/icons and modified history-click duplication. Graph/browser-specific bookmark headers and full private targets/drag-drop/path identity remain open; do not close Slopsidian-tyv.21 for the file-context subset. Full Settings inventory remains Slopsidian-v16.15. No physical popout/OS/latest-upstream equivalence is inferred.",
+          "status": "in_progress",
+          "priority": 1,
+          "issue_type": "task",
+          "assignee": "RonSijm",
+          "owner": "RonSijm",
+          "created_at": "2026-12-27T12:31:30Z",
+          "created_by": "RonSijm",
+          "updated_at": "2026-12-27T17:45:41Z",
+          "started_at": "2026-12-27T16:20:06Z",
+          "lease_expires_at": "2026-12-27T16:25:06Z",
+          "heartbeat_at": "2026-12-27T16:20:06Z",
+          "external_ref": "slopsidian-roadmap:menu-inventories",
+          "metadata": {
+            "roadmap_import": {
+              "key": "menu-inventories",
+              "batch": "roadmap-backfill-2026-12-27",
+              "sources": [
+                {
+                  "end": 5,
+                  "file": "Docs/Project/ROADMAP.md",
+                  "line": 3,
+                  "sha256": "0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b"
+                },
+                {
+                  "end": 67,
+                  "file": "Docs/Project/ROADMAP.md",
+                  "line": 54,
+                  "sha256": "0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b"
+                },
+                {
+                  "end": 1185,
+                  "file": "Docs/Features/APPLICATION.md",
+                  "line": 1185,
+                  "sha256": "a534aa45572f777afed99481343a0ebfcd1cccf2ec32eaba4e217dfdfba4d427"
+                }
+              ],
+              "source_head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+              "source_root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+              "classification": "remaining-work"
+            }
+          },
+          "labels": [
+            "area-ui",
+            "remaining-work",
+            "roadmap"
+          ],
+          "dependency_type": "parent-child"
+        }
+      ],
+      "parent": "Slopsidian-v16.14",
+      "dependent_count": 0,
+      "dependency_count": 1,
+      "comment_count": 1,
+      "comments_omitted": true,
+      "revision": "-1732695713139134188"
+    },
+    {
+      "id": "Slopsidian-v16.15.7",
+      "title": "Settings search results, exact routes and nested keyboard focus",
+      "description": "Continue the existing Settings parent with measured shared-controller gaps: zero-result Enter currently opens a hidden General option; global exact routes cannot reveal controls behind local group filters; Back loses its exact originating row; shared/duplicate definition objects and reused page objects select or filter the wrong occurrence. Implement visible-only keyboard navigation, full numeric route ownership and readable search breadcrumbs. Preserve all original broader Settings inventory/default/window acceptance, queued saves, async owners and close gates. Global preference search is explicitly a Slopsidian extension to the supplied original1.12.7 Settings component, not a native behavior claim.\n",
+      "acceptance_criteria": "Verify real shared/modal and owned-window Settings keyboard/pointer/search behavior; zero-result no-op, exact duplicate/local-filter route, disabled/hidden targets and Back focus; readable light/dark/narrow captures on supported native/browser hosts. Meaningful red/green regressions and full integrated gates pass. Parent full scope remains unchanged.",
+      "status": "closed",
+      "priority": 1,
+      "issue_type": "task",
+      "assignee": "RonSijm",
+      "owner": "RonSijm",
+      "created_at": "2026-12-30T19:16:39Z",
+      "created_by": "RonSijm",
+      "updated_at": "2026-12-30T21:12:33Z",
+      "started_at": "2026-12-30T19:16:41Z",
+      "closed_at": "2026-12-30T21:12:33Z",
+      "close_reason": "Completed Settings zero-result no-op, visible-only keyboard navigation, literal contextual breadcrumbs, exact numeric duplicate/shared routes, blocked-local-filter reveal, retained occurrence queries through move/sharing/removal/restoration and exact Back focus. General accepted saves drain before navigation, retain render/source/row/document ownership and only controller-authorized recovery rebases. Actual C3 native/genuine OPFS/cache-only pass45groups/12hidden windows/39inspected images with saved bytes, opaque data, queues and unrelated CodeMirror state retained. Red/green removed-owner/new-sharing regressions and full final gates pass. Global preference search is an explicit Slopsidian extension to supplied1.12.7. Parent full inventory/default/presentation/window scope remains open.\n\nFinal C4 source 48b2424b9cc48a7c04bdbdf1df695185be31225a275928753f886e83bb110429/1389 passes all eight gates:19462 default+56 separate GitHub tests (19518 distinct), typecheck, UI/Debug/native package/WASM publish+verification. Three bounded roles pass85 actual functional groups in7 primary normal sessions/16 wholly hidden unfocused windows, with64 inspected principal images. Editor uses C4; Settings/Bases reports retain C3 91560f21... and exact raw two-epoch proof shows the only changed input is a39-byte spellcheck test-fixture initialization, with all assertions retained. Both1389-member archives, all1388 other raw inputs and7817 broader build inputs are bound. All1134 portable members/exact stage/no Data extras match.31 prior formal receipts, unchanged HEAD/empty staged diff and all4271 baseline dirty records remain retained. Durable guide:Code/Docs/Engineering/EditorSettingsAndCreation/2026-12-30b/README.md; manifest and recorded runtime epochs are authoritative. Selected supplied original1.12.7 methods/declared ports only, not latest/full-original bootstrap. Adapter native restart timeout is unresolved in Slopsidian-b98.9.2; its failed cohort and noncausal diagnostic are excluded from these three completed roles. No dependency/SDK/security-policy changes, source commits or remote sync. Broader roadmap and user goal remain active.\n",
+      "labels": [
+        "area-ui",
+        "remaining-work",
+        "roadmap"
+      ],
+      "dependencies": [
+        {
+          "id": "Slopsidian-v16.15",
+          "title": "Complete Settings inventory, preference search and window presentation",
+          "description": "Separate Settings windows and declarative preference search are implemented. Compare the remaining pages, nested focus/search semantics, control defaults, labels, layout and window chrome to the current default reference.\n\nRemaining roadmap work: do not infer completion from an older fixed candidate score or a passing retry. Keep host limitations, version-specific evidence and intentional extensions explicit.\n\nProvenance: roadmap-backfill-2026-12-27; source checkout D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code; checkout HEAD f479a9f71551fdf40c50218e08dd44b943d55e3b. Source excerpts retain their original dated evidence and may mention narrower or superseded historical gaps; the normalized scope above controls this issue.\n\nSource evidence:\n\nDocs/Project/ROADMAP.md:74-77\nSHA-256 of source file: 0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b\n## Settings windows, search and background validation, 2026-11-28\n\nThe UI/UX checkup delivers owned Settings windows with an in-page preference/fallback, declarative preference search and exact nested focus, save-gated closure and safer page/leave lifecycles. General retains its About text and shared switch, with reference-aligned General/Editor icons. 7 fresh background collections / 99 checks, 4079 complete default tests in 225 modules and 49 GitHub regressions pass; all five builds/verification steps pass. 20 selected PNGs are reviewed. Native audits and 2447 foreground samples show zero focus intrusions. Full Settings inventory, search/style/chrome parity and foreground/platform acceptance remain open. [Delivered behavior, diagnostics and remaining work](../Engineering/SETTINGS-WORKFLOW-2026-11-28.md).\n\n\nDocs/Engineering/SETTINGS-WORKFLOW-2026-11-28.md:1\nSHA-256 of source file: c6adcc49bf852ec6986deb78daf85bd357d4d9e4d52a9671aa202bb7ec1a52d0\n# Settings windows, search and background validation, 2026-11-28",
+          "acceptance_criteria": "Record a page/preference inventory, close measured unsupported controls/search/navigation differences, retain async owner and save-gated close behavior, and capture readable light/dark/narrow states on both supported hosts.",
+          "status": "in_progress",
+          "priority": 1,
+          "issue_type": "task",
+          "assignee": "RonSijm",
+          "owner": "RonSijm",
+          "created_at": "2026-12-27T12:31:31Z",
+          "created_by": "RonSijm",
+          "updated_at": "2026-12-30T02:18:59Z",
+          "started_at": "2026-12-30T02:18:59Z",
+          "lease_expires_at": "2026-12-30T02:23:59Z",
+          "heartbeat_at": "2026-12-30T02:18:59Z",
+          "external_ref": "slopsidian-roadmap:settings-inventory",
+          "metadata": {
+            "roadmap_import": {
+              "key": "settings-inventory",
+              "batch": "roadmap-backfill-2026-12-27",
+              "sources": [
+                {
+                  "end": 77,
+                  "file": "Docs/Project/ROADMAP.md",
+                  "line": 74,
+                  "sha256": "0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b"
+                },
+                {
+                  "end": 1,
+                  "file": "Docs/Engineering/SETTINGS-WORKFLOW-2026-11-28.md",
+                  "line": 1,
+                  "sha256": "c6adcc49bf852ec6986deb78daf85bd357d4d9e4d52a9671aa202bb7ec1a52d0"
+                }
+              ],
+              "source_head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+              "source_root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+              "classification": "remaining-work"
+            }
+          },
+          "labels": [
+            "area-ui",
+            "remaining-work",
+            "roadmap"
+          ],
+          "dependency_type": "parent-child"
+        }
+      ],
+      "parent": "Slopsidian-v16.15",
+      "dependent_count": 0,
+      "dependency_count": 1,
+      "comment_count": 1,
+      "comments_omitted": true,
+      "revision": "3756670376198530582"
+    },
+    {
+      "id": "Slopsidian-dej.22.6",
+      "title": "Bases creation fallback metadata frames, explicit nulls and typed date prototypes",
+      "description": "Resume the existing Bases creation parent with proved gaps against exact supplied1.12.7 FY/RY/BY/AY/DY method bodies and declared metadata frames. Separate prospective File from registry Note/This prototypes; retain original saved Context file metadata in fallback placement/default expressions. Preserve explicit native null fallback and exact date-widget snapshot clock rather than truncating to midnight. Bind all prototype input-type dependencies even when output properties differ. Existing guarded two-phase/create-only/template/conflict/acknowledged-file retention remains authoritative. Broader parser/context/template/placement/mobile/locale acceptance remains on the original parent.\n",
+      "acceptance_criteria": "Selected exact original fallback/default/placement comparisons pass alongside finite/fuel/security/cycle controls. Actual hidden native and writable browser review/create/template/manual/conflict and acknowledged retention keep original notes and dirty peers exact. Type registry changes retire held review; ordinary evaluator failures retain their existing contract. Full integrated tests/builds and durable representative captures pass; parent scope stays intact.",
+      "status": "closed",
+      "priority": 1,
+      "issue_type": "task",
+      "assignee": "RonSijm",
+      "owner": "RonSijm",
+      "created_at": "2026-12-30T19:16:43Z",
+      "created_by": "RonSijm",
+      "updated_at": "2026-12-30T21:12:37Z",
+      "started_at": "2026-12-30T19:16:44Z",
+      "closed_at": "2026-12-30T21:12:37Z",
+      "close_reason": "Completed Bases creation fallback saved File metadata frames separate from Note/This prototypes, explicit native null fallback and exact typed date/datetime snapshot clocks. Saved-property placement and full observed prototype input registry bind review leases; real type changes/revert retire them while unchanged metadata refresh stays usable. Ordinary evaluator failure/fuel/cycle/security contracts are retained. Actual C3 native+genuine OPFS pass20groups/two hidden windows/eight exact create acknowledgements, with original bytes, dirty-peer state/Undo, template/manual/Cancel/conflict/stale/acknowledged retention and replay refusal verified. Seven principal images inspected. Preview JSON is explicitly pre-ACK; post-ACK is proved by strict completion checkpoints/journals+independent bytes. PID reuse and excluded collector attempts remain documented. Broader Bases creation parent stays open.\n\nFinal C4 source 48b2424b9cc48a7c04bdbdf1df695185be31225a275928753f886e83bb110429/1389 passes all eight gates:19462 default+56 separate GitHub tests (19518 distinct), typecheck, UI/Debug/native package/WASM publish+verification. Three bounded roles pass85 actual functional groups in7 primary normal sessions/16 wholly hidden unfocused windows, with64 inspected principal images. Editor uses C4; Settings/Bases reports retain C3 91560f21... and exact raw two-epoch proof shows the only changed input is a39-byte spellcheck test-fixture initialization, with all assertions retained. Both1389-member archives, all1388 other raw inputs and7817 broader build inputs are bound. All1134 portable members/exact stage/no Data extras match.31 prior formal receipts, unchanged HEAD/empty staged diff and all4271 baseline dirty records remain retained. Durable guide:Code/Docs/Engineering/EditorSettingsAndCreation/2026-12-30b/README.md; manifest and recorded runtime epochs are authoritative. Selected supplied original1.12.7 methods/declared ports only, not latest/full-original bootstrap. Adapter native restart timeout is unresolved in Slopsidian-b98.9.2; its failed cohort and noncausal diagnostic are excluded from these three completed roles. No dependency/SDK/security-policy changes, source commits or remote sync. Broader roadmap and user goal remain active.\n",
+      "labels": [
+        "area-bases",
+        "remaining-work",
+        "roadmap"
+      ],
+      "dependencies": [
+        {
+          "id": "Slopsidian-dej.22",
+          "title": "Create Bases rows using inferred filter and template defaults",
+          "description": "Reviewed explicit one-note creation exists. Inference of row/file defaults from filters and wider templates/configuration remains open.\n\nRemaining roadmap work: do not infer completion from an older fixed candidate score or a passing retry. Keep host limitations, version-specific evidence and intentional extensions explicit.\n\nProvenance: roadmap-backfill-2026-12-27; source checkout D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code; checkout HEAD f479a9f71551fdf40c50218e08dd44b943d55e3b. Source excerpts retain their original dated evidence and may mention narrower or superseded historical gaps; the normalized scope above controls this issue.\n\nSource evidence:\n\nDocs/Features/BASES.md:329-333\nSHA-256 of source file: d42561421d8916d028ad4b67411e9849e0cd8eedc371e9077f5164a962d837a6\nRemaining requirements include other reference view renderers, remote/arbitrary covers and virtualization,\nwider-fence/other-document/static/nested embed authoring, self-row edits, further group value types/presentation, visual filters and formula/label authoring outside proved saved-view layouts, and presentation beyond the current\ncolumns/sort/limit/grouping controls, inferred row/file defaults from filters, larger/raw-typed/wider export formats,\nthe full formula/date/link/type system, plugin registration/public/private\nBases APIs, wider contextual `this` behavior beyond supported local note embeds, larger vaults and\n\nDocs/Engineering/CONFIG-MULTILINE-EXPORT-2026-11-21.md:45-47\nSHA-256 of source file: b578a80a146fac68f61fe415a96c50640898ee5bc4d7019106cbc565dd852acb\n## Remaining work\n\nWider Bases filters/configuration/templates/inferred defaults, additional view types and complete formula/type/plugin APIs remain open. Properties retains unsupported YAML ownership/layouts, wider widgets and serialization/provider parity. Canvas retains rich Markdown/media rendering in exports, more formats, larger-scale/device/gesture and original-runtime comparison. Physical audio-device acceptance, additional codecs/durations, authorized Sync/Publish services, signing/distribution/updates and broader accessibility/localization/release acceptance remain separate.",
+          "acceptance_criteria": "Compare native inference and placement rules, show unambiguous resulting values/filename before creation, preserve exact typed values and conflict/create-only guards, and verify acknowledged-file retention when later ownership changes.",
+          "status": "in_progress",
+          "priority": 2,
+          "issue_type": "task",
+          "assignee": "RonSijm",
+          "owner": "RonSijm",
+          "created_at": "2026-12-27T12:32:16Z",
+          "created_by": "RonSijm",
+          "updated_at": "2026-12-29T09:20:27Z",
+          "started_at": "2026-12-29T09:20:27Z",
+          "lease_expires_at": "2026-12-29T09:25:27Z",
+          "heartbeat_at": "2026-12-29T09:20:27Z",
+          "external_ref": "slopsidian-roadmap:bases-inferred-defaults",
+          "metadata": {
+            "roadmap_import": {
+              "key": "bases-inferred-defaults",
+              "batch": "roadmap-backfill-2026-12-27",
+              "sources": [
+                {
+                  "end": 333,
+                  "file": "Docs/Features/BASES.md",
+                  "line": 329,
+                  "sha256": "d42561421d8916d028ad4b67411e9849e0cd8eedc371e9077f5164a962d837a6"
+                },
+                {
+                  "end": 47,
+                  "file": "Docs/Engineering/CONFIG-MULTILINE-EXPORT-2026-11-21.md",
+                  "line": 45,
+                  "sha256": "b578a80a146fac68f61fe415a96c50640898ee5bc4d7019106cbc565dd852acb"
+                }
+              ],
+              "source_head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+              "source_root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+              "classification": "remaining-work"
+            }
+          },
+          "labels": [
+            "area-bases",
+            "remaining-work",
+            "roadmap"
+          ],
+          "dependency_type": "parent-child"
+        }
+      ],
+      "parent": "Slopsidian-dej.22",
+      "dependent_count": 0,
+      "dependency_count": 1,
+      "comment_count": 1,
+      "comments_omitted": true,
+      "revision": "2790870810432835077"
+    }
+  ],
+  "keptOpen": [
+    {
+      "id": "Slopsidian-6rz.5.2.5",
+      "title": "Raw UTF-8 adapter BOM semantics and checked cached read-only hidden reads",
+      "description": "Resume original filesystem adapter parent using exact supplied1.12.7 FileSystemAdapter raw UTF-8 read/write/append/process methods. Public adapter I/O must expose and preserve exactly caller-provided BOM codepoints, including BOM-only files plus BOM-leading append, while ordinary Vault/config logical readers preserve their separate established convention. Keep checked native/FSA identity/version/root/config coherence, strict UTF-8/size/queue/owner guards. Complete cached GitHub read-only /api/adapter/file read acknowledgements from already bound blobs, with raw hash/git identity and no remote access or writers. Normalize native extended-prefix drive/UNC URL helpers where measured wrong. Retain wider path/encoding/physical identity/atomicity/concurrency/durability acceptance on the unchanged parent.\n",
+      "acceptance_criteria": "Meaningful before/after native HTTP, real BrowserVault/FSA and cached read-only tests prove exact raw BOM bytes, strict malformed UTF-8 behavior, ordinary Vault/config compatibility, stale versions/owners/queues and no-op append/write. Actual hidden native/browser boundary checks verify independent file bytes and clean normal shutdown. Selected local native path helpers are source-bound; remaining punctuation/platform/reparse limits explicit. Full integrated gates pass without dependency or security-policy changes.",
+      "status": "in_progress",
+      "priority": 1,
+      "issue_type": "task",
+      "assignee": "RonSijm",
+      "owner": "RonSijm",
+      "created_at": "2026-12-30T19:16:45Z",
+      "created_by": "RonSijm",
+      "updated_at": "2026-12-30T19:16:47Z",
+      "started_at": "2026-12-30T19:16:47Z",
+      "lease_expires_at": "2026-12-30T19:21:47Z",
+      "heartbeat_at": "2026-12-30T19:16:47Z",
+      "labels": [
+        "area-files",
+        "remaining-work",
+        "roadmap"
+      ],
+      "dependencies": [
+        {
+          "id": "Slopsidian-6rz.5.2",
+          "title": "Complete hidden-path adapter operations, encoding and native/root contracts",
+          "description": "Remaining scope after the separate visible-file write-contract child: compare the full installed DataAdapter/FileSystemAdapter contract against implementation, then complete generic hidden/configuration path text/binary reads, writes and mutations with version/identity/reparse, configuration coherence and partial-outcome guards. Verify sensitive existence checks, resource/name/native path helpers, native static filesystem APIs and bounded encoding/file-type/root behavior. Retain the full original parent scope; document evidence-based host limitations and do not declare full compatibility from visible-file append tests. Source baseline: SDK declarations node_modules/obsidian/obsidian.d.ts DataAdapter3181/FileSystemAdapter4492; client/vault.ts adapter currently restricts most operations to loaded visible entries.",
+          "acceptance_criteria": "Promised adapter methods operate against actual native/browser files, including supported hidden paths, or have precise evidenced host limitations. Verify root aliases, exact case checks, traversal/reparse/identity/concurrent modifications, binary/encoding errors, live drafts and configuration versions. Close parent only after all child scope and remaining original acceptance are verified.",
+          "status": "in_progress",
+          "priority": 2,
+          "issue_type": "task",
+          "assignee": "RonSijm",
+          "owner": "RonSijm",
+          "created_at": "2026-12-29T01:30:01Z",
+          "created_by": "RonSijm",
+          "updated_at": "2026-12-29T01:56:59Z",
+          "started_at": "2026-12-29T01:56:59Z",
+          "lease_expires_at": "2026-12-29T02:01:59Z",
+          "heartbeat_at": "2026-12-29T01:56:59Z",
+          "labels": [
+            "area-files",
+            "remaining-work",
+            "roadmap"
+          ],
+          "dependency_type": "parent-child"
+        },
+        {
+          "id": "Slopsidian-b98.9.2",
+          "title": "Diagnose native adapter restart exceeding normal shutdown deadline",
+          "description": "Observed real failure in the source-bound hidden native adapter restart validation, C3 91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583/1389. The fresh restarted app passed independent raw UTF-8/BOM, Vault/configuration and owner checks, then its launcher did not exit within the unchanged strict10000ms normal shutdown gate. The main window closed and the backend logged its shutdown request; no actor or root cause is established. The helper forced owned cleanup, so this cohort is failed and excluded from acceptance.\n\nThe same unmodified artifact subsequently passed an isolated managed-observer diagnostic (current/restart shutdown394.3/238.8ms), but attaching the observer introduced delay and may perturb a race. This passing repeat does not resolve or replace the failure. Kernel-observer exit intervals with a1601 ExitTime sentinel are not exact exit timestamps. Exact actor identity/absence, raw stdout/stderr/error journals, request/nonce events and source hashes are retained. The earlier PowerShell observer was blocked by the ordinary script policy and was not bypassed; the replacement uses the existing SDK without machine/security changes.\n\nBounded structural hypothesis only: independent outer normal-close and stopBackend10000ms budgets span serial renderer-close/backend-drain/app.quit stages while the managed HostOptions shutdown budget is5000ms. Capture stage/exit-event identity and elapsed times without an observer-attach delay to distinguish launcher, backend and descendant exit; do not infer cause from this structural reading.\n\nFailed report: D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-3\\report.json\nSHA256 c81c507f3703041ab9319bcc0c5942f80e04704a04227449c3a6766277577483\nNoncausal diagnostic: D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\report.json\nSHA256 8d14623fe387bedca519bd734399350ee70c922096c565b85ba1ab721c798494\nSource/timeline finding: D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-shutdown-finding-c3.json\nSHA256 327bed3f42c4f0d51af36b85fffe058386ca7960442cb9f1ddb7ccb2ebe02179\n\nDurable batch guide is planned at Code/Docs/Engineering/EditorSettingsAndCreation/2026-12-30b/README.md. Slopsidian-6rz.5.2.5 remains in progress until its actual normal-shutdown acceptance is satisfied. Existing browser-only shutdown issue Slopsidian-b98.9.1 retains its separate host/epoch and is not presumed to have the same cause.\n",
+          "acceptance_criteria": "Preserve exact failed epoch and normal10000ms gate. Establish a source-bound stage/exit-event discriminator, identify and correct the demonstrated cause, and verify relevant regressions plus actual unmodified hidden native current/restart shutdown with complete error/nonce/OS exit evidence. A passing timing-perturbed diagnostic or relaxed timeout is insufficient. No SDK, signing or machine-policy changes.",
+          "status": "open",
+          "priority": 1,
+          "issue_type": "bug",
+          "owner": "RonSijm",
+          "created_at": "2026-12-30T20:57:57Z",
+          "created_by": "RonSijm",
+          "updated_at": "2026-12-30T20:57:57Z",
+          "labels": [
+            "area-quality",
+            "reliability",
+            "remaining-work",
+            "roadmap"
+          ],
+          "dependency_type": "blocks"
+        }
+      ],
+      "parent": "Slopsidian-6rz.5.2",
+      "dependent_count": 1,
+      "dependency_count": 2,
+      "comment_count": 2,
+      "comments_omitted": true,
+      "revision": "9093346668483488732"
+    },
+    {
+      "id": "Slopsidian-b98.9.2",
+      "title": "Diagnose native adapter restart exceeding normal shutdown deadline",
+      "description": "Observed real failure in the source-bound hidden native adapter restart validation, C3 91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583/1389. The fresh restarted app passed independent raw UTF-8/BOM, Vault/configuration and owner checks, then its launcher did not exit within the unchanged strict10000ms normal shutdown gate. The main window closed and the backend logged its shutdown request; no actor or root cause is established. The helper forced owned cleanup, so this cohort is failed and excluded from acceptance.\n\nThe same unmodified artifact subsequently passed an isolated managed-observer diagnostic (current/restart shutdown394.3/238.8ms), but attaching the observer introduced delay and may perturb a race. This passing repeat does not resolve or replace the failure. Kernel-observer exit intervals with a1601 ExitTime sentinel are not exact exit timestamps. Exact actor identity/absence, raw stdout/stderr/error journals, request/nonce events and source hashes are retained. The earlier PowerShell observer was blocked by the ordinary script policy and was not bypassed; the replacement uses the existing SDK without machine/security changes.\n\nBounded structural hypothesis only: independent outer normal-close and stopBackend10000ms budgets span serial renderer-close/backend-drain/app.quit stages while the managed HostOptions shutdown budget is5000ms. Capture stage/exit-event identity and elapsed times without an observer-attach delay to distinguish launcher, backend and descendant exit; do not infer cause from this structural reading.\n\nFailed report: D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-3\\report.json\nSHA256 c81c507f3703041ab9319bcc0c5942f80e04704a04227449c3a6766277577483\nNoncausal diagnostic: D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\report.json\nSHA256 8d14623fe387bedca519bd734399350ee70c922096c565b85ba1ab721c798494\nSource/timeline finding: D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-shutdown-finding-c3.json\nSHA256 327bed3f42c4f0d51af36b85fffe058386ca7960442cb9f1ddb7ccb2ebe02179\n\nDurable batch guide is planned at Code/Docs/Engineering/EditorSettingsAndCreation/2026-12-30b/README.md. Slopsidian-6rz.5.2.5 remains in progress until its actual normal-shutdown acceptance is satisfied. Existing browser-only shutdown issue Slopsidian-b98.9.1 retains its separate host/epoch and is not presumed to have the same cause.\n",
+      "acceptance_criteria": "Preserve exact failed epoch and normal10000ms gate. Establish a source-bound stage/exit-event discriminator, identify and correct the demonstrated cause, and verify relevant regressions plus actual unmodified hidden native current/restart shutdown with complete error/nonce/OS exit evidence. A passing timing-perturbed diagnostic or relaxed timeout is insufficient. No SDK, signing or machine-policy changes.",
+      "status": "open",
+      "priority": 1,
+      "issue_type": "bug",
+      "owner": "RonSijm",
+      "created_at": "2026-12-30T20:57:57Z",
+      "created_by": "RonSijm",
+      "updated_at": "2026-12-30T20:57:57Z",
+      "labels": [
+        "area-quality",
+        "reliability",
+        "remaining-work",
+        "roadmap"
+      ],
+      "dependencies": [
+        {
+          "id": "Slopsidian-b98.9",
+          "title": "Diagnose retained CLR startup/formatting and large-board renderer crashes",
+          "description": "Retained failures include native CLR number-formatting/startup/DataProtection errors, first-request failures, a renderer crash reopening a5000-card board and native screenshot timeouts. Passing unchanged repeats do not establish a root cause or fix.\n\nRemaining roadmap work: do not infer completion from an older fixed candidate score or a passing retry. Keep host limitations, version-specific evidence and intentional extensions explicit.\n\nProvenance: roadmap-backfill-2026-12-27; source checkout D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code; checkout HEAD f479a9f71551fdf40c50218e08dd44b943d55e3b. Source excerpts retain their original dated evidence and may mention narrower or superseded historical gaps; the normalized scope above controls this issue.\n\nSource evidence:\n\nDocs/Engineering/PRESENTATION-STRUCTURE-LAYOUT-2026-11-21.md:23-27\nSHA-256 of source file: 2fc3ccca4f71f33f0feca00f0836f65cbefda55a9d1aece2ba87932995535aef\n## Remaining work\n\nWider Bases value/date/link/expression semantics, other view renderers, further property presentation, drag sizing/virtualization, broader embed authoring, plugin/public/private APIs and original runtime comparison remain. YAML keeps proved ownership/layout/review limits; whole-root/cross-note operations, broader types/widgets/serialization and ambiguous syntax remain separate. Canvas keeps bounded selected-unit layout rather than complete automatic/rich/media/plugin/scale/native equivalence. Service, physical hardware, durability, release/signing/publication and broader accessibility/platform acceptance elsewhere on the roadmap remain open.\n\nRetained reliability failures remain unexplained: native CLR number formatting, a renderer crash reopening a 5,000-card board after restart, a native screenshot timeout, a browser Properties clean cached reload whose later CDP/drain operations stalled and required forced inner cleanup, and the current browser restructuring Undo keyboard timeout followed by unresponsive CDP and forced inner cleanup. One unchanged fresh-profile browser renewal passed all 28 combined feature checks with acknowledged, drained shutdown; the earlier Undo keyboard/CDP stall remains unexplained. Earlier passing unchanged renewals likewise did not establish causes or fixes. Any current development failures keep their own exact evidence and limits; no dependency, signing, driver or machine-policy change is implied.\n\nDocs/Engineering/TABLES-BASES-LINK-POLICIES-2026-11-29.md:38-46\nSHA-256 of source file: 0aa21a19ef6a06653fe1250e5293593370250400f5052a0bf7d97d7253675d02\n## Retained failures and remaining work\n\nThe first failed attempt did open an Electron startup-error dialog. Two overlapping monitors recorded 2228 and 2229 observations of that same process and time interval; they are retained separately and are not summed as distinct incidents. The guard repair, actual negative probe and later hidden runs do not erase this event or establish a zero-intrusion claim for the whole iteration. A separate nonaccepted regression run hit a native CLR/DataProtection startup crash. Its actual terminal descriptor is retained; the isolated six-case module and the fresh full suite pass, while the underlying runtime cause remains unresolved.\n\nCandidate16 reported5260 default cases:5217 passed and43 menu UX cases failed because missing fixture dependency exports prevented test bodies from starting. The exact two-string boundary repair preserves all43 original cases/assertions; the failed run and source copies remain accepted:false, and successful C16 UI runs do not replace fresh full-suite/all17-collection acceptance.\n\nCandidate17 passed its full tests and focused desktop checks, but the writable OPFS run failed a composite read-only passivity assertion. The original snapshot did not separate document, selection, saved-document and history comparisons. Its source and failure report remain retained. One unchanged isolated11-group/15-edit diagnostic passed and observed selection reconciliation during read-only setup; that does not establish the cause of the original failed comparison. Final acceptance retains the strict gesture proof and records each component.\n\nThe broader UI checkup and roadmap stay open: complete table matrix/clipboard/drag/mobile/Vim behavior, original Bases inline authoring panels, wider menu/widget/grammar coverage, physical platform/DPI/accessibility acceptance, and remaining service-dependent work. All failed candidates and their exact source copies remain separate from current acceptance.",
+          "acceptance_criteria": "Preserve/reproduce exact failed epochs and logs, distinguish harness/runtime/product causes, implement any demonstrated correction and verify bounded unmodified repeats plus relevant regressions without altering machine security policy.",
+          "status": "open",
+          "priority": 1,
+          "issue_type": "task",
+          "owner": "RonSijm",
+          "created_at": "2026-12-27T12:31:39Z",
+          "created_by": "RonSijm",
+          "updated_at": "2026-12-27T12:31:39Z",
+          "external_ref": "slopsidian-roadmap:native-runtime-reliability",
+          "metadata": {
+            "roadmap_import": {
+              "key": "native-runtime-reliability",
+              "batch": "roadmap-backfill-2026-12-27",
+              "sources": [
+                {
+                  "end": 27,
+                  "file": "Docs/Engineering/PRESENTATION-STRUCTURE-LAYOUT-2026-11-21.md",
+                  "line": 23,
+                  "sha256": "2fc3ccca4f71f33f0feca00f0836f65cbefda55a9d1aece2ba87932995535aef"
+                },
+                {
+                  "end": 46,
+                  "file": "Docs/Engineering/TABLES-BASES-LINK-POLICIES-2026-11-29.md",
+                  "line": 38,
+                  "sha256": "0aa21a19ef6a06653fe1250e5293593370250400f5052a0bf7d97d7253675d02"
+                }
+              ],
+              "source_head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+              "source_root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+              "classification": "remaining-work"
+            }
+          },
+          "labels": [
+            "area-quality",
+            "reliability",
+            "remaining-work",
+            "roadmap"
+          ],
+          "dependency_type": "parent-child"
+        },
+        {
+          "id": "Slopsidian-6rz.5.2.5",
+          "title": "Raw UTF-8 adapter BOM semantics and checked cached read-only hidden reads",
+          "description": "Resume original filesystem adapter parent using exact supplied1.12.7 FileSystemAdapter raw UTF-8 read/write/append/process methods. Public adapter I/O must expose and preserve exactly caller-provided BOM codepoints, including BOM-only files plus BOM-leading append, while ordinary Vault/config logical readers preserve their separate established convention. Keep checked native/FSA identity/version/root/config coherence, strict UTF-8/size/queue/owner guards. Complete cached GitHub read-only /api/adapter/file read acknowledgements from already bound blobs, with raw hash/git identity and no remote access or writers. Normalize native extended-prefix drive/UNC URL helpers where measured wrong. Retain wider path/encoding/physical identity/atomicity/concurrency/durability acceptance on the unchanged parent.\n",
+          "acceptance_criteria": "Meaningful before/after native HTTP, real BrowserVault/FSA and cached read-only tests prove exact raw BOM bytes, strict malformed UTF-8 behavior, ordinary Vault/config compatibility, stale versions/owners/queues and no-op append/write. Actual hidden native/browser boundary checks verify independent file bytes and clean normal shutdown. Selected local native path helpers are source-bound; remaining punctuation/platform/reparse limits explicit. Full integrated gates pass without dependency or security-policy changes.",
+          "status": "in_progress",
+          "priority": 1,
+          "issue_type": "task",
+          "assignee": "RonSijm",
+          "owner": "RonSijm",
+          "created_at": "2026-12-30T19:16:45Z",
+          "created_by": "RonSijm",
+          "updated_at": "2026-12-30T19:16:47Z",
+          "started_at": "2026-12-30T19:16:47Z",
+          "lease_expires_at": "2026-12-30T19:21:47Z",
+          "heartbeat_at": "2026-12-30T19:16:47Z",
+          "labels": [
+            "area-files",
+            "remaining-work",
+            "roadmap"
+          ],
+          "dependency_type": "discovered-from"
+        }
+      ],
+      "parent": "Slopsidian-b98.9",
+      "dependent_count": 1,
+      "dependency_count": 2,
+      "comment_count": 0,
+      "revision": "-4310030130874583716"
+    },
+    {
+      "id": "Slopsidian-v16.14",
+      "title": "Complete contextual file, tab, pane and window menu inventories",
+      "description": "Compare supported actions for the actual selected file/view/leaf rather than assuming a universal menu row count. Copy path/URL, view modes, Find/Replace, linking, group pinning and many file hooks are already delivered; audit remaining bookmark/history/window/export and contextual availability behavior.\n\nRemaining roadmap work: do not infer completion from an older fixed candidate score or a passing retry. Keep host limitations, version-specific evidence and intentional extensions explicit.\n\nProvenance: roadmap-backfill-2026-12-27; source checkout D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code; checkout HEAD f479a9f71551fdf40c50218e08dd44b943d55e3b. Source excerpts retain their original dated evidence and may mention narrower or superseded historical gaps; the normalized scope above controls this issue.\n\nSource evidence:\n\nDocs/Project/ROADMAP.md:3-5\nSHA-256 of source file: 0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b\n**2026-11-30 — tables, Bases, file actions and background validation:** direct rendered table editing/Undo, Reading/Live Preview table layout, compact Bases controls, inactive-tab Copy path/URL, global link-update choices, embedded PNG/JPEG HTML paste and selected neutral palettes are implemented within their recorded scope. 520 UI checks in 17 hidden collections, 5260 default tests across 267 modules +49 GitHub tests and all five build/check steps pass. Current accepted runs record zero foreground intrusions; the corrected earlier startup-dialog incident and unresolved isolated CLR startup failure remain retained. Broader UI/UX and roadmap work stay open. [Behavior, evidence and remaining work](../Engineering/TABLES-BASES-LINK-POLICIES-2026-11-29.md).\n\n**2026-11-29 — document actions and editing defaults:** linked view menus, Link/Unlink tab, group pinning and Back/Forward, normal-note paste/drop, Editor defaults and Appearance accent controls are implemented and checked against the retained default reference. 459 UI checks in 15 hidden collections, 4980 default tests across 258 modules +49 GitHub-vault tests and five build/check steps pass. 9 current images reviewed; 15265 foreground samples, zero intrusions. Narrow Bases toolbar/layout, table authoring, further menus/input and broader UI/UX parity remain open. [Behavior, evidence and remaining work](../Engineering/DOCUMENT-ACTIONS-EDITING-DEFAULTS-2026-11-29.md).\n\nDocs/Project/ROADMAP.md:54-67\nSHA-256 of source file: 0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b\n## Files, Outline and tab menu cleanup, 2026-11-28\n\nFiles/Outline secondary controls now live in real icon menus instead of extra More disclosures; sorting uses six checked renderer choices. Selected sidebar tabs and ordinary tabs support pointer/keyboard menus, with a separate onTabMenu hook for hidden tabs. 10 hidden collections / 187 checks, 4157 complete default tests in 230 modules, 49 GitHub checks and all five builds/verification steps pass. 15 current images are reviewed; 5576 foreground samples show zero intrusions. Full inventories, remaining presentation and broader UI/UX/roadmap acceptance stay open. [Behavior, evidence and remaining work](../Engineering/SIDEBAR-MENUS-2026-11-28.md).\n\n\n## Tab menu ownership and background validation, 2026-11-28\n\nInactive tabs keep Close/Pin/Move without hidden-pane hooks. Visible nonactive notes offer Add property/Export for their own owner without changing the active pane on menu opening; ordinary command guards remain authoritative on invocation. 11 hidden collections / 185 checks, 4137 complete default tests in 230 modules, 49 GitHub checks and all five build/verification steps pass. 9 selected current images are reviewed; 6838 foreground samples show zero intrusions. Files/Outline More presentation, complete inventories and the broader UI/UX/roadmap remain open. [Behavior, validation and remaining work](../Engineering/TAB-MENU-OWNERSHIP-2026-11-28.md).\n\n\n## Pane menus, core icons and sidebar defaults, 2026-11-28\n\nPane ellipses now open real sectioned menus with checked view modes, Find/Replace, file confirmations and view/file/leaf hooks. Core icons load without community plugins; plugin-free browser menu icons/checks now visibly paint. Fresh sidebars use 300px while saved widths remain authoritative. 11 current hidden collections / 179 checks, 4130 default tests in 230 modules, 49 GitHub checks and all five builds/verification steps pass. 13 images are reviewed and 7021 foreground samples show zero intrusions. Full menu inventories, More presentation, remaining UI/UX and the broader roadmap stay open. [Behavior, visual diagnosis and remaining work](../Engineering/PANE-MENUS-AND-ICONS-2026-11-28.md).\n\n\nDocs/Features/APPLICATION.md:1185\nSHA-256 of source file: a534aa45572f777afed99481343a0ebfcd1cccf2ec32eaba4e217dfdfba4d427\n| Context menus | Verified shared subset | Public DOM Menu/Item/Separator, actual file/editor events, pointer/keyboard dismissal and plugin extensions. Editor actions retain guarded clipboard/selection behavior. | Native/popout/private and complete tab menus, full hotkey scopes and visual equivalence. Actual clipboard permissions remain unverified; acceptance uses a bounded API fixture. |",
+      "acceptance_criteria": "Maintain a default-reference action matrix per owner/state, implement each supported remaining action with correct checked/disabled/keyboard/pointer/owner behavior, and verify inactive/hidden/pinned/read-only/popout contexts without unintended activation or writes.",
+      "notes": "Resumed after closing Slopsidian-dej.17. Found a concrete retained default-reference gap: reference 1.15.1 Back/Forward buttons offer nearest-first history menus and direct jumps; current Slopsidian had only one-step buttons. Implementing owner-bound DOM menus, direct serialized history selection, keyboard/Escape and renderer hold behavior, with current regression and three-host background runtime validation. Wider bookmark/window/export inventories remain open; this issue will not be closed for this subset.\nProgress 2026-12-27: bounded child Slopsidian-v16.14.1 is implemented, verified and closed. Back/Forward history menus now preserve owner/pin/group/history/file identities, allow direct jumps, support keyboard/Escape and guarded renderer hold/release, and avoid activating an inactive pane on menu opening. Frozen-source validation passed five builds, 5,500+49 tests and native/OPFS/cached-read-only application checks; twelve durable screenshots and full owner/state inventory are in Code/Docs/Engineering/CONTEXT-MENU-INVENTORY.md. Receipt SHA256 2937edc5a0d36901d3fcde8e0e8bceab3026ecfa6716445c0ea693e74a94a600. This parent remains in progress: finish measured bookmark, file/tab/pane/window/export inventories; historical custom-view titles/icons and modified-click duplication; broader read-only/popout/physical-platform and default-reference comparison. Settings inventory remains separate in Slopsidian-v16.15. Do not reopen delivered inline Bases or history menus from older gap text.\nProgress 2026-12-27: child Slopsidian-v16.14.2 is implemented, independently verified and closed. Actual saved-file/non-root-folder menus now offer Bookmark/Edit bookmark, with filled saved-file header indicators, fixed-target title-focused dialogs and stale file/provider/configuration/modal queue guards. Candidate-4 0bfa8033a9112781c293b5bb1aa72ac5a55a6f6017cdbec14f17a15a909a479f passed five build steps, 5514 default tests/280 modules +49 GitHub tests and native/OPFS/cached-read-only collections (16 bookmark checks; native 60 total), with zero window show/focus events. Seventeen durable captures and the current owner/state matrix are in Code/Docs/Engineering/CONTEXT-MENU-INVENTORY.md and BookmarkFileActions/2026-12-27. Receipt SHA256 6cb1afd3ebceecb75cdba5469f9a8b02c820091bf2cb7fd7d5e776b19278770f; all 1178 capsule outputs independently rehashed. Resume this parent for remaining per-view/custom-view/hidden-tab/window/export/external-application inventories, historical custom-view labels/icons and modified history-click duplication. Graph/browser-specific bookmark headers and full private targets/drag-drop/path identity remain open; do not close Slopsidian-tyv.21 for the file-context subset. Full Settings inventory remains Slopsidian-v16.15. No physical popout/OS/latest-upstream equivalence is inferred.",
+      "status": "in_progress",
+      "priority": 1,
+      "issue_type": "task",
+      "assignee": "RonSijm",
+      "owner": "RonSijm",
+      "created_at": "2026-12-27T12:31:30Z",
+      "created_by": "RonSijm",
+      "updated_at": "2026-12-27T17:45:41Z",
+      "started_at": "2026-12-27T16:20:06Z",
+      "lease_expires_at": "2026-12-27T16:25:06Z",
+      "heartbeat_at": "2026-12-27T16:20:06Z",
+      "external_ref": "slopsidian-roadmap:menu-inventories",
+      "metadata": {
+        "roadmap_import": {
+          "key": "menu-inventories",
+          "batch": "roadmap-backfill-2026-12-27",
+          "sources": [
+            {
+              "end": 5,
+              "file": "Docs/Project/ROADMAP.md",
+              "line": 3,
+              "sha256": "0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b"
+            },
+            {
+              "end": 67,
+              "file": "Docs/Project/ROADMAP.md",
+              "line": 54,
+              "sha256": "0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b"
+            },
+            {
+              "end": 1185,
+              "file": "Docs/Features/APPLICATION.md",
+              "line": 1185,
+              "sha256": "a534aa45572f777afed99481343a0ebfcd1cccf2ec32eaba4e217dfdfba4d427"
+            }
+          ],
+          "source_head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+          "source_root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+          "classification": "remaining-work"
+        }
+      },
+      "labels": [
+        "area-ui",
+        "remaining-work",
+        "roadmap"
+      ],
+      "dependencies": [
+        {
+          "id": "Slopsidian-v16",
+          "title": "Default-theme UI and interaction parity",
+          "description": "Complete the remaining contextual menus, Settings experience and presentation differences found by the Obsidian default-theme checkup. Previously accepted UI slices remain closed; full visual equivalence is still open.\n\nRemaining roadmap work: do not infer completion from an older fixed candidate score or a passing retry. Keep host limitations, version-specific evidence and intentional extensions explicit.\n\nProvenance: roadmap-backfill-2026-12-27; source checkout D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code; checkout HEAD f479a9f71551fdf40c50218e08dd44b943d55e3b. Source excerpts retain their original dated evidence and may mention narrower or superseded historical gaps; the normalized scope above controls this issue.\n\nSource evidence:\n\nDocs/Project/ROADMAP.md:265-277\nSHA-256 of source file: 0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b\nOther genuine gaps include broader highlighting languages/dialects, unrestricted\nReading regex and wider grammar/scale, heading output beyond ATX and grammar beyond\nsupported document-level ATX/Setext ancestry, authoring beyond supported top-level\nprose/lists/quotes/closed fences/tables/callouts, file-tree transfers beyond reviewed\nsame-app selected-Markdown folder drops across Files panes and binary/folder batch operations, binary/folder bulk removal and recovery beyond saved Markdown notes, browser direct folder restoration, complete Properties types/\nstructured link widgets/ranking, complete native\ncursor/scroll/history equivalence, broader text controls, native macOS/Linux and\nactual OS dictionary word-write acceptance, non-Markdown/popout export,\nlocalization and OS file associations. The detailed feature pages and package\nrows retain these requirements. Completed subsets do not close their broader\nparity packages.\n\n[Reviewed adjacent map/list moves in proven YAML layouts](../Engineering/NAVIGATION-CREATION-2026-11-20.md) and [arbitrary final-position moves in proven layouts](../Engineering/FILTERS-POSITION-FORMATTING-2026-11-21.md) are delivered. Current open structured-Properties work is wider or ambiguous map/list layouts, reordering outside the proved layouts/review limits, broader types/link widgets/ranking and full serialization parity. [Proven implicit-null insertion, nested key rename and empty Map/List creation](../Engineering/EDITABLE-DATA-AND-CANVAS-2026-11-20.md) are delivered. Eligible closed-note nested operations now use [explicit visible Source review](../Engineering/EXPORT-HANDOFF-HISTORY-2026-11-20.md). Reviewed scalar insertion and entry removal in the [proven structural subset](../Engineering/INLINE-STRUCTURE-AUDIO-2026-11-19.md) are delivered. Inline-note work still includes nested/cross-paragraph grammar and native editable embeds. Recovery retains native database import/storage/privacy/API, unobserved/ambiguous rename identity, unsaved-draft and abrupt-failure requirements. Actual selected-note Windows Recycle Bin execution is accepted only within the later [rich-editing scope](../Engineering/RICH-EDITING-2026-11-18.md); folder/binary/root batches, other platforms and atomic/crash-durable transactions remain open.",
+          "acceptance_criteria": "Remaining child work has a verified disposition; supported behavior has reproducible source-bound runtime evidence and documented host limits. Close the epic only when its agreed remaining contract is fulfilled.",
+          "status": "open",
+          "priority": 1,
+          "issue_type": "epic",
+          "owner": "RonSijm",
+          "created_at": "2026-12-27T12:28:15Z",
+          "created_by": "RonSijm",
+          "updated_at": "2026-12-27T12:28:15Z",
+          "external_ref": "slopsidian-roadmap:epic-ui",
+          "metadata": {
+            "roadmap_import": {
+              "key": "epic-ui",
+              "batch": "roadmap-backfill-2026-12-27",
+              "sources": [
+                {
+                  "end": 277,
+                  "file": "Docs/Project/ROADMAP.md",
+                  "line": 265,
+                  "sha256": "0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b"
+                }
+              ],
+              "source_head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+              "source_root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+              "classification": "area-epic"
+            }
+          },
+          "labels": [
+            "area-ui",
+            "roadmap"
+          ],
+          "dependency_type": "parent-child"
+        }
+      ],
+      "parent": "Slopsidian-v16",
+      "dependent_count": 22,
+      "dependency_count": 1,
+      "comment_count": 33,
+      "comments_omitted": true,
+      "revision": "7010281253651217595"
+    },
+    {
+      "id": "Slopsidian-v16.15",
+      "title": "Complete Settings inventory, preference search and window presentation",
+      "description": "Separate Settings windows and declarative preference search are implemented. Compare the remaining pages, nested focus/search semantics, control defaults, labels, layout and window chrome to the current default reference.\n\nRemaining roadmap work: do not infer completion from an older fixed candidate score or a passing retry. Keep host limitations, version-specific evidence and intentional extensions explicit.\n\nProvenance: roadmap-backfill-2026-12-27; source checkout D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code; checkout HEAD f479a9f71551fdf40c50218e08dd44b943d55e3b. Source excerpts retain their original dated evidence and may mention narrower or superseded historical gaps; the normalized scope above controls this issue.\n\nSource evidence:\n\nDocs/Project/ROADMAP.md:74-77\nSHA-256 of source file: 0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b\n## Settings windows, search and background validation, 2026-11-28\n\nThe UI/UX checkup delivers owned Settings windows with an in-page preference/fallback, declarative preference search and exact nested focus, save-gated closure and safer page/leave lifecycles. General retains its About text and shared switch, with reference-aligned General/Editor icons. 7 fresh background collections / 99 checks, 4079 complete default tests in 225 modules and 49 GitHub regressions pass; all five builds/verification steps pass. 20 selected PNGs are reviewed. Native audits and 2447 foreground samples show zero focus intrusions. Full Settings inventory, search/style/chrome parity and foreground/platform acceptance remain open. [Delivered behavior, diagnostics and remaining work](../Engineering/SETTINGS-WORKFLOW-2026-11-28.md).\n\n\nDocs/Engineering/SETTINGS-WORKFLOW-2026-11-28.md:1\nSHA-256 of source file: c6adcc49bf852ec6986deb78daf85bd357d4d9e4d52a9671aa202bb7ec1a52d0\n# Settings windows, search and background validation, 2026-11-28",
+      "acceptance_criteria": "Record a page/preference inventory, close measured unsupported controls/search/navigation differences, retain async owner and save-gated close behavior, and capture readable light/dark/narrow states on both supported hosts.",
+      "status": "in_progress",
+      "priority": 1,
+      "issue_type": "task",
+      "assignee": "RonSijm",
+      "owner": "RonSijm",
+      "created_at": "2026-12-27T12:31:31Z",
+      "created_by": "RonSijm",
+      "updated_at": "2026-12-30T02:18:59Z",
+      "started_at": "2026-12-30T02:18:59Z",
+      "lease_expires_at": "2026-12-30T02:23:59Z",
+      "heartbeat_at": "2026-12-30T02:18:59Z",
+      "external_ref": "slopsidian-roadmap:settings-inventory",
+      "metadata": {
+        "roadmap_import": {
+          "key": "settings-inventory",
+          "batch": "roadmap-backfill-2026-12-27",
+          "sources": [
+            {
+              "end": 77,
+              "file": "Docs/Project/ROADMAP.md",
+              "line": 74,
+              "sha256": "0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b"
+            },
+            {
+              "end": 1,
+              "file": "Docs/Engineering/SETTINGS-WORKFLOW-2026-11-28.md",
+              "line": 1,
+              "sha256": "c6adcc49bf852ec6986deb78daf85bd357d4d9e4d52a9671aa202bb7ec1a52d0"
+            }
+          ],
+          "source_head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+          "source_root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+          "classification": "remaining-work"
+        }
+      },
+      "labels": [
+        "area-ui",
+        "remaining-work",
+        "roadmap"
+      ],
+      "dependencies": [
+        {
+          "id": "Slopsidian-v16",
+          "title": "Default-theme UI and interaction parity",
+          "description": "Complete the remaining contextual menus, Settings experience and presentation differences found by the Obsidian default-theme checkup. Previously accepted UI slices remain closed; full visual equivalence is still open.\n\nRemaining roadmap work: do not infer completion from an older fixed candidate score or a passing retry. Keep host limitations, version-specific evidence and intentional extensions explicit.\n\nProvenance: roadmap-backfill-2026-12-27; source checkout D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code; checkout HEAD f479a9f71551fdf40c50218e08dd44b943d55e3b. Source excerpts retain their original dated evidence and may mention narrower or superseded historical gaps; the normalized scope above controls this issue.\n\nSource evidence:\n\nDocs/Project/ROADMAP.md:265-277\nSHA-256 of source file: 0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b\nOther genuine gaps include broader highlighting languages/dialects, unrestricted\nReading regex and wider grammar/scale, heading output beyond ATX and grammar beyond\nsupported document-level ATX/Setext ancestry, authoring beyond supported top-level\nprose/lists/quotes/closed fences/tables/callouts, file-tree transfers beyond reviewed\nsame-app selected-Markdown folder drops across Files panes and binary/folder batch operations, binary/folder bulk removal and recovery beyond saved Markdown notes, browser direct folder restoration, complete Properties types/\nstructured link widgets/ranking, complete native\ncursor/scroll/history equivalence, broader text controls, native macOS/Linux and\nactual OS dictionary word-write acceptance, non-Markdown/popout export,\nlocalization and OS file associations. The detailed feature pages and package\nrows retain these requirements. Completed subsets do not close their broader\nparity packages.\n\n[Reviewed adjacent map/list moves in proven YAML layouts](../Engineering/NAVIGATION-CREATION-2026-11-20.md) and [arbitrary final-position moves in proven layouts](../Engineering/FILTERS-POSITION-FORMATTING-2026-11-21.md) are delivered. Current open structured-Properties work is wider or ambiguous map/list layouts, reordering outside the proved layouts/review limits, broader types/link widgets/ranking and full serialization parity. [Proven implicit-null insertion, nested key rename and empty Map/List creation](../Engineering/EDITABLE-DATA-AND-CANVAS-2026-11-20.md) are delivered. Eligible closed-note nested operations now use [explicit visible Source review](../Engineering/EXPORT-HANDOFF-HISTORY-2026-11-20.md). Reviewed scalar insertion and entry removal in the [proven structural subset](../Engineering/INLINE-STRUCTURE-AUDIO-2026-11-19.md) are delivered. Inline-note work still includes nested/cross-paragraph grammar and native editable embeds. Recovery retains native database import/storage/privacy/API, unobserved/ambiguous rename identity, unsaved-draft and abrupt-failure requirements. Actual selected-note Windows Recycle Bin execution is accepted only within the later [rich-editing scope](../Engineering/RICH-EDITING-2026-11-18.md); folder/binary/root batches, other platforms and atomic/crash-durable transactions remain open.",
+          "acceptance_criteria": "Remaining child work has a verified disposition; supported behavior has reproducible source-bound runtime evidence and documented host limits. Close the epic only when its agreed remaining contract is fulfilled.",
+          "status": "open",
+          "priority": 1,
+          "issue_type": "epic",
+          "owner": "RonSijm",
+          "created_at": "2026-12-27T12:28:15Z",
+          "created_by": "RonSijm",
+          "updated_at": "2026-12-27T12:28:15Z",
+          "external_ref": "slopsidian-roadmap:epic-ui",
+          "metadata": {
+            "roadmap_import": {
+              "key": "epic-ui",
+              "batch": "roadmap-backfill-2026-12-27",
+              "sources": [
+                {
+                  "end": 277,
+                  "file": "Docs/Project/ROADMAP.md",
+                  "line": 265,
+                  "sha256": "0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b"
+                }
+              ],
+              "source_head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+              "source_root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+              "classification": "area-epic"
+            }
+          },
+          "labels": [
+            "area-ui",
+            "roadmap"
+          ],
+          "dependency_type": "parent-child"
+        }
+      ],
+      "parent": "Slopsidian-v16",
+      "dependent_count": 7,
+      "dependency_count": 1,
+      "comment_count": 9,
+      "comments_omitted": true,
+      "revision": "1555005600383712972"
+    },
+    {
+      "id": "Slopsidian-dej.22",
+      "title": "Create Bases rows using inferred filter and template defaults",
+      "description": "Reviewed explicit one-note creation exists. Inference of row/file defaults from filters and wider templates/configuration remains open.\n\nRemaining roadmap work: do not infer completion from an older fixed candidate score or a passing retry. Keep host limitations, version-specific evidence and intentional extensions explicit.\n\nProvenance: roadmap-backfill-2026-12-27; source checkout D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code; checkout HEAD f479a9f71551fdf40c50218e08dd44b943d55e3b. Source excerpts retain their original dated evidence and may mention narrower or superseded historical gaps; the normalized scope above controls this issue.\n\nSource evidence:\n\nDocs/Features/BASES.md:329-333\nSHA-256 of source file: d42561421d8916d028ad4b67411e9849e0cd8eedc371e9077f5164a962d837a6\nRemaining requirements include other reference view renderers, remote/arbitrary covers and virtualization,\nwider-fence/other-document/static/nested embed authoring, self-row edits, further group value types/presentation, visual filters and formula/label authoring outside proved saved-view layouts, and presentation beyond the current\ncolumns/sort/limit/grouping controls, inferred row/file defaults from filters, larger/raw-typed/wider export formats,\nthe full formula/date/link/type system, plugin registration/public/private\nBases APIs, wider contextual `this` behavior beyond supported local note embeds, larger vaults and\n\nDocs/Engineering/CONFIG-MULTILINE-EXPORT-2026-11-21.md:45-47\nSHA-256 of source file: b578a80a146fac68f61fe415a96c50640898ee5bc4d7019106cbc565dd852acb\n## Remaining work\n\nWider Bases filters/configuration/templates/inferred defaults, additional view types and complete formula/type/plugin APIs remain open. Properties retains unsupported YAML ownership/layouts, wider widgets and serialization/provider parity. Canvas retains rich Markdown/media rendering in exports, more formats, larger-scale/device/gesture and original-runtime comparison. Physical audio-device acceptance, additional codecs/durations, authorized Sync/Publish services, signing/distribution/updates and broader accessibility/localization/release acceptance remain separate.",
+      "acceptance_criteria": "Compare native inference and placement rules, show unambiguous resulting values/filename before creation, preserve exact typed values and conflict/create-only guards, and verify acknowledged-file retention when later ownership changes.",
+      "status": "in_progress",
+      "priority": 2,
+      "issue_type": "task",
+      "assignee": "RonSijm",
+      "owner": "RonSijm",
+      "created_at": "2026-12-27T12:32:16Z",
+      "created_by": "RonSijm",
+      "updated_at": "2026-12-29T09:20:27Z",
+      "started_at": "2026-12-29T09:20:27Z",
+      "lease_expires_at": "2026-12-29T09:25:27Z",
+      "heartbeat_at": "2026-12-29T09:20:27Z",
+      "external_ref": "slopsidian-roadmap:bases-inferred-defaults",
+      "metadata": {
+        "roadmap_import": {
+          "key": "bases-inferred-defaults",
+          "batch": "roadmap-backfill-2026-12-27",
+          "sources": [
+            {
+              "end": 333,
+              "file": "Docs/Features/BASES.md",
+              "line": 329,
+              "sha256": "d42561421d8916d028ad4b67411e9849e0cd8eedc371e9077f5164a962d837a6"
+            },
+            {
+              "end": 47,
+              "file": "Docs/Engineering/CONFIG-MULTILINE-EXPORT-2026-11-21.md",
+              "line": 45,
+              "sha256": "b578a80a146fac68f61fe415a96c50640898ee5bc4d7019106cbc565dd852acb"
+            }
+          ],
+          "source_head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+          "source_root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+          "classification": "remaining-work"
+        }
+      },
+      "labels": [
+        "area-bases",
+        "remaining-work",
+        "roadmap"
+      ],
+      "dependencies": [
+        {
+          "id": "Slopsidian-dej",
+          "title": "Bases views, expressions and data authoring",
+          "description": "Complete remaining Bases view, formula/type, presentation, authoring, API and scale requirements. Table/List/Cards and their accepted incremental capabilities remain closed scopes.\n\nRemaining roadmap work: do not infer completion from an older fixed candidate score or a passing retry. Keep host limitations, version-specific evidence and intentional extensions explicit.\n\nProvenance: roadmap-backfill-2026-12-27; source checkout D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code; checkout HEAD f479a9f71551fdf40c50218e08dd44b943d55e3b. Source excerpts retain their original dated evidence and may mention narrower or superseded historical gaps; the normalized scope above controls this issue.\n\nSource evidence:\n\nDocs/Project/ROADMAP.md:265-277\nSHA-256 of source file: 0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b\nOther genuine gaps include broader highlighting languages/dialects, unrestricted\nReading regex and wider grammar/scale, heading output beyond ATX and grammar beyond\nsupported document-level ATX/Setext ancestry, authoring beyond supported top-level\nprose/lists/quotes/closed fences/tables/callouts, file-tree transfers beyond reviewed\nsame-app selected-Markdown folder drops across Files panes and binary/folder batch operations, binary/folder bulk removal and recovery beyond saved Markdown notes, browser direct folder restoration, complete Properties types/\nstructured link widgets/ranking, complete native\ncursor/scroll/history equivalence, broader text controls, native macOS/Linux and\nactual OS dictionary word-write acceptance, non-Markdown/popout export,\nlocalization and OS file associations. The detailed feature pages and package\nrows retain these requirements. Completed subsets do not close their broader\nparity packages.\n\n[Reviewed adjacent map/list moves in proven YAML layouts](../Engineering/NAVIGATION-CREATION-2026-11-20.md) and [arbitrary final-position moves in proven layouts](../Engineering/FILTERS-POSITION-FORMATTING-2026-11-21.md) are delivered. Current open structured-Properties work is wider or ambiguous map/list layouts, reordering outside the proved layouts/review limits, broader types/link widgets/ranking and full serialization parity. [Proven implicit-null insertion, nested key rename and empty Map/List creation](../Engineering/EDITABLE-DATA-AND-CANVAS-2026-11-20.md) are delivered. Eligible closed-note nested operations now use [explicit visible Source review](../Engineering/EXPORT-HANDOFF-HISTORY-2026-11-20.md). Reviewed scalar insertion and entry removal in the [proven structural subset](../Engineering/INLINE-STRUCTURE-AUDIO-2026-11-19.md) are delivered. Inline-note work still includes nested/cross-paragraph grammar and native editable embeds. Recovery retains native database import/storage/privacy/API, unobserved/ambiguous rename identity, unsaved-draft and abrupt-failure requirements. Actual selected-note Windows Recycle Bin execution is accepted only within the later [rich-editing scope](../Engineering/RICH-EDITING-2026-11-18.md); folder/binary/root batches, other platforms and atomic/crash-durable transactions remain open.",
+          "acceptance_criteria": "Remaining child work has a verified disposition; supported behavior has reproducible source-bound runtime evidence and documented host limits. Close the epic only when its agreed remaining contract is fulfilled.",
+          "status": "open",
+          "priority": 1,
+          "issue_type": "epic",
+          "owner": "RonSijm",
+          "created_at": "2026-12-27T12:28:20Z",
+          "created_by": "RonSijm",
+          "updated_at": "2026-12-27T12:28:20Z",
+          "external_ref": "slopsidian-roadmap:epic-bases",
+          "metadata": {
+            "roadmap_import": {
+              "key": "epic-bases",
+              "batch": "roadmap-backfill-2026-12-27",
+              "sources": [
+                {
+                  "end": 277,
+                  "file": "Docs/Project/ROADMAP.md",
+                  "line": 265,
+                  "sha256": "0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b"
+                }
+              ],
+              "source_head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+              "source_root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+              "classification": "area-epic"
+            }
+          },
+          "labels": [
+            "area-bases",
+            "roadmap"
+          ],
+          "dependency_type": "parent-child"
+        }
+      ],
+      "parent": "Slopsidian-dej",
+      "dependent_count": 6,
+      "dependency_count": 1,
+      "comment_count": 6,
+      "comments_omitted": true,
+      "revision": "2211080791030499872"
+    },
+    {
+      "id": "Slopsidian-6rz.5.2",
+      "title": "Complete hidden-path adapter operations, encoding and native/root contracts",
+      "description": "Remaining scope after the separate visible-file write-contract child: compare the full installed DataAdapter/FileSystemAdapter contract against implementation, then complete generic hidden/configuration path text/binary reads, writes and mutations with version/identity/reparse, configuration coherence and partial-outcome guards. Verify sensitive existence checks, resource/name/native path helpers, native static filesystem APIs and bounded encoding/file-type/root behavior. Retain the full original parent scope; document evidence-based host limitations and do not declare full compatibility from visible-file append tests. Source baseline: SDK declarations node_modules/obsidian/obsidian.d.ts DataAdapter3181/FileSystemAdapter4492; client/vault.ts adapter currently restricts most operations to loaded visible entries.",
+      "acceptance_criteria": "Promised adapter methods operate against actual native/browser files, including supported hidden paths, or have precise evidenced host limitations. Verify root aliases, exact case checks, traversal/reparse/identity/concurrent modifications, binary/encoding errors, live drafts and configuration versions. Close parent only after all child scope and remaining original acceptance are verified.",
+      "status": "in_progress",
+      "priority": 2,
+      "issue_type": "task",
+      "assignee": "RonSijm",
+      "owner": "RonSijm",
+      "created_at": "2026-12-29T01:30:01Z",
+      "created_by": "RonSijm",
+      "updated_at": "2026-12-29T01:56:59Z",
+      "started_at": "2026-12-29T01:56:59Z",
+      "lease_expires_at": "2026-12-29T02:01:59Z",
+      "heartbeat_at": "2026-12-29T01:56:59Z",
+      "labels": [
+        "area-files",
+        "remaining-work",
+        "roadmap"
+      ],
+      "dependencies": [
+        {
+          "id": "Slopsidian-6rz.5",
+          "title": "Complete filesystem adapters, write options, encoding and binary APIs",
+          "description": "Guarded text/binary create/read/modify, process and folder operations are implemented within bounds. Finish adapter/mutation/write-option/timestamp semantics, broader encodings and root contracts.\n\nRemaining roadmap work: do not infer completion from an older fixed candidate score or a passing retry. Keep host limitations, version-specific evidence and intentional extensions explicit.\n\nProvenance: roadmap-backfill-2026-12-27; source checkout D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code; checkout HEAD f479a9f71551fdf40c50218e08dd44b943d55e3b. Source excerpts retain their original dated evidence and may mention narrower or superseded historical gaps; the normalized scope above controls this issue.\n\nSource evidence:\n\nDocs/Features/APPLICATION.md:238-242\nSHA-256 of source file: a534aa45572f777afed99481343a0ebfcd1cccf2ec32eaba4e217dfdfba4d427\n| Text read/create/save | Verified subset, both | Actual UTF-8 files, nested note creation, exact-content saves and stale-version rejection. | Complete adapter/API semantics and broad encoding/file-type support. |\n| Rename/move/folder/trash operations | Bounded combined native/browser workflows accepted | FileManager creates folders, moves/renames files and folder trees using descendant manifests and complete supported reference maps. Windows file/folder Recycle Bin actions and exact-item Shell restore passed an isolated scope; standalone WASM refuses system trash explicitly. Vault-local trash remains separate. | Wider adapters and crash-durable cross-file transactions. Browser moves use guarded copy/delete, not native atomic rename. [System-trash boundary](../Engineering/DATA-SAFETY.md#windows-system-trash). |\n| Permanent file deletion API | Actual-file subset verified; folder expansion integrated | Guarded `Vault.delete` shares pane staging, version/identity checks and exact delete events. Native file deletion uses the checked handle; folder deletion binds descendant manifests. Browser removal checks live handles/bytes and reports partial outcomes. | Root deletion remains refused; cross-app/browser atomicity, complete adapters and crash durability are not established. [Boundary](../Engineering/DATA-SAFETY.md#permanent-file-deletion). |\n| Attachment management | Bounded combined import collections accepted, both | Individual files, directory picker/drop and image paste reuse guarded binary creation and shared note preflight. Exact bytes/hierarchy, configured placement, collision naming, relative links, undo and partial/uncertain review retain their [scope](ATTACHMENTS.md). | Full clipboard/drag/private APIs, empty-folder metadata and crash-durable batch transactions. Browser source ancestry is an explicit engine/permission limitation. |\n| Binary file API | Bounded create/read/modify source integrated | Exact binary bytes, guarded `modifyBinary`, root/path/version/collision checks and 16 MiB transport limits. | Connected renewal, arbitrary write options, complete adapters and broader binary/view contracts; [scope](AUDIO-RECORDER.md). |\n\nDocs/Project/ROADMAP.md:707\nSHA-256 of source file: 0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b\n| File-management completion | Combined guarded file/folder/binary/system-trash subset accepted | Actual native/browser UI/FileManager operations, references and open-file remapping exist. `Vault.delete` uses same-handle Windows deletion or checked browser handles, with staged panes and explicit lost-acknowledgement failure. Current folder operations, Windows system trash and public binary workflows pass; broader root mutations, adapter variants and concurrency/durability cases remain. |\n\nDocs/Compatibility/PLUGIN-API.md:65-69\nSHA-256 of source file: 96fb69b0ee69fe61d992d17d2824397ebd832e967a897c87131e31f735f7c877\n| Vault file/folder objects | Partial | Enumeration, text reads/create/modify, bounded exact binary create/read, guarded actual-file `Vault.delete` and supported events. Root folders use the observed `/` identity, with both root lookup aliases; shared `normalizePath` normalizes separators, Unicode spaces and NFC. Binary create/read accepts at most 16 MiB. Folder/root deletion, full adapters/mutations/modifyBinary/options remain. [Deletion boundary](../Engineering/DATA-SAFETY.md#permanent-file-deletion). |\n| Vault application configuration | Verified bounded subset, both | Actual cached `app.json` values, detached getters and selection/write-epoch guards. Six supplied defaults include shortest links, wiki syntax and root attachment placement. Files and links provides versioned application controls/Reload, not a generic setter. Appearance uses its separate document below; full native defaults, external watching and generic setters remain. [Boundary](#configuration-processing-and-creation-boundary). |\n| Appearance / `css-change`, reviewed 2026-10-31 | Verified application/CodeMirror subset, both | Owned SettingTab controls load native-shaped `appearance.json` and trusted self-contained CSS. Actual base-mode/CSS materialization notifies Workspace `css-change` listeners. Dedicated theme reconfiguration retains real editors/documents/selections/undo. The narrow readonly CSS route is a host transport, not an original plugin API or a complete native appearance/private DOM service. [Scope](../Features/APPLICATION.md#appearance-settings-and-self-contained-css). |\n| `Vault.process` | Verified bounded subset, both | FIFO synchronous text processing against real version-guarded disk reads/writes; no-op writes/events are skipped and later callbacks recover after failure. Non-text/asynchronous results and custom/timestamp write options reject. Not adapter `process`, native dirty-editor equivalence or a cross-process filesystem transaction. |\n| `FileManager` | Partial, exercised shared subset | Real empty-folder creation, guarded file rename/move/trash/permanent deletion/composition and supported reference/frontmatter operations. Shared pure link generation honors shortest/relative/absolute and wiki/Markdown preferences, including planned composer targets and read-only mounts, with live TFile guards. Markdown parent/path selection honors root/current/folder preferences; owned `createLinkedNote` and supported workspace link creation share that policy and refuse missing subpaths. Generic creators, folder mutations, OS trash, complete native resolver/encoding and broader adapters remain. [Link boundary](../Features/DISCOVERY.md#link-generation-preferences). |",
+          "acceptance_criteria": "Implement promised public adapter methods against real native/browser files, verify timestamps/options/path/reparse/identity/version and dirty-editor semantics, preserve errors/partial outcomes and explicit host limitations.",
+          "status": "in_progress",
+          "priority": 2,
+          "issue_type": "task",
+          "assignee": "RonSijm",
+          "owner": "RonSijm",
+          "created_at": "2026-12-27T12:31:55Z",
+          "created_by": "RonSijm",
+          "updated_at": "2026-12-29T01:25:40Z",
+          "started_at": "2026-12-29T01:25:40Z",
+          "lease_expires_at": "2026-12-29T01:30:40Z",
+          "heartbeat_at": "2026-12-29T01:25:40Z",
+          "external_ref": "slopsidian-roadmap:file-adapters",
+          "metadata": {
+            "roadmap_import": {
+              "key": "file-adapters",
+              "batch": "roadmap-backfill-2026-12-27",
+              "sources": [
+                {
+                  "end": 242,
+                  "file": "Docs/Features/APPLICATION.md",
+                  "line": 238,
+                  "sha256": "a534aa45572f777afed99481343a0ebfcd1cccf2ec32eaba4e217dfdfba4d427"
+                },
+                {
+                  "end": 707,
+                  "file": "Docs/Project/ROADMAP.md",
+                  "line": 707,
+                  "sha256": "0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b"
+                },
+                {
+                  "end": 69,
+                  "file": "Docs/Compatibility/PLUGIN-API.md",
+                  "line": 65,
+                  "sha256": "96fb69b0ee69fe61d992d17d2824397ebd832e967a897c87131e31f735f7c877"
+                }
+              ],
+              "source_head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+              "source_root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+              "classification": "remaining-work"
+            }
+          },
+          "labels": [
+            "area-files",
+            "remaining-work",
+            "roadmap"
+          ],
+          "dependency_type": "parent-child"
+        }
+      ],
+      "parent": "Slopsidian-6rz.5",
+      "dependent_count": 5,
+      "dependency_count": 1,
+      "comment_count": 6,
+      "comments_omitted": true,
+      "revision": "8786863171483951718"
+    },
+    {
+      "id": "Slopsidian-rwb",
+      "title": "Resolve the WASM build-reported Microsoft.Extensions.Validation advisory",
+      "description": "The frozen roadmap C2 publish-web build (source90b33c2c45d592267e24b65bc9339612e1dbff4fe133d4c90117fd2d1654784f, Code/.runtime/roadmap-next-2026-12-30/candidate-2/publish-web.log) succeeds but emits NU1903 for pinned Microsoft.Extensions.Validation10.0.13, identifying a high severity advisory GHSA-rqwp-67g9-2w53. This records the actual build warning, not an independently established exploit or a claim that the release is security-clean. No dependency, SDK or signing-policy change was made during this feature iteration. Assess and resolve it in the established pinned dependency workflow, preserving the existing native/WASM behavior and build tooling.",
+      "acceptance_criteria": "Verify the current advisory and affected/patched package scope from authoritative package/advisory sources; apply a compatible pinned remediation or document an evidence-backed disposition. Run TypeScript, Debug, native package, WASM publish/verification, default and separate GitHub regressions on the resulting source. Confirm the warning is resolved without suppressing vulnerability diagnostics, installing an unrequested SDK or changing signing/application-control policy. Retain the original successful-but-warning build log and record the precise package/runtime/version change and remaining release limits.",
+      "status": "open",
+      "priority": 1,
+      "issue_type": "bug",
+      "owner": "RonSijm",
+      "created_at": "2026-12-30T14:22:58Z",
+      "created_by": "RonSijm",
+      "updated_at": "2026-12-30T14:22:58Z",
+      "labels": [
+        "area-security",
+        "remaining-work"
+      ],
+      "dependent_count": 0,
+      "dependency_count": 0,
+      "comment_count": 0,
+      "revision": "-2816255095707939016"
+    }
+  ],
+  "stats": {
+    "schema_version": 1,
+    "summary": {
+      "average_lead_time_hours": 0,
+      "blocked_issues": 10,
+      "closed_issues": 244,
+      "deferred_issues": 0,
+      "epics_eligible_for_closure": 0,
+      "gate_issues": 0,
+      "in_progress_issues": 8,
+      "open_issues": 156,
+      "pinned_issues": 0,
+      "ready_issues": 146,
+      "template_issues": 0,
+      "total_issues": 408
+    }
+  },
+  "broaderScopesUnchanged": true,
+  "goal": "active",
+  "noGitCommitOrRemoteSync": true
+}

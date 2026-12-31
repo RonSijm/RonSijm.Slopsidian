@@ -1,0 +1,28 @@
+✖ Identical prototype signature metadata refresh preserves an already held review and its one exact creation (34.1751ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 820.096
+
+✖ failing tests:
+
+test at tests\bases-creation-frame.test.mjs:30:1
+✖ Identical prototype signature metadata refresh preserves an already held review and its one exact creation (34.1751ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30b/tests/bases-creation-frame.test.mjs:30:319)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

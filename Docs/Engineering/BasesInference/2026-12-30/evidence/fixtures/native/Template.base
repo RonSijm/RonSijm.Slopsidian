@@ -1,0 +1,8 @@
+﻿# Synthetic scalar inference fixture λ
+newItemTemplate: Template.md
+newItemFolder: Rows
+filters: "file.inFolder(\"Rows\") && span == duration(\"1d\") && elapsed == duration(\"1d\").hours && nested == [duration(\"2d\"), null, -0, false]"
+views:
+  - type: table
+    name: Table
+    order: [file.name, note.span, note.elapsed, note.nested]

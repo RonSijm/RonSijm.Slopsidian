@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "scope": "Evidence verifier compatibility only; no application, build, source or tracker mutations. Controlled transport close is accepted only with the exact owned nonce/raw ACK/trace and all existing normal-exit/window/error gates.",
+  "before": "cf3d97382d9d389e422ec2e4fb6f9939790e7a75c7b5eb05d2bc5338688f9e73",
+  "after": "f6749847cec73c53871162027efe15d5b1fe0660f8bcba38e1a6ad80b8aa1809",
+  "changes": [
+    "Allow explicit current Bases family",
+    "Bind only exact acknowledged quit target-close transport result; retain every other request error as refusal"
+  ],
+  "cases": [
+    {
+      "path": "advanced-current-2/readonly",
+      "kind": "real normal target-closed quit",
+      "accepted": true
+    },
+    {
+      "path": "apps-1/readonly",
+      "kind": "real normal target-closed quit",
+      "accepted": true
+    },
+    {
+      "path": "restart-1/opfs",
+      "kind": "real normal target-closed quit",
+      "accepted": true
+    },
+    {
+      "path": "bases-main-c2-1/browser",
+      "kind": "real normal target-closed quit",
+      "accepted": true
+    },
+    {
+      "name": "foreign nonce",
+      "rejected": true
+    },
+    {
+      "name": "unrelated CDP request",
+      "rejected": true
+    },
+    {
+      "name": "missing raw acknowledgement",
+      "rejected": true
+    },
+    {
+      "name": "foreign raw trace nonce",
+      "rejected": true
+    },
+    {
+      "name": "unclosed target",
+      "rejected": true
+    },
+    {
+      "name": "forced exit",
+      "rejected": true
+    },
+    {
+      "name": "early exit",
+      "rejected": true
+    },
+    {
+      "name": "missed deadline",
+      "rejected": true
+    }
+  ]
+}

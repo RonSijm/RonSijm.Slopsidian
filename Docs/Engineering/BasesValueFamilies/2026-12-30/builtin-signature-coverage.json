@@ -1,0 +1,979 @@
+{
+  "version": "1.12.7",
+  "sourceFingerprint": "1767302d93d6eba3f0aa6f00e9accf3f5b4c224284a8dd2850b8614ca6fae082",
+  "scope": "Exact native core registration roster mapped to current declared signatures. Signature presence is not a universal semantic-proof claim; see executed expression and query corpora.",
+  "nativeInventory": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-expression-grammar-2026-12-29/native-inventory.json",
+  "count": 80,
+  "rows": [
+    {
+      "nativeAt": 2053493,
+      "nativeType": "global",
+      "type": "global",
+      "name": "now",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2053725,
+      "nativeType": "global",
+      "type": "global",
+      "name": "today",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2053969,
+      "nativeType": "global",
+      "type": "global",
+      "name": "date",
+      "declaredParameters": [
+        {
+          "types": [
+            "String",
+            "Date"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2054737,
+      "nativeType": "global",
+      "type": "global",
+      "name": "if",
+      "declaredParameters": [
+        {
+          "types": [
+            "Boolean"
+          ]
+        },
+        {
+          "types": [
+            "Any"
+          ]
+        },
+        {
+          "types": [
+            "Any"
+          ],
+          "optional": true
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2055034,
+      "nativeType": "global",
+      "type": "global",
+      "name": "random",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2055274,
+      "nativeType": "global",
+      "type": "global",
+      "name": "min",
+      "declaredParameters": [
+        {
+          "types": [
+            "Number"
+          ],
+          "variadic": true
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2055673,
+      "nativeType": "global",
+      "type": "global",
+      "name": "max",
+      "declaredParameters": [
+        {
+          "types": [
+            "Number"
+          ],
+          "variadic": true
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2056072,
+      "nativeType": "global",
+      "type": "global",
+      "name": "list",
+      "declaredParameters": [
+        {
+          "types": [
+            "Any"
+          ],
+          "nullable": false
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2056330,
+      "nativeType": "global",
+      "type": "global",
+      "name": "link",
+      "declaredParameters": [
+        {
+          "types": [
+            "String",
+            "File"
+          ]
+        },
+        {
+          "types": [
+            "Any"
+          ],
+          "optional": true
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2056801,
+      "nativeType": "global",
+      "type": "global",
+      "name": "number",
+      "declaredParameters": [
+        {
+          "types": [
+            "Any"
+          ],
+          "nullable": false
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2057383,
+      "nativeType": "global",
+      "type": "global",
+      "name": "duration",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2057687,
+      "nativeType": "global",
+      "type": "global",
+      "name": "image",
+      "declaredParameters": [
+        {
+          "types": [
+            "String",
+            "File",
+            "Link",
+            "URL"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2058091,
+      "nativeType": "global",
+      "type": "global",
+      "name": "icon",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2058335,
+      "nativeType": "global",
+      "type": "global",
+      "name": "file",
+      "declaredParameters": [
+        {
+          "types": [
+            "String",
+            "Link",
+            "File"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2058745,
+      "nativeType": "global",
+      "type": "global",
+      "name": "html",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2058989,
+      "nativeType": "global",
+      "type": "global",
+      "name": "escapeHTML",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2059285,
+      "nativeType": "gW",
+      "type": "Any",
+      "name": "toString",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2059545,
+      "nativeType": "gW",
+      "type": "Any",
+      "name": "isTruthy",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2059805,
+      "nativeType": "gW",
+      "type": "Any",
+      "name": "isType",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2060206,
+      "nativeType": "bW",
+      "type": "Null",
+      "name": "isEmpty",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2060446,
+      "nativeType": "CW",
+      "type": "String",
+      "name": "startsWith",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2060735,
+      "nativeType": "CW",
+      "type": "String",
+      "name": "endsWith",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2061018,
+      "nativeType": "CW",
+      "type": "String",
+      "name": "trim",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2061293,
+      "nativeType": "CW",
+      "type": "String",
+      "name": "title",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2061641,
+      "nativeType": "CW",
+      "type": "String",
+      "name": "isEmpty",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2061899,
+      "nativeType": "CW",
+      "type": "String",
+      "name": "replace",
+      "declaredParameters": [
+        {
+          "types": [
+            "String",
+            "RegExp"
+          ]
+        },
+        {
+          "types": [
+            "String"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2062295,
+      "nativeType": "CW",
+      "type": "String",
+      "name": "reverse",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2062543,
+      "nativeType": "CW",
+      "type": "String",
+      "name": "lower",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2062806,
+      "nativeType": "CW",
+      "type": "String",
+      "name": "split",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ]
+        },
+        {
+          "types": [
+            "Number"
+          ],
+          "optional": true
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2063167,
+      "nativeType": "CW",
+      "type": "String",
+      "name": "contains",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2063490,
+      "nativeType": "CW",
+      "type": "String",
+      "name": "containsAny",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ],
+          "variadic": true
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2063910,
+      "nativeType": "CW",
+      "type": "String",
+      "name": "containsAll",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ],
+          "variadic": true
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2064331,
+      "nativeType": "CW",
+      "type": "String",
+      "name": "slice",
+      "declaredParameters": [
+        {
+          "types": [
+            "Number"
+          ]
+        },
+        {
+          "types": [
+            "Number"
+          ],
+          "optional": true
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2064654,
+      "nativeType": "CW",
+      "type": "String",
+      "name": "repeat",
+      "declaredParameters": [
+        {
+          "types": [
+            "Number"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2065137,
+      "nativeType": "EW",
+      "type": "Number",
+      "name": "round",
+      "declaredParameters": [
+        {
+          "types": [
+            "Number"
+          ],
+          "optional": true
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2065496,
+      "nativeType": "EW",
+      "type": "Number",
+      "name": "ceil",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2065718,
+      "nativeType": "EW",
+      "type": "Number",
+      "name": "floor",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2065943,
+      "nativeType": "EW",
+      "type": "Number",
+      "name": "abs",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2066162,
+      "nativeType": "EW",
+      "type": "Number",
+      "name": "toFixed",
+      "declaredParameters": [
+        {
+          "types": [
+            "Number"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2066452,
+      "nativeType": "EW",
+      "type": "Number",
+      "name": "isEmpty",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2066694,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "isEmpty",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2066947,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "earliest",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2067204,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "latest",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2067457,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "median",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2067702,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "mean",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2067941,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "max",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2068180,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "min",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2068419,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "sum",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2068655,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "stddev",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2068902,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "join",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2069168,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "reverse",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2069416,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "flat",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2069658,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "unique",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2069903,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "contains",
+      "declaredParameters": [
+        {
+          "types": [
+            "Any"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2070181,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "containsAny",
+      "declaredParameters": [
+        {
+          "types": [
+            "Any"
+          ],
+          "variadic": true
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2070671,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "containsAll",
+      "declaredParameters": [
+        {
+          "types": [
+            "Any"
+          ],
+          "variadic": true
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2071163,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "slice",
+      "declaredParameters": [
+        {
+          "types": [
+            "Number"
+          ]
+        },
+        {
+          "types": [
+            "Number"
+          ],
+          "optional": true
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2071471,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "sort",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2071710,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "map",
+      "declaredParameters": [
+        {
+          "types": [
+            "Any"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2071957,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "filter",
+      "declaredParameters": [
+        {
+          "types": [
+            "Boolean"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2072210,
+      "nativeType": "SW",
+      "type": "List",
+      "name": "reduce",
+      "declaredParameters": [
+        {
+          "types": [
+            "Any"
+          ]
+        },
+        {
+          "types": [
+            "Any"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2072478,
+      "nativeType": "AW",
+      "type": "Object",
+      "name": "isEmpty",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2072730,
+      "nativeType": "AW",
+      "type": "Object",
+      "name": "keys",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2072979,
+      "nativeType": "AW",
+      "type": "Object",
+      "name": "values",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2073237,
+      "nativeType": "AW",
+      "type": "Object",
+      "name": "map",
+      "declaredParameters": [
+        {
+          "types": [
+            "Any"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2073506,
+      "nativeType": "AW",
+      "type": "Object",
+      "name": "filter",
+      "declaredParameters": [
+        {
+          "types": [
+            "Boolean"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2073761,
+      "nativeType": "PW",
+      "type": "RegExp",
+      "name": "matches",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2074040,
+      "nativeType": "LW",
+      "type": "Date",
+      "name": "format",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2074337,
+      "nativeType": "LW",
+      "type": "Date",
+      "name": "date",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2074589,
+      "nativeType": "LW",
+      "type": "Date",
+      "name": "time",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2074841,
+      "nativeType": "LW",
+      "type": "Date",
+      "name": "relative",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2075101,
+      "nativeType": "LW",
+      "type": "Date",
+      "name": "isEmpty",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2075341,
+      "nativeType": "NW",
+      "type": "File",
+      "name": "asLink",
+      "declaredParameters": [
+        {
+          "types": [
+            "Any"
+          ],
+          "optional": true
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2075632,
+      "nativeType": "NW",
+      "type": "File",
+      "name": "hasLink",
+      "declaredParameters": [
+        {
+          "types": [
+            "File",
+            "Link",
+            "String"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2076237,
+      "nativeType": "NW",
+      "type": "File",
+      "name": "inFolder",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2076559,
+      "nativeType": "NW",
+      "type": "File",
+      "name": "hasTag",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ],
+          "variadic": true
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2077184,
+      "nativeType": "NW",
+      "type": "File",
+      "name": "hasProperty",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2077509,
+      "nativeType": "BW",
+      "type": "Link",
+      "name": "linksTo",
+      "declaredParameters": [
+        {
+          "types": [
+            "File"
+          ]
+        }
+      ],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2077831,
+      "nativeType": "BW",
+      "type": "Link",
+      "name": "asFile",
+      "declaredParameters": [],
+      "signatureFound": true
+    },
+    {
+      "nativeAt": 2078121,
+      "nativeType": "TW",
+      "type": "Tag",
+      "name": "matches",
+      "declaredParameters": [
+        {
+          "types": [
+            "String"
+          ]
+        }
+      ],
+      "signatureFound": true
+    }
+  ]
+}

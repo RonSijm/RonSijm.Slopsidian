@@ -1,0 +1,79 @@
+✖ Prototype input registry widget retires date placement before any create (23.42ms)
+✖ Prototype input registry added-name retires date placement before any create (2.4322ms)
+✖ Prototype input registry changed-then-reverted retires date placement before any create (1.9041ms)
+✖ Prototype types are checked again after a held destination probe even without an emitted type event (2.516ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 260.8774
+
+✖ failing tests:
+
+test at .runtime\creation-audit\before-binding.test.mjs:26:68
+✖ Prototype input registry widget retires date placement before any create (23.42ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30b/.runtime/creation-audit/before-binding.test.mjs:26:718)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at .runtime\creation-audit\before-binding.test.mjs:26:68
+✖ Prototype input registry added-name retires date placement before any create (2.4322ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30b/.runtime/creation-audit/before-binding.test.mjs:26:718)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at .runtime\creation-audit\before-binding.test.mjs:26:68
+✖ Prototype input registry changed-then-reverted retires date placement before any create (1.9041ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30b/.runtime/creation-audit/before-binding.test.mjs:26:718)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at .runtime\creation-audit\before-binding.test.mjs:27:1
+✖ Prototype types are checked again after a held destination probe even without an emitted type event (2.516ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30b/.runtime/creation-audit/before-binding.test.mjs:27:509)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

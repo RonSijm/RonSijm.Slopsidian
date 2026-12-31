@@ -1,0 +1,74 @@
+✔ existing internal menus compose original labels/icons/sections and correct file-menu target passively for an inactive source (262.7703ms)
+✔ file-menu and url-menu extension rows target only the clicked file/URL with live source guards (1.0825ms)
+✔ new tab honors focusNewTab=false while the offered inactive source and peer retain exact drafts (9.8072ms)
+✔ new tab honors focusNewTab=true while the offered inactive source and peer retain exact drafts (1.8684ms)
+✔ explicit split activates its own destination even when background new tabs are preferred (1.041ms)
+✔ stale root refuses every captured existing-file callback before allocation/navigation (1.0863ms)
+✔ stale adapter refuses every captured existing-file callback before allocation/navigation (0.8951ms)
+✔ stale config refuses every captured existing-file callback before allocation/navigation (0.6262ms)
+✔ stale realm refuses every captured existing-file callback before allocation/navigation (0.6538ms)
+✔ stale document refuses every captured existing-file callback before allocation/navigation (0.9801ms)
+✔ stale selection refuses every captured existing-file callback before allocation/navigation (0.7393ms)
+✔ stale target refuses every captured existing-file callback before allocation/navigation (0.4658ms)
+✔ stale target-provider refuses every captured existing-file callback before allocation/navigation (0.5189ms)
+✔ stale leaf-intent refuses every captured existing-file callback before allocation/navigation (0.8608ms)
+✔ a source invalidated by metadata reconciliation cannot allocate or activate a destination before refusing (0.8262ms)
+✔ a replaced source view provider cannot keep a menu for an unchanged different target provider alive (0.3988ms)
+✔ a parsed encoded hash stays part of the clicked filename instead of being reparsed as a heading (4.0188ms)
+✔ queued navigation rechecks the exact source before the destination body is loaded (0.9124ms)
+✔ a newer request cannot be adopted by a held navigation after its own target view was installed (0.7747ms)
+✔ Rename uses the clicked target and source document realm, with no incidental source save (0.3775ms)
+✔ external literal Copy URL and safe default-browser actions use only the source realm recording ports (0.4941ms)
+✔ unsafe URL remains literal-copyable but a forced disabled external-open callback delivers nothing (0.3325ms)
+✔ missing-target creation uses the actual reviewed writer before independent background navigation without saving source or peers (3.5069ms)
+✔ pre-ACK create owner loss refuses without writing; post-ACK retirement keeps the exact created file and never replays (1.0381ms)
+✖ a valid current-pane create retains the ordinary source SaveGate as a separate navigation boundary (1.4962ms)
+✔ a foreign save replacement without the actual session acknowledgement cannot authorize source handoff (3.3053ms)
+✔ held genuine SaveGate refuses document replacement despite its own valid storage acknowledgement (1.0118ms)
+✔ held genuine SaveGate refuses selection replacement despite its own valid storage acknowledgement (0.6602ms)
+✔ held genuine SaveGate refuses session replacement despite its own valid storage acknowledgement (0.5845ms)
+✔ held genuine SaveGate refuses config replacement despite its own valid storage acknowledgement (0.633ms)
+✔ held genuine SaveGate refuses provider replacement despite its own valid storage acknowledgement (0.5357ms)
+✔ read-only menus keep local navigation/copy but forced rename/create refuse before any write (0.3947ms)
+✔ clicked Edit link only selects its exact destination and focuses the requested source after passive composition (1.1511ms)
+✔ clicked Edit tag changes selection only, including read-only Source, while reference links have no invented edit-reference item (2.6467ms)
+✔ footnote removes exactly the clicked ref and first definition in one Undo with "\n" (2.0876ms)
+✔ footnote removes exactly the clicked ref and first definition in one Undo with "\r\n" (0.8587ms)
+✔ footnote removes exactly the clicked ref and first definition in one Undo with "mixed" (0.6699ms)
+✔ readonly/stale footnote callbacks are inert even if forcibly invoked (1.089ms)
+✔ code/raw HTML and noneditor targets do not publish clicked-token actions (2.1348ms)
+✔ source-bound original shared menu: existing-passive (0.4219ms)
+✔ source-bound original shared menu: missing-passive (0.2193ms)
+✔ source-bound original shared menu: tab (0.5616ms)
+✔ source-bound original shared menu: split (0.5656ms)
+✔ source-bound original shared menu: rename (0.2429ms)
+✔ source-bound original shared menu: create-tab (0.5046ms)
+✔ source-bound original shared menu: copy-url (0.1923ms)
+✔ source-bound original shared menu: open-url (0.2277ms)
+✔ source-bound original shared menu: empty-internal (0.1124ms)
+✔ source-bound original shared menu: empty-external (0.1055ms)
+✔ original exact footnote callback leaves other references and blank lines as written (0.7122ms)
+ℹ tests 50
+ℹ suites 0
+ℹ pass 49
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 482.1639
+
+✖ failing tests:
+
+test at tests\link-context-menu.test.mjs:59:1
+✖ a valid current-pane create retains the ordinary source SaveGate as a separate navigation boundary (1.4962ms)
+  Error: The startup navigation owner or its latest view request changed.
+      at opening (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/link-context-menu-3Rs640/feature.mjs:41009:15)
+      at current2 (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/link-context-menu-3Rs640/feature.mjs:40962:7)
+      at Workspace.loadMarkdownView (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/link-context-menu-3Rs640/feature.mjs:40975:5)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async workspace.applyLeafState (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/link-context-menu.test.mjs:35:114)
+      at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/link-context-menu-3Rs640/feature.mjs:41037:7
+      at async Workspace.setLeafState (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/link-context-menu-3Rs640/feature.mjs:41023:5)
+      at async Workspace.openInLeaf (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/link-context-menu-3Rs640/feature.mjs:40944:7)
+      at async openCapturedLink (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/link-context-menu-3Rs640/feature.mjs:5177:3)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/link-context-menu.test.mjs:59:495)

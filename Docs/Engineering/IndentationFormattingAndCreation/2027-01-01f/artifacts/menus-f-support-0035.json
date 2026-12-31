@@ -1,0 +1,5469 @@
+{
+  "schemaVersion": 3,
+  "reference": {
+    "asarSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+    "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+    "patchedMarkdown": {
+      "member": "lib/codemirror/markdown.js",
+      "bytes": 44078,
+      "sha256": "9c6321617db736c03d7d30eba30ad94d756652960370a709bf7556ff5c35d74f"
+    },
+    "hypermdSha256": "ac12d0ef2e82253c1b8e279a4e417e7afcc99e40ce81b1420cc57ef2eeb4c1a2",
+    "methods": {
+      "clearMarkdownFormatting": {
+        "offset": 2400812,
+        "sha256": "d7a46a817899cfdc2b87a93600145a16d67a7ddb341b7ccdbbbe2fd1794ef81f"
+      },
+      "insertTable": {
+        "offset": 2403197,
+        "sha256": "f1be10c2f92a93a704fc9f7aa61f827ad60df856a73ad09a947b1af8bbacb4c6"
+      }
+    }
+  },
+  "ports": [
+    "existing installed CodeMirror5 runmode.node StringStream/registry/line oracle; the actual native XML+patchedMarkdown+HyperMD tokenizers run unmodified",
+    "Object.assign for native spread helper v",
+    "isolated prototype aliases contains/last, Math.clamp and Latin-fixture LTR classifier for Tv",
+    "Actual selected clear/table bodies execute with real EditorState/EditorSelection and real Lezer Tree iterate over measured native token spans."
+  ],
+  "limitations": [
+    "No complete original UI or CM6 token-field bootstrap; selected original tokenizer bodies use declared StringStream/line oracle.",
+    "No bidi-classifier equivalence from the fixed LTR fixture helper.",
+    "Table-selected cell text is an exact absolute-range adapter; complete native multicell projection UI is not bootstrapped."
+  ],
+  "clearCases": [
+    {
+      "text": "**bold** and *italic*",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-strong strong"
+        },
+        {
+          "from": 6,
+          "to": 8,
+          "classes": "formatting formatting-strong strong"
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "classes": "formatting formatting-em em"
+        },
+        {
+          "from": 20,
+          "to": 21,
+          "classes": "formatting formatting-em em"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            21
+          ],
+          "expected": "bold and italic",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 15
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            21,
+            0
+          ],
+          "expected": "bold and italic",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 15,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            20
+          ],
+          "expected": "bold and italic",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 15
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "___both___",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 3,
+          "classes": "formatting formatting-strong em strong em"
+        },
+        {
+          "from": 7,
+          "to": 10,
+          "classes": "formatting formatting-strong em strong em"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            10
+          ],
+          "expected": "both",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 4
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            10,
+            0
+          ],
+          "expected": "both",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 4,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            9
+          ],
+          "expected": "both",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 4
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "~~strike~~ ==highlight== %%comment%%",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-strikethrough strikethrough"
+        },
+        {
+          "from": 8,
+          "to": 10,
+          "classes": "formatting formatting-strikethrough strikethrough"
+        },
+        {
+          "from": 11,
+          "to": 13,
+          "classes": "formatting formatting-highlight highlight"
+        },
+        {
+          "from": 22,
+          "to": 24,
+          "classes": "formatting formatting-highlight highlight"
+        },
+        {
+          "from": 25,
+          "to": 27,
+          "classes": "comment formatting comment-start"
+        },
+        {
+          "from": 34,
+          "to": 36,
+          "classes": "comment formatting comment-end"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            36
+          ],
+          "expected": "strike highlight comment",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 24
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            36,
+            0
+          ],
+          "expected": "strike highlight comment",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 24,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            35
+          ],
+          "expected": "strike highlight comment",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 24
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "`code` and ``a`b``",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "formatting formatting-code inline-code"
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "classes": "formatting formatting-code inline-code"
+        },
+        {
+          "from": 11,
+          "to": 13,
+          "classes": "formatting formatting-code inline-code"
+        },
+        {
+          "from": 16,
+          "to": 18,
+          "classes": "formatting formatting-code inline-code"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            18
+          ],
+          "expected": "code and a`b",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 12
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            18,
+            0
+          ],
+          "expected": "code and a`b",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 12,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            17
+          ],
+          "expected": "`code and a`b",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 13
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "# Heading",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-header formatting-header-1 header header-1 line-HyperMD-header line-HyperMD-header-1"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            9
+          ],
+          "expected": "Heading",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 7
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            9,
+            0
+          ],
+          "expected": "Heading",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 7,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            8
+          ],
+          "expected": "Heading",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 6
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "##   Heading",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 3,
+          "classes": "formatting formatting-header formatting-header-2 header header-2 line-HyperMD-header line-HyperMD-header-2"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            12
+          ],
+          "expected": "  Heading",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 9
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            12,
+            0
+          ],
+          "expected": "  Heading",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 9,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            11
+          ],
+          "expected": "  Heading",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 8
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "## tail ##",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 3,
+          "classes": "formatting formatting-header formatting-header-2 header header-2 line-HyperMD-header line-HyperMD-header-2"
+        },
+        {
+          "from": 8,
+          "to": 10,
+          "classes": "formatting formatting-header formatting-header-2 header header-2"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            10
+          ],
+          "expected": "tail ",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 5
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            10,
+            0
+          ],
+          "expected": "tail ",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 5,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            9
+          ],
+          "expected": "tail ",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 5
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "Head\n====",
+      "formatting": [
+        {
+          "from": 5,
+          "to": 9,
+          "classes": "formatting formatting-header formatting-header-1 header header-1 line-HyperMD-header-line line-HyperMD-header-line-1"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            9
+          ],
+          "expected": "Head\n",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 5
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            9,
+            0
+          ],
+          "expected": "Head\n",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 5,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            8
+          ],
+          "expected": "Head\n",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 5
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "> Quote",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-quote formatting-quote-1 quote quote-1 line-HyperMD-quote line-HyperMD-quote-1 line-parse-next"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            7
+          ],
+          "expected": "Quote",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 5
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            7,
+            0
+          ],
+          "expected": "Quote",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 5,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            6
+          ],
+          "expected": "Quote",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 4
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": ">   Quote",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 4,
+          "classes": "formatting formatting-quote formatting-quote-1 quote quote-1 line-HyperMD-quote line-HyperMD-quote-1 line-parse-next"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            9
+          ],
+          "expected": "Quote",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 5
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            9,
+            0
+          ],
+          "expected": "Quote",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 5,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            8
+          ],
+          "expected": "Quote",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 4
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "> > nested",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-quote formatting-quote-1 quote quote-1"
+        },
+        {
+          "from": 2,
+          "to": 4,
+          "classes": "formatting formatting-quote formatting-quote-2 quote quote-2 line-HyperMD-quote line-HyperMD-quote-2 line-parse-next"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            10
+          ],
+          "expected": "nested",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 6
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            10,
+            0
+          ],
+          "expected": "nested",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 6,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            9
+          ],
+          "expected": "nested",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 5
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "- Bullet",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-list formatting-list-ul list-1 line-HyperMD-list-line line-HyperMD-list-line-1"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            8
+          ],
+          "expected": "Bullet",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 6
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            8,
+            0
+          ],
+          "expected": "Bullet",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 6,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            7
+          ],
+          "expected": "Bullet",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 5
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "-    Bullet",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 5,
+          "classes": "formatting formatting-list formatting-list-ul list-1 line-HyperMD-list-line line-HyperMD-list-line-1"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            11
+          ],
+          "expected": "Bullet",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 6
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            11,
+            0
+          ],
+          "expected": "Bullet",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 6,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            10
+          ],
+          "expected": "Bullet",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 5
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "1. Number",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 3,
+          "classes": "formatting formatting-list formatting-list-ol list-1 line-HyperMD-list-line line-HyperMD-list-line-1"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            9
+          ],
+          "expected": "Number",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 6
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            9,
+            0
+          ],
+          "expected": "Number",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 6,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            8
+          ],
+          "expected": "Number",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 5
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "- [x] Task",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-list formatting-list-ul list-1 line-HyperMD-list-line line-HyperMD-list-line-1"
+        },
+        {
+          "from": 2,
+          "to": 5,
+          "classes": "formatting formatting-task property line-HyperMD-task-line"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            10
+          ],
+          "expected": " Task",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 5
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            10,
+            0
+          ],
+          "expected": " Task",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 5,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            9
+          ],
+          "expected": " Task",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 4
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "[label](Target.md)",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "formatting formatting-link link"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "classes": "formatting formatting-link link"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "classes": "formatting formatting-link-string string url"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "classes": "formatting formatting-link-string string url"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            18
+          ],
+          "expected": "labelTarget.md",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 14
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            18,
+            0
+          ],
+          "expected": "labelTarget.md",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 14,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            17
+          ],
+          "expected": "[labelTarget.md",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 15
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "[**bold**](Target.md \"title\")",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "formatting formatting-link link"
+        },
+        {
+          "from": 1,
+          "to": 3,
+          "classes": "formatting formatting-strong strong link"
+        },
+        {
+          "from": 7,
+          "to": 9,
+          "classes": "formatting formatting-strong strong link"
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "classes": "formatting formatting-link link"
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "classes": "formatting formatting-link-string string url"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "classes": "formatting formatting-link-string string url"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            29
+          ],
+          "expected": "boldTarget.md \"title\"",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 21
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            29,
+            0
+          ],
+          "expected": "boldTarget.md \"title\"",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 21,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            28
+          ],
+          "expected": "[boldTarget.md \"title\"",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 1,
+                "head": 22
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "[[Target|Alias]]",
+      "formatting": [],
+      "cases": [
+        {
+          "range": [
+            0,
+            16
+          ],
+          "expected": "[[Target|Alias]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 16
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            16,
+            0
+          ],
+          "expected": "[[Target|Alias]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 16,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            15
+          ],
+          "expected": "[[Target|Alias]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 15
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "![[Target]]",
+      "formatting": [],
+      "cases": [
+        {
+          "range": [
+            0,
+            11
+          ],
+          "expected": "![[Target]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 11
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            11,
+            0
+          ],
+          "expected": "![[Target]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 11,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            10
+          ],
+          "expected": "![[Target]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 10
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "[^one]",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-link formatting-link-start  hmd-barelink footref"
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "classes": "formatting formatting-link formatting-link-end hmd-barelink footref"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            6
+          ],
+          "expected": "one",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 3
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            6,
+            0
+          ],
+          "expected": "one",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 3,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            5
+          ],
+          "expected": "one",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 3
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "[^one]: Body",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-link link hmd-barelink hmd-footnote line-HyperMD-footnote"
+        },
+        {
+          "from": 5,
+          "to": 7,
+          "classes": " formatting formatting-link link hmd-barelink hmd-footnote line-HyperMD-footnote"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            12
+          ],
+          "expected": "one Body",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 8
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            12,
+            0
+          ],
+          "expected": "one Body",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 8,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            11
+          ],
+          "expected": "one Body",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 7
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "```js\nconst a=1;\n```",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 5,
+          "classes": "formatting formatting-code-block  line-HyperMD-codeblock line-background-HyperMD-codeblock-bg hmd-codeblock line-HyperMD-codeblock-begin line-background-HyperMD-codeblock-begin-bg"
+        },
+        {
+          "from": 17,
+          "to": 20,
+          "classes": "formatting formatting-code-block  line-HyperMD-codeblock line-background-HyperMD-codeblock-bg hmd-codeblock line-HyperMD-codeblock-end line-background-HyperMD-codeblock-end-bg"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            20
+          ],
+          "expected": "\nconst a=1;\n",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 12
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            20,
+            0
+          ],
+          "expected": "\nconst a=1;\n",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 12,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            19
+          ],
+          "expected": "\nconst a=1;\n",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 12
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "$x$ and $$y$$",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "math formatting formatting-math formatting-math-begin"
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "classes": "math formatting formatting-math formatting-math-end math-"
+        },
+        {
+          "from": 8,
+          "to": 10,
+          "classes": "math formatting formatting-math formatting-math-begin math-block"
+        },
+        {
+          "from": 11,
+          "to": 13,
+          "classes": "math formatting formatting-math formatting-math-end math-"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            13
+          ],
+          "expected": "x and y",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 7
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            13,
+            0
+          ],
+          "expected": "x and y",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 7,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            12
+          ],
+          "expected": "$x and y",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 8
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "%%multi\n**literal**\nend%%",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "comment formatting comment-start"
+        },
+        {
+          "from": 8,
+          "to": 10,
+          "classes": "comment formatting formatting-strong strong"
+        },
+        {
+          "from": 17,
+          "to": 19,
+          "classes": "comment formatting formatting-strong strong"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "classes": "comment formatting comment-end"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            25
+          ],
+          "expected": "multi\nliteral\nend",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 17
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            25,
+            0
+          ],
+          "expected": "multi\nliteral\nend",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 17,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            24
+          ],
+          "expected": "multi\nliteral\nend",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 17
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "==**highlight**==",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-highlight highlight"
+        },
+        {
+          "from": 2,
+          "to": 4,
+          "classes": "formatting formatting-strong strong highlight"
+        },
+        {
+          "from": 13,
+          "to": 15,
+          "classes": "formatting formatting-strong strong highlight"
+        },
+        {
+          "from": 15,
+          "to": 17,
+          "classes": "formatting formatting-highlight highlight"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            17
+          ],
+          "expected": "highlight",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 9
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            17,
+            0
+          ],
+          "expected": "highlight",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 9,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            16
+          ],
+          "expected": "highlight",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 9
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "---\nfield: **raw**\n---",
+      "formatting": [],
+      "cases": [
+        {
+          "range": [
+            0,
+            22
+          ],
+          "expected": "---\nfield: **raw**\n---",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 22
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            22,
+            0
+          ],
+          "expected": "---\nfield: **raw**\n---",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 22,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            21
+          ],
+          "expected": "---\nfield: **raw**\n---",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 21
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "<b>**raw**</b>",
+      "formatting": [],
+      "cases": [
+        {
+          "range": [
+            0,
+            14
+          ],
+          "expected": "<b>**raw**</b>",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 14
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            14,
+            0
+          ],
+          "expected": "<b>**raw**</b>",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 14,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            13
+          ],
+          "expected": "<b>**raw**</b>",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 13
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "before <b>**raw**</b> **tail**",
+      "formatting": [
+        {
+          "from": 22,
+          "to": 24,
+          "classes": "formatting formatting-strong strong"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "classes": "formatting formatting-strong strong"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            30
+          ],
+          "expected": "before <b>**raw**</b> tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 26
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            30,
+            0
+          ],
+          "expected": "before <b>**raw**</b> tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 26,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            29
+          ],
+          "expected": "before <b>**raw**</b> tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 26
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "\\*literal*",
+      "formatting": [],
+      "cases": [
+        {
+          "range": [
+            0,
+            10
+          ],
+          "expected": "\\*literal*",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 10
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            10,
+            0
+          ],
+          "expected": "\\*literal*",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 10,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            9
+          ],
+          "expected": "\\*literal*",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 9
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "| A | B |\n|---|---|\n| **cell** | x |",
+      "formatting": [
+        {
+          "from": 22,
+          "to": 24,
+          "classes": "formatting formatting-strong strong"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "classes": "formatting formatting-strong strong"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            36
+          ],
+          "expected": "| A | B |\n|---|---|\n| cell | x |",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 32
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            36,
+            0
+          ],
+          "expected": "| A | B |\n|---|---|\n| cell | x |",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 32,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            35
+          ],
+          "expected": "| A | B |\n|---|---|\n| cell | x |",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 31
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "*open",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "formatting formatting-em em"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            5
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 4
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            5,
+            0
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 4,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            4
+          ],
+          "expected": "*open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 4
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "**open",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-strong strong"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            6
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 4
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            6,
+            0
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 4,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            5
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 3
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "__open",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-strong strong"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            6
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 4
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            6,
+            0
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 4,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            5
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 3
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "`open",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "formatting formatting-code inline-code"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            5
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 4
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            5,
+            0
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 4,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            4
+          ],
+          "expected": "`open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 4
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "``open",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-code inline-code"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            6
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 4
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            6,
+            0
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 4,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            5
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 3
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "==open",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-highlight highlight"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            6
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 4
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            6,
+            0
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 4,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            5
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 3
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "%%open",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "comment formatting comment-start"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            6
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 4
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            6,
+            0
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 4,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            5
+          ],
+          "expected": "open",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 3
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "literal * unfinished and _ and [unfinished",
+      "formatting": [
+        {
+          "from": 31,
+          "to": 32,
+          "classes": "formatting formatting-link link hmd-barelink"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            42
+          ],
+          "expected": "literal * unfinished and _ and unfinished",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 41
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            42,
+            0
+          ],
+          "expected": "literal * unfinished and _ and unfinished",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 41,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            41
+          ],
+          "expected": "literal * unfinished and _ and unfinished",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 40
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "[label]",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "formatting formatting-link link hmd-barelink"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "classes": "formatting formatting-link link hmd-barelink"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            7
+          ],
+          "expected": "label",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 5
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            7,
+            0
+          ],
+          "expected": "label",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 5,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            6
+          ],
+          "expected": "[label",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 6
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "[label][ref]",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "formatting formatting-link link"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "classes": "formatting formatting-link link"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "classes": "formatting formatting-link-string string url hmd-footref2"
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "classes": "formatting formatting-link-string string url hmd-footref2"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            12
+          ],
+          "expected": "labelref",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 8
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            12,
+            0
+          ],
+          "expected": "labelref",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 8,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            11
+          ],
+          "expected": "[labelref",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 9
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "[label](unfinished",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "formatting formatting-link link"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "classes": "formatting formatting-link link"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            18
+          ],
+          "expected": "label(unfinished",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 16
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            18,
+            0
+          ],
+          "expected": "label(unfinished",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 16,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            17
+          ],
+          "expected": "[label(unfinished",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 16
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "[label](Target.md) tail",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "formatting formatting-link link"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "classes": "formatting formatting-link link"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "classes": "formatting formatting-link-string string url"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "classes": "formatting formatting-link-string string url"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            23
+          ],
+          "expected": "labelTarget.md tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 19
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            23,
+            0
+          ],
+          "expected": "labelTarget.md tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 19,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            22
+          ],
+          "expected": "[labelTarget.md tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 19
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "[label](A\\(B\\).md)",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "formatting formatting-link link"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "classes": "formatting formatting-link link"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "classes": "formatting formatting-link-string string url"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "classes": "formatting formatting-link-string string url"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            18
+          ],
+          "expected": "labelA\\(B\\).md",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 14
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            18,
+            0
+          ],
+          "expected": "labelA\\(B\\).md",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 14,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            17
+          ],
+          "expected": "[labelA\\(B\\).md",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 15
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "![alt](image.png)",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "formatting formatting-image image image-marker"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "classes": "formatting formatting-image image image-alt-text link"
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "classes": "formatting formatting-image image image-alt-text link"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "classes": "formatting formatting-link-string string url"
+        },
+        {
+          "from": 16,
+          "to": 17,
+          "classes": "formatting formatting-link-string string url"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            17
+          ],
+          "expected": "altimage.png",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 12
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            17,
+            0
+          ],
+          "expected": "altimage.png",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 12,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            16
+          ],
+          "expected": "!altimage.png",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 1,
+                "head": 13
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "![[Target|Alias]]",
+      "formatting": [],
+      "cases": [
+        {
+          "range": [
+            0,
+            17
+          ],
+          "expected": "![[Target|Alias]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 17
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            17,
+            0
+          ],
+          "expected": "![[Target|Alias]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 17,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            16
+          ],
+          "expected": "![[Target|Alias]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 16
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "[[Target|**Alias**]]",
+      "formatting": [
+        {
+          "from": 9,
+          "to": 10,
+          "classes": "link-alias formatting formatting-strong strong hmd-internal-link"
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "classes": "link-alias formatting formatting-em em hmd-internal-link"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "classes": "link-alias formatting formatting-em em hmd-internal-link"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            20
+          ],
+          "expected": "[[Target|Alias*]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 17
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            20,
+            0
+          ],
+          "expected": "[[Target|Alias*]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 17,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            19
+          ],
+          "expected": "[[Target|Alias*]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 16
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "[[ ]]",
+      "formatting": [],
+      "cases": [
+        {
+          "range": [
+            0,
+            5
+          ],
+          "expected": "[[ ]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 5
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            5,
+            0
+          ],
+          "expected": "[[ ]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 5,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            4
+          ],
+          "expected": "[[ ]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 4
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "[[Target#Heading]]",
+      "formatting": [],
+      "cases": [
+        {
+          "range": [
+            0,
+            18
+          ],
+          "expected": "[[Target#Heading]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 18
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            18,
+            0
+          ],
+          "expected": "[[Target#Heading]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 18,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            17
+          ],
+          "expected": "[[Target#Heading]]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 17
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "#Tag and #Other/λ",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "formatting formatting-hashtag hashtag-begin hashtag meta tag-Tag"
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "classes": "formatting formatting-hashtag hashtag-begin hashtag meta tag-Other"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            17
+          ],
+          "expected": "Tag and Other/λ",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 15
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            17,
+            0
+          ],
+          "expected": "Tag and Other/λ",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 15,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            16
+          ],
+          "expected": "#Tag and Other/λ",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 15
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "x [#Tag] y",
+      "formatting": [
+        {
+          "from": 2,
+          "to": 3,
+          "classes": "formatting formatting-link link hmd-barelink"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "classes": "formatting formatting-link link hmd-barelink"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            10
+          ],
+          "expected": "x #Tag y",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 8
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            10,
+            0
+          ],
+          "expected": "x #Tag y",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 8,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            9
+          ],
+          "expected": "x #Tag y",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 7
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "[ref]: https://example.invalid \"title\"",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "formatting formatting-link link hmd-barelink hmd-footnote line-HyperMD-footnote"
+        },
+        {
+          "from": 4,
+          "to": 6,
+          "classes": " formatting formatting-link link hmd-barelink hmd-footnote line-HyperMD-footnote"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            38
+          ],
+          "expected": "ref https://example.invalid \"title\"",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 35
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            38,
+            0
+          ],
+          "expected": "ref https://example.invalid \"title\"",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 35,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            37
+          ],
+          "expected": "[ref https://example.invalid \"title\"",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 35
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "^[inline **bold**]",
+      "formatting": [
+        {
+          "from": 9,
+          "to": 11,
+          "classes": "formatting formatting-strong strong footref inline-footnote"
+        },
+        {
+          "from": 15,
+          "to": 17,
+          "classes": "formatting formatting-strong strong footref inline-footnote"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            18
+          ],
+          "expected": "^[inline bold]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 14
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            18,
+            0
+          ],
+          "expected": "^[inline bold]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 14,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            17
+          ],
+          "expected": "^[inline bold]",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 13
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "before %%**bold**%% after",
+      "formatting": [
+        {
+          "from": 7,
+          "to": 9,
+          "classes": "comment formatting comment-start"
+        },
+        {
+          "from": 9,
+          "to": 11,
+          "classes": "comment formatting formatting-strong strong"
+        },
+        {
+          "from": 15,
+          "to": 17,
+          "classes": "comment formatting formatting-strong strong"
+        },
+        {
+          "from": 17,
+          "to": 19,
+          "classes": "comment formatting comment-end"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            25
+          ],
+          "expected": "before bold after",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 17
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            25,
+            0
+          ],
+          "expected": "before bold after",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 17,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            24
+          ],
+          "expected": "before bold after",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 16
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "==one\nline==",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-highlight highlight"
+        },
+        {
+          "from": 10,
+          "to": 12,
+          "classes": "formatting formatting-highlight highlight"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            12
+          ],
+          "expected": "one\nline",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 8
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            12,
+            0
+          ],
+          "expected": "one\nline",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 8,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            11
+          ],
+          "expected": "one\nline",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 8
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "====high====",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 4,
+          "classes": "formatting formatting-highlight highlight"
+        },
+        {
+          "from": 8,
+          "to": 12,
+          "classes": "formatting formatting-highlight highlight"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            12
+          ],
+          "expected": "high",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 4
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            12,
+            0
+          ],
+          "expected": "high",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 4,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            11
+          ],
+          "expected": "high",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 4
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "== two ==",
+      "formatting": [],
+      "cases": [
+        {
+          "range": [
+            0,
+            9
+          ],
+          "expected": "== two ==",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 9
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            9,
+            0
+          ],
+          "expected": "== two ==",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 9,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            8
+          ],
+          "expected": "== two ==",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 8
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "~~one\nline~~",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-strikethrough strikethrough"
+        },
+        {
+          "from": 10,
+          "to": 12,
+          "classes": "formatting formatting-strikethrough strikethrough"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            12
+          ],
+          "expected": "one\nline",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 8
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            12,
+            0
+          ],
+          "expected": "one\nline",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 8,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            11
+          ],
+          "expected": "one\nline",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 8
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "**one\nline**",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-strong strong"
+        },
+        {
+          "from": 10,
+          "to": 12,
+          "classes": "formatting formatting-strong strong"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            12
+          ],
+          "expected": "one\nline",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 8
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            12,
+            0
+          ],
+          "expected": "one\nline",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 8,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            11
+          ],
+          "expected": "one\nline",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 8
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "**one\n\nline**",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-strong strong"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            13
+          ],
+          "expected": "one\n\nline**",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 11
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            13,
+            0
+          ],
+          "expected": "one\n\nline**",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 11,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            12
+          ],
+          "expected": "one\n\nline**",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 10
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "prefix <b>**raw**</b> **tail**",
+      "formatting": [
+        {
+          "from": 22,
+          "to": 24,
+          "classes": "formatting formatting-strong strong"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "classes": "formatting formatting-strong strong"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            30
+          ],
+          "expected": "prefix <b>**raw**</b> tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 26
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            30,
+            0
+          ],
+          "expected": "prefix <b>**raw**</b> tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 26,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            29
+          ],
+          "expected": "prefix <b>**raw**</b> tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 26
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "<div markdown=\"1\">**bold**</div>",
+      "formatting": [
+        {
+          "from": 18,
+          "to": 20,
+          "classes": "formatting formatting-strong strong"
+        },
+        {
+          "from": 24,
+          "to": 26,
+          "classes": "formatting formatting-strong strong"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            32
+          ],
+          "expected": "<div markdown=\"1\">bold</div>",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 28
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            32,
+            0
+          ],
+          "expected": "<div markdown=\"1\">bold</div>",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 28,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            31
+          ],
+          "expected": "<div markdown=\"1\">bold</div>",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 27
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "<!-- **raw** --> **tail**",
+      "formatting": [
+        {
+          "from": 17,
+          "to": 19,
+          "classes": "formatting formatting-strong strong"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "classes": "formatting formatting-strong strong"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            25
+          ],
+          "expected": "<!-- **raw** --> tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 21
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            25,
+            0
+          ],
+          "expected": "<!-- **raw** --> tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 21,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            24
+          ],
+          "expected": "<!-- **raw** --> tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 21
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "$[label](Target.md)$ and **tail**",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "math formatting formatting-math formatting-math-begin"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "classes": "math formatting formatting-math formatting-math-end math-"
+        },
+        {
+          "from": 25,
+          "to": 27,
+          "classes": "formatting formatting-strong strong"
+        },
+        {
+          "from": 31,
+          "to": 33,
+          "classes": "formatting formatting-strong strong"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            33
+          ],
+          "expected": "[label](Target.md) and tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 27
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            33,
+            0
+          ],
+          "expected": "[label](Target.md) and tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 27,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            32
+          ],
+          "expected": "$[label](Target.md) and tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 28
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "$**raw**$ and ==tail==",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "math formatting formatting-math formatting-math-begin"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "classes": "math formatting formatting-math formatting-math-end math-"
+        },
+        {
+          "from": 14,
+          "to": 16,
+          "classes": "formatting formatting-highlight highlight"
+        },
+        {
+          "from": 20,
+          "to": 22,
+          "classes": "formatting formatting-highlight highlight"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            22
+          ],
+          "expected": "**raw** and tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 16
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            22,
+            0
+          ],
+          "expected": "**raw** and tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 16,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            21
+          ],
+          "expected": "$**raw** and tail",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 17
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "[label](https://example.invalid/?x=**raw**)",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "formatting formatting-link link"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "classes": "formatting formatting-link link"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "classes": "formatting formatting-link-string string url"
+        },
+        {
+          "from": 42,
+          "to": 43,
+          "classes": "formatting formatting-link-string string url"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            43
+          ],
+          "expected": "labelhttps://example.invalid/?x=**raw**",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 39
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            43,
+            0
+          ],
+          "expected": "labelhttps://example.invalid/?x=**raw**",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 39,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            42
+          ],
+          "expected": "[labelhttps://example.invalid/?x=**raw**",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 40
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "> ## **heading**",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-quote formatting-quote-1 quote quote-1 line-HyperMD-quote line-HyperMD-quote-1 line-parse-next"
+        },
+        {
+          "from": 5,
+          "to": 7,
+          "classes": "formatting formatting-strong strong quote quote-1 line-HyperMD-quote line-HyperMD-quote-1 line-parse-next"
+        },
+        {
+          "from": 14,
+          "to": 16,
+          "classes": "formatting formatting-strong strong quote quote-1 line-HyperMD-quote line-HyperMD-quote-1 line-parse-next"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            16
+          ],
+          "expected": "## heading",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 10
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            16,
+            0
+          ],
+          "expected": "## heading",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 10,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            15
+          ],
+          "expected": "## heading",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 10
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "> - [ ] **task**",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 2,
+          "classes": "formatting formatting-quote formatting-quote-1 quote quote-1 line-HyperMD-quote line-HyperMD-quote-1 line-parse-next"
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "classes": "formatting formatting-link link quote quote-1 line-HyperMD-quote line-HyperMD-quote-1 line-parse-next hmd-barelink"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "classes": "formatting formatting-link link quote quote-1 line-HyperMD-quote line-HyperMD-quote-1 line-parse-next hmd-barelink"
+        },
+        {
+          "from": 8,
+          "to": 10,
+          "classes": "formatting formatting-strong strong quote quote-1 line-HyperMD-quote line-HyperMD-quote-1 line-parse-next"
+        },
+        {
+          "from": 14,
+          "to": 16,
+          "classes": "formatting formatting-strong strong quote quote-1 line-HyperMD-quote line-HyperMD-quote-1 line-parse-next"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            16
+          ],
+          "expected": "-   task",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 8
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            16,
+            0
+          ],
+          "expected": "-   task",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 8,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            15
+          ],
+          "expected": "-   task",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 8
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "  - nested *word*",
+      "formatting": [
+        {
+          "from": 2,
+          "to": 4,
+          "classes": "formatting formatting-list formatting-list-ul list-1 line-HyperMD-list-line line-HyperMD-list-line-1"
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "classes": "formatting formatting-em em list-1"
+        },
+        {
+          "from": 16,
+          "to": 17,
+          "classes": "formatting formatting-em em list-1"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            17
+          ],
+          "expected": "  nested word",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 13
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            17,
+            0
+          ],
+          "expected": "  nested word",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 13,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            16
+          ],
+          "expected": "  nested word",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 13
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "one\n\tindented **raw**",
+      "formatting": [
+        {
+          "from": 14,
+          "to": 16,
+          "classes": "formatting formatting-strong strong"
+        },
+        {
+          "from": 19,
+          "to": 21,
+          "classes": "formatting formatting-strong strong"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            21
+          ],
+          "expected": "one\n\tindented raw",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 17
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            21,
+            0
+          ],
+          "expected": "one\n\tindented raw",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 17,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            20
+          ],
+          "expected": "one\n\tindented raw",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 17
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "~~~js\n**raw**\n~~~",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 5,
+          "classes": "formatting formatting-code-block  line-HyperMD-codeblock line-background-HyperMD-codeblock-bg hmd-codeblock line-HyperMD-codeblock-begin line-background-HyperMD-codeblock-begin-bg"
+        },
+        {
+          "from": 14,
+          "to": 17,
+          "classes": "formatting formatting-code-block  line-HyperMD-codeblock line-background-HyperMD-codeblock-bg hmd-codeblock line-HyperMD-codeblock-end line-background-HyperMD-codeblock-end-bg"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            17
+          ],
+          "expected": "\n**raw**\n",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 9
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            17,
+            0
+          ],
+          "expected": "\n**raw**\n",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 9,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            16
+          ],
+          "expected": "\n**raw**\n",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 9
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "before\n\n---\n\nafter",
+      "formatting": [],
+      "cases": [
+        {
+          "range": [
+            0,
+            18
+          ],
+          "expected": "before\n\n---\n\nafter",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 18
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            18,
+            0
+          ],
+          "expected": "before\n\n---\n\nafter",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 18,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            17
+          ],
+          "expected": "before\n\n---\n\nafter",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 17
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "| **H** | B |\n| --- | --- |\n| ==one== | *two* |",
+      "formatting": [
+        {
+          "from": 2,
+          "to": 4,
+          "classes": "formatting formatting-strong strong"
+        },
+        {
+          "from": 5,
+          "to": 7,
+          "classes": "formatting formatting-strong strong"
+        },
+        {
+          "from": 30,
+          "to": 32,
+          "classes": "formatting formatting-highlight highlight"
+        },
+        {
+          "from": 35,
+          "to": 37,
+          "classes": "formatting formatting-highlight highlight"
+        },
+        {
+          "from": 40,
+          "to": 41,
+          "classes": "formatting formatting-em em"
+        },
+        {
+          "from": 44,
+          "to": 45,
+          "classes": "formatting formatting-em em"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            47
+          ],
+          "expected": "| H | B |\n| --- | --- |\n| one | two |",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 37
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            47,
+            0
+          ],
+          "expected": "| H | B |\n| --- | --- |\n| one | two |",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 37,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            46
+          ],
+          "expected": "| H | B |\n| --- | --- |\n| one | two |",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 36
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "word_name_word",
+      "formatting": [],
+      "cases": [
+        {
+          "range": [
+            0,
+            14
+          ],
+          "expected": "word_name_word",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 14
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            14,
+            0
+          ],
+          "expected": "word_name_word",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 14,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            13
+          ],
+          "expected": "word_name_word",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 13
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "a***b***c",
+      "formatting": [
+        {
+          "from": 1,
+          "to": 4,
+          "classes": "formatting formatting-strong em strong em"
+        },
+        {
+          "from": 5,
+          "to": 8,
+          "classes": "formatting formatting-strong em strong em"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            9
+          ],
+          "expected": "abc",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 3
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            9,
+            0
+          ],
+          "expected": "abc",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 3,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            8
+          ],
+          "expected": "abc",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 1,
+                "head": 2
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "\\==escaped== \\%%escaped%%",
+      "formatting": [
+        {
+          "from": 23,
+          "to": 25,
+          "classes": "comment formatting comment-start"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            25
+          ],
+          "expected": "\\==escaped== \\%%escaped",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 23
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            25,
+            0
+          ],
+          "expected": "\\==escaped== \\%%escaped",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 23,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            24
+          ],
+          "expected": "\\==escaped== \\%%escaped",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 23
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    },
+    {
+      "text": "[label](<A B.md> \"**title**\")",
+      "formatting": [
+        {
+          "from": 0,
+          "to": 1,
+          "classes": "formatting formatting-link link"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "classes": "formatting formatting-link link"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "classes": "formatting formatting-link-string string url"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "classes": "formatting formatting-link-string string url"
+        }
+      ],
+      "cases": [
+        {
+          "range": [
+            0,
+            29
+          ],
+          "expected": "label<A B.md> \"**title**\"",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 0,
+                "head": 25
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            29,
+            0
+          ],
+          "expected": "label<A B.md> \"**title**\"",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 25,
+                "head": 0
+              }
+            ],
+            "main": 0
+          }
+        },
+        {
+          "range": [
+            2,
+            28
+          ],
+          "expected": "[label<A B.md> \"**title**\"",
+          "expectedSelection": {
+            "ranges": [
+              {
+                "anchor": 2,
+                "head": 26
+              }
+            ],
+            "main": 0
+          }
+        }
+      ]
+    }
+  ],
+  "tableCases": [
+    {
+      "text": "",
+      "ranges": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": "\n|     |     |\n| --- | --- |\n|     |     |\n",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 2,
+            "head": 2
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "",
+      "ranges": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": "\n|     |     |\n| --- | --- |\n|     |     |\n",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 2,
+            "head": 2
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "",
+      "ranges": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": "\n|     |     |\n| --- | --- |\n|     |     |\n",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 2,
+            "head": 2
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "alpha",
+      "ranges": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": "alpha\n\n|     |     |\n| --- | --- |\n|     |     |\n",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 8,
+            "head": 8
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "alpha",
+      "ranges": [
+        [
+          5,
+          0
+        ]
+      ],
+      "expected": "alpha\n\n|     |     |\n| --- | --- |\n|     |     |\n",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 8,
+            "head": 8
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "alpha",
+      "ranges": [
+        [
+          0,
+          5
+        ]
+      ],
+      "expected": "alpha\n\n|     |     |\n| --- | --- |\n|     |     |\n",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 8,
+            "head": 8
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "alpha",
+      "ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "expected": "alpha\n\n|     |     |\n| --- | --- |\n|     |     |\n",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 8,
+            "head": 8
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "one\ntwo",
+      "ranges": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": "one\n\n|     |     |\n| --- | --- |\n|     |     |\n\ntwo",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 6,
+            "head": 6
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "one\ntwo",
+      "ranges": [
+        [
+          7,
+          0
+        ]
+      ],
+      "expected": "one\ntwo\n\n|     |     |\n| --- | --- |\n|     |     |\n",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 10,
+            "head": 10
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "one\ntwo",
+      "ranges": [
+        [
+          0,
+          7
+        ]
+      ],
+      "expected": "one\n\n|     |     |\n| --- | --- |\n|     |     |\n\ntwo",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 6,
+            "head": 6
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "one\ntwo",
+      "ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "expected": "one\n\n|     |     |\n| --- | --- |\n|     |     |\n\ntwo",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 6,
+            "head": 6
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "one\n\ntail",
+      "ranges": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": "one\n\n|     |     |\n| --- | --- |\n|     |     |\n\n\ntail",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 6,
+            "head": 6
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "one\n\ntail",
+      "ranges": [
+        [
+          9,
+          0
+        ]
+      ],
+      "expected": "one\n\ntail\n\n|     |     |\n| --- | --- |\n|     |     |\n",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 12,
+            "head": 12
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "one\n\ntail",
+      "ranges": [
+        [
+          0,
+          9
+        ]
+      ],
+      "expected": "one\n\n|     |     |\n| --- | --- |\n|     |     |\n\n\ntail",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 6,
+            "head": 6
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "one\n\ntail",
+      "ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "expected": "one\n\n|     |     |\n| --- | --- |\n|     |     |\n\n\ntail",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 6,
+            "head": 6
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "  ",
+      "ranges": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": "  \n\n|     |     |\n| --- | --- |\n|     |     |\n",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 5,
+            "head": 5
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "  ",
+      "ranges": [
+        [
+          2,
+          0
+        ]
+      ],
+      "expected": "  \n\n|     |     |\n| --- | --- |\n|     |     |\n",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 5,
+            "head": 5
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "  ",
+      "ranges": [
+        [
+          0,
+          2
+        ]
+      ],
+      "expected": "  \n\n|     |     |\n| --- | --- |\n|     |     |\n",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 5,
+            "head": 5
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "  ",
+      "ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "expected": "  \n\n|     |     |\n| --- | --- |\n|     |     |\n",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 5,
+            "head": 5
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "# Heading\nnext",
+      "ranges": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": "# Heading\n\n|     |     |\n| --- | --- |\n|     |     |\n\nnext",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 12,
+            "head": 12
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "# Heading\nnext",
+      "ranges": [
+        [
+          14,
+          0
+        ]
+      ],
+      "expected": "# Heading\nnext\n\n|     |     |\n| --- | --- |\n|     |     |\n",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 17,
+            "head": 17
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "# Heading\nnext",
+      "ranges": [
+        [
+          0,
+          14
+        ]
+      ],
+      "expected": "# Heading\n\n|     |     |\n| --- | --- |\n|     |     |\n\nnext",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 12,
+            "head": 12
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "text": "# Heading\nnext",
+      "ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          14,
+          14
+        ]
+      ],
+      "expected": "# Heading\n\n|     |     |\n| --- | --- |\n|     |     |\n\nnext",
+      "expectedSelection": {
+        "ranges": [
+          {
+            "anchor": 12,
+            "head": 12
+          }
+        ],
+        "main": 0
+      }
+    }
+  ]
+}

@@ -116,6 +116,17 @@ test("A main tab dropped on a popout pane body is a realm-safe centre move whose
   assert.deepEqual(f.calls.filter(call => call[0] === "move"), [["move", "M", "pg", 0]]);
 });
 
+test("stacked rails accept the actual ordered tab drop and use their own horizontal scroller without stealing pane wheel input", () => {
+  const f = dragFixture(), source = f.group("source", f.mainWin.document, f.rootSplit), target = f.group("stacked", f.popWin.document, f.popRoot), dragged = f.leaf("M", source, f.mainWin.document); f.leaf("Existing", target, f.popWin.document);
+  const track = { ...target.headerEl, ...listeners(), scrollLeft: 0, clientWidth: 100 }; target.tabContainerEl = track; target.isStacked = true; const rail = { nodeType: 1, closest: () => ({ parentElement: track }) };
+  f.drag.installLeaf(dragged); f.drag.installGroup(target); const data = f.transfer(); dragged.tabHeaderEl.fire("dragstart", f.event(data)); const over = f.event(data, { target: rail }); track.fire("dragover", over); assert.equal(over.defaultPrevented, true); track.fire("drop", f.event(data, { target: rail })); assert.deepEqual(f.calls.filter(c => c[0] === "move"), [["move", "M", "stacked", 1]]);
+  const wheel = f.event(data, { target: rail, deltaX: 0, deltaY: 20, deltaMode: 0 }); track.fire("wheel", wheel); assert.equal(track.scrollLeft, 20); assert.equal(wheel.defaultPrevented, true); const paneWheel = f.event(data, { deltaX: 0, deltaY: 40, deltaMode: 0 }); track.fire("wheel", paneWheel); assert.equal(track.scrollLeft, 20); assert.equal(paneWheel.defaultPrevented, false);
+});
+
+test("a retained drag cannot cross a source group's later stacking transition", () => {
+  const f = dragFixture(), source = f.group("source", f.mainWin.document, f.rootSplit), target = f.group("target", f.popWin.document, f.popRoot), dragged = f.leaf("M", source, f.mainWin.document); f.drag.installLeaf(dragged); f.drag.installGroup(target); const data = f.transfer(); dragged.tabHeaderEl.fire("dragstart", f.event(data)); source.isStacked = true; target.headerEl.fire("drop", f.event(data)); assert.deepEqual(f.calls.filter(c => c[0] === "move"), []);
+});
+
 test("Popout to popout moves use the same shared drag, a stale token or refused guard drops nothing, and dragend in either window cancels", () => {
   const f = dragFixture();
   const second = { name: "pop2", ...listeners(), requestAnimationFrame: () => 1, cancelAnimationFrame() {} }; second.document = { defaultView: second, body: { append() {} }, createElement: () => ({ style: {}, dataset: {}, remove() {} }) };

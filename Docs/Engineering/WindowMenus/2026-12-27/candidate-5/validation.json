@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "status": "passed-local-contextual-window-menus",
+  "validatedAt": "2026-12-27T20:01:00.175Z",
+  "beadsIssue": "Slopsidian-v16.14.4",
+  "windowLifecycleBug": "Slopsidian-v16.14.4.1",
+  "parent": "Slopsidian-v16.14",
+  "sourceFingerprint": "48a77785362128121723e983bb376fede14f66fb0716f8cd043d52db4a0fbeda",
+  "sourceInputs": 1151,
+  "head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+  "builds": [
+    {
+      "name": "typecheck",
+      "exitCode": 0
+    },
+    {
+      "name": "ui",
+      "exitCode": 0
+    },
+    {
+      "name": "native",
+      "exitCode": 0
+    },
+    {
+      "name": "wasm",
+      "exitCode": 0
+    },
+    {
+      "name": "verify-web",
+      "exitCode": 0
+    }
+  ],
+  "defaultModules": 282,
+  "defaultTests": {
+    "tests": 5556,
+    "pass": 5556,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "githubTests": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "newWindowChecks": 21,
+  "nativeCollectionChecks": 61,
+  "reviewedScreenshots": 33,
+  "actualOwnedPopouts": 12,
+  "popupErrorMonitorsFromCreation": 12,
+  "nativeApplicationWindows": 15,
+  "windowShow": 0,
+  "windowFocus": 0,
+  "globalOsForegroundSampled": false,
+  "immutableReceipt": ".runtime/evidence/window-menus-validated-2026-12-27/receipt.json",
+  "independentVerification": ".runtime/ui-window-menus-2026-12-27/verification.json",
+  "runDirectory": ".runtime/ui-window-menus-2026-12-27/candidate-5-*",
+  "limits": [
+    "Retained default Obsidian 1.15.1 static reference, no fresh upstream runtime comparison.",
+    "Dirty drafts and Undo are exercised on writable native/OPFS; cached read-only notes remain noneditable.",
+    "Sidebar routing, stale callbacks, provider/failed-load cases have bounded source/DOM regressions, not exhaustive custom/private integration acceptance.",
+    "No additional full restart, physical foreground/OS gestures, native chrome, DPI/multi-monitor or full mobile presentation acceptance."
+  ]
+}

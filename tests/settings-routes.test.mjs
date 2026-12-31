@@ -30,7 +30,8 @@ before(async () => {
       addText(callback){callback(new TextComponent(this.controlEl));return this}
       addExtraButton(callback){callback(new ExtraButtonComponent(this.controlEl));return this}
     }
-    export class SearchComponent{} export class SecretComponent{}
+    export class SearchComponent extends TextComponent {constructor(container){super(container);this.inputEl.type="search"}}
+    export class SecretComponent{}
   `;
   await build({ entryPoints: [join(root, "client/settings.ts")], outfile, bundle: true, format: "esm", platform: "node", logLevel: "silent",
     plugins: [{ name: "settings-route-ui-boundaries", setup(builder) {
@@ -83,7 +84,7 @@ class Element extends EventTarget {
   }
   querySelectorAll(selector) { const selectors = selector.split(",").map(value => value.trim()); return this.children.flatMap(child => [...(selectors.some(value => child.matches(value)) ? [child] : []), ...child.querySelectorAll(selector)]); }
   querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
-  closest(selector) { for (let node = this; node; node = node.parentElement) if (node.matches(selector)) return node; return null; }
+  closest(selector) { for (let node = this; node; node = node.parentElement) if (selector.split(",").some(value => node.matches(value.trim()))) return node; return null; }
   focus() { this.ownerDocument.activeElement = this; }
   scrollIntoView(options) { this.scrolled = options; }
   click() { this.dispatchEvent(new Event("click", { bubbles: true, cancelable: true })); }
@@ -131,7 +132,7 @@ test("numeric preference navigation selects the second same-label page and focus
   const f = await fixture(t);
   assert.equal(f.tab.navigateToDefinition([1, 0, 0], f.tree.beta), true); onlyBeta(f);
   assert.equal(f.doc.activeElement, f.input("beta"));
-  const row = f.input("beta").closest(".setting-item"); assert.equal(f.tab.renderedDefinitions.get(f.tree.beta), row); assert.equal(row.classList.contains("settings-search-highlight"), true);
+  const row = f.input("beta").closest(".setting-item"); assert.deepEqual(row.scrolled, { block: "center", behavior: "instant" }); assert.equal(row.classList.contains("settings-search-highlight"), true);
   f.input("beta").value = "Second route only"; f.input("beta").dispatchEvent(new Event("input")); await f.tab.whenIdle();
   assert.deepEqual(f.writes, [{ beta: "Second route only" }]); assert.deepEqual(f.data, { beta: "Second route only" });
 });
@@ -194,4 +195,267 @@ test("the public names-only page API retains its first-match semantics and then 
   assert.ok(f.input("alpha")); assert.equal(Boolean(f.input("beta")), false);
   f.refresh(preferences("refreshed")); assert.equal(f.input("alpha").value, "Alpha refreshed"); assert.equal(Boolean(f.input("beta")), false);
   assert.equal(f.tab.navigateToDefinition([1, 0, 0]), true); onlyBeta(f, "Beta refreshed");
+});
+
+const filterGroup = (heading, items) => ({ type: "list", heading, search: { placeholder: "Filter " + heading, match: (definition, query) => definition.name.includes(query) }, items });
+const setLocalQuery = async (f, input, query) => { input.value = query; input.dispatchEvent(new Event("input")); await f.tab.whenIdle(); };
+
+test("an exact global result clears only its blocking local filter and retains actual draft/control identities", async t => {
+  const target = { name: "Target", control: { type: "text", key: "target", defaultValue: "Saved target" } };
+  const peer = { name: "Peer", control: { type: "text", key: "peer", defaultValue: "Saved peer" } };
+  const other = { name: "Other", control: { type: "text", key: "other", defaultValue: "Saved other" } };
+  const f = await fixture(t, { items: [filterGroup("Main", [target, peer]), filterGroup("Other", [other])] });
+  const [mainSearch, otherSearch] = f.tab.containerEl.querySelectorAll("input").filter(input => input.type === "search");
+  const targetInput = f.input("target"), peerInput = f.input("peer"); targetInput.value = "Unsubmitted target draft"; peerInput.value = "Unsubmitted peer draft";
+  await setLocalQuery(f, mainSearch, "Peer"); await setLocalQuery(f, otherSearch, "no-local-match");
+  assert.equal(targetInput.closest(".setting-item").hidden, true);
+  assert.equal(f.tab.navigateToDefinition([0, 0], target), true);
+  assert.equal(mainSearch.value, ""); assert.equal(otherSearch.value, "no-local-match");
+  assert.equal(f.input("target"), targetInput); assert.equal(f.input("peer"), peerInput);
+  assert.equal(targetInput.value, "Unsubmitted target draft"); assert.equal(peerInput.value, "Unsubmitted peer draft");
+  assert.equal(f.doc.activeElement, targetInput); assert.equal(targetInput.closest(".setting-item").hidden, false); assert.deepEqual(f.writes, []);
+});
+
+test("global navigation never clears filters to reveal an explicitly hidden or changed preference", async t => {
+  const target = { name: "Target", visible: false, control: { type: "text", key: "target" } };
+  const f = await fixture(t, { items: [filterGroup("Main", [target])] });
+  const search = f.tab.containerEl.querySelectorAll("input").find(input => input.type === "search");
+  await setLocalQuery(f, search, "keep this filter");
+  assert.equal(f.tab.navigateToDefinition([0, 0], target), false); assert.equal(search.value, "keep this filter");
+  target.visible = true;
+  assert.equal(f.tab.navigateToDefinition([0, 0], { ...target, name: "Old target" }), false); assert.equal(search.value, "keep this filter"); assert.deepEqual(f.writes, []);
+});
+
+test("local filters belong to their exact duplicate page route", async t => {
+  const first = { type: "page", name: "Repeated", items: [filterGroup("Same list", [{ name: "First target" }])] };
+  const second = { type: "page", name: "Repeated", items: [filterGroup("Same list", [{ name: "Second target" }])] };
+  const f = await fixture(t, { items: [first, second] });
+  assert.equal(f.tab.navigateToDefinition([0], first), true);
+  let search = f.tab.containerEl.querySelectorAll("input").find(input => input.type === "search");
+  await setLocalQuery(f, search, "First");
+  assert.equal(f.tab.navigateToDefinition([1], second), true);
+  search = f.tab.containerEl.querySelectorAll("input").find(input => input.type === "search"); assert.equal(search.value, "");
+  await setLocalQuery(f, search, "Second");
+  assert.equal(f.tab.navigateToDefinition([0], first), true);
+  search = f.tab.containerEl.querySelectorAll("input").find(input => input.type === "search"); assert.equal(search.value, "First"); assert.deepEqual(f.writes, []);
+});
+
+test("manual nested navigation focuses Back and restores the exact duplicate origin on return", async t => {
+  const f = await fixture(t, nestedPreferences());
+  const parents = f.tab.containerEl.querySelectorAll(".is-clickable"); parents[1].focus(); parents[1].click(); await f.tab.whenIdle();
+  let title = f.tab.containerEl.querySelector(".setting-page-titlebar"); assert.equal(f.doc.activeElement, title.querySelector("button"));
+  let children = f.tab.containerEl.querySelectorAll(".is-clickable"); assert.equal(children.length, 1); children[0].focus(); children[0].click(); await f.tab.whenIdle();
+  title = f.tab.containerEl.querySelector(".setting-page-titlebar"); assert.equal(f.doc.activeElement, title.querySelector("button"));
+  title.querySelector("button").click(); await f.tab.whenIdle();
+  children = f.tab.containerEl.querySelectorAll(".is-clickable"); assert.equal(f.doc.activeElement, children[0]); assert.equal(f.title(), "Repeated parent");
+  f.tab.containerEl.querySelector(".setting-page-titlebar").querySelector("button").click(); await f.tab.whenIdle();
+  const after = f.tab.containerEl.querySelectorAll(".is-clickable"); assert.equal(f.doc.activeElement, after[1]); assert.equal(f.title(), null); assert.deepEqual(f.writes, []);
+});
+
+test("preference focus skips hidden custom controls and reaches the enabled visible action", async t => {
+  let hidden, disabled, action;
+  const target = { name: "Custom target", render: setting => { const doc = setting.controlEl.ownerDocument;
+    hidden = doc.createElement("input"); hidden.type = "hidden"; disabled = doc.createElement("button"); disabled.disabled = true;
+    action = doc.createElement("button"); action.textContent = "Manage"; setting.controlEl.append(hidden, disabled, action);
+  } };
+  const f = await fixture(t, { items: [target] });
+  assert.equal(f.tab.navigateToDefinition([0], target), true); assert.equal(f.doc.activeElement, action); assert.equal(hidden.type, "hidden"); assert.deepEqual(f.writes, []);
+});
+
+test("shared preference objects still focus the exact numeric occurrence", async t => {
+  const shared = { name: "Shared target", control: { type: "text", key: "shared", defaultValue: "Saved" } };
+  const f = await fixture(t, { items: [filterGroup("First list", [shared]), filterGroup("Second list", [shared])] });
+  const inputs = f.tab.containerEl.querySelectorAll('[data-setting-key="shared"]').map(row => row.querySelector("input"));
+  inputs[0].value = "First unsubmitted draft"; inputs[1].value = "Second unsubmitted draft";
+  assert.equal(f.tab.navigateToDefinition([0, 0], shared), true); assert.ok(f.doc.activeElement === inputs[0], "First numeric occurrence receives focus");
+  assert.equal(f.tab.navigateToDefinition([1, 0], shared), true); assert.ok(f.doc.activeElement === inputs[1], "Second numeric occurrence receives focus");
+  assert.equal(inputs[0].value, "First unsubmitted draft"); assert.equal(inputs[1].value, "Second unsubmitted draft"); assert.deepEqual(f.writes, []);
+});
+
+test("shared page objects retain their exact origin and independent local query", async t => {
+  const shared = { type: "page", name: "Shared page", items: [filterGroup("One list", [{ name: "Target" }])] };
+  const f = await fixture(t, { items: [filterGroup("First branch", [shared]), filterGroup("Second branch", [shared])] });
+  assert.equal(f.tab.navigateToDefinition([1, 0], shared), true);
+  let search = f.tab.containerEl.querySelectorAll("input").find(input => input.type === "search"); await setLocalQuery(f, search, "Second-only query");
+  f.tab.closePage(); let rows = f.tab.containerEl.querySelectorAll(".is-clickable"); assert.ok(f.doc.activeElement === rows[1], "Back returns to the selected occurrence");
+  assert.equal(f.tab.navigateToDefinition([0, 0], shared), true); search = f.tab.containerEl.querySelectorAll("input").find(input => input.type === "search"); assert.equal(search.value, "");
+  assert.equal(f.tab.navigateToDefinition([1, 0], shared), true); search = f.tab.containerEl.querySelectorAll("input").find(input => input.type === "search"); assert.equal(search.value, "Second-only query");
+  assert.deepEqual(f.writes, []);
+});
+
+test("the exact shared-list occurrence clears its own search without unfiltering its sibling", async t => {
+  const target = { name: "Target", control: { type: "text", key: "target", defaultValue: "Saved" } }, shared = filterGroup("Shared list", [target]);
+  const f = await fixture(t, { items: [{ type: "group", items: [shared] }, { type: "group", items: [shared] }] });
+  const searches = f.tab.containerEl.querySelectorAll("input").filter(input => input.type === "search");
+  const rows = f.tab.containerEl.querySelectorAll('[data-setting-key="target"]');
+  await setLocalQuery(f, searches[0], "Hide first"); await setLocalQuery(f, searches[1], "Hide second");
+  assert.equal(f.tab.navigateToDefinition([0, 0, 0], target), true);
+  assert.equal(searches[0].value, ""); assert.equal(searches[1].value, "Hide second"); assert.equal(rows[0].hidden, false); assert.equal(rows[1].hidden, true);
+  assert.ok(f.doc.activeElement === rows[0].querySelector("input")); assert.deepEqual(f.writes, []);
+});
+
+test("disabled or hidden custom descendants cannot receive preference focus even with tabindex zero", async t => {
+  let disabled, visible;
+  const target = { name: "Target", render: setting => { const doc = setting.controlEl.ownerDocument;
+    disabled = doc.createElement("button"); disabled.disabled = true; disabled.setAttribute("tabindex", "0");
+    const wrapper = doc.createElement("div"); wrapper.hidden = true; wrapper.append(doc.createElement("input"));
+    visible = doc.createElement("button"); setting.controlEl.append(disabled, wrapper, visible);
+  } };
+  const f = await fixture(t, { items: [target] }); assert.equal(f.tab.navigateToDefinition([0], target), true);
+  assert.ok(f.doc.activeElement === visible, "Only the visible enabled control receives focus"); assert.equal(disabled.disabled, true); assert.deepEqual(f.writes, []);
+});
+
+test("detached or closed preference routes do not change a retained local filter", async t => {
+  const target = { name: "Target" }, f = await fixture(t, { items: [filterGroup("Main", [target])] });
+  const search = f.tab.containerEl.querySelectorAll("input").find(input => input.type === "search"); await setLocalQuery(f, search, "Retain filter");
+  f.tab.containerEl.remove(); assert.equal(f.tab.navigateToDefinition([0, 0], target), false); assert.equal(search.value, "Retain filter");
+  f.doc.body.append(f.tab.containerEl); await f.tab.closeSettings(); assert.equal(f.tab.navigateToDefinition([0, 0], target), false); assert.equal(search.value, "Retain filter"); assert.deepEqual(f.writes, []);
+});
+
+const queryPage = name => ({ type: "page", name, items: [filterGroup("Same list", [{ name: "Target", control: { type: "text", key: "target" } }])] });
+const localInput = f => f.tab.containerEl.querySelectorAll("input").find(input => input.type === "search");
+for (const inPlace of [false, true]) test(`a retained named page keeps its local query through ${inPlace ? "in-place" : "new-array"} reordering`, async t => {
+  const first = queryPage("First"), second = queryPage("Second"), tree = { items: [first, second] }, f = await fixture(t, tree);
+  assert.equal(f.tab.navigateToDefinition([1], second), true); await setLocalQuery(f, localInput(f), "Second query");
+  if (inPlace) { tree.items.reverse(); } else { tree.items = [second, first]; }
+  f.refresh(tree); assert.equal(f.title(), "Second"); assert.equal(localInput(f).value, "Second query"); assert.deepEqual(f.writes, []);
+});
+
+test("cached sibling queries are remapped atomically when retained pages exchange positions", async t => {
+  const first = queryPage("First"), second = queryPage("Second"), tree = { items: [first, second] }, f = await fixture(t, tree);
+  f.tab.navigateToDefinition([0], first); await setLocalQuery(f, localInput(f), "First query");
+  f.tab.navigateToDefinition([1], second); await setLocalQuery(f, localInput(f), "Second query");
+  tree.items = [second, first]; f.refresh(tree); assert.equal(localInput(f).value, "Second query");
+  f.tab.navigateToDefinition([1], first); assert.equal(localInput(f).value, "First query");
+  f.tab.navigateToDefinition([0], second); assert.equal(localInput(f).value, "Second query"); assert.deepEqual(f.writes, []);
+});
+
+test("a shared group follows its unambiguous retained page owner without merging sibling queries", async t => {
+  const shared = filterGroup("Shared filter", [{ name: "Target" }]), first = { type: "page", name: "First", items: [shared] }, second = { type: "page", name: "Second", items: [shared] }, tree = { items: [first, second] }, f = await fixture(t, tree);
+  f.tab.navigateToDefinition([0], first); await setLocalQuery(f, localInput(f), "First owner"); f.tab.navigateToDefinition([1], second); await setLocalQuery(f, localInput(f), "Second owner");
+  tree.items.reverse(); f.refresh(tree); assert.equal(localInput(f).value, "Second owner"); f.tab.navigateToDefinition([1], first); assert.equal(localInput(f).value, "First owner"); assert.deepEqual(f.writes, []);
+});
+
+test("shared page occurrences follow distinct retained ancestor branches through a move", async t => {
+  const shared = queryPage("Repeated"), first = { type: "group", heading: "First", items: [shared] }, second = { type: "group", heading: "Second", items: [shared] }, tree = { items: [first, second] }, f = await fixture(t, tree);
+  f.tab.navigateToDefinition([0, 0], shared); await setLocalQuery(f, localInput(f), "First occurrence"); f.tab.navigateToDefinition([1, 0], shared); await setLocalQuery(f, localInput(f), "Second occurrence");
+  tree.items = [second, first]; f.refresh(tree); assert.equal(localInput(f).value, "Second occurrence");
+  f.tab.closePage(); assert.ok(f.doc.activeElement === f.tab.containerEl.querySelectorAll(".is-clickable")[0], "Back follows the retained owning branch to its new occurrence");
+  f.tab.navigateToDefinition([0, 0], shared); assert.equal(localInput(f).value, "Second occurrence");
+  f.tab.navigateToDefinition([1, 0], shared); assert.equal(localInput(f).value, "First occurrence"); assert.deepEqual(f.writes, []);
+});
+
+test("fresh same-route metadata retains independent queries after an ordinary refresh", async t => {
+  const make = () => ({ items: [queryPage("First"), queryPage("Second")] }), tree = make(), f = await fixture(t, tree);
+  f.tab.navigateToDefinition([0], tree.items[0]); await setLocalQuery(f, localInput(f), "First fresh query"); f.tab.navigateToDefinition([1], tree.items[1]); await setLocalQuery(f, localInput(f), "Second fresh query");
+  const fresh = make(); f.refresh(fresh); assert.equal(localInput(f).value, "Second fresh query"); f.tab.navigateToDefinition([0], fresh.items[0]); assert.equal(localInput(f).value, "First fresh query"); assert.deepEqual(f.writes, []);
+});
+
+test("a retained group move wins over a removed sibling's otherwise matching numeric fallback", async t => {
+  const retained = filterGroup("Same", [{ name: "Retained" }]), removed = filterGroup("Same", [{ name: "Removed" }]), f = await fixture(t, { items: [retained, removed] });
+  let inputs = f.tab.containerEl.querySelectorAll("input").filter(input => input.type === "search"); await setLocalQuery(f, inputs[0], "Retained owner"); await setLocalQuery(f, inputs[1], "Removed owner");
+  f.refresh({ items: [filterGroup("Same", [{ name: "Replacement" }]), retained] }); inputs = f.tab.containerEl.querySelectorAll("input").filter(input => input.type === "search");
+  assert.equal(inputs[0].value, ""); assert.equal(inputs[1].value, "Retained owner"); assert.deepEqual(f.writes, []);
+});
+
+test("replacing a local filter with a semantically different owner does not inherit its stale query", async t => {
+  const f = await fixture(t, { items: [filterGroup("Old scope", [{ name: "Old" }])] }); await setLocalQuery(f, localInput(f), "Old owner query");
+  f.refresh({ items: [filterGroup("New scope", [{ name: "New" }])] }); assert.equal(localInput(f).value, ""); assert.deepEqual(f.writes, []);
+});
+
+test("an inactive page with unreadable optional child metadata does not break the visible page", async t => {
+  const inactive = { type: "page", name: "Not opened" }; Object.defineProperty(inactive, "items", { get() { throw Error("Inactive plugin metadata unavailable"); } });
+  const f = await fixture(t, { items: [filterGroup("Visible", [{ name: "Visible target", control: { type: "text", key: "visible", defaultValue: "Kept" } }]), inactive] });
+  assert.equal(f.input("visible").value, "Kept"); assert.equal(f.tab.navigateToDefinition([0, 0]), true); assert.ok(f.doc.activeElement === f.input("visible")); assert.deepEqual(f.writes, []);
+});
+
+for (const cached of ["removed", "both", "survivor"]) test(`a removed shared group occurrence cannot leak or clobber its surviving sibling (${cached} cached)`, async t => {
+  const shared = filterGroup("Shared", [{ name: "Target" }]), first = { type: "page", name: "A", items: [shared] }, second = { type: "page", name: "B", items: [shared] }, tree = { items: [first, second] }, f = await fixture(t, tree);
+  if (cached !== "survivor") { f.tab.navigateToDefinition([0], first); await setLocalQuery(f, localInput(f), "Removed query"); }
+  if (cached !== "removed") { f.tab.navigateToDefinition([1], second); await setLocalQuery(f, localInput(f), "Surviving query"); }
+  first.items = []; tree.items = [second, first]; f.refresh(tree); f.tab.navigateToDefinition([0], second);
+  assert.equal(localInput(f).value, cached === "removed" ? "" : "Surviving query"); assert.deepEqual(f.writes, []);
+});
+
+for (const cached of ["removed", "both"]) test(`removing a shared page retires its selected occurrence rather than adopting the displaced sibling (${cached})`, async t => {
+  const shared = queryPage("Repeated"), first = { type: "group", heading: "A", items: [shared] }, second = { type: "group", heading: "B", items: [shared] }, tree = { items: [first, second] }, f = await fixture(t, tree);
+  f.tab.navigateToDefinition([0, 0], shared); await setLocalQuery(f, localInput(f), "Removed page query");
+  if (cached === "both") { f.tab.navigateToDefinition([1, 0], shared); await setLocalQuery(f, localInput(f), "Surviving page query"); f.tab.navigateToDefinition([0, 0], shared); }
+  first.items = []; tree.items = [second, first]; f.refresh(tree); assert.equal(f.title(), null, "The selected owning branch lost this page"); assert.equal(localInput(f), undefined);
+  f.tab.navigateToDefinition([0, 0], shared); assert.equal(localInput(f).value, cached === "both" ? "Surviving page query" : ""); f.tab.closePage(); assert.ok(f.doc.activeElement === f.tab.containerEl.querySelector(".is-clickable")); assert.deepEqual(f.writes, []);
+});
+
+test("the surviving shared page retains its query and Back origin when another occurrence disappears", async t => {
+  const shared = queryPage("Repeated"), first = { type: "group", heading: "A", items: [shared] }, second = { type: "group", heading: "B", items: [shared] }, tree = { items: [first, second] }, f = await fixture(t, tree);
+  f.tab.navigateToDefinition([1, 0], shared); await setLocalQuery(f, localInput(f), "B query"); first.items = []; tree.items.reverse(); f.refresh(tree);
+  assert.equal(f.title(), "Repeated"); assert.equal(localInput(f).value, "B query"); f.tab.closePage(); assert.ok(f.doc.activeElement === f.tab.containerEl.querySelector(".is-clickable")); assert.deepEqual(f.writes, []);
+});
+
+test("two shared ordinal filters stay separate inside an unambiguously moved owner", async t => {
+  const shared = filterGroup("Shared", [{ name: "Target" }]), owner = { type: "page", name: "A", items: [shared, shared] }, peer = queryPage("B"), tree = { items: [owner, peer] }, f = await fixture(t, tree);
+  f.tab.navigateToDefinition([0], owner); let inputs = f.tab.containerEl.querySelectorAll("input").filter(input => input.type === "search"); await setLocalQuery(f, inputs[0], "First ordinal"); await setLocalQuery(f, inputs[1], "Second ordinal");
+  tree.items.reverse(); f.refresh(tree); inputs = f.tab.containerEl.querySelectorAll("input").filter(input => input.type === "search"); assert.equal(inputs[0].value, "First ordinal"); assert.equal(inputs[1].value, "Second ordinal"); assert.deepEqual(f.writes, []);
+});
+
+test("fresh same-route parent objects can retain separately shared child queries", async t => {
+  const shared = filterGroup("Shared", [{ name: "Target" }]), make = () => ({ items: [{ type: "page", name: "A", items: [shared] }, { type: "page", name: "B", items: [shared] }] }), tree = make(), f = await fixture(t, tree);
+  f.tab.navigateToDefinition([0], tree.items[0]); await setLocalQuery(f, localInput(f), "A fresh parent"); f.tab.navigateToDefinition([1], tree.items[1]); await setLocalQuery(f, localInput(f), "B fresh parent"); const fresh = make(); f.refresh(fresh);
+  assert.equal(localInput(f).value, "B fresh parent"); f.tab.navigateToDefinition([0], fresh.items[0]); assert.equal(localInput(f).value, "A fresh parent"); assert.deepEqual(f.writes, []);
+});
+
+test("fresh filter descendants remain in their retained owning pages when those pages move", async t => {
+  const first = queryPage("A"), second = queryPage("B"), tree = { items: [first, second] }, f = await fixture(t, tree);
+  f.tab.navigateToDefinition([0], first); await setLocalQuery(f, localInput(f), "A refreshed child"); f.tab.navigateToDefinition([1], second); await setLocalQuery(f, localInput(f), "B refreshed child");
+  first.items = queryPage("A").items; second.items = queryPage("B").items; tree.items.reverse(); f.refresh(tree); assert.equal(localInput(f).value, "B refreshed child"); f.tab.navigateToDefinition([1], first); assert.equal(localInput(f).value, "A refreshed child"); assert.deepEqual(f.writes, []);
+});
+
+for (const cached of ["removed", "both"]) test(`a removed equal-label owner cannot borrow a shared descendant from a looser retained ancestor (${cached})`, async t => {
+  const shared = filterGroup("Shared", [{ name: "Target" }]), firstPage = { type: "page", name: "Repeated", items: [shared] }, secondPage = { type: "page", name: "Repeated", items: [shared] };
+  const first = { type: "group", heading: "Outer A", items: [firstPage] }, second = { type: "group", heading: "Outer B", items: [secondPage] }, tree = { items: [first, second] }, f = await fixture(t, tree);
+  f.tab.navigateToDefinition([0, 0], firstPage); await setLocalQuery(f, localInput(f), "Removed nested owner");
+  if (cached === "both") { f.tab.navigateToDefinition([1, 0], secondPage); await setLocalQuery(f, localInput(f), "Surviving nested owner"); }
+  first.items = [secondPage]; second.items = []; f.refresh(tree); f.tab.navigateToDefinition([0, 0], secondPage);
+  assert.equal(localInput(f).value, cached === "both" ? "Surviving nested owner" : ""); assert.deepEqual(f.writes, []);
+});
+
+test("removing an equal-label parent retires the selected shared subpage without following its sibling", async t => {
+  const shared = queryPage("Shared child"), firstPage = { type: "page", name: "Repeated parent", items: [shared] }, secondPage = { type: "page", name: "Repeated parent", items: [shared] };
+  const first = { type: "group", heading: "Outer A", items: [firstPage] }, second = { type: "group", heading: "Outer B", items: [secondPage] }, tree = { items: [first, second] }, f = await fixture(t, tree);
+  f.tab.navigateToDefinition([0, 0, 0], shared); await setLocalQuery(f, localInput(f), "Removed parent query"); f.tab.navigateToDefinition([1, 0, 0], shared); await setLocalQuery(f, localInput(f), "Surviving parent query"); f.tab.navigateToDefinition([0, 0, 0], shared);
+  first.items = [secondPage]; second.items = []; f.refresh(tree); assert.equal(f.title(), null); assert.equal(localInput(f), undefined);
+  f.tab.navigateToDefinition([0, 0, 0], shared); assert.equal(localInput(f).value, "Surviving parent query"); assert.deepEqual(f.writes, []);
+});
+
+test("the retained equal-label parent and its shared subpage keep Back focus after moving containers", async t => {
+  const shared = queryPage("Shared child"), firstPage = { type: "page", name: "Repeated parent", items: [shared] }, secondPage = { type: "page", name: "Repeated parent", items: [shared] };
+  const first = { type: "group", heading: "Outer A", items: [firstPage] }, second = { type: "group", heading: "Outer B", items: [secondPage] }, tree = { items: [first, second] }, f = await fixture(t, tree);
+  f.tab.navigateToDefinition([1, 0, 0], shared); await setLocalQuery(f, localInput(f), "Retained parent query"); first.items = [secondPage]; second.items = []; f.refresh(tree);
+  assert.equal(f.title(), "Shared child"); assert.equal(localInput(f).value, "Retained parent query"); f.tab.closePage(); assert.equal(f.title(), "Repeated parent"); assert.ok(f.doc.activeElement === f.tab.containerEl.querySelector(".is-clickable")); f.tab.closePage(); assert.equal(f.title(), null); assert.ok(f.doc.activeElement === f.tab.containerEl.querySelector(".is-clickable")); assert.deepEqual(f.writes, []);
+});
+
+test("a newly shared filter keeps its original uniquely retained page's query", async t => {
+  const shared = filterGroup("Shared", [{ name: "Target" }]), first = { type: "page", name: "A", items: [shared] }, second = { type: "page", name: "B", items: [shared] }, tree = { items: [first] }, f = await fixture(t, tree);
+  f.tab.navigateToDefinition([0], first); await setLocalQuery(f, localInput(f), "Original A owner"); tree.items.push(second); f.refresh(tree);
+  assert.equal(f.title(), "A"); assert.equal(localInput(f).value, "Original A owner"); f.tab.navigateToDefinition([1], second); assert.equal(localInput(f).value, ""); f.tab.navigateToDefinition([0], first); assert.equal(localInput(f).value, "Original A owner"); assert.deepEqual(f.writes, []);
+});
+
+test("a newly shared page retains the original ancestor, local query and Back origin", async t => {
+  const shared = queryPage("Shared page"), first = { type: "group", heading: "A", items: [shared] }, second = { type: "group", heading: "B", items: [shared] }, tree = { items: [first] }, f = await fixture(t, tree);
+  f.tab.navigateToDefinition([0, 0], shared); await setLocalQuery(f, localInput(f), "Original shared-page owner"); tree.items.push(second); f.refresh(tree);
+  assert.equal(f.title(), "Shared page"); assert.equal(localInput(f).value, "Original shared-page owner"); f.tab.closePage(); assert.ok(f.doc.activeElement === f.tab.containerEl.querySelectorAll(".is-clickable")[0]);
+  f.tab.navigateToDefinition([1, 0], shared); assert.equal(localInput(f).value, ""); f.tab.navigateToDefinition([0, 0], shared); assert.equal(localInput(f).value, "Original shared-page owner"); assert.deepEqual(f.writes, []);
+});
+
+test("removing then restoring a shared occurrence preserves its survivor without resurrecting the retired query", async t => {
+  const shared = queryPage("Shared"), first = { type: "group", heading: "A", items: [shared] }, second = { type: "group", heading: "B", items: [shared] }, tree = { items: [first, second] }, f = await fixture(t, tree);
+  f.tab.navigateToDefinition([0, 0], shared); await setLocalQuery(f, localInput(f), "Retire A"); f.tab.navigateToDefinition([1, 0], shared); await setLocalQuery(f, localInput(f), "Keep B");
+  first.items = []; tree.items = [second, first]; f.refresh(tree); assert.equal(localInput(f).value, "Keep B");
+  first.items = [shared]; tree.items = [first, second]; f.refresh(tree); assert.equal(f.title(), "Shared"); assert.equal(localInput(f).value, "Keep B"); f.tab.closePage(); assert.ok(f.doc.activeElement === f.tab.containerEl.querySelectorAll(".is-clickable")[1]);
+  f.tab.navigateToDefinition([0, 0], shared); assert.equal(localInput(f).value, ""); f.tab.navigateToDefinition([1, 0], shared); assert.equal(localInput(f).value, "Keep B"); assert.deepEqual(f.writes, []);
+});
+
+test("fresh filter descendants keep their original context while their parent becomes shared", async t => {
+  const page = queryPage("Shared"), first = { type: "group", heading: "A", items: [page] }, second = { type: "group", heading: "B", items: [page] }, tree = { items: [first] }, f = await fixture(t, tree);
+  f.tab.navigateToDefinition([0, 0], page); await setLocalQuery(f, localInput(f), "A fresh child"); page.items = queryPage("Shared").items; tree.items.push(second); f.refresh(tree);
+  assert.equal(f.title(), "Shared"); assert.equal(localInput(f).value, "A fresh child"); f.tab.navigateToDefinition([1, 0], page); assert.equal(localInput(f).value, ""); f.tab.navigateToDefinition([0, 0], page); assert.equal(localInput(f).value, "A fresh child"); assert.deepEqual(f.writes, []);
 });

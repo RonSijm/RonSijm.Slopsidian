@@ -1,0 +1,671 @@
+{
+  "schemaVersion": 1,
+  "status": "diagnostic-complete-cause-unresolved",
+  "issue": "Slopsidian-b98.9.2",
+  "sourceFingerprint": "48b2424b9cc48a7c04bdbdf1df695185be31225a275928753f886e83bb110429",
+  "sourceInputs": 1389,
+  "productionChanges": [],
+  "original": {
+    "failed": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-3\\report.json",
+      "bytes": 21166,
+      "sha256": "c81c507f3703041ab9319bcc0c5942f80e04704a04227449c3a6766277577483"
+    },
+    "finding": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-shutdown-finding-c3.json",
+      "bytes": 4232,
+      "sha256": "327bed3f42c4f0d51af36b85fffe058386ca7960442cb9f1ddb7ccb2ebe02179"
+    },
+    "timingPerturbedDiagnostic": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\report.json",
+      "bytes": 34501,
+      "sha256": "8d14623fe387bedca519bd734399350ee70c922096c565b85ba1ab721c798494"
+    }
+  },
+  "observations": [
+    {
+      "id": "shutdown-apps-1-current",
+      "sourceFingerprint": "48b2424b9cc48a7c04bdbdf1df695185be31225a275928753f886e83bb110429",
+      "sourceInputs": 1389,
+      "diagnosticOnly": true,
+      "phase": "current",
+      "session": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\session\\session.json",
+      "hostLog": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\session\\host.log",
+      "kernelSummary": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\kernel-observer-summary.json",
+      "timeline": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\native-shutdown-timeline.json",
+      "shutdownMilliseconds": 409.5811999999996,
+      "windows": 1,
+      "errorRecords": 0,
+      "observerAttachedBeforeWorkflow": true,
+      "discriminator": null,
+      "verdict": {
+        "status": "diagnostic-normal-exit",
+        "observedPhase": "all-observed-phases-completed-within-normal-budget",
+        "causeEstablished": false,
+        "fixed": false,
+        "normalExitVerified": true,
+        "nonce": "c3176a0a-86d1-4981-b1d3-b222866a7439",
+        "launcherPid": 69468,
+        "backendPid": 45956,
+        "kernelActors": 5,
+        "phaseMilliseconds": {
+          "rendererPrepare": 23.915000000000873,
+          "windowClose": 10.557399999999689,
+          "backendRequestToNodeExit": 86.83719999999994,
+          "backendNodeExitToQuitRequest": 0.695199999999204,
+          "quitRequestToAppQuitEvent": 11.845700000000761
+        },
+        "scope": "Observed stage and retained-process identity only. A passing diagnostic does not establish a fix for the original C3 failure."
+      },
+      "kernelIdentityPrecision": "Raw v1 FILETIME JSON integers are decoded by JSON.parse context.source into decimal strings; the old embedded JavaScript-rounded copies are not used as exact FILETIME evidence. UTC creation strings and raw OS times remain retained."
+    },
+    {
+      "id": "shutdown-apps-1-restart",
+      "sourceFingerprint": "48b2424b9cc48a7c04bdbdf1df695185be31225a275928753f886e83bb110429",
+      "sourceInputs": 1389,
+      "diagnosticOnly": true,
+      "phase": "restart",
+      "session": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\session\\session.json",
+      "hostLog": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\session\\host.log",
+      "kernelSummary": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\kernel-observer-summary.json",
+      "timeline": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\native-shutdown-timeline.json",
+      "shutdownMilliseconds": 293.1046000000006,
+      "windows": 1,
+      "errorRecords": 0,
+      "observerAttachedBeforeWorkflow": true,
+      "discriminator": null,
+      "verdict": {
+        "status": "diagnostic-normal-exit",
+        "observedPhase": "all-observed-phases-completed-within-normal-budget",
+        "causeEstablished": false,
+        "fixed": false,
+        "normalExitVerified": true,
+        "nonce": "1108d709-b249-4335-8dab-2b103270b94e",
+        "launcherPid": 26876,
+        "backendPid": 53804,
+        "kernelActors": 5,
+        "phaseMilliseconds": {
+          "rendererPrepare": 21.539999999999964,
+          "windowClose": 25.71900000000005,
+          "backendRequestToNodeExit": 46.99260000000004,
+          "backendNodeExitToQuitRequest": 0.3503000000000611,
+          "quitRequestToAppQuitEvent": 2.172299999999723
+        },
+        "scope": "Observed stage and retained-process identity only. A passing diagnostic does not establish a fix for the original C3 failure."
+      },
+      "kernelIdentityPrecision": "Raw v1 FILETIME JSON integers are decoded by JSON.parse context.source into decimal strings; the old embedded JavaScript-rounded copies are not used as exact FILETIME evidence. UTC creation strings and raw OS times remain retained."
+    },
+    {
+      "id": "shutdown-immediate-1-current",
+      "sourceFingerprint": "48b2424b9cc48a7c04bdbdf1df695185be31225a275928753f886e83bb110429",
+      "sourceInputs": 1389,
+      "diagnosticOnly": true,
+      "phase": "current",
+      "session": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\session\\session.json",
+      "hostLog": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\session\\host.log",
+      "kernelSummary": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\kernel-observer-summary.json",
+      "timeline": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\native-shutdown-timeline.json",
+      "shutdownMilliseconds": 394.4481000000005,
+      "windows": 1,
+      "errorRecords": 0,
+      "observerAttachedBeforeWorkflow": true,
+      "discriminator": null,
+      "verdict": {
+        "status": "diagnostic-normal-exit",
+        "observedPhase": "all-observed-phases-completed-within-normal-budget",
+        "causeEstablished": false,
+        "fixed": false,
+        "normalExitVerified": true,
+        "nonce": "c4b5162b-910c-46bc-af06-6ac10e512d3e",
+        "launcherPid": 52288,
+        "backendPid": 24212,
+        "kernelActors": 5,
+        "phaseMilliseconds": {
+          "rendererPrepare": 26.097999999999956,
+          "windowClose": 9.9333000000006,
+          "backendRequestToNodeExit": 100.27210000000014,
+          "backendNodeExitToQuitRequest": 0.5695000000005166,
+          "quitRequestToAppQuitEvent": 4.04989999999998
+        },
+        "scope": "Observed stage and retained-process identity only. A passing diagnostic does not establish a fix for the original C3 failure."
+      },
+      "kernelIdentityPrecision": "v2 FILETIME values are decimal strings end to end."
+    },
+    {
+      "id": "shutdown-immediate-1-restart",
+      "sourceFingerprint": "48b2424b9cc48a7c04bdbdf1df695185be31225a275928753f886e83bb110429",
+      "sourceInputs": 1389,
+      "diagnosticOnly": true,
+      "phase": "restart",
+      "session": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\restart\\session\\session.json",
+      "hostLog": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\restart\\session\\host.log",
+      "kernelSummary": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\restart\\kernel-observer-summary.json",
+      "timeline": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\restart\\native-shutdown-timeline.json",
+      "shutdownMilliseconds": 385.1124,
+      "windows": 1,
+      "errorRecords": 0,
+      "observerAttachedBeforeWorkflow": true,
+      "discriminator": {
+        "scope": "Close immediately after restored root/layout/metadata/Settings are ready; no adapter probe, screenshot or animation-frame wait is inserted before close.",
+        "sourceChanged": false,
+        "note": "Diagnostic timing cohort only, not a second raw-adapter acceptance proof."
+      },
+      "verdict": {
+        "status": "diagnostic-normal-exit",
+        "observedPhase": "all-observed-phases-completed-within-normal-budget",
+        "causeEstablished": false,
+        "fixed": false,
+        "normalExitVerified": true,
+        "nonce": "80b4c213-f9fb-41bf-bea2-6788d0815999",
+        "launcherPid": 81932,
+        "backendPid": 73184,
+        "kernelActors": 5,
+        "phaseMilliseconds": {
+          "rendererPrepare": 35.12910000000011,
+          "windowClose": 5.2017000000000735,
+          "backendRequestToNodeExit": 66.11940000000004,
+          "backendNodeExitToQuitRequest": 0.3908000000001266,
+          "quitRequestToAppQuitEvent": 11.38000000000011
+        },
+        "scope": "Observed stage and retained-process identity only. A passing diagnostic does not establish a fix for the original C3 failure."
+      },
+      "kernelIdentityPrecision": "v2 FILETIME values are decimal strings end to end."
+    }
+  ],
+  "captures": [
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\raw-adapter-source.png",
+      "bytes": 32962,
+      "sha256": "65b2aac99c8a0c733511a2953ec229bb5078817fcc1d87ffb3d16a5abe5d8241",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\report.json",
+      "capturePointer": "/hosts/native/captures/0/path",
+      "reviewed": true,
+      "review": "Actual 1280×900 dark Source editor inspected: synthetic raw note and complete text fit the viewport, no clipping or covering dialog. Current captures retain transient workspace-import notices at lower right; restart image is unobstructed. Image proves the local state only, not the shutdown cause or a fix.",
+      "caption": "Synthetic local native current: actual Source editor after public adapter raw-byte checks. Full BOM/byte, configuration and readonly results are in the bound probe/report; image alone does not establish backend parity or deployment."
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\raw-adapter-source.png",
+      "bytes": 28940,
+      "sha256": "2d04bfe90078b91a5e7370d9016d077f984324de0459582e351fd0b87802a02b",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\report.json",
+      "capturePointer": "/hosts/native/captures/1/path",
+      "reviewed": true,
+      "review": "Actual 1280×900 dark Source editor inspected: synthetic raw note and complete text fit the viewport, no clipping or covering dialog. Current captures retain transient workspace-import notices at lower right; restart image is unobstructed. Image proves the local state only, not the shutdown cause or a fix.",
+      "caption": "Synthetic local native restart: actual Source editor after public adapter raw-byte checks. Full BOM/byte, configuration and readonly results are in the bound probe/report; image alone does not establish backend parity or deployment."
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\raw-adapter-source.png",
+      "bytes": 32962,
+      "sha256": "cb0b6df8eeb9f94126883a507f78cdd7b66f68c17af5ad59a36a4a58f51e4790",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\report.json",
+      "capturePointer": "/hosts/native/captures/0/path",
+      "reviewed": true,
+      "review": "Actual 1280×900 dark Source editor inspected: synthetic raw note and complete text fit the viewport, no clipping or covering dialog. Current captures retain transient workspace-import notices at lower right; restart image is unobstructed. Image proves the local state only, not the shutdown cause or a fix.",
+      "caption": "Synthetic local native current: actual Source editor after public adapter raw-byte checks. Full BOM/byte, configuration and readonly results are in the bound probe/report; image alone does not establish backend parity or deployment."
+    }
+  ],
+  "files": [
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-3\\report.json",
+      "bytes": 21166,
+      "sha256": "c81c507f3703041ab9319bcc0c5942f80e04704a04227449c3a6766277577483"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-shutdown-finding-c3.json",
+      "bytes": 4232,
+      "sha256": "327bed3f42c4f0d51af36b85fffe058386ca7960442cb9f1ddb7ccb2ebe02179"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\report.json",
+      "bytes": 34501,
+      "sha256": "8d14623fe387bedca519bd734399350ee70c922096c565b85ba1ab721c798494"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\report.json",
+      "bytes": 51462,
+      "sha256": "89e1312caebea9784148a36c367a452a1ebbe6dabf4962fa75923e76aa586497"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1-launch.log",
+      "bytes": 204,
+      "sha256": "f2db84c6b67fe647719b847fe57ec57b4677c0f9e3c8b212cb7b732df3cd421b"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\executed-shutdown-runtime-diagnostic.mjs",
+      "bytes": 30428,
+      "sha256": "54d80d20275dd19433b9dc85da5ddde25c59523917764a71e03390f779655340"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\session\\session.json",
+      "bytes": 1843,
+      "sha256": "dbf4e0353cffee9f04aeebaac9cff5d19f87dce1dd6cb145d957a10e0b3128ff"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\session\\host.log",
+      "bytes": 5054,
+      "sha256": "aa46c9384b8e08831a2e057a7d5e89d3792ed71b9ac69672615e8afc7b92eb79"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\native-shutdown-timeline.json",
+      "bytes": 11159,
+      "sha256": "d815d001bc183e6217c643d4e728d8c31962a76567197356f06e9ec183846554"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\kernel-observer-summary.json",
+      "bytes": 1423,
+      "sha256": "3a693b24926846f8ab52763bb100b13c526dba113d41c99ea932f8b977d6898d"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\kernel-observer-ready.json",
+      "bytes": 787,
+      "sha256": "a2d0da963fab50d1de48269417134feab1d9b75d398f273aab3e861ac16df1d9"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\kernel-observer-spec.json",
+      "bytes": 597,
+      "sha256": "4ae5cb2b7755f8916e5e8f3ffd2e07cd31e50e7bb03ff23eb31b15790c57aedb"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\kernel-timeline.jsonl",
+      "bytes": 5000,
+      "sha256": "c01446604fc23ac5879d78d46e397fe094dad165b2d7633a5d76d056ac2407a3"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\kernel-observer.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\executed-kernel-exit-trace.mjs",
+      "bytes": 5791,
+      "sha256": "4d61c6b533df6b64e6e486d2b08c525231b53c7ca22822f5c2178d015713ee3d"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\executed-KernelExitObserver.cs",
+      "bytes": 6133,
+      "sha256": "6b339d5a452b11f6a0ec02c29a25ef8da8b7ead3d41745735ca26566bfa091cd"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\executed-KernelExitObserver.csproj",
+      "bytes": 238,
+      "sha256": "cdd6f0b4e4b9c72196431282fc7f42508e52e0f6a10b88a948a157bbdabd220b"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\session\\native-performance-errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\owned-data\\smoke-profile-budget\\logs\\errors-2026-12-30.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\session\\session.json",
+      "bytes": 1843,
+      "sha256": "72e97808d8c7e845e3375962ce89b680abd9188424af20e87551ca8771198ea5"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\session\\host.log",
+      "bytes": 5053,
+      "sha256": "6266a421fe485a25dec5dd377d16cdaf4c20b24ae07ff9d4e819c2e284d91380"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\native-shutdown-timeline.json",
+      "bytes": 11149,
+      "sha256": "cd1f1396c36cd379c280bdd6c8bc299b0424f63c5212d85f6f5f934e368328e8"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\kernel-observer-summary.json",
+      "bytes": 1413,
+      "sha256": "87d0be950a7a5424a66d90e0903dfa9d7769ff251b6261053d58787d3ba36f1e"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\kernel-observer-ready.json",
+      "bytes": 787,
+      "sha256": "a2473f569b4f2dc2752bf0134f453e7ad4611b1b5dd0b83e398eed270b5c424d"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\kernel-observer-spec.json",
+      "bytes": 597,
+      "sha256": "91eafbb92c671ae066babdae6ff8d887daa19d64456c6559807ada92b43cd1f1"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\kernel-timeline.jsonl",
+      "bytes": 4979,
+      "sha256": "72f0043e400c5285b1c023fb1247d297fe9be6eeae2000f3b8ac8baeee595dcc"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\kernel-observer.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\executed-kernel-exit-trace.mjs",
+      "bytes": 5791,
+      "sha256": "4d61c6b533df6b64e6e486d2b08c525231b53c7ca22822f5c2178d015713ee3d"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\executed-KernelExitObserver.cs",
+      "bytes": 6133,
+      "sha256": "6b339d5a452b11f6a0ec02c29a25ef8da8b7ead3d41745735ca26566bfa091cd"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\executed-KernelExitObserver.csproj",
+      "bytes": 238,
+      "sha256": "cdd6f0b4e4b9c72196431282fc7f42508e52e0f6a10b88a948a157bbdabd220b"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\session\\native-performance-errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\owned-data\\smoke-profile-budget\\logs\\errors-2026-12-30.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\current\\raw-adapter-source.png",
+      "bytes": 32962,
+      "sha256": "65b2aac99c8a0c733511a2953ec229bb5078817fcc1d87ffb3d16a5abe5d8241"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-apps-1\\native\\restart\\raw-adapter-source.png",
+      "bytes": 28940,
+      "sha256": "2d04bfe90078b91a5e7370d9016d077f984324de0459582e351fd0b87802a02b"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\report.json",
+      "bytes": 45408,
+      "sha256": "4371db2bae547f96751d6cb435ceb7a1c23433ab7160279da7fe651cdb414db0"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1-launch.log",
+      "bytes": 204,
+      "sha256": "518313c94460a78e5e44d37c8ad1b39bd080835c053a6b95cd79684a4601d088"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\executed-shutdown-runtime-diagnostic.mjs",
+      "bytes": 31271,
+      "sha256": "1090354d1651f300b93b2636008203a5ac7252e673b631f23b74418ca8749c34"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\session\\session.json",
+      "bytes": 1853,
+      "sha256": "259200549194e1776ff5386689d793f0c017c12e83e12614854a3437273b6532"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\session\\host.log",
+      "bytes": 5067,
+      "sha256": "4780d46c2f09a10ea222de1d7c067d3fb7b4de67fa14261ac532de618afefa4b"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\native-shutdown-timeline.json",
+      "bytes": 11198,
+      "sha256": "112d1e0bd7e5b516071f60a24d3926d0708a5b1d5fa052b3b06a981c31a63efb"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\kernel-observer-summary.json",
+      "bytes": 1441,
+      "sha256": "e67ee556a2b86309cb80eeca305659771810d8cd8001bcb3da1c5885a1d57519"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\kernel-observer-ready.json",
+      "bytes": 797,
+      "sha256": "3467ab65988be13fc9e27ddd72155e59e92a5eaf00d3acc5c880d57b89d71a71"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\kernel-observer-spec.json",
+      "bytes": 597,
+      "sha256": "920dd7fd4f63ce1cafb0cbe45e08846ba6ea408c4515a0cda399d7b12f00de0d"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\kernel-timeline.jsonl",
+      "bytes": 5124,
+      "sha256": "2a45ae3e1e253c971a287db0feefcb2374633173c0db0e10ce7d1a4e4542897e"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\kernel-observer.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\executed-kernel-exit-trace.mjs",
+      "bytes": 5854,
+      "sha256": "2a7a0ba82fb85d4efbba7b8a40c5ad60c25c9d68ea0f75d5870c43a06d6e9966"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\executed-KernelExitObserver.cs",
+      "bytes": 6318,
+      "sha256": "bcc64087a28dd545e2ef8a4c102c9d46031b2b1d8bf81553f97e6796973124f4"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\executed-KernelExitObserver.csproj",
+      "bytes": 238,
+      "sha256": "cdd6f0b4e4b9c72196431282fc7f42508e52e0f6a10b88a948a157bbdabd220b"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\session\\native-performance-errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\owned-data\\smoke-profile-budget\\logs\\errors-2026-12-30.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\restart\\session\\session.json",
+      "bytes": 1844,
+      "sha256": "e5548b44717ab33c741e52b571ad06ee61af48b64933bdba1c5b8c15e0a80574"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\restart\\session\\host.log",
+      "bytes": 5070,
+      "sha256": "60212533de944c8c1b1723558f50ce89de17015c297d6fce079c2c230eb3d6e0"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\restart\\native-shutdown-timeline.json",
+      "bytes": 11212,
+      "sha256": "8bf21d6c1f5085bf4a72a454344460ffe2645d0ca0cc08c888dee7fcd9578d2a"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\restart\\kernel-observer-summary.json",
+      "bytes": 1433,
+      "sha256": "9af6253f7358f75ff3de05c9157f6de2b4d0b6fd6cb7183c9785f9f53837b51f"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\restart\\kernel-observer-ready.json",
+      "bytes": 797,
+      "sha256": "40b7ce00e6ff5f4a8fe89d5c7bd0a76c439a1c0dab27c2d315c31d4897e4b4a7"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\restart\\kernel-observer-spec.json",
+      "bytes": 597,
+      "sha256": "a57019791f7aec72ca4aa90a81b5c46bca75163df9d5ac18ec0b388c3741ef4a"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\restart\\kernel-timeline.jsonl",
+      "bytes": 5105,
+      "sha256": "45e12d021bfe1685caf991c2e4753a85abe768c6d5db7cb5fe6caf88e18c8f0c"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\restart\\kernel-observer.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\restart\\executed-kernel-exit-trace.mjs",
+      "bytes": 5854,
+      "sha256": "2a7a0ba82fb85d4efbba7b8a40c5ad60c25c9d68ea0f75d5870c43a06d6e9966"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\restart\\executed-KernelExitObserver.cs",
+      "bytes": 6318,
+      "sha256": "bcc64087a28dd545e2ef8a4c102c9d46031b2b1d8bf81553f97e6796973124f4"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\restart\\executed-KernelExitObserver.csproj",
+      "bytes": 238,
+      "sha256": "cdd6f0b4e4b9c72196431282fc7f42508e52e0f6a10b88a948a157bbdabd220b"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\restart\\session\\native-performance-errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\owned-data\\smoke-profile-budget\\logs\\errors-2026-12-30.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-1\\native\\current\\raw-adapter-source.png",
+      "bytes": 32962,
+      "sha256": "cb0b6df8eeb9f94126883a507f78cdd7b66f68c17af5ad59a36a4a58f51e4790"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\owner-exit-final.json",
+      "bytes": 646,
+      "sha256": "cd9b311a2f0d9f0b1f15437e1b2e91e4220a283a78791aeb711f23fecc1ec8ba"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\diagnostic-portable-2.json",
+      "bytes": 235123,
+      "sha256": "53d8856cdd04121f0ef2a320e111ad4ea40b05122d170efaec38097dd1cb68cb"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-runtime-diagnostic.mjs",
+      "bytes": 30428,
+      "sha256": "54d80d20275dd19433b9dc85da5ddde25c59523917764a71e03390f779655340"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-immediate-diagnostic.mjs",
+      "bytes": 31271,
+      "sha256": "1090354d1651f300b93b2636008203a5ac7252e673b631f23b74418ca8749c34"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\kernel-exit-trace.mjs",
+      "bytes": 5791,
+      "sha256": "4d61c6b533df6b64e6e486d2b08c525231b53c7ca22822f5c2178d015713ee3d"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\kernel-exit-trace-v2.mjs",
+      "bytes": 5854,
+      "sha256": "2a7a0ba82fb85d4efbba7b8a40c5ad60c25c9d68ea0f75d5870c43a06d6e9966"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\kernel-exit-observer\\Program.cs",
+      "bytes": 6133,
+      "sha256": "6b339d5a452b11f6a0ec02c29a25ef8da8b7ead3d41745735ca26566bfa091cd"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\kernel-exit-observer-v2\\Program.cs",
+      "bytes": 6318,
+      "sha256": "bcc64087a28dd545e2ef8a4c102c9d46031b2b1d8bf81553f97e6796973124f4"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\kernel-exit-observer\\KernelExitObserver.csproj",
+      "bytes": 238,
+      "sha256": "cdd6f0b4e4b9c72196431282fc7f42508e52e0f6a10b88a948a157bbdabd220b"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\kernel-exit-observer-v2\\KernelExitObserver.csproj",
+      "bytes": 238,
+      "sha256": "cdd6f0b4e4b9c72196431282fc7f42508e52e0f6a10b88a948a157bbdabd220b"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\kernel-exit-observer\\bin\\Release\\net10.0\\KernelExitObserver.dll",
+      "bytes": 32768,
+      "sha256": "9ea586f19065cf27f48e0bdd5a947de1cd59842a3bedf3abb2a8fd9dc4eee575"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\kernel-exit-observer-v2\\bin\\Release\\net10.0\\KernelExitObserver.dll",
+      "bytes": 32768,
+      "sha256": "edbfe63b53adbb3e3d606d4213b4506aca53de630836b9c8b4dad1c362f2c9bb"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-discriminator.mjs",
+      "bytes": 5399,
+      "sha256": "d874bb041cfe31baf9e05756471779e976446e970738ec2ebab96b2cdc440302"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\shutdown-discriminator.test.mjs",
+      "bytes": 5044,
+      "sha256": "6ec4b520a0fd9e5f91ed3f4f0b34b0608952254ac6d37623f3d35d46bb5f7063"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\focused-tests-1.log",
+      "bytes": 1762,
+      "sha256": "da5e6bdfd43134fbb89f61cf9c6a118b6d680e3f42d71e76b7a7cff98f5ee224"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\observer-selfcheck-1.log",
+      "bytes": 96,
+      "sha256": "0fd6d160279c7301af9809889c2502f3fb58249d946669df64c9ea45320174a1"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\observer-selfcheck-2.log",
+      "bytes": 140,
+      "sha256": "363c3b08dd62245369e5352095e67a82d6edfe17d501c406d22cfa32af2f3965"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\observer-v2-build.log",
+      "bytes": 475,
+      "sha256": "25e67e3a1b5016e22e1989aa86f8329cd933e6c365d6f4f5cbe3a6feaea973c5"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\prepare-snapshot.mjs",
+      "bytes": 2459,
+      "sha256": "2b1227a4d720e6e2d1691721a64cf69be950ec5b74a30e8b069fc303f877b7de"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\prepare-diagnostic.mjs",
+      "bytes": 5477,
+      "sha256": "145cf62074135158f757b2442684d878827639791724264b040f0fd96c94ff66"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\diagnostic-driver-origin.json",
+      "bytes": 670,
+      "sha256": "5a8438623bd86120326e214744e4982c03997cdec56d062d721b003b4e6e27f9"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\baseline.json",
+      "bytes": 352568,
+      "sha256": "82f444b5833aea631557589c870cd3400252242be0d9803918d310f886ae4ab8"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-shutdown-2026-12-30c\\.runtime\\finalize-diagnostic.mjs",
+      "bytes": 11624,
+      "sha256": "4cd2cb2df3c463b941221763402b970cd8710aa47e85a9e399c55bcc7fca9240"
+    }
+  ],
+  "checks": {
+    "focusedTests": 15,
+    "pass": 15,
+    "fail": 0,
+    "observerPureSelfchecks": 2,
+    "nativeDiagnosticSessions": 4,
+    "strictNormalDeadlineMs": 10000,
+    "hiddenWindows": 4,
+    "show": 0,
+    "focus": 0,
+    "errorRecords": 0,
+    "retainedKernelProcessIdentities": 20,
+    "observerProcessesNormallyExited": 4,
+    "actorAbsencePids": 24,
+    "mainAndPrivateCoreUnchanged": true,
+    "acceptedArtifactMembersUnchanged": 1134,
+    "instrumentedCopyChangedMembers": 1
+  },
+  "result": "Bounded stage/exit-event discriminator established without observer startup between final capture and close. Full raw current/restart and immediate-restored-workspace timing probes all completed normally. They do not reproduce the original C3 timeout or establish its cause. No production correction is demonstrated; the issue and blocked raw-adapter acceptance must remain open.",
+  "nextDiscriminator": "If the original timeout recurs under this probe, compare backend retained-kernel exit FILETIME with backend-node-exit and app-quit-request stages before any cleanup. A genuinely late backend requires managed Stop/Dispose stage instrumentation in a separately labelled build; a backend already exited points to child-event delivery or subsequent launcher/Chromium drain. Do not select either hypothesis from passing runs.",
+  "limits": [
+    "Original C3 failure has no stage or retained-kernel timeline; its lingering actor cannot be retroactively identified.",
+    "The new app copy has timestamp-only desktop instrumentation, so these are diagnostic epochs, not unmodified-artifact fix acceptance.",
+    "Observer attaches before workflow but instrumentation and observing still affect scheduling. Immediate-close cohort removes probe/capture/frame waits after ready; it cannot prove the original race absent.",
+    "No new managed-host instrumentation, production fix, forced normal pass, timeout relaxation, foreground action, machine-policy change or tracker mutation occurred.",
+    "Graph coverage remains unknown: exact private checkout was not indexed and indexing was rejected by the configured allowed roots. Focused source inspection was used."
+  ]
+}

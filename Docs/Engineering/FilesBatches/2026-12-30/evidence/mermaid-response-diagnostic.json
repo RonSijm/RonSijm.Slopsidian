@@ -1,0 +1,86 @@
+{
+  "scope": "Diagnostic only, not a passing full-suite replay. Strict original 5s owned-host stop, no timeout changes. Actual local native HTTP responses, preserved source.",
+  "sourceFingerprint": "b476d90847d91da245017677cd753144765219942d40be099e1a2fe705e4fe11",
+  "results": [
+    {
+      "consume": false,
+      "pid": 32148,
+      "endpoint": "http://127.0.0.1:55462",
+      "reads": [
+        {
+          "path": "/",
+          "status": 200,
+          "advertisedBytes": null,
+          "bodyRead": false
+        },
+        {
+          "path": "/mermaid-frame.html",
+          "status": 200,
+          "advertisedBytes": "305",
+          "bodyRead": true,
+          "bytes": 485
+        },
+        {
+          "path": "/js/mermaid-frame.js",
+          "status": 200,
+          "advertisedBytes": "5356183",
+          "bodyRead": false
+        }
+      ],
+      "normalStop": false,
+      "error": {
+        "name": "AssertionError",
+        "message": "Host required forced cleanup.\nNative host: {\"pid\":32148,\"exitCode\":null,\"signal\":\"SIGKILL\",\"exited\":true,\"closed\":true,\"forcedCleanup\":{\"reason\":\"shutdown-timeout\",\"killRequested\":true,\"killAccepted\":true},\"childErrors\":[],\"stdinErrors\":[],\"outputErrors\":[]}\nstdout/stderr:\ninfo: RonSijm.Slopsidian.Services.VaultService[0]\r\n      Opened vault D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\parallel-roadmap-2026-12-30c\\files-batches\\.runtime\\files-batches-2026-12-30\\mermaid-response-diagnostic-1\\unconsumed-vault\r\ninfo: Microsoft.Hosting.Lifetime[14]\r\n      Now listening on: http://127.0.0.1:55462\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Application started. Press Ctrl+C to shut down.\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Hosting environment: Development\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Content root path: D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\parallel-roadmap-2026-12-30c\\files-batches\\src\\RonSijm.Slopsidian\r\nVAULT_READY http://127.0.0.1:55462\r\nwarn: Microsoft.AspNetCore.Builder.StaticAssetDevelopmentRuntimeHandler[1]\r\n      The static asset '/js/mermaid-frame.js' was not found in the built time manifest. This file will not be available at runtime if it is not available at compile time during the publish process. If the file was not added to the project during development, and is created at runtime, use the StaticFiles middleware to serve it instead.\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Application is shutting down...\r\n\n+ actual - expected\n\n+ {\n+   killAccepted: true,\n+   killRequested: true,\n+   reason: 'shutdown-timeout'\n+ }\n- undefined\n",
+        "nativeHost": {
+          "pid": 32148,
+          "exitCode": null,
+          "signal": "SIGKILL",
+          "exited": true,
+          "closed": true,
+          "forcedCleanup": {
+            "reason": "shutdown-timeout",
+            "killRequested": true,
+            "killAccepted": true
+          },
+          "childErrors": [],
+          "stdinErrors": [],
+          "outputErrors": [],
+          "log": "info: RonSijm.Slopsidian.Services.VaultService[0]\r\n      Opened vault D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\parallel-roadmap-2026-12-30c\\files-batches\\.runtime\\files-batches-2026-12-30\\mermaid-response-diagnostic-1\\unconsumed-vault\r\ninfo: Microsoft.Hosting.Lifetime[14]\r\n      Now listening on: http://127.0.0.1:55462\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Application started. Press Ctrl+C to shut down.\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Hosting environment: Development\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Content root path: D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\parallel-roadmap-2026-12-30c\\files-batches\\src\\RonSijm.Slopsidian\r\nVAULT_READY http://127.0.0.1:55462\r\nwarn: Microsoft.AspNetCore.Builder.StaticAssetDevelopmentRuntimeHandler[1]\r\n      The static asset '/js/mermaid-frame.js' was not found in the built time manifest. This file will not be available at runtime if it is not available at compile time during the publish process. If the file was not added to the project during development, and is created at runtime, use the StaticFiles middleware to serve it instead.\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Application is shutting down...\r\n"
+        }
+      },
+      "stopMilliseconds": 5064.409500000001,
+      "log": "info: RonSijm.Slopsidian.Services.VaultService[0]\r\n      Opened vault D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\parallel-roadmap-2026-12-30c\\files-batches\\.runtime\\files-batches-2026-12-30\\mermaid-response-diagnostic-1\\unconsumed-vault\r\ninfo: Microsoft.Hosting.Lifetime[14]\r\n      Now listening on: http://127.0.0.1:55462\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Application started. Press Ctrl+C to shut down.\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Hosting environment: Development\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Content root path: D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\parallel-roadmap-2026-12-30c\\files-batches\\src\\RonSijm.Slopsidian\r\nVAULT_READY http://127.0.0.1:55462\r\nwarn: Microsoft.AspNetCore.Builder.StaticAssetDevelopmentRuntimeHandler[1]\r\n      The static asset '/js/mermaid-frame.js' was not found in the built time manifest. This file will not be available at runtime if it is not available at compile time during the publish process. If the file was not added to the project during development, and is created at runtime, use the StaticFiles middleware to serve it instead.\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Application is shutting down...\r\n"
+    },
+    {
+      "consume": true,
+      "pid": 60704,
+      "endpoint": "http://127.0.0.1:55512",
+      "reads": [
+        {
+          "path": "/",
+          "status": 200,
+          "advertisedBytes": null,
+          "bodyRead": true,
+          "bytes": 17544
+        },
+        {
+          "path": "/mermaid-frame.html",
+          "status": 200,
+          "advertisedBytes": "305",
+          "bodyRead": true,
+          "bytes": 485
+        },
+        {
+          "path": "/js/mermaid-frame.js",
+          "status": 200,
+          "advertisedBytes": "5356183",
+          "bodyRead": true,
+          "bytes": 5356183
+        }
+      ],
+      "normalStop": true,
+      "stopMilliseconds": 83.55589999999938,
+      "log": "info: RonSijm.Slopsidian.Services.VaultService[0]\r\n      Opened vault D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\parallel-roadmap-2026-12-30c\\files-batches\\.runtime\\files-batches-2026-12-30\\mermaid-response-diagnostic-1\\consumed-vault\r\ninfo: Microsoft.Hosting.Lifetime[14]\r\n      Now listening on: http://127.0.0.1:55512\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Application started. Press Ctrl+C to shut down.\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Hosting environment: Development\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Content root path: D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\parallel-roadmap-2026-12-30c\\files-batches\\src\\RonSijm.Slopsidian\r\nVAULT_READY http://127.0.0.1:55512\r\nwarn: Microsoft.AspNetCore.Builder.StaticAssetDevelopmentRuntimeHandler[1]\r\n      The static asset '/js/mermaid-frame.js' was not found in the built time manifest. This file will not be available at runtime if it is not available at compile time during the publish process. If the file was not added to the project during development, and is created at runtime, use the StaticFiles middleware to serve it instead.\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Application is shutting down...\r\n"
+    }
+  ]
+}

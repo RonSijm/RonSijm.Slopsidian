@@ -1,0 +1,34 @@
+
+PACKAGED_HOST {"portable":true,"dataDirectory":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\bases-creation-native-7\\data"}
+ERROR_LOG D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\roadmap-continuation-2026-12-30c\bases-creation-native-7\data\smoke-profile-budget\logs\errors-2026-12-30.jsonl
+(node:50044) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `Slopsidian --trace-warnings ...` to show where the warning was created)
+
+DevTools listening on ws://127.0.0.1:59631/devtools/browser/a8a13a1e-f799-44e9-a238-f1f8bfd72e34
+ELECTRON_HOST_PID 50044
+DOTNET_HOST_PID 46980
+info: RonSijm.Slopsidian.Services.VaultService[0]
+      Opened vault D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\roadmap-continuation-2026-12-30c\bases-creation-native-7\fixture
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:64098
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\package\run-GPRLkD\stage\Slopsidian\resources\app\src\RonSijm.Slopsidian
+VAULT_READY http://127.0.0.1:64098
+SMOKE_WINDOW_STATE {"id":1,"title":"Slopsidian","reason":"created","background":true,"at":"2026-12-30T23:01:00.364Z","destroyed":false,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+SMOKE_DEADLINE {"milliseconds":300000,"defaultMilliseconds":90000,"configured":true,"scheduledAt":"2026-12-30T23:01:00.870Z"}
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/adapter/text
+      RonSijm.Slopsidian.Services.VaultException: The requested file does not exist.
+         at RonSijm.Slopsidian.Services.VaultService.RequireFileOperationFile(String path)
+         at RonSijm.Slopsidian.Services.VaultService.ReadAdapterTextAsync(String root, String path, Boolean inspect, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+SMOKE_WINDOW_STATE {"id":2,"title":"Slopsidian","reason":"created","background":true,"at":"2026-12-30T23:01:50.535Z","destroyed":false,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+SMOKE_WINDOW_STATE {"id":2,"title":"Slopsidian","reason":"closed","background":true,"at":"2026-12-30T23:01:50.889Z","destroyed":true,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+SMOKE_WINDOW_STATE {"id":1,"title":"Slopsidian","reason":"closed","background":true,"at":"2026-12-30T23:01:52.297Z","destroyed":true,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...

@@ -1,0 +1,974 @@
+{
+  "schemaVersion": 1,
+  "version": "1.12.7",
+  "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+  "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+  "definitions": [
+    {
+      "symbol": "N7",
+      "page": "general",
+      "id": "about",
+      "icon": "circle-user",
+      "at": 3341029,
+      "end": 3350389,
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "bytes": 9361,
+      "sha256": "8e0942df27d5e61f402b7b70865a550d1a0e0b38d11e842498a9a9a3ccd61fb0",
+      "file": "reference/general.js",
+      "names": [
+        {
+          "at": 3341633,
+          "end": 3341681,
+          "expression": "O7.labelVersion({version:Yl.version})",
+          "translation": null,
+          "computed": true
+        },
+        {
+          "at": 3342834,
+          "end": 3342866,
+          "expression": "O7.optionAutoUpdate()",
+          "translation": {
+            "path": "setting.about.optionAutoUpdate",
+            "text": "Automatic updates"
+          },
+          "computed": false
+        },
+        {
+          "at": 3343236,
+          "end": 3343270,
+          "expression": "O7.optionInsiderBuild()",
+          "translation": {
+            "path": "setting.about.optionInsiderBuild",
+            "text": "Receive early access versions"
+          },
+          "computed": false
+        },
+        {
+          "at": 3343546,
+          "end": 3343613,
+          "expression": "O7.labelVersion({version:gte})+\" (\".concat(Yl.build,\")\")",
+          "translation": null,
+          "computed": true
+        },
+        {
+          "at": 3343667,
+          "end": 3343697,
+          "expression": "O7.optionLanguage()",
+          "translation": {
+            "path": "setting.about.optionLanguage",
+            "text": "Language"
+          },
+          "computed": false
+        },
+        {
+          "at": 3344291,
+          "end": 3344320,
+          "expression": "O7.optionGetHelp()",
+          "translation": {
+            "path": "setting.about.optionGetHelp",
+            "text": "Help"
+          },
+          "computed": false
+        },
+        {
+          "at": 3344798,
+          "end": 3344836,
+          "expression": "O7.optionCheckSlowStartup()",
+          "translation": {
+            "path": "setting.about.optionCheckSlowStartup",
+            "text": "Notify if startup takes longer than expected"
+          },
+          "computed": false
+        },
+        {
+          "at": 3345315,
+          "end": 3345340,
+          "expression": "O7.optionCli()",
+          "translation": {
+            "path": "setting.about.optionCli",
+            "text": "Command line interface"
+          },
+          "computed": false
+        },
+        {
+          "at": 3349162,
+          "end": 3349200,
+          "expression": "O7.labelCommercialLicense()",
+          "translation": {
+            "path": "setting.about.labelCommercialLicense",
+            "text": "Commercial license"
+          },
+          "computed": false
+        }
+      ]
+    },
+    {
+      "symbol": "rte",
+      "page": "editor",
+      "id": "editor",
+      "icon": "pen-line",
+      "at": 3620527,
+      "end": 3630968,
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "bytes": 10442,
+      "sha256": "84190c69e7ba16508f6b2d2bcdda60f4f69a4eb17defd6f9e3a2ed62e93480ab",
+      "file": "reference/editor.js",
+      "names": [
+        {
+          "at": 3620827,
+          "end": 3620883,
+          "expression": "gm.setting.editor.optionOpenTabInForeground()",
+          "translation": {
+            "path": "setting.editor.optionOpenTabInForeground",
+            "text": "Always focus new tabs"
+          },
+          "computed": false
+        },
+        {
+          "at": 3621130,
+          "end": 3621184,
+          "expression": "gm.setting.editor.optionDefaultNewTabView()",
+          "translation": {
+            "path": "setting.editor.optionDefaultNewTabView",
+            "text": "Default view for new tabs"
+          },
+          "computed": false
+        },
+        {
+          "at": 3621582,
+          "end": 3621637,
+          "expression": "gm.setting.editor.optionDefaultEditingMode()",
+          "translation": {
+            "path": "setting.editor.optionDefaultEditingMode",
+            "text": "Default editing mode"
+          },
+          "computed": false
+        },
+        {
+          "at": 3622228,
+          "end": 3622269,
+          "expression": "gm.plugins.editorStatus.name()",
+          "translation": {
+            "path": "plugins.editorStatus.name",
+            "text": "Show editing mode in status bar"
+          },
+          "computed": false
+        },
+        {
+          "at": 3622571,
+          "end": 3622626,
+          "expression": "gm.setting.editor.optionReadableLineLength()",
+          "translation": {
+            "path": "setting.editor.optionReadableLineLength",
+            "text": "Readable line length"
+          },
+          "computed": false
+        },
+        {
+          "at": 3622887,
+          "end": 3622939,
+          "expression": "gm.setting.editor.optionStrictLineBreak()",
+          "translation": {
+            "path": "setting.editor.optionStrictLineBreak",
+            "text": "Strict line breaks"
+          },
+          "computed": false
+        },
+        {
+          "at": 3623199,
+          "end": 3623256,
+          "expression": "gm.setting.editor.optionPropertiesInDocument()",
+          "translation": {
+            "path": "setting.editor.optionPropertiesInDocument",
+            "text": "Properties in document"
+          },
+          "computed": false
+        },
+        {
+          "at": 3623715,
+          "end": 3623763,
+          "expression": "gm.setting.editor.optionFoldHeading()",
+          "translation": {
+            "path": "setting.editor.optionFoldHeading",
+            "text": "Fold heading"
+          },
+          "computed": false
+        },
+        {
+          "at": 3624009,
+          "end": 3624056,
+          "expression": "gm.setting.editor.optionFoldIndent()",
+          "translation": {
+            "path": "setting.editor.optionFoldIndent",
+            "text": "Fold indent"
+          },
+          "computed": false
+        },
+        {
+          "at": 3624299,
+          "end": 3624350,
+          "expression": "gm.setting.editor.optionShowLineNumber()",
+          "translation": {
+            "path": "setting.editor.optionShowLineNumber",
+            "text": "Line numbers"
+          },
+          "computed": false
+        },
+        {
+          "at": 3624605,
+          "end": 3624658,
+          "expression": "gm.setting.editor.optionIndentationGuide()",
+          "translation": {
+            "path": "setting.editor.optionIndentationGuide",
+            "text": "Indentation guides"
+          },
+          "computed": false
+        },
+        {
+          "at": 3624917,
+          "end": 3624957,
+          "expression": "gm.setting.editor.optionRtl()",
+          "translation": {
+            "path": "setting.editor.optionRtl",
+            "text": "Right-to-left (RTL)"
+          },
+          "computed": false
+        },
+        {
+          "at": 3625276,
+          "end": 3625323,
+          "expression": "gm.setting.editor.optionSpellcheck()",
+          "translation": {
+            "path": "setting.editor.optionSpellcheck",
+            "text": "Spellcheck"
+          },
+          "computed": false
+        },
+        {
+          "at": 3625765,
+          "end": 3625815,
+          "expression": "gm.setting.editor.spellcheckLanguages()",
+          "translation": {
+            "path": "setting.editor.spellcheckLanguages",
+            "text": "Spellcheck languages"
+          },
+          "computed": false
+        },
+        {
+          "at": 3627287,
+          "end": 3627340,
+          "expression": "gm.setting.editor.optionAutoPairBrackets()",
+          "translation": {
+            "path": "setting.editor.optionAutoPairBrackets",
+            "text": "Auto-pair brackets"
+          },
+          "computed": false
+        },
+        {
+          "at": 3627601,
+          "end": 3627654,
+          "expression": "gm.setting.editor.optionAutoPairMarkdown()",
+          "translation": {
+            "path": "setting.editor.optionAutoPairMarkdown",
+            "text": "Auto-pair Markdown syntax"
+          },
+          "computed": false
+        },
+        {
+          "at": 3627915,
+          "end": 3627968,
+          "expression": "gm.setting.editor.optionSmartIndentLists()",
+          "translation": {
+            "path": "setting.editor.optionSmartIndentLists",
+            "text": "Smart lists"
+          },
+          "computed": false
+        },
+        {
+          "at": 3628227,
+          "end": 3628271,
+          "expression": "gm.setting.editor.optionUseTabs()",
+          "translation": {
+            "path": "setting.editor.optionUseTabs",
+            "text": "Indent using tabs"
+          },
+          "computed": false
+        },
+        {
+          "at": 3628505,
+          "end": 3628549,
+          "expression": "gm.setting.editor.optionTabSize()",
+          "translation": {
+            "path": "setting.editor.optionTabSize",
+            "text": "Indent visual width"
+          },
+          "computed": false
+        },
+        {
+          "at": 3629082,
+          "end": 3629134,
+          "expression": "gm.setting.editor.optionAutoConvertHtml()",
+          "translation": {
+            "path": "setting.editor.optionAutoConvertHtml",
+            "text": "Convert pasted HTML to Markdown"
+          },
+          "computed": false
+        },
+        {
+          "at": 3629392,
+          "end": 3629443,
+          "expression": "gm.setting.editor.optionVimKeyBindings()",
+          "translation": {
+            "path": "setting.editor.optionVimKeyBindings",
+            "text": "Vim key bindings"
+          },
+          "computed": false
+        }
+      ]
+    },
+    {
+      "symbol": "fte",
+      "page": "mobile",
+      "id": "mobile",
+      "icon": "wrench",
+      "at": 3646253,
+      "end": 3648982,
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "bytes": 2730,
+      "sha256": "4ab71110757af1d78298d5c65681ca4ce3d264bfc7d982fe9fdcaa18a4cb905c",
+      "file": "reference/mobile.js",
+      "names": [
+        {
+          "at": 3646767,
+          "end": 3646810,
+          "expression": "pte.optionConfigureQuickAction()",
+          "translation": null,
+          "computed": true
+        }
+      ]
+    },
+    {
+      "symbol": "ute",
+      "page": "files",
+      "id": "file",
+      "icon": "folder-cog",
+      "at": 3634433,
+      "end": 3644044,
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "bytes": 9612,
+      "sha256": "f8c02c35b7deb56e088342b7b3c71ec0b7da6694f12ca456d1d365a7295cf8de",
+      "file": "reference/files.js",
+      "names": [
+        {
+          "at": 3635959,
+          "end": 3635999,
+          "expression": "cte.optionDefaultOpenAction()",
+          "translation": {
+            "path": "setting.file.optionDefaultOpenAction",
+            "text": "Default file to open"
+          },
+          "computed": false
+        },
+        {
+          "at": 3636393,
+          "end": 3636435,
+          "expression": "cte.optionDefaultOpenFilePath()",
+          "translation": {
+            "path": "setting.file.optionDefaultOpenFilePath",
+            "text": "File to open"
+          },
+          "computed": false
+        },
+        {
+          "at": 3636781,
+          "end": 3636819,
+          "expression": "cte.optionNewNoteLocation()",
+          "translation": {
+            "path": "setting.file.optionNewNoteLocation",
+            "text": "Default location for new notes"
+          },
+          "computed": false
+        },
+        {
+          "at": 3637156,
+          "end": 3637196,
+          "expression": "cte.optionNewFileFolderPath()",
+          "translation": {
+            "path": "setting.file.optionNewFileFolderPath",
+            "text": "Folder to create new notes in"
+          },
+          "computed": false
+        },
+        {
+          "at": 3637828,
+          "end": 3637872,
+          "expression": "cte.optionNewAttachmentLocation()",
+          "translation": {
+            "path": "setting.file.optionNewAttachmentLocation",
+            "text": "Default location for new attachments"
+          },
+          "computed": false
+        },
+        {
+          "at": 3638179,
+          "end": 3638222,
+          "expression": "cte.optionAttachmentFolderPath()",
+          "translation": {
+            "path": "setting.file.optionAttachmentFolderPath",
+            "text": "Attachment folder path"
+          },
+          "computed": false
+        },
+        {
+          "at": 3638456,
+          "end": 3638502,
+          "expression": "cte.optionAttachmentSubfolderPath()",
+          "translation": {
+            "path": "setting.file.optionAttachmentSubfolderPath",
+            "text": "Subfolder name"
+          },
+          "computed": false
+        },
+        {
+          "at": 3639043,
+          "end": 3639089,
+          "expression": "cte.optionLinkAutocompletedFormat()",
+          "translation": {
+            "path": "setting.file.optionLinkAutocompletedFormat",
+            "text": "New link format"
+          },
+          "computed": false
+        },
+        {
+          "at": 3639418,
+          "end": 3639458,
+          "expression": "cte.optionAlwaysUpdateLinks()",
+          "translation": {
+            "path": "setting.file.optionAlwaysUpdateLinks",
+            "text": "Automatically update internal links"
+          },
+          "computed": false
+        },
+        {
+          "at": 3639693,
+          "end": 3639728,
+          "expression": "cte.optionUseWikiLinks()",
+          "translation": {
+            "path": "setting.file.optionUseWikiLinks",
+            "text": "Use [[Wikilinks]]"
+          },
+          "computed": false
+        },
+        {
+          "at": 3639958,
+          "end": 3640001,
+          "expression": "cte.optionShowUnsupportedFiles()",
+          "translation": {
+            "path": "setting.file.optionShowUnsupportedFiles",
+            "text": "Show all file types"
+          },
+          "computed": false
+        },
+        {
+          "at": 3640285,
+          "end": 3640327,
+          "expression": "cte.optionConfirmFileDeletion()",
+          "translation": {
+            "path": "setting.file.optionConfirmFileDeletion",
+            "text": "Confirm before deleting files"
+          },
+          "computed": false
+        },
+        {
+          "at": 3640554,
+          "end": 3640602,
+          "expression": "cte.optionDeleteUnlinkedAttachments()",
+          "translation": {
+            "path": "setting.file.optionDeleteUnlinkedAttachments",
+            "text": "Delete attachments when deleting files"
+          },
+          "computed": false
+        },
+        {
+          "at": 3640960,
+          "end": 3641000,
+          "expression": "cte.optionDeleteDestination()",
+          "translation": {
+            "path": "setting.file.optionDeleteDestination",
+            "text": "Deleted files"
+          },
+          "computed": false
+        },
+        {
+          "at": 3641814,
+          "end": 3641850,
+          "expression": "cte.optionExcludedFiles()",
+          "translation": {
+            "path": "setting.file.optionExcludedFiles",
+            "text": "Excluded files"
+          },
+          "computed": false
+        },
+        {
+          "at": 3642138,
+          "end": 3642188,
+          "expression": "gm.setting.about.optionConfigLocation()",
+          "translation": {
+            "path": "setting.about.optionConfigLocation",
+            "text": "Override config folder"
+          },
+          "computed": false
+        },
+        {
+          "at": 3642885,
+          "end": 3642920,
+          "expression": "cte.optionUriCallbacks()",
+          "translation": {
+            "path": "setting.file.optionUriCallbacks",
+            "text": "Allow URI callbacks"
+          },
+          "computed": false
+        },
+        {
+          "at": 3643353,
+          "end": 3643402,
+          "expression": "gm.setting.editor.optionReindexVault()",
+          "translation": {
+            "path": "setting.editor.optionReindexVault",
+            "text": "Rebuild vault cache"
+          },
+          "computed": false
+        }
+      ]
+    },
+    {
+      "symbol": "tte",
+      "page": "appearance",
+      "id": "appearance",
+      "icon": "palette",
+      "at": 3596377,
+      "end": 3611542,
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "bytes": 15166,
+      "sha256": "86b6612b8f42fa8ca62b8e60f733b9fd48da7de9b4973981d2edec5f1374075d",
+      "file": "reference/appearance.js",
+      "names": [
+        {
+          "at": 3596673,
+          "end": 3596705,
+          "expression": "Zee.optionBaseTheme()",
+          "translation": {
+            "path": "setting.appearance.optionBaseTheme",
+            "text": "Base color scheme"
+          },
+          "computed": false
+        },
+        {
+          "at": 3597071,
+          "end": 3597105,
+          "expression": "Zee.optionAccentColor()",
+          "translation": {
+            "path": "setting.appearance.optionAccentColor",
+            "text": "Accent color"
+          },
+          "computed": false
+        },
+        {
+          "at": 3597575,
+          "end": 3597604,
+          "expression": "Zee.optionThemes()",
+          "translation": {
+            "path": "setting.appearance.optionThemes",
+            "text": "Themes"
+          },
+          "computed": false
+        },
+        {
+          "at": 3598801,
+          "end": 3598836,
+          "expression": "Zee.labelCurrentThemes()",
+          "translation": {
+            "path": "setting.appearance.labelCurrentThemes",
+            "text": "Current community themes"
+          },
+          "computed": false
+        },
+        {
+          "at": 3600012,
+          "end": 3600067,
+          "expression": "gm.setting.appearance.optionAutoFullScreen()",
+          "translation": {
+            "path": "setting.appearance.optionAutoFullScreen",
+            "text": "Full screen"
+          },
+          "computed": false
+        },
+        {
+          "at": 3600319,
+          "end": 3600378,
+          "expression": "gm.setting.appearance.optionFloatingNavigation()",
+          "translation": {
+            "path": "setting.appearance.optionFloatingNavigation",
+            "text": "Floating navigation"
+          },
+          "computed": false
+        },
+        {
+          "at": 3600641,
+          "end": 3600696,
+          "expression": "gm.setting.appearance.optionSlidingSidebar()",
+          "translation": {
+            "path": "setting.appearance.optionSlidingSidebar",
+            "text": "Sliding sidebars"
+          },
+          "computed": false
+        },
+        {
+          "at": 3601002,
+          "end": 3601054,
+          "expression": "gm.setting.editor.optionShowInlineTitle()",
+          "translation": {
+            "path": "setting.editor.optionShowInlineTitle",
+            "text": "Inline title"
+          },
+          "computed": false
+        },
+        {
+          "at": 3601315,
+          "end": 3601370,
+          "expression": "gm.setting.appearance.optionShowViewHeader()",
+          "translation": {
+            "path": "setting.appearance.optionShowViewHeader",
+            "text": "Show tab title bar"
+          },
+          "computed": false
+        },
+        {
+          "at": 3601630,
+          "end": 3601681,
+          "expression": "gm.setting.appearance.optionShowRibbon()",
+          "translation": {
+            "path": "setting.appearance.optionShowRibbon",
+            "text": "Show ribbon"
+          },
+          "computed": false
+        },
+        {
+          "at": 3601968,
+          "end": 3602024,
+          "expression": "gm.setting.appearance.optionConfigureRibbon()",
+          "translation": {
+            "path": "setting.appearance.optionConfigureRibbon",
+            "text": "Ribbon menu configuration"
+          },
+          "computed": false
+        },
+        {
+          "at": 3602913,
+          "end": 3602925,
+          "expression": "e",
+          "translation": null,
+          "computed": true
+        },
+        {
+          "at": 3603528,
+          "end": 3603559,
+          "expression": "Zee.optionFontSize()",
+          "translation": {
+            "path": "setting.appearance.optionFontSize",
+            "text": "Font size"
+          },
+          "computed": false
+        },
+        {
+          "at": 3604002,
+          "end": 3604039,
+          "expression": "Zee.optionFontSizeAction()",
+          "translation": {
+            "path": "setting.appearance.optionFontSizeAction",
+            "text": "Quick font size adjustment"
+          },
+          "computed": false
+        },
+        {
+          "at": 3604435,
+          "end": 3604467,
+          "expression": "Zee.optionZoomLevel()",
+          "translation": {
+            "path": "setting.appearance.optionZoomLevel",
+            "text": "Zoom level"
+          },
+          "computed": false
+        },
+        {
+          "at": 3605030,
+          "end": 3605082,
+          "expression": "gm.setting.appearance.optionNativeMenus()",
+          "translation": {
+            "path": "setting.appearance.optionNativeMenus",
+            "text": "Native menus"
+          },
+          "computed": false
+        },
+        {
+          "at": 3605341,
+          "end": 3605374,
+          "expression": "Zee.optionFrameStyle()",
+          "translation": {
+            "path": "setting.appearance.optionFrameStyle",
+            "text": "Window frame style"
+          },
+          "computed": false
+        },
+        {
+          "at": 3606004,
+          "end": 3606037,
+          "expression": "Zee.optionCustomIcon()",
+          "translation": {
+            "path": "setting.appearance.optionCustomIcon",
+            "text": "Custom app icon"
+          },
+          "computed": false
+        },
+        {
+          "at": 3609293,
+          "end": 3609334,
+          "expression": "gm.plugins.translucency.name()",
+          "translation": {
+            "path": "plugins.translucency.name",
+            "text": "Translucent window"
+          },
+          "computed": false
+        },
+        {
+          "at": 3609606,
+          "end": 3609656,
+          "expression": "gm.setting.about.optionHwAcceleration()",
+          "translation": {
+            "path": "setting.about.optionHwAcceleration",
+            "text": "Hardware acceleration"
+          },
+          "computed": false
+        },
+        {
+          "at": 3611110,
+          "end": 3611150,
+          "expression": "Zee.labelNoCssSnippetsFound()",
+          "translation": {
+            "path": "setting.appearance.labelNoCssSnippetsFound",
+            "text": "No CSS snippets found."
+          },
+          "computed": false
+        },
+        {
+          "at": 3611290,
+          "end": 3611302,
+          "expression": "e",
+          "translation": null,
+          "computed": true
+        }
+      ]
+    },
+    {
+      "symbol": "C0",
+      "page": "hotkeys",
+      "id": "hotkeys",
+      "icon": "command",
+      "at": 2633060,
+      "end": 2641653,
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "bytes": 8594,
+      "sha256": "e00982eaf95cb8be18c7aba49d0b982e6f2ee2e21d571dd0a3d0488cce12a02d",
+      "file": "reference/hotkeys.js",
+      "names": [
+        {
+          "at": 2634847,
+          "end": 2634875,
+          "expression": "b0.optionSearch()",
+          "translation": {
+            "path": "setting.hotkeys.optionSearch",
+            "text": "Search hotkeys"
+          },
+          "computed": false
+        }
+      ]
+    },
+    {
+      "symbol": "K1",
+      "page": "keychain",
+      "id": "keychain",
+      "icon": "key-round",
+      "at": 2598945,
+      "end": 2600812,
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "bytes": 1868,
+      "sha256": "3ceb3e494e27122e350edcae9d7d2f2c4810049dc961832c24922e2ca8b20a2e",
+      "file": "reference/keychain.js",
+      "names": [
+        {
+          "at": 2600016,
+          "end": 2600102,
+          "expression": "r?gm.setting.thirdPartyPlugin.labelNoResultsFound():G1.keychainEmptyState()",
+          "translation": null,
+          "computed": true
+        },
+        {
+          "at": 2600204,
+          "end": 2600216,
+          "expression": "t",
+          "translation": null,
+          "computed": true
+        }
+      ]
+    },
+    {
+      "symbol": "mte",
+      "page": "core",
+      "id": "plugins",
+      "icon": "toy-brick",
+      "at": 3648987,
+      "end": 3651344,
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "bytes": 2358,
+      "sha256": "2764553f07119d1de3fef4a4096fc6719644bbebad6783ec44d38f4c599369d4",
+      "file": "reference/core.js",
+      "names": [
+        {
+          "at": 3650253,
+          "end": 3650316,
+          "expression": "createFragment((function(e){return Ny(e,u.name,h)}))",
+          "translation": null,
+          "computed": true
+        }
+      ]
+    },
+    {
+      "symbol": "ite",
+      "page": "community",
+      "id": "community-plugins",
+      "icon": "puzzle",
+      "at": 3611579,
+      "end": 3620522,
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "bytes": 8944,
+      "sha256": "77ec52dd2b6297126d031bc9e75729905924331554ad8e6ed36b1c4253dff8fc",
+      "file": "reference/community.js",
+      "names": [
+        {
+          "at": 3611937,
+          "end": 3611974,
+          "expression": "nte.optionRestrictedMode()",
+          "translation": {
+            "path": "setting.thirdPartyPlugin.optionRestrictedMode",
+            "text": "Restricted mode"
+          },
+          "computed": false
+        },
+        {
+          "at": 3612322,
+          "end": 3612367,
+          "expression": "nte.optionBrowseCommunityPlugins()",
+          "translation": {
+            "path": "setting.thirdPartyPlugin.optionBrowseCommunityPlugins",
+            "text": "Community plugins"
+          },
+          "computed": false
+        },
+        {
+          "at": 3612782,
+          "end": 3612818,
+          "expression": "nte.labelCurrentPlugins()",
+          "translation": {
+            "path": "setting.thirdPartyPlugin.labelCurrentPlugins",
+            "text": "Current plugins"
+          },
+          "computed": false
+        },
+        {
+          "at": 3613811,
+          "end": 3613854,
+          "expression": "nte.optionAutomaticUpdateCheck()",
+          "translation": {
+            "path": "setting.thirdPartyPlugin.optionAutomaticUpdateCheck",
+            "text": "Automatically check for plugin updates"
+          },
+          "computed": false
+        },
+        {
+          "at": 3615369,
+          "end": 3615386,
+          "expression": "n.name",
+          "translation": null,
+          "computed": true
+        },
+        {
+          "at": 3615954,
+          "end": 3615986,
+          "expression": "nte.labelCodeReview()",
+          "translation": {
+            "path": "setting.thirdPartyPlugin.labelCodeReview",
+            "text": "Initial code review"
+          },
+          "computed": false
+        },
+        {
+          "at": 3616139,
+          "end": 3616171,
+          "expression": "nte.labelOpenSource()",
+          "translation": {
+            "path": "setting.thirdPartyPlugin.labelOpenSource",
+            "text": "Open source"
+          },
+          "computed": false
+        },
+        {
+          "at": 3616323,
+          "end": 3616354,
+          "expression": "nte.labelPeerAudit()",
+          "translation": {
+            "path": "setting.thirdPartyPlugin.labelPeerAudit",
+            "text": "Peer audit"
+          },
+          "computed": false
+        },
+        {
+          "at": 3616504,
+          "end": 3616541,
+          "expression": "nte.labelReportMechanism()",
+          "translation": {
+            "path": "setting.thirdPartyPlugin.labelReportMechanism",
+            "text": "Report mechanism"
+          },
+          "computed": false
+        }
+      ]
+    },
+    {
+      "symbol": "vte",
+      "page": "settings-modal",
+      "id": null,
+      "icon": null,
+      "at": 3651349,
+      "end": 3657294,
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "bytes": 5946,
+      "sha256": "3337cc3d3565b1843c4aa16bf92e40821f4b48abc5bbb458de5d0ba658f7ebdd",
+      "file": "reference/settings-modal.js",
+      "names": []
+    }
+  ],
+  "english": {
+    "file": "reference/english-object.js",
+    "bytes": 129187,
+    "sha256": "a53b1d1f2915e079fc5e44d306fe9dfc03b58ad982e50d38d0dee76e6ea8580b",
+    "sourceRecord": ".runtime/settings-core-pages-2026-12-30/reference/english.json"
+  },
+  "defaults": {
+    "file": "reference/app-defaults.js",
+    "bytes": 1636,
+    "sha256": "3a33374f91b0f35dfd1e62621e0828b54bf186f43ed9c059ff8aee71e90172d8",
+    "at": 1205299,
+    "end": 1206934
+  },
+  "scope": "Static selected Settings constructors, display/control labels and modal page/section behavior. Component source only; no original full-app bootstrap, latest reference, physical input or universal plugin/platform parity. Supplied 1.12.7 modal has no global preference search; current global metadata search is an explicit Slopsidian extension."
+}

@@ -29,8 +29,8 @@ export interface BuiltinCompletionTrigger {
   linkpath?: string;
   headingParents?: readonly string[];
 }
-export interface LinkCompletionSource { path: string; aliases?: readonly string[] }
-export interface LinkCompletion { kind: "link"; path: string; alias?: string }
+export interface LinkCompletionSource { path: string; aliases?: readonly string[]; excluded?: boolean }
+export interface LinkCompletion { kind: "link"; path: string; alias?: string; downranked?: boolean }
 export interface CreateNoteCompletion { kind: "create-note"; path: string; name: string }
 export interface PropertyCompletion { kind: "property"; name: string }
 export interface PropertyValueCompletion { kind: "property-value"; property: string; value: string }
@@ -207,14 +207,16 @@ export function linkCompletions(query: string, files: Iterable<LinkCompletionSou
   let inspected = 0;
   for (const file of files) {
     if (++inspected > MAX_COMPLETION_CANDIDATES) { break; }
+    if (file.excluded && !query.trim()) { continue; }
     if (!safeLinkText(file.path) || !/\.md$/i.test(file.path)) { continue; }
     const path = file.path.slice(0, -3), basename = path.slice(path.lastIndexOf("/") + 1);
     const direct = Math.max(ranker.score(basename), ranker.score(path));
-    if (direct >= 0) { found.push({ value: { kind: "link", path: file.path }, score: direct }); }
+    const downranked = file.excluded ? { downranked: true as const } : {};
+    if (direct >= 0) { found.push({ value: { kind: "link", path: file.path, ...downranked }, score: direct }); }
     for (const alias of (file.aliases ?? []).slice(0, 32)) {
       if (typeof alias !== "string" || !safeLinkText(alias) || alias === basename) { continue; }
       const rank = ranker.score(alias);
-      if (rank >= 0 && !found.some(item => item.value.path === file.path && item.value.alias === alias)) { found.push({ value: { kind: "link", path: file.path, alias }, score: rank }); }
+      if (rank >= 0 && !found.some(item => item.value.path === file.path && item.value.alias === alias)) { found.push({ value: { kind: "link", path: file.path, alias, ...downranked }, score: rank }); }
     }
     // Retain only a bounded best set rather than materializing every matching file/alias.
     if (found.length > MAX_COMPLETION_RESULTS * 2) { found.sort(compare); found.length = MAX_COMPLETION_RESULTS; }
@@ -222,7 +224,7 @@ export function linkCompletions(query: string, files: Iterable<LinkCompletionSou
   return found.sort(compare).slice(0, MAX_COMPLETION_RESULTS).map(item => item.value);
 }
 function compare(left: { value: LinkCompletion; score: number }, right: { value: LinkCompletion; score: number }): number {
-  return right.score - left.score || left.value.path.localeCompare(right.value.path) || (left.value.alias ?? "").localeCompare(right.value.alias ?? "");
+  return Number(Boolean(left.value.downranked)) - Number(Boolean(right.value.downranked)) || right.score - left.score || left.value.path.localeCompare(right.value.path) || (left.value.alias ?? "").localeCompare(right.value.alias ?? "");
 }
 
 /** Existing addressable metadata only: never invent block IDs or ambiguous heading targets. */

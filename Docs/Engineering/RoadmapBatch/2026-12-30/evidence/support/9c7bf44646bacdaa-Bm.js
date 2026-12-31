@@ -1,0 +1,1 @@
+function Bm(e,t){return y(this,void 0,void 0,(function(){var n;return b(this,(function(i){switch(i.label){case 0:return Fm?(n=e.appId+"-config",t?[3,2]:[4,Fm.remove({key:n})]):[3,4];case 1:return i.sent(),[3,4];case 2:return[4,Fm.set({key:n,value:t})];case 3:i.sent(),i.label=4;case 4:return[2]}}))}))}

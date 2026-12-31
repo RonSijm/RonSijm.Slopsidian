@@ -37,7 +37,7 @@ test('List shares table filter, formula, typed group, multi-sort, limit and summ
   const text = 'filters: file.ext == "md"\nformulas:\n  doubled: amount * 2\nproperties:\n  formula.doubled:\n    displayName: Twice\n' + source('    filters: status != "archived"\n    sort: [{property: note.amount, direction: DESC}]\n    groupBy: {property: note.status, direction: ASC}\n    limit: 120\n    summaries: {note.amount: Sum}\n').replace('note.amount]', 'note.amount, formula.doubled]');
   const files = Array.from({length: 135}, (_, index) => file(`Row ${index}.md`, {status: index < 100 ? 'open' : 'done', amount: index})); files.push(file('Skip.png'), file('Archive.md', {status: 'archived'}));
   const result = query(files, text); assert.deepEqual({...result, rows: result.rows.map(({listNumber, ...row}) => row)}, query(files, text.replace('type: list', 'type: table'))); const next = query(files, text, {page: 1}); assert.equal(next.rows.length, 20); assert.equal(next.total, 120); assert.equal(next.matched, 135); assert.equal(next.columns[3].label, 'Twice');
-  assert.equal(query(files, text, {search: 'Row 134.md'}).rows[0].path, 'Row 134.md');
+  assert.equal(query(files, text, {search: 'Row 134'}).rows[0].path, 'Row 134.md');
 });
 test('List preserves unsupported presentation settings, aliases, precise numbers, comments and BOM/CRLF during actual sort and summary edits', () => {
   const text = '\ufeff# list source λ\r\nfuture: &opaque {number: 9007199254740993, decimal: 0.123456789012345678901}\r\ncopy: *opaque\r\n' + source('    nativePresentation: {keep: true}\n    futureSetting: nested\n').replaceAll('\n', '\r\n');
@@ -99,7 +99,7 @@ test('an empty List explains the absence of matching files and offers no fabrica
 });
 test('List omits missing values and cell errors while keeping visible query diagnostics and real links', t => {
   dom(t); const text = 'formulas:\n  broken: amount / 0\n' + source().replace('note.amount]', 'note.amount, formula.broken]'); const f = fixture(text); render(f, [file('A.md', {amount: 2})]);
-  assert.equal(find(f, 'basesCell', 'note.status'), undefined); assert.equal(find(f, 'basesCell', 'formula.broken'), undefined); assert.equal(f.current.issues.hidden, false); assert.equal(find(f, 'basesLink', 'A.md').textContent, 'A.md');
+  assert.equal(find(f, 'basesCell', 'note.status'), undefined); assert.equal(find(f, 'basesCell', 'formula.broken'), undefined); assert.equal(f.current.issues.hidden, false); assert.equal(find(f, 'basesLink', 'A.md').textContent, 'A');
 });
 test('current List links navigate with the actual base as source, including read-only views', async t => {
   dom(t); const f = fixture(source(), true); render(f, [file('A.md')]); find(f, 'basesLink', 'A.md').click(); await Promise.resolve(); assert.deepEqual(f.calls.opened, [['A.md', 'Catalog.base', true]]);
@@ -123,9 +123,9 @@ test('List group folding hides only member items and retains whole-group and all
   assert.equal(matching(f, 'basesRow').filter(node => node.hidden).length, 2); const summaries = matching(f, 'basesSummaryValue'); assert.ok(summaries.some(node => node.textContent === '5')); assert.ok(summaries.some(node => node.textContent === '12')); assert.ok(summaries.every(node => !node.hidden && !node.parent.hidden));
   assert.match(button.attributes['aria-controls'], /bases-list-group-row/); assert.equal(f.current.text, f.text); assert.equal(f.calls.save, 0);
 });
-test('List folding survives page changes and the canonical typed identity distinguishes display collisions', t => {
+test('List folding survives page changes and follows the canonical native loose group', t => {
   dom(t); const f = fixture(grouped), files = Array.from({length: 130}, (_, index) => file(`Row ${index}.md`, {status: 'open', amount: 2})); render(f, files); find(f, 'basesGroupFold').click(); render(f, files, {page: 1}); assert.equal(matching(f, 'basesRow').length, 30); assert.ok(matching(f, 'basesRow').every(node => node.hidden));
-  const g = fixture(grouped); render(g, [file('A.md', {status: 1}), file('B.md', {status: '1'})]); const folds = matching(g, 'basesGroupFold'); assert.equal(folds.length, 2); folds[0].click(); assert.equal(folds[0].attributes['aria-expanded'], 'false'); assert.equal(folds[1].attributes['aria-expanded'], 'true');
+  const g = fixture(grouped); render(g, [file('A.md', {status: 1}), file('B.md', {status: '1'})]); const folds = matching(g, 'basesGroupFold'); assert.equal(folds.length, 1); folds[0].click(); assert.equal(folds[0].attributes['aria-expanded'], 'false'); assert.ok(matching(g,'basesRow').every(row=>row.hidden));
 });
 test('List and table named views plus separate panes retain independent local fold scopes', t => {
   dom(t); const text = grouped + source('    groupBy: {property: note.status}\n', 'table', 'Table').replace('views:\n', ''); const f = fixture(text), other = fixture(text), files = [file('A.md', {status: 'open'})]; render(f, files); find(f, 'basesGroupFold').click(); render(other, files); assert.equal(find(other, 'basesGroupFold').attributes['aria-expanded'], 'true');

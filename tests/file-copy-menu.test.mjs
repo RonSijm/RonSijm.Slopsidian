@@ -68,7 +68,7 @@ function tabFixture(options = {}) {
   const f = fixture(options), module = f.module, hooks = [], calls = [];
   Object.setPrototypeOf(f.view, module.FileView.prototype); Object.assign(f.view, { app: f.app, leaf: f.leaf, editor: { text: "exact original source", doc: {}, selection: {}, undo: 2, redo: 1 } });
   Object.assign(f.workspace, { app: f.app, rootSplit: f.tree, canMoveLeaf: () => true, tabDestination: () => null, rootDestination: () => null, canDockLeaf: () => false,
-    closeLeaf: leaf => calls.push(["close", leaf]), getGroup: () => null });
+    closeLeaf: leaf => calls.push(["close", leaf]), getGroup: () => null, popoutSupport: () => ({ ok: false, reason: "Copy-path fixture has no popup host" }) });
   f.leaf.tabHeaderEl = doc.createElement("div"); doc.body.append(f.leaf.tabHeaderEl);
   f.leaf.pinned = false; f.leaf.togglePinned = () => { f.leaf.pinned = !f.leaf.pinned; calls.push(["pin", f.leaf]); };
   let visible = false;

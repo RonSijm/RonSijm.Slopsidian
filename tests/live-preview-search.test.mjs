@@ -6,6 +6,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import { EditorState } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
+import { markdownLanguage } from "@codemirror/lang-markdown";
+import { syntaxTree } from "@codemirror/language";
 import { history, undoDepth, redoDepth } from "@codemirror/commands";
 import { closeSearchPanel as closeNativeSearchPanel, openSearchPanel, SearchQuery, setSearchQuery } from "@codemirror/search";
 import { errorLogStub } from "./error-log-stub.mjs";
@@ -15,15 +17,15 @@ let directory, api;
 before(async () => {
   await mkdir(join(root, ".runtime"), { recursive: true }); directory = await mkdtemp(join(root, ".runtime", "live-preview-search-tests-"));
   const outfile = join(directory, "feature.mjs");
-  await build({ stdin: { contents: 'export { livePreview } from "./client/live-preview"; export { editorSearch, findNext, findAllEditorMatches, closeSearchPanel, editorSearchActiveMatch, editorSearchHighlightedRanges } from "./client/editor-search";', resolveDir: root, loader: "ts" },
+  await build({ stdin: { contents: 'export { livePreview } from "./client/live-preview"; export { markdownSupport } from "./client/editor-language"; export { editorSearch, findNext, findAllEditorMatches, closeSearchPanel, editorSearchActiveMatch, editorSearchHighlightedRanges } from "./client/editor-search";', resolveDir: root, loader: "ts" },
     outfile, bundle: true, platform: "node", format: "esm", packages: "external", logLevel: "silent", plugins: [errorLogStub] });
   api = await import(pathToFileURL(outfile).href);
 });
 after(async () => { if (directory) { assert.match(relative(root, directory).replaceAll("\\", "/"), /^\.runtime\/live-preview-search-tests-[^/]+$/); await rm(directory, { recursive: true }); } });
 
-function fixture(source, { properties = false } = {}) {
-  const context = { leaf: { app: { core: { isEnabled: id => properties && id === "properties" } } }, path: "Fixture.md", root: "fixture", isCurrent: () => false, isFocused: () => false };
-  let state = EditorState.create({ doc: source, selection: { anchor: source.length }, extensions: [history(), api.editorSearch(), api.livePreview(context)] });
+function fixture(source, { properties = false, language = false } = {}) {
+  const context = { leaf: { app: { configuration: { get: () => undefined }, core: { isEnabled: id => properties && id === "properties" } } }, path: "Fixture.md", root: "fixture", isCurrent: () => false, isFocused: () => false };
+  let state = EditorState.create({ doc: source, selection: { anchor: source.length }, extensions: [EditorState.lineSeparator.of("\n"), history(), api.editorSearch(), language ? api.markdownSupport : [], api.livePreview(context)] });
   const doc = state.doc, selection = state.selection, undo = undoDepth(state), redo = redoDepth(state);
   const view = { get state() { return state; }, dom: { ownerDocument: { activeElement: null }, querySelector() { return null; } }, root: { activeElement: null }, plugin() { return null; }, focus() {},
     dispatch(spec) { state = spec.startState ? spec.state : state.update(spec).state; } };
@@ -42,6 +44,58 @@ function fixture(source, { properties = false } = {}) {
     unchanged() { assert.equal(state.doc, doc); assert.equal(state.selection, selection); assert.equal(undoDepth(state), undo); assert.equal(redoDepth(state), redo); assert.equal(state.doc.toString(), source); },
   };
 }
+
+test("list-contained callouts replace one whole parser container while preserving exact source and selection", () => {
+  for (const ending of ["\n", "\r\n"]) for (const lines of [
+    ["- > [!note]+ List λ", "  > Body 😀", "- Sibling"],
+    ["12. Parent", "", "    > [!tip]- Nested", "    > Body", "13. Sibling"],
+    ["- [ ] Parent task", "  > [!warning]+ Task child", "  > Body"],
+    ["> - > [!note]+ In quoted list", ">   > Body", "> - Sibling"],
+  ]) {
+    const owner = lines.join(ending), source = owner + ending + ending + "Outside", f = fixture(source);
+    const projected = f.rows().filter(row => row.spec.widget?.constructor.name.endsWith("CalloutWidget"));
+    assert.equal(projected.length, 1, JSON.stringify({ owner, widgets: f.rows().filter(row => row.spec.widget).map(row => ({ from: row.from, to: row.to, name: row.spec.widget.constructor.name })) }));
+    const last = lines.findIndex(line => /Sibling/.test(line));
+    assert.equal(projected[0].from, 0); assert.equal(projected[0].to, f.state.doc.line(last < 0 ? lines.length : last).to);
+    assert.equal(projected[0].spec.block, true); f.unchanged();
+    f.view.dispatch({ selection: { anchor: source.indexOf("Body") } });
+    assert.equal(f.rows().filter(row => row.spec.widget?.constructor.name.endsWith("CalloutWidget")).length, 0, "source selection exposes its whole owned container");
+    assert.equal(f.state.doc.toString(), source); assert.equal(undoDepth(f.state), 0);
+  }
+});
+
+test("mixed ordinary and task siblings keep independent source editing while other callouts stay rendered", () => {
+  const source = ["- Ordinary sibling", "- > [!note]+ First", "  > First body", "- [ ] Task sibling", "- > [!tip]- Second", "  > Second body", "", "Outside"].join("\r\n"), f = fixture(source);
+  const projected = () => f.rows().filter(row => row.spec.widget?.constructor.name.endsWith("CalloutWidget"));
+  assert.deepEqual(projected().map(row => [row.from, row.to]), [[f.state.doc.line(2).from, f.state.doc.line(3).to], [f.state.doc.line(5).from, f.state.doc.line(6).to]]);
+  for (const needle of ["Ordinary", "[ ]", "Task sibling"]) {
+    const anchor = source.indexOf(needle) + 1; f.view.dispatch({ selection: { anchor } });
+    assert.equal(projected().length, 2, needle + " can be edited without removing sibling callouts");
+    assert.equal(projected().some(row => row.from <= anchor && row.to >= anchor), false);
+  }
+  f.view.dispatch({ selection: { anchor: source.indexOf("First body") } });
+  assert.equal(projected().length, 1); assert.equal(projected()[0].from, f.state.doc.line(5).from);
+  assert.equal(f.state.doc.toString(), source); assert.equal(undoDepth(f.state), 0); assert.equal(redoDepth(f.state), 0);
+});
+
+test("large offviewport callouts reuse existing metadata parse without forcing the editor parser on updates", () => {
+  const source = "ordinary paragraph\n\n".repeat(16_000) + "- > [!tip]+ Far callout\n  > Body\n\nOutside", f = fixture(source, { language: true });
+  const metadataParser = markdownLanguage.parser, editorParser = api.markdownSupport.language.parser;
+  const originalMetadata = metadataParser.parse, originalEditor = editorParser.parse, callers = []; let metadataCalls = 0, editorCalls = 0;
+  metadataParser.parse = function (...args) { metadataCalls++; callers.push(new Error().stack?.includes("collectMarkdown") ? "metadata" : new Error().stack?.includes("tableSources") ? "existing-table-owner" : "unexpected"); return originalMetadata.apply(this, args); };
+  editorParser.parse = () => { editorCalls++; throw Error("LP projection must not force a full editor parse"); };
+  try {
+    const readyBefore = syntaxTree(f.state).length;
+    f.view.dispatch({ changes: { from: 0, insert: "unrelated " } });
+    assert.equal(metadataCalls, 2, "the existing metadata and table-owner collectors parse the changed document");
+    assert.deepEqual(callers, ["metadata", "existing-table-owner"], "callout projection adds no parser caller");
+    assert.equal(editorCalls, 0); assert.ok(readyBefore < source.length, "the offviewport owner is beyond the editor's current partial tree");
+    assert.equal(f.rows().filter(row => row.spec.widget?.constructor.name.endsWith("CalloutWidget")).length, 1);
+    f.view.dispatch({ selection: { anchor: 5 } });
+    assert.equal(metadataCalls, 2); assert.equal(editorCalls, 0, "selection updates add no grammar parse");
+    assert.equal(f.state.doc.toString(), "unrelated " + source);
+  } finally { metadataParser.parse = originalMetadata; editorParser.parse = originalEditor; }
+});
 
 test("independent Find reveals hidden strong/emphasis markers and Markdown link URI without moving source selection or history", () => {
   for (const [source, query] of [

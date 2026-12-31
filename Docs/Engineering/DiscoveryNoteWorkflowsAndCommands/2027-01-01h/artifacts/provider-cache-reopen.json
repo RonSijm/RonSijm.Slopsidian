@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-cached-reopen-context",
+  "sourceFingerprint": "2abde61dd4df3eec50dd3df770831f5d5fdda80dfe1083d70656f1347f26e8e8",
+  "paths": {
+    "context": {
+      "before": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-context.mjs",
+        "bytes": 12719,
+        "sha256": "f4af33603b073c7705d2520328cf3d7a825ac7441a97e9c2a50009f903fa9df1"
+      },
+      "after": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-context-v2.mjs",
+        "bytes": 14283,
+        "sha256": "cd70b5a14aa722de5d806306e1695e939b8e5a1a0cf0948595134eb598da5e4d"
+      },
+      "edit": {
+        "before": "else{await page.wait('app.vault.rootPath==='+q(cached.mount.id)+'&&app.vault.readOnly&&!document.querySelector(\"#vault-dialog\")?.open','real cached readonly restored')}",
+        "after": "else{\n   await page.wait('!!globalThis.app?.githubVaults&&!app.changingVault','cache provider ready');\n   const snapshot=\"(async()=>{const a=app,s=a.githubVaults.state();return{rendererAt:performance.now(),url:location.href,root:a.vault.rootPath,readOnly:a.vault.readOnly,sourceFingerprint:document.querySelector('#core-settings-stash')?.dataset.coreVerificationSource??null,state:s,index:await a.githubVaults.index.status(),readiness:{startup:a.workspace.isReadyForStartup,layout:a.workspace.layoutReady,changingVault:a.changingVault,coreBusy:a.core.busy,metadataPending:!!a.metadataCache.pending,metadataError:a.metadataCache.error?String(a.metadataCache.error):null,chooserOpen:document.querySelector('#vault-dialog')?.open??false}}})()\",reopen=currentRow.cachedReopen={status:'requested',route:'Existing exact recent-ID cache-only open, once; no reseed',request:{url:cached.mount.id,cached:true},before:await page.evaluate(snapshot)};await persist();\n   try{await page.evaluate('app.githubVaults.open('+q(reopen.request)+')');reopen.openReturned=true;reopen.after=await page.evaluate(snapshot);await persist();assert.equal(reopen.after.state?.cached,true);assert.equal(reopen.after.state.commit,cached.mount.commit);assert.equal(reopen.after.state.counters.api,0);assert.equal(reopen.after.state.counters.raw,0);await page.wait('app.vault.rootPath==='+q(cached.mount.id)+'&&app.vault.readOnly&&!document.querySelector(\"#vault-dialog\")?.open','real cached readonly restored');reopen.status='reopened';await persist();}\n   catch(error){reopen.status='failed';reopen.error=error.stack;try{reopen.failure=await page.evaluate(snapshot)}catch(snapshotError){reopen.snapshotError=String(snapshotError)}await persist();throw error;}\n  }"
+      },
+      "exactReverse": true
+    }
+  },
+  "validation": {
+    "nodeCheck": {
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "newRendererSnapshotParsed": true,
+    "exactlyOneExplicitExistingCacheOpen": true,
+    "nativeAndOpfsBranchBytesUnchanged": true,
+    "firstSessionCacheSeedBehaviorUnchanged": true,
+    "originalCachedRootWaitUnchanged": true,
+    "originalCommonReadyAndErrorHandlingUnchanged": true,
+    "originalDeadlinesUnchanged": true,
+    "appActors": 0
+  },
+  "diagnosis": {
+    "historicalFailedReport": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-batch-h-9\\report.json",
+      "bytes": 402360,
+      "sha256": "173735b6b9e9b31bfa70c013d150da38f0cdd9822ceefdf58e86e3671e3697f2"
+    },
+    "cachedMount": {
+      "id": "github-vault:%5B%22slopsidian-fixtures%2Fh-batch-1798821242625%22%2C%22main%22%2C%22%22%5D",
+      "repository": "slopsidian-fixtures/h-batch-1798821242625",
+      "ref": "main",
+      "folder": "",
+      "commit": "cccccccccccccccccccccccccccccccccccccccc"
+    },
+    "firstSession": {
+      "status": "passed",
+      "normalExitMs": 415.3917000000001,
+      "forced": false,
+      "deadlineMs": 10000
+    },
+    "secondSession": {
+      "status": "failed",
+      "error": "Error: Timed out waiting for real cached readonly restored\n    at Object.wait (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tools/performance/cdp.mjs:28:179)\n    at async start (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/ui-context.mjs:26:237)\n    at async Object.restart (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/ui-context.mjs:36:356)\n    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/run-ui-batch.mjs:50:3",
+      "scope": "Original harness only waited for plain-startup auto-selection and did not invoke the supported reopen. No persisted-cache-loss or product auto-restore defect is established."
+    },
+    "sourceAnchors": [
+      {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\src\\RonSijm.Slopsidian\\Components\\Pages\\Home.razor.cs",
+        "bytes": 15950,
+        "sha256": "a2446afdfc79af5555f8b6767b481962f755d27b445b6109cbc37bb4c7ef741c",
+        "lines": [
+          39,
+          53,
+          54,
+          66,
+          120,
+          157,
+          160,
+          181,
+          190,
+          304
+        ],
+        "claim": "Plain browser startup shows chooser; explicit route/chooser/API opens cached GitHub; rememberNativeVault is native writable only."
+      },
+      {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\src\\RonSijm.Slopsidian\\Components\\Pages\\Home.razor",
+        "bytes": 16543,
+        "sha256": "5e55bb78b7cb9b9cd4f4b2ef0d99f9499a3dc0699a10212f0ca106af81b9796c",
+        "lines": [
+          1,
+          2,
+          160,
+          162
+        ],
+        "claim": "Root route differs from remote route; chooser exposes exact recent cached-ID action."
+      },
+      {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\client\\editor-host.ts",
+        "bytes": 23562,
+        "sha256": "3289edefc1c14193beb3894856e21183370931c3c6d644f4c24014b2b90980ec",
+        "lines": [
+          73,
+          78,
+          79,
+          80,
+          81,
+          84,
+          173
+        ],
+        "claim": "Existing mount ID resolves through reader.recent, forces cache-only repository/ref/folder, and public open uses actual managed mount callback."
+      },
+      {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\client\\browser-vault.ts",
+        "bytes": 170304,
+        "sha256": "023295bf0ebe9a292e9a5da8a9cbe8e198b0398dfb2f6821cd7e815cdac032ec",
+        "lines": [
+          320,
+          332
+        ],
+        "claim": "Browser host starts unselected and lists saved handles, rather than automatically mounting GitHub recents."
+      },
+      {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\plugins\\github-vault\\provider.ts",
+        "bytes": 25159,
+        "sha256": "80c502e18d73b62dc7cd7e86a26b1a3df1615f7acaaf1b457d3c1ef494a874fd",
+        "lines": [
+          118,
+          119,
+          124,
+          125,
+          128
+        ],
+        "claim": "Recent/cached mount uses existing IndexedDB record; missing snapshot fails, with no discover/network fallback."
+      },
+      {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\client\\github-vault.ts",
+        "bytes": 37354,
+        "sha256": "99b79a71e8edcd44ee8889e6c1c021ad871bf408e0e3bfbac081013496013a1b",
+        "lines": [
+          60,
+          64,
+          78,
+          126,
+          129
+        ],
+        "claim": "Reopen reads existing cached mount/configuration and starts a fresh lazy in-memory session. Index status exposes persisted hash progress; no in-memory complete claim or extra preparation is added."
+      }
+    ]
+  },
+  "scope": "Only cached restart branch changes. Wait same host readiness, record actual before/after root/readOnly/API/raw/index/readiness (public state may be null before selection), invoke actual exact recent-ID cache-only open once, retain original cached-root wait and common ready/strict10s normal checks. No seeding, cache/blob/mount/preference overwrite, manual flags, input/replay, timeout extension, Source/build/fullsuite/nativeOPFS rerun. Actual open may legitimately create a new local configuration-owner epoch; existing cache blobs/preferences/hash-progress records must remain validated by final current-provider evidence. No prepared in-memory-index claim after reopening; runtime remains pending. Runner import/executed-copy bridge is separately Root-owned. Current batch then pause."
+}

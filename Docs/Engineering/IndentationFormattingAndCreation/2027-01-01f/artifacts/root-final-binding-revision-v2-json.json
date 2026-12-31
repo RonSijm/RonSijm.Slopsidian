@@ -1,0 +1,37 @@
+{
+  "status": "revised-evidence-bindings-only-before-final-acceptance",
+  "failedRootProof": {
+    "path": "final-verification-1.json",
+    "sha256": "29fe49fb4225f60ffb2650442b481c9b2a7e7fd1c2b59bec61f3b367863f24f0",
+    "status": "rejected",
+    "reason": "Excluded failed F1 screenshot descriptor lacked review metadata; all44 current Base images had complete metadata."
+  },
+  "originalInput": {
+    "path": "final-verification-input.json",
+    "sha256": "d455e4a8a41550dd4a8a4f579ae36501cbf47d948f027c6994e5530dae9aa712"
+  },
+  "newInput": {
+    "path": "final-verification-input-v2.json",
+    "sha256": "7184e8f0827ca6c0b320edb8c0899ae79b57a83642e9d7b885181da2638d980c"
+  },
+  "newBaseFragment": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-current-f-fragment-v2.json",
+  "builder": {
+    "originalSha256": "3c561bd6e4aac2b24f013e4e8de3fb1d2e8102259e4cb942ebf422c88223d4dc",
+    "currentSha256": "ae76dc47eff426a31c326010c81ebcf0b1445bb89d88f8cbf61b594ba2563873",
+    "edits": [
+      {
+        "before": "const input=await json(join(dir,'final-verification-input.json'))",
+        "after": "const input=await json(join(dir,'final-verification-input-v2.json'))"
+      },
+      {
+        "before": "proofPath=join(dir,'final-verification-1.json')",
+        "after": "proofPath=join(dir,'final-verification-2.json')"
+      },
+      {
+        "before": "'verify-parent-dependencies.mjs','prepare-closeout.mjs','accept-and-seal.mjs'",
+        "after": "'verify-parent-dependencies.mjs','prepare-closeout.mjs','prepare-closeout-v2.mjs','revise-final-bindings-v2.mjs','revise-final-bindings-v3.mjs','prepare-binding-repair-v3.mjs','final-binding-revision-v2.json','final-verification-input-v2.json','final-verification-1.json','accept-and-seal.mjs'"
+      }
+    ]
+  },
+  "scope": "No report, image, session, source, helper, quality gate, acceptance assertion, deadline, current image metadata/count or CAS guard changed. Immutable first rejected proof/input/builder remain; current proof2 and corrected canonical classification are used for acceptance, with old files retained as failed history."
+}

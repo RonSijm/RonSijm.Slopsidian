@@ -1,0 +1,97 @@
+✖ a completed canonical Markdown tree is reused without starting another parser or touching owner state (212.4792ms)
+✖ a deadline-pending classification recovers on the same immutable Text after actual canonical parser progress (4.5821ms)
+✖ pending stream fallback does no per-row retry and resumes bounded work on a later state without source edits (1.6362ms)
+✖ alternating a ready canonical view cannot restart a pending stream parser for each row of the same Text (2ms)
+✔ a stream view never borrows a canonical view's plugin fold services or owner state (3.5368ms)
+✔ the 1MiB boundary remains conservative and does not start fallback parser work (0.8754ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 372.7831
+
+✖ failing tests:
+
+test at tests\editor-folding-readiness.test.mjs:44:1
+✖ a completed canonical Markdown tree is reused without starting another parser or touching owner state (212.4792ms)
+  AssertionError [ERR_ASSERTION]: A ready canonical tree must not trigger an independent parse
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/editor-folding-readiness.test.mjs:54:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\editor-folding-readiness.test.mjs:59:1
+✖ a deadline-pending classification recovers on the same immutable Text after actual canonical parser progress (4.5821ms)
+  AssertionError [ERR_ASSERTION]: Completed real parser context is reusable before its next state transaction
+  + actual - expected
+  
+  + 'unknown'
+  - 'heading'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/editor-folding-readiness.test.mjs:68:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'unknown',
+    expected: 'heading',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\editor-folding-readiness.test.mjs:78:1
+✖ pending stream fallback does no per-row retry and resumes bounded work on a later state without source edits (1.6362ms)
+  AssertionError [ERR_ASSERTION]: A later update must resume the pending independent parser
+      at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/editor-folding-readiness.test.mjs:87:74
+      at expiryPort (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/editor-folding-readiness.test.mjs:30:16)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/editor-folding-readiness.test.mjs:81:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\editor-folding-readiness.test.mjs:97:1
+✖ alternating a ready canonical view cannot restart a pending stream parser for each row of the same Text (2ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'unknown'
+  - 'heading'
+  
+      at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/editor-folding-readiness.test.mjs:104:14
+      at expiryPort (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/editor-folding-readiness.test.mjs:30:16)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/editor-folding-readiness.test.mjs:101:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'unknown',
+    expected: 'heading',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

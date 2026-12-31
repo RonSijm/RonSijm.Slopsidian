@@ -1,0 +1,683 @@
+{
+  "schemaVersion": 1,
+  "status": "stable-c3-native-failure-and-noncausal-repeat",
+  "sourceFingerprint": "91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583",
+  "sourceInputs": 1389,
+  "diagnostic": {
+    "status": "unresolved",
+    "failure": "apps-3 native/restart exceeded the strict10-second normal-exit gate after window closure and backend shutdown logging; forced abort is failed/excluded.",
+    "repeat": "native-exit-diagnostic-2 passed actual raw cases/current+restart and strict normal close394.3464/238.7968ms. Observer attach adds timing before close; success does not establish cause or fix.",
+    "processLimit": "Retained Process kernel handles plus valid StartTimeUtc bind identities. Three GPU/renderer raw ExitTime values were1601 sentinel values and are unavailable exact timestamps; observation intervals remain. No claim these identify which actor lingered in apps-3.",
+    "remaining": "Investigate bounded serial renderer-close/backend-drain/app-quit deadline composition and capture a failing stage/exit-event discriminator; do not extend10s, treat a force as normal, or infer a BOM regression."
+  },
+  "files": [
+    {
+      "id": "adapters-native-diag2-report",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\report.json",
+      "role": "adapters",
+      "kind": "json",
+      "bytes": 34501,
+      "sha256": "8d14623fe387bedca519bd734399350ee70c922096c565b85ba1ab721c798494"
+    },
+    {
+      "id": "adapters-native-diag2-driver",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\executed-adapter-runtime-validation.mjs",
+      "role": "adapters",
+      "kind": "script",
+      "bytes": 29510,
+      "sha256": "a009fdc83ad0691e098d0644575e0ee3bc6f10e131c79a0139f8eb0d03b600f3"
+    },
+    {
+      "id": "adapters-native-diag2-current-session-json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\current\\session\\session.json",
+      "role": "adapters",
+      "kind": "json",
+      "bytes": 1870,
+      "sha256": "057d4af71c91d4355c4f1f15f026144c11020165476353447d40cb8155bb54f0"
+    },
+    {
+      "id": "adapters-native-diag2-current-host-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\current\\session\\host.log",
+      "role": "adapters",
+      "kind": "log",
+      "bytes": 2039,
+      "sha256": "fde202b677edcf6e4326941871c0604ef1ad803c41082b2378e85ad3c74b74b3"
+    },
+    {
+      "id": "adapters-native-diag2-current-host-live-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\current\\session\\host-live.log",
+      "role": "adapters",
+      "kind": "log",
+      "bytes": 2039,
+      "sha256": "fde202b677edcf6e4326941871c0604ef1ad803c41082b2378e85ad3c74b74b3"
+    },
+    {
+      "id": "adapters-native-diag2-current-error-audit",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\current\\session\\native-performance-errors.jsonl",
+      "role": "adapters",
+      "kind": "jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "adapters-native-diag2-current-original-error-0",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\owned-data\\smoke-profile-budget\\logs\\errors-2026-12-30.jsonl",
+      "role": "adapters",
+      "kind": "jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "adapters-native-diag2-current-process-observer-spec.json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\current\\process-observer-spec.json",
+      "role": "adapters",
+      "kind": "json",
+      "bytes": 546,
+      "sha256": "c7e2cc11ddfc72b20b64a401c897a32a16aa5f8fc32c668fb58fe09b94d89c75"
+    },
+    {
+      "id": "adapters-native-diag2-current-process-observer-ready.json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\current\\process-observer-ready.json",
+      "role": "adapters",
+      "kind": "json",
+      "bytes": 555,
+      "sha256": "0fd7546e64468ce531c1b276b9560083e5f77da7de5f3dd96abc5af459df790b"
+    },
+    {
+      "id": "adapters-native-diag2-current-process-observer-summary.json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\current\\process-observer-summary.json",
+      "role": "adapters",
+      "kind": "json",
+      "bytes": 581,
+      "sha256": "3ebd59dc995f3435461385edb7b3fbe84b68bca2d7a217e5032d15602cee527f"
+    },
+    {
+      "id": "adapters-native-diag2-current-process-timeline.jsonl",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\current\\process-timeline.jsonl",
+      "role": "adapters",
+      "kind": "jsonl",
+      "bytes": 5181,
+      "sha256": "9544f86b7df5ac34c5830a978f6bdf7b7107870841506475825be8202afae6d5"
+    },
+    {
+      "id": "adapters-native-diag2-current-native-shutdown-timeline.json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\current\\native-shutdown-timeline.json",
+      "role": "adapters",
+      "kind": "json",
+      "bytes": 4310,
+      "sha256": "976df910581b580564bef1a3686d5363769dc9800b57a062fcfdbd1b8b1221db"
+    },
+    {
+      "id": "adapters-native-diag2-current-process-observer.log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\current\\process-observer.log",
+      "role": "adapters",
+      "kind": "script",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "adapters-native-diag2-current-executed-native-exit-trace.mjs",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\current\\executed-native-exit-trace.mjs",
+      "role": "adapters",
+      "kind": "script",
+      "bytes": 5709,
+      "sha256": "593f5820f5d173251e559ec47987eeddac3c9a28a22779f5fd356d61287e57d7"
+    },
+    {
+      "id": "adapters-native-diag2-current-executed-nativeexitobserver.cs",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\current\\executed-NativeExitObserver.cs",
+      "role": "adapters",
+      "kind": "script",
+      "bytes": 4079,
+      "sha256": "43cfbfd0fba335587ceee797a5af626ae53d1c157c7563dcd4169f75337a6298"
+    },
+    {
+      "id": "adapters-native-diag2-current-executed-nativeexitobserver.csproj",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\current\\executed-NativeExitObserver.csproj",
+      "role": "adapters",
+      "kind": "script",
+      "bytes": 238,
+      "sha256": "cdd6f0b4e4b9c72196431282fc7f42508e52e0f6a10b88a948a157bbdabd220b"
+    },
+    {
+      "id": "adapters-native-diag2-restart-session-json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\restart\\session\\session.json",
+      "role": "adapters",
+      "kind": "json",
+      "bytes": 1869,
+      "sha256": "de6c33b96d356c78ca141ff0ba6fbf219e4d6aa979fb3a093b92b093a633907c"
+    },
+    {
+      "id": "adapters-native-diag2-restart-host-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\restart\\session\\host.log",
+      "role": "adapters",
+      "kind": "log",
+      "bytes": 2035,
+      "sha256": "49086c7496ae7901593d3d7be3df4e28d9b61190fc8273c626bdbe5ae8ae9d1d"
+    },
+    {
+      "id": "adapters-native-diag2-restart-host-live-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\restart\\session\\host-live.log",
+      "role": "adapters",
+      "kind": "log",
+      "bytes": 2035,
+      "sha256": "49086c7496ae7901593d3d7be3df4e28d9b61190fc8273c626bdbe5ae8ae9d1d"
+    },
+    {
+      "id": "adapters-native-diag2-restart-error-audit",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\restart\\session\\native-performance-errors.jsonl",
+      "role": "adapters",
+      "kind": "jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "adapters-native-diag2-restart-original-error-0",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\owned-data\\smoke-profile-budget\\logs\\errors-2026-12-30.jsonl",
+      "role": "adapters",
+      "kind": "jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "adapters-native-diag2-restart-process-observer-spec.json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\restart\\process-observer-spec.json",
+      "role": "adapters",
+      "kind": "json",
+      "bytes": 544,
+      "sha256": "257968650cd9b061710adedc49968ed435d569bd68b7c5e75727b132a38d5d40"
+    },
+    {
+      "id": "adapters-native-diag2-restart-process-observer-ready.json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\restart\\process-observer-ready.json",
+      "role": "adapters",
+      "kind": "json",
+      "bytes": 553,
+      "sha256": "ff23594b96a2798e1040393975d5bdc47c15af5bb4f116442629e2f3be29333a"
+    },
+    {
+      "id": "adapters-native-diag2-restart-process-observer-summary.json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\restart\\process-observer-summary.json",
+      "role": "adapters",
+      "kind": "json",
+      "bytes": 579,
+      "sha256": "cc21c29550393e005bae6bc2613728016db4815245bcdc4c2ae98c7045af6b3e"
+    },
+    {
+      "id": "adapters-native-diag2-restart-process-timeline.jsonl",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\restart\\process-timeline.jsonl",
+      "role": "adapters",
+      "kind": "jsonl",
+      "bytes": 4326,
+      "sha256": "a53ad49da1bcdb30a1df3fc5f001f240470cc0fbd57ee314f014a3c0736494b4"
+    },
+    {
+      "id": "adapters-native-diag2-restart-native-shutdown-timeline.json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\restart\\native-shutdown-timeline.json",
+      "role": "adapters",
+      "kind": "json",
+      "bytes": 4306,
+      "sha256": "eb369a1e29397ba6a74a531d7c900f89a554c3703799c7a3f46f2be488d99587"
+    },
+    {
+      "id": "adapters-native-diag2-restart-process-observer.log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\restart\\process-observer.log",
+      "role": "adapters",
+      "kind": "script",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "adapters-native-diag2-restart-executed-native-exit-trace.mjs",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\restart\\executed-native-exit-trace.mjs",
+      "role": "adapters",
+      "kind": "script",
+      "bytes": 5709,
+      "sha256": "593f5820f5d173251e559ec47987eeddac3c9a28a22779f5fd356d61287e57d7"
+    },
+    {
+      "id": "adapters-native-diag2-restart-executed-nativeexitobserver.cs",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\restart\\executed-NativeExitObserver.cs",
+      "role": "adapters",
+      "kind": "script",
+      "bytes": 4079,
+      "sha256": "43cfbfd0fba335587ceee797a5af626ae53d1c157c7563dcd4169f75337a6298"
+    },
+    {
+      "id": "adapters-native-diag2-restart-executed-nativeexitobserver.csproj",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\restart\\executed-NativeExitObserver.csproj",
+      "role": "adapters",
+      "kind": "script",
+      "bytes": 238,
+      "sha256": "cdd6f0b4e4b9c72196431282fc7f42508e52e0f6a10b88a948a157bbdabd220b"
+    },
+    {
+      "id": "adapters-native-diag2-restart-source",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\restart\\raw-adapter-source.png",
+      "role": "adapters",
+      "kind": "screenshot",
+      "bytes": 28940,
+      "sha256": "2d04bfe90078b91a5e7370d9016d077f984324de0459582e351fd0b87802a02b",
+      "caption": "Actual local synthetic C3 native Source in the successful noncausal diagnostic repeat after restart. Byte/owner/configuration checks and394/239ms strict normal closes passed; this image and repeat do not resolve the earlier10-second shutdown failure.",
+      "review": "Actually viewed: Raw title, exact caller text and completed-operation note are readable and unclipped. Current-phase import notices lie below the principal content; restart image is cleaner. Pixel capture does not prove raw BOM bytes.",
+      "capturePointer": "/hosts/native/processes/restart/capture/path",
+      "sourceReport": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\report.json",
+      "sourceFingerprint": "91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583"
+    },
+    {
+      "id": "adapters-diag-support-native-exit-trace.mjs",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-trace.mjs",
+      "role": "adapters",
+      "kind": "script",
+      "bytes": 5709,
+      "sha256": "593f5820f5d173251e559ec47987eeddac3c9a28a22779f5fd356d61287e57d7"
+    },
+    {
+      "id": "adapters-diag-support-native-exit-observer-program.cs",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-observer\\Program.cs",
+      "role": "adapters",
+      "kind": "script",
+      "bytes": 4079,
+      "sha256": "43cfbfd0fba335587ceee797a5af626ae53d1c157c7563dcd4169f75337a6298"
+    },
+    {
+      "id": "adapters-diag-support-native-exit-observer-nativeexitobserver.csproj",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-observer\\NativeExitObserver.csproj",
+      "role": "adapters",
+      "kind": "script",
+      "bytes": 238,
+      "sha256": "cdd6f0b4e4b9c72196431282fc7f42508e52e0f6a10b88a948a157bbdabd220b"
+    },
+    {
+      "id": "adapters-diag-support-native-exit-observer-bin-release-net10.0-nativeexitobserver.dll",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-observer\\bin\\Release\\net10.0\\NativeExitObserver.dll",
+      "role": "adapters",
+      "kind": "binary",
+      "bytes": 29184,
+      "sha256": "987c767e11c816dc00eff0a0b817ed6a482726b25d235b266b1a28827286e6a8"
+    },
+    {
+      "id": "adapters-diag-support-native-exit-observer-bin-release-net10.0-nativeexitobserver.runtimeconfig.json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-observer\\bin\\Release\\net10.0\\NativeExitObserver.runtimeconfig.json",
+      "role": "adapters",
+      "kind": "json",
+      "bytes": 342,
+      "sha256": "c230a317a54dd960bcbeb5f347f52e18dc665a26f7efda2159fced9a5ac7e097"
+    },
+    {
+      "id": "adapters-diag-support-native-exit-observer-bin-release-net10.0-nativeexitobserver.deps.json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-observer\\bin\\Release\\net10.0\\NativeExitObserver.deps.json",
+      "role": "adapters",
+      "kind": "json",
+      "bytes": 448,
+      "sha256": "fb127adf78493f060e3da95f57fded1a9611c95bbcce315b6ffaffbb7564fd0a"
+    },
+    {
+      "id": "adapters-diag-support-native-observer-build.log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-observer-build.log",
+      "role": "adapters",
+      "kind": "excluded-tooling-log",
+      "bytes": 986,
+      "sha256": "508661e9b740f70cd9f89396e4bfbaab2442c90f686a67ba66d58aefe0d6c886"
+    },
+    {
+      "id": "adapters-diag-support-native-observer-build-2.log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-observer-build-2.log",
+      "role": "adapters",
+      "kind": "log",
+      "bytes": 265,
+      "sha256": "7a3d243b38a59f144855c355a5d15f80794e00524f8737936fe012478a9347cf"
+    },
+    {
+      "id": "adapters-diag-support-native-observer-selfcheck-result.json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-observer-selfcheck\\result.json",
+      "role": "adapters",
+      "kind": "json",
+      "bytes": 431,
+      "sha256": "6408f581e532c863ca28d5ae3b49167562d57c3d314a3839c16d1b6170d91fd3"
+    },
+    {
+      "id": "adapters-diag-support-native-exit-diagnostic-1-owner-exit.json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-1-owner-exit.json",
+      "role": "adapters",
+      "kind": "json",
+      "bytes": 177,
+      "sha256": "2950e8d980ce90b5430d1f37a11ccda92d4a8f61918bd75d1bd9c26b1df93f7f"
+    },
+    {
+      "id": "adapters-diag-support-apps-3-owner-exit.json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-3-owner-exit.json",
+      "role": "adapters",
+      "kind": "json",
+      "bytes": 196,
+      "sha256": "1042bcf1a57abcaf259e87aa27ae4bda344314dcdf50a50724d1d640186af575"
+    },
+    {
+      "id": "adapters-excluded-apps-1-report",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-1\\report.json",
+      "role": "adapters",
+      "kind": "excluded-json",
+      "bytes": 5696,
+      "sha256": "3083a2e4d59c7bed210914c1d09a45fd27eb5a2f0d8510c4018ac0c42e5af13d",
+      "classification": "collector-initial-lifecycle"
+    },
+    {
+      "id": "adapters-excluded-apps-1-driver",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-1\\executed-adapter-runtime-validation.mjs",
+      "role": "adapters",
+      "kind": "excluded-script",
+      "bytes": 27356,
+      "sha256": "9bea6acb7a6438a4e752e32f267da85ce9f9ffbd978669c8393d58bad9ba8735"
+    },
+    {
+      "id": "adapters-excluded-apps-1-launch",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-1-launch.log",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 819,
+      "sha256": "8a75268f0e5ab8b3fb8aca89e03555e106a1102999d46af0a2f6e9dec6d5f001"
+    },
+    {
+      "id": "adapters-excluded-apps-1-current-session-json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-1\\native\\current\\session\\session.json",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 815,
+      "sha256": "90ffca026571cbdd28202b10429abef6ff71e9600e70aeeb24ba2e3b5c084151"
+    },
+    {
+      "id": "adapters-excluded-apps-1-current-host-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-1\\native\\current\\session\\host.log",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 1691,
+      "sha256": "135d4e738b874cc07946085de5d165d23db37f7ecf0b49cfedb024399c386739"
+    },
+    {
+      "id": "adapters-excluded-apps-1-current-host-live-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-1\\native\\current\\session\\host-live.log",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 1691,
+      "sha256": "135d4e738b874cc07946085de5d165d23db37f7ecf0b49cfedb024399c386739"
+    },
+    {
+      "id": "adapters-excluded-apps-1-current-original-error-0",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-1\\native\\owned-data\\smoke-profile-budget\\logs\\errors-2026-12-30.jsonl",
+      "role": "adapters",
+      "kind": "excluded-jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "adapters-excluded-apps-2-report",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-2\\report.json",
+      "role": "adapters",
+      "kind": "excluded-json",
+      "bytes": 6449,
+      "sha256": "b02a63fb488735a3618072e7d6ed91ea155ab2a185e0561687a6a032eb5b3863",
+      "classification": "collector-cyclic-serialization"
+    },
+    {
+      "id": "adapters-excluded-apps-2-driver",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-2\\executed-adapter-runtime-validation.mjs",
+      "role": "adapters",
+      "kind": "excluded-script",
+      "bytes": 27569,
+      "sha256": "bcfb2bd0d21c11bf388abde08dc8e035cb7d50773b5cfe355a3de639b9757603"
+    },
+    {
+      "id": "adapters-excluded-apps-2-launch",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-2-launch.log",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 937,
+      "sha256": "aef183d42fdb09df5a697739bf924777d9d395e6925c5562007ffc9074cd4243"
+    },
+    {
+      "id": "adapters-excluded-apps-2-current-session-json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-2\\native\\current\\session\\session.json",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 1066,
+      "sha256": "e41283ce655e043c62ed6afdfc49e13af785f36f06073607463df39ed1e28b46"
+    },
+    {
+      "id": "adapters-excluded-apps-2-current-host-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-2\\native\\current\\session\\host.log",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 1691,
+      "sha256": "516c4f61f473ae2455c8c9cfb3ac719235f7b2405d959c4d592e680eae67b91b"
+    },
+    {
+      "id": "adapters-excluded-apps-2-current-host-live-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-2\\native\\current\\session\\host-live.log",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 1691,
+      "sha256": "516c4f61f473ae2455c8c9cfb3ac719235f7b2405d959c4d592e680eae67b91b"
+    },
+    {
+      "id": "adapters-excluded-apps-2-current-original-error-0",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-2\\native\\owned-data\\smoke-profile-budget\\logs\\errors-2026-12-30.jsonl",
+      "role": "adapters",
+      "kind": "excluded-jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "adapters-excluded-apps-3-report",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-3\\report.json",
+      "role": "adapters",
+      "kind": "excluded-json",
+      "bytes": 21166,
+      "sha256": "c81c507f3703041ab9319bcc0c5942f80e04704a04227449c3a6766277577483",
+      "classification": "real-native-shutdown-deadline"
+    },
+    {
+      "id": "adapters-excluded-apps-3-driver",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-3\\executed-adapter-runtime-validation.mjs",
+      "role": "adapters",
+      "kind": "excluded-script",
+      "bytes": 27941,
+      "sha256": "be7524f60d4ac716ed5c4caa35e711fda880e4c916381737680f4944b1a153fa"
+    },
+    {
+      "id": "adapters-excluded-apps-3-launch",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-3-launch.log",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 416,
+      "sha256": "4b457a0b134b33fd2c59b85a51c1c4461d840ebd82bb2b5ee93c4da13e70e805"
+    },
+    {
+      "id": "adapters-excluded-apps-3-current-session-json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-3\\native\\current\\session\\session.json",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 1824,
+      "sha256": "6ec7f53b52c2d61d47480aa2b4b14bbcf199841be6dd0b1fc4b4ff9a6e6966b9"
+    },
+    {
+      "id": "adapters-excluded-apps-3-current-host-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-3\\native\\current\\session\\host.log",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 1985,
+      "sha256": "5d769486decbc979d036a907affd5a75d3b7d7eeec90e34fa865b5a9f46ec027"
+    },
+    {
+      "id": "adapters-excluded-apps-3-current-host-live-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-3\\native\\current\\session\\host-live.log",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 1985,
+      "sha256": "5d769486decbc979d036a907affd5a75d3b7d7eeec90e34fa865b5a9f46ec027"
+    },
+    {
+      "id": "adapters-excluded-apps-3-current-original-error-0",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-3\\native\\owned-data\\smoke-profile-budget\\logs\\errors-2026-12-30.jsonl",
+      "role": "adapters",
+      "kind": "excluded-jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "adapters-excluded-apps-3-restart-session-json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-3\\native\\restart\\session\\session.json",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 553,
+      "sha256": "59ea673c0e88250dcca00d0022d29c3b8807bde0ff1c127974c857e0d44a9955"
+    },
+    {
+      "id": "adapters-excluded-apps-3-restart-host-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-3\\native\\restart\\session\\host.log",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 1985,
+      "sha256": "da224ce288a2a7a0fdea80d24a5a3b1db3ed7529a9a63df8677da1c8d8bb9e2f"
+    },
+    {
+      "id": "adapters-excluded-apps-3-restart-host-live-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-3\\native\\restart\\session\\host-live.log",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 1985,
+      "sha256": "da224ce288a2a7a0fdea80d24a5a3b1db3ed7529a9a63df8677da1c8d8bb9e2f"
+    },
+    {
+      "id": "adapters-excluded-apps-3-restart-original-error-0",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-3\\native\\owned-data\\smoke-profile-budget\\logs\\errors-2026-12-30.jsonl",
+      "role": "adapters",
+      "kind": "excluded-jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "adapters-excluded-apps-4-report",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-4\\report.json",
+      "role": "adapters",
+      "kind": "excluded-json",
+      "bytes": 5574,
+      "sha256": "50b5a3c3280bc185da30bfcb7dc07a8b320b88a95d59afc58607db4bed8ca70b",
+      "classification": "collector-initial-chooser-race"
+    },
+    {
+      "id": "adapters-excluded-apps-4-driver",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-4\\executed-adapter-runtime-validation.mjs",
+      "role": "adapters",
+      "kind": "excluded-script",
+      "bytes": 27941,
+      "sha256": "be7524f60d4ac716ed5c4caa35e711fda880e4c916381737680f4944b1a153fa"
+    },
+    {
+      "id": "adapters-excluded-apps-4-launch",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-4-launch.log",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 720,
+      "sha256": "ca405095b59a5a8f79edbf1efed177d8e252d7c839998489661d5a4944bdfa46"
+    },
+    {
+      "id": "adapters-excluded-apps-4-current-session-json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-4\\opfs\\current\\session\\session.json",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 726,
+      "sha256": "c48e87af28440f81f68d8aca180967f5b9a875ea0e18342e3a886f695a3e7f7c"
+    },
+    {
+      "id": "adapters-excluded-apps-4-current-host-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-4\\opfs\\current\\session\\host.log",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 527,
+      "sha256": "83e00f6e6f3a328746575fcf5c7b7c9d74a6efbcdf18c682114ed3b3b0acc5d4"
+    },
+    {
+      "id": "adapters-excluded-apps-4-current-host-live-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-4\\opfs\\current\\session\\host-live.log",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 527,
+      "sha256": "83e00f6e6f3a328746575fcf5c7b7c9d74a6efbcdf18c682114ed3b3b0acc5d4"
+    },
+    {
+      "id": "adapters-excluded-apps-4-current-original-error-0",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-4\\opfs\\profile\\logs\\errors-web-host.jsonl",
+      "role": "adapters",
+      "kind": "excluded-jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "adapters-excluded-native-exit-diagnostic-1-report",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-1\\report.json",
+      "role": "adapters",
+      "kind": "excluded-json",
+      "bytes": 14473,
+      "sha256": "56895b97317ea754668439e692fe5e625aaf5b20ad44da8dc3836f56e2e248de",
+      "classification": "observer-script-policy-refusal"
+    },
+    {
+      "id": "adapters-excluded-native-exit-diagnostic-1-driver",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-1\\executed-adapter-runtime-validation.mjs",
+      "role": "adapters",
+      "kind": "excluded-script",
+      "bytes": 29510,
+      "sha256": "a009fdc83ad0691e098d0644575e0ee3bc6f10e131c79a0139f8eb0d03b600f3"
+    },
+    {
+      "id": "adapters-excluded-native-exit-diagnostic-1-launch",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-1-launch.log",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 969,
+      "sha256": "934dff435097560d1749381f10c22520c7b94df0be2c682b21e0938346f654db"
+    },
+    {
+      "id": "adapters-excluded-native-exit-diagnostic-1-current-session-json",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-1\\native\\current\\session\\session.json",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 1143,
+      "sha256": "d6cece454d6902b526183ed0f80bbbe6f297a46c811d2dab8188f46e7b7f5c2b"
+    },
+    {
+      "id": "adapters-excluded-native-exit-diagnostic-1-current-host-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-1\\native\\current\\session\\host.log",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 1745,
+      "sha256": "fffe684174fb25961fe50c83bfee93abaa0709c46a4563c284f99b6bd58db74e"
+    },
+    {
+      "id": "adapters-excluded-native-exit-diagnostic-1-current-host-live-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-1\\native\\current\\session\\host-live.log",
+      "role": "adapters",
+      "kind": "excluded-log",
+      "bytes": 1745,
+      "sha256": "fffe684174fb25961fe50c83bfee93abaa0709c46a4563c284f99b6bd58db74e"
+    },
+    {
+      "id": "adapters-excluded-native-exit-diagnostic-1-current-original-error-0",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-1\\native\\owned-data\\smoke-profile-budget\\logs\\errors-2026-12-30.jsonl",
+      "role": "adapters",
+      "kind": "excluded-jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "adapters-native-actionable-finding",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-shutdown-finding-c3.json",
+      "role": "adapters",
+      "kind": "json",
+      "bytes": 4232,
+      "sha256": "327bed3f42c4f0d51af36b85fffe058386ca7960442cb9f1ddb7ccb2ebe02179"
+    }
+  ],
+  "externalEmptyJournals": [],
+  "rootPublicationAuthorized": false
+}

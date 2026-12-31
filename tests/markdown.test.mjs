@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { Compartment, EditorSelection, EditorState, Prec, StateEffect } from "@codemirror/state";
 import { StreamLanguage } from "@codemirror/language";
 import { markdown as markdownEditor, markdownLanguage } from "@codemirror/lang-markdown";
-import { EditorView } from "@codemirror/view";
+import { EditorView, ViewPlugin } from "@codemirror/view";
 import { history, redo, undo } from "@codemirror/commands";
 import DOMPurify from "dompurify";
 import { allTags, composerFragment, composerHeading, composerTemplate, convertMarkdownFormats, countWords, getFrontMatterInfo, insertMarkdown, markdownSlides, outgoingMentions, parseFrontMatterAliases, parseFrontMatterEntry, parseFrontMatterStringArray, parseFrontMatterTags, parseMarkdown, renameFrontmatterProperty, sourcePositions, updateFrontmatter } from "../client/markdown.ts";
@@ -740,7 +740,7 @@ test("Live Preview properties hide valid BOM/CRLF frontmatter without changing b
   for (const prefix of ["", "\ufeff"]) for (const ending of ["\n", "\r\n"]) {
     const text = prefix + ["---", "tags: [project]", "status: review", "---", "# Body", "", "**visible**"].join(ending);
     const state = EditorState.create({ doc: text, selection: { anchor: text.replace(/\r\n/g, "\n").length }, extensions: [markdownSupport] });
-    const context = enabled => ({ path: "Fixture.md", root: "fixture", leaf: { app: { core: { isEnabled: () => enabled } } }, isCurrent: () => true });
+    const context = enabled => ({ path: "Fixture.md", root: "fixture", leaf: { app: { configuration: { get: () => undefined }, core: { isEnabled: () => enabled } } }, isCurrent: () => true });
     const capture = enabled => { const ranges = []; livePreviewDecorations(state, context(enabled)).between(0, state.doc.length, (from, to, value) => ranges.push({ from, to, ...value.spec })); return ranges; };
     const hidden = capture(true).find(range => range.block && !range.widget);
     assert.equal(hidden.from, 0);
@@ -1121,7 +1121,7 @@ test("shared Reading callout chrome uses original DIV titles, fold defaults and 
   owners[0].callout.dataset.calloutMetadata = "keep|meta"; // The sanitizer trims data attributes before the original UUID mapping is restored.
   raw.className = "callout is-collapsible"; raw.dataset.slopsidianSource = "forged"; raw.dataset.callout = "tip";
   rawTitle.className = "callout-title"; rawBody.className = "callout-content"; raw.append(rawTitle, rawBody); fragment.append(raw);
-  const original = DOMPurify.sanitize, stop = new Error("Captured shared Reading chrome"), app = { vault: { rootPath: "fixture" } }, host = dom.document.createElement("div");
+  const original = DOMPurify.sanitize, stop = new Error("Captured shared Reading chrome"), app = { vault: { rootPath: "fixture" }, configuration: { get: () => undefined } }, host = dom.document.createElement("div");
   app.workspace = { app }; DOMPurify.sanitize = html => {
     const mapped = [...html.matchAll(/<(?:details|div) data-slopsidian-source="([^"]+)" class="callout(?: is-collapsible)?" data-callout="([^"]+)"/g)];
     for (const { callout } of owners) { callout.dataset.slopsidianSource = mapped.find(match => match[2] === callout.dataset.callout)?.[1]; }
@@ -1147,8 +1147,32 @@ test("shared Reading callout chrome uses original DIV titles, fold defaults and 
   assert.equal(owners[0].callout.dataset.calloutMetadata, "  keep|meta ", "only renderer-owned metadata recovers authored whitespace after sanitization");
 });
 
+test("the actual Reading mount presents source Properties as literal BOM/CRLF YAML while Hidden and Visible retain their separate panel contract", t => {
+  const dom = livePreviewDom(t), original = DOMPurify.sanitize;
+  const header = "\ufeff---\r\nlabel: '<script>unsafe</script> Ω'\r\n---\r\n", source = header + "\r\nBody\r\n";
+  DOMPurify.sanitize = () => dom.document.createElement("fragment");
+  t.after(() => { if (original === undefined) delete DOMPurify.sanitize; else DOMPurify.sanitize = original; });
+  for (const propertiesInDocument of ["visible", "hidden", "source"]) {
+    const data = { propertiesInDocument, rightToLeft: true, showIndentGuide: false }, app = { vault: { rootPath: "fixture" }, configuration: { get: (_scope, key) => data[key] } };
+    app.workspace = { app };
+    const host = dom.document.createElement("div"), stop = new Error("Captured actual section before resource/postprocessor mounting"); let section;
+    host.replaceChildren = node => { if (node?.classList.contains("markdown-preview-section")) { section = node; throw stop; } };
+    const reading = new ReadingView(app, host);
+    assert.throws(() => reading.render(source, "Properties.md"), error => error === stop);
+    const blocks = section.querySelectorAll("pre").filter(node => node.classList.contains("metadata-source-block"));
+    assert.equal(blocks.length, propertiesInDocument === "source" ? 1 : 0);
+    if (blocks.length) {
+      assert.equal(blocks[0].children.length, 1); assert.equal(blocks[0].children[0].tagName, "CODE");
+      assert.equal(blocks[0].children[0].textContent, header); assert.equal(blocks[0].children[0].children.length, 0);
+      assert.equal(blocks[0].getAttribute("aria-label"), "Properties source");
+    }
+    assert.equal(host.getAttribute("dir"), "rtl"); assert.equal(host.classList.contains("rtl"), true);
+    assert.equal(host.classList.contains("show-indentation-guide"), false); assert.equal(source, header + "\r\nBody\r\n");
+  }
+});
+
 function capturedCalloutMarkup(t, source) {
-  const dom = livePreviewDom(t), original = DOMPurify.sanitize, stop = new Error("Captured callout sanitizer boundary"), app = { vault: { rootPath: "fixture" } };
+  const dom = livePreviewDom(t), original = DOMPurify.sanitize, stop = new Error("Captured callout sanitizer boundary"), app = { vault: { rootPath: "fixture" }, configuration: { get: () => undefined } };
   app.workspace = { app };
   let captured;
   DOMPurify.sanitize = (html, options) => { captured = { html, options }; throw stop; };
@@ -1189,17 +1213,51 @@ test("Reading callout type and metadata cannot escape their attributes before sa
   assert.match(html, /class="callout-title-inner">Safe title<\/div>/);
 });
 
+test("the actual Reading renderer maps list-contained and repeated callouts to their exact physical source lines", t => {
+  const dom = livePreviewDom(t), original = DOMPurify.sanitize;
+  t.after(() => { if (original === undefined) delete DOMPurify.sanitize; else DOMPurify.sanitize = original; });
+  for (const ending of ["\n", "\r\n", "\r"]) for (const rows of [
+    ["- > [!note]+ Same", "  > Body", "- > [!note]+ Same", "  > Body"],
+    ["12. Parent", "", "    > [!note]+ Outer", "    > Body", "    >", "    > - > [!tip]- Inner", "    >   > Body", "13. Sibling"],
+    ["- [ ] Parent task", "  > [!warning]+ Task child", "  > - [ ] Child task"],
+    ["> - > [!note]+ Quoted list", ">   > Body", "> - Sibling"],
+  ]) {
+    const source = ["\ufeff---", "opaque: 'λ 😀'", "---", "", ...rows, "", "After"].join(ending), fragment = dom.document.createElement("fragment"), generated = [];
+    DOMPurify.sanitize = html => {
+      for (const match of html.matchAll(/<div data-slopsidian-source="([^"]+)" class="callout(?: is-collapsible)?" data-callout="([^"]+)"(?: data-callout-fold="([+-])")?/g)) {
+        const node = dom.document.createElement("div"), title = dom.document.createElement("div"), inner = dom.document.createElement("div"), body = dom.document.createElement("div");
+        node.className = "callout is-collapsible"; node.dataset.slopsidianSource = match[1]; node.dataset.callout = match[2]; node.dataset.calloutFold = match[3];
+        title.className = "callout-title"; inner.className = "callout-title-inner"; body.className = "callout-content"; title.append(inner); node.append(title, body); fragment.append(node); generated.push(node);
+      }
+      return fragment;
+    };
+    const app = { vault: { rootPath: "fixture" }, configuration: { get: () => undefined } }; app.workspace = { app };
+    const host = dom.document.createElement("div"), stop = new Error("Captured actual source mapping before resource mounting");
+    host.replaceChildren = node => { if (node?.classList.contains("markdown-preview-section")) throw stop; };
+    const reading = new ReadingView(app, host);
+    assert.throws(() => reading.render(source, "Lists.md"), error => error === stop);
+    const expected = rows.flatMap((line, index) => line.includes("[!") ? [index + 4] : []);
+    assert.deepEqual(generated.map(node => Number(node.dataset.sourceLine)).sort((a, b) => a - b), expected, JSON.stringify(rows));
+    assert.equal(generated.every(node => node.children[0].classList.contains("callout-title") && node.children[1].classList.contains("callout-content")), true);
+  }
+});
+
 const liveQuote = ["> [!note]+ Rich title", "> Body **bold** with [[Target|Alias]].", "> - [ ] Task one", ">   - [X] Nested task", "> - [x] Task two", ">", "> > [!warning]- Nested", "> > - [ ] Deep task", ">", '> <input type="checkbox">'].join("\n");
 const calloutExpanded = element => !element.classList.contains("is-collapsed");
-async function liveCalloutFixture(t, { ending = "\n", editable = true, initialSessionText } = {}) {
+async function liveCalloutFixture(t, { ending = "\n", editable = true, initialSessionText, container = "quote", intents = false, profile = new Map() } = {}) {
   const dom = livePreviewDom(t), api = await livePreviewControlApi(), frames = [];
   const create = (tag, classes = "", line) => { const node = dom.document.createElement(tag); node.className = classes; if (line !== undefined) node.dataset.sourceLine = String(line); return node; };
-  const source = ("\ufeff# Before\n\n" + liveQuote + "\n\nAfter").replaceAll("\n", ending);
+  const prefix = container === "bullet" ? "- " : container === "ordered" ? "12. " : "";
+  const projectedSource = liveQuote.split("\n").map((line, index) => prefix ? (index ? " ".repeat(prefix.length) : prefix) + line : line).join("\n");
+  const source = ("\ufeff# Before\n\n" + projectedSource + "\n\nAfter").replaceAll("\n", ending);
   globalThis.livePreviewReadingFixture = (text, content, record) => {
     content.classList.add("markdown-preview-view");
     const chrome = (title, collapsed, text) => { const glyph = create("div", "callout-icon"), inner = create("div", "callout-title-inner"), fold = create("div", "callout-fold"); inner.textContent = text; fold.dataset.slopsidianCalloutFold = ""; if (collapsed) fold.classList.add("is-collapsed"); title.append(glyph, inner, fold); title.setAttribute("role", "button"); title.setAttribute("tabindex", "0"); title.setAttribute("aria-expanded", String(!collapsed)); };
     const section = create("div", "markdown-preview-section"), outer = create("div", "callout is-collapsible", 0), summary = create("div", "callout-title"), body = create("div", "callout-content");
-    outer.dataset.callout = "note"; outer.dataset.calloutFold = "+"; chrome(summary, false, "Rich title"); outer.append(summary, body); section.append(outer); content.append(section);
+    outer.dataset.callout = "note"; outer.dataset.calloutFold = "+"; chrome(summary, false, "Rich title"); outer.append(summary, body);
+    if (prefix) { const list = create(container === "ordered" ? "ol" : "ul"), item = create("li", "", 0); list.append(item); item.append(outer); section.append(list); }
+    else { section.append(outer); }
+    content.append(section);
     const list = create("ul"), tasks = [];
     const task = (parent, line, _checked, label) => { const item = create("li", "task-list-item", line), input = create("input"), labelNode = create("span", "reading-task-label"); input.type = "checkbox"; input.checked = /\[[xX]\]/.test(text.split("\n")[line]); input.disabled = true; labelNode.textContent = label; item.append(input, labelNode); parent.append(item); const result = { item, input, text: labelNode }; tasks.push(result); return result; };
     body.append(list); const first = task(list, 2, false, "Task one"), nested = create("ul"); first.item.append(nested); task(nested, 3, true, "Nested task"); task(list, 4, true, "Task two");
@@ -1213,26 +1271,44 @@ async function liveCalloutFixture(t, { ending = "\n", editable = true, initialSe
   cm.dom.root = true;
   let storedSessionText = initialSessionText;
   const calls = [], file = { path: "Fixture.md" }, session = { originRoot: "fixture", get text() { return initialSessionText === undefined ? cm.state.sliceDoc() : storedSessionText; }, set text(value) { storedSessionText = value; } };
-  cm.dispatch = spec => { calls.push(spec); cm.state = cm.state.update(spec).state; };
+  let lifecycle;
+  cm.dispatch = spec => { const before = cm.state; calls.push(spec); cm.state = cm.state.update(spec).state; lifecycle?.update?.({ docChanged: before.doc !== cm.state.doc }); };
   cm.focus = () => { cm.focused = (cm.focused ?? 0) + 1; };
   const owner = { file, session, editor: { cm, getValue: () => cm.state.sliceDoc() } }, app = { vault: { rootPath: "fixture", getFileByPath: () => file } }, leaf = { app, view: owner };
   const control = { current: true }, context = { leaf, path: file.path, root: "fixture", isCurrent: () => control.current };
+  const saved = [], intentSlot = new Compartment();
+  if (intents && profile) {
+    app.loadLocalStorage = key => profile.get(key) ?? null;
+    app.saveLocalStorage = (key, value) => { profile.set(key, structuredClone(value)); saved.push(structuredClone(value)); };
+  }
+  const createLifecycle = extension => {
+    // Controlled ViewPlugin host port: actual intent constructor/update/destroy,
+    // with no global pointer dispatch. Actual DOM and native hosts are separate acceptance.
+    cm.scrollDOM = cm.dom; dom.document.addEventListener ??= () => {}; dom.document.defaultView.addEventListener ??= () => {};
+    const plugin = extension.find(part => part instanceof ViewPlugin); return plugin?.create(cm);
+  };
+  if (intents) { const extension = api.livePreview(context); cm.state = cm.state.update({ effects: StateEffect.appendConfig.of(intentSlot.of(extension)) }).state; lifecycle = createLifecycle(extension); }
+  const cycleIntentMode = () => {
+    assert.equal(intents, true); control.current = false; lifecycle?.destroy(); lifecycle = null;
+    cm.state = cm.state.update({ effects: intentSlot.reconfigure([]) }).state; control.current = true;
+    const extension = api.livePreview(context); cm.state = cm.state.update({ effects: intentSlot.reconfigure(extension) }).state; lifecycle = createLifecycle(extension);
+  };
   let mounted;
   const mount = async () => {
     if (mounted) { mounted.widget.destroy(mounted.host); mounted.host.remove(); }
     const widgets = [];
-    api.livePreviewDecorations(cm.state, context).between(0, cm.state.doc.length, (_from, _to, value) => { if (value.spec.widget?.source?.startsWith("> [!note]+ Rich title")) widgets.push(value.spec.widget); });
+    api.livePreviewDecorations(cm.state, context).between(0, cm.state.doc.length, (_from, _to, value) => { if (value.spec.widget?.source?.startsWith(projectedSource.split("\n")[0])) widgets.push(value.spec.widget); });
     assert.equal(widgets.length, 1);
     const widget = widgets[0], host = widget.toDOM(cm); cm.dom.append(host); mounted = { widget, host, frame: frames.at(-1) };
     await Promise.resolve(); await Promise.resolve(); return mounted;
   };
   await mount();
-  t.after(() => { mounted?.widget.destroy(mounted.host); });
-  return { ...dom, api, source, cm, calls, file, session, owner, app, leaf, context, control, frames, create, mount, editableSlot, readonlySlot, syncSession() { session.text = cm.state.sliceDoc(); }, get mounted() { return mounted; } };
+  t.after(() => { mounted?.widget.destroy(mounted.host); lifecycle?.destroy(); });
+  return { ...dom, api, source, cm, calls, file, session, owner, app, leaf, context, control, frames, create, mount, editableSlot, readonlySlot, profile, saved, cycleIntentMode, syncSession() { session.text = cm.state.sliceDoc(); }, get mounted() { return mounted; } };
 }
 
 test("live preview rich callouts use the real ReadingView renderer and its full sanitization boundary", t => {
-  const dom = livePreviewDom(t), content = "Before\n\n" + liveQuote + "\n\nAfter", app = { vault: { rootPath: "fixture" } };
+  const dom = livePreviewDom(t), content = "Before\n\n" + liveQuote + "\n\nAfter", app = { vault: { rootPath: "fixture" }, configuration: { get: () => undefined } };
   app.workspace = { app };
   const leaf = { id: "real-reading", workspace: app.workspace, getViewState() {} }, state = EditorState.create({ doc: content, selection: { anchor: content.length }, extensions: [markdownSupport] });
   const cm = { state, dom: dom.document.createElement("div") }, file = { path: "Fixture.md" }, session = { originRoot: "fixture", text: content };
@@ -1414,13 +1490,82 @@ test("live preview rich callout summary respects canceled clicks and additive in
 test("live preview rich callout body and owned Edit reveal exact source without document or history changes", async t => {
   const f = await liveCalloutFixture(t), original = f.cm.state.sliceDoc(), start = f.cm.state.doc.toString().indexOf(liveQuote);
   f.mounted.frame.content.emit("mousedown", { target: f.mounted.frame.body });
-  assert.equal(f.cm.state.selection.main.head, start); assert.equal(f.cm.state.sliceDoc(), original);
+  assert.equal(f.cm.state.selection.main.from, start); assert.equal(f.cm.state.selection.main.to, start + liveQuote.length); assert.equal(f.cm.state.sliceDoc(), original);
   assert.equal(f.calls.length, 1); assert.equal(f.calls[0].changes, undefined); assert.equal(undo(f.cm), false);
   const visible = []; f.api.livePreviewDecorations(f.cm.state, f.context).between(0, f.cm.state.doc.length, (_from, _to, value) => { if (value.spec.widget?.source === liveQuote) visible.push(value); });
   assert.equal(visible.length, 0, "the complete selected callout is source, including its header and body");
   f.cm.state = f.cm.state.update({ selection: { anchor: f.cm.state.doc.length } }).state;
   await f.mount(); f.mounted.host.children.at(-1).emit("click");
   assert.equal(f.cm.state.selection.main.head, start); assert.equal(f.cm.state.sliceDoc(), original); assert.equal(f.calls.at(-1).changes, undefined);
+});
+
+test("list callout tasks edit only their raw marker and nested body selection uses its exact quote span", async t => {
+  for (const container of ["bullet", "ordered"]) for (const ending of ["\n", "\r\n"]) {
+    const f = await liveCalloutFixture(t, { container, ending }), original = f.cm.state.sliceDoc(), input = f.mounted.frame.tasks[0].input;
+    assert.equal(input.disabled, false); input.checked = true; input.emit("change");
+    assert.equal(f.cm.state.sliceDoc(), original.replace("[ ] Task one", "[x] Task one"));
+    assert.equal(f.calls.length, 1); assert.equal(f.calls[0].changes.to - f.calls[0].changes.from, 1);
+    assert.equal(undo(f.cm), true); assert.equal(f.cm.state.sliceDoc(), original); await f.mount();
+    const coordinate = f.cm.state.doc.toString(); let expected;
+    markdownSupport.language.parser.parse(coordinate).iterate({ enter(node) {
+      const paragraph = node.name === "Blockquote" && node.node.getChild("Paragraph");
+      if (paragraph && coordinate.slice(paragraph.from).startsWith("[!warning]- Nested")) expected = { from: node.from, to: node.to };
+    } });
+    assert.ok(expected); f.mounted.frame.content.emit("mousedown", { target: f.mounted.frame.inner.children[1] });
+    assert.equal(f.cm.state.selection.main.from, expected.from); assert.equal(f.cm.state.selection.main.to, expected.to);
+    assert.equal(f.cm.state.sliceDoc(), original); assert.equal(f.calls.at(-1).changes, undefined); assert.equal(undo(f.cm), false);
+  }
+});
+
+test("callout source handoff cannot adopt remapped or replaced chrome, retired owners or an embedded renderer", async t => {
+  for (const mutation of ["remap", "replace-body", "retired-owner", "embedded-renderer"]) {
+    const f = await liveCalloutFixture(t, { container: "bullet" }), original = f.cm.state.sliceDoc(), frame = f.mounted.frame;
+    let target = frame.inner.children[1];
+    if (mutation === "remap") frame.inner.dataset.sourceLine = "0";
+    if (mutation === "replace-body") { target.remove(); target = f.create("div", "callout-content"); frame.inner.append(target); }
+    if (mutation === "retired-owner") f.leaf.view = { ...f.owner };
+    if (mutation === "embedded-renderer") { const embedded = f.create("div", "markdown-preview-view"); target.append(embedded); target = f.create("p"); embedded.append(target); }
+    frame.content.emit("mousedown", { target });
+    assert.equal(f.calls.length, 0, mutation); assert.equal(f.cm.state.sliceDoc(), original); assert.equal(undo(f.cm), false);
+  }
+});
+
+test("LP callout widget intent survives unrelated edits, mode recreation and Undo without borrowing source history", async t => {
+  for (const ending of ["\n", "\r\n"]) {
+    const f = await liveCalloutFixture(t, { ending, intents: true }), original = f.cm.state.sliceDoc(), doc = f.cm.state.doc, selection = f.cm.state.selection;
+    f.mounted.frame.summary.emit("click", { target: f.mounted.frame.summary.children[2] });
+    assert.equal(calloutExpanded(f.mounted.frame.outer), false); assert.equal(f.cm.state.doc, doc); assert.equal(f.cm.state.selection, selection); assert.equal(undo(f.cm), false);
+    const savedAfterToggle = f.saved.length;
+    f.cm.dispatch({ changes: { from: 0, insert: "Unrelated line" + ending } }); await f.mount();
+    assert.equal(calloutExpanded(f.mounted.frame.outer), false, "document replacement retains mapped widget intent");
+    assert.equal(savedAfterToggle, 1); assert.ok(f.saved[0].records.some(record => record.channel === "editor-callouts"));
+    assert.equal(f.cm.state.sliceDoc(), "Unrelated line" + ending + original);
+    f.cycleIntentMode(); await f.mount(); assert.equal(calloutExpanded(f.mounted.frame.outer), false, "new LP binding restores exact-source profile intent");
+    assert.equal(undo(f.cm), true); await f.mount(); assert.equal(f.cm.state.sliceDoc(), original); assert.equal(calloutExpanded(f.mounted.frame.outer), false);
+    assert.equal(undo(f.cm), false); assert.equal(f.calls.filter(call => call.changes).length, 2, "one explicit document edit plus its Undo");
+  }
+});
+
+test("read-only and no-profile LP callouts retain usable in-memory folding without source or selection writes", async t => {
+  for (const editable of [true, false]) {
+    const f = await liveCalloutFixture(t, { intents: true, profile: null, editable }), doc = f.cm.state.doc, selection = f.cm.state.selection;
+    f.mounted.frame.summary.emit("click", { target: f.mounted.frame.summary.children[2] }); await f.mount();
+    assert.equal(calloutExpanded(f.mounted.frame.outer), false); assert.equal(f.saved.length, 0); assert.equal(f.calls.length, 0);
+    assert.equal(f.cm.state.doc, doc); assert.equal(f.cm.state.selection, selection); assert.equal(undo(f.cm), false);
+    f.cycleIntentMode(); await f.mount(); assert.equal(calloutExpanded(f.mounted.frame.outer), true, "unavailable profile is explicitly nonpersistent across new bindings");
+    f.mounted.frame.summary.emit("click", { target: f.mounted.frame.summary.children[2] }); assert.equal(calloutExpanded(f.mounted.frame.outer), false);
+  }
+});
+
+test("rewritten callout headers retire old widget offers and replacement file owners cannot persist them", async t => {
+  const f = await liveCalloutFixture(t, { intents: true }), previous = f.mounted.frame;
+  previous.summary.emit("click", { target: previous.summary.children[2] }); assert.equal(calloutExpanded(previous.outer), false);
+  const from = f.cm.state.doc.toString().indexOf("> [!note]+ Rich title"), text = "> [!note]+ Rich title";
+  f.cm.dispatch({ changes: { from, to: from + text.length, insert: text } }); await Promise.resolve();
+  const writes = f.saved.length; previous.summary.emit("click", { target: previous.summary.children[2] }); assert.equal(f.saved.length, writes);
+  await f.mount(); assert.equal(calloutExpanded(f.mounted.frame.outer), true, "an explicit same-spelling header rewrite starts at Markdown defaults");
+  f.owner.file = { ...f.file }; f.mounted.frame.summary.emit("click", { target: f.mounted.frame.summary.children[2] });
+  assert.equal(calloutExpanded(f.mounted.frame.outer), true); assert.equal(f.saved.length, writes);
 });
 
 test("live preview rich callout read-only tasks stay disabled while view-only summaries work and explicit editable remount restores inputs", async t => {
@@ -1864,6 +2009,24 @@ test("obsolete Quick switcher aliases and file owners cannot open changed or dis
   app.vault.setSnapshot({ root: "foreign-fixture", name: "Other vault", files: [] });
   await assert.rejects(file.action(false), /no longer available/);
   assert.deepEqual(opened, []);
+});
+
+test("Quick switcher read-only targets preserve split/window intent and recheck actual registered viewer changes", async () => {
+  const { app, items, opened } = linkPreferenceFixture(["First.md", "plugin.custom", "unsupported.xyz"], {}, true);
+  let custom = "third-party-view";
+  app.workspace.viewTypeForExtension = extension => extension === "custom" ? custom : null;
+  const rows = items(), note = rows.find(row => row.path === "First.md"), viewer = rows.find(row => row.path === "plugin.custom");
+  assert.ok(viewer); assert.ok(!rows.some(row => row.path === "unsupported.xyz"));
+  await note.action("split"); await viewer.action("window"); assert.deepEqual(opened, [["First.md", "split"], ["plugin.custom", "window"]]);
+  custom = null; await assert.rejects(viewer.action("tab"), /no longer available/); assert.equal(opened.length, 2);
+  assert.equal(app.vault.readOnly, true); assert.deepEqual(app.vault.getFiles().map(file => file.path), ["First.md", "plugin.custom", "unsupported.xyz"]);
+});
+
+test("Quick switcher unresolved suggestions deduplicate globally while retaining the first exact creation owner", () => {
+  const { app, items } = linkPreferenceFixture(["A.md", "B.md"]); app.switcherSettings.showExistingOnly = false;
+  app.metadataCache.getDocument = path => ({ outgoing: [{ destination: null, link: { link: "Missing", kind: "wiki" } }, { destination: null, link: { link: path + " other", kind: "wiki" } }] });
+  const rows = items().filter(row => row.unresolved !== undefined);
+  assert.deepEqual(rows.map(row => row.unresolved), ["Missing", "A.md other", "B.md other"]); assert.equal(rows[0].detail, "Unresolved link in A.md");
 });
 
 test("Quick switcher keeps recent-file order separate from aliases, unresolved links and bookmark suggestions", () => {

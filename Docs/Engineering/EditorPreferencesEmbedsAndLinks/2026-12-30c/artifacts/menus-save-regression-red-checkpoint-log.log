@@ -1,0 +1,26 @@
+✔ real Workspace pipeline opens a clean same-pane missing note without saving unrelated dirty peers (216.4615ms)
+✖ real Workspace pipeline acknowledges its ordinary dirty-source save before opening a same-pane missing note (1.4292ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 341.7978
+
+✖ failing tests:
+
+test at tests\link-context-menu.test.mjs:89:1
+✖ real Workspace pipeline acknowledges its ordinary dirty-source save before opening a same-pane missing note (1.4292ms)
+  Error: The startup navigation owner or its latest view request changed.
+      at opening (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/link-context-menu-IqUyNQ/feature.mjs:41262:15)
+      at Workspace.applyLeafState (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/link-context-menu-IqUyNQ/feature.mjs:41508:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/link-context-menu-IqUyNQ/feature.mjs:41290:7
+      at async Workspace.setLeafState (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/link-context-menu-IqUyNQ/feature.mjs:41276:5)
+      at async Workspace.openInLeaf (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/link-context-menu-IqUyNQ/feature.mjs:41188:7)
+      at async openCapturedLink (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/link-context-menu-IqUyNQ/feature.mjs:5221:3)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/link-context-menu.test.mjs:93:6)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

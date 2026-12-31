@@ -60,11 +60,11 @@ export function planAttachmentPaths(names: readonly string[], folder: string, ex
   });
 }
 
-/** Explicit relative URLs retain spaces, punctuation and Unicode without wiki-link ambiguity. */
-export function attachmentMarkdown(path: string, sourcePath: string): string {
+/** Use the vault's link policy when supplied; standalone callers retain explicit relative URLs. */
+export function attachmentMarkdown(path: string, sourcePath: string, link?: string): string {
   const relative = attachmentLinkDestination(path, sourcePath);
   const label = path.split("/").at(-1)!.replace(/([\\\[\]])/g, "\\$1");
-  return (/\.(avif|gif|jpe?g|png|webp)$/i.test(path) ? "!" : "") + "[" + label + "](" + relative + ")";
+  return (/\.(avif|gif|jpe?g|png|webp)$/i.test(path) ? "!" : "") + (link ?? "[" + label + "](" + relative + ")");
 }
 
 export function attachmentLinkDestination(path: string, sourcePath: string): string {

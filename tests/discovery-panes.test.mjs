@@ -36,6 +36,17 @@ test("tag hierarchy consumes indexed counts once, constructs missing ancestors a
     ["#separate", 0, null, 1], ["#separate/child", 4, "#separate", 2], ["#work", 5, null, 1], ["#work/alpha", 3, "#work", 2], ["#work/beta", 1, "#work", 2],
   ]);
 });
+
+test("Tags chooses the strongest authored case while preserving canonical count totals and stable ties", () => {
+  const result = tags({ "#mixed": 1, "#MIXED": 4, "#Mixed": 4, "#mixed/child": 2, "#MIXED/Child": 7 }, { sortOrder: "alphabetical" });
+  assert.deepEqual(result.map(node => [node.key, node.tag, node.count]), [["#mixed", "#MIXED", 9], ["#mixed/child", "#MIXED/Child", 9]]);
+});
+
+test("Tags literal boolean filters retain only matching branches and their ancestors", () => {
+  const counts = { "#work": 4, "#work/urgent": 2, "#work/archive": 2, "#home/urgent": 1, "#other": 1 };
+  assert.deepEqual(tags(counts, { searchQuery: "work -archive" }).filter(node => node.visible).map(node => node.key), ["#work", "#work/urgent"]);
+  assert.deepEqual(tags(counts, { searchQuery: 'tag:#home OR "work/urgent"' }).filter(node => node.visible).map(node => node.key), ["#work", "#work/urgent", "#home", "#home/urgent"]);
+});
 test("four tag sorts apply to every sibling level with stable alphabetical frequency ties", () => {
   const counts = { "#c": 2, "#a": 5, "#b": 2, "#a/second": 1, "#a/first": 3 }, names = sortOrder => tags(counts, { sortOrder, useHierarchy: false }).map(node => node.key);
   assert.deepEqual(names("frequency"), ["#a", "#a/first", "#b", "#c", "#a/second"]);

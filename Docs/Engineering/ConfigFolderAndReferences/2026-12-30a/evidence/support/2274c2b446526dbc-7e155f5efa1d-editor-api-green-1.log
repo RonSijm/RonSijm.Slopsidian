@@ -1,0 +1,22 @@
+✔ actual source editor opens mixed LF/CRLF notes with correct heading lines and raw text (569.5972ms)
+✔ mixed-EOL source no-op and one real edit/Undo retain raw bytes, selection and plugin state (27.9748ms)
+✔ acknowledged synchronization into mixed-EOL notes retains raw text and real source decorations (7.358ms)
+✔ synchronizing after an edit removes the last lone LF uses the actual current editor separator (4.9718ms)
+✔ existing LF, uniform CRLF and standalone CR raw round trips survive source load, no-op and Undo (8.6538ms)
+✔ acknowledged block synchronization maps earlier Redo without making the marker an Undo step (3.8586ms)
+✔ setLine and replacement origins retain destination line endings and actual undo/redo (3.5773ms)
+✔ processLines reads unique ordered lines before writing and groups reversed overlapping selections in one undo (3.5597ms)
+✔ processLines includes an end-line column-zero caret, supports blank lines and read-null skips (4.2307ms)
+✔ processLines preserves a lone caret after an inserted prefix and refuses stale or invalid batches (3.9352ms)
+✔ wordAt uses CodeMirror Unicode word boundaries and reversed range scrolling retains both endpoints (2.8491ms)
+✔ focus/refresh and scroll helpers use the actual owning note pane and leave omitted axes unchanged (5.081ms)
+✔ exec dispatches real document, indentation, line movement and fold commands; unknown commands do not edit (8.3176ms)
+✔ public history and editing commands retain held mutation guards and read-only owner history (2.0783ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1164.6383

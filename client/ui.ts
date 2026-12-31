@@ -5,6 +5,7 @@ import { activeDoc } from "./realm";
 import { icon } from "./icons";
 import { cycleModalFocus, focusModalEdge, modalFocusAvailable } from "./modal-focus";
 import { focusModalInitialInput } from "./modal-initial-focus";
+import { mountNotice, syncNoticeLayout } from "./notice-layout";
 export { PluginSettingTab, SettingGroup, SettingPage, SettingTab } from "./settings";
 
 import type { Modifier } from "./hotkeys";
@@ -95,23 +96,21 @@ export class Keymap {
 }
 
 export class Notice {
-  readonly noticeEl = document.createElement("div");
-  readonly messageEl = this.noticeEl;
-  private readonly timer: number | null;
+  readonly noticeEl: HTMLElement;
+  readonly messageEl: HTMLElement;
+  private readonly hostWin: Window | null;
+  private readonly release: () => void;
+  private timer: number | null = null;
 
-  constructor(message: string | DocumentFragment, timeout = 5000) {
-    const doc = activeDoc();
-    let container = doc.querySelector(".notice-container");
-    if (!container) {
-      container = doc.createElement("div");
-      container.className = "notice-container";
-      container.setAttribute("aria-live", "polite");
-      doc.body.appendChild(container);
-    }
+  constructor(message: string | DocumentFragment, timeout = 5000, document: Document = activeDoc()) {
+    const doc = document;
+    this.hostWin = doc.defaultView;
+    this.noticeEl = doc.createElement("div");
+    this.messageEl = this.noticeEl;
     this.noticeEl.className = "notice";
     this.setMessage(message);
-    container.appendChild(this.noticeEl);
-    this.timer = timeout > 0 ? window.setTimeout(() => this.hide(), timeout) : null;
+    this.release = mountNotice(doc, this.noticeEl);
+    this.timer = timeout > 0 && this.hostWin && !this.hostWin.closed ? this.hostWin.setTimeout(() => this.hide(), timeout) : null;
   }
 
   setMessage(message: string | DocumentFragment): this {
@@ -121,9 +120,10 @@ export class Notice {
 
   hide(): void {
     if (this.timer !== null) {
-      window.clearTimeout(this.timer);
+      if (this.hostWin && !this.hostWin.closed) { this.hostWin.clearTimeout(this.timer); }
+      this.timer = null;
     }
-    this.noticeEl.remove();
+    this.release();
   }
 }
 
@@ -199,15 +199,18 @@ export class Modal {
   onOpen(): void {}
   onClose(): void {}
 
-  open(): void {
+  open(ownerDocument?: Document): void {
     if (this.opened) { return; }
     // A modal belongs to the window the user is working in, so one opened from a popout appears there.
-    const doc = this.hostDoc = activeDoc();
+    const doc = ownerDocument ?? activeDoc();
+    if (ownerDocument && (!doc.defaultView || doc.defaultView.closed || !doc.body?.isConnected)) { throw new Error("The dialog's source window is no longer available."); }
+    this.hostDoc = doc;
     const win = doc.defaultView ?? window;
     this.focusBefore = doc.activeElement instanceof HTMLElement ? doc.activeElement : null;
     this.backwards = false;
     this.opened = true;
     (doc.querySelector("dialog[open]") ?? doc.body).appendChild(this.containerEl);
+    syncNoticeLayout(doc);
     win.addEventListener("keydown", this.onKey, true);
     win.addEventListener("keydown", this.onTab);
     win.addEventListener("focusin", this.onFocus, true);
@@ -230,6 +233,7 @@ export class Modal {
     try {
       this.onClose();
     } finally {
+      syncNoticeLayout(this.hostDoc, this.modalEl);
       this.containerEl.remove();
       const win = this.hostWin ?? window, doc = this.hostDoc;
       this.hostWin = null;
@@ -251,6 +255,11 @@ export abstract class BaseComponent {
 
   then(callback: (component: this) => unknown): this { callback(this); return this; }
   setDisabled(disabled: boolean): this { this.disabled = disabled; return this; }
+}
+
+/** SDK .then methods configure fluent objects; they are not promise completion hooks. */
+function callbackCompletion(result: unknown): unknown {
+  return result instanceof BaseComponent || result instanceof Setting ? undefined : result;
 }
 
 export abstract class ValueComponent<T> extends BaseComponent {
@@ -279,7 +288,7 @@ export class AbstractTextComponent<T extends HTMLInputElement | HTMLTextAreaElem
   onChange(callback: (value: string) => unknown): this {
     this.inputEl.addEventListener("input", async () => {
       try {
-        await callback(this.inputEl.value);
+        await callbackCompletion(callback(this.inputEl.value));
       } catch (error) {
         reportError(error);
       }
@@ -313,13 +322,21 @@ export class TextAreaComponent extends AbstractTextComponent<HTMLTextAreaElement
 
 export class SliderComponent extends ValueComponent<number> {
   readonly sliderEl = document.createElement("input");
-  private instant = true;
+  private instant = false;
   private dynamicTooltip = false;
+  private changeCallback?: (value: number) => unknown;
 
   constructor(container: HTMLElement) {
     super();
     this.sliderEl.type = "range";
-    this.sliderEl.addEventListener("input", () => this.updateTooltip());
+    this.sliderEl.classList.add("slider");
+    this.sliderEl.dataset.ignoreSwipe = "true";
+    this.sliderEl.addEventListener("input", () => {
+      this.updateTooltip();
+      if (this.instant) { this.notifyInput(); }
+    });
+    this.sliderEl.addEventListener("change", () => { if (!this.instant) { this.notifyInput(); } });
+    this.sliderEl.addEventListener("click", event => event.stopPropagation());
     container.appendChild(this.sliderEl);
   }
 
@@ -335,24 +352,36 @@ export class SliderComponent extends ValueComponent<number> {
     this.updateTooltip();
     return this;
   }
-  getValue(): number { return Number(this.sliderEl.value); }
-  getValuePretty(): string { return String(this.getValue()); }
+  getValue(): number { return this.sliderEl.valueAsNumber; }
+  getValuePretty(): string {
+    const step = this.sliderEl.step, value = this.getValue();
+    return step === "any" || Number.parseFloat(step) < 1 ? value.toFixed(2) : String(value);
+  }
   setValue(value: number): this {
     if (!Number.isFinite(value)) { throw new Error("A slider value must be finite."); }
-    this.sliderEl.value = String(value); this.updateTooltip(); return this;
+    if (this.getValue() !== value) {
+      this.sliderEl.valueAsNumber = value;
+      this.updateTooltip();
+      // The public setter reports the requested value, even if the native range clamps it.
+      this.notifyChange(value);
+    }
+    return this;
   }
   setDynamicTooltip(): this { this.dynamicTooltip = true; this.updateTooltip(); return this; }
   private updateTooltip(): void {
     if (this.dynamicTooltip) { this.sliderEl.title = this.getValuePretty(); this.sliderEl.setAttribute("aria-valuetext", this.getValuePretty()); }
   }
   onChange(callback: (value: number) => unknown): this {
-    for (const type of ["input", "change"]) {
-      this.sliderEl.addEventListener(type, async () => {
-        if ((type === "input") !== this.instant) { return; }
-        try { await callback(this.getValue()); } catch (error) { reportError(error); }
-      });
-    }
+    this.changeCallback = callback;
     return this;
+  }
+  private notifyInput(): void {
+    try { this.notifyChange(this.getValue()); } catch (error) { reportError(error); }
+  }
+  private notifyChange(value: number): void {
+    const callback = this.changeCallback, result = callbackCompletion(callback?.(value));
+    // Keep callbacks synchronous; retain the host's reporting of asynchronous failures.
+    if (result !== undefined) { Promise.resolve(result).catch(reportError); }
   }
 }
 
@@ -376,7 +405,7 @@ export class ColorComponent extends ValueComponent<string> {
   }
   onChange(callback: (value: string) => unknown): this {
     this.colorPickerEl.addEventListener("input", async () => {
-      try { await callback(this.getValue()); } catch (error) { reportError(error); }
+      try { await callbackCompletion(callback(this.getValue())); } catch (error) { reportError(error); }
     });
     return this;
   }
@@ -418,7 +447,7 @@ export class ToggleComponent extends ValueComponent<boolean> {
   setTooltip(text: string): this { this.toggleEl.title = text; this.toggleEl.setAttribute("aria-label", text); return this; }
   onChange(callback: (value: boolean) => unknown): this {
     this.toggleEl.addEventListener("click", async () => {
-      try { await callback(this.getValue()); } catch (error) { reportError(error); }
+      try { await callbackCompletion(callback(this.getValue())); } catch (error) { reportError(error); }
     });
     return this;
   }
@@ -443,7 +472,7 @@ export class DropdownComponent extends ValueComponent<string> {
   setDisabled(disabled: boolean): this { super.setDisabled(disabled); this.selectEl.disabled = disabled; return this; }
   onChange(callback: (value: string) => unknown): this {
     this.selectEl.addEventListener("change", async () => {
-      try { await callback(this.getValue()); } catch (error) { reportError(error); }
+      try { await callbackCompletion(callback(this.getValue())); } catch (error) { reportError(error); }
     });
     return this;
   }
@@ -470,7 +499,7 @@ export class ButtonComponent extends BaseComponent {
   setDisabled(disabled: boolean): this { super.setDisabled(disabled); this.buttonEl.disabled = disabled; return this; }
   onClick(callback: (event: MouseEvent) => unknown): this {
     this.buttonEl.addEventListener("click", async event => {
-      try { await callback(event); } catch (error) { reportError(error); }
+      try { await callbackCompletion(callback(event)); } catch (error) { reportError(error); }
     });
     return this;
   }

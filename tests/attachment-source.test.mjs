@@ -174,12 +174,23 @@ test("A file replaced during the walk is refused on the opened handle before any
     },
     async open(...args) {
       const handle = await filesystem.open(...args);
-      return { stat: () => handle.stat(), close: () => handle.close(), read: (...args) => { reads++; return handle.read(...args); } };
+      return { stat: (...options) => handle.stat(...options), close: () => handle.close(), read: (...args) => { reads++; return handle.read(...args); } };
     }
   });
   await assert.rejects(read(root), /changed before/);
   assert.equal(swapped, true); assert.equal(reads, 0);
 }));
+
+test("64-bit file identities that round to the same Number still refuse replacement before reading", async () => {
+  const model = windowsFixture(), full = path.win32.join(model.base, "Top.bin"), original = model.node(full).info;
+  const before = 2n ** 60n, after = before + 1n; assert.equal(Number(before), Number(after));
+  const stat = (ino, options) => ({ ...original, ino: options?.bigint ? ino : Number(ino) });
+  const read = readerWithFilesystem({ ...model.adapter,
+    async lstat(value, options) { return value === full ? stat(before, options) : model.adapter.lstat(value, options); },
+    async open(value) { const handle = await model.adapter.open(value); return value === full ? { ...handle, stat: async options => stat(after, options) } : handle; }
+  }, path.win32);
+  await assert.rejects(read(model.root), /changed before/); assert.equal(model.reads(), 0);
+});
 
 test("A selected root that is itself a link is refused", () => fixture(async base => {
   const outside = join(base, "Outside"), link = join(base, "RootLink"); await mkdir(outside); await writeFile(join(outside, "Sentinel.bin"), "SECRET");

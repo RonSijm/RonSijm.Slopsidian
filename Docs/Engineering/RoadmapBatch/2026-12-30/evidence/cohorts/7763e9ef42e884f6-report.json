@@ -1,0 +1,471 @@
+{
+  "status": "passed",
+  "issue": "Slopsidian-tyv.21",
+  "sourceFingerprint": "90b33c2c45d592267e24b65bc9339612e1dbff4fe133d4c90117fd2d1654784f",
+  "sourceInputs": 1360,
+  "cohort": "apps-1",
+  "endpoint": "http://127.0.0.1:58800/",
+  "scope": "Fresh fully hidden processes use the same original native fixture/data directory and browser profile/origin. No reseeding or fixture overwrite. Restored actual row listeners use a synthetic auxclick; no OS clipboard, physical input or external target is used.",
+  "hosts": {
+    "native": {
+      "status": "passed",
+      "checks": [
+        "Fresh process restores the complete acknowledged six-schema document, renamed targets, unknown fields and creation times without reseeding",
+        "Restored controller lookups, mutation methods and native Bookmarks hover registration use the fresh provider",
+        "Fresh actual row listener opens the current renamed or cached file by middle click into exactly one real new tab",
+        "Fresh hover handler resolves the saved block through the actual Page preview registry and disposes normally",
+        "Physical configuration bytes equal the exact last acknowledged pre-restart SHA-256 without a setup write",
+        "After restart the old-path replacement remains separate, typed bookmarks keep their renamed path, and opaque future path metadata is unchanged",
+        "All original note and binary bytes retain their independently recorded values in the fresh process",
+        "Restart browsing performs zero Bookmarks configuration writes and zero external requests"
+      ],
+      "captures": [
+        {
+          "label": "restored-supported-targets",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\restart-1\\native\\restored-supported-targets.png",
+          "sha256": "53aec1ea7eba353909f817850ebef6726b486adaabeb8b6fbfa5cab89b46cb4e"
+        },
+        {
+          "label": "restored-block-preview",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\restart-1\\native\\restored-block-preview.png",
+          "sha256": "e501b4d1752cea4d28252b4f1ab2f65d4779849f2e561681b18bc147946ec856"
+        }
+      ],
+      "files": [
+        {
+          "path": "Notes/Renamed.md",
+          "sha256": "83ef569c20b6bf7f338c21f3e0162a008fe10699dfb5f03dd6cb0c77ee5b61e6",
+          "bytes": 75
+        },
+        {
+          "path": "Notes/Two.md",
+          "sha256": "a7a81466019a7e1d6e448ca8905847ad8a432358a6a78e8b78cf19b5e2c1ae16",
+          "bytes": 40
+        },
+        {
+          "path": "Peer.md",
+          "sha256": "fd813b6137658c5d30be5640724566ef449774081651c0f5b52b2a2cc8d297c9",
+          "bytes": 46
+        },
+        {
+          "path": "Assets/Blob.bin",
+          "sha256": "d8923e8a4a4a72a18c4350b2b7e35fb5c8e8dd120ff1a51abc39cf765779ef9a",
+          "bytes": 24
+        }
+      ],
+      "session": {
+        "host": "native",
+        "status": "passed",
+        "startedAt": "2026-12-30T14:07:06.191Z",
+        "mode": "background",
+        "exceptions": [],
+        "consoleErrors": [],
+        "dialogs": [],
+        "pid": 79812,
+        "shellMs": 3146.4449,
+        "exit": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "shutdown": {
+          "exited": true,
+          "forced": false,
+          "elapsedMs": 439.5174999999999,
+          "deadlineMs": 10000
+        },
+        "windows": {
+          "count": 1,
+          "show": 0,
+          "focus": 0,
+          "states": [
+            {
+              "id": 1,
+              "title": "Slopsidian",
+              "reason": "created",
+              "background": true,
+              "at": "2026-12-30T14:07:07.704Z",
+              "destroyed": false,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              }
+            },
+            {
+              "id": 1,
+              "title": "Slopsidian",
+              "reason": "closed",
+              "background": true,
+              "at": "2026-12-30T14:07:12.306Z",
+              "destroyed": true,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              }
+            }
+          ]
+        },
+        "errorLogAudit": {
+          "status": "passed",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\restart-1\\native\\session\\native-performance-errors.jsonl",
+          "nativePaths": [
+            "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\apps-1\\native\\data\\smoke-profile-budget\\logs\\errors-2026-12-30.jsonl"
+          ],
+          "records": 0,
+          "expected": 0,
+          "unexpected": [],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "includesFinalTeardown": true
+        }
+      }
+    },
+    "opfs": {
+      "status": "passed",
+      "checks": [
+        "Fresh process restores the complete acknowledged six-schema document, renamed targets, unknown fields and creation times without reseeding",
+        "Restored controller lookups, mutation methods and native Bookmarks hover registration use the fresh provider",
+        "Fresh actual row listener opens the current renamed or cached file by middle click into exactly one real new tab",
+        "Fresh hover handler resolves the saved block through the actual Page preview registry and disposes normally",
+        "Physical configuration bytes equal the exact last acknowledged pre-restart SHA-256 without a setup write",
+        "After restart the old-path replacement remains separate, typed bookmarks keep their renamed path, and opaque future path metadata is unchanged",
+        "All original note and binary bytes retain their independently recorded values in the fresh process",
+        "Restart browsing performs zero Bookmarks configuration writes and zero external requests"
+      ],
+      "captures": [
+        {
+          "label": "restored-supported-targets",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\restart-1\\opfs\\restored-supported-targets.png",
+          "sha256": "43829b3af8083bcdd24aff2649a34384ef0f7f267314080958d8f311659e622e"
+        },
+        {
+          "label": "restored-block-preview",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\restart-1\\opfs\\restored-block-preview.png",
+          "sha256": "015229e96cfd75022386d0b36a10d02b0e8d02d0eebf9f61f54a1acb33beb102"
+        }
+      ],
+      "recent": {
+        "text": "Reconnect Budget-7b7bf36d-ca00-4d75-8fd4-c34aa91870ca",
+        "id": "browser-vault:d6673d66-fe8c-49db-83a2-f2777d014312"
+      },
+      "files": [
+        {
+          "path": "Notes/Renamed.md",
+          "sha256": "83ef569c20b6bf7f338c21f3e0162a008fe10699dfb5f03dd6cb0c77ee5b61e6",
+          "bytes": 75
+        },
+        {
+          "path": "Notes/Two.md",
+          "sha256": "a7a81466019a7e1d6e448ca8905847ad8a432358a6a78e8b78cf19b5e2c1ae16",
+          "bytes": 40
+        },
+        {
+          "path": "Peer.md",
+          "sha256": "fd813b6137658c5d30be5640724566ef449774081651c0f5b52b2a2cc8d297c9",
+          "bytes": 46
+        },
+        {
+          "path": "Assets/Blob.bin",
+          "sha256": "d8923e8a4a4a72a18c4350b2b7e35fb5c8e8dd120ff1a51abc39cf765779ef9a",
+          "bytes": 24
+        }
+      ],
+      "session": {
+        "host": "browser",
+        "status": "passed",
+        "startedAt": "2026-12-30T14:07:12.671Z",
+        "mode": "background",
+        "exceptions": [],
+        "consoleErrors": [],
+        "dialogs": [],
+        "pid": 71608,
+        "shellMs": 2662.2559999999994,
+        "shutdown": {
+          "drain": {
+            "app": true,
+            "lifecycle": [
+              {
+                "name": "workspace",
+                "idle": true
+              },
+              {
+                "name": "configuration",
+                "idle": true
+              }
+            ],
+            "polls": 0,
+            "drained": true,
+            "preparedClose": true
+          },
+          "committed": true,
+          "acknowledged": true,
+          "exited": true,
+          "forced": false,
+          "early": false,
+          "deadlineHit": false,
+          "requestError": "Owned CDP target closed: Runtime.evaluate; owned expression: console.log(\"SLOPSIDIAN_QUIT 013d01bf-fced-49c7-974a-4657b7b00836\")",
+          "deadlineMs": 10000,
+          "timeline": [
+            {
+              "phase": "drain-started",
+              "at": "2026-12-30T14:07:19.501Z",
+              "elapsedMs": 0.07069999999839638
+            },
+            {
+              "phase": "drain-finished",
+              "at": "2026-12-30T14:07:19.501Z",
+              "elapsedMs": 0.10309999999844877,
+              "drained": true
+            },
+            {
+              "phase": "request-dispatched",
+              "at": "2026-12-30T14:07:19.501Z",
+              "elapsedMs": 0.15029999999933352
+            },
+            {
+              "phase": "acknowledged",
+              "at": "2026-12-30T14:07:19.507Z",
+              "elapsedMs": 6.195699999998396
+            },
+            {
+              "phase": "process-exited",
+              "at": "2026-12-30T14:07:19.915Z",
+              "elapsedMs": 414.1273999999994,
+              "exitCode": 0,
+              "signal": null
+            }
+          ]
+        },
+        "windows": {
+          "count": 1,
+          "show": 0,
+          "focus": 0,
+          "states": [
+            {
+              "id": 1,
+              "title": "",
+              "reason": "created",
+              "background": true,
+              "at": "2026-12-30T14:07:13.045Z",
+              "destroyed": false,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              },
+              "windowCount": 1
+            },
+            {
+              "id": 1,
+              "title": "",
+              "reason": "closed",
+              "background": true,
+              "at": "2026-12-30T14:07:19.510Z",
+              "destroyed": true,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              },
+              "windowCount": 0
+            }
+          ]
+        },
+        "errorLogAudit": {
+          "status": "passed",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\restart-1\\opfs\\session\\browser-performance-errors.jsonl",
+          "nativePaths": [
+            "C:\\Users\\Ron\\AppData\\Local\\Temp\\bookmark-targets-Tp5Zmp\\logs\\errors-web-host.jsonl"
+          ],
+          "records": 0,
+          "expected": 0,
+          "unexpected": [],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "includesFinalTeardown": true
+        }
+      }
+    },
+    "readonly": {
+      "status": "passed",
+      "checks": [
+        "Fresh process restores the complete acknowledged six-schema document, renamed targets, unknown fields and creation times without reseeding",
+        "Restored controller lookups, mutation methods and native Bookmarks hover registration use the fresh provider",
+        "Fresh actual row listener opens the current renamed or cached file by middle click into exactly one real new tab",
+        "Fresh hover handler resolves the saved block through the actual Page preview registry and disposes normally",
+        "Fresh cache-only process refuses every controller writer and retains all original cached blobs exactly",
+        "All original note and binary bytes retain their independently recorded values in the fresh process",
+        "Restart browsing performs zero Bookmarks configuration writes and zero external requests"
+      ],
+      "captures": [
+        {
+          "label": "restored-supported-targets",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\restart-1\\readonly\\restored-supported-targets.png",
+          "sha256": "055acadc26f58ef2d0dad16a78fea77ca1a0db63ba9c39c960bed930933c01d0"
+        },
+        {
+          "label": "restored-block-preview",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\restart-1\\readonly\\restored-block-preview.png",
+          "sha256": "6d96d2008d2fc3a2fc01e577810d3002df3d8f2c8ff554f629dda17405a8d601"
+        }
+      ],
+      "recent": {
+        "text": "Open cached slopsidian-fixtures/bookmark-targets-1798639562733/ (main)",
+        "id": "github-vault:%5B%22slopsidian-fixtures%2Fbookmark-targets-1798639562733%22%2C%22main%22%2C%22%22%5D"
+      },
+      "files": [
+        {
+          "path": "Notes/One.md",
+          "sha256": "83ef569c20b6bf7f338c21f3e0162a008fe10699dfb5f03dd6cb0c77ee5b61e6",
+          "bytes": 75
+        },
+        {
+          "path": "Notes/Two.md",
+          "sha256": "a7a81466019a7e1d6e448ca8905847ad8a432358a6a78e8b78cf19b5e2c1ae16",
+          "bytes": 40
+        },
+        {
+          "path": "Peer.md",
+          "sha256": "fd813b6137658c5d30be5640724566ef449774081651c0f5b52b2a2cc8d297c9",
+          "bytes": 46
+        },
+        {
+          "path": "Assets/Blob.bin",
+          "sha256": "d8923e8a4a4a72a18c4350b2b7e35fb5c8e8dd120ff1a51abc39cf765779ef9a",
+          "bytes": 24
+        }
+      ],
+      "session": {
+        "host": "browser",
+        "status": "passed",
+        "startedAt": "2026-12-30T14:07:19.919Z",
+        "mode": "background",
+        "exceptions": [],
+        "consoleErrors": [],
+        "dialogs": [],
+        "pid": 58552,
+        "shellMs": 2571.006299999999,
+        "shutdown": {
+          "drain": {
+            "app": true,
+            "lifecycle": [
+              {
+                "name": "workspace",
+                "idle": true
+              },
+              {
+                "name": "configuration",
+                "idle": true
+              }
+            ],
+            "polls": 0,
+            "drained": true,
+            "preparedClose": true
+          },
+          "committed": true,
+          "acknowledged": true,
+          "exited": true,
+          "forced": false,
+          "early": false,
+          "deadlineHit": false,
+          "requestError": null,
+          "deadlineMs": 10000,
+          "timeline": [
+            {
+              "phase": "drain-started",
+              "at": "2026-12-30T14:07:24.986Z",
+              "elapsedMs": 0.01870000000053551
+            },
+            {
+              "phase": "drain-finished",
+              "at": "2026-12-30T14:07:24.986Z",
+              "elapsedMs": 0.028800000000046566,
+              "drained": true
+            },
+            {
+              "phase": "request-dispatched",
+              "at": "2026-12-30T14:07:24.986Z",
+              "elapsedMs": 0.042699999998148996
+            },
+            {
+              "phase": "acknowledged",
+              "at": "2026-12-30T14:07:24.990Z",
+              "elapsedMs": 3.6625999999996566
+            },
+            {
+              "phase": "process-exited",
+              "at": "2026-12-30T14:07:25.320Z",
+              "elapsedMs": 333.72899999999936,
+              "exitCode": 0,
+              "signal": null
+            }
+          ]
+        },
+        "windows": {
+          "count": 1,
+          "show": 0,
+          "focus": 0,
+          "states": [
+            {
+              "id": 1,
+              "title": "",
+              "reason": "created",
+              "background": true,
+              "at": "2026-12-30T14:07:20.336Z",
+              "destroyed": false,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              },
+              "windowCount": 1
+            },
+            {
+              "id": 1,
+              "title": "",
+              "reason": "closed",
+              "background": true,
+              "at": "2026-12-30T14:07:24.993Z",
+              "destroyed": true,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              },
+              "windowCount": 0
+            }
+          ]
+        },
+        "errorLogAudit": {
+          "status": "passed",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\restart-1\\readonly\\session\\browser-performance-errors.jsonl",
+          "nativePaths": [
+            "C:\\Users\\Ron\\AppData\\Local\\Temp\\bookmark-targets-wvxGBF\\logs\\errors-web-host.jsonl"
+          ],
+          "records": 0,
+          "expected": 0,
+          "unexpected": [],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "includesFinalTeardown": true
+        }
+      }
+    }
+  }
+}

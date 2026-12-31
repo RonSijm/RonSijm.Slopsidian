@@ -1,0 +1,64 @@
+{
+  "id": "Slopsidian-0iw.39",
+  "title": "Recover Markdown fold classification after parser deadlines",
+  "description": "A private final Bookmarks full gate failed an unchanged editor-folding test; the isolated file failed a different range assertion, while MAIN had a passing isolated run. Preserve those distinct observations. Read-only deterministic diagnosis proves editor-folding.ts creates a separate Markdown state, ensureSyntaxTree(...,50) can return null, and markdownStates permanently caches that null by immutable Text. Completing the real caller parser and updating its state does not repair the cached classification. availableEditorFold also reads the caller tree, and the plain-state semantic fixture has no EditorView parser worker. Fix parser readiness/caching without removing bounds, weakening fold semantics or claiming an unchanged passing retry erases the failed gate. Preserve the wider Markdown and folding presentation contracts. Evidence: .runtime/parallel-roadmap-2026-12-30c/bookmarks-contract/.runtime/bookmarks-contract-2026-12-30/folding-diagnosis.json; diagnostic script and exact full/isolated failures retained with source hashes.",
+  "acceptance_criteria": "Reuse a completed actual canonical Markdown tree when valid; retain independently parsed Markdown classification for plugin/stream languages. An incomplete bounded parse is pending rather than permanently poisoned for the same Text; permit recovery with real parser/state progress while bounding work per update rather than reparsing per gutter row. Keep the1MiB cap,50ms budget and conservative unknown result when not ready. Preserve ATX/setext/list/code/frontmatter classification, disabled-kind behavior, source, selection, Undo and plugin-state ownership. Existing semantic tests must explicitly establish parser readiness and keep all semantic assertions. Add a deterministic timeout-then-progress regression on the same immutable Text, verify red-before/green-after, focused cases and final integrated gates. Do not change dependencies or timeouts; keep unrelated shutdown failures explicit.",
+  "status": "in_progress",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "RonSijm",
+  "owner": "RonSijm",
+  "created_at": "2026-12-30T12:55:46Z",
+  "created_by": "RonSijm",
+  "updated_at": "2026-12-30T12:55:55Z",
+  "started_at": "2026-12-30T12:55:55Z",
+  "lease_expires_at": "2026-12-30T13:00:55Z",
+  "heartbeat_at": "2026-12-30T12:55:55Z",
+  "labels": [
+    "area-editor",
+    "roadmap"
+  ],
+  "dependencies": [
+    {
+      "id": "Slopsidian-0iw",
+      "title": "Markdown editing, rendering and authoring",
+      "description": "Finish the documented editor, renderer, syntax, embeds, tables and export gaps while preserving exact source, shared Undo and conflict ownership.\n\nRemaining roadmap work: do not infer completion from an older fixed candidate score or a passing retry. Keep host limitations, version-specific evidence and intentional extensions explicit.\n\nProvenance: roadmap-backfill-2026-12-27; source checkout D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code; checkout HEAD f479a9f71551fdf40c50218e08dd44b943d55e3b. Source excerpts retain their original dated evidence and may mention narrower or superseded historical gaps; the normalized scope above controls this issue.\n\nSource evidence:\n\nDocs/Project/ROADMAP.md:265-277\nSHA-256 of source file: 0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b\nOther genuine gaps include broader highlighting languages/dialects, unrestricted\nReading regex and wider grammar/scale, heading output beyond ATX and grammar beyond\nsupported document-level ATX/Setext ancestry, authoring beyond supported top-level\nprose/lists/quotes/closed fences/tables/callouts, file-tree transfers beyond reviewed\nsame-app selected-Markdown folder drops across Files panes and binary/folder batch operations, binary/folder bulk removal and recovery beyond saved Markdown notes, browser direct folder restoration, complete Properties types/\nstructured link widgets/ranking, complete native\ncursor/scroll/history equivalence, broader text controls, native macOS/Linux and\nactual OS dictionary word-write acceptance, non-Markdown/popout export,\nlocalization and OS file associations. The detailed feature pages and package\nrows retain these requirements. Completed subsets do not close their broader\nparity packages.\n\n[Reviewed adjacent map/list moves in proven YAML layouts](../Engineering/NAVIGATION-CREATION-2026-11-20.md) and [arbitrary final-position moves in proven layouts](../Engineering/FILTERS-POSITION-FORMATTING-2026-11-21.md) are delivered. Current open structured-Properties work is wider or ambiguous map/list layouts, reordering outside the proved layouts/review limits, broader types/link widgets/ranking and full serialization parity. [Proven implicit-null insertion, nested key rename and empty Map/List creation](../Engineering/EDITABLE-DATA-AND-CANVAS-2026-11-20.md) are delivered. Eligible closed-note nested operations now use [explicit visible Source review](../Engineering/EXPORT-HANDOFF-HISTORY-2026-11-20.md). Reviewed scalar insertion and entry removal in the [proven structural subset](../Engineering/INLINE-STRUCTURE-AUDIO-2026-11-19.md) are delivered. Inline-note work still includes nested/cross-paragraph grammar and native editable embeds. Recovery retains native database import/storage/privacy/API, unobserved/ambiguous rename identity, unsaved-draft and abrupt-failure requirements. Actual selected-note Windows Recycle Bin execution is accepted only within the later [rich-editing scope](../Engineering/RICH-EDITING-2026-11-18.md); folder/binary/root batches, other platforms and atomic/crash-durable transactions remain open.",
+      "acceptance_criteria": "Remaining child work has a verified disposition; supported behavior has reproducible source-bound runtime evidence and documented host limits. Close the epic only when its agreed remaining contract is fulfilled.",
+      "status": "open",
+      "priority": 1,
+      "issue_type": "epic",
+      "owner": "RonSijm",
+      "created_at": "2026-12-27T12:28:16Z",
+      "created_by": "RonSijm",
+      "updated_at": "2026-12-27T12:28:16Z",
+      "external_ref": "slopsidian-roadmap:epic-editor",
+      "metadata": {
+        "roadmap_import": {
+          "key": "epic-editor",
+          "batch": "roadmap-backfill-2026-12-27",
+          "sources": [
+            {
+              "end": 277,
+              "file": "Docs/Project/ROADMAP.md",
+              "line": 265,
+              "sha256": "0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b"
+            }
+          ],
+          "source_head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+          "source_root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+          "classification": "area-epic"
+        }
+      },
+      "labels": [
+        "area-editor",
+        "roadmap"
+      ],
+      "dependency_type": "parent-child"
+    }
+  ],
+  "parent": "Slopsidian-0iw",
+  "dependent_count": 0,
+  "dependency_count": 1,
+  "comment_count": 0,
+  "revision": "8224562356870949200"
+}

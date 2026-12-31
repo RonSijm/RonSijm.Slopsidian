@@ -54,23 +54,31 @@ function acceptQuit({ nonce, message, frame, mainFrame, frameUrl, origin }) {
  * `acked` resolves true only on the real nonce acknowledgement; `exited` resolves when the process ends.
  */
 async function acknowledgedQuit({ drain, sendRequest, acked, exited, kill, deadlineMs = 10000 }) {
+  const started = performance.now(), timeline = [];
+  const mark = (phase, detail = {}) => timeline.push({ phase, at: new Date().toISOString(), elapsedMs: performance.now() - started, ...detail });
+  const evidence = () => ({ deadlineMs, timeline: timeline.map(item => ({ ...item })) });
+  mark("drain-started");
   const drained = await drain();
+  mark("drain-finished", { drained: drained?.drained === true });
   if (!drained?.drained) {
     // The normal quit request is never committed after a failed drain; the owned process is stopped explicitly instead.
-    await kill();
-    return { drain: drained, committed: false, acknowledged: false, exited: false, forced: true, cleanup: "killed-after-failed-drain" };
+    mark("forced-stop-started"); await kill(); mark("forced-stop-finished");
+    return { drain: drained, committed: false, acknowledged: false, exited: false, forced: true, cleanup: "killed-after-failed-drain", ...evidence() };
   }
   let timer;
-  const deadline = new Promise(resolve => { timer = setTimeout(() => resolve("deadline"), deadlineMs); });
+  const deadline = new Promise(resolve => { timer = setTimeout(() => { mark("deadline"); resolve("deadline"); }, deadlineMs); });
   try {
+    // Observe the actual child event independently of the host's JS exit events.
+    exited.then(value => mark("process-exited", { exitCode: value?.exitCode ?? (Number.isInteger(value) ? value : null), signal: value?.signal ?? null }), () => {});
+    mark("request-dispatched");
     const request = Promise.resolve(sendRequest()).then(() => null, error => String(error?.message ?? error));
-    const confirmedAck = acked.then(value => value === true ? "ack" : new Promise(() => {}));
+    const confirmedAck = acked.then(value => { if (value === true) { mark("acknowledged"); return "ack"; } return new Promise(() => {}); });
     const first = await Promise.race([confirmedAck, exited.then(() => "exit"), deadline]);
     const acknowledged = first === "ack";
     const stopped = first === "exit" || (acknowledged && await Promise.race([exited.then(() => true), deadline.then(() => false)]));
     let forced = false;
-    if (!stopped) { forced = true; await kill(); }
-    return { drain: drained, committed: true, acknowledged, exited: Boolean(stopped), forced, early: first === "exit", deadlineHit: first === "deadline" || (acknowledged && !stopped), requestError: await Promise.race([request, Promise.resolve(undefined)]) ?? null };
+    if (!stopped) { forced = true; mark("forced-stop-started"); await kill(); mark("forced-stop-finished"); }
+    return { drain: drained, committed: true, acknowledged, exited: Boolean(stopped), forced, early: first === "exit", deadlineHit: first === "deadline" || (acknowledged && !stopped), requestError: await Promise.race([request, Promise.resolve(undefined)]) ?? null, ...evidence() };
   } finally { clearTimeout(timer); }
 }
 

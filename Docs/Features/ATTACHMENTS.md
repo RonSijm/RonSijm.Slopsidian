@@ -1,5 +1,9 @@
 # Import attachments into notes
 
+## Slides menus and SVG embeds, 2026-12-28
+
+Local SVG embeds now work consistently through guarded native and writable OPFS resource transports as well as cached read-only. Reading, Live Preview and Slides apply the existing strict file-viewer sanitizer before creating owned image URLs; real removed content and malformed XML have visible states. Raw bytes remain unchanged and new SVG transports enforce 16 MiB before/after read. Wider SVG grammar/sizing/export/interaction remains open. [Behavior, actual captures and validation](../Engineering/CONTEXT-MENU-INVENTORY.md#slides-menus-and-svg-embeds-2026-12-28).
+
 [Feature-parity index](../FEATURE-PARITY.md)
 
 Built-in Markdown notes support local attachment import on desktop and

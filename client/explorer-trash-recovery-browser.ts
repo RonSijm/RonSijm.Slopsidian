@@ -2,7 +2,7 @@ import { BrowserVaultError, browserVaultPath, type SavedVaultHandle } from "./br
 import type { VaultTrashEntry, VaultTrashListing, VaultTrashPreview, VaultTrashRestoreItem, VaultTrashRestoreReview, VaultTrashRestoreResult } from "./contracts";
 
 const LIMIT = 500, BYTES = 1024 * 1024, LIFETIME = 10 * 60 * 1000;
-interface Ticket { root: string; entry: VaultTrashEntry; handle: FileSystemFileHandle; trash: FileSystemDirectoryHandle; at: number }
+interface Ticket { root: string; rootHandle: FileSystemDirectoryHandle; entry: VaultTrashEntry; handle: FileSystemFileHandle; trash: FileSystemDirectoryHandle; at: number }
 const missing = (error: unknown): boolean => error instanceof DOMException && error.name === "NotFoundError";
 async function folder(root: FileSystemDirectoryHandle, path: string): Promise<FileSystemDirectoryHandle> { let result = root; for (const part of path.split("/").filter(Boolean)) result = await result.getDirectoryHandle(part); return result; }
 async function digest(bytes: Uint8Array<ArrayBuffer>): Promise<string> { return [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map(value => value.toString(16).padStart(2, "0")).join(""); }
@@ -11,6 +11,7 @@ const refuse = (text: string): never => { throw new BrowserVaultError(409, text 
 /** Transient identity-bound reviews never infer a deleted note's original folder. */
 export class BrowserTrashRecovery {
   private readonly tickets = new Map<string, Ticket>();
+  clear(): void { this.tickets.clear(); }
   private prune(): void {
     const cutoff = Date.now() - LIFETIME;
     for (const [key, value] of this.tickets) if (value.at < cutoff) this.tickets.delete(key);
@@ -29,7 +30,7 @@ export class BrowserTrashRecovery {
       const file = await (handle as FileSystemFileHandle).getFile();
       if (file.size > BYTES) { ignored++; continue; }
       const entry = { path: ".trash/" + name, name, size: file.size, mtime: file.lastModified, token: crypto.randomUUID() };
-      this.tickets.set(entry.token, { root: root.id, entry, handle: handle as FileSystemFileHandle, trash, at: Date.now() }); entries.push(entry);
+      this.tickets.set(entry.token, { root: root.id, rootHandle:root.handle, entry, handle: handle as FileSystemFileHandle, trash, at: Date.now() }); entries.push(entry);
     }
     this.prune(); return { root: root.id, entries: entries.sort((a, b) => a.name.localeCompare(b.name)), ignored, canRestore: false };
   }
@@ -39,15 +40,16 @@ export class BrowserTrashRecovery {
     return ticket;
   }
   private async read(root: SavedVaultHandle, ticket: Ticket): Promise<VaultTrashPreview> {
-    if (!await (await root.handle.getDirectoryHandle(".trash")).isSameEntry(ticket.trash)) refuse("The trash folder was replaced.");
+    if (this.tickets.get(ticket.entry.token) !== ticket || !await root.handle.isSameEntry(ticket.rootHandle) || !await (await root.handle.getDirectoryHandle(".trash")).isSameEntry(ticket.trash)) refuse("The vault selection changed or the trash folder was replaced.");
     const handle = await ticket.trash.getFileHandle(ticket.entry.name);
     if (!await handle.isSameEntry(ticket.handle)) refuse("The trash note was replaced.");
     const file = await handle.getFile();
     if (file.size !== ticket.entry.size || file.lastModified !== ticket.entry.mtime || file.size > BYTES) refuse("The listed trash note changed.");
     const bytes = new Uint8Array(await file.arrayBuffer()); let content: string;
     try { content = new TextDecoder("utf-8", { fatal: true }).decode(bytes); } catch { throw new BrowserVaultError(422, "Only valid UTF-8 Markdown trash notes can be previewed or restored."); }
-    if (!await (await ticket.trash.getFileHandle(ticket.entry.name)).isSameEntry(handle)) refuse("The trash note was replaced while reading.");
-    return { root: root.id, entry: ticket.entry, content, version: await digest(bytes), hasBom: bytes[0] === 239 && bytes[1] === 187 && bytes[2] === 191 };
+    const version = await digest(bytes), current = await ticket.trash.getFileHandle(ticket.entry.name), observed = await current.getFile();
+    if (this.tickets.get(ticket.entry.token) !== ticket || !await (await root.handle.getDirectoryHandle(".trash")).isSameEntry(ticket.trash) || !await current.isSameEntry(handle) || observed.size !== file.size || observed.lastModified !== file.lastModified || bytes.length !== file.size) refuse("The trash note changed while reading.");
+    return { root: root.id, entry: ticket.entry, content, version, hasBom: bytes[0] === 239 && bytes[1] === 187 && bytes[2] === 191 };
   }
   preview(root: SavedVaultHandle, path: unknown, token: unknown): Promise<VaultTrashPreview> { return this.read(root, this.ticket(root, path, token)); }
   async review(root: SavedVaultHandle, values: unknown, selectedFolder: unknown): Promise<VaultTrashRestoreReview> {

@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "status": "private-activation-fix-targeted-passed-awaiting-root-promotion-and-runtime",
+  "sourceBefore": "962c94d32c05f259ea352d18d8b21b6c6bac38a7070726350080107ba4334367",
+  "sourceInputsBefore": 1443,
+  "entries": [
+    {
+      "path": "client/app.ts",
+      "kind": "shared-reversible-slices",
+      "before": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\activation-fix-1\\before\\client\\app.ts",
+        "bytes": 24602,
+        "sha256": "63c1627cd9b6da5ea7e4325fb66f6fb2716a7a030e74e76912be19c6d8e89ecf"
+      },
+      "after": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\activation-fix-1\\payload\\client\\app.ts",
+        "bytes": 24643,
+        "sha256": "a35bf5b3b04c0edddf84d76cbc2b43809c8d3cc9f962b418b21782284cc4708e"
+      },
+      "patches": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\activation-fix-1\\frozen-delta-1\\patches\\client\\app.ts.json",
+        "bytes": 488,
+        "sha256": "75ca84dbbafb0662ede79b6104c4e991d3bd34f32031eca0aecf7d0762009ce8"
+      }
+    },
+    {
+      "path": "client/desktop-ui.ts",
+      "kind": "shared-reversible-slices",
+      "before": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\activation-fix-1\\before\\client\\desktop-ui.ts",
+        "bytes": 76214,
+        "sha256": "c54f593e53fd89eb700234c60653dcb47d604eb3b60fd8022423bcc405304252"
+      },
+      "after": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\activation-fix-1\\payload\\client\\desktop-ui.ts",
+        "bytes": 76250,
+        "sha256": "3eb662cc77962720a798ec624efe3672615f8f52b0dc73c9795df1d2232571d4"
+      },
+      "patches": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\activation-fix-1\\frozen-delta-1\\patches\\client\\desktop-ui.ts.json",
+        "bytes": 582,
+        "sha256": "78d8e037823f1ba1d60742a678f401af2444d782d92e6fa18acf47883a8af238"
+      }
+    },
+    {
+      "path": "tests/editor-display-preferences.test.mjs",
+      "kind": "shared-reversible-slices",
+      "before": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\activation-fix-1\\before\\tests\\editor-display-preferences.test.mjs",
+        "bytes": 18850,
+        "sha256": "aa76f1a75749fdcae18976a254c901e125c6963efa8202dcb1c8b95654b5d7fc"
+      },
+      "after": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\activation-fix-1\\payload\\tests\\editor-display-preferences.test.mjs",
+        "bytes": 23393,
+        "sha256": "dc8850f8d6b3c68633f54e940071c75f807d7af5cfb1ddeaec9b3cc84bdb5c47"
+      },
+      "patches": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\activation-fix-1\\frozen-delta-1\\patches\\tests\\editor-display-preferences.test.mjs.json",
+        "bytes": 4975,
+        "sha256": "268b788892f37b3a9bc1f51850bb1b6cb55437ee9c539031e72ebbf149e41cb6"
+      }
+    }
+  ],
+  "behavior": "Optional activation forwarding preserves ordinary App.openFile defaults. QuickSwitcher file/alias and native typed/unresolved creation explicitly request active:true. Existing leases, native-file fallback, palette and focusNewTab defaults are byte-preserved outside exact slices.",
+  "checks": {
+    "counterfactual": {
+      "passed": 339,
+      "failed": 3,
+      "scope": "Same final assertions, two actual original source files; only allocation/render-storage ports",
+      "log": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\activation-fix-1\\before.log",
+        "bytes": 22402,
+        "sha256": "69214240fce6012dbdba776830be80329c119dbf5c92c2040f360db0f182ea45"
+      },
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\activation-fix-1\\execute\\editor-display-preferences.test.mjs"
+      ],
+      "environment": {
+        "SLOPSIDIAN_ACTIVATION_BEFORE": "1"
+      }
+    },
+    "green": {
+      "passed": 342,
+      "failed": 0,
+      "log": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\activation-fix-1\\after.log",
+        "bytes": 19498,
+        "sha256": "df6f06f365aeb6a6950b71ee822f771caeee4b1271ee99a8d13cba43d684282e"
+      },
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\activation-fix-1\\execute\\editor-display-preferences.test.mjs"
+      ]
+    },
+    "typecheck": {
+      "exitCode": 0,
+      "log": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\activation-fix-1\\typecheck-2.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit",
+        "--project",
+        "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\activation-fix-1\\compiler-source\\tsconfig.json"
+      ],
+      "scope": "Existing TypeScript7 CLI against actual compiler-input trees with only2candidate source overlays; no emit. Scratch498files/6630342B excluded from delivery."
+    },
+    "nativeFallbackBlockExact": true,
+    "original339ControlsRetained": true,
+    "newRouteControls": {
+      "ordinaryAppCases": 18,
+      "fileAndAliasCases": 12,
+      "creationAndCollisionCases": 8
+    },
+    "executionAdapter": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\activation-fix-1\\execute\\editor-display-preferences.test.mjs",
+      "sha256": "3b14f7a39f522750752fb7b3e2f1b9ec14361dee1791569084257d4e931849fb",
+      "scope": "Final test assertions unchanged. Setup only selects actual Main inputs with two pinned before/payload esbuild overlays and a literal Root directory. Final payload uses normal repository-relative imports."
+    }
+  },
+  "reference": {
+    "version": "retained Obsidian1.15.1",
+    "appSha256": "31c39502ad7ca49b003ea3fb2fef5889b00160c0290e548e3cc5c6506b8c4d31",
+    "switcherOwner": "xA.onChooseSuggestion; file/alias, unresolved and typed open request active:true",
+    "excerpt": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\reference-v2\\switcher-view.js",
+      "bytes": 1557,
+      "sha256": "e54b5e86b48ea2fbc2ca0a935e13bbc280df3d7387c876f90544e5e98e6515d0"
+    }
+  },
+  "historicalH4": {
+    "report": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-batch-h-4\\native\\discovery\\discovery-report.json",
+      "bytes": 23971,
+      "sha256": "b5e3baea37d2cb8007bb7f4f2f1e8ba8cdd7608435582960eab108989ef93b3d"
+    },
+    "persistedLayout": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-batch-h-4\\native\\fixture\\.obsidian\\vault-dotnet-workspace.json",
+      "bytes": 21618,
+      "sha256": "4bb856e31148164efcf6a2f34c7e317331fad05616e787e6063ba8c6d801a15f"
+    },
+    "finding": "New loaded right-split leaf is retained in history while old middle-tab leaf remains active. Direct event delivery/before-at-assert timing was not captured; no retrospective claim about those fields."
+  },
+  "retainedSetupFailure": {
+    "log": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\discovery\\activation-fix-1\\typecheck.log",
+      "bytes": 882,
+      "sha256": "30cab57d1b9bf2ba17275f67982bb243aefcadeb123c7872f14e50991b7ac017"
+    },
+    "classification": "No compilation occurred: installed TypeScript7 module exposes version data only; existing CLI used for the successful check. No dependency/SDK installation or change."
+  },
+  "newDefaultTests": [],
+  "mainChanged": false,
+  "actorsLaunched": 0,
+  "fullSuiteOrBuildRun": false,
+  "remaining": "Root integration/current-source relevant builds and actual native/OPFS/cached UI with strict newleaf+active assertions remain pending. Current batch only; no new Beads."
+}

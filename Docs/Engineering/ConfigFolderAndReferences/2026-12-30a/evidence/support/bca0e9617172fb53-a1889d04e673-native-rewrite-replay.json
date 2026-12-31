@@ -1,0 +1,114 @@
+{
+  "status": "verified-original-method-replay",
+  "version": "1.12.7",
+  "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+  "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+  "sourceDefinitions": 4,
+  "callbackCases": 4,
+  "driverSha256": "9bb50214d6ede136c36c9f00b8091058f852176135129d39a05593ddf7d701d9",
+  "results": [
+    {
+      "variant": {
+        "kind": "formula",
+        "name": "Old",
+        "target": "New",
+        "rename": true
+      },
+      "calls": [
+        {
+          "kind": "setFormulas",
+          "value": {
+            "derived": "formula.Old + 1",
+            "New": "score + 1"
+          }
+        },
+        {
+          "kind": "setOrder",
+          "value": [
+            "file.name",
+            "formula.New",
+            "note.old"
+          ]
+        }
+      ],
+      "formulas": {
+        "derived": "formula.Old + 1",
+        "New": "score + 1"
+      },
+      "finalName": "New"
+    },
+    {
+      "variant": {
+        "kind": "formula",
+        "name": "Old",
+        "target": "Old",
+        "rename": true
+      },
+      "calls": [],
+      "formulas": {
+        "Old": "score + 1",
+        "derived": "formula.Old + 1"
+      },
+      "finalName": "Old"
+    },
+    {
+      "variant": {
+        "kind": "formula",
+        "name": "Old",
+        "target": "Other",
+        "rename": false
+      },
+      "calls": [
+        {
+          "kind": "display",
+          "id": "formula.Old",
+          "value": "Other"
+        }
+      ],
+      "formulas": {
+        "Old": "score + 1",
+        "derived": "formula.Old + 1"
+      },
+      "finalName": "Old"
+    },
+    {
+      "variant": {
+        "kind": "note",
+        "name": "old",
+        "target": "next",
+        "rename": true
+      },
+      "calls": [
+        {
+          "kind": "renameProperty",
+          "from": "old",
+          "to": "next"
+        },
+        {
+          "kind": "setOrder",
+          "value": [
+            "file.name",
+            "formula.Old",
+            "note.next"
+          ]
+        }
+      ],
+      "formulas": {
+        "Old": "score + 1",
+        "derived": "formula.Old + 1"
+      },
+      "finalName": "next"
+    }
+  ],
+  "declaredPorts": [
+    "Input.value/getDisplayName/current name/property identifier/type",
+    "Formulas map and setFormulas recording; active order/setOrder recording",
+    "FileManager.renameProperty delegation recording and displayName setter recording",
+    "Exact original nY helper and callback execute unmodified; no original full application, filesystem or indexing bootstrap"
+  ],
+  "conclusions": [
+    "Formula Rename mutates the selected definition key and active view order; dependent formula expression strings remain formula.Old + 1.",
+    "Property Rename delegates to FileManager.renameProperty and updates active order; the selected original method migrates assigned widgets and cached Markdown frontmatter only.",
+    "The new preserve-reference writer is an explicit extension, not a reconstruction of native automatic expression rewriting."
+  ]
+}

@@ -1,0 +1,88 @@
+✖ actual source editor opens mixed LF/CRLF notes with correct heading lines and raw text (900.6131ms)
+✖ mixed-EOL source no-op and one real edit/Undo retain raw bytes, selection and plugin state (8.9828ms)
+✖ acknowledged synchronization into mixed-EOL notes retains raw text and real source decorations (14.477ms)
+✖ synchronizing after an edit removes the last lone LF uses the actual current editor separator (6.9156ms)
+✔ existing LF, uniform CRLF and standalone CR raw round trips survive source load, no-op and Undo (16.7952ms)
+✔ acknowledged block synchronization maps earlier Redo without making the marker an Undo step (7.054ms)
+✔ setLine and replacement origins retain destination line endings and actual undo/redo (11.1573ms)
+✔ processLines reads unique ordered lines before writing and groups reversed overlapping selections in one undo (5.9812ms)
+✔ processLines includes an end-line column-zero caret, supports blank lines and read-null skips (1.3468ms)
+✔ processLines preserves a lone caret after an inserted prefix and refuses stale or invalid batches (3.0998ms)
+✔ wordAt uses CodeMirror Unicode word boundaries and reversed range scrolling retains both endpoints (4.3814ms)
+✔ focus/refresh and scroll helpers use the actual owning note pane and leave omitted axes unchanged (2.2409ms)
+✔ exec dispatches real document, indentation, line movement and fold commands; unknown commands do not edit (6.4517ms)
+✔ public history and editing commands retain held mutation guards and read-only owner history (1.2749ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 10
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1509.9505
+
+✖ failing tests:
+
+test at tests\editor-api.test.mjs:69:1
+✖ actual source editor opens mixed LF/CRLF notes with correct heading lines and raw text (900.6131ms)
+  RangeError [Error]: Invalid line number 5 in 2-line document
+      at TextLeaf.line (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:20:19)
+      at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/mixed-eol-working-1/.runtime/editor-api-tests-aCggsN/editor.mjs:4775:22
+      at Array.map (<anonymous>)
+      at markdownSourceDecorations (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/mixed-eol-working-1/.runtime/editor-api-tests-aCggsN/editor.mjs:4773:60)
+      at StateField.create (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:1774:91)
+      at Object.create (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:1783:42)
+      at EditorState.computeSlot (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2768:129)
+      at ensureAddr (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2033:25)
+      at new EditorState (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2569:13)
+      at EditorState.create (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2768:16)
+
+test at tests\editor-api.test.mjs:83:1
+✖ mixed-EOL source no-op and one real edit/Undo retain raw bytes, selection and plugin state (8.9828ms)
+  RangeError [Error]: Invalid line number 5 in 2-line document
+      at TextLeaf.line (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:20:19)
+      at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/mixed-eol-working-1/.runtime/editor-api-tests-aCggsN/editor.mjs:4775:22
+      at Array.map (<anonymous>)
+      at markdownSourceDecorations (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/mixed-eol-working-1/.runtime/editor-api-tests-aCggsN/editor.mjs:4773:60)
+      at StateField.create (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:1774:91)
+      at Object.create (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:1783:42)
+      at EditorState.computeSlot (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2768:129)
+      at ensureAddr (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2033:25)
+      at new EditorState (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2569:13)
+      at EditorState.create (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2768:16)
+
+test at tests\editor-api.test.mjs:94:1
+✖ acknowledged synchronization into mixed-EOL notes retains raw text and real source decorations (14.477ms)
+  RangeError [Error]: Invalid line number 5 in 2-line document
+      at TextLeaf.line (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:20:19)
+      at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/mixed-eol-working-1/.runtime/editor-api-tests-aCggsN/editor.mjs:4775:22
+      at Array.map (<anonymous>)
+      at markdownSourceDecorations (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/mixed-eol-working-1/.runtime/editor-api-tests-aCggsN/editor.mjs:4773:60)
+      at StateField.update [as updateF] (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/mixed-eol-working-1/.runtime/editor-api-tests-aCggsN/editor.mjs:4830:62)
+      at Object.update (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:1788:34)
+      at EditorState.computeSlot (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2633:88)
+      at ensureAddr (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2033:25)
+      at new EditorState (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2569:13)
+      at EditorState.applyTransaction (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2633:9)
+
+test at tests\editor-api.test.mjs:103:1
+✖ synchronizing after an edit removes the last lone LF uses the actual current editor separator (6.9156ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '# First\r\n'
+  - '# First\r\n# Second\r\n'
+                ^
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/mixed-eol-working-1/tests/editor-api.test.mjs:106:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '# First\r\n',
+    expected: '# First\r\n# Second\r\n',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

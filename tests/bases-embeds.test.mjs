@@ -27,6 +27,7 @@ class Node {
   set textContent(text) {this.text = String(text); this.replaceChildren();}
   set innerHTML(_value) {throw Error('Embedded values must remain literal text');}
   append(...nodes) {for (const node of nodes) {if (typeof node === 'string') {this.text = (this.text ?? '') + node; continue;} if (node.parent) node.remove(); node.parent = this; this.children.push(node);}}
+  appendChild(node) {this.append(node); return node;}
   replaceChildren(...nodes) {for (const child of this.children) child.parent = null; this.children = []; this.append(...nodes);}
   setAttribute(name, value) {this.attributes[name] = String(value);}
   getAttribute(name) {return this.attributes[name] ?? null;}
@@ -46,7 +47,7 @@ const wait = milliseconds => new Promise(resolve => setTimeout(resolve, millisec
 const deferred = () => {let resolve; const promise = new Promise(done => {resolve = done;}); return {promise, resolve};};
 function dom(t) {
   const previous = globalThis.document, previousWorker = globalThis.Worker;
-  const doc = {baseURI: 'http://localhost/', createElement: tag => new Node(tag, doc)};
+  const doc = {baseURI: 'http://localhost/', createElement: tag => new Node(tag, doc), createElementNS: (_namespace, tag) => new Node(tag, doc)};
   globalThis.document = doc;
   class Worker {
     static instances = []; static hold = false; static error = null;
@@ -60,13 +61,13 @@ function dom(t) {
   t.after(() => {api.configureVaultSource(null); for (const [key, value] of [['document', previous], ['Worker', previousWorker]]) {if (value === undefined) delete globalThis[key]; else globalThis[key] = value;}});
   return {doc, Worker};
 }
-const baseSource = (extra = '', type = 'table') => '\ufeff# Preserve opaque λ\r\nopaque: &keep {number: 9007199254740993}\r\ncopy: *keep\r\nfilters: file.ext == "md" && file.name != "Parent.md" && file.folder == this.file.folder\r\nviews:\r\n  - type: ' + type + '\r\n    name: Main\r\n    order: [file.name, note.status, note.amount]\r\n    groupBy: {property: note.status, direction: ASC}\r\n    summaries: {note.amount: Sum}\r\n' + extra.replaceAll('\n', '\r\n') + '  - type: list\r\n    name: List\r\n    order: [file.name, note.status, note.amount]\r\n    markers: number\r\n    separator: " · "\r\n  - type: cards\r\n    name: Cards\r\n    order: [file.name, note.status, note.amount]\r\n    image: note.cover\r\n    imageFit: contain\r\n    imageAspectRatio: 0.5\r\n';
+const baseSource = (extra = '', type = 'table') => '\ufeff# Preserve opaque λ\r\nopaque: &keep {number: 9007199254740993}\r\ncopy: *keep\r\nfilters: file.ext == "md" && file.fullname != "Parent.md" && file.folder == this.file.folder\r\nviews:\r\n  - type: ' + type + '\r\n    name: Main\r\n    order: [file.name, note.status, note.amount]\r\n    groupBy: {property: note.status, direction: ASC}\r\n    summaries: {note.amount: Sum}\r\n' + extra.replaceAll('\n', '\r\n') + '  - type: list\r\n    name: List\r\n    order: [file.name, note.status, note.amount]\r\n    markers: number\r\n    separator: " · "\r\n  - type: cards\r\n    name: Cards\r\n    order: [file.name, note.status, note.amount]\r\n    image: note.cover\r\n    imageFit: contain\r\n    imageAspectRatio: 0.5\r\n';
 const entry = (path, properties = {}, size = 20) => ({path, name: path.split('/').at(-1), basename: path.split('/').at(-1).replace(/\.[^.]+$/, ''), extension: path.split('.').at(-1), stat: {size, ctime: 1, mtime: 2}, properties});
 function fixture(t, {text = baseSource(), count = 2, scope = {depth: 0, chain: ['Notes/Parent.md'], budget: {used: 0}}, linktext = 'Catalog.base', readOnly = false, sourcePath = 'Notes/Parent.md', owned = () => true, files: extraFiles = [], app: suppliedApp} = {}) {
   const host = document.createElement('div'); host.root = true;
   const calls = {reads: 0, info: 0, opened: [], relink: 0, mutation: 0}, files = [entry('Catalog.base'), entry('Notes/Parent.md', {owner: 'parent'}), ...Array.from({length: count}, (_, index) => entry('Notes/Row ' + String(index).padStart(3, '0') + '.md', {status: index < 110 ? 'open' : 'done', amount: 2})), ...extraFiles];
   const events = () => new api.Events();
-  const app = suppliedApp ?? {changingVault: false, vault: Object.assign(events(), {rootPath: 'local', readOnly, getFiles: () => files, getFileByPath: path => files.find(file => file.path === path) ?? null, async getFileInfo(file) {calls.info++; return {root: this.rootPath, file: {path: file.path}, version: 'v1'};}, async readDocument(path) {calls.reads++; return {root: this.rootPath, file: {path}, content: text, version: 'v1', hasBom: true};}, assertWritable() {calls.mutation++; throw Error('No embedded write is authorized');}}), core: Object.assign(events(), {busy: false, enabled: true, isEnabled() {return this.enabled;}}), metadataCache: Object.assign(events(), {getDocument(path) {const file = files.find(file => file.path === path); return file && {cache: {frontmatter: file.properties, errors: [], tags: []}, outgoing: []};}}), metadataTypeManager: Object.assign(events(), {getAssignedWidget: () => undefined}), workspace: {async openLinkText(...args) {calls.opened.push(args);}, getLeaf() {throw Error('An embed cannot allocate a workspace leaf');}}};
+  const app = suppliedApp ?? {changingVault: false, vault: Object.assign(events(), {rootPath: 'local', readOnly, getFiles: () => files, getFileByPath: path => files.find(file => file.path === path) ?? null, async getFileInfo(file) {calls.info++; return {root: this.rootPath, file: {path: file.path}, version: 'v1'};}, async readDocument(path) {calls.reads++; return {root: this.rootPath, file: {path}, content: text, version: 'v1', hasBom: true};}, assertWritable() {calls.mutation++; throw Error('No embedded write is authorized');}}), core: Object.assign(events(), {busy: false, enabled: true, isEnabled() {return this.enabled;}}), metadataCache: Object.assign(events(), {isUserIgnored: () => false, getDocument(path) {const file = files.find(file => file.path === path); return file && {cache: {frontmatter: file.properties, errors: [], tags: []}, outgoing: []};}}), metadataTypeManager: Object.assign(events(), {getAssignedWidget: () => undefined}), workspace: {async openLinkText(...args) {calls.opened.push(args);}, getLeaf() {throw Error('An embed cannot allocate a workspace leaf');}}};
   const file = app.vault.getFileByPath('Catalog.base'), embed = new api.BaseEmbed({app, host, file, sourcePath, linktext, scope, owned, relink() {calls.relink++;}});
   t.after(() => embed.dispose());
   return {host, embed, app, calls, files: app.vault.getFiles(), file, scope, text};
@@ -97,9 +98,9 @@ test('pagination remains 100 rows; full summaries and independent typed folds su
   assert.ok(f.host.textContent.includes('All rows · amount: Sum: 250'));
 });
 
-test('typed group folds do not merge boolean false, number zero and literal strings sharing labels', async t => {
+test('native loose group folds merge false with numeric zero while keeping the literal false label distinct', async t => {
   dom(t); const f = fixture(t, {count: 0, files: [entry('Notes/A.md', {status: false}), entry('Notes/B.md', {status: 'false'}), entry('Notes/C.md', {status: 0}), entry('Notes/D.md', {status: '0'})]}); await complete(f);
-  const folds = matching(f.host, 'basesEmbedFold'); assert.equal(folds.length, 4); folds[0].click(); assert.equal(matching(f.host, 'basesEmbedRow').filter(row => row.hidden).length, 1); assert.equal(new Set(matching(f.host, 'basesEmbedGroup').map(node => node.dataset.basesEmbedGroup)).size, 4);
+  const folds = matching(f.host, 'basesEmbedFold'); assert.equal(folds.length, 2); folds[0].click(); assert.equal(matching(f.host, 'basesEmbedRow').filter(row => row.hidden).length, 3); assert.equal(new Set(matching(f.host, 'basesEmbedGroup').map(node => node.dataset.basesEmbedGroup)).size, 2);
 });
 
 test('List honors nested/inline semantics and keeps zero/false while omitting empty values', async t => {
@@ -108,10 +109,13 @@ test('List honors nested/inline semantics and keeps zero/false while omitting em
   assert.equal(matching(f.host, 'basesEmbedRow').length, 2); const nested = nodes(f.host).find(node => node.className === 'bases-list-nested'); assert.equal(nested.tagName, 'UL'); assert.deepEqual(nested.children.map(node => node.textContent), ['false', '0']); assert.equal(nodes(f.host).some(node => node.dataset.basesMarkers === 'none'), true);
 });
 
-test('link controls open existing destinations and headings but never create missing notes or open external URLs', async t => {
+test('link controls open existing destinations and safe external URLs but never create missing notes', async t => {
   dom(t); const f = fixture(t); await complete(f); find(f.host, 'basesEmbedFile').click(); find(f.host, 'basesEmbedOpen').click(); await tick(); assert.deepEqual(f.calls.opened.map(args => args[0]), ['Notes/Row 000.md', 'Catalog.base']);
   await f.embed.open('Notes/Row 000.md#Heading'); assert.equal(f.calls.opened.at(-1)[0], 'Notes/Row 000.md#Heading');
-  for (const target of ['Missing.md', 'https://example.invalid/', 'javascript:alert(1)']) await assert.rejects(f.embed.open(target), /do not create/);
+  for (const target of ['Missing.md', 'javascript:alert(1)']) await assert.rejects(f.embed.open(target), /do not create/);
+  const external = []; f.host.ownerDocument.defaultView = {};
+  f.app.core.getEnabledPluginById = () => ({options: {openExternalURLs: true}, async openUrl(...args) { external.push(args); }});
+  await f.embed.open('https://example.invalid/'); assert.deepEqual(external, [['https://example.invalid/', true]]);
   const old = find(f.host, 'basesEmbedFile'); f.files.splice(f.files.findIndex(file => file.path === old.dataset.basesEmbedFile), 1); old.click(); await tick(); assert.equal(f.calls.opened.length, 3); assert.equal(f.host.dataset.slopsidianEmbedState, 'error');
 });
 

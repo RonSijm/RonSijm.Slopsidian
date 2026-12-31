@@ -1,0 +1,365 @@
+✖ wiki owners include all brackets while native editing selects the body including alias (1.1247ms)
+✖ inline Markdown URL owns its label, title and delimiters but only the destination is edited (0.1479ms)
+✖ external Markdown links normalize URL hosts, Unicode and entities without changing edit offsets (0.1069ms)
+✖ escaped balanced destination delimiters are decoded only in their semantic value (0.1174ms)
+✖ bare and angle autolinks support URL and mail tokens with source-specific destinations (0.1395ms)
+✖ explicit, collapsed and shortcut references resolve first mixed-case definition without editing it (0.1276ms)
+✖ relative reference destinations retain native external-ref classification and literal href normalization (0.0859ms)
+✖ reference labels use Unicode case folding and collapsed internal whitespace (0.0815ms)
+✔ unresolved references and malformed percent-encoded internal links remain ordinary text (0.1776ms)
+✖ tags preserve the hashtag owner and select only the editable name (0.1834ms)
+✖ tags and footnote-shaped strings in a real URL belong to the URL token (0.4901ms)
+✖ footrefs find the first case-folded definition and expose only its exact raw definition span (0.1264ms)
+✖ missing footnote definitions do not disable the clicked ref token or borrow another definition (0.0751ms)
+✖ block IDs at repeated positions keep the exact clicked marker rather than the cache's last duplicate (0.073ms)
+✔ code, raw HTML, YAML, math and closed or unclosed comments never manufacture clicked links/tags/refs (0.1268ms)
+✖ escaped markup stays plain while valid atoms outside comments and code remain available (0.1931ms)
+✖ wiki-like strings in URL/title and footrefs in inline footnotes cannot retarget another owner (0.1126ms)
+✖ mixed line endings and astral Unicode preserve original UTF-16 owner and edit ranges (2.716ms)
+✖ adjacent duplicate owners and endpoint offsets select a deterministic exact source occurrence (0.1089ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 2
+ℹ fail 17
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 136.9976
+
+✖ failing tests:
+
+test at tests\markdown-context.test.mjs:18:1
+✖ wiki owners include all brackets while native editing selects the body including alias (1.1247ms)
+  AssertionError [ERR_ASSERTION]: Clickable source [[Folder/Note#Heading|Visible alias Ω]]
+      at exact (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:15:52)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:21:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\markdown-context.test.mjs:24:1
+✖ inline Markdown URL owns its label, title and delimiters but only the destination is edited (0.1479ms)
+  AssertionError [ERR_ASSERTION]: Clickable source [label Ω](<Folder/Other%20note.md#Part> "Retain title")
+      at exact (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:15:52)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:26:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\markdown-context.test.mjs:29:1
+✖ external Markdown links normalize URL hosts, Unicode and entities without changing edit offsets (0.1069ms)
+  AssertionError [ERR_ASSERTION]: Clickable source [label](https://EXAMPLE.com/Ω?q=1&amp;x=2 "title")
+      at exact (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:15:52)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:31:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\markdown-context.test.mjs:33:1
+✖ escaped balanced destination delimiters are decoded only in their semantic value (0.1174ms)
+  AssertionError [ERR_ASSERTION]: Clickable source [internal](Folder/A\(B\).md)
+      at exact (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:15:52)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:35:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\markdown-context.test.mjs:38:1
+✖ bare and angle autolinks support URL and mail tokens with source-specific destinations (0.1395ms)
+  AssertionError [ERR_ASSERTION]: Clickable source https://EXAMPLE.com/path
+      at exact (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:15:52)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:41:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\markdown-context.test.mjs:44:1
+✖ explicit, collapsed and shortcut references resolve first mixed-case definition without editing it (0.1276ms)
+  AssertionError [ERR_ASSERTION]: Clickable source [Label][MiXeD]
+      at exact (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:15:52)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:47:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\markdown-context.test.mjs:51:1
+✖ relative reference destinations retain native external-ref classification and literal href normalization (0.0859ms)
+  AssertionError [ERR_ASSERTION]: Clickable source [source][Relative]
+      at exact (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:15:52)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:53:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\markdown-context.test.mjs:55:1
+✖ reference labels use Unicode case folding and collapsed internal whitespace (0.0815ms)
+  AssertionError [ERR_ASSERTION]: Clickable source [caption][ Ω	MiXeD ]
+      at exact (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:15:52)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:57:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\markdown-context.test.mjs:62:1
+✖ tags preserve the hashtag owner and select only the editable name (0.1834ms)
+  AssertionError [ERR_ASSERTION]: Clickable source #Nested/Ωmega
+      at exact (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:15:52)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:64:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\markdown-context.test.mjs:68:1
+✖ tags and footnote-shaped strings in a real URL belong to the URL token (0.4901ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'external-link'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:70:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'external-link',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\markdown-context.test.mjs:73:1
+✖ footrefs find the first case-folded definition and expose only its exact raw definition span (0.1264ms)
+  AssertionError [ERR_ASSERTION]: Clickable source [^NoTe]
+      at exact (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:15:52)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:75:70)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\markdown-context.test.mjs:78:1
+✖ missing footnote definitions do not disable the clicked ref token or borrow another definition (0.0751ms)
+  AssertionError [ERR_ASSERTION]: Clickable source [^missing]
+      at exact (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:15:52)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:79:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\markdown-context.test.mjs:82:1
+✖ block IDs at repeated positions keep the exact clicked marker rather than the cache's last duplicate (0.073ms)
+  TypeError [Error]: Cannot read properties of null (reading 'type')
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:85:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\markdown-context.test.mjs:95:1
+✖ escaped markup stays plain while valid atoms outside comments and code remain available (0.1931ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'Visible'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:99:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'Visible',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\markdown-context.test.mjs:101:1
+✖ wiki-like strings in URL/title and footrefs in inline footnotes cannot retarget another owner (0.1126ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'external-link'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:103:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'external-link',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\markdown-context.test.mjs:105:1
+✖ mixed line endings and astral Unicode preserve original UTF-16 owner and edit ranges (2.716ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(value)
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:108:47)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\markdown-context.test.mjs:111:1
+✖ adjacent duplicate owners and endpoint offsets select a deterministic exact source occurrence (0.1089ms)
+  TypeError [Error]: Cannot read properties of null (reading 'from')
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:113:21)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

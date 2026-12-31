@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "baselineSourceFingerprint": "cc8359ea6af12d070b7d9aa9d402ca1bd95fcec8fb5d82950c739b684716f426",
+  "baselineInputs": 1383,
+  "currentSourceFingerprint": "d78f44bb702e6b8c57a5605e5b6f32d104b1fdaba2a26a66b172ff997e83e29a",
+  "currentInputs": 1383,
+  "records": [
+    {
+      "path": "client/settings.ts",
+      "before": {
+        "sha256": "ffdb96babf8ccc108586750be6e473711ae74fb88644e115271837fc42472fbf",
+        "bytes": 30526
+      },
+      "current": {
+        "sha256": "3b7b9d32cf9d46eb8f4598a077a7a8117dd8b2cabf702c89b1e2148086fecad3",
+        "bytes": 32718
+      }
+    },
+    {
+      "path": "client/settings-controller.ts",
+      "before": {
+        "sha256": "637e0dc02b5bb2c611fd53baec28288ed7a170c8e67457a47bb4db0054579648",
+        "bytes": 31214
+      },
+      "current": {
+        "sha256": "a517d17b02cc9845cccb1a4166c710bee88b0c3b25c5057bacfe5015cfe91f96",
+        "bytes": 33727
+      }
+    }
+  ],
+  "tests": [
+    {
+      "path": "tests/settings-controller.test.mjs",
+      "sha256": "4f71f3b03b83e7d022d5774f9de0e21f2d636859f064f747aaaceb69077858c2",
+      "bytes": 68903
+    },
+    {
+      "path": "tests/settings-routes.test.mjs",
+      "sha256": "5034ac1e8d7a3a46aaba7396c701b9a61d05ef1bdec053b97cee90f82d372a05",
+      "bytes": 26771
+    }
+  ],
+  "previous": {
+    "name": "before",
+    "status": 1,
+    "signal": null,
+    "error": null,
+    "passed": [
+      "default Settings uses one auxiliary surface and reuses its page without moving Razor hosts",
+      "separate Settings opens synchronously but renders its page only after current styles are ready",
+      "failed style readiness falls back once, retires the failed surface and preserves the usable dialog",
+      "closing Settings during stylesheet loading does not wait on that resource or revive its page",
+      "a late style resolve from a closed surface cannot replace a new Settings owner",
+      "a late style reject from a closed surface cannot replace a new Settings owner",
+      "a changed vault during readiness cannot render the old requested page",
+      "ordinary navigation cannot render a style-dependent page before initial readiness",
+      "search activation waits for initial styles and a close can retire both waiting requests",
+      "reopening during initial styles rebuilds navigation for the cleared query and the new epoch",
+      "reopened search and Escape retain their behavior after Chromium discards the previous document listeners",
+      "the reused Close button remains single-action across repeated listener-discarding reopenings",
+      "an explicit false preference uses the existing dialog and host exclusively",
+      "a delayed dialog close event cannot close reopened Settings but an actual external close still drains",
+      "a blocked popup falls back to the original dialog with an explicit usable status",
+      "search and activation retain the current draft/form and query without rerendering the page",
+      "Show more reveals remaining real matches without touching the selected form",
+      "keyboard page activation retains the current form when its save drain refuses",
+      "page transitions are serialized behind the current page save",
+      "owned search results reject replaced plugin owners, changed vaults and reopened epochs",
+      "a queued page request cannot cross a vault change",
+      "changed preference navigation is refused and reported while preserving the visible draft",
+      "native close approval waits for the selected page flush, defers cleanup and ignores foreign requests",
+      "General preference writes drain before native close approval",
+      "a native close failure rejects its waiter, retains page ownership and drains new edits on retry",
+      "failed auxiliary setup cleanup cannot close its fallback or a later replacement surface",
+      "browser close waits for confirmed closure and a beforeunload veto retains the form for retry",
+      "App guard registration preserves ordinary Set order, duplicates, unregister and additions during leave",
+      "actual App.prepareLeave keeps earlier destructive guards behind native Settings approval and veto",
+      "a failed page read cleans partial setup, preserves its original error and permits same-page retry",
+      "a previous page close failure retains its owner and form before another page opens",
+      "native closure during an asynchronous page open cannot publish a retired page owner",
+      "a failed page-switch flush preserves the selected form before any destructive close",
+      "General clones populated template.content and preserves original brand/compatibility nodes",
+      "General clones Razor direct template children when template.content is empty",
+      "General preference search focuses the shared switch without changing it or clearing the query",
+      "ordinary General and plugin navigation preserves equivalent rebuilt page-button focus",
+      "navigation completion preserves focus the user moved during a held asynchronous open",
+      "removing the focused navigation page falls back to the stable search control",
+      "a navigation callback still refuses a replacement owner registered under the same page ID",
+      "search navigation retains rebuilt header focus and lets preference navigation focus its control",
+      "numeric preference navigation selects the second same-label page and focuses/edits its actual control",
+      "numeric page navigation opens the second duplicate page rather than the first name match",
+      "refresh with fresh declarative objects retains the exact second numeric page route",
+      "refresh follows the retained page object when duplicate pages exchange numeric routes",
+      "removing the selected page closes it without falling back to an identically named sibling",
+      "a changed route (renamed page) closes the selected page instead of substituting a sibling",
+      "a changed route (non-page at the old route) closes the selected page instead of substituting a sibling",
+      "hiding an ancestor invalidates the exact route even while the selected page object survives",
+      "duplicate parent and child labels retain their complete numeric route through fresh metadata and branch removal",
+      "manual page-row activation captures the selected duplicate route before a refresh",
+      "the public names-only page API retains its first-match semantics and then keeps that captured route",
+      "global navigation never clears filters to reveal an explicitly hidden or changed preference",
+      "detached or closed preference routes do not change a retained local filter"
+    ],
+    "failed": [
+      "an unmatched preference query never activates a hidden Options page",
+      "page keyboard traversal uses only current visible buttons and does not activate while moving",
+      "search keyboard traversal reaches real headers, preferences and Show more in their DOM order",
+      "retained sidebar keys cannot target detached, hidden, composing, modified or closing controls",
+      "Escape from a focused result clears search before a second Escape closes Settings",
+      "page search groups show their full text-only parent context",
+      "search text editing keeps Home, End and modified arrows under the input's ordinary behavior",
+      "an exact global result clears only its blocking local filter and retains actual draft/control identities",
+      "local filters belong to their exact duplicate page route",
+      "manual nested navigation focuses Back and restores the exact duplicate origin on return",
+      "preference focus skips hidden custom controls and reaches the enabled visible action",
+      "shared preference objects still focus the exact numeric occurrence",
+      "shared page objects retain their exact origin and independent local query",
+      "the exact shared-list occurrence clears its own search without unfiltering its sibling",
+      "disabled or hidden custom descendants cannot receive preference focus even with tabindex zero"
+    ],
+    "summaries": [
+      {
+        "type": "test:summary",
+        "data": {
+          "success": false,
+          "counts": {
+            "tests": 48,
+            "failed": 7,
+            "passed": 41,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 48,
+            "suites": 0
+          },
+          "duration_ms": 9460.6255,
+          "file": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-settings-2026-12-30b\\tests\\settings-controller.test.mjs",
+          "entryFile": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-settings-2026-12-30b\\tests\\settings-controller.test.mjs"
+        }
+      },
+      {
+        "type": "test:summary",
+        "data": {
+          "success": false,
+          "counts": {
+            "tests": 21,
+            "failed": 8,
+            "passed": 13,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 21,
+            "suites": 0
+          },
+          "duration_ms": 1021.9098,
+          "file": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-settings-2026-12-30b\\tests\\settings-routes.test.mjs",
+          "entryFile": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-settings-2026-12-30b\\tests\\settings-routes.test.mjs"
+        }
+      },
+      {
+        "type": "test:summary",
+        "data": {
+          "success": false,
+          "counts": {
+            "tests": 69,
+            "failed": 15,
+            "passed": 54,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 69,
+            "suites": 0
+          },
+          "duration_ms": 11583.6566
+        }
+      }
+    ]
+  },
+  "current": {
+    "name": "current",
+    "status": 0,
+    "signal": null,
+    "error": null,
+    "passed": [
+      "default Settings uses one auxiliary surface and reuses its page without moving Razor hosts",
+      "separate Settings opens synchronously but renders its page only after current styles are ready",
+      "failed style readiness falls back once, retires the failed surface and preserves the usable dialog",
+      "closing Settings during stylesheet loading does not wait on that resource or revive its page",
+      "a late style resolve from a closed surface cannot replace a new Settings owner",
+      "a late style reject from a closed surface cannot replace a new Settings owner",
+      "a changed vault during readiness cannot render the old requested page",
+      "ordinary navigation cannot render a style-dependent page before initial readiness",
+      "search activation waits for initial styles and a close can retire both waiting requests",
+      "reopening during initial styles rebuilds navigation for the cleared query and the new epoch",
+      "reopened search and Escape retain their behavior after Chromium discards the previous document listeners",
+      "the reused Close button remains single-action across repeated listener-discarding reopenings",
+      "an explicit false preference uses the existing dialog and host exclusively",
+      "a delayed dialog close event cannot close reopened Settings but an actual external close still drains",
+      "a blocked popup falls back to the original dialog with an explicit usable status",
+      "search and activation retain the current draft/form and query without rerendering the page",
+      "Show more reveals remaining real matches without touching the selected form",
+      "an unmatched preference query never activates a hidden Options page",
+      "page keyboard traversal uses only current visible buttons and does not activate while moving",
+      "search keyboard traversal reaches real headers, preferences and Show more in their DOM order",
+      "retained sidebar keys cannot target detached, hidden, composing, modified or closing controls",
+      "Escape from a focused result clears search before a second Escape closes Settings",
+      "page search groups show their full text-only parent context",
+      "keyboard page activation retains the current form when its save drain refuses",
+      "search text editing keeps Home, End and modified arrows under the input's ordinary behavior",
+      "page transitions are serialized behind the current page save",
+      "owned search results reject replaced plugin owners, changed vaults and reopened epochs",
+      "a queued page request cannot cross a vault change",
+      "changed preference navigation is refused and reported while preserving the visible draft",
+      "native close approval waits for the selected page flush, defers cleanup and ignores foreign requests",
+      "General preference writes drain before native close approval",
+      "a native close failure rejects its waiter, retains page ownership and drains new edits on retry",
+      "failed auxiliary setup cleanup cannot close its fallback or a later replacement surface",
+      "browser close waits for confirmed closure and a beforeunload veto retains the form for retry",
+      "App guard registration preserves ordinary Set order, duplicates, unregister and additions during leave",
+      "actual App.prepareLeave keeps earlier destructive guards behind native Settings approval and veto",
+      "a failed page read cleans partial setup, preserves its original error and permits same-page retry",
+      "a previous page close failure retains its owner and form before another page opens",
+      "native closure during an asynchronous page open cannot publish a retired page owner",
+      "a failed page-switch flush preserves the selected form before any destructive close",
+      "General clones populated template.content and preserves original brand/compatibility nodes",
+      "General clones Razor direct template children when template.content is empty",
+      "General preference search focuses the shared switch without changing it or clearing the query",
+      "ordinary General and plugin navigation preserves equivalent rebuilt page-button focus",
+      "navigation completion preserves focus the user moved during a held asynchronous open",
+      "removing the focused navigation page falls back to the stable search control",
+      "a navigation callback still refuses a replacement owner registered under the same page ID",
+      "search navigation retains rebuilt header focus and lets preference navigation focus its control",
+      "numeric preference navigation selects the second same-label page and focuses/edits its actual control",
+      "numeric page navigation opens the second duplicate page rather than the first name match",
+      "refresh with fresh declarative objects retains the exact second numeric page route",
+      "refresh follows the retained page object when duplicate pages exchange numeric routes",
+      "removing the selected page closes it without falling back to an identically named sibling",
+      "a changed route (renamed page) closes the selected page instead of substituting a sibling",
+      "a changed route (non-page at the old route) closes the selected page instead of substituting a sibling",
+      "hiding an ancestor invalidates the exact route even while the selected page object survives",
+      "duplicate parent and child labels retain their complete numeric route through fresh metadata and branch removal",
+      "manual page-row activation captures the selected duplicate route before a refresh",
+      "the public names-only page API retains its first-match semantics and then keeps that captured route",
+      "an exact global result clears only its blocking local filter and retains actual draft/control identities",
+      "global navigation never clears filters to reveal an explicitly hidden or changed preference",
+      "local filters belong to their exact duplicate page route",
+      "manual nested navigation focuses Back and restores the exact duplicate origin on return",
+      "preference focus skips hidden custom controls and reaches the enabled visible action",
+      "shared preference objects still focus the exact numeric occurrence",
+      "shared page objects retain their exact origin and independent local query",
+      "the exact shared-list occurrence clears its own search without unfiltering its sibling",
+      "disabled or hidden custom descendants cannot receive preference focus even with tabindex zero",
+      "detached or closed preference routes do not change a retained local filter"
+    ],
+    "failed": [],
+    "summaries": [
+      {
+        "type": "test:summary",
+        "data": {
+          "success": true,
+          "counts": {
+            "tests": 48,
+            "failed": 0,
+            "passed": 48,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 48,
+            "suites": 0
+          },
+          "duration_ms": 222.1758,
+          "file": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-settings-2026-12-30b\\tests\\settings-controller.test.mjs",
+          "entryFile": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-settings-2026-12-30b\\tests\\settings-controller.test.mjs"
+        }
+      },
+      {
+        "type": "test:summary",
+        "data": {
+          "success": true,
+          "counts": {
+            "tests": 21,
+            "failed": 0,
+            "passed": 21,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 21,
+            "suites": 0
+          },
+          "duration_ms": 103.9506,
+          "file": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-settings-2026-12-30b\\tests\\settings-routes.test.mjs",
+          "entryFile": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-settings-2026-12-30b\\tests\\settings-routes.test.mjs"
+        }
+      },
+      {
+        "type": "test:summary",
+        "data": {
+          "success": true,
+          "counts": {
+            "tests": 69,
+            "failed": 0,
+            "passed": 69,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 69,
+            "suites": 0
+          },
+          "duration_ms": 610.5337
+        }
+      }
+    ]
+  },
+  "sourceRestoredUnchanged": true,
+  "limits": "This is an exact two-module source comparison under final unchanged declared DOM/UI ports and final tests. The before code is retained from the accepted supplied source model. It is not a full before application build or native/original runtime comparison. Earlier raw failed unit logs are retained separately."
+}

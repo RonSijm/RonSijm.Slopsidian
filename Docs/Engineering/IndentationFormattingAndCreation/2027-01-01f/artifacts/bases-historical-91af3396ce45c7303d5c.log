@@ -1,0 +1,39 @@
+✔ base file.folder == "/" keeps root ahead of ordinary Normal (12.4838ms)
+✔ base file.folder == "/" keeps root ahead of ordinary Dashboards (1.7567ms)
+✔ base file.folder == "/" keeps root ahead of ordinary / (1.2865ms)
+✔ view file.folder == "/" keeps root ahead of ordinary Normal (2.704ms)
+✔ view file.folder == "/" keeps root ahead of ordinary Dashboards (1.3818ms)
+✔ view file.folder == "/" keeps root ahead of ordinary / (1.1863ms)
+✔ base file.inFolder("/") keeps root ahead of ordinary Normal (1.0903ms)
+✔ base file.inFolder("/") keeps root ahead of ordinary Dashboards (1.0994ms)
+✔ base file.inFolder("/") keeps root ahead of ordinary / (1.0869ms)
+✔ view file.inFolder("/") keeps root ahead of ordinary Normal (1.2293ms)
+✔ view file.inFolder("/") keeps root ahead of ordinary Dashboards (0.9795ms)
+✔ view file.inFolder("/") keeps root ahead of ordinary / (0.7226ms)
+✔ file.folder == "" preserves the measured ordinary-placement fallback (0.9687ms)
+✔ file.inFolder("") preserves the measured ordinary-placement fallback (0.8537ms)
+✔ prospective file and saved this frames remain distinct for file.folder == "/" (3.4964ms)
+✔ prospective file and saved this frames remain distinct for file.inFolder("/") (1.9646ms)
+✔ a saved contextual root expression retains its input dependency (1.5691ms)
+✔ configured/template precedence over inferred root: {"folder":"Configured","expected":"Configured/Untitled.md"} (0.9667ms)
+✔ configured/template precedence over inferred root: {"folder":"/","template":"Templates/Seed.md","expected":"Untitled 2.md"} (0.8418ms)
+✔ configured/template precedence over inferred root: {"template":"Templates/Seed.md","expected":"Templates/Untitled.md"} (0.8841ms)
+✔ configured/template precedence over inferred root: {"template":"RootSeed.md","expected":"Untitled 2.md"} (3.75ms)
+✔ configured/template precedence over inferred root: {"template":"Missing.md","missingTemplate":true,"expected":"Untitled 2.md"} (0.7204ms)
+✔ documented most-specific-folder extension stays explicit: file.inFolder("/") && file.inFolder("Rows") (0.8425ms)
+✔ documented most-specific-folder extension stays explicit: file.inFolder("Rows") && file.inFolder("/") (0.6725ms)
+✔ an exact inferred root conflicts with an incompatible descendant instead of choosing a branch (0.8106ms)
+✔ standalone low-level prospective root file has no doubled slash (0.7228ms)
+✔ a reviewed root note writes exact manual typed bytes once, acknowledges, survives owner loss and refuses replay (3.1632ms)
+✔ a late root destination conflict refuses the fixed reviewed name without suffix retarget (1.2117ms)
+✔ root placement retains queued owner preflight (1.1336ms)
+✔ root placement retains queued type preflight (1.0499ms)
+✔ root placement retains queued source preflight (0.9562ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 330.2299

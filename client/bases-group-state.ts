@@ -1,3 +1,4 @@
+import { baseDurationFields } from "./bases-duration";
 /** Local table presentation only. These values never enter .base or note YAML. */
 export const MAX_BASE_GROUP_SCOPES = 32;
 export const MAX_BASE_GROUP_FOLDS = 512;
@@ -22,6 +23,10 @@ export function baseGroupIdentity(value: unknown): string | null {
     const kind = descriptors.kind?.value;
     if (kind === "base-date" && number(descriptors.milliseconds?.value)) { tuple = ["date", descriptors.milliseconds.value]; }
     else if (kind === "base-link" && typeof descriptors.path?.value === "string") { tuple = ["link", descriptors.path.value]; }
+    else if (kind === "base-url" && typeof descriptors.url?.value === "string") { tuple = ["url", descriptors.url.value]; }
+    else if (kind === "base-tag" && typeof descriptors.tag?.value === "string") { tuple = ["tag", descriptors.tag.value]; }
+    else if (kind === "base-rich" && ["image", "icon", "html"].includes(descriptors.type?.value) && typeof descriptors.data?.value === "string") { tuple = ["rich:" + descriptors.type.value, descriptors.data.value]; }
+    else if (kind === "base-duration" && baseDurationFields.every(key => number(descriptors[key]?.value))) { tuple = ["duration", baseDurationFields.map(key => descriptors[key].value === 0 ? 0 : descriptors[key].value)]; }
     else { return null; }
   } else { return null; }
   const identity = "g1:" + JSON.stringify(tuple);
@@ -40,6 +45,10 @@ function validIdentity(value: unknown): value is string {
       : (type === "string" && typeof item === "string" || type === "boolean" && typeof item === "boolean" || type === "number" && number(item)) ? item
       : type === "date" && number(item) ? { kind: "base-date", milliseconds: item }
       : type === "link" && typeof item === "string" ? { kind: "base-link", path: item }
+      : type === "url" && typeof item === "string" ? { kind: "base-url", url: item }
+      : type === "tag" && typeof item === "string" ? { kind: "base-tag", tag: item }
+      : ["rich:image", "rich:icon", "rich:html"].includes(type) && typeof item === "string" ? { kind: "base-rich", type: type.slice(5), data: item }
+      : type === "duration" && Array.isArray(item) && item.length === 7 && item.every(number) ? { kind: "base-duration", ...Object.fromEntries(baseDurationFields.map((key, index) => [key, item[index]])) }
       : undefined;
     return candidate !== undefined && baseGroupIdentity(candidate) === value;
   } catch { return false; }

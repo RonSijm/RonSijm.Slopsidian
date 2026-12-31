@@ -54,6 +54,17 @@ function fixture(rootPath = "/vault") {
   return { app, configuration, enter(next) { app.vault.rootPath = next; configuration.clear(); } };
 }
 
+test("configuration scope identity stays stable through IO and changes on a same-root clear and reread", async () => {
+  const fake = host(), { configuration, enter } = fixture(), original = configuration.getOwner();
+  await configuration.read("app"); assert.equal(configuration.getOwner(), original);
+  await configuration.update("app", data => { data.opaque = { keep: [true, "Ω"] }; });
+  await configuration.refresh("app"); assert.equal(configuration.getOwner(), original);
+  enter("/vault"); const replacement = configuration.getOwner(); assert.notEqual(replacement, original);
+  await configuration.read("app"); assert.equal(configuration.getOwner(), replacement);
+  assert.deepEqual(configuration.get("app", "opaque"), { keep: [true, "Ω"] });
+  assert.equal(fake.log.filter(entry => entry[0] === "write").length, 1);
+});
+
 test("a queued update captured before clear is rejected explicitly after re-entering the same root", async () => {
   const fake = host(), { configuration, enter } = fixture();
   await configuration.read("app");

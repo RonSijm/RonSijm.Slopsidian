@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-final-visible-narrow-controls",
+  "noActorsLaunched": false,
+  "records": [
+    {
+      "file": "settings-validation.mjs",
+      "bytes": 21832,
+      "sha256": "ec18adf2f749da25427a61b05fbc24b0f35e8d98a6050cb74ea977afc7ee1271"
+    },
+    {
+      "file": "settings-navigation-workflow.mjs",
+      "bytes": 26182,
+      "sha256": "2f6ea5fad61823bbe44796fa628881f8d990fb0aa2c05283c383021bc48115be"
+    },
+    {
+      "file": "settings-fixture.mjs",
+      "bytes": 10452,
+      "sha256": "a4003eb1b280d08b16472a576612423b2f1b8c4fad98b2261eac2e6f9ca0e03d"
+    },
+    {
+      "file": "settings-review.mjs",
+      "bytes": 13549,
+      "sha256": "9d87d93cc740c90641828d37948079ca6571a3d3b06b96c564e3234b2bb802d6"
+    }
+  ],
+  "commands": {
+    "validation": "node settings-validation.mjs --candidate=<Root final frozen candidate> --output=<fresh campaign/settings-apps-1> --host=all --root-authorized",
+    "review": "node settings-review.mjs --candidate=<same candidate> --report=<output/report.json> --inspection=<actual-eyed review JSON> --output=<fresh independent-review.json>"
+  },
+  "expected": {
+    "providers": [
+      "native",
+      "opfs",
+      "readonly"
+    ],
+    "groupsPerProvider": 15,
+    "windowsPerProvider": 4,
+    "capturesPerProvider": 13
+  },
+  "limits": "Syntax and pure fixture/cache model checked only; actual selector/host behavior and independent final review remain pending Root runtimeReady GO.",
+  "previous": "settings-driver-ready-5.json",
+  "previousBytes": "settings-driver-revision-6-before",
+  "retainedAttempt": "settings-apps-1/report.json",
+  "noActorsCurrentlyRunning": true,
+  "history": "Actual C2 intermediate images reviewed; narrow capture now activates the real exact result to show principal Manage/disabled controls. All functional assertions and15groups/13captures/4windows unchanged. No actors live."
+}

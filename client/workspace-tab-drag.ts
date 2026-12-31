@@ -16,6 +16,7 @@ interface Source {
   view: View;
   parent: WorkspaceTabs;
   order: WorkspaceLeaf[];
+  stacked?: boolean;
   token: string;
 }
 const actions = [
@@ -51,12 +52,13 @@ export class WorkspaceTabDrag {
 
   private capture(leaf: WorkspaceLeaf): Source {
     return { root: this.workspace.rootSplit, vault: this.workspace.app.vault.rootPath, leaf, view: leaf.view,
-      parent: leaf.parent, order: [...leaf.parent.children], token: crypto.randomUUID() };
+      parent: leaf.parent, order: [...leaf.parent.children], stacked: Boolean(leaf.parent.isStacked), token: crypto.randomUUID() };
   }
 
   private valid(source: Source): boolean {
     return source.root === this.workspace.rootSplit && source.vault === this.workspace.app.vault.rootPath
       && source.leaf.view === source.view && source.leaf.parent === source.parent
+      && Boolean(source.parent.isStacked) === Boolean(source.stacked)
       && source.order.length === source.parent.children.length && source.order.every((leaf, index) => leaf === source.parent.children[index])
       && this.workspace.canMoveLeaf(source.leaf, source.parent, source.parent.children.length);
   }
@@ -86,6 +88,16 @@ export class WorkspaceTabDrag {
         if (!this.valid(source)) { throw new Error("The tab or workspace changed. Reopen its tab actions."); }
         return this.workspace.closeLeaf(leaf);
       }));
+      if (this.workspace.layoutReady) {
+        for (const [mode, title] of [["others", "Close others"], ["after", "Close tabs after"], ["all", "Close all"]] as const) {
+          const action = this.workspace.getTabCloseAction(leaf, mode);
+          if (!action || mode === "all" && action.count === 1 && action.includesOwner) { continue; }
+          menu.addItem(item => {
+            item.setTitle(title).setIcon("x").setSection("close").onClick(() => action.run());
+            item.dom.dataset.tabClose = mode;
+          });
+        }
+      }
       menu.addSeparator();
       menu.addItem(item => item.setTitle(leaf.pinned ? "Unpin" : "Pin").setIcon(leaf.pinned ? "pin-off" : "pin").setSection("pane").onClick(() => {
         if (!this.valid(source)) { throw new Error("The tab or workspace changed. Reopen its tab actions."); }
@@ -135,14 +147,18 @@ export class WorkspaceTabDrag {
   }
 
   installGroup(group: WorkspaceTabs): void {
-    const bar = group.headerEl;
-    bar.addEventListener("wheel", event => {
+    const bar = group.headerEl, track = group.tabContainerEl;
+    const rail = (target: EventTarget | null): boolean => isElement(target) && target.closest(".workspace-tab-header")?.parentElement === track;
+    const targets = track ? [bar, track] : [bar];
+    for (const target of targets) target.addEventListener("wheel", event => {
+      if (target === track && (!group.isStacked || !rail(event.target))) { return; }
       if (event.ctrlKey || event.metaKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) { return; }
-      const before = bar.scrollLeft;
-      bar.scrollLeft += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? bar.clientWidth : 1);
-      if (before !== bar.scrollLeft) { event.preventDefault(); }
+      const scroller = this.scroller(group), before = scroller.scrollLeft;
+      scroller.scrollLeft += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? scroller.clientWidth : 1);
+      if (before !== scroller.scrollLeft) { event.preventDefault(); }
     }, { passive: false });
-    bar.addEventListener("dragover", event => {
+    for (const target of targets) target.addEventListener("dragover", event => {
+      if (target === track && (!group.isStacked || !rail(event.target))) { return; }
       const source = this.source;
       if (!source || !Array.from(event.dataTransfer?.types ?? []).includes(tabType) || !this.valid(source)
         || !this.workspace.canMoveLeaf(source.leaf, group, group.children.length)) { this.clearHover(); return; }
@@ -154,10 +170,11 @@ export class WorkspaceTabDrag {
       this.mark(group, event.clientX);
       if (this.frame === null) { this.schedule(bar.ownerDocument.defaultView ?? window); }
     });
-    bar.addEventListener("dragleave", event => {
-      if (!isNode(event.relatedTarget) || !bar.contains(event.relatedTarget)) { this.clearHover(); }
+    for (const target of targets) target.addEventListener("dragleave", event => {
+      if (target === track ? !rail(event.relatedTarget) : !isNode(event.relatedTarget) || !bar.contains(event.relatedTarget)) { this.clearHover(); }
     });
-    bar.addEventListener("drop", event => {
+    for (const target of targets) target.addEventListener("drop", event => {
+      if (target === track && (!group.isStacked || !rail(event.target))) { return; }
       if (!Array.from(event.dataTransfer?.types ?? []).includes(tabType)) { return; }
       event.preventDefault();
       event.stopPropagation();
@@ -172,6 +189,8 @@ export class WorkspaceTabDrag {
     });
     this.installBody(group);
   }
+
+  private scroller(group: WorkspaceTabs): HTMLElement { return (group.isStacked ? group.tabContainerEl : group.tabHeaderContainerEl) ?? group.headerEl; }
 
   private dragging(event: DragEvent): Source | null {
     const source = this.source;
@@ -298,7 +317,7 @@ export class WorkspaceTabDrag {
   private scroll(): void {
     this.frame = null;
     if (!this.hover || !this.source || !this.valid(this.source)) { this.clearHover(); return; }
-    const { group, x } = this.hover, bar = group.headerEl, bounds = bar.getBoundingClientRect();
+    const { group, x } = this.hover, bar = this.scroller(group), bounds = bar.getBoundingClientRect();
     const delta = x < bounds.left + 32 ? -12 : x > bounds.right - 32 ? 12 : 0;
     const before = bar.scrollLeft;
     bar.scrollLeft += delta;

@@ -1,0 +1,74 @@
+[
+  {
+    "cohort": "folding-native-2",
+    "source": ".runtime/roadmap-next-2026-12-30/folding-native-2/canonical-recovered-gutter.png",
+    "target": "folding-native-canonical-recovered.png",
+    "sha256": "4662f5f992d1674aa4f7b035db41b3ee8a06ec54d24e9044131a7c34c6af9eec",
+    "caption": "Synthetic local native candidate2, default light theme: canonical Markdown recovered actual heading, nested-list and fenced-code gutter markers after parser/state-only progress.",
+    "reviewed": true,
+    "inspection": "Viewed at1280x900. ATX heading, list, code fence, setext heading, gutter and paused-autosave status are readable and unclipped. Long synthetic continuation text extends normally below the viewport.",
+    "capturePointer": "/captures/0/path",
+    "width": 1280,
+    "height": 900
+  },
+  {
+    "cohort": "folding-native-2",
+    "source": ".runtime/roadmap-next-2026-12-30/folding-native-2/stream-disabled-heading-list-code-retained.png",
+    "target": "folding-native-stream-guards.png",
+    "sha256": "fd73093e2edf3901565829af111f1aa07eb0170ed5b56450bcf05786aeb3be44",
+    "caption": "Synthetic local native StreamLanguage fixture: heading/list fold controls are disabled while the fenced code remains folded and source/selection/Undo/plugin state are retained.",
+    "reviewed": true,
+    "inspection": "Viewed at1280x900. The absent heading/list chevrons and retained code chevron/placeholder are visible without clipping. Muted text is the intentional comment token style of the registered synthetic stream highlighter.",
+    "capturePointer": "/captures/3/path",
+    "width": 1280,
+    "height": 900
+  },
+  {
+    "cohort": "folding-native-2",
+    "source": ".runtime/roadmap-next-2026-12-30/folding-native-2/oversized-conservative.png",
+    "target": "folding-native-large-conservative.png",
+    "sha256": "4e05f834100898018304a9f5fee3172397da207e02455b3d99bed1527dd72be4",
+    "caption": "Synthetic local native note above1MiB: disabled-kind guards conservatively refuse folding; actual Undo later restores the original clean seed bytes.",
+    "reviewed": true,
+    "inspection": "Viewed at1280x900. Header, list, fenced code and setext targets are readable and unclipped; the fold gutter is empty as expected. The deliberately long owned continuation is outside the viewport.",
+    "capturePointer": "/captures/4/path",
+    "width": 1280,
+    "height": 900
+  },
+  {
+    "cohort": "folding-opfs-1",
+    "source": ".runtime/roadmap-next-2026-12-30/folding-opfs-1/canonical-recovered-gutter.png",
+    "target": "folding-opfs-canonical-recovered.png",
+    "sha256": "854f90a0dea55c9e31a014c8f78ba7afe91cd3e56a66800519e3dd14ffe832c9",
+    "caption": "Synthetic local WASM/genuine OPFS candidate2: canonical Markdown gutter recovery on the actual Workspace editor; source and provider bytes are verified separately in the report.",
+    "reviewed": true,
+    "inspection": "Viewed at1280x900. Heading/list/fence/setext targets, gutter and the browser/OPFS shell are readable without principal-target clipping. The long continuation scrolls below the viewport normally.",
+    "capturePointer": "/captures/0/path",
+    "width": 1280,
+    "height": 900
+  },
+  {
+    "cohort": "folding-opfs-1",
+    "source": ".runtime/roadmap-next-2026-12-30/folding-opfs-1/stream-recovered-gutter.png",
+    "target": "folding-opfs-stream-recovered.png",
+    "sha256": "b9a4cfa023968981d25dd31dc3793f669da7f0c8f5a5b1584c763797492abdb3",
+    "caption": "Synthetic local WASM/genuine OPFS StreamLanguage fixture: the highest-priority registered stream grammar remains active while actual Markdown fold kinds recover.",
+    "reviewed": true,
+    "inspection": "Viewed at1280x900. All principal semantic targets and gutter markers are visible and unclipped. Muted source text is the intentional comment style of the synthetic highlighter, with the folding controls still visible.",
+    "capturePointer": "/captures/2/path",
+    "width": 1280,
+    "height": 900
+  },
+  {
+    "cohort": "folding-opfs-1",
+    "source": ".runtime/roadmap-next-2026-12-30/folding-opfs-1/stream-disabled-heading-list-code-retained.png",
+    "target": "folding-opfs-stream-guards.png",
+    "sha256": "02f0d9d44b2527e62774d203196b5bdeec83f59031cf31466796871bd87b0520",
+    "caption": "Synthetic local WASM/genuine OPFS StreamLanguage fixture: disabled heading/list folding leaves the real fenced-code fold enabled and preserves the same Text/selection/Undo/plugin state.",
+    "reviewed": true,
+    "inspection": "Viewed at1280x900. Absent heading/list chevrons and the retained collapsed-code control are visible without clipping; intentional comment-token dimming is identified rather than presented as a default-theme change.",
+    "capturePointer": "/captures/3/path",
+    "width": 1280,
+    "height": 900
+  }
+]

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "status": "ready-awaiting-independent-review-and-new-root-go",
+  "createdAtUtc": "2027-01-01T10:51:34.130Z",
+  "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9",
+  "sourceInputs": 1419,
+  "wrapper": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/run-final-bases-driver-v14-f.mjs",
+    "bytes": 7130,
+    "sha256": "8d4f5c23f8010ca62993fd4b130f25570a9e3b2bc76acd73cd19c3462b24129e"
+  },
+  "driver": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/validate-inferred-root-creation-v11.mjs",
+    "bytes": 52634,
+    "sha256": "12d685c32db4243b396c43c9d1a08f60647973020e5c6a5209ae914d141ccca4"
+  },
+  "helper": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/wait-notice-uncovered-new-v1.mjs",
+    "bytes": 11106,
+    "sha256": "72276ef1a06520601ff9606c9b519238639ca9394550daa070cb6b7bf5d36f88"
+  },
+  "driverDelta": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/notice-new-readiness-v1/proof-and-delta.json",
+    "bytes": 2896,
+    "sha256": "b3ef9160971bb72f2f11e31e1cc3b826857eef80843f894a952c26848b911395"
+  },
+  "syntheticFixture": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/notice-new-readiness-v1/fixture-results-v3/proof.json",
+    "bytes": 3253,
+    "sha256": "9b7dfef57731e74e47ea0d988d05c4a97f136253da2fec26a053293981e5c746"
+  },
+  "bindings": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/final-driver-v14-f/current-bindings.json",
+    "bytes": 1418,
+    "sha256": "964333d6dcf524bc89f9a203b39627b557db8a5a982e786f65fe20d9c1145993"
+  },
+  "wrapperEdits": [
+    {
+      "before": "final-driver-v13-f/current-bindings.json",
+      "after": "final-driver-v14-f/current-bindings.json"
+    },
+    {
+      "before": "'bases-creation-native-f-final-1':'bases-creation-opfs-f-final-1'",
+      "after": "'bases-creation-native-f-final-2':'bases-creation-opfs-f-final-2'"
+    },
+    {
+      "before": "'validate-inferred-root-creation-v10.mjs'),pin='5f8a3228bc237d7d355899baeb4082ebaa3b592e6d457c59789afcb7f01d5fb6'",
+      "after": "'validate-inferred-root-creation-v11.mjs'),pin='12d685c32db4243b396c43c9d1a08f60647973020e5c6a5209ae914d141ccca4'"
+    },
+    {
+      "before": "const driver=join(directory,",
+      "after": "assert.equal(sha(await readFile(join(directory,'wait-notice-uncovered-new-v1.mjs'))),'72276ef1a06520601ff9606c9b519238639ca9394550daa070cb6b7bf5d36f88');\nconst driver=join(directory,"
+    }
+  ],
+  "byteExactWrapperReversalVerified": true,
+  "checks": [
+    {
+      "kind": "syntax",
+      "command": [
+        "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+        "--check",
+        "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/run-final-bases-driver-v14-f.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "kind": "syntax",
+      "command": [
+        "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+        "--check",
+        "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/validate-inferred-root-creation-v11.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "kind": "syntax",
+      "command": [
+        "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+        "--check",
+        "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/wait-notice-uncovered-new-v1.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "kind": "source-only-no-run",
+      "command": [
+        "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+        "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/validate-inferred-root-creation-v11.mjs",
+        "--config=D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01f/runtime-hosts-1.json",
+        "--host=native",
+        "--out=bases-creation-native-f-final-2"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "{\"status\":\"source-verified-not-launched\",\"sourceFingerprint\":\"854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9\",\"sourceInputs\":1419,\"host\":\"native\",\"output\":\"D:\\\\Source\\\\RonSijm\\\\RonSijm.Slopsidian\\\\Code\\\\.runtime\\\\continuation-bases-2026-12-30d\\\\.runtime\\\\parent-audit\\\\bases-creation-native-f-final-2\"}\n",
+      "stderr": ""
+    }
+  ],
+  "outputs": {
+    "native": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/bases-creation-native-f-final-2",
+    "opfs": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/bases-creation-opfs-f-final-2"
+  },
+  "expectedPerProvider": {
+    "groups": 29,
+    "originalActions": 54,
+    "liveDocumentRecords": 53,
+    "explicitNullWindowDirectMethodRefusal": 1,
+    "acknowledgedCreates": 15,
+    "rawFiles": 48,
+    "witnesses": 30,
+    "captures": 22,
+    "newNoteReadinessRecords": 17,
+    "addedReadinessDeadlineMs": 60000,
+    "ackTimeoutMs": 60000,
+    "cdpRequestTimeoutMs": 10000,
+    "unforcedNormalShutdownDeadlineMs": 10000
+  },
+  "actorAuthorizationReceived": false,
+  "actualInvocations": 0,
+  "parentAcceptance": false,
+  "originalFailedF1": "Preserved unchanged; original exact coverer/ages/cause unknown; 3 prior Review posttask records incomplete; no normal-exit or acceptance claim."
+}

@@ -1,0 +1,14 @@
+{
+  "scope": "Root-approved ignored collector assertion only; main production/tests unchanged",
+  "beforeSha256": "8e8024312f7ce25f66463684f7ce8070be6ac6972b04a38635a1f30054937515",
+  "afterSha256": "455f5aa08820364288c764e0aaa057aee16f7975624681f4979a7e0a701b7e1d",
+  "failedRun": "creation-native-1/report.json",
+  "failedSource": "c1f5a62ca847f479c9b9b653ea5a5b6725fa731c0ce2c26eb48118f9e7a65e94",
+  "classification": "Collector fixture empty-preview mismatch; five groups passed before failure, no full acceptance/normal teardown claim for failed run",
+  "reason": "client/bases-note-creation-modal.ts:191 explicitly shows (empty note) when review.plan.content is empty. Preserve exact equality for every nonempty plan; empty source has one exact documented placeholder. No application writer/guard or timeout changes.",
+  "ownedAbsenceProof": "creation-native-1-owned-processes-after-2.json",
+  "newOutputs": [
+    "creation-native-2",
+    "creation-opfs-1"
+  ]
+}

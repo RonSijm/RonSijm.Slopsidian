@@ -85,7 +85,7 @@ test("Properties filtering and four sorts preserve source entries and determinis
   assert.deepEqual(names("name", "ALP"), ["alpha"]); assert.deepEqual(entries, before);
 });
 test("property catalog occurrences count notes once even with case-distinct YAML keys", () => {
-  const app = { vault: { rootPath: "fixture" }, metadataCache: { on() {}, getDocuments: () => [
+  const app = { vault: { rootPath: "fixture" }, metadataCache: { on() {}, isUserIgnored: () => false, getDocuments: () => [
     { document: { file: { extension: "md" } }, cache: { frontmatter: { Label: "one", label: "two", title: "First" } } },
     { document: { file: { extension: "md" } }, cache: { frontmatter: { LABEL: 3 } } },
   ] } };

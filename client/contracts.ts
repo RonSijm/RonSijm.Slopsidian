@@ -55,6 +55,9 @@ export interface CommunityPluginInstallRequest {
 
 export interface VaultSnapshot {
   root: string | null;
+  configDir?: string;
+  /** Opaque lease for this selection and its configuration folder. */
+  configurationOwner?: string | null;
   name: string;
   files: FileEntry[];
   plugins: PluginManifest[];
@@ -96,6 +99,13 @@ export interface TrashVaultFileResult {
   path: string;
   trashPath: string;
   documents: VaultDocument[];
+}
+
+export interface TrashVaultFolderResult {
+  snapshot: VaultSnapshot;
+  path: string;
+  trashPath: string;
+  files: string[];
 }
 
 export interface VaultTrashEntry { path: string; name: string; size: number; mtime: number; token: string }
@@ -150,6 +160,7 @@ export interface MetadataDocuments {
   revision: number;
   documents: VaultDocument[];
   errors: MetadataIssue[];
+  snapshot?: VaultSnapshot;
 }
 
 export interface PluginSource {
@@ -270,6 +281,7 @@ export interface TabsLayout {
   id: string;
   type: "tabs";
   dimension?: number;
+  stacked?: boolean;
   children: LeafLayout[];
   currentTab: number;
 }
@@ -303,6 +315,15 @@ export interface HostResponse {
   error?: string;
 }
 
+export interface HostRequestOptions { configurationOwner?: string }
+export interface ConfigurationDirectoryPreparation {
+  root: string;
+  configDir: string;
+  configurationOwner: string;
+  token: string;
+  exists: boolean;
+}
+
 export interface BrowserVaultChoice {
   id: string;
   name: string;
@@ -314,7 +335,8 @@ export interface BrowserVaultState {
 }
 
 export interface BrowserHostTransport {
-  request(path: string, method: string, body?: unknown): Promise<HostResponse>;
+  readonly metadataIncludesSnapshot?: boolean;
+  request(path: string, method: string, body?: unknown, options?: HostRequestOptions): Promise<HostResponse>;
   chooseDirectory(purpose: "open" | "create", recentId?: string): Promise<string | null>;
   getVaultChoices(): BrowserVaultState;
 }
@@ -323,14 +345,26 @@ export interface CachedVaultFile { readonly root: string; readonly file: FileEnt
 /** Optional first-party capability: bytes are verified from local cache, never fetched. */
 export interface CachedVaultContentSource { readonly root: string; readFile(path: string, signal?: AbortSignal): Promise<CachedVaultFile> }
 export interface VaultSourceTransport {
-  request(path: string, method: string, body?: unknown): Promise<HostResponse>;
+  request(path: string, method: string, body?: unknown, options?: HostRequestOptions): Promise<HostResponse>;
   cachedContent?(): CachedVaultContentSource | null;
 }
 let browserHost: BrowserHostTransport | null = null;
 let vaultSource: VaultSourceTransport | null = null;
+let vaultSourceEpoch = 0;
+let configurationScope: { root: string | null; owner?: string } = { root: null };
+
+export function configureVaultConfiguration(root: string | null, owner?: string): void {
+  if (configurationScope.root !== root || configurationScope.owner !== owner) { configurationScope = { root, owner }; }
+}
+
+function configurationRequest(path: string): boolean {
+  return /^\/api\/(?:configuration|core|workspace|plugins|community-plugins|appearance|adapter|vault\/config-directory)(?:[/?]|$)/.test(path);
+}
 
 /** Select a first-party storage source without changing the platform's local-folder host. */
-export function configureVaultSource(source: typeof vaultSource): void { vaultSource = source; }
+export function configureVaultSource(source: typeof vaultSource): void { vaultSource = source; vaultSourceEpoch++; }
+/** Includes re-selection of the same provider: previously issued resource URLs must not follow a new mount. */
+export function getVaultSourceEpoch(): number { return vaultSourceEpoch; }
 export function getCachedVaultSource(root: string): CachedVaultContentSource | null {
   const source = vaultSource, cached = source?.cachedContent?.();
   if (cached?.root !== root) { return null; }
@@ -351,11 +385,11 @@ export function configureBrowserHost(transport: BrowserHostTransport): void {
 
 export function getBrowserHost(): BrowserHostTransport | null { return browserHost; }
 
-async function browserRequest(path: string, method: string, body?: unknown): Promise<HostResponse> {
+async function browserRequest(path: string, method: string, body?: unknown, options?: HostRequestOptions): Promise<HostResponse> {
   if (!browserHost) {
     throw new Error("The browser vault host has not initialized.");
   }
-  const response = await browserHost.request(path, method, body);
+  const response = await browserHost.request(path, method, body, options);
   if (response.status >= 400) {
     throw new HostError(response.status, response.error ?? "The browser vault operation failed.");
   }
@@ -363,21 +397,27 @@ async function browserRequest(path: string, method: string, body?: unknown): Pro
 }
 
 export async function requestJson<T>(path: string, method = "GET", body?: unknown): Promise<T> {
+  const scope = configurationScope, source = vaultSource, host = browserHost;
+  const options = scope.owner ? { configurationOwner: scope.owner } : undefined;
+  const accepted = (value: unknown): T => {
+    if (configurationRequest(path) && (scope !== configurationScope || source !== vaultSource || host !== browserHost)) { throw new Error("The configuration selection changed while the request was in flight. Its previous acknowledgement was not adopted."); }
+    return value as T;
+  };
   if (vaultSource) {
-    const response = await vaultSource.request(path, method, body);
+    const response = await vaultSource.request(path, method, body, options);
     if (response.status >= 400) throw new HostError(response.status, response.error ?? "The vault request failed.");
-    return response.value as T;
+    return accepted(response.value);
   }
   if (browserHost) {
-    const response = await browserRequest(path, method, body);
+    const response = await browserRequest(path, method, body, options);
     if (response.status === 204) {
       throw new Error(`Expected JSON but ${path} returned no content.`);
     }
-    return response.value as T;
+    return accepted(response.value);
   }
   const response = await fetch(path, {
     method,
-    headers: body === undefined ? {} : { "Content-Type": "application/json" },
+    headers: { ...(body === undefined ? {} : { "Content-Type": "application/json" }), ...(scope.owner ? { "X-Vault-Configuration-Owner": scope.owner } : {}) },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const text = await response.text();
@@ -387,25 +427,31 @@ export async function requestJson<T>(path: string, method = "GET", body?: unknow
   if (response.status === 204) {
     throw new Error(`Expected JSON but ${path} returned no content.`);
   }
-  return JSON.parse(text) as T;
+  return accepted(JSON.parse(text));
 }
 
 export async function writeJson(path: string, body: unknown): Promise<void> {
+  const scope = configurationScope, source = vaultSource, host = browserHost;
+  const options = scope.owner ? { configurationOwner: scope.owner } : undefined;
+  const accepted = (): void => {
+    if (configurationRequest(path) && (scope !== configurationScope || source !== vaultSource || host !== browserHost)) { throw new Error("The configuration selection changed while saving. The previous acknowledgement was not adopted."); }
+  };
   if (vaultSource) {
-    const response = await vaultSource.request(path, "PUT", body);
+    const response = await vaultSource.request(path, "PUT", body, options);
     if (response.status >= 400) throw new HostError(response.status, response.error ?? "The vault request failed.");
-    return;
+    accepted(); return;
   }
   if (browserHost) {
-    await browserRequest(path, "PUT", body);
-    return;
+    await browserRequest(path, "PUT", body, options);
+    accepted(); return;
   }
   const response = await fetch(path, {
     method: "PUT",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...(scope.owner ? { "X-Vault-Configuration-Owner": scope.owner } : {}) },
     body: JSON.stringify(body),
   });
   if (!response.ok) {
     throw new HostError(response.status, await response.text());
   }
+  accepted();
 }

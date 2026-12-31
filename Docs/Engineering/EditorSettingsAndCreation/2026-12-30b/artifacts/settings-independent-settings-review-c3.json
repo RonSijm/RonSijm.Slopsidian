@@ -1,0 +1,194 @@
+{
+  "status": "material-finding",
+  "scope": "Independent read-only review of frozen C3 Settings amendment; exact unmodified private snapshot/remap methods transpiled with esbuild in memory and synthetic finite metadata/Map ports. No UI/native/browser host, no whole-runtime claim.",
+  "manifest": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-settings-2026-12-30b/.runtime/settings-inventory/candidate-3/amendment.json",
+    "sha256": "aa9f8a0782214053a2ba92adf964c963e6832a203920a7424a3c980995106703"
+  },
+  "sourceFingerprint": "f877cd8df391731313f471ba6579e0a7bffe42fee286e76e1b764d3b428cfa4e",
+  "sourceInputs": 1383,
+  "bindings": [
+    {
+      "path": "client/settings-controller.ts",
+      "bytes": 35600,
+      "rawSha256": "2b13b4153962a73724cfdfb9098b55b6da35be7e0e5a8a9f885c3d2bc68be924"
+    },
+    {
+      "path": "client/settings.ts",
+      "bytes": 39228,
+      "rawSha256": "b8b169c5e551575a5d2f94d9add5484af089a2d10fcf5a1b654accdb8b08c5d4"
+    },
+    {
+      "path": "tests/settings-controller.test.mjs",
+      "bytes": 75182,
+      "rawSha256": "7fb0df700b9cf011c982912108fce283bbd9a36ccfdbfc6fde26e706ce801b75"
+    },
+    {
+      "path": "tests/settings-routes.test.mjs",
+      "bytes": 32772,
+      "rawSha256": "f0580b89a0f8e06682b127d56bdc880d683330a495cf9c5a34a129f063d33fa9"
+    }
+  ],
+  "proof": {
+    "exactMethodSources": [
+      {
+        "name": "isGroup",
+        "from": 2438,
+        "to": 2575,
+        "source": "function isGroup(item: SettingDefinitionItem): item is SettingDefinitionGroup {\n  return item.type === \"group\" || item.type === \"list\";\n}",
+        "sha256": "0182643fbd64a206c3d5faa2df0750739fbd85ee0ed2e567697f147c5297069e"
+      },
+      {
+        "name": "indexQueryRoutes",
+        "from": 3095,
+        "to": 3319,
+        "source": "function indexQueryRoutes(items: SettingDefinitionItem[]): QueryRouteIndex | null {\n  try { return collectQueryRoutes(items); }\n  catch { return null; } // Optional inactive plugin metadata must not break the visible page.\n}",
+        "sha256": "a38b9b537e4488049c497ae601e90f5d95385a168d0e5f63072cf68766521627"
+      },
+      {
+        "name": "collectQueryRoutes",
+        "from": 3321,
+        "to": 4904,
+        "source": "function collectQueryRoutes(items: SettingDefinitionItem[]): QueryRouteIndex | null {\n  const nodes = new Map<string, QueryRouteNode>(), occurrences = new Map<SettingDefinitionItem, number[][]>();\n  const stack = [{ items, index: 0, path: [] as number[], ancestors: new Set<SettingDefinitionItem>() }];\n  let visited = 0;\n  while (stack.length) {\n    const frame = stack[stack.length - 1];\n    if (frame.index >= frame.items.length) { stack.pop(); continue; }\n    // Exceptional plugin metadata must not turn a UI-state remap into an\n    // unbounded walk. No storage is read or written by this index.\n    if (++visited > 50_000 || stack.length > 128) { return null; }\n    const index = frame.index++, definition = frame.items[index];\n    if (!definition || typeof definition !== \"object\" || !(definition.type === \"page\" || isGroup(definition))) { continue; }\n    const path = [...frame.path, index], key = path.join(\"/\");\n    nodes.set(key, { definition, type: definition.type, label: definition.type === \"page\" ? definition.name : definition.heading ?? \"\",\n      cls: isGroup(definition) ? definition.cls ?? \"\" : \"\", searchableGroup: isGroup(definition) && Boolean(definition.search) });\n    const positions = occurrences.get(definition) ?? []; positions.push(path); occurrences.set(definition, positions);\n    if (Array.isArray(definition.items) && !frame.ancestors.has(definition)) {\n      const ancestors = new Set(frame.ancestors); ancestors.add(definition);\n      stack.push({ items: definition.items, index: 0, path, ancestors });\n    }\n  }\n  return { nodes, occurrences };\n}",
+        "sha256": "b9db64518f029e86728534acc0f9e0efbf0342886925871a2109669cbd2d77eb"
+      },
+      {
+        "name": "pathContains",
+        "from": 4906,
+        "to": 5086,
+        "source": "function pathContains(parent: readonly number[], path: readonly number[]): boolean {\n  return parent.length <= path.length && parent.every((part, index) => part === path[index]);\n}",
+        "sha256": "652e3fdd95077be2abb5d077f1acb3198200f2285eafd413beb0ea4a45f74c62"
+      },
+      {
+        "name": "retainedQueryRoute",
+        "from": 5088,
+        "to": 6146,
+        "source": "function retainedQueryRoute(previous: QueryRouteIndex, next: QueryRouteIndex, path: readonly number[], definition: SettingDefinitionItem): number[] | undefined {\n  const oldPositions = previous.occurrences.get(definition) ?? [], newPositions = next.occurrences.get(definition) ?? [];\n  for (let depth = path.length; depth > 0; depth--) {\n    const oldPrefix = path.slice(0, depth), ancestor = previous.nodes.get(oldPrefix.join(\"/\"));\n    if (!ancestor) { continue; }\n    const oldAncestors = previous.occurrences.get(ancestor.definition) ?? [], newAncestors = next.occurrences.get(ancestor.definition) ?? [];\n    if (oldAncestors.length !== 1 || newAncestors.length !== 1) { continue; }\n    const oldMatches = oldPositions.filter(position => pathContains(oldPrefix, position));\n    const newMatches = newPositions.filter(position => pathContains(newAncestors[0], position));\n    if (oldMatches.length === 1 && newMatches.length === 1) { return newMatches[0]; }\n  }\n  return next.nodes.get(path.join(\"/\"))?.definition === definition ? [...path] : undefined;\n}",
+        "sha256": "4695a624af042f36574c8c67caf31d5980b551e2ef40f86725924da6161f7ef8"
+      },
+      {
+        "name": "remapQueries",
+        "from": 9961,
+        "to": 12242,
+        "source": "  private remapQueries(next: QueryRouteIndex | null): void {\n    if (!this.queries.size) { return; }\n    const previous = this.queryRoutes;\n    if (!previous || !next) { this.queries.clear(); return; }\n    const proposals = new Map<string, { query: string; identity: boolean }[]>();\n    const propose = (key: string, query: string, identity: boolean): void => {\n      if (!next.nodes.get(key)?.searchableGroup) { return; }\n      const values = proposals.get(key) ?? []; values.push({ query, identity }); proposals.set(key, values);\n    };\n    for (const [key, query] of this.queries) {\n      const owner = previous.nodes.get(key);\n      if (!owner?.searchableGroup) { continue; }\n      const path = key.split(\"/\").map(Number), newPositions = next.occurrences.get(owner.definition) ?? [];\n      // A retained group or a unique retained ancestor identifies the owner\n      // even when sibling scopes swap. Shared occurrences require that exact\n      // ancestor context to contain only one matching group on each side.\n      const destination = retainedQueryRoute(previous, next, path, owner.definition);\n      if (destination) { propose(destination.join(\"/\"), query, true); continue; }\n      if (newPositions.length) { continue; } // A retained owner elsewhere cannot lend its query to a replacement.\n      let same = true;\n      for (let depth = 1; depth <= path.length; depth++) {\n        const prefix = path.slice(0, depth).join(\"/\"), before = previous.nodes.get(prefix), after = next.nodes.get(prefix);\n        if (!before || !after || before.type !== after.type || before.label !== after.label || before.cls !== after.cls) { same = false; break; }\n      }\n      if (same) { propose(key, query, false); } // Fresh objects can retain an unchanged semantic numeric route.\n    }\n    // Resolve every destination before publishing any key. A proven retained\n    // owner wins over a removed sibling's stale route; ambiguous collisions\n    // retire their local filter rather than overwrite or leak another query.\n    this.queries.clear();\n    for (const [key, values] of proposals) {\n      const owned = values.filter(value => value.identity), candidates = owned.length ? owned : values;\n      if (candidates.length === 1) { this.queries.set(key, candidates[0].query); }\n    }\n  }\n",
+        "sha256": "c1b62f85a0a0f7ae99909ee4fed111e52ef61df5028675d9f9f7f869070a3d53"
+      }
+    ],
+    "declaredWrapper": "export class Probe{constructor(previous,queries){this.queryRoutes=previous;this.queries=new Map(queries)}  private remapQueries(next: QueryRouteIndex | null): void {\n    if (!this.queries.size) { return; }\n    const previous = this.queryRoutes;\n    if (!previous || !next) { this.queries.clear(); return; }\n    const proposals = new Map<string, { query: string; identity: boolean }[]>();\n    const propose = (key: string, query: string, identity: boolean): void => {\n      if (!next.nodes.get(key)?.searchableGroup) { return; }\n      const values = proposals.get(key) ?? []; values.push({ query, identity }); proposals.set(key, values);\n    };\n    for (const [key, query] of this.queries) {\n      const owner = previous.nodes.get(key);\n      if (!owner?.searchableGroup) { continue; }\n      const path = key.split(\"/\").map(Number), newPositions = next.occurrences.get(owner.definition) ?? [];\n      // A retained group or a unique retained ancestor identifies the owner\n      // even when sibling scopes swap. Shared occurrences require that exact\n      // ancestor context to contain only one matching group on each side.\n      const destination = retainedQueryRoute(previous, next, path, owner.definition);\n      if (destination) { propose(destination.join(\"/\"), query, true); continue; }\n      if (newPositions.length) { continue; } // A retained owner elsewhere cannot lend its query to a replacement.\n      let same = true;\n      for (let depth = 1; depth <= path.length; depth++) {\n        const prefix = path.slice(0, depth).join(\"/\"), before = previous.nodes.get(prefix), after = next.nodes.get(prefix);\n        if (!before || !after || before.type !== after.type || before.label !== after.label || before.cls !== after.cls) { same = false; break; }\n      }\n      if (same) { propose(key, query, false); } // Fresh objects can retain an unchanged semantic numeric route.\n    }\n    // Resolve every destination before publishing any key. A proven retained\n    // owner wins over a removed sibling's stale route; ambiguous collisions\n    // retire their local filter rather than overwrite or leak another query.\n    this.queries.clear();\n    for (const [key, values] of proposals) {\n      const owned = values.filter(value => value.identity), candidates = owned.length ? owned : values;\n      if (candidates.length === 1) { this.queries.set(key, candidates[0].query); }\n    }\n  }\n\ngo(next){this.remapQueries(next);return[...this.queries]}}export{indexQueryRoutes,retainedQueryRoute};",
+    "transpiledCode": "function isGroup(item) {\n  return item.type === \"group\" || item.type === \"list\";\n}\nfunction indexQueryRoutes(items) {\n  try {\n    return collectQueryRoutes(items);\n  } catch {\n    return null;\n  }\n}\nfunction collectQueryRoutes(items) {\n  const nodes = /* @__PURE__ */ new Map(), occurrences = /* @__PURE__ */ new Map();\n  const stack = [{ items, index: 0, path: [], ancestors: /* @__PURE__ */ new Set() }];\n  let visited = 0;\n  while (stack.length) {\n    const frame = stack[stack.length - 1];\n    if (frame.index >= frame.items.length) {\n      stack.pop();\n      continue;\n    }\n    if (++visited > 5e4 || stack.length > 128) {\n      return null;\n    }\n    const index = frame.index++, definition = frame.items[index];\n    if (!definition || typeof definition !== \"object\" || !(definition.type === \"page\" || isGroup(definition))) {\n      continue;\n    }\n    const path = [...frame.path, index], key = path.join(\"/\");\n    nodes.set(key, {\n      definition,\n      type: definition.type,\n      label: definition.type === \"page\" ? definition.name : definition.heading ?? \"\",\n      cls: isGroup(definition) ? definition.cls ?? \"\" : \"\",\n      searchableGroup: isGroup(definition) && Boolean(definition.search)\n    });\n    const positions = occurrences.get(definition) ?? [];\n    positions.push(path);\n    occurrences.set(definition, positions);\n    if (Array.isArray(definition.items) && !frame.ancestors.has(definition)) {\n      const ancestors = new Set(frame.ancestors);\n      ancestors.add(definition);\n      stack.push({ items: definition.items, index: 0, path, ancestors });\n    }\n  }\n  return { nodes, occurrences };\n}\nfunction pathContains(parent, path) {\n  return parent.length <= path.length && parent.every((part, index) => part === path[index]);\n}\nfunction retainedQueryRoute(previous, next, path, definition) {\n  const oldPositions = previous.occurrences.get(definition) ?? [], newPositions = next.occurrences.get(definition) ?? [];\n  for (let depth = path.length; depth > 0; depth--) {\n    const oldPrefix = path.slice(0, depth), ancestor = previous.nodes.get(oldPrefix.join(\"/\"));\n    if (!ancestor) {\n      continue;\n    }\n    const oldAncestors = previous.occurrences.get(ancestor.definition) ?? [], newAncestors = next.occurrences.get(ancestor.definition) ?? [];\n    if (oldAncestors.length !== 1 || newAncestors.length !== 1) {\n      continue;\n    }\n    const oldMatches = oldPositions.filter((position) => pathContains(oldPrefix, position));\n    const newMatches = newPositions.filter((position) => pathContains(newAncestors[0], position));\n    if (oldMatches.length === 1 && newMatches.length === 1) {\n      return newMatches[0];\n    }\n  }\n  return next.nodes.get(path.join(\"/\"))?.definition === definition ? [...path] : void 0;\n}\nclass Probe {\n  constructor(previous, queries) {\n    this.queryRoutes = previous;\n    this.queries = new Map(queries);\n  }\n  remapQueries(next) {\n    if (!this.queries.size) {\n      return;\n    }\n    const previous = this.queryRoutes;\n    if (!previous || !next) {\n      this.queries.clear();\n      return;\n    }\n    const proposals = /* @__PURE__ */ new Map();\n    const propose = (key, query, identity) => {\n      if (!next.nodes.get(key)?.searchableGroup) {\n        return;\n      }\n      const values = proposals.get(key) ?? [];\n      values.push({ query, identity });\n      proposals.set(key, values);\n    };\n    for (const [key, query] of this.queries) {\n      const owner = previous.nodes.get(key);\n      if (!owner?.searchableGroup) {\n        continue;\n      }\n      const path = key.split(\"/\").map(Number), newPositions = next.occurrences.get(owner.definition) ?? [];\n      const destination = retainedQueryRoute(previous, next, path, owner.definition);\n      if (destination) {\n        propose(destination.join(\"/\"), query, true);\n        continue;\n      }\n      if (newPositions.length) {\n        continue;\n      }\n      let same = true;\n      for (let depth = 1; depth <= path.length; depth++) {\n        const prefix = path.slice(0, depth).join(\"/\"), before = previous.nodes.get(prefix), after = next.nodes.get(prefix);\n        if (!before || !after || before.type !== after.type || before.label !== after.label || before.cls !== after.cls) {\n          same = false;\n          break;\n        }\n      }\n      if (same) {\n        propose(key, query, false);\n      }\n    }\n    this.queries.clear();\n    for (const [key, values] of proposals) {\n      const owned = values.filter((value) => value.identity), candidates = owned.length ? owned : values;\n      if (candidates.length === 1) {\n        this.queries.set(key, candidates[0].query);\n      }\n    }\n  }\n  go(next) {\n    this.remapQueries(next);\n    return [...this.queries];\n  }\n}\nexport {\n  Probe,\n  indexQueryRoutes,\n  retainedQueryRoute\n};\n",
+    "transpiledSha256": "22fcfcec86302a8db591836977bd33759b9c807c78a3da2714ed02b900cfa1f0",
+    "results": [
+      {
+        "cached": "both",
+        "operation": "Remove A shared occurrence, retain B occurrence, swap pages to [B,A]",
+        "oldQueries": [
+          [
+            "0/0",
+            "A query"
+          ],
+          [
+            "1/0",
+            "B query"
+          ]
+        ],
+        "oldARouteResolved": [
+          0,
+          0
+        ],
+        "oldBRouteResolved": [
+          0,
+          0
+        ],
+        "actual": [],
+        "expected": [
+          [
+            "0/0",
+            "B query"
+          ]
+        ],
+        "matches": false
+      },
+      {
+        "cached": "removed-only",
+        "operation": "Remove A shared occurrence, retain B occurrence, swap pages to [B,A]",
+        "oldQueries": [
+          [
+            "0/0",
+            "A query"
+          ]
+        ],
+        "oldARouteResolved": [
+          0,
+          0
+        ],
+        "oldBRouteResolved": [
+          0,
+          0
+        ],
+        "actual": [
+          [
+            "0/0",
+            "A query"
+          ]
+        ],
+        "expected": [],
+        "matches": false
+      },
+      {
+        "cached": "retained-only",
+        "operation": "Remove A shared occurrence, retain B occurrence, swap pages to [B,A]",
+        "oldQueries": [
+          [
+            "1/0",
+            "B query"
+          ]
+        ],
+        "oldARouteResolved": [
+          0,
+          0
+        ],
+        "oldBRouteResolved": [
+          0,
+          0
+        ],
+        "actual": [
+          [
+            "0/0",
+            "B query"
+          ]
+        ],
+        "expected": [
+          [
+            "0/0",
+            "B query"
+          ]
+        ],
+        "matches": true
+      }
+    ]
+  },
+  "finding": {
+    "id": "shared-removed-occurrence-same-index-fallback",
+    "severity": "query leaks to a sibling, or erases its valid retained query",
+    "cause": "retainedQueryRoute returns the old numeric path for same shared object after a known unique retained ancestor could no longer match that occurrence. remapQueries labels it identity:true, allowing a removed occurrence to masquerade as the surviving branch.",
+    "recommendation": "Only permit numeric same-object fallback when ancestor context is unchanged/unresolved rather than contradicted. Once a uniquely retained ancestor establishes removal/replacement of the offered occurrence, retire that occurrence; preserve the separately proven retained B query atomically."
+  },
+  "generalRecoveryReview": {
+    "status": "bounded-source-pass",
+    "notes": [
+      "sourceCurrent binds vault object/root node/adapter owner/configuration owner/epoch and changingVault.",
+      "Only recoverClosedSurface invokes recoverGeneral after adopting the owned controller into main dialog host.",
+      "Recover closure requires same General row and current source, exact main document and containment; arbitrary foreign adoption cannot self-authorize.",
+      "Pending preference writes remain tracked and the callback rechecks source ownership before modifying data; failures still route through ordinary reporting."
+    ],
+    "limits": "Existing component tests/source inspected; no fresh native recovery actor launched by reviewer."
+  },
+  "diagnosticAttempts": [
+    {
+      "status": "failed-before-replay",
+      "reason": "Initial in-memory extractor attempted installed typescript.ScriptTarget.Latest, unavailable in that module API. No replay/result/source mutation occurred. Corrected extractor takes exact bounded declaration spans and esbuild TypeScript erasure in memory."
+    }
+  ],
+  "productionAndTestsEdited": false,
+  "actorsLaunched": 0
+}

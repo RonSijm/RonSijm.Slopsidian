@@ -1,32 +1,15 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { randomBytes, randomInt } from "node:crypto";
+import { randomBytes } from "node:crypto";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createServer } from "node:net";
 
 export const root = fileURLToPath(new URL("../", import.meta.url));
 
-// Port zero can select a port prohibited by Fetch. Use the desktop launcher's
-// high port range while still proving the real token-protected HTTP transport.
-async function testPort() {
-  for (let attempt = 0; attempt < 20; attempt++) {
-    const port = randomInt(49152, 65536);
-    try {
-      await new Promise((resolve, reject) => {
-        const probe = createServer(); probe.once("error", reject);
-        probe.listen(port, "127.0.0.1", () => probe.close(error => error ? reject(error) : resolve()));
-      });
-      return port;
-    } catch (error) { if (error.code !== "EADDRINUSE" && error.code !== "EACCES") { throw error; } }
-  }
-  throw new Error("No available loopback test port was found.");
-}
-
 export async function startHost(vault, environment = {}) {
   const token = randomBytes(32).toString("hex");
-  const port = await testPort();
-  const child = spawn("dotnet", [join(root, "src", "RonSijm.Slopsidian", "bin", "Debug", "net10.0", "RonSijm.Slopsidian.dll"), "--urls", `http://127.0.0.1:${port}`], {
+  // Let Kestrel own the socket from allocation onward. A closed Node probe cannot promise that Kestrel may bind it.
+  const child = spawn("dotnet", [join(root, "src", "RonSijm.Slopsidian", "bin", "Debug", "net10.0", "RonSijm.Slopsidian.dll"), "--urls", "http://127.0.0.1:0"], {
     cwd: join(root, "src", "RonSijm.Slopsidian"),
     windowsHide: true,
     env: { ...process.env, ASPNETCORE_ENVIRONMENT: "Development", SLOPSIDIAN_TOKEN: token, SLOPSIDIAN_PARENT: "1", SLOPSIDIAN_VAULT: vault ?? "", ...environment },
@@ -65,7 +48,8 @@ export async function startHost(vault, environment = {}) {
     stream.on("error", error => { outputErrors.push(error); terminalResolve(); });
     stream.on("data", text => {
       log += text;
-      const match = log.match(/^VAULT_READY (http:\/\/127\.0\.0\.1:\d+)\r?\n/m);
+      // Requests use only the real bound endpoint, never the port-zero launch address or an incomplete/untrusted line.
+      const match = [...log.matchAll(/^VAULT_READY (http:\/\/127\.0\.0\.1:([1-9]\d{0,4}))\r?\n/gm)].find(value => Number(value[2]) <= 65535);
       if (!endpoint && match) {
         endpoint = match[1];
         readyResolve();
@@ -147,19 +131,38 @@ export async function startHost(vault, environment = {}) {
     if (cleanupError) { error.cleanupError = cleanupError; }
     throw annotate(error);
   }
+  let configurationOwner;
+  let readingConfigurationOwner;
   return {
     endpoint,
     pid: child.pid,
     stop,
     log: () => log,
-    request: async (path, method = "GET", body, signal) => {
+    request: async (path, method = "GET", body, signal, requestOptions) => {
       try {
-        return await fetch(endpoint + path, {
+        const expectedOwner = requestOptions?.configurationOwner;
+        if (!signal?.aborted && !expectedOwner && !configurationOwner && /^\/api\/(?:configuration|core|workspace|plugins|community-plugins|appearance|adapter)(?:[/?]|$)/.test(path)) {
+          readingConfigurationOwner ??= (async () => {
+            const response = await fetch(endpoint + "/api/vault", { headers: { "X-Vault-Token": token } });
+            if (!response.ok) { return response; }
+            configurationOwner = (await response.json()).configurationOwner;
+            return null;
+          })();
+          let refused;
+          try { refused = await readingConfigurationOwner; } finally { readingConfigurationOwner = undefined; }
+          if (refused) { return refused.clone(); }
+        }
+        const response = await fetch(endpoint + path, {
           method,
           signal,
-          headers: { "X-Vault-Token": token, ...(body === undefined ? {} : { "Content-Type": "application/json" }) },
+          headers: { "X-Vault-Token": token, ...(expectedOwner || configurationOwner ? { "X-Vault-Configuration-Owner": expectedOwner ?? configurationOwner } : {}), ...(body === undefined ? {} : { "Content-Type": "application/json" }) },
           body: body === undefined ? undefined : JSON.stringify(body),
         });
+        if (response.ok && (/^\/api\/vault(?:\?|$)/.test(path) || /^\/api\/vault\/(?:open|create|config-directory\/commit)(?:\?|$)/.test(path))) {
+          const snapshot = await response.clone().json();
+          if (snapshot.configurationOwner) { configurationOwner = snapshot.configurationOwner; }
+        }
+        return response;
       } catch (error) { throw annotate(error, !(signal?.aborted && error === signal.reason)); }
     },
   };

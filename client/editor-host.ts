@@ -1,6 +1,7 @@
 import { App, MarkdownView } from "./app";
 import { loadBuiltinIcons } from "./icons";
-import { configureBrowserHost, configureVaultSource, getBrowserHost, requestJson, type BrowserHostTransport, type BrowserVaultState, type CorePluginSnapshot, type DotNetReference, type VaultSnapshot } from "./contracts";
+import { configureBrowserHost, configureVaultSource, getBrowserHost, getVaultSourceEpoch, requestJson, type BrowserHostTransport, type BrowserVaultState, type CorePluginSnapshot, type DotNetReference, type VaultSnapshot } from "./contracts";
+import { initializeVaultResources } from "./vault-resources";
 import { GitHubVaultHost, type GitHubOpenRequest } from "./github-vault";
 import { installGitHubOffline } from "./github-offline-ui";
 import { clearError, element, installDomHelpers, reportError, showErrorMessage } from "./dom";
@@ -23,6 +24,8 @@ import { installStatusBarLayout } from "./status-bar-layout";
 import { EditorSpellcheckSettings } from "./editor-spellcheck";
 import { installTooltips } from "./tooltips";
 import { SettingsController, type SettingsPageAdapter } from "./settings-controller";
+import { ConfigurationDirectoryChange } from "./config-directory-transition";
+import type { ConfigurationDirectoryPreparation } from "./contracts";
 
 let application: App | null = null;
 let initializing = false;
@@ -37,6 +40,18 @@ let editorSettings: EditorSpellcheckSettings | null = null;
 let settings: SettingsController | null = null;
 let newNoteContext: { root: string | null; source: string } | null = null;
 const github = new GitHubVaultHost();
+let configurationRestartLock: string | null = null;
+const configurationChange = new ConfigurationDirectoryChange({
+  current: () => { const vault = app().vault; return vault.rootPath && vault.configurationOwner ? { root: vault.rootPath, configDir: vault.configDir, configurationOwner: vault.configurationOwner, sourceEpoch: getVaultSourceEpoch() } : null; },
+  prepare: (selection, configDir) => requestJson<ConfigurationDirectoryPreparation>("/api/vault/config-directory/prepare", "POST", { root: selection.root, configurationOwner: selection.configurationOwner, configDir }),
+  cancel: preparation => requestJson("/api/vault/config-directory/cancel", "POST", { root: preparation.root, configurationOwner: preparation.configurationOwner, token: preparation.token }).then(() => {}),
+  leave: () => drainVaultChange(),
+  commit: preparation => requestJson<VaultSnapshot>("/api/vault/config-directory/commit", "POST", { root: preparation.root, configurationOwner: preparation.configurationOwner, token: preparation.token }),
+  reconcile: () => requestJson<VaultSnapshot>("/api/vault"),
+  accept: async snapshot => { await setVault(snapshot); await app().dotNet.invokeMethodAsync("OnConfigurationDirectoryChanged", snapshot); await vaultReady({ adoptWorkspace: true }); },
+  resume: () => resumeAfterCancelledClose(),
+  lock: message => { configurationRestartLock = message; app().vault.resources.suspend(); void app().markdownAutosave.suspend().catch(reportError); void app().metadataCache.pause().catch(reportError); suspendEditing(); showErrorMessage(message); },
+});
 // Install at module load so initialization failures are recorded too. Resource-load
 // errors have no Error object and are handled by their owning loaders.
 window.addEventListener("error", event => {
@@ -120,6 +135,7 @@ export async function initialize(parent: HTMLElement, dotNet: DotNetReference): 
   try {
     // Core UI and getIcon must work before (and without) enabling a community plugin.
     await loadBuiltinIcons();
+    await initializeVaultResources();
     initializeHost(parent, dotNet);
   } finally { initializing = false; }
 }
@@ -142,7 +158,13 @@ function initializeHost(parent: HTMLElement, dotNet: DotNetReference): void {
   desktop = new DesktopUI(application);
   const coreSettings = new CoreSettings(application.core, element("core-settings-stash"));
   pluginHost = new PluginHost(application);
-  fileSettings = new FileSettings(application);
+  fileSettings = new FileSettings(application, async (value, owned) => {
+    try { await configurationChange.run(value, owned); }
+    catch (error) {
+      if (!app().changingVault) { await settings?.open("files"); }
+      throw error;
+    }
+  });
   hotkeySettings = new HotkeySettings(application);
   keychainSettings = new KeychainSettings(application);
   editorSettings = new EditorSpellcheckSettings(application);
@@ -217,11 +239,12 @@ export async function setVault(snapshot: VaultSnapshot): Promise<boolean> {
   app().changingVault = true;
   document.body.classList.add("vault-changing");
   try {
-    github.select(snapshot.root);
+    github.select(snapshot.root, snapshot.configurationOwner ?? undefined);
     configureVaultSource(github.active ? github : null);
     document.body.classList.toggle("is-readonly", snapshot.readOnly === true);
     plugins().setManifests(snapshot.plugins);
     const restored = await app().setVault(snapshot, { deferRibbonRegistration: true });
+    configurationRestartLock = null;
     // Autoloaded remote plugins can create panes once the new read-only workspace has restored.
     if (github.active && getBrowserHost()) resumeEditing();
     if (snapshot.root) {
@@ -272,18 +295,27 @@ export async function getNativeRecentVaults(): Promise<{ path: string; name: str
 export async function rememberNativeVault(directory: string): Promise<void> { await nativeRecents<null>("remember", confirmedNativeRoot(app().vault.rootPath, directory)); }
 
 export async function prepareVaultChange(): Promise<void> {
+  await configurationChange.whenIdle();
+  if (configurationRestartLock) { throw new Error(configurationRestartLock); }
+  await drainVaultChange();
+}
+
+function suspendEditing(): void {
+  app().changingVault = true;
+  document.body.classList.add("vault-changing");
+  app().workspace.leaves().forEach(leaf => {
+    leaf.view.containerEl.inert = true;
+    if (leaf.view instanceof MarkdownView) { leaf.view.editor.setEditable(false); }
+  });
+}
+
+async function drainVaultChange(): Promise<void> {
   try {
     await browserNavigation?.whenIdle();
     await app().markdownAutosave.suspend();
     await app().prepareLeave();
-    app().changingVault = true;
-    document.body.classList.add("vault-changing");
-    app().workspace.leaves().forEach(leaf => {
-      leaf.view.containerEl.inert = true;
-      if (leaf.view instanceof MarkdownView) {
-        leaf.view.editor.setEditable(false);
-      }
-    });
+    app().vault.beginSelection();
+    suspendEditing();
     await app().protocols.whenIdle();
     await app().metadataCache.pause();
     app().core.notes.cancelPrompts();
@@ -305,15 +337,32 @@ export async function prepareVaultChange(): Promise<void> {
   }
 }
 
-export async function vaultReady(): Promise<void> {
-  await app().workspace.checkpointImportedWorkspace();
-  await app().core.vaultReady();
+export async function vaultReady(options: { adoptWorkspace?: boolean } = {}): Promise<void> {
+  try {
+    await app().core.vaultReady({
+      before: () => app().workspace.checkpointImportedWorkspace(),
+      suppressed: () => {
+        if (options.adoptWorkspace) { return false; }
+        const pending = github.offlineSource();
+        return browserNavigation?.hasPendingFile(pending ? { ...pending.mount, cacheOnly: pending.cacheOnly } : null) ?? false;
+      },
+    });
+  } catch (error) {
+    // The vault is mounted and remains usable even when its optional startup
+    // choice cannot finish (for example a new note in a read-only repository).
+    // Retain the full handled diagnostic rather than throwing through Blazor's
+    // entire vault-selection operation or hiding the failure.
+    const record = recordError(error, "notification");
+    showErrorMessage("The vault opened, but its startup action could not finish: " + record.error.message);
+  }
   const source = github.offlineSource();
-  await browserNavigation?.ready(source ? { ...source.mount, cacheOnly: source.cacheOnly } : null);
+  await browserNavigation?.ready(source ? { ...source.mount, cacheOnly: source.cacheOnly } : null, options);
   void draftReview?.notifyStartup();
 }
 
 export function resumeEditing(): void {
+  if (configurationRestartLock) { suspendEditing(); showErrorMessage(configurationRestartLock); return; }
+  app().vault.resources.resume();
   app().changingVault = false;
   document.body.classList.remove("vault-changing");
   app().workspace.leaves().forEach(leaf => {
@@ -331,6 +380,7 @@ export function resumeEditing(): void {
 /** A native close can still be vetoed after the save/layout preflight has drained and unloaded plugins. */
 export async function resumeAfterCancelledClose(): Promise<void> {
   resumeEditing();
+  if (configurationRestartLock) { return; }
   if (app().vault.rootPath) { await plugins().restoreEnabled(); }
 }
 

@@ -1,0 +1,38 @@
+✔ imported pane dimensions remain active and export resized dimensions without erasing opaque fields (2.2657ms)
+✔ stacked preference round-trips real Boolean changes without reviving the original true value (1.2366ms)
+✔ malformed stacking flags and unsupported sidebar stacking refuse before import (1.7643ms)
+✔ round-trip overlays edited pane mode, pins, tab order and widths while preserving original unsupported data by stable ID (0.6905ms)
+✔ new profiles export original-shaped trees and changing a view type drops obsolete view-specific state (1.9336ms)
+✔ malformed or unsafe original layouts reject before import, including cross-tree duplicate IDs and invalid Markdown paths (1.6433ms)
+✔ workspace import bounds recursive trees and view JSON, and treats special profile names as own keys (24.0175ms)
+ℹ tests 7293
+ℹ suites 0
+ℹ pass 7292
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1140947.0328
+
+✖ failing tests:
+
+test at tests\editor-folding.test.mjs:42:1
+✖ Markdown classification separates ATX/setext headings, nested list items, code text and opaque frontmatter (6434.8589ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'unknown'
+  - 'heading'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/bookmarks-contract/tests/editor-folding.test.mjs:44:75)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'unknown',
+    expected: 'heading',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

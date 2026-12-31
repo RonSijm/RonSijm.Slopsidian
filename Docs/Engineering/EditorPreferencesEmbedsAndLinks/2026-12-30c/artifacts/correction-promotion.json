@@ -1,0 +1,53 @@
+{
+  "status": "promoted-regression-corrections-awaiting-whole-candidate-gates",
+  "before": "61eacbf679be5bb13e4f8e4a4b5ca4acc68f0b34e737d9d98f93f6a96ed3f35a",
+  "sourceFingerprint": "b8487c4d600d116df411153efee9f30e9930a9ce89d64cc897c09d6aeeea2f7b",
+  "sourceInputs": 1404,
+  "changes": [
+    {
+      "path": "client/app.ts",
+      "before": "df8293863ecfc186c0a074e2844f477a59fd20a88128a7ecebf83c8e0a64bdc5",
+      "bytes": 22035,
+      "sha256": "2fdee3a08cfd09f50a3aa091099e6f5f700a0625b172cae68073a98746933915",
+      "normalizedSha256": "2fdee3a08cfd09f50a3aa091099e6f5f700a0625b172cae68073a98746933915"
+    },
+    {
+      "path": "client/workspace.ts",
+      "before": "c14680cc4e96bfc462634bfd3b2021e393d73b62c3a0a1ef8d7f8d73e1cd1089",
+      "bytes": 211066,
+      "sha256": "4e3c4735cc12e0729e1457c659d2a4139d53289bbabf870440a0b30534d8e3cc",
+      "normalizedSha256": "4e3c4735cc12e0729e1457c659d2a4139d53289bbabf870440a0b30534d8e3cc"
+    },
+    {
+      "path": "tests/editor-config-api.test.mjs",
+      "before": null,
+      "bytes": 10780,
+      "sha256": "4b1d6df80dad8ecae50a6d660d03cbaf65e5810869f7c93f9fc446ca84ac41b8",
+      "normalizedSha256": "4b1d6df80dad8ecae50a6d660d03cbaf65e5810869f7c93f9fc446ca84ac41b8"
+    },
+    {
+      "path": "tests/link-context-menu.test.mjs",
+      "before": "37f403ce3085d9625df4f73f202d3eac8e69443f9750e36cd6d6f3cc64037171",
+      "bytes": 52087,
+      "sha256": "ccf79cf1a3755af6dac3a06979cf78e3a8ad9e66a516d715963d69039af0dfd0",
+      "normalizedSha256": "ccf79cf1a3755af6dac3a06979cf78e3a8ad9e66a516d715963d69039af0dfd0"
+    },
+    {
+      "path": "tests/settings-controller.test.mjs",
+      "before": "7fb0df700b9cf011c982912108fce283bbd9a36ccfdbfc6fde26e706ce801b75",
+      "bytes": 75218,
+      "sha256": "a6d60e5e83496934003ffaeffdd2855d69caa273aca7063baef8484e42a7640a",
+      "normalizedSha256": "a6d60e5e83496934003ffaeffdd2855d69caa273aca7063baef8484e42a7640a"
+    },
+    {
+      "path": "tools/default-test-files.mjs",
+      "before": "0bd1efe4f0d2e9a2cf06639f9e8f41857fa796c7ef7875c6b59d3860a868987b",
+      "bytes": 14977,
+      "sha256": "3565010f25d862b4d73655286652774e97a5688f2ca286ab29bcb2e678040a50",
+      "normalizedSha256": "178f104a343c65c55a57d4e89f39bbd3834f3837d291dcec4960e18404d640bd"
+    }
+  ],
+  "deltaSha256": "d457f0763fe4c98beb8b90ab95e8643e6a6377239763b7756c1531f99a691f9d",
+  "reason": "Correct the actual same-pane missing-link SaveGate failure by sharing genuine save receipts at both navigation boundaries, and route the five new editor options through the existing validated asynchronous configuration writer. Include regression coverage through actual leaf/session/configuration code and minimal fixture/default-list registration. Native arbitrary synchronous private setter parity remains outside this bounded correction.",
+  "priorFormalReceiptsUnchanged": 32
+}

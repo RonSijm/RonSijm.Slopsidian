@@ -169,6 +169,7 @@ function installWebViewer(window, endpoint, options = {}) {
         nodeIntegration: false, nodeIntegrationInSubFrames: false, nodeIntegrationInWorker: false,
         contextIsolation: true, sandbox: true, webSecurity: true, allowRunningInsecureContent: false,
         webviewTag: false, navigateOnDragDrop: false, partition: "webviewer-" + id,
+        ...(options.inspect === true && options.offscreen === true ? { offscreen: true, backgroundThrottling: false } : {}),
       } });
       viewer = { id, view, url, error: "", committed: false, navigationId: 0, readerPending: false, zoomFactor, zoomRevision: 0, siteZoom, keyboardActive: false };
       viewers.set(id, viewer);
@@ -288,7 +289,8 @@ function installWebViewer(window, endpoint, options = {}) {
         if (options.inspect !== true) { throw new Error("Web viewer inspection is only available to the desktop smoke harness."); }
         const owners = BrowserWindow.getAllWindows().filter(candidate => !candidate.isDestroyed() && candidate.contentView.children.some(child => child === viewer.view || child.webContents === contents))
           .map(candidate => ({ id: candidate.id, main: candidate === window, title: candidate.getTitle() }));
-        return { guestWebContentsId: contents.id, guestUrl: contents.getURL(), mainWindowId: window.id, owners };
+        const host = hostOf(viewer);
+        return { guestWebContentsId: contents.id, guestUrl: contents.getURL(), mainWindowId: window.id, owners, zoomFactor: contents.getZoomFactor(), offscreen: contents.isOffscreen(), backgroundThrottling: contents.getBackgroundThrottling(), host: { contentSize: host.getContentSize(), bounds: host.getBounds?.() ?? null, viewBounds: host.webContentsView?.getBounds?.() ?? null } };
       }
       case "bounds": {
         const target = resolveHost(request.host);

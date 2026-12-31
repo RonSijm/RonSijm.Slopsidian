@@ -1,0 +1,192 @@
+{
+  "source": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-reading-outline-2026-11-28\\reference-1.15.1\\app.js",
+    "sha256": "31c39502ad7ca49b003ea3fb2fef5889b00160c0290e548e3cc5c6506b8c4d31",
+    "bytes": 3365654
+  },
+  "scope": "Exact selected retained native palette methods on installed ECMAScript Intl/Array, partition and command-list ports; no complete native application boot, command availability, or latest-version claim.",
+  "ports": [
+    "k$ stable partition; actual method returns disjoint predicate groups",
+    "app.commands.listCommands returns the supplied registered inventory; enabled/context membership is a separate actual Commands test",
+    "installed Intl.Collator/Array.sort"
+  ],
+  "anchors": [
+    {
+      "id": "Lse",
+      "from": 2968483,
+      "to": 2968613,
+      "sha256": "d18e36eb4a95fff3a7bb5ddc5ce104cbceefea2a06e59de3e7df26f3b5cec469",
+      "text": "function Lse(o,t){let e=new Map(t.map((i,r)=>[i,r]));return o.sort((i,r)=>{let n=e.get(i.id)??1/0,a=e.get(r.id)??1/0;return n-a})}"
+    },
+    {
+      "id": "palette.getCommands",
+      "from": 2969784,
+      "to": 2970014,
+      "sha256": "6ef417834b82957603a748d60e7e6a6aebe8fc6a01a97c4f871a9c8b3035e5ec",
+      "text": "getCommands(){let t=this.app.commands.listCommands(),e=[],i=this.options.pinned;if(i&&i.length>0){let r=new Set(i);[e,t]=k$(t,n=>r.has(n.id)),Lse(e,i)}return t.sort((r,n)=>ve(r.name,n.name)),Lse(t,this.recentCommands),e.concat(t)}"
+    },
+    {
+      "id": "native.collator",
+      "from": 1208959,
+      "to": 1209051,
+      "sha256": "4cd0aceef47907318963f3a931c38862e53374c6e3a31c78c7d89f3f1dddf2a5",
+      "text": "var{compare:PX}=new Intl.Collator(void 0,{usage:\"sort\",sensitivity:\"base\",numeric:!0}),ve=PX"
+    },
+    {
+      "id": "P1",
+      "from": 2684333,
+      "to": 2684465,
+      "sha256": "b41f6c18139b643bc8d8ab6a355a3cc13b9c26e1a46b774104816228a6f516ae",
+      "text": "function P1(o){o.checkCallback?o.checkCallback(!1):o.callback?o.callback():console.error(`Command ${o} did not provide a callback`)}"
+    }
+  ],
+  "rows": [
+    {
+      "id": "pins-recents",
+      "commands": [
+        {
+          "id": "z",
+          "name": "Zed"
+        },
+        {
+          "id": "r",
+          "name": "Recent"
+        },
+        {
+          "id": "b",
+          "name": "Beta"
+        },
+        {
+          "id": "a",
+          "name": "Alpha"
+        }
+      ],
+      "pins": [
+        "z"
+      ],
+      "recent": [
+        "r"
+      ],
+      "native": [
+        "z",
+        "r",
+        "a",
+        "b"
+      ],
+      "actual": [
+        "z",
+        "r",
+        "a",
+        "b"
+      ],
+      "match": true
+    },
+    {
+      "id": "numeric",
+      "commands": [
+        {
+          "id": "10",
+          "name": "Command10"
+        },
+        {
+          "id": "2",
+          "name": "Command2"
+        },
+        {
+          "id": "1",
+          "name": "Command1"
+        }
+      ],
+      "pins": [],
+      "recent": [],
+      "native": [
+        "1",
+        "2",
+        "10"
+      ],
+      "actual": [
+        "1",
+        "2",
+        "10"
+      ],
+      "match": true
+    },
+    {
+      "id": "accent-case",
+      "commands": [
+        {
+          "id": "e",
+          "name": "éclair"
+        },
+        {
+          "id": "E",
+          "name": "Eclair"
+        },
+        {
+          "id": "a",
+          "name": "alpha"
+        },
+        {
+          "id": "Z",
+          "name": "Zulu"
+        }
+      ],
+      "pins": [],
+      "recent": [],
+      "native": [
+        "a",
+        "e",
+        "E",
+        "Z"
+      ],
+      "actual": [
+        "a",
+        "e",
+        "E",
+        "Z"
+      ],
+      "match": true
+    },
+    {
+      "id": "unknown-stored-ids",
+      "commands": [
+        {
+          "id": "b",
+          "name": "Beta"
+        },
+        {
+          "id": "a",
+          "name": "Alpha"
+        },
+        {
+          "id": "c",
+          "name": "Gamma"
+        }
+      ],
+      "pins": [
+        "missing",
+        "c"
+      ],
+      "recent": [
+        "unregistered",
+        "b"
+      ],
+      "native": [
+        "c",
+        "b",
+        "a"
+      ],
+      "actual": [
+        "c",
+        "b",
+        "a"
+      ],
+      "match": true
+    }
+  ],
+  "p1": {
+    "callbackCalls": 1,
+    "recentMutation": false,
+    "reason": "Exact P1 contains only callback/checkCallback execution; Slash calls it directly, while palette.onChooseItem separately records recents."
+  }
+}

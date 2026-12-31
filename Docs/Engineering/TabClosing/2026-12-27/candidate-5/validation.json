@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "status": "validated-application-builds-tests-and-images",
+  "candidate": "candidate-5",
+  "validatedAt": "2026-12-27T20:51:20.693Z",
+  "beadsIssue": "Slopsidian-v16.14.5",
+  "popupBindingBug": "Slopsidian-v16.14.5.1",
+  "parentRemainsOpen": "Slopsidian-v16.14",
+  "sourceFingerprint": "86f661e9125c6f6b4e4cdf3bc8a87de3f1a37cf16ded3866dfed21ad809ab438",
+  "sourceInputs": 1154,
+  "defaultModules": 283,
+  "defaultTests": {
+    "tests": 5578,
+    "pass": 5578,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "githubTests": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "buildSteps": [
+    {
+      "name": "typecheck",
+      "exitCode": 0,
+      "completedAt": "2026-12-27T20:44:13.983Z"
+    },
+    {
+      "name": "ui",
+      "exitCode": 0,
+      "completedAt": "2026-12-27T20:44:15.968Z"
+    },
+    {
+      "name": "native",
+      "exitCode": 0,
+      "completedAt": "2026-12-27T20:44:18.196Z"
+    },
+    {
+      "name": "wasm",
+      "exitCode": 0,
+      "completedAt": "2026-12-27T20:45:03.790Z"
+    },
+    {
+      "name": "verify-web",
+      "exitCode": 0,
+      "completedAt": "2026-12-27T20:45:04.223Z"
+    }
+  ],
+  "hosts": {
+    "native": {
+      "checks": 62,
+      "newBulkCloseChecks": 8,
+      "verifiedSyntheticTargetRestorationWrites": 8,
+      "originalOwnersLayoutRecentsThemeBytesRestored": true,
+      "popupErrorMonitorsFromCreation": 2,
+      "popupErrors": [],
+      "windowShow": 0,
+      "windowFocus": 0
+    },
+    "opfs": {
+      "checks": 8,
+      "newBulkCloseChecks": 8,
+      "verifiedSyntheticTargetRestorationWrites": 8,
+      "originalOwnersLayoutRecentsThemeBytesRestored": true,
+      "popupErrorMonitorsFromCreation": 2,
+      "popupErrors": [],
+      "windowShow": 0,
+      "windowFocus": 0
+    },
+    "readonly": {
+      "checks": 8,
+      "newBulkCloseChecks": 8,
+      "verifiedSyntheticTargetRestorationWrites": 0,
+      "originalOwnersLayoutRecentsThemeBytesRestored": true,
+      "popupErrorMonitorsFromCreation": 2,
+      "popupErrors": [],
+      "windowShow": 0,
+      "windowFocus": 0
+    }
+  },
+  "screenshots": 39,
+  "currentIndividualScreenshotReviews": 37,
+  "exactShaPreviouslyReviewedImages": 2,
+  "actualOwnedPopouts": 6,
+  "nativeWindowsAudited": 9,
+  "globalOsForegroundSampled": false,
+  "physicalClipboardTested": false,
+  "actualExternalDirectoryPickerTested": false,
+  "fullMobileLayoutAccepted": false,
+  "reference": {
+    "retainedVersion": "Obsidian1.15.1 default",
+    "freshUpstreamRuntime": false,
+    "appJsSha256": "31c39502ad7ca49b003ea3fb2fef5889b00160c0290e548e3cc5c6506b8c4d31",
+    "englishMainJsSha256": "267cc5a48f7c5135bd77fcc408b3f2b70c6ab36490b0325d6c91dab6ac1e21c9"
+  },
+  "privateRuns": ".runtime/ui-tab-close-2026-12-27",
+  "receipt": ".runtime/evidence/tab-closing-validated-2026-12-27/receipt.json",
+  "independentVerification": ".runtime/ui-tab-close-2026-12-27/verification.json",
+  "limits": [
+    "Synthetic selected target notes are genuinely saved, verified, closed, and restored by guarded fixture cleanup on writable hosts. Original independent notes and cached read-only blobs remain unchanged.",
+    "Normal same-file shared-session save behavior remains; arbitrary write rollback and arbitrary private/custom providers are not claimed.",
+    "Physical foreground/window gestures, native chrome, DPI/multi-monitor, extra full restart, complete mobile layout and broader menu/Settings parity remain separate."
+  ]
+}

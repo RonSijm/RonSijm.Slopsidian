@@ -1,0 +1,8 @@
+{
+  "author": "RonSijm",
+  "created_at": "2026-12-30T22:50:45Z",
+  "id": "8ea12e2a-1531-5d18-88ae-1be5f8495937",
+  "issue_id": "Slopsidian-v16.14.23",
+  "schema_version": 1,
+  "text": "Actual hidden C1 application validation found a real same-pane missing-link navigation bug after 18 native menu groups passed. The file creation and ordinary Source SaveGate were both acknowledged and independently retained, but Workspace.applyLeafState's earlier eager session.save changed the saved document before loadMarkdownView's receipt handoff could run. The next opening guard rejected its own saved source and left Owner.md open. The actual error journal is unexpected; this run and its forced abort are excluded from acceptance.\n\nSource remains C1 61eacbf679be5bb13e4f8e4a4b5ca4acc68f0b34e737d9d98f93f6a96ed3f35a / 1403 inputs. All eight C1 build/test gates passed (20019 default plus 56 separate GitHub tests); that does not override the application counterexample. Frozen failure disposition: Code/.runtime/roadmap-continuation-2026-12-30c/menu-current-3/failure-disposition.json SHA256 f8baa2f6b94fb3345d9901513e88ade3d8a331df88325964b85231a00434974d. Exact owned actor/profile absence was checked. Preparing a regression through actual applyLeafState plus a shared genuine-save receipt handoff; no child or broader parent closure is justified yet. Native shutdown bug Slopsidian-b98.9.2 remains separate and unresolved.\n"
+}

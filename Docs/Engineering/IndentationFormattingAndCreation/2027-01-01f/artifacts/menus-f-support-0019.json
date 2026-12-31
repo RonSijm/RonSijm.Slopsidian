@@ -1,0 +1,120 @@
+{
+  "host": "browser",
+  "status": "passed",
+  "startedAt": "2027-01-01T10:32:57.565Z",
+  "mode": "background",
+  "exceptions": [],
+  "consoleErrors": [],
+  "dialogs": [],
+  "pid": 55712,
+  "shellMs": 1604.430800000002,
+  "shutdown": {
+    "drain": {
+      "app": true,
+      "lifecycle": [
+        {
+          "name": "workspace",
+          "idle": true
+        },
+        {
+          "name": "configuration",
+          "idle": true
+        }
+      ],
+      "polls": 0,
+      "drained": true,
+      "preparedClose": true
+    },
+    "committed": true,
+    "acknowledged": true,
+    "exited": true,
+    "forced": false,
+    "early": false,
+    "deadlineHit": false,
+    "requestError": null,
+    "deadlineMs": 10000,
+    "timeline": [
+      {
+        "phase": "drain-started",
+        "at": "2027-01-01T10:33:09.495Z",
+        "elapsedMs": 0.049299999998766
+      },
+      {
+        "phase": "drain-finished",
+        "at": "2027-01-01T10:33:09.495Z",
+        "elapsedMs": 0.07480000000214204,
+        "drained": true
+      },
+      {
+        "phase": "request-dispatched",
+        "at": "2027-01-01T10:33:09.495Z",
+        "elapsedMs": 0.11040000000139116
+      },
+      {
+        "phase": "acknowledged",
+        "at": "2027-01-01T10:33:09.499Z",
+        "elapsedMs": 4.145300000000134
+      },
+      {
+        "phase": "process-exited",
+        "at": "2027-01-01T10:33:09.746Z",
+        "elapsedMs": 251.92859999999928,
+        "exitCode": 0,
+        "signal": null
+      }
+    ]
+  },
+  "windows": {
+    "count": 1,
+    "show": 0,
+    "focus": 0,
+    "states": [
+      {
+        "id": 1,
+        "title": "",
+        "reason": "created",
+        "background": true,
+        "at": "2027-01-01T10:32:57.835Z",
+        "destroyed": false,
+        "isVisible": false,
+        "isFocused": false,
+        "events": {
+          "show": 0,
+          "hide": 0,
+          "focus": 0,
+          "blur": 0
+        },
+        "windowCount": 1
+      },
+      {
+        "id": 1,
+        "title": "",
+        "reason": "closed",
+        "background": true,
+        "at": "2027-01-01T10:33:09.502Z",
+        "destroyed": true,
+        "isVisible": false,
+        "isFocused": false,
+        "events": {
+          "show": 0,
+          "hide": 0,
+          "focus": 0,
+          "blur": 0
+        },
+        "windowCount": 0
+      }
+    ]
+  },
+  "errorLogAudit": {
+    "status": "passed",
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\session\\browser-performance-errors.jsonl",
+    "nativePaths": [
+      "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\profile\\logs\\errors-web-host.jsonl"
+    ],
+    "records": 0,
+    "expected": 0,
+    "unexpected": [],
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "includesFinalTeardown": true
+  }
+}

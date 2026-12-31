@@ -6,6 +6,7 @@ import { parseBaseExpression } from "./bases-expression";
 import { planBaseViewConfiguration } from "./bases-view-configuration";
 import { planBaseFormulaLabelChange, readBaseFormulaLabelState, baseFormulaAuthoringLimits } from "./bases-formulas-labels";
 import { planBaseInlineFormulaChange } from "./bases-inline-formula-plan";
+import { baseFormulaReferenceRenamePage } from "./bases-inline-reference-rename";
 import { planBaseSummaryChange, readBaseSummaryAuthoringState } from "./bases-summary-authoring";
 import { builtinSummaries } from "./bases-summaries";
 import { baseInlinePropertyChoices, placeBaseInlineRow } from "./bases-inline-sort";
@@ -102,6 +103,11 @@ class PropertyPage implements BaseInlinePage {
       host.mutate(snapshot => { const order = [...snapshot.model.view(snapshot.selected).order], at = order.findIndex(value => identity(value) === identity(key)); at < 0 ? order.push(key) : order.splice(at, 1); return configuration(snapshot, order); });
     }, { signal: host.signal }); menu.append(toggle);
     if (prop.kind === "formula") {
+      const rename = doc.createElement("button"); rename.type = "button"; rename.className = "menu-item"; rename.setAttribute("role", "menuitem"); rename.dataset.basesInlineRenameFormula = prop.name; rename.append(icon("lucide-pencil"), doc.createTextNode("Rename formula and references…"));
+      rename.addEventListener("click", () => {
+        if (menu.hidden || !menu.checkVisibility() || !current()) return; closeMenu(); this.flush?.();
+        host.replace(baseFormulaReferenceRenamePage(prop.name, name => new PropertyPage("formula." + name)));
+      }, { signal: host.signal }); menu.append(rename);
       const remove = doc.createElement("button"); remove.type = "button"; remove.className = "menu-item mod-warning"; remove.setAttribute("role", "menuitem"); remove.dataset.basesInlineDeleteFormula = prop.name; remove.append(icon("lucide-trash-2"), doc.createTextNode("Delete formula"));
       remove.addEventListener("click", () => {
         if (menu.hidden || !menu.checkVisibility() || !current()) return; closeMenu(true);

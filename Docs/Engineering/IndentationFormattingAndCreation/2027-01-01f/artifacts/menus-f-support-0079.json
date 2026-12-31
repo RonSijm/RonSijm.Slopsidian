@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "status": "bounded-same-text-filter-counterexample-observed",
+  "candidate": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\table-history-fix-f-1\\editor-formatting.ts",
+    "bytes": 17403,
+    "sha256": "b345137ef4ec74b35bcec1773b5b2e242c9777702737b60d6a075b0085342f04"
+  },
+  "subject": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-editor-settings-2026-12-30d\\.runtime\\editor-settings\\native-table-history-review-1\\same-text-filter-subject-1.mjs",
+    "bytes": 77371,
+    "sha256": "dc2f6c199193d2cf36801a7ae2979aaec6cb3737f044f6c94d8d9e51f288bcce"
+  },
+  "scope": "Exact private candidate with real installed CM State/history and actual EditorView.dispatch(array); final-publication callback port only, no DOM/native bootstrap or actors. TransactionFilter rewrites only the change representation while preserving exact newDoc and all original annotations.",
+  "observations": [
+    {
+      "name": "ordinary",
+      "accepted": true,
+      "before": {
+        "text": "# Synthetic formatting\n\n## **Bold** and *italic*\n\n==mark== %%comment%% $x$\n\nPlain anchor for table insertion.\n\n| H | B |\n| --- | --- |\n| **one** and ==two== | other |\n\nTail.\n",
+        "selection": {
+          "ranges": [
+            {
+              "anchor": 23,
+              "head": 23
+            }
+          ],
+          "main": 0
+        }
+      },
+      "initial": {
+        "text": "# Synthetic formatting\n\n|     |     |\n| --- | --- |\n|     |     |\n\n## **Bold** and *italic*\n\n==mark== %%comment%% $x$\n\nPlain anchor for table insertion.\n\n| H | B |\n| --- | --- |\n| **one** and ==two== | other |\n\nTail.\n",
+        "selection": {
+          "ranges": [
+            {
+              "anchor": 25,
+              "head": 25
+            }
+          ],
+          "main": 0
+        }
+      },
+      "undone": {
+        "text": "# Synthetic formatting\n\n## **Bold** and *italic*\n\n==mark== %%comment%% $x$\n\nPlain anchor for table insertion.\n\n| H | B |\n| --- | --- |\n| **one** and ==two== | other |\n\nTail.\n",
+        "selection": {
+          "ranges": [
+            {
+              "anchor": 23,
+              "head": 23
+            }
+          ],
+          "main": 0
+        }
+      },
+      "redone": {
+        "text": "# Synthetic formatting\n\n|     |     |\n| --- | --- |\n|     |     |\n\n## **Bold** and *italic*\n\n==mark== %%comment%% $x$\n\nPlain anchor for table insertion.\n\n| H | B |\n| --- | --- |\n| **one** and ==two== | other |\n\nTail.\n",
+        "selection": {
+          "ranges": [
+            {
+              "anchor": 23,
+              "head": 23
+            }
+          ],
+          "main": 0
+        }
+      },
+      "formatBatchTransactions": 2,
+      "changeSections": [
+        23,
+        -1,
+        0,
+        43,
+        151,
+        -1
+      ],
+      "firstMappedSelection": {
+        "ranges": [
+          {
+            "anchor": 23,
+            "head": 23
+          }
+        ],
+        "main": 0
+      }
+    },
+    {
+      "name": "same-text-full-replacement-filter",
+      "accepted": true,
+      "before": {
+        "text": "# Synthetic formatting\n\n## **Bold** and *italic*\n\n==mark== %%comment%% $x$\n\nPlain anchor for table insertion.\n\n| H | B |\n| --- | --- |\n| **one** and ==two== | other |\n\nTail.\n",
+        "selection": {
+          "ranges": [
+            {
+              "anchor": 23,
+              "head": 23
+            }
+          ],
+          "main": 0
+        }
+      },
+      "initial": {
+        "text": "# Synthetic formatting\n\n|     |     |\n| --- | --- |\n|     |     |\n\n## **Bold** and *italic*\n\n==mark== %%comment%% $x$\n\nPlain anchor for table insertion.\n\n| H | B |\n| --- | --- |\n| **one** and ==two== | other |\n\nTail.\n",
+        "selection": {
+          "ranges": [
+            {
+              "anchor": 25,
+              "head": 25
+            }
+          ],
+          "main": 0
+        }
+      },
+      "undone": {
+        "text": "# Synthetic formatting\n\n## **Bold** and *italic*\n\n==mark== %%comment%% $x$\n\nPlain anchor for table insertion.\n\n| H | B |\n| --- | --- |\n| **one** and ==two== | other |\n\nTail.\n",
+        "selection": {
+          "ranges": [
+            {
+              "anchor": 23,
+              "head": 23
+            }
+          ],
+          "main": 0
+        }
+      },
+      "redone": {
+        "text": "# Synthetic formatting\n\n|     |     |\n| --- | --- |\n|     |     |\n\n## **Bold** and *italic*\n\n==mark== %%comment%% $x$\n\nPlain anchor for table insertion.\n\n| H | B |\n| --- | --- |\n| **one** and ==two== | other |\n\nTail.\n",
+        "selection": {
+          "ranges": [
+            {
+              "anchor": 0,
+              "head": 0
+            }
+          ],
+          "main": 0
+        }
+      },
+      "formatBatchTransactions": 2,
+      "changeSections": [
+        174,
+        217
+      ],
+      "firstMappedSelection": {
+        "ranges": [
+          {
+            "anchor": 0,
+            "head": 0
+          }
+        ],
+        "main": 0
+      }
+    }
+  ],
+  "comparison": {
+    "sameInitialText": true,
+    "sameInitialSelection": true,
+    "sameUndoText": true,
+    "sameUndoSelection": true,
+    "ordinaryRedo": {
+      "ranges": [
+        {
+          "anchor": 23,
+          "head": 23
+        }
+      ],
+      "main": 0
+    },
+    "sameTextRewriteRedo": {
+      "ranges": [
+        {
+          "anchor": 0,
+          "head": 0
+        }
+      ],
+      "main": 0
+    }
+  },
+  "applicationActors": 0,
+  "productEdits": 0
+}

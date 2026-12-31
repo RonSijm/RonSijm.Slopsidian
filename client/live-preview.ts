@@ -3,8 +3,8 @@ import { syntaxTree } from "@codemirror/language";
 import { markdownLanguage } from "@codemirror/lang-markdown";
 import { isolateHistory } from "@codemirror/commands";
 import type { Tree } from "@lezer/common";
-import { Decoration, EditorView, ViewPlugin, WidgetType, type DecorationSet } from "@codemirror/view";
-import { isEscaped, parseMarkdown, type CachedMetadata, type SourceRange } from "./markdown";
+import { Decoration, EditorView, ViewPlugin, WidgetType, type DecorationSet, type ViewUpdate } from "@codemirror/view";
+import { isEscaped, markdownStructuralTree, parseMarkdown, type CachedMetadata, type SourceRange } from "./markdown";
 import { mountMath } from "./math";
 import { MAX_MATH_PER_VIEW, scanMath } from "./math-syntax";
 import { openMarkdownLink, openTagSearch, ReadingView } from "./reading";
@@ -13,11 +13,15 @@ import type { MarkdownView, WorkspaceLeaf } from "./workspace";
 import { BaseEmbed } from "./base-embed";
 import { baseCodeBlocks, type BaseCodeBlock } from "./base-code-blocks";
 import { newEmbedScope, type EmbedScope } from "./note-embed";
-import { captureReadingCallouts, MAX_READING_CALLOUTS, parseCalloutHeader, readingCalloutCurrent, readingCalloutExpanded, ReadingCalloutMotion, type ReadingCalloutFold } from "./reading-callout-folding";
+import { captureReadingCallouts, MAX_READING_CALLOUTS, readingCalloutCurrent, readingCalloutExpanded, ReadingCalloutMotion, type ReadingCalloutFold } from "./reading-callout-folding";
+import { calloutSources } from "./callout-source";
+import { LiveCalloutFoldState } from "./live-callout-fold-state";
+import { foldStatePort } from "./fold-state-storage";
 import { editorSearchHighlightedRanges } from "./editor-search";
 import { codeBlockCopySource, mountCodeBlockControl } from "./code-block-controls";
 import { liveCodeBlockEditing, liveCodeBlockPlan, type LiveCodeBlockPlan } from "./live-code-blocks";
 import { Notice } from "./ui";
+import { editorOption } from "./editor-options";
 import { tableRenderSource, tableSources, type TablePlan } from "./table-source";
 import { captureTableOwner, RenderedTableAuthoring, tableAuthoringExtension, tableFocusEffect, tableFocusState, tableTransaction, type TableFocus } from "./table-authoring";
 
@@ -38,10 +42,13 @@ const embedScopes = new WeakMap<LivePreviewContext, EmbedScope>();
 const calloutUpdates = new WeakMap<HTMLElement, (next: CalloutWidget, view: EditorView) => boolean>();
 const calloutInstances = new WeakMap<HTMLElement, () => CalloutWidget>();
 const calloutRoots = new WeakMap<HTMLElement, HTMLElement>();
+const calloutSelections = new WeakMap<HTMLElement, (target: Element) => { anchor: number; head?: number } | null>();
+const calloutIntents = new WeakMap<LivePreviewContext, LiveCalloutFoldState>();
 const tableWidgetDoms = new WeakMap<EditorView, Set<HTMLElement>>();
 const tableWidgetRetirements = new WeakMap<HTMLElement, object>();
 const tableMetadataOwners = new WeakMap<HTMLElement, (focus?: TableFocus) => CalloutWidget | null>();
 const metadataContext = Facet.define<LivePreviewContext, LivePreviewContext | null>({ combine: values => values.length === 1 ? values[0] : null });
+const presentationChanged = StateEffect.define<LivePreviewContext>();
 const metadataRefresh = StateEffect.define<{ context: LivePreviewContext; retained: ReadonlyMap<number, WeakRef<HTMLElement>> }>();
 const metadataState = StateField.define<{ revision: number; retained: ReadonlyMap<number, WeakRef<HTMLElement>> }>({
   create: () => ({ revision: 0, retained: new Map() }),
@@ -52,6 +59,14 @@ const metadataState = StateField.define<{ revision: number; retained: ReadonlyMa
     return transaction.reconfigured && value.retained.size ? { revision: value.revision, retained: new Map() } : value;
   },
 });
+
+/** Recalculate display-only YAML ranges while preserving widget context/revision and history. */
+export function refreshLivePreviewPreferences(view: EditorView): boolean {
+  const context = view.state.facet(metadataContext);
+  if (!context || !context.isCurrent()) { return false; }
+  view.dispatch({ effects: presentationChanged.of(context), annotations: Transaction.addToHistory.of(false) });
+  return true;
+}
 
 /** Refresh only the currently mounted LP presentation; generic configuration still retires its widgets. */
 export function refreshLivePreviewMetadata(view: EditorView): boolean {
@@ -244,30 +259,34 @@ class MarkdownWidget extends WidgetType {
     edit.textContent = "Edit";
     edit.setAttribute("aria-label", "Edit previewed Markdown");
     const events = new AbortController();
-    const reveal = (): void => {
+    const reveal = (selection = { anchor: this.from } as { anchor: number; head?: number }): void => {
       if (!this.context.isCurrent() || !view.state.facet(EditorView.editable)) { return; }
       if (view.state.doc.sliceString(this.from, this.to) !== this.source) {
         reportError(new Error("This preview no longer matches its source. No selection was changed."));
         return;
       }
-      view.dispatch({ selection: { anchor: this.from }, effects: [tableFocusEffect.of(null), EditorView.scrollIntoView(this.from, { y: "nearest" })] });
+      if (selection.anchor < this.from || selection.anchor > this.to || (selection.head ?? selection.anchor) < this.from || (selection.head ?? selection.anchor) > this.to) { return; }
+      view.dispatch({ selection, effects: [tableFocusEffect.of(null), EditorView.scrollIntoView(selection.anchor, { y: "nearest" })] });
       view.focus();
     };
     const release = this.populate(content, view, reveal);
     widgetCleanups.set(container, () => { events.abort(); release(); });
     edit.addEventListener("mousedown", event => event.preventDefault(), { signal: events.signal });
-    edit.addEventListener("click", reveal, { signal: events.signal });
+    edit.addEventListener("click", () => reveal(), { signal: events.signal });
     content.addEventListener("mousedown", event => {
       if (event.button !== 0 || !(event.target instanceof Element) || event.target.closest("a,input,button,summary,.callout-title,.table-wrapper,audio,video,.bases-embed")) { return; }
+      const selection = this.sourceSelection(content, event.target);
+      if (!selection) { return; }
       event.preventDefault();
       event.stopPropagation();
-      reveal();
+      reveal(selection);
     }, { signal: events.signal });
     if (this.tagName === "span" || !this.showEditButton) { container.append(content); } else { container.append(content, edit); }
     return container;
   }
   protected get tagName(): "div" | "span" { return "div"; }
   protected get showEditButton(): boolean { return true; }
+  protected sourceSelection(_content: HTMLElement, _target: Element): { anchor: number; head?: number } | null { return { anchor: this.from }; }
   protected createReading(content: HTMLElement): ReadingView {
     const reading = new ReadingView(this.context.leaf, content, true);
     reading.embedScope = embedScopes.get(this.context)!; reading.shareEmbedBudget = true;
@@ -371,6 +390,9 @@ class CalloutWidget extends MarkdownWidget {
     if (content && tableWidgetRetirements.has(content)) { tableWidgetRetirements.delete(content); return; }
     if (current && !this.eq(current)) { return; }
     super.destroy(dom);
+  }
+  protected override sourceSelection(content: HTMLElement, target: Element): { anchor: number; head?: number } | null {
+    return calloutSelections.get(content)?.(target) ?? null;
   }
   protected override populate(content: HTMLElement, view: EditorView): () => void {
     const reading = this.createReading(content), render = reading.render.bind(reading);
@@ -530,6 +552,30 @@ class CalloutWidget extends MarkdownWidget {
     const current = (): boolean => owned() && synchronized() && this.context.isCurrent() && content.isConnected && view.dom.contains(content);
     const writable = (): boolean => current() && !leaf.app.vault.readOnly && !session?.isReloading && view.state.facet(EditorView.editable)
       && !view.state.readOnly && !view.composing && !view.compositionStarted;
+    const coordinateSource = view.state.doc.toString(), offsetLine = view.state.doc.lineAt(this.from).number - 1;
+    const sourceCallouts = new Map(calloutSources(coordinateSource, markdownStructuralTree(cacheFor(view.state))).filter(source => source.from >= this.from && source.to <= this.to)
+      .map(source => [source.line - offsetLine, source]));
+    const selectable = new Map([...section.querySelectorAll<HTMLElement>(".callout[data-source-line]")].flatMap(element => {
+      const source = sourceCallouts.get(Number(element.dataset.sourceLine)), path = previewPath(element, content, snapshots);
+      if (!source || !path || element.tagName !== "DIV" || element.dataset.callout !== source.type || (element.dataset.calloutFold ?? "") !== source.fold
+        || element.dataset.calloutMetadata !== source.metadata || !element.children[0]?.classList.contains("callout-title")) { return []; }
+      return [[element, { source, path, children: [...element.children], header: coordinateSource.slice(source.headerFrom, source.headerTo), line: Number(element.dataset.sourceLine) }] as const];
+    }));
+    const selectSource = (target: Element): { anchor: number; head?: number } | null => {
+      if (!current() || target.ownerDocument !== currentDocument() || target.closest(".markdown-preview-view") !== content) { return null; }
+      const element = target.closest<HTMLElement>(".callout");
+      if (!element) { return { anchor: this.from }; }
+      const held = selectable.get(element);
+      if (!held || !previewPathCurrent(held.path, currentDocument()) || held.children.length !== element.children.length
+        || held.children.some((child, index) => element.children[index] !== child)) { return null; }
+      const line = held.line + view.state.doc.lineAt(this.from).number - 1, source = view.state.doc.toString();
+      const next = calloutSources(source, markdownStructuralTree(cacheFor(view.state))).find(candidate => candidate.line === line);
+      if (!next || next.from < this.from || next.to > this.to || next.type !== held.source.type || next.metadata !== held.source.metadata || next.fold !== held.source.fold
+        || source.slice(next.headerFrom, next.headerTo) !== held.header || element.dataset.sourceLine !== String(held.line)
+        || element.dataset.callout !== next.type || (element.dataset.calloutFold ?? "") !== next.fold || element.dataset.calloutMetadata !== next.metadata) { return null; }
+      return { anchor: next.from, head: next.to };
+    };
+    calloutSelections.set(content, selectSource);
     const mapped = new Map<number, HTMLElement | null>();
     for (const item of section.querySelectorAll<HTMLElement>("li[data-source-line]")) {
       const raw = item.dataset.sourceLine ?? "", number = /^(?:0|[1-9]\d*)$/.test(raw) ? Number(raw) : -1;
@@ -562,16 +608,33 @@ class CalloutWidget extends MarkdownWidget {
         if (!setTaskChecked(view, nextMarker.from, input.checked)) { input.checked = marker.checked; }
       }, { signal: events.signal });
     }
-    const folds = captureReadingCallouts(section, this.source).entries.map(entry => ({ entry, path: previewPath(entry.title, content, snapshots) }));
+    const intentState = calloutIntents.get(this.context);
+    const folds = captureReadingCallouts(section, this.source, { headers: sourceCallouts }).entries.map(entry => {
+      const source = sourceCallouts.get(entry.line);
+      return { entry, path: previewPath(entry.title, content, snapshots), source, intent: source ? intentState?.offer(source) : null };
+    });
     const motions = new Map<ReadingCalloutFold, ReadingCalloutMotion>();
     let foldDocument = content.ownerDocument, foldWindow = foldDocument.defaultView!;
     const pendingFolds = new Set<number>();
-    const foldCurrent = ({ entry, path }: typeof folds[number]): boolean => Boolean(path && previewPathCurrent(path, currentDocument())
+    const foldCurrent = ({ entry, path }: Pick<typeof folds[number], "entry" | "path">): boolean => Boolean(path && previewPathCurrent(path, currentDocument())
       && entry.element.ownerDocument === currentDocument() && readingCalloutCurrent(entry));
-    for (const { entry, path } of folds) {
+    for (const { entry, path, source, intent } of folds) {
       if (!path) { continue; }
       const motion = new ReadingCalloutMotion(entry, () => owned() && foldCurrent({ entry, path }), () => current() && foldCurrent({ entry, path }));
-      motions.set(entry, motion); motion.setExpanded(readingCalloutExpanded(entry), false);
+      motions.set(entry, motion); motion.setExpanded(intent?.expanded ?? readingCalloutExpanded(entry), false);
+      const setExpanded = (expanded: boolean): void => {
+        if (intentState) {
+          // A checked cell-only table handoff can retain this exact DOM while
+          // replacing the CM document. Reacquire only from our captured state
+          // controller and unchanged header; retired bindings cannot be adopted.
+          const coordinate = view.state.doc.toString(), line = entry.line + view.state.doc.lineAt(this.from).number - 1;
+          const next = calloutSources(coordinate, markdownStructuralTree(cacheFor(view.state))).find(candidate => candidate.line === line);
+          if (!source || !next || next.type !== source.type || next.metadata !== source.metadata || next.fold !== source.fold || next.ownerKind !== source.ownerKind
+            || coordinate.slice(next.headerFrom, next.headerTo) !== coordinateSource.slice(source.headerFrom, source.headerTo)
+            || !intentState.offer(next)?.setExpanded(expanded)) { return; }
+        }
+        motions.get(entry)?.setExpanded(expanded);
+      };
       const interactive = (event: Event): boolean => {
         const target = event.target as Element | null;
         if (!target || target.nodeType !== 1 || target.ownerDocument !== entry.title.ownerDocument || !entry.title.contains(target)) { return true; }
@@ -595,7 +658,7 @@ class CalloutWidget extends MarkdownWidget {
         if (!foldCurrent({ entry, path })) { retire(); return; }
         if (!event.isTrusted || !current() || !alignFoldDocument()) { return; }
         if ((event.target as Element).closest(".callout-fold") === entry.fold) {
-          event.preventDefault(); motions.get(entry)?.setExpanded(!readingCalloutExpanded(entry)); return;
+          event.preventDefault(); setExpanded(!readingCalloutExpanded(entry)); return;
         }
         // A later title/link handler can still claim the event during bubbling.
         if (pendingFolds.size >= MAX_READING_CALLOUTS) { return; }
@@ -605,7 +668,7 @@ class CalloutWidget extends MarkdownWidget {
           if (event.defaultPrevented || !current()) { return; }
           if (pressedDocument !== currentDocument()) { alignFoldDocument(); return; }
           if (!foldCurrent({ entry, path })) { retire(); return; }
-          event.preventDefault(); motions.get(entry)?.setExpanded(!readingCalloutExpanded(entry));
+          event.preventDefault(); setExpanded(!readingCalloutExpanded(entry));
         }, 0);
         pendingFolds.add(timer);
       }, { signal: events.signal });
@@ -617,7 +680,7 @@ class CalloutWidget extends MarkdownWidget {
         if (event.repeat || !event.isTrusted || !current()) { return; }
         if (!foldCurrent({ entry, path })) { retire(); return; }
         if (!alignFoldDocument()) { return; }
-        if (event.key === "Enter") { motions.get(entry)?.setExpanded(!readingCalloutExpanded(entry)); } else { spaceDocument = currentDocument(); }
+        if (event.key === "Enter") { setExpanded(!readingCalloutExpanded(entry)); } else { spaceDocument = currentDocument(); }
       }, { signal: events.signal });
       entry.title.addEventListener("keyup", event => {
         if (event.key !== " ") { return; }
@@ -627,7 +690,7 @@ class CalloutWidget extends MarkdownWidget {
         event.preventDefault(); event.stopPropagation();
         if (!foldCurrent({ entry, path })) { retire(); return; }
         if (!alignFoldDocument() || armed !== currentDocument()) { return; }
-        motions.get(entry)?.setExpanded(!readingCalloutExpanded(entry));
+        setExpanded(!readingCalloutExpanded(entry));
       }, { signal: events.signal });
       entry.title.addEventListener("blur", () => { spaceDocument = null; }, { signal: events.signal });
     }
@@ -649,6 +712,7 @@ class CalloutWidget extends MarkdownWidget {
     };
     const retire = (): void => {
       if (retired) { return; }
+      if (calloutSelections.get(content) === selectSource) { calloutSelections.delete(content); }
       retired = true; events.abort(); observer.disconnect();
       for (const timer of pendingFolds) { foldWindow.clearTimeout(timer); } pendingFolds.clear();
       for (const motion of motions.values()) { motion.dispose(); } motions.clear();
@@ -792,12 +856,15 @@ export function livePreviewDecorations(state: EditorState, context: LivePreviewC
     if (!editing(from, to)) { hide(from, labelFrom); hide(labelTo, to); }
   };
   const frontmatterEnd = cache.frontmatterPosition?.end.offset;
-  if (frontmatterEnd && !cache.errors.length && context.leaf?.app.core.isEnabled("properties") === true) {
-    // The separate properties editor owns this range in Live Preview. Keep its
-    // bytes in the document so Source mode and undo retain the original YAML.
-    const to = frontmatterEnd > 0 && text[frontmatterEnd - 1] === "\n" ? frontmatterEnd - 1 : frontmatterEnd;
-    ranges.push(Decoration.replace({ block: true }).range(0, to));
-    widgets.push({ from: 0, to: frontmatterEnd });
+  if (frontmatterEnd && !cache.errors.length) {
+    const properties = editorOption("propertiesInDocument", context.leaf?.app.configuration.get("app", "propertiesInDocument")).value;
+    if (properties === "hidden" || properties === "visible" && context.leaf?.app.core.isEnabled("properties") === true) {
+      // The separate properties editor (Visible), or an explicit Hidden choice,
+      // owns this presentation. Source and Undo retain every original YAML byte.
+      const to = frontmatterEnd > 0 && text[frontmatterEnd - 1] === "\n" ? frontmatterEnd - 1 : frontmatterEnd;
+      ranges.push(Decoration.replace({ block: true }).range(0, to));
+      widgets.push({ from: 0, to: frontmatterEnd });
+    }
   }
   let tree = syntaxTree(state);
   if (!markdownLanguage.isActiveAt(state, 0)) {
@@ -805,25 +872,21 @@ export function livePreviewDecorations(state: EditorState, context: LivePreviewC
     if (!parsed) { parsed = markdownLanguage.parser.parse(text); markdownTrees.set(state.doc, parsed); }
     tree = parsed;
   }
-  const callouts = new Map<number, { from: number; to: number; table?: boolean }>();
-  tree.iterate({ enter(node) {
-    if (["FencedCode", "CodeBlock", "InlineCode"].includes(node.name)) { return false; }
-    if (node.name !== "Blockquote" || node.from < (frontmatterEnd ?? 0)) { return; }
-    const paragraph = node.node.getChild("Paragraph");
-    // Use the renderer's header grammar on a genuine first-line paragraph,
-    // then hand over the complete outer quote rather than stripping prefixes.
-    if (!paragraph || state.doc.lineAt(paragraph.from).number !== state.doc.lineAt(node.from).number
-      || !parseCalloutHeader(text.slice(paragraph.from, state.doc.lineAt(paragraph.from).to))) { return; }
-    let owner = node.node;
-    for (let parent = owner.parent; parent; parent = parent.parent) { if (parent.name === "Blockquote") { owner = parent; } }
-    if (owner.parent?.name === "Document") { callouts.set(owner.from, owner); }
-  } });
+  const projected: { from: number; to: number; table?: boolean }[] = [];
+  for (const source of calloutSources(text, markdownStructuralTree(cache))) {
+    if (source.renderFrom >= (frontmatterEnd ?? 0)) { projected.push({ from: source.renderFrom, to: source.renderTo }); }
+  }
   for (const table of tableSources(text)) {
     if (table.ownerFrom < (frontmatterEnd ?? 0)) { continue; }
-    const previous = callouts.get(table.ownerFrom);
-    callouts.set(table.ownerFrom, { from: table.ownerFrom, to: Math.max(previous?.to ?? 0, table.ownerTo), table: table.ownerKind === "Table" });
+    projected.push({ from: table.ownerFrom, to: table.ownerTo, table: table.ownerKind === "Table" });
   }
-  for (const owner of callouts.values()) {
+  const owners: typeof projected = [];
+  for (const next of projected.sort((a, b) => a.from - b.from || b.to - a.to)) {
+    const previous = owners.at(-1);
+    if (previous && previous.to > next.from) { previous.to = Math.max(previous.to, next.to); previous.table = previous.table && next.table; }
+    else { owners.push({ ...next }); }
+  }
+  for (const owner of owners) {
     if (editing(owner.from, owner.to)) { continue; }
     const tasks: PreviewTask[] = [], firstLine = state.doc.lineAt(owner.from).number;
     tree.iterate({ from: owner.from, to: owner.to, enter(node) {
@@ -950,6 +1013,44 @@ export const liveCodeFocusChanged = StateEffect.define<boolean>();
 export const liveCodePointerChanged = StateEffect.define<boolean>();
 
 export function livePreview(context: LivePreviewContext): Extension {
+  const owner = context.leaf?.view as MarkdownView | undefined, app = context.leaf?.app, file = owner?.file, session = owner?.session;
+  const currentOwner = (path: string, source: string): boolean => Boolean(owner && app && file && session && context.path === path && context.isCurrent()
+    && context.leaf.view === owner && owner.file === file && file.path === path && owner.session === session && !session.isReloading
+    && app.vault.rootPath === context.root && app.vault.getFileByPath(path) === file && session.originRoot === context.root && owner.editor.getValue() === source);
+  const port = app && typeof app.loadLocalStorage === "function" && typeof app.saveLocalStorage === "function" ? foldStatePort(app, "editor-callouts") : null;
+  const intents = new LiveCalloutFoldState(port, currentOwner, (_path, source) => session?.text === source);
+  let boundDocument: Text | null = null;
+  const bindIntents = (state: EditorState, restore = true): void => {
+    const source = state.doc.toString();
+    boundDocument = intents.bind(context.path, source, calloutSources(source, markdownStructuralTree(cacheFor(state))), restore, state.sliceDoc()) ? state.doc : null;
+  };
+  calloutIntents.set(context, intents);
+  const intentState = StateField.define<Text>({
+    create(state) { bindIntents(state); return state.doc; },
+    update(value, transaction) {
+      if (!transaction.docChanged) { return value; }
+      if (boundDocument !== transaction.startState.doc) { bindIntents(transaction.startState); }
+      const source = transaction.state.doc.toString();
+      if (intents.update(transaction.startState.doc.toString(), source, transaction.changes,
+        calloutSources(source, markdownStructuralTree(cacheFor(transaction.state))), transaction.state.sliceDoc())) { boundDocument = transaction.state.doc; }
+      else { bindIntents(transaction.state, false); }
+      return transaction.state.doc;
+    },
+  });
+  const intentLifecycle = ViewPlugin.define(view => {
+    let closed = false, pending = false;
+    calloutIntents.set(context, intents);
+    if (boundDocument !== view.state.doc) { bindIntents(view.state); }
+    const flush = (): void => {
+      if (closed || pending) { return; } pending = true;
+      queueMicrotask(() => { pending = false; if (!closed) { intents.synchronize(context.path, view.state.sliceDoc()); } });
+    };
+    flush();
+    return { update(update: ViewUpdate) { if (update.docChanged) { flush(); } }, destroy() {
+      closed = true; boundDocument = null; intents.detach();
+      if (calloutIntents.get(context) === intents) { calloutIntents.delete(context); }
+    } };
+  });
   const focus = StateField.define<boolean>({
     create: () => context.isFocused?.() ?? true,
     update(value, transaction) { for (const effect of transaction.effects) { if (effect.is(liveCodeFocusChanged)) { value = effect.value; } } return value; },
@@ -965,6 +1066,7 @@ export function livePreview(context: LivePreviewContext): Extension {
       // Focus and selection changes during mousedown must not remove their own target.
       if (transaction.state.field(pointer)) { return value.map(transaction.changes); }
       return transaction.docChanged || transaction.selection || syntaxTree(transaction.startState) !== syntaxTree(transaction.state)
+        || transaction.effects.some(effect => effect.is(presentationChanged) && effect.value === context)
         || transaction.startState.field(metadataState, false) !== transaction.state.field(metadataState, false)
         || transaction.startState.facet(EditorView.editable) !== transaction.state.facet(EditorView.editable) || transaction.startState.readOnly !== transaction.state.readOnly
         || transaction.startState.field(focus, false) !== transaction.state.field(focus) || transaction.startState.field(pointer, false) !== transaction.state.field(pointer)
@@ -999,7 +1101,7 @@ export function livePreview(context: LivePreviewContext): Extension {
     document.defaultView?.addEventListener("blur", release, { signal: events.signal });
     return { destroy() { stopped = true; clear(); events.abort(); } };
   });
-  return [metadataContext.of(context), metadataState, tableAuthoringExtension, focus, pointer, field, gesture, EditorView.focusChangeEffect.of((_state, focusing) => liveCodeFocusChanged.of(focusing)), EditorView.domEventHandlers({
+  return [metadataContext.of(context), metadataState, intentState, intentLifecycle, tableAuthoringExtension, focus, pointer, field, gesture, EditorView.focusChangeEffect.of((_state, focusing) => liveCodeFocusChanged.of(focusing)), EditorView.domEventHandlers({
     mousedown(event) {
       const target = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-live-link]") : null;
       if (!target || !(event.ctrlKey || event.metaKey || event.button === 1)) { return false; }

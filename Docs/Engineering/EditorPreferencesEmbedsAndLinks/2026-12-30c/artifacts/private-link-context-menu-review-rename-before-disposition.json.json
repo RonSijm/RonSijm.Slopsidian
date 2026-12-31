@@ -1,0 +1,20 @@
+{
+  "status": "excluded-as-before-proof",
+  "reason": "The earlier reviewed-source snapshot already included the final two Rename fixes: both source paths are byte-identical to current. The log named rename-before.log is therefore only an additional current5/5 observation, never red-before evidence. The redundant optional test overlay was removed; its preimage is retained.",
+  "bindings": [
+    {
+      "path": "client/file-manager.ts",
+      "currentSha256": "4ecf29e2206d209963ebbd5a30213d933e5ba81550d40649d907a8b4bd9c720a",
+      "snapshotSha256": "4ecf29e2206d209963ebbd5a30213d933e5ba81550d40649d907a8b4bd9c720a",
+      "identical": true
+    },
+    {
+      "path": "client/link-context-menu.ts",
+      "currentSha256": "e116719ff2843970483e33e6401b6b02096288dc916d3047fe062a161d1e5248",
+      "snapshotSha256": "e116719ff2843970483e33e6401b6b02096288dc916d3047fe062a161d1e5248",
+      "identical": true
+    }
+  ],
+  "log": ".runtime/link-context-menu-review/rename-before.log",
+  "logSha256": "ca8f2779093bb9f81019f1fad111b80759e9a6382136abc915dcf5597414d650"
+}

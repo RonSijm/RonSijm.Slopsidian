@@ -6,6 +6,7 @@ import type { ViewCreator } from "./views";
 import type { HoverLinkSource } from "./hover";
 import { webViewerIpc } from "./webviewer-bridge";
 import { Component } from "./plugin";
+import { StartupOpening, migrateDailyOpening, type OpeningReadyOptions } from "./startup-opening";
 
 type CoreCleanup = () => void | Promise<void>;
 
@@ -34,6 +35,7 @@ export class CorePlugins extends Events {
   private refreshing = false;
   // Advances whenever a write starts or a snapshot becomes authoritative, so a refresh that spans either is refused.
   private snapshotRevision = 0;
+  private readonly opening: StartupOpening;
 
   /** Interval of the bounded external core-settings poll that runs only while a vault is loaded. */
   settingsPollMilliseconds = 2000;
@@ -45,6 +47,7 @@ export class CorePlugins extends Events {
 
   constructor(readonly app: App) {
     super();
+    this.opening = new StartupOpening(app);
     this.notes = new CoreNotes(app);
     this.notes.register(this);
   }
@@ -132,10 +135,23 @@ export class CorePlugins extends Events {
     return operation;
   }
 
+  private scopeOwner(): () => boolean {
+    const vault = this.app.vault, root = vault.rootPath, node = vault.getRoot(), adapter = vault.adapter, owner = vault.getAdapterOwner(), configDir = vault.configDir, readOnly = vault.readOnly;
+    const configuration = this.app.configuration, scope = configuration.getOwner(), generation = this.generation, workspace = this.app.workspace;
+    return () => this.app.core === this && this.app.vault === vault && vault.rootPath === root && vault.getRoot() === node && vault.adapter === adapter
+      && vault.getAdapterOwner() === owner && vault.configDir === configDir && vault.readOnly === readOnly && this.app.workspace === workspace
+      && this.app.configuration === configuration && configuration.getOwner() === scope && this.generation === generation;
+  }
+
   async restore(): Promise<void> {
+    const vault = this.app.vault, owner = vault.getAdapterOwner(), configuration = this.app.configuration, scope = configuration.getOwner();
     await this.unload();
+    const current = this.scopeOwner();
+    if (this.app.vault !== vault || vault.getAdapterOwner() !== owner || this.app.configuration !== configuration || configuration.getOwner() !== scope) {
+      throw new Error("The vault changed while its core plugins were unloading.");
+    }
     const snapshot = await requestJson<CorePluginSnapshot>("/api/core");
-    if (snapshot.root !== this.app.vault.rootPath) {
+    if (!current() || snapshot.root !== this.app.vault.rootPath) {
       throw new Error("The vault changed while its core plugins were loading.");
     }
     this.snapshot = snapshot; this.snapshotRevision++;
@@ -147,10 +163,12 @@ export class CorePlugins extends Events {
     for (const state of this.states) {
       if (state.enabled) {
         await this.setRuntime(state.id, true);
+        if (!current()) { throw new Error("The core-plugin restoration belongs to a previous vault selection."); }
       }
     }
     this.trigger("changed");
     this.startSettingsWatch();
+    this.opening.capture();
   }
 
   private startSettingsWatch(): void {
@@ -182,9 +200,12 @@ export class CorePlugins extends Events {
       const changed: string[] = [];
       this.snapshot = { ...this.snapshot, plugins: this.snapshot.plugins.map(state => {
         const next = fresh.plugins.find(item => item.id === state.id);
-        if (!next || next.settingsVersion === undefined || next.settingsVersion === state.settingsVersion) { return state; }
+        if (!next || next.settingsVersion === undefined) { return state; }
+        const settingsChanged = next.settingsVersion !== state.settingsVersion;
+        const fieldsChanged = JSON.stringify(next.fields) !== JSON.stringify(state.fields);
+        if (!settingsChanged && !fieldsChanged) { return state; }
         changed.push(state.id);
-        return { ...state, settings: next.settings, fields: next.fields, settingsVersion: next.settingsVersion };
+        return { ...state, settings: settingsChanged ? next.settings : state.settings, fields: next.fields, settingsVersion: next.settingsVersion };
       }) };
       if (changed.length) { this.trigger("changed"); }
       return changed;
@@ -192,6 +213,7 @@ export class CorePlugins extends Events {
   }
 
   async unload(): Promise<void> {
+    this.opening.clear();
     this.stopSettingsWatch();
     for (const id of [...this.cleanups.keys()].reverse()) {
       await this.setRuntime(id, false);
@@ -208,12 +230,43 @@ export class CorePlugins extends Events {
       if (!factory) {
         throw new Error(`No implementation exists for core plugin ${id}.`);
       }
-      this.cleanups.set(id, await factory());
+      const scope = id === "daily-notes" || id === "editor-status" ? this.scopeOwner() : null;
+      const label = id === "editor-status" ? "Editor status" : "Daily notes";
+      const owner = scope ? (): boolean => scope() && this.factories.get(id) === factory : null;
+      if (id === "daily-notes") {
+        const vault = this.app.vault;
+        const current = (): boolean => owner!() && this.factories.get(id) === factory;
+        const migrated = await migrateDailyOpening(this.app, current);
+        if (migrated) {
+          const fresh = await requestJson<CorePluginSnapshot>("/api/core");
+          if (!current() || fresh.root !== vault.rootPath) { throw new Error("The Daily notes migration belongs to a previous core-plugin owner."); }
+          const accepted = fresh.plugins.find(state => state.id === id);
+          if (!accepted) { throw new Error("The migrated Daily notes settings were absent from the returned core inventory."); }
+          this.snapshot = { ...this.snapshot, plugins: this.snapshot.plugins.map(state => state.id === id
+            ? { ...state, settings: accepted.settings, fields: accepted.fields, settingsVersion: accepted.settingsVersion } : state) };
+          this.snapshotRevision++;
+        }
+      }
+      const cleanup = await factory();
+      if (owner && !owner()) { await cleanup(); throw new Error(`The ${label} runtime belongs to a previous vault selection.`); }
+      this.cleanups.set(id, cleanup);
       await this.plugins[id].load();
+      if (owner && !owner()) {
+        if (this.cleanups.get(id) === cleanup) { this.cleanups.delete(id); await cleanup(); await this.plugins[id].unload(); }
+        throw new Error(`The ${label} runtime owner changed while enabling it.`);
+      }
       const source = this.hoverSources.get(id);
       if (source) { this.app.workspace.registerHoverLinkSource(id, source); }
     } else {
-      await this.cleanups.get(id)!();
+      const cleanup = this.cleanups.get(id)!;
+      const current = id === "editor-status" ? this.scopeOwner() : null;
+      await cleanup();
+      if (this.cleanups.get(id) !== cleanup) {
+        throw new Error("The core-plugin runtime owner changed while disabling it.");
+      }
+      if (current && !current()) {
+        throw new Error("The Editor status runtime owner changed while disabling it.");
+      }
       this.cleanups.delete(id);
       await this.plugins[id].unload();
       const source = this.hoverSources.get(id);
@@ -229,13 +282,27 @@ export class CorePlugins extends Events {
       throw new Error(`This core plugin is not implemented: ${id}`);
     }
     const previous = this.isEnabled(id);
+    const owner = id === "daily-notes" || id === "editor-status" ? this.scopeOwner() : null;
+    const label = id === "editor-status" ? "Editor status" : "Daily notes";
+    const root = this.app.vault.rootPath;
     await this.change(async () => {
+      if (owner && !owner()) { throw new Error(`The ${label} enablement belongs to a previous vault selection.`); }
       this.snapshotRevision++;
       await this.setRuntime(id, enabled);
+      const offeredRuntime = this.cleanups.get(id);
       try {
-        this.snapshot = await requestJson<CorePluginSnapshot>(`/api/core/${encodeURIComponent(id)}`, "PUT", { root: this.app.vault.rootPath, enabled });
+        if (owner && !owner()) { throw new Error(`The ${label} owner changed before its enablement could be saved.`); }
+        const snapshot = await requestJson<CorePluginSnapshot>(`/api/core/${encodeURIComponent(id)}`, "PUT", { root, enabled });
+        if (owner && !owner()) { throw new Error(`The ${label} enablement was acknowledged in a previous vault selection.`); }
+        this.snapshot = snapshot;
         this.snapshotRevision++;
       } catch (error) {
+        if (owner && !owner()) {
+          // A completed old-root receipt is not a rollback request for the new
+          // selection. Retire only the exact old runtime that we installed.
+          if (offeredRuntime && this.cleanups.get(id) === offeredRuntime) { await this.setRuntime(id, false); }
+          throw error;
+        }
         try {
           await this.setRuntime(id, previous);
         } catch (restoreError) {
@@ -305,9 +372,5 @@ export class CorePlugins extends Events {
     }
   }
 
-  async vaultReady(): Promise<void> {
-    if (this.isEnabled("daily-notes") && this.state("daily-notes").settings.autorun === true) {
-      await this.notes.openDaily();
-    }
-  }
+  async vaultReady(options: OpeningReadyOptions = {}): Promise<void> { await this.opening.run(options); }
 }

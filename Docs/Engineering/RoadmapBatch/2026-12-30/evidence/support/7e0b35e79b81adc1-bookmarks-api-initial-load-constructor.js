@@ -1,0 +1,1 @@
+function t(){var t=null!==e&&e.apply(this,arguments)||this;return t.id="bookmarks",t.name=s3.name(),t.description=s3.desc(),t.defaultOn=!0,t.hasValidData=!1,t.items=[],t.bookmarkLookup={},t.urlBookmarkLookup={},t.bookmarkedViews=new WeakMap,t.onItemsChanged=wc(t._onItemsChanged.bind(t),20),t}

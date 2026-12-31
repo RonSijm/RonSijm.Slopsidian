@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "status": "passed-independent-bounded-component-controls",
+  "candidate": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\table-history-fix-f-2\\editor-formatting.ts",
+    "bytes": 17584,
+    "sha256": "589c17a15e7bf7ccc76a3b8d65421624f2001c830c71905fb24319d890905ab2"
+  },
+  "facts": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\table-history-fix-f-2\\editor-context-formatting-native.json",
+    "bytes": 122894,
+    "sha256": "78977e4b590c8f87d78d81d21605287e5f59dd48694416c0e8443e8b230b7fd1"
+  },
+  "subject": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-editor-settings-2026-12-30d\\.runtime\\editor-settings\\native-table-history-review-1\\table-batch-revision2-subject-1.mjs",
+    "bytes": 77470,
+    "sha256": "73cc36d5621b95909d39c21e0b35f2ece519e041b3e642f21ee361b02ecaa6ed"
+  },
+  "scope": "Actual private production formatter and real installed CM State/history plus actual EditorView.dispatch(array); declared final-publication port, not a DOM ViewUpdate or app/native bootstrap. Same original input/filter as retained a922 counterexample, plus finite second-phase guards and all5 source-bound native vectors.",
+  "cases": [
+    {
+      "id": "native-empty",
+      "status": "passed",
+      "initialSelection": {
+        "ranges": [
+          {
+            "anchor": 25,
+            "head": 25
+          }
+        ],
+        "main": 0
+      },
+      "undoSelection": {
+        "ranges": [
+          {
+            "anchor": 23,
+            "head": 23
+          }
+        ],
+        "main": 0
+      },
+      "redoSelection": {
+        "ranges": [
+          {
+            "anchor": 23,
+            "head": 23
+          }
+        ],
+        "main": 0
+      },
+      "oneBatchTwoConsecutiveTransactions": true
+    },
+    {
+      "id": "native-occupied",
+      "status": "passed",
+      "initialSelection": {
+        "ranges": [
+          {
+            "anchor": 112,
+            "head": 112
+          }
+        ],
+        "main": 0
+      },
+      "undoSelection": {
+        "ranges": [
+          {
+            "anchor": 81,
+            "head": 81
+          }
+        ],
+        "main": 0
+      },
+      "redoSelection": {
+        "ranges": [
+          {
+            "anchor": 81,
+            "head": 81
+          }
+        ],
+        "main": 0
+      },
+      "oneBatchTwoConsecutiveTransactions": true
+    },
+    {
+      "id": "native-backward",
+      "status": "passed",
+      "initialSelection": {
+        "ranges": [
+          {
+            "anchor": 112,
+            "head": 112
+          }
+        ],
+        "main": 0
+      },
+      "undoSelection": {
+        "ranges": [
+          {
+            "anchor": 81,
+            "head": 76
+          }
+        ],
+        "main": 0
+      },
+      "redoSelection": {
+        "ranges": [
+          {
+            "anchor": 81,
+            "head": 76
+          }
+        ],
+        "main": 0
+      },
+      "oneBatchTwoConsecutiveTransactions": true
+    },
+    {
+      "id": "native-multiple",
+      "status": "passed",
+      "initialSelection": {
+        "ranges": [
+          {
+            "anchor": 112,
+            "head": 112
+          }
+        ],
+        "main": 0
+      },
+      "undoSelection": {
+        "ranges": [
+          {
+            "anchor": 81,
+            "head": 76
+          },
+          {
+            "anchor": 168,
+            "head": 173
+          }
+        ],
+        "main": 0
+      },
+      "redoSelection": {
+        "ranges": [
+          {
+            "anchor": 81,
+            "head": 76
+          },
+          {
+            "anchor": 212,
+            "head": 217
+          }
+        ],
+        "main": 0
+      },
+      "oneBatchTwoConsecutiveTransactions": true
+    },
+    {
+      "id": "native-nonzero-primary",
+      "status": "passed",
+      "initialSelection": {
+        "ranges": [
+          {
+            "anchor": 176,
+            "head": 176
+          }
+        ],
+        "main": 0
+      },
+      "undoSelection": {
+        "ranges": [
+          {
+            "anchor": 81,
+            "head": 76
+          },
+          {
+            "anchor": 168,
+            "head": 173
+          }
+        ],
+        "main": 1
+      },
+      "redoSelection": {
+        "ranges": [
+          {
+            "anchor": 81,
+            "head": 76
+          },
+          {
+            "anchor": 168,
+            "head": 173
+          }
+        ],
+        "main": 1
+      },
+      "oneBatchTwoConsecutiveTransactions": true
+    },
+    {
+      "id": "same-text-full-replacement",
+      "status": "passed",
+      "accepted": false,
+      "error": null,
+      "publishedBatches": 0,
+      "originalStateRetained": true,
+      "replacementStateRetained": false
+    },
+    {
+      "id": "reject-second-selection",
+      "status": "passed",
+      "accepted": false,
+      "error": null,
+      "publishedBatches": 0,
+      "originalStateRetained": true,
+      "replacementStateRetained": false
+    },
+    {
+      "id": "rewrite-second-selection",
+      "status": "passed",
+      "accepted": false,
+      "error": null,
+      "publishedBatches": 0,
+      "originalStateRetained": true,
+      "replacementStateRetained": false
+    },
+    {
+      "id": "readonly-first",
+      "status": "passed",
+      "accepted": false,
+      "error": null,
+      "publishedBatches": 0,
+      "originalStateRetained": true,
+      "replacementStateRetained": false
+    },
+    {
+      "id": "readonly-second",
+      "status": "passed",
+      "accepted": false,
+      "error": null,
+      "publishedBatches": 0,
+      "originalStateRetained": true,
+      "replacementStateRetained": false
+    },
+    {
+      "id": "foreign-grammar-second",
+      "status": "passed",
+      "accepted": false,
+      "error": null,
+      "publishedBatches": 0,
+      "originalStateRetained": true,
+      "replacementStateRetained": false
+    },
+    {
+      "id": "line-break-second",
+      "status": "passed",
+      "accepted": false,
+      "error": null,
+      "publishedBatches": 0,
+      "originalStateRetained": true,
+      "replacementStateRetained": false
+    },
+    {
+      "id": "drop-second-history",
+      "status": "passed",
+      "accepted": false,
+      "error": null,
+      "publishedBatches": 0,
+      "originalStateRetained": true,
+      "replacementStateRetained": false
+    },
+    {
+      "id": "reentrant-first",
+      "status": "passed",
+      "accepted": null,
+      "error": "The editor changed while formatting was prepared.",
+      "publishedBatches": 0,
+      "originalStateRetained": false,
+      "replacementStateRetained": true
+    },
+    {
+      "id": "reentrant-second",
+      "status": "passed",
+      "accepted": null,
+      "error": "The editor changed while formatting was prepared.",
+      "publishedBatches": 0,
+      "originalStateRetained": false,
+      "replacementStateRetained": true
+    },
+    {
+      "id": "composition-second",
+      "status": "passed",
+      "accepted": false,
+      "error": null,
+      "publishedBatches": 0,
+      "originalStateRetained": true,
+      "replacementStateRetained": false
+    },
+    {
+      "id": "exception-second",
+      "status": "passed",
+      "accepted": null,
+      "error": "owned-second-phase-sentinel",
+      "publishedBatches": 0,
+      "originalStateRetained": true,
+      "replacementStateRetained": false
+    },
+    {
+      "id": "after-publication-full-state-replacement",
+      "status": "passed",
+      "publicationCallbacks": 1,
+      "replacementTextAndSelectionRetained": true
+    }
+  ],
+  "applicationActors": 0,
+  "productEdits": 0
+}

@@ -1,0 +1,55 @@
+{
+  "status": "bounded-source-review-passed",
+  "issue": "Slopsidian-v16.14.24",
+  "scope": "Independent read-only review of the selected rendered-table formatting lease and Reading/Source/Live Preview boundary. This does not claim full native UI or integrated runtime acceptance.",
+  "reviewedRoot": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d",
+  "sources": [
+    { "path": "client/table-authoring.ts", "sha256": "48b2098c19d4a6c42e0ad6654c8bb52581eb182adf6acc010dbc5484e81bea60" },
+    { "path": "client/editor-formatting-cell.ts", "sha256": "1f541d93f4a1b7fc74852613d40e6a86680bf8aed8938dc95a07f7996143cff9" },
+    { "path": "client/editor-formatting-menu.ts", "sha256": "2618d882813cd7ee15800ddc4d1e0119e879d28eca7e639b48bcc24db894e95c" },
+    { "path": "client/editor-formatting.ts", "sha256": "0d99b0b795f1ef7307d37cb8548b6b7146a216c6f558b60d609d42210b0341a9" },
+    { "path": "client/live-preview.ts", "sha256": "0a557eff5672a0882d78d6fc4e03c615c2f2fae4ae745ced3eb3230f2d34bf0f" },
+    { "path": "client/workspace.ts", "sha256": "4e3c4735cc12e0729e1457c659d2a4139d53289bbabf870440a0b30534d8e3cc" },
+    { "path": "tests/table-cell-formatting.test.mjs", "sha256": "f38dfa4207f75f149a0a28e5568df52208d484f887eb5c98114074ee5ab70a35" }
+  ],
+  "checks": [
+    {
+      "name": "exact-cell-owner",
+      "result": "pass-source-review",
+      "references": ["client/table-authoring.ts:373", "client/editor-formatting-cell.ts:17"],
+      "detail": "The lease captures the active object, exact EditorView and EditorState, CM Text and selection identity, field/host/cell topology and document realm, parent Text and selection, source snapshot, current/writable/readonly and composition state. It does not choose a later activeElement or replacement field. Registry cleanup removes only the capture that registered it."
+    },
+    {
+      "name": "one-source-writer-and-ack-retention",
+      "result": "pass-source-review",
+      "references": ["client/table-authoring.ts:389", "client/live-preview.ts:470", "client/live-preview.ts:492"],
+      "detail": "The lease is consumed before planning. filter:false affects only the pure inner formatting plan; the existing outer table plan and checked parent commit are mandatory. The same still-owned inner view accepts a prepared update only after parent acknowledgement. Synchronous disposal or replacement after acknowledgement does not replay, redirect or roll back the source edit."
+    },
+    {
+      "name": "menu-hide-and-structural-teardown",
+      "result": "pass-source-review",
+      "references": ["client/table-authoring.ts:432", "client/table-authoring.ts:443", "client/table-authoring.ts:499", "client/table-authoring.ts:512"],
+      "detail": "The original inner editor is retained while its menu is offered. Menu hide schedules retirement of this exact lease after its queued callback, never a later editor/menu. Row/Column actions finish only the captured active object and recheck source/owner/no replacement afterward. Disposal drains only recorded timers and leases."
+    },
+    {
+      "name": "reading-mode-does-not-inherit-formatting",
+      "result": "pass-source-review",
+      "references": ["client/table-authoring.ts:66", "client/live-preview.ts:402", "client/live-preview.ts:452", "client/editor-formatting-menu.ts:35"],
+      "detail": "A focused source search found the sole production RenderedTableAuthoring.capture call in Live Preview. Its current/writable ports require captureTableOwner, including actual owner.getMode() === source and owner.getEditingMode() === live-preview, exact source/session/file/provider/config identities, and retained widget context. Reading is used to render projection DOM, not to install an independent formatting capability. Global menu/command availability additionally requires canFormatMarkdownView(source). Reading mode cannot acquire a formatting writer merely through the shared hidden CM."
+    }
+  ],
+  "testEvidenceRead": {
+    "path": ".runtime/context-formatting/table-cell-current-2.log",
+    "tests": 16,
+    "pass": 16,
+    "fail": 0,
+    "executedByReviewer": false,
+    "declaredPorts": "Tests run actual controller construction/edit-installed state/filter/dispatch, Menu.activate/hide, formatter, table plan/checked parent transaction and Undo. DOM construction/layout are declared ports. The first fixture spelling failure is retained separately and is not a product red claim."
+  },
+  "materialFindings": [],
+  "limits": [
+    "No source edits, tests, builds, hosts, tracker writes or OS actions were performed by this review.",
+    "This is a finite source/handoff review with inspection of the retained focused test output, not original full-app execution or final integrated runtime acceptance.",
+    "A generic future caller of RenderedTableAuthoring must continue supplying genuine current/writable ownership; the reviewed production caller supplies the actual Source/Live Preview boundary."
+  ]
+}

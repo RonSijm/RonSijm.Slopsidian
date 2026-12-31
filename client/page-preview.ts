@@ -8,6 +8,7 @@ import { HoverPopover, type HoverLinkEvent, type HoverParent } from "./hover";
 import { ReadingView } from "./reading";
 import { MarkdownView, type WorkspaceLeaf } from "./workspace";
 import { reportError } from "./dom";
+import { currentExplorerNoteDrag } from "./explorer-note-drag";
 
 function modifier(event: MouseEvent | KeyboardEvent): boolean {
   return navigator.platform.startsWith("Mac") ? event.metaKey : event.ctrlKey;
@@ -141,6 +142,11 @@ export class PagePreviews {
       this.pending = null;
       await Promise.all([...this.popovers].map(popover => popover.unload()));
     };
+    scope.registerDomEvent(document, "pointerdown", event => {
+      // Files owns pointer selection and the native drag threshold. A preview
+      // opened while browsing must leave before that gesture can select a row.
+      if (event.target instanceof Element && event.target.closest(".file-explorer-tree,.file-tree")) { void dismiss().catch(reportError); }
+    }, true);
     scope.registerEvent(this.app.workspace.on("file-open", dismiss));
     scope.registerEvent(this.app.workspace.on("layout-change", () => {
       if (this.app.workspace.isChangingLayout) { return dismiss(); }
@@ -198,6 +204,7 @@ export class PagePreviews {
     }
     const file = target.closest<HTMLElement>("[data-note-path]");
     if (file?.dataset.notePath) {
+      if (event.buttons || this.filesInteraction(file)) { return null; }
       return this.candidate(event, "file-explorer", this.parent(file), file, file.dataset.notePath, "");
     }
     const result = target.closest<HTMLElement>("[data-search-file]");
@@ -215,6 +222,10 @@ export class PagePreviews {
 
   private candidate(event: MouseEvent, source: string, hoverParent: HoverParent, targetEl: Element, linktext: string, sourcePath: string): HoverLinkEvent {
     return { event, source, hoverParent, targetEl, linktext, sourcePath };
+  }
+
+  private filesInteraction(target: Element): boolean {
+    return Boolean(target.closest('[data-files-selection-mode="true"]') || currentExplorerNoteDrag(this.app));
   }
 
   private onHover(value: unknown): void {
@@ -238,6 +249,7 @@ export class PagePreviews {
 
   private show(hover: HoverLinkEvent): void {
     if (!this.active || this.app.changingVault || hover.targetEl && !hover.targetEl.isConnected) { return; }
+    if (hover.source === "file-explorer" && hover.targetEl && (hover.event.buttons || this.filesInteraction(hover.targetEl))) { return; }
     const current = hover.hoverParent.hoverPopover;
     if (current instanceof PagePreview && current.state !== "hidden" && current.hover.linktext === hover.linktext && current.hover.sourcePath === hover.sourcePath && current.targetEl === hover.targetEl) { return; }
     const source = hover.targetEl?.closest<HTMLElement>("[data-leaf-id]")?.dataset.leafId;

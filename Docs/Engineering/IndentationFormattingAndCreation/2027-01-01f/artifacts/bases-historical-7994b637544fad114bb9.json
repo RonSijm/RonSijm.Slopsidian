@@ -1,0 +1,364 @@
+{
+  "status": "characterized",
+  "sourceFingerprint": "b8487c4d600d116df411153efee9f30e9930a9ce89d64cc897c09d6aeeea2f7b",
+  "sourceInputs": 1404,
+  "source": [
+    {
+      "path": "client/bases-note-defaults.ts",
+      "bytes": 18470,
+      "sha256": "69e34b1541e348d3320d901042813123e3a7efcc6c78919cf96575716a48c022"
+    },
+    {
+      "path": "client/bases-creation-settings.ts",
+      "bytes": 8866,
+      "sha256": "de33ad59907b58050fc338c35983e108704ae916fd06ce68b79d944444515eb0"
+    },
+    {
+      "path": "client/bases-note-context.ts",
+      "bytes": 8002,
+      "sha256": "a68ce9ab361f7943ee92aa92dd392a0bac5b62b217a6b6868fb9e28744e088de"
+    }
+  ],
+  "results": [
+    {
+      "spec": {
+        "id": "folder-root",
+        "filters": "file.folder == \"/\""
+      },
+      "original": {
+        "path": "Untitled.md",
+        "properties": {},
+        "records": [
+          {
+            "op": "create",
+            "path": "Untitled.md",
+            "body": ""
+          },
+          {
+            "op": "frontmatter",
+            "path": "Untitled.md",
+            "properties": {}
+          },
+          {
+            "op": "open",
+            "kind": "tab",
+            "path": "Untitled.md",
+            "state": {
+              "active": true,
+              "eState": {
+                "rename": "all"
+              }
+            }
+          }
+        ]
+      },
+      "actual": {
+        "path": "Normal/Untitled.md",
+        "initialName": "Normal/Untitled.md",
+        "inferredFolder": "",
+        "warnings": [
+          "Some filters need values entered manually. OR, negated rules, strict comparisons and unsupported expressions do not supply defaults."
+        ]
+      },
+      "pathMatches": false
+    },
+    {
+      "spec": {
+        "id": "method-root",
+        "filters": "file.inFolder(\"/\")",
+        "normalFolder": "Dashboards"
+      },
+      "original": {
+        "path": "Untitled.md",
+        "properties": {},
+        "records": [
+          {
+            "op": "create",
+            "path": "Untitled.md",
+            "body": ""
+          },
+          {
+            "op": "frontmatter",
+            "path": "Untitled.md",
+            "properties": {}
+          },
+          {
+            "op": "open",
+            "kind": "tab",
+            "path": "Untitled.md",
+            "state": {
+              "active": true,
+              "eState": {
+                "rename": "all"
+              }
+            }
+          }
+        ]
+      },
+      "actual": {
+        "path": "Dashboards/Untitled.md",
+        "initialName": "Dashboards/Untitled.md",
+        "inferredFolder": null,
+        "warnings": []
+      },
+      "pathMatches": false
+    },
+    {
+      "spec": {
+        "id": "empty-folder-control",
+        "filters": "file.folder == \"\""
+      },
+      "original": {
+        "path": "Normal/Untitled.md",
+        "properties": {},
+        "records": [
+          {
+            "op": "normalParent",
+            "source": "Dashboards/Parent.md"
+          },
+          {
+            "op": "create",
+            "path": "Normal/Untitled.md",
+            "body": ""
+          },
+          {
+            "op": "frontmatter",
+            "path": "Normal/Untitled.md",
+            "properties": {}
+          },
+          {
+            "op": "open",
+            "kind": "tab",
+            "path": "Normal/Untitled.md",
+            "state": {
+              "active": true,
+              "eState": {
+                "rename": "all"
+              }
+            }
+          }
+        ]
+      },
+      "actual": {
+        "path": "Normal/Untitled.md",
+        "initialName": "Normal/Untitled.md",
+        "inferredFolder": "",
+        "warnings": [
+          "Some filters need values entered manually. OR, negated rules, strict comparisons and unsupported expressions do not supply defaults."
+        ]
+      },
+      "pathMatches": true
+    },
+    {
+      "spec": {
+        "id": "root-config-control",
+        "filters": "file.folder == \"/\"",
+        "folder": "Configured"
+      },
+      "original": {
+        "path": "Configured/Untitled.md",
+        "properties": {},
+        "records": [
+          {
+            "op": "create",
+            "path": "Configured/Untitled.md",
+            "body": ""
+          },
+          {
+            "op": "frontmatter",
+            "path": "Configured/Untitled.md",
+            "properties": {}
+          },
+          {
+            "op": "open",
+            "kind": "tab",
+            "path": "Configured/Untitled.md",
+            "state": {
+              "active": true,
+              "eState": {
+                "rename": "all"
+              }
+            }
+          }
+        ]
+      },
+      "actual": {
+        "path": "Configured/Untitled.md",
+        "initialName": "Configured/Untitled.md",
+        "inferredFolder": "",
+        "warnings": [
+          "Some filters need values entered manually. OR, negated rules, strict comparisons and unsupported expressions do not supply defaults."
+        ]
+      },
+      "pathMatches": true
+    },
+    {
+      "spec": {
+        "id": "root-template-control",
+        "filters": "file.folder == \"/\"",
+        "template": "Seed.md"
+      },
+      "original": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "template"
+        },
+        "records": [
+          {
+            "op": "create",
+            "path": "Untitled.md",
+            "body": ""
+          },
+          {
+            "op": "frontmatter",
+            "path": "Untitled.md",
+            "properties": {
+              "status": "template"
+            }
+          },
+          {
+            "op": "open",
+            "kind": "tab",
+            "path": "Untitled.md",
+            "state": {
+              "active": true,
+              "eState": {
+                "rename": "all"
+              }
+            }
+          }
+        ]
+      },
+      "actual": {
+        "path": "Untitled.md",
+        "initialName": "/Untitled.md",
+        "inferredFolder": "",
+        "warnings": [
+          "Some filters need values entered manually. OR, negated rules, strict comparisons and unsupported expressions do not supply defaults."
+        ]
+      },
+      "pathMatches": true
+    },
+    {
+      "spec": {
+        "id": "nested-folder-control",
+        "filters": "file.inFolder(\"Rows\")"
+      },
+      "original": {
+        "path": "Rows/Untitled.md",
+        "properties": {},
+        "records": [
+          {
+            "op": "create",
+            "path": "Rows/Untitled.md",
+            "body": ""
+          },
+          {
+            "op": "frontmatter",
+            "path": "Rows/Untitled.md",
+            "properties": {}
+          },
+          {
+            "op": "open",
+            "kind": "tab",
+            "path": "Rows/Untitled.md",
+            "state": {
+              "active": true,
+              "eState": {
+                "rename": "all"
+              }
+            }
+          }
+        ]
+      },
+      "actual": {
+        "path": "Rows/Untitled.md",
+        "initialName": "Rows/Untitled.md",
+        "inferredFolder": "Rows",
+        "warnings": []
+      },
+      "pathMatches": true
+    },
+    {
+      "spec": {
+        "id": "root-ancestor-first",
+        "filters": "file.inFolder(\"/\") && file.inFolder(\"Rows\")"
+      },
+      "original": {
+        "path": "Rows/Untitled.md",
+        "properties": {},
+        "records": [
+          {
+            "op": "create",
+            "path": "Rows/Untitled.md",
+            "body": ""
+          },
+          {
+            "op": "frontmatter",
+            "path": "Rows/Untitled.md",
+            "properties": {}
+          },
+          {
+            "op": "open",
+            "kind": "tab",
+            "path": "Rows/Untitled.md",
+            "state": {
+              "active": true,
+              "eState": {
+                "rename": "all"
+              }
+            }
+          }
+        ]
+      },
+      "actual": {
+        "path": "Rows/Untitled.md",
+        "initialName": "Rows/Untitled.md",
+        "inferredFolder": "Rows",
+        "warnings": []
+      },
+      "pathMatches": true
+    },
+    {
+      "spec": {
+        "id": "root-ancestor-last",
+        "filters": "file.inFolder(\"Rows\") && file.inFolder(\"/\")"
+      },
+      "original": {
+        "path": "Untitled.md",
+        "properties": {},
+        "records": [
+          {
+            "op": "create",
+            "path": "Untitled.md",
+            "body": ""
+          },
+          {
+            "op": "frontmatter",
+            "path": "Untitled.md",
+            "properties": {}
+          },
+          {
+            "op": "open",
+            "kind": "tab",
+            "path": "Untitled.md",
+            "state": {
+              "active": true,
+              "eState": {
+                "rename": "all"
+              }
+            }
+          }
+        ]
+      },
+      "actual": {
+        "path": "Rows/Untitled.md",
+        "initialName": "Rows/Untitled.md",
+        "inferredFolder": "Rows",
+        "warnings": []
+      },
+      "pathMatches": false
+    }
+  ],
+  "scope": "Exact original shared New.open/FY via existing source-bound ports against actual unchanged private C2 parser/inference/context bundle. Synthetic finite vault/type/cache/normal-placement ports; no original full bootstrap or application host."
+}

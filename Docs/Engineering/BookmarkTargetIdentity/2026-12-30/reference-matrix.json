@@ -1,0 +1,395 @@
+{
+  "status": "passed",
+  "sourceFingerprint": "ad50bac3b1310f7da40931cb6a064417116a36884e0d4ca68b2165d0833ef428",
+  "scope": "Unmodified supplied original 1.12.7 rename/title functions and helpers executed with explicit file-class, tree and acknowledged metadata adapters; not original full-application rendering or latest-version equivalence.",
+  "reference": {
+    "version": "1.12.7",
+    "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+    "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+    "definitions": [
+      {
+        "name": "onFileRename",
+        "kind": "method",
+        "at": 3023012,
+        "end": 3023161,
+        "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+        "sha256": "7bcb83fd57a03e6e32c0061c0870c75e28a8cc9b6dec461ff7a4b52cea409ff5",
+        "file": "reference/canonical/method-6f-6e-46-69-6c-65-52-65-6e-61-6d-65.js"
+      },
+      {
+        "name": "getItemTitle",
+        "kind": "method",
+        "at": 3023756,
+        "end": 3024054,
+        "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+        "sha256": "1503585e53acecfa0a7eea1c731625288d2186bba75e43e268320ab66cab7f76",
+        "file": "reference/canonical/method-67-65-74-49-74-65-6d-54-69-74-6c-65.js"
+      },
+      {
+        "name": "H2",
+        "kind": "function",
+        "at": 2810710,
+        "end": 2810860,
+        "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+        "sha256": "34b0d5dbc7659e23fc87068b7e34f8cf13520c203a30761e9f9d7a94c682c807",
+        "file": "reference/canonical/function-48-32.js"
+      },
+      {
+        "name": "hu",
+        "kind": "function",
+        "at": 561567,
+        "end": 561621,
+        "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+        "sha256": "b817ffffe2bb075606998227b88d884b8ee2a65a2c7b11b405f8fdfbfb30d520",
+        "file": "reference/canonical/function-68-75.js"
+      },
+      {
+        "name": "nu",
+        "kind": "function",
+        "at": 560876,
+        "end": 560944,
+        "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+        "sha256": "eeba205ccead4eb66aea89ebbafd7171d2ea7f71f1a447a34d2db67d7a5354b3",
+        "file": "reference/canonical/function-6e-75.js"
+      },
+      {
+        "name": "su",
+        "kind": "function",
+        "at": 561280,
+        "end": 561387,
+        "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+        "sha256": "69e879a51e7e079b21009eccdf7974d052c92d0fb0894d712dca622f4ebdb89c",
+        "file": "reference/canonical/function-73-75.js"
+      },
+      {
+        "name": "ou",
+        "kind": "function",
+        "at": 561088,
+        "end": 561188,
+        "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+        "sha256": "3ffc80477ea37120fb7f809d5c39768570b07f14417e8ccaa596f63073d09612",
+        "file": "reference/canonical/function-6f-75.js"
+      },
+      {
+        "name": "TFile.getShortName",
+        "kind": "method",
+        "at": 1337315,
+        "end": 1337378,
+        "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+        "sha256": "80578faf7393efdf189f408acaea9674490aad3c29fc88d3a9c1e5b1843086f4",
+        "file": "reference/canonical/method-54-46-69-6c-65-2e-67-65-74-53-68-6f-72-74-4e-61-6d-65.js"
+      }
+    ]
+  },
+  "counts": {
+    "renames": 12,
+    "titles": 15
+  },
+  "moves": [
+    {
+      "events": [],
+      "matched": true,
+      "nativeChanges": 0,
+      "acknowledgedCurrentWrites": 0
+    },
+    {
+      "events": [
+        [
+          "Notes",
+          "Moved",
+          "folder"
+        ]
+      ],
+      "matched": true,
+      "nativeChanges": 1,
+      "acknowledgedCurrentWrites": 1
+    },
+    {
+      "events": [
+        [
+          "Notes/One.md",
+          "New.md",
+          "file"
+        ]
+      ],
+      "matched": true,
+      "nativeChanges": 1,
+      "acknowledgedCurrentWrites": 1
+    },
+    {
+      "events": [
+        [
+          "Notes/One.md",
+          "Middle.md",
+          "file"
+        ],
+        [
+          "Middle.md",
+          "Final.md",
+          "file"
+        ]
+      ],
+      "matched": true,
+      "nativeChanges": 2,
+      "acknowledgedCurrentWrites": 1
+    },
+    {
+      "events": [
+        [
+          "Notes",
+          "Moved",
+          "folder"
+        ],
+        [
+          "Notes/Deep",
+          "Moved/Deep",
+          "folder"
+        ],
+        [
+          "Notes/One.md",
+          "Moved/One.md",
+          "file"
+        ],
+        [
+          "Notes/Deep/Two.md",
+          "Moved/Deep/Two.md",
+          "file"
+        ]
+      ],
+      "matched": true,
+      "nativeChanges": 4,
+      "acknowledgedCurrentWrites": 1
+    },
+    {
+      "events": [
+        [
+          "Notesish/Keep.md",
+          "Sibling.md",
+          "file"
+        ]
+      ],
+      "matched": true,
+      "nativeChanges": 1,
+      "acknowledgedCurrentWrites": 1
+    },
+    {
+      "events": [
+        [
+          "Unbookmarked.md",
+          "Other.md",
+          "file"
+        ]
+      ],
+      "matched": true,
+      "nativeChanges": 0,
+      "acknowledgedCurrentWrites": 0
+    },
+    {
+      "events": [
+        [
+          "Notes/Missing.md",
+          "Created.md",
+          "file"
+        ]
+      ],
+      "matched": true,
+      "nativeChanges": 1,
+      "acknowledgedCurrentWrites": 1
+    },
+    {
+      "events": [
+        [
+          "Notes/Deep",
+          "Elsewhere",
+          "folder"
+        ]
+      ],
+      "matched": true,
+      "nativeChanges": 1,
+      "acknowledgedCurrentWrites": 1
+    },
+    {
+      "events": [
+        [
+          "Notes/One.md",
+          "One.md",
+          "file"
+        ],
+        [
+          "One.md",
+          "Notes/One.md",
+          "file"
+        ]
+      ],
+      "matched": true,
+      "nativeChanges": 2,
+      "acknowledgedCurrentWrites": 1
+    },
+    {
+      "events": [
+        [
+          "Notes/One.md",
+          "Notes/Renamed Ω.md",
+          "file"
+        ]
+      ],
+      "matched": true,
+      "nativeChanges": 1,
+      "acknowledgedCurrentWrites": 1
+    },
+    {
+      "events": [
+        [
+          "Notes/Deep/Two.md",
+          "Notes/Deep/Renamed.txt",
+          "file"
+        ]
+      ],
+      "matched": true,
+      "nativeChanges": 1,
+      "acknowledgedCurrentWrites": 1
+    }
+  ],
+  "titles": [
+    {
+      "item": {
+        "type": "file",
+        "path": "Notes/One.md"
+      },
+      "expected": "One",
+      "actual": "One",
+      "matched": true
+    },
+    {
+      "item": {
+        "type": "file",
+        "path": "Notes/One.md",
+        "subpath": "#Heading"
+      },
+      "expected": "One#Heading",
+      "actual": "One#Heading",
+      "matched": true
+    },
+    {
+      "item": {
+        "type": "file",
+        "path": "Notes/One.md",
+        "subpath": "#^block"
+      },
+      "expected": "One#^block",
+      "actual": "One#^block",
+      "matched": true
+    },
+    {
+      "item": {
+        "type": "file",
+        "path": "Assets/Blob.bin"
+      },
+      "expected": "Blob.bin",
+      "actual": "Blob.bin",
+      "matched": true
+    },
+    {
+      "item": {
+        "type": "file",
+        "path": "Notes/Missing.md"
+      },
+      "expected": "Missing",
+      "actual": "Missing",
+      "matched": true
+    },
+    {
+      "item": {
+        "type": "file",
+        "path": "Notes/Missing.bin",
+        "subpath": "#Part"
+      },
+      "expected": "Missing.bin#Part",
+      "actual": "Missing.bin#Part",
+      "matched": true
+    },
+    {
+      "item": {
+        "type": "folder",
+        "path": "Notes/Deep"
+      },
+      "expected": "Deep",
+      "actual": "Deep",
+      "matched": true
+    },
+    {
+      "item": {
+        "type": "folder",
+        "path": "Missing/Folder"
+      },
+      "expected": "Folder",
+      "actual": "Folder",
+      "matched": true
+    },
+    {
+      "item": {
+        "type": "file",
+        "path": "Notes/UPPER.MD"
+      },
+      "expected": "UPPER.MD",
+      "actual": "UPPER.MD",
+      "matched": true
+    },
+    {
+      "item": {
+        "type": "file",
+        "path": "Notes/README"
+      },
+      "expected": "README",
+      "actual": "README",
+      "matched": true
+    },
+    {
+      "item": {
+        "type": "file",
+        "path": "Notes/One.md",
+        "title": "Explicit Ω"
+      },
+      "expected": "Explicit Ω",
+      "actual": "Explicit Ω",
+      "matched": true
+    },
+    {
+      "item": {
+        "type": "file",
+        "path": "Notes/One.md",
+        "title": ""
+      },
+      "expected": "One",
+      "actual": "One",
+      "matched": true
+    },
+    {
+      "item": {
+        "type": "search",
+        "query": "path:Notes"
+      },
+      "expected": "path:Notes",
+      "actual": "path:Notes",
+      "matched": true
+    },
+    {
+      "item": {
+        "type": "group",
+        "title": "Named group"
+      },
+      "expected": "Named group",
+      "actual": "Named group",
+      "matched": true
+    },
+    {
+      "item": {
+        "type": "graph",
+        "title": "Graph view"
+      },
+      "expected": "Graph view",
+      "actual": "Graph view",
+      "matched": true
+    }
+  ]
+}

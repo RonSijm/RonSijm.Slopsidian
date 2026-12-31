@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "status": "reviewed-no-blocking-findings-after-source-zip-binding-correction",
+  "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9",
+  "sourceInputs": 1419,
+  "scope": "Bounded independent read-only review of unexecuted Root closeout preparation/sealer and their direct verifier/collector/optional parent dependencies. No Root script, actor or tracker operation executed.",
+  "materialFinding": {
+    "status": "addressed",
+    "finding": "Previously the source ZIP was verified without a raw proof anchor and could be copied later under a newly calculated unverified ZIP hash.",
+    "correction": "Verifier anchors raw ZIP with archive-record equality. Builder checks proof-anchored bytes and record equality. Sealer requires ZIP/record proof anchors and durable hash/size, then rechecks original ZIP, durable ZIP and archive record in every freshGuard."
+  },
+  "provenance": {
+    "originalSealerAndDeclaredEditsVerified": true,
+    "overlayOpenIssueOnlyVerified": true,
+    "archiveAmendmentBeforeAfterVerified": true,
+    "finalBuilderAddsOnlyFourPreimageDescriptorsAndThisReviewPath": true,
+    "allOtherGuardsByteUnchanged": true,
+    "partialPreparation": "The retained EEXIST preparation applied only private tool edits; partial and original preimages are retained, and final missing freshGuard invocation is present."
+  },
+  "reviewed": {
+    "wholeCore": "Current1419-source model854 and exact3-path promotion; raw Main source/archive/CRC/member validation remains required by final batch.",
+    "quality": "All8current-source gates are passed,20389tests; sealer rechecks exact gate result/source and summaries.",
+    "runtimeEvidence": "Only verified current-source three-role fragments and their exact raw reports/sessions/host logs/journals may be copied. Failed F1 and all old f432 evidence remain historical.",
+    "tracker": "Fresh child status/assignee/original title/description/AC and string revision are checked immediately before CAS. No Number conversion of signed64-bit revision. Optional parent requires separate rehashed five-obligation/current-two-provider proof and all8 live children closed.",
+    "preservation": "Fresh guards retain HEAD, empty staged diff, every baseline dirty record,34 formal receipts,5compiler inputs and raw core bytes. No Git writes or remote sync.",
+    "gallery": "Accepted inspection IDs only; gallery resides under artifacts and uses sibling image paths, README links artifacts/feature-gallery.md. Actual final image/session counts derive from final proof.",
+    "openScopes": "Notice.25 remains closed with its retained receipt. Window Notice overlap.26 and repeated-Clear0iw.26 remain open; only three finite children and an independently supported optional Base parent can close."
+  },
+  "conditions": [
+    "Fresh successful Base native and genuineOPFS current854 evidence remains mandatory; this review does not certify the currently failed Base run.",
+    "Root final independent batch must verify the complete planned90captures/7primarysessions/current role composition and all source/package/raw bindings before preparation/collection.",
+    "Durable collection and every fresh guard must pass before any CAS; partial journals cannot be blindly rerun."
+  ],
+  "anchors": [
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\prepare-closeout.mjs",
+      "bytes": 18301,
+      "sha256": "3c561bd6e4aac2b24f013e4e8de3fb1d2e8102259e4cb942ebf422c88223d4dc"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\accept-and-seal.mjs",
+      "bytes": 17706,
+      "sha256": "29195c9f9ee50bf99adafe56f214cf9eabf1eb2a9aeaac2dba25289370443e82"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\verify-final-batch.mjs",
+      "bytes": 18272,
+      "sha256": "c47553afa687d4721bcf554fe645734ba25763c661e80a93aedcfa942373d52d"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\collect-evidence.mjs",
+      "bytes": 6296,
+      "sha256": "6c5506645e5601ea6fb8ca285a7e09946c6c4c2bd06a16f53649181c5a524fa1"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\verify-parent-dependencies.mjs",
+      "bytes": 26474,
+      "sha256": "814e1f973d7feb06a85c1e81ef6420dc3f5eaf2dc517e03fdfe826866edbe40f"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\sealer-provenance.json",
+      "bytes": 2668,
+      "sha256": "452968b41d7e7849968936dddfeb0f456a2e857741213bce052c6e70daae9f80"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\sealer-overlay-amendment.json",
+      "bytes": 475,
+      "sha256": "7fffb8844d308269beb18afe20d5b32fe2e65c08accb77804452d2e35408620d"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\source-zip-binding-amendment-v2.json",
+      "bytes": 1894,
+      "sha256": "5c2e57f6a4e49d90cb3499b776efaf7077141185d28444f4606b7a87898273a8"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\source-zip-binding-preimages\\verify-final-batch.mjs",
+      "bytes": 18110,
+      "sha256": "0997c6c7adefd527b7cc74fb9b9b573b8ecc0531e60f6a0b14a29af2ddb4a5ba"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\source-zip-binding-preimages\\prepare-closeout.mjs",
+      "bytes": 17594,
+      "sha256": "0a40e02981d2db3eaa05ea422dd1a34c419aa0cf9233b7a9dfc466f7229970cb"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\source-zip-binding-preimages\\accept-and-seal.mjs",
+      "bytes": 16128,
+      "sha256": "4ea5268cf3f7bc895b92cb8a43d8a7b03b5ba008a7507384737551b49665e973"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\source-zip-binding-preimages\\accept-and-seal-partial.mjs",
+      "bytes": 17679,
+      "sha256": "ea43e59a7f8138db9b6be53a94b6c3807910ec16c6584f1a75545ad3542d368e"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\amend-source-zip-binding.mjs",
+      "bytes": 4080,
+      "sha256": "95be478a2045b45b1cc72c8eabedeb32aacfd913cdbe9a0eb2acc7ed4949a34d"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\finalize-source-zip-binding-v2.mjs",
+      "bytes": 2539,
+      "sha256": "0a6cb2c51b4d85abce2d31a4d717947606d284d5dbb364b02ec37ed837d455c7"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\promotion.json",
+      "bytes": 2849,
+      "sha256": "f2200a4b781198c11d44d0451fb1cbfefc8e0c4b1a8a1404da1b7112d82d0062"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\baseline.json",
+      "bytes": 590537,
+      "sha256": "e5ede03fb141547a64b5bbb422e5f7fc737b88784a116bfe1c8644278938b447"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\baseline-status.bin",
+      "bytes": 16890,
+      "sha256": "38567a1d340061080f8051be699552c73b641923817ee60f8acdb795b9160f41"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\contracts.json",
+      "bytes": 34952,
+      "sha256": "95f31caa0abf0f61488cfadbe956b9a8f3554a4e772b7d4d586ad0aaef535f28"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\quality-gates.json",
+      "bytes": 6690,
+      "sha256": "319f93e0efc98507084481d525475ae98f917593916a23b30e8faff4e548d165"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\source.json",
+      "bytes": 207923,
+      "sha256": "8aac5ce624912e2340d4d7708c5f3d1df9b0afa8ea0024f43a34445f2133d93e"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1-source-archive.json",
+      "bytes": 363733,
+      "sha256": "146c1e93e29ee9a7a1d60e0b33ad7705612249c1532fa7a80178bb54dc9707a1"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1-source.zip",
+      "bytes": 7103496,
+      "sha256": "07bfb492413a1cf00b648fdd00f77e363db406d29ce7a6f2850fc383d74fd071"
+    }
+  ],
+  "rootScriptsExecuted": [],
+  "actors": 0,
+  "mainWrites": 0,
+  "trackerWrites": 0
+}

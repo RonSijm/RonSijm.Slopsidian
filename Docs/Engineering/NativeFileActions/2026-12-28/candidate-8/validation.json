@@ -1,0 +1,2203 @@
+{
+  "status": "passed",
+  "issue": "Slopsidian-v16.14.18",
+  "sourceFingerprint": "a06f041edf5254e4161f296606086bd7c98222f6b76e6656f23c52ad8e10c761",
+  "sourceInputs": 1196,
+  "head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+  "buildSteps": 5,
+  "defaultModules": 296,
+  "defaultTests": {
+    "tests": 5810,
+    "pass": 5810,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "githubTests": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "focusedTests": {
+    "tests": 81,
+    "pass": 81,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "uiChecks": {
+    "native": 60,
+    "opfs": 5,
+    "readonly": 5
+  },
+  "totalUiChecks": 70,
+  "windows": 6,
+  "show": 0,
+  "focus": 0,
+  "hosts": {
+    "native": {
+      "status": "passed",
+      "host": "desktop",
+      "baseline": false,
+      "checks": [
+        "Actual selected file menu contributes only genuine native capabilities and keeps the inactive pinned source, independent dirty peer, shared editor, Undo/history and retained frame exact.",
+        "Folder and vault-root menus use their offered targets; native root reveal and keyboard Copy path reach explicit record-only delivery boundaries, while browser mounts omit them.",
+        "Both current-file commands use the actual active peer, explicit App APIs retain their target, and native unsupported-file opens preserve the tree/current renderer instead of creating an empty window or changing its ephemeral state. Browser APIs refuse honestly.",
+        "The actual Files unsupported-type row opens its native handler without a new leaf; a genuinely prepared ticket is cancelled after pin retirement, and an OS refusal propagates before a fresh retry succeeds.",
+        "The real owned popup offers the same captured file actions in its own document; hidden tabs publish no visible-pane native hooks.",
+        "Actual light and 420px menus remain inside the viewport with readable native action rows; all retained document, frame and history identities survive the complete workflow."
+      ],
+      "limits": [
+        "Synthetic local application in hidden offscreen/unfocused windows. No OS application, Explorer, picker or physical clipboard is launched or changed.",
+        "Retained default 1.15.1 static contract, not fresh latest-upstream runtime equivalence."
+      ],
+      "initial": {
+        "source": "eafc7100-bbee-45f7-8f70-d408e0aa7633",
+        "peer": "eb9900f9-14af-4538-b276-dd6b2c204acf",
+        "readOnly": false,
+        "api": {
+          "open": "function",
+          "reveal": "function"
+        },
+        "commands": [
+          "open-with-default-app:open",
+          "open-with-default-app:show"
+        ]
+      },
+      "popup": {
+        "id": "d6beb710-a415-4877-8694-fa816294930f",
+        "name": "slopsidian-popout-652e1b07-f866-49c4-b00a-f2022aa38ebc"
+      },
+      "owners": {
+        "duplicate": "b017f9b1-36df-48ce-bcb8-7d00f23ee2ef",
+        "dirty": [
+          true,
+          true
+        ]
+      },
+      "stamp": {
+        "owners": 6,
+        "frameLoads": 1
+      },
+      "menus": [
+        {
+          "label": "native-file-note-dark",
+          "rows": [
+            {
+              "title": "Close",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close others",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close all",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Unpin",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Link tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Reading view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Source mode",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move to new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split right",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split down",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Rename...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Merge file with...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Bookmark...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Add property",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Export to PDF...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Find...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Replace...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open linked view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in default app",
+              "native": "open",
+              "disabled": false
+            },
+            {
+              "title": "Show in system explorer",
+              "native": "reveal",
+              "disabled": false
+            },
+            {
+              "title": "Delete file",
+              "native": null,
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "label": "native-file-folder-dark",
+          "rows": [
+            {
+              "title": "Make a copy",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "New folder",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Rename or move folder",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Bookmark...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Show in system explorer",
+              "native": "reveal",
+              "disabled": false
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Reveal in file navigation",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move folder to system trash",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Delete folder permanently",
+              "native": null,
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "label": "native-file-queued-owner",
+          "rows": [
+            {
+              "title": "Close",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close others",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close all",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Unpin",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Link tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Reading view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Source mode",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move to new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split right",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split down",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Rename...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Merge file with...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Bookmark...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Add property",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Export to PDF...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Find...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Replace...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open linked view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in default app",
+              "native": "open",
+              "disabled": false
+            },
+            {
+              "title": "Show in system explorer",
+              "native": "reveal",
+              "disabled": false
+            },
+            {
+              "title": "Delete file",
+              "native": null,
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "label": "native-file-popup-dark",
+          "rows": [
+            {
+              "title": "Close",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Pin",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Link tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Reading view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Source mode",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move to new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split right",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split down",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Rename...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Merge file with...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Bookmark...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Add property",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Export to PDF...",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Find...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Replace...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open linked view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in default app",
+              "native": "open",
+              "disabled": false
+            },
+            {
+              "title": "Show in system explorer",
+              "native": "reveal",
+              "disabled": false
+            },
+            {
+              "title": "Delete file",
+              "native": null,
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "label": "native-file-hidden-tab",
+          "rows": [
+            {
+              "title": "Close",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close others",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close all",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Unpin",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Link tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move to new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "label": "native-file-note-light",
+          "rows": [
+            {
+              "title": "Close",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close others",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close all",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Unpin",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Link tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Reading view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Source mode",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move to new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split right",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split down",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Rename...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Merge file with...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Bookmark...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Add property",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Export to PDF...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Find...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Replace...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open linked view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in default app",
+              "native": "open",
+              "disabled": false
+            },
+            {
+              "title": "Show in system explorer",
+              "native": "reveal",
+              "disabled": false
+            },
+            {
+              "title": "Delete file",
+              "native": null,
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "label": "native-file-note-narrow",
+          "rows": [
+            {
+              "title": "Close",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close others",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close all",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Unpin",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Link tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Reading view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Source mode",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move to new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split right",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split down",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Rename...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Merge file with...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Bookmark...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Add property",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Export to PDF...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Find...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Replace...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open linked view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in default app",
+              "native": "open",
+              "disabled": false
+            },
+            {
+              "title": "Show in system explorer",
+              "native": "reveal",
+              "disabled": false
+            },
+            {
+              "title": "Delete file",
+              "native": null,
+              "disabled": false
+            }
+          ]
+        }
+      ],
+      "dispatches": [
+        {
+          "action": "open",
+          "fullPath": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\smoke-vault-7TJ2RA\\Native Ω folder\\Stored note.md",
+          "result": "recorded"
+        },
+        {
+          "action": "reveal",
+          "fullPath": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\smoke-vault-7TJ2RA\\Native Ω folder",
+          "result": "recorded"
+        },
+        {
+          "action": "reveal",
+          "fullPath": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\smoke-vault-7TJ2RA",
+          "result": "recorded"
+        },
+        {
+          "action": "open",
+          "fullPath": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\smoke-vault-7TJ2RA\\Native file peer.md",
+          "result": "recorded"
+        },
+        {
+          "action": "reveal",
+          "fullPath": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\smoke-vault-7TJ2RA\\Native file peer.md",
+          "result": "recorded"
+        },
+        {
+          "action": "open",
+          "fullPath": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\smoke-vault-7TJ2RA\\Native Ω folder\\Stored note.md",
+          "result": "recorded"
+        },
+        {
+          "action": "reveal",
+          "fullPath": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\smoke-vault-7TJ2RA\\Native Ω folder",
+          "result": "recorded"
+        },
+        {
+          "action": "open",
+          "fullPath": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\smoke-vault-7TJ2RA\\Native Ω folder\\Unregistered.fixturebin",
+          "result": "recorded"
+        },
+        {
+          "action": "open",
+          "fullPath": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\smoke-vault-7TJ2RA\\Native Ω folder\\Unregistered.fixturebin",
+          "result": "recorded"
+        },
+        {
+          "action": "open",
+          "fullPath": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\smoke-vault-7TJ2RA\\Native Ω folder\\Unregistered.fixturebin",
+          "result": "recorded"
+        },
+        {
+          "action": "open",
+          "fullPath": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\smoke-vault-7TJ2RA\\Native Ω folder\\Stored note.md",
+          "result": "refused"
+        },
+        {
+          "action": "open",
+          "fullPath": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\smoke-vault-7TJ2RA\\Native Ω folder\\Stored note.md",
+          "result": "recorded"
+        },
+        {
+          "action": "reveal",
+          "fullPath": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\smoke-vault-7TJ2RA\\Native Ω folder\\Other.md",
+          "result": "recorded"
+        }
+      ],
+      "preservedAfterFile": {
+        "exact": true,
+        "dirty": [
+          true,
+          true
+        ],
+        "frameLoads": 1
+      },
+      "commandStates": [
+        {
+          "id": "open-with-default-app:open",
+          "name": "Open in default app",
+          "enabled": true
+        },
+        {
+          "id": "open-with-default-app:show",
+          "name": "Show in system explorer",
+          "enabled": true
+        }
+      ],
+      "preservedAfterApis": {
+        "exact": true,
+        "dirty": [
+          true,
+          true
+        ],
+        "frameLoads": 1
+      },
+      "queuedCancellation": {
+        "actualNativePreparation": true,
+        "pinChanged": true,
+        "osHandoffs": 0
+      },
+      "refusal": {
+        "refused": true,
+        "message": "Error invoking remote method 'vault:native-file': Error: Unable to open the file in its default application: Synthetic native shell refusal"
+      },
+      "narrow": {
+        "x": 111,
+        "y": 22,
+        "right": 321,
+        "bottom": 763.4000244140625,
+        "width": 420,
+        "height": 900
+      },
+      "finalPreserved": {
+        "exact": true,
+        "dirty": [
+          true,
+          true
+        ],
+        "frameLoads": 1
+      },
+      "cleanup": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "bookmarkDataExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true,
+        "popupReleaseAcknowledged": true,
+        "clipboardRestored": true,
+        "probeReleased": true
+      },
+      "realmAudit": {
+        "restored": true,
+        "records": [
+          {
+            "name": "slopsidian-popout-652e1b07-f866-49c4-b00a-f2022aa38ebc",
+            "errors": [],
+            "pageHidden": true
+          }
+        ]
+      }
+    },
+    "opfs": {
+      "status": "passed",
+      "host": "browser-writable-opfs",
+      "baseline": false,
+      "checks": [
+        "Actual selected file menu contributes only genuine native capabilities and keeps the inactive pinned source, independent dirty peer, shared editor, Undo/history and retained frame exact.",
+        "Folder and vault-root menus use their offered targets; native root reveal and keyboard Copy path reach explicit record-only delivery boundaries, while browser mounts omit them.",
+        "Both current-file commands use the actual active peer, explicit App APIs retain their target, and native unsupported-file opens preserve the tree/current renderer instead of creating an empty window or changing its ephemeral state. Browser APIs refuse honestly.",
+        "The real owned popup offers the same captured file actions in its own document; hidden tabs publish no visible-pane native hooks.",
+        "Actual light and 420px menus remain inside the viewport with readable native action rows; all retained document, frame and history identities survive the complete workflow."
+      ],
+      "limits": [
+        "Synthetic local application in hidden offscreen/unfocused windows. No OS application, Explorer, picker or physical clipboard is launched or changed.",
+        "Retained default 1.15.1 static contract, not fresh latest-upstream runtime equivalence."
+      ],
+      "initial": {
+        "source": "da5edb93-ddda-43dd-b54d-d899bbaa6d1d",
+        "peer": "a74f6b48-f834-4d11-9e6c-4003d97fd2dd",
+        "readOnly": false,
+        "api": {
+          "open": "function",
+          "reveal": "function"
+        },
+        "commands": [
+          "open-with-default-app:open",
+          "open-with-default-app:show"
+        ]
+      },
+      "popup": {
+        "id": "82f14b8b-99bd-4bc8-aa78-3bfdb4dce966",
+        "name": "slopsidian-popout-64bf881f-f0ac-4121-a7fc-eed6bf987c29"
+      },
+      "owners": {
+        "duplicate": "69b68b5c-11b5-4d93-9e79-2b2a086ff7b5",
+        "dirty": [
+          true,
+          true
+        ]
+      },
+      "stamp": {
+        "owners": 6,
+        "frameLoads": 1
+      },
+      "menus": [
+        {
+          "label": "native-file-unavailable-browser-writable-opfs",
+          "rows": [
+            {
+              "title": "Close",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close others",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close all",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Unpin",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Link tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Reading view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Source mode",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move to new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split right",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split down",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Rename...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Bookmark...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Add property",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Export to PDF...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Find...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Replace...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open linked view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Delete file",
+              "native": null,
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "label": "native-file-folder-browser-writable-opfs",
+          "rows": [
+            {
+              "title": "Make a copy",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "New folder",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Rename or move folder",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Bookmark...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Reveal in file navigation",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Delete folder permanently",
+              "native": null,
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "label": "native-file-popup-browser-writable-opfs",
+          "rows": [
+            {
+              "title": "Close",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Pin",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Link tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Reading view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Source mode",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move to new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split right",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split down",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Rename...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Bookmark...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Add property",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Export to PDF...",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Find...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Replace...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open linked view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Delete file",
+              "native": null,
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "label": "native-file-hidden-tab",
+          "rows": [
+            {
+              "title": "Close",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close others",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close all",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Unpin",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Link tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move to new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "label": "native-file-note-light",
+          "rows": [
+            {
+              "title": "Close",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close others",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close all",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Unpin",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Link tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Reading view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Source mode",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move to new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split right",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split down",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Rename...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Bookmark...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Add property",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Export to PDF...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Find...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Replace...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open linked view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Delete file",
+              "native": null,
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "label": "native-file-note-narrow",
+          "rows": [
+            {
+              "title": "Close",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close others",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close all",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Unpin",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Link tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Reading view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Source mode",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move to new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split right",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split down",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Rename...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Bookmark...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Add property",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Export to PDF...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Find...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Replace...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open linked view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Delete file",
+              "native": null,
+              "disabled": false
+            }
+          ]
+        }
+      ],
+      "preservedAfterFile": {
+        "exact": true,
+        "dirty": [
+          true,
+          true
+        ],
+        "frameLoads": 1
+      },
+      "commandStates": [
+        {
+          "id": "open-with-default-app:open",
+          "name": "Open in default app",
+          "enabled": false
+        },
+        {
+          "id": "open-with-default-app:show",
+          "name": "Show in system explorer",
+          "enabled": false
+        }
+      ],
+      "publicApiRefusals": [
+        true,
+        true
+      ],
+      "preservedAfterApis": {
+        "exact": true,
+        "dirty": [
+          true,
+          true
+        ],
+        "frameLoads": 1
+      },
+      "narrow": {
+        "x": 111,
+        "y": 22,
+        "right": 321,
+        "bottom": 673.7999877929688,
+        "width": 420,
+        "height": 900
+      },
+      "finalPreserved": {
+        "exact": true,
+        "dirty": [
+          true,
+          true
+        ],
+        "frameLoads": 1
+      },
+      "cleanup": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "bookmarkDataExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true,
+        "popupReleaseAcknowledged": true,
+        "clipboardRestored": true,
+        "probeReleased": true
+      },
+      "realmAudit": {
+        "restored": true,
+        "records": [
+          {
+            "name": "slopsidian-popout-64bf881f-f0ac-4121-a7fc-eed6bf987c29",
+            "errors": [],
+            "pageHidden": true
+          }
+        ]
+      }
+    },
+    "readonly": {
+      "status": "passed",
+      "host": "browser-cached-readonly",
+      "baseline": false,
+      "checks": [
+        "Actual selected file menu contributes only genuine native capabilities and keeps the inactive pinned source, independent dirty peer, shared editor, Undo/history and retained frame exact.",
+        "Folder and vault-root menus use their offered targets; native root reveal and keyboard Copy path reach explicit record-only delivery boundaries, while browser mounts omit them.",
+        "Both current-file commands use the actual active peer, explicit App APIs retain their target, and native unsupported-file opens preserve the tree/current renderer instead of creating an empty window or changing its ephemeral state. Browser APIs refuse honestly.",
+        "The real owned popup offers the same captured file actions in its own document; hidden tabs publish no visible-pane native hooks.",
+        "Actual light and 420px menus remain inside the viewport with readable native action rows; all retained document, frame and history identities survive the complete workflow."
+      ],
+      "limits": [
+        "Synthetic local application in hidden offscreen/unfocused windows. No OS application, Explorer, picker or physical clipboard is launched or changed.",
+        "Retained default 1.15.1 static contract, not fresh latest-upstream runtime equivalence."
+      ],
+      "initial": {
+        "source": "ea012dfb-23c3-4c83-bc70-04b63a455712",
+        "peer": "29b3abdf-bb1c-47a4-a29d-90e52f5e8ec9",
+        "readOnly": true,
+        "api": {
+          "open": "function",
+          "reveal": "function"
+        },
+        "commands": [
+          "open-with-default-app:open",
+          "open-with-default-app:show"
+        ]
+      },
+      "popup": {
+        "id": "ca250bb4-8b77-49b8-9ac6-8f7640519ee7",
+        "name": "slopsidian-popout-5ce80ad6-e991-4a13-b992-f0255bbc03b3"
+      },
+      "owners": {
+        "duplicate": "ce571152-7a81-45f7-bc0d-8d23886468f7",
+        "dirty": [
+          false,
+          false
+        ]
+      },
+      "stamp": {
+        "owners": 6,
+        "frameLoads": 1
+      },
+      "menus": [
+        {
+          "label": "native-file-unavailable-browser-cached-readonly",
+          "rows": [
+            {
+              "title": "Close",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close others",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close all",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Unpin",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Link tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Reading view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Source mode",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move to new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split right",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split down",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Rename...",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Bookmark...",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Add property",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Export to PDF...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Find...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Replace...",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open linked view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Delete file",
+              "native": null,
+              "disabled": true
+            }
+          ]
+        },
+        {
+          "label": "native-file-folder-browser-cached-readonly",
+          "rows": [
+            {
+              "title": "Make a copy",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "New folder",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Rename or move folder",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Bookmark...",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Reveal in file navigation",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Delete folder permanently",
+              "native": null,
+              "disabled": true
+            }
+          ]
+        },
+        {
+          "label": "native-file-popup-browser-cached-readonly",
+          "rows": [
+            {
+              "title": "Close",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Pin",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Link tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Reading view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move to new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split right",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split down",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Rename...",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Bookmark...",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Add property",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Export to PDF...",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Find...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Replace...",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open linked view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Delete file",
+              "native": null,
+              "disabled": true
+            }
+          ]
+        },
+        {
+          "label": "native-file-hidden-tab",
+          "rows": [
+            {
+              "title": "Close",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close others",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close all",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Unpin",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Link tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move to new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "label": "native-file-note-light",
+          "rows": [
+            {
+              "title": "Close",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close others",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close all",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Unpin",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Link tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Reading view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Source mode",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move to new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split right",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split down",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Rename...",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Bookmark...",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Add property",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Export to PDF...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Find...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Replace...",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open linked view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Delete file",
+              "native": null,
+              "disabled": true
+            }
+          ]
+        },
+        {
+          "label": "native-file-note-narrow",
+          "rows": [
+            {
+              "title": "Close",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close others",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Close all",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Unpin",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Link tab",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Reading view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Source mode",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Move to new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split right",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Split down",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open in new window",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Rename...",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Bookmark...",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Add property",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Export to PDF...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Find...",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Replace...",
+              "native": null,
+              "disabled": true
+            },
+            {
+              "title": "Copy path",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Open linked view",
+              "native": null,
+              "disabled": false
+            },
+            {
+              "title": "Delete file",
+              "native": null,
+              "disabled": true
+            }
+          ]
+        }
+      ],
+      "preservedAfterFile": {
+        "exact": true,
+        "dirty": [
+          false,
+          false
+        ],
+        "frameLoads": 1
+      },
+      "commandStates": [
+        {
+          "id": "open-with-default-app:open",
+          "name": "Open in default app",
+          "enabled": false
+        },
+        {
+          "id": "open-with-default-app:show",
+          "name": "Show in system explorer",
+          "enabled": false
+        }
+      ],
+      "publicApiRefusals": [
+        true,
+        true
+      ],
+      "preservedAfterApis": {
+        "exact": true,
+        "dirty": [
+          false,
+          false
+        ],
+        "frameLoads": 1
+      },
+      "narrow": {
+        "x": 111,
+        "y": 22,
+        "right": 321,
+        "bottom": 673.7999877929688,
+        "width": 420,
+        "height": 900
+      },
+      "finalPreserved": {
+        "exact": true,
+        "dirty": [
+          false,
+          false
+        ],
+        "frameLoads": 1
+      },
+      "cleanup": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "bookmarkDataExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true,
+        "popupReleaseAcknowledged": true,
+        "clipboardRestored": true,
+        "probeReleased": true
+      },
+      "realmAudit": {
+        "restored": true,
+        "records": [
+          {
+            "name": "slopsidian-popout-5ce80ad6-e991-4a13-b992-f0255bbc03b3",
+            "errors": [],
+            "pageHidden": true
+          }
+        ]
+      }
+    }
+  }
+}

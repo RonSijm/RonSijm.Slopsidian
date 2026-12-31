@@ -1,0 +1,1 @@
+function(n){return t=n.setLimits(2,8,1).setDynamicTooltip().setValue(e.app.vault.getConfig("tabSize")).onChange((function(t){e.app.vault.setConfig("tabSize",t)}))}

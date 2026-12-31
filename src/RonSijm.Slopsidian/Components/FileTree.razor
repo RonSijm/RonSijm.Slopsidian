@@ -45,14 +45,14 @@
     private IEnumerable<VaultFile> SiblingFiles()
     {
         var files = Files.Where(file => file.Path.StartsWith(Prefix, StringComparison.Ordinal) && !file.Path[Prefix.Length..].Contains('/'));
-        var byName = files.OrderBy(file => file.Name, NameComparer).ThenBy(file => file.Path, StringComparer.Ordinal);
+        var byName = files.OrderBy(file => file.Basename, NameComparer);
         return SortOrder switch
         {
-            "alphabeticalReverse" => byName.Reverse(),
-            "byModifiedTime" => files.OrderByDescending(file => file.Stat.Mtime).ThenBy(file => file.Name, NameComparer).ThenBy(file => file.Path, StringComparer.Ordinal),
-            "byModifiedTimeReverse" => files.OrderBy(file => file.Stat.Mtime).ThenBy(file => file.Name, NameComparer).ThenBy(file => file.Path, StringComparer.Ordinal),
-            "byCreatedTime" => files.OrderByDescending(file => file.Stat.Ctime).ThenBy(file => file.Name, NameComparer).ThenBy(file => file.Path, StringComparer.Ordinal),
-            "byCreatedTimeReverse" => files.OrderBy(file => file.Stat.Ctime).ThenBy(file => file.Name, NameComparer).ThenBy(file => file.Path, StringComparer.Ordinal),
+            "alphabeticalReverse" => files.OrderByDescending(file => file.Basename, NameComparer),
+            "byModifiedTime" => files.OrderByDescending(file => file.Stat.Mtime),
+            "byModifiedTimeReverse" => files.OrderBy(file => file.Stat.Mtime),
+            "byCreatedTime" => files.OrderByDescending(file => file.Stat.Ctime),
+            "byCreatedTimeReverse" => files.OrderBy(file => file.Stat.Ctime),
             _ => byName,
         };
     }
@@ -67,7 +67,7 @@
             .Select(path => path[Prefix.Length..].Split('/')[0]);
         var folders = inferred.Concat(explicitFolders)
             .Distinct(StringComparer.Ordinal)
-            .OrderBy(folder => folder, NameComparer).ThenBy(folder => folder, StringComparer.Ordinal);
-        return SortOrder == "alphabeticalReverse" ? folders.Reverse() : folders;
+            .OrderBy(folder => folder, NameComparer);
+        return folders;
     }
 }

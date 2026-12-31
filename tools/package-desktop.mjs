@@ -5,18 +5,25 @@ import { execFile, spawn } from "node:child_process";
 import { once } from "node:events";
 import { cp, mkdir, readFile, readdir, rm, writeFile, copyFile, stat } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
-import { join, posix, resolve } from "node:path";
+import { join, posix, resolve, relative, isAbsolute } from "node:path";
 import { promisify } from "node:util";
-import { formatBytes, parseArguments, prepareOwnedOutput, resolveOwnedOutput, repositoryRoot as root, scanPackageTree, sourceFingerprint } from "./release/lib.mjs";
+import { createIsolatedPackageWork, formatBytes, packageWork, parseArguments, prepareOwnedOutput, resolveOwnedOutput, repositoryRoot as root, scanPackageTree, sourceFingerprint } from "./release/lib.mjs";
+import { prunePackageRuns } from "./release/package-retention.mjs";
 import { listFiles, readZipEntries, sha256File, writeZip } from "./release/zip.mjs";
 import { transformMain } from "./release/transform-main.mjs";
 
 const exec = promisify(execFile);
-const options = parseArguments(process.argv.slice(2), { out: "string", "skip-ui-build": "flag", "skip-publish": "flag", "no-installer": "flag", "include-source-maps": "flag", typecheck: "flag" });
-const work = join(root, ".runtime", "package");
-const out = await resolveOwnedOutput(options.out ?? join(work, "out"));
+const options = parseArguments(process.argv.slice(2), { out: "string", "skip-ui-build": "flag", "skip-publish": "flag", "no-installer": "flag", "include-source-maps": "flag", typecheck: "flag", "isolated-work": "flag" });
+if (options["isolated-work"] && (options.out || options["skip-publish"])) throw new Error("An isolated package uses its own fresh output and must publish its own host.");
+const work = options["isolated-work"] ? await createIsolatedPackageWork() : join(root, ".runtime", "package");
+const out = await resolveOwnedOutput(options.out ?? join(work, "out"), work);
+console.log("PACKAGE_WORK " + work);
 const stage = join(work, "stage", "Slopsidian");
 const hostOutput = join(work, "host");
+for (const target of [hostOutput, join(work, "stage"), join(work, "installer")]) {
+  const difference = relative(resolve(work), resolve(target));
+  if (!difference || difference.startsWith("..") || isAbsolute(difference)) throw new Error("Package cleanup must stay within its exact owned work directory.");
+}
 const manifest = { schemaVersion: 1, product: "Slopsidian", unsigned: true, startedUtc: new Date().toISOString() };
 
 async function run(command, args, { cwd = root, env = {}, quiet = false } = {}) {
@@ -26,6 +33,16 @@ async function run(command, args, { cwd = root, env = {}, quiet = false } = {}) 
   const [code] = await once(child, "exit");
   return { code, log };
 }
+
+async function cleanupOldRuns(completed) {
+  try {
+    const result = await prunePackageRuns(packageWork, completed);
+    if (result.removed.length) console.log(`PACKAGE_CLEANUP removed ${result.removed.length} old run(s); keeping the latest successful build and active runs.`);
+    for (const warning of result.warnings) console.warn(`PACKAGE_CLEANUP_WARNING ${warning}`);
+  } catch (error) { console.warn(`PACKAGE_CLEANUP_WARNING ${error.message}`); }
+}
+
+await cleanupOldRuns();
 
 const rootPackage = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
 const electronPackage = JSON.parse(await readFile(join(root, "node_modules", "electron", "package.json"), "utf8"));
@@ -122,7 +139,7 @@ const scan = await scanPackageTree(stage, { forbiddenText: [root, root.replaceAl
 if (scan.violations.length) { throw new Error("Package content policy violations:\n" + scan.violations.map(item => `  ${item.file}: ${item.reason}`).join("\n")); }
 manifest.contentScan = { files: scan.files, violations: 0 };
 
-await prepareOwnedOutput(out);
+await prepareOwnedOutput(out, work);
 const base = `Slopsidian-${rootPackage.version}-win-x64`;
 const zipPath = join(out, base + "-portable.zip");
 const zip = await writeZip(stage, zipPath);
@@ -157,6 +174,7 @@ manifest.completedUtc = new Date().toISOString();
 manifest.stagedUncompressedBytes = (await Promise.all([...staged].map(async file => (await stat(join(stage, ...file.split("/")))).size))).reduce((sum, size) => sum + size, 0);
 await writeFile(join(out, "release-manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 await writeFile(join(out, "SHA256SUMS.txt"), Object.values(manifest.artifacts).map(artifact => `${artifact.sha256}  ${artifact.file}`).join("\n") + "\n");
+await cleanupOldRuns({ completedWork: work, completedUtc: manifest.completedUtc });
 console.log(`PACKAGE_READY ${out}`);
 for (const artifact of Object.values(manifest.artifacts)) { console.log(`  ${artifact.file}  ${formatBytes(artifact.bytes)}  sha256 ${artifact.sha256}`); }
 console.log(`  staged tree ${formatBytes(manifest.stagedUncompressedBytes)}; source fingerprint ${manifest.source.sha256}`);

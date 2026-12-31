@@ -94,7 +94,7 @@ export function resetGraphOptions(value: unknown, scope: GraphDefaultScope, loca
   return readGraphOptions(options);
 }
 
-export interface GraphFile { path: string; extension: string }
+export interface GraphFile { path: string; extension: string; excluded?: boolean }
 export interface GraphNode {
   id: string;
   path: string;
@@ -117,11 +117,13 @@ export function buildGraph(files: readonly GraphFile[], documents: readonly Sear
   const groups = options.colorGroups.filter(group => group.query.trim()).map(group => ({ ...group, match: compileSearch(group.query) }));
   const empty = parseMarkdown("");
   const documentsByPath = new Map(documents.map(document => [document.path, document]));
+  const excluded = new Set(files.filter(file => file.excluded).map(file => file.path));
   const resolve = createLinkResolver(files);
   const nodes = new Map<string, GraphNode>();
   const edges = new Map<string, GraphEdge>();
   const warnings = new Set<string>();
   const addNode = (id: string, path: string, kind: GraphNode["kind"], document: SearchDocument): GraphNode | null => {
+    if (kind !== "tag" && excluded.has(path)) { return null; }
     if (path !== center && filter && !filter(document).matched) { return null; }
     const prior = nodes.get(id);
     if (prior) { return prior; }

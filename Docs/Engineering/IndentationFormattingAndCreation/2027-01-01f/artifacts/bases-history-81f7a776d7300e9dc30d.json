@@ -1,0 +1,1562 @@
+{
+  "schemaVersion": 1,
+  "status": "verified-observed-native-diagnostic-only",
+  "issue": "Slopsidian-dej.22.8",
+  "attempt": "bases-creation-native-observed-1",
+  "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6",
+  "sourceInputs": 1417,
+  "collectorSha256": "ff790152f6a78e07fd699c5aa144aa2f311024cc1f8e9001ca3ab31c5de25c11",
+  "groups": 28,
+  "creates": 15,
+  "rawFiles": 48,
+  "windows": 2,
+  "inspectedCaptures": 20,
+  "shutdown": {
+    "exited": true,
+    "forced": false,
+    "elapsedMs": 653.3178000000044,
+    "deadlineMs": 10000
+  },
+  "actualFinalAcceptance": false,
+  "originalNative4Cause": "unresolved",
+  "excludedFromFinalSessionAndImageCounts": true,
+  "independentNativeVerification": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-observed1-native-verification.json",
+  "ownedActorsObservation": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-observed1-owned-exit.json",
+  "imageReview": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-image-review-observed-native1.json",
+  "controlledHelpersRehashed": 18,
+  "helperRehash": [
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observe-retained-ack-v1.mjs",
+      "bytes": 14884,
+      "sha256": "48875698084d10bf8c12a613655f3bee5256c9bd6b918ec45bf2117f3e3b31fa"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v6-observations.mjs",
+      "bytes": 50812,
+      "sha256": "ff790152f6a78e07fd699c5aa144aa2f311024cc1f8e9001ca3ab31c5de25c11"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\hidden-session.mjs",
+      "bytes": 9428,
+      "sha256": "d45d784da9a0a062a560727649dd591aaf1c6d43af032d7fc9ec2f616eea7959"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\desktop\\error-log.cjs",
+      "bytes": 3215,
+      "sha256": "bbe7c802cb95ada3309da7e9a6e355a8afc72b57455c906a0c0143ee995e9512"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\bases-controls-scenarios.mjs",
+      "bytes": 41299,
+      "sha256": "04d02532b41474d279a171c7666bc603306fc86d7e4daa8305de491a2f168d1b"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\core-verification-inputs.mjs",
+      "bytes": 2838,
+      "sha256": "fd8a4e699e6e4d03aec9c2a509f61eb8ba79e4c1f7cddf793bf85caebdd32997"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\error-log-audit.mjs",
+      "bytes": 5704,
+      "sha256": "fdd46bda7d47fc27e7a19a5521d46b5137fbfe673d10266c514ea9ed91eaed8f"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\fixture-recents.mjs",
+      "bytes": 20614,
+      "sha256": "90b54b451a6e8fa6b9df757438d894b3b5e9173e86f02446970986193d34b159"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\performance\\browser-fixture.mjs",
+      "bytes": 3544,
+      "sha256": "81396e666f9bdfffc3652fe56ddd61f33c6c7922caa3a68aab5edb1a14b00e0d"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\performance\\cdp.mjs",
+      "bytes": 3825,
+      "sha256": "c4c9284e7426602ab01fb81219bddeac552317f6a7532e199f8d9448d89fd26f"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\serve-web.mjs",
+      "bytes": 4209,
+      "sha256": "1c487a85839db42d04eec94b7b54f3c82626199b0729ca7296beaf81fad93220"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\web-smoke-host.cjs",
+      "bytes": 6777,
+      "sha256": "58d1f2826abef69e6abeb770fef6015dcfbc5c441e7e28fd021b92e9e970e58f"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\web-smoke-popup-policy.cjs",
+      "bytes": 1623,
+      "sha256": "f645b2f9c31d39ce2bc3afb01e06a90e042f685457d7258c4751facede85386c"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\web-smoke-quit-trace.cjs",
+      "bytes": 2091,
+      "sha256": "8f9b06d2f1eb5ede3aecd070ed6e31dbfdfee9b2405e6df3a8cdfce3c44ac2bb"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\web-smoke-quit.cjs",
+      "bytes": 5196,
+      "sha256": "c53c68e05f4d3f881e164f19087c2e38cfc231af4e02b83c8d28240c70f8b7b1"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\node_modules\\yaml\\package.json",
+      "bytes": 3254,
+      "sha256": "1a541263c65ace454cc9ddaa9157c335855a4ce1617b0c562b67373049e395d7"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\node_modules\\electron\\package.json",
+      "bytes": 586,
+      "sha256": "ca2219f6b1c5749e1b98ad8b806fdb3397ddeccf0485fa8897d61103cf203254"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\package-lock.json",
+      "bytes": 136191,
+      "sha256": "4b910f9f8bc35716df3b8ef1e8c24994a39bdd0cccd986572cdd05603fdb1bfe"
+    }
+  ],
+  "files": [
+    {
+      "id": "bases-observed-d2-artifact-1",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1-launch-events.jsonl",
+      "bytes": 328,
+      "sha256": "65fcb968fbf9805b4a9a9832ebfee0727868fabf3b006f65df988e8803420780",
+      "role": "historical",
+      "kind": "jsonl",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-2",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1-launch.json",
+      "bytes": 2829,
+      "sha256": "471b64d9d17295317e1640f5130bba72ccc76c0575a2055995bb698cf1f3a371",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-3",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1.log",
+      "bytes": 232,
+      "sha256": "6b1b07cf5a49f906555bdf87ddca597536ed37cde221106a713f8dc26c96eb4b",
+      "role": "historical",
+      "kind": "log",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-configured-all-slash-root-created-row",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\configured-all-slash-root-created-row.png",
+      "bytes": 71177,
+      "sha256": "cb9189036d00dd849e015a450af3180b34447d2764eecbd28c8d370be4d06b17",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Acknowledged all-slash root result returns as sole configured-root row.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/15/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-configured-all-slash-root-review",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\configured-all-slash-root-review.png",
+      "bytes": 104521,
+      "sha256": "baab85873f0b008d09a3b48c0421d2e78b4d4ad2af94d092b13fdcd758e37894",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Saved all-slash alias reviews root Untitled 4.md and exact prospective typed values.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/14/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-configured-leading-alias-linked-review",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\configured-leading-alias-linked-review.png",
+      "bytes": 105706,
+      "sha256": "f2d2eb83c424d0bbfd84a9135a71b98447d0ea17dbaf21032981eb7ae4e3b2ce",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Saved /Rows alias uses exact dirty linked defaults at canonical Rows/Untitled 4.md.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/13/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-configured-space-alias-ascii-folder-review",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\configured-space-alias-ascii-folder-review.png",
+      "bytes": 105305,
+      "sha256": "f39e896e13308ab2941551ed342da6d3db97f14cb6cf6a0b54bbcbfee38d970f",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Raw NBSP/narrow-NBSP folder alias reviews canonical ASCII Rows Projects Notes/Untitled.md.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/16/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-configured-space-alias-created-ascii-row",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\configured-space-alias-created-ascii-row.png",
+      "bytes": 71318,
+      "sha256": "773aa24faefe3510f566157f9ece0fa8ec39b9a00758eab882877c152a3a504e",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Acknowledged special-space alias result appears in the existing ASCII folder query.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/17/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-configured-trailing-alias-template-review",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\configured-trailing-alias-template-review.png",
+      "bytes": 111636,
+      "sha256": "34259d57c1f3d93161d9acaae617e4cbc1f906044b1376662d0d9c40d68cedfc",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Saved Rows/ alias overrides root template placement at canonical Rows/Untitled 3.md.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/12/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-10",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\created-1.md",
+      "bytes": 34,
+      "sha256": "113f694978cdd20b2941693770fda4f3bd5bc9b5487a11b5a55632abb1d7c178",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-11",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\created-10.md",
+      "bytes": 41,
+      "sha256": "9f3f81beaff8d59d1c6a76f0e328aa6631763a3d932db2a810fd872944601add",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-12",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\created-11.md",
+      "bytes": 41,
+      "sha256": "0e72e1b3d0a60c34015027a3622a68cb8f39466b7a78a4ee343c364f36e25831",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-13",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\created-12.md",
+      "bytes": 96,
+      "sha256": "483e3576d006b180480a1e1efdb42c94265a139e3985ef6e39c565fa2492a288",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-14",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\created-13.md",
+      "bytes": 109,
+      "sha256": "5b3601030062dea7a2e886f86e2a7f20e402e64e2a64c1767c986f806b422955",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-15",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\created-14.md",
+      "bytes": 97,
+      "sha256": "17a3f12e7f52d93c5dfb17d01f0ce6317b8713afc3296a566903e36bb0b372a7",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-16",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\created-15.md",
+      "bytes": 117,
+      "sha256": "7957fbb5887ee193822fa9026d078c6e058a17f49dd4f22db31b6114857151e3",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-17",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\created-2.md",
+      "bytes": 36,
+      "sha256": "0371a661f4bdd21db6d8040e3d571eac68268bf86ac7dfb9254cb1332e6e665b",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-18",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\created-3.md",
+      "bytes": 36,
+      "sha256": "91ca2ac12ddc808a5b6fabef6e630dc37b2027e3454a419a758607954db9aee3",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-19",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\created-4.md",
+      "bytes": 96,
+      "sha256": "483e3576d006b180480a1e1efdb42c94265a139e3985ef6e39c565fa2492a288",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-20",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\created-5.md",
+      "bytes": 40,
+      "sha256": "e9f5daa69f24810eb901a8a4f21909737488d8a2488ef8869f8b4a7151e153f4",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-21",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\created-6.md",
+      "bytes": 36,
+      "sha256": "0371a661f4bdd21db6d8040e3d571eac68268bf86ac7dfb9254cb1332e6e665b",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-22",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\created-7.md",
+      "bytes": 36,
+      "sha256": "91ca2ac12ddc808a5b6fabef6e630dc37b2027e3454a419a758607954db9aee3",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-23",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\created-8.md",
+      "bytes": 36,
+      "sha256": "91ca2ac12ddc808a5b6fabef6e630dc37b2027e3454a419a758607954db9aee3",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-24",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\created-9.md",
+      "bytes": 84,
+      "sha256": "73442cdec93b4ffa9442b60101c14228210ae731db6cc416d1cbf9f16dbfb38b",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-25",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\data\\smoke-profile-budget\\logs\\errors-2026-12-31.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "historical",
+      "kind": "jsonl",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-26",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\driver-events.jsonl",
+      "bytes": 293604,
+      "sha256": "4cc41d7d36805fd714b090fac9f8536dd527c170736f96b667a45974399e7b5d",
+      "role": "historical",
+      "kind": "jsonl",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-27",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\executed-collector.mjs",
+      "bytes": 50812,
+      "sha256": "ff790152f6a78e07fd699c5aa144aa2f311024cc1f8e9001ca3ab31c5de25c11",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-28",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\executed-hosts.json",
+      "bytes": 1033,
+      "sha256": "c0d4a29734c4cc6e82fe0fb3057fae7b7c849000487941462a2d1e7619715f89",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-explicit-inferred-root-review",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\explicit-inferred-root-review.png",
+      "bytes": 109535,
+      "sha256": "00612c239cfffe843022226790f803482cdedfc213fed4e04dc629dfec978f68",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Explicit inferred root review uses Untitled 3.md and exact where/false/signed-zero/null values.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/7/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-fixed-destination-conflict-refused",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixed-destination-conflict-refused.png",
+      "bytes": 89253,
+      "sha256": "cb1aacfb1e48482703d903bdb65ce00dfccc668a8fe0fe9e1a9334442e5e4e52",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Post-conflict overview retains the independent collision and prior linked row; raw report proves create-only refusal.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/6/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-31",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\.obsidian\\app.json",
+      "bytes": 54,
+      "sha256": "3b0b3e3a794562cbae651b92b36ce350a15c5ffffc3ea7075126b080bf02dbf7",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-32",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\.obsidian\\appearance.json",
+      "bytes": 20,
+      "sha256": "0fcd3c67dc832afe78eef18d46bbdbe71a207d617caf4402fcd260fcdd11f356",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-33",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\.obsidian\\core-plugins.json",
+      "bytes": 69,
+      "sha256": "419899f3336627f062068d872599c61422f73855b22e35f396af20f4d0955254",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-34",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\.obsidian\\types.json",
+      "bytes": 45,
+      "sha256": "0315d0c2995bcad762b31f3814f4cc193e7ca4cbec590b4c575ac189b03b0cc7",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-35",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\.obsidian\\vault-dotnet-workspace.json",
+      "bytes": 26152,
+      "sha256": "32a3aca08c5f1a92881e3f16d44e30d74f3e366e90b18bb415d4de3b8bbcc166",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-36",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Catalog.base",
+      "bytes": 177,
+      "sha256": "a4deef4323d278892be01366de9d09dc970e4240ef435d30a39e67daa6e43e2e",
+      "role": "historical",
+      "kind": "base",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-37",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Dashboards\\AliasLeading.base",
+      "bytes": 259,
+      "sha256": "6d8f1d155f34ca2f08a037502aa0aa60a38e91c1f3d7d75505e73e3a5c3ec84f",
+      "role": "historical",
+      "kind": "base",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-38",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Dashboards\\AliasLinked.md",
+      "bytes": 108,
+      "sha256": "0930c0f8a7d13eedcb6aeced75238716d37b67757493b13334686e7caf91daf1",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-39",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Dashboards\\AliasRoot.base",
+      "bytes": 237,
+      "sha256": "40b0fa1d80b2d27e7741615b1759b4294ecedb745232cd312672463dfde43083",
+      "role": "historical",
+      "kind": "base",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-40",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Dashboards\\AliasSpaces.base",
+      "bytes": 302,
+      "sha256": "8aade397d74b8d4e5ecd37a76c89311997ced0c0b49e276146a51cbc9d3941d0",
+      "role": "historical",
+      "kind": "base",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-41",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Dashboards\\AliasTrailing.base",
+      "bytes": 187,
+      "sha256": "0c0a3e6398084692d35bc0e18e08e6b6a1fea9b2d3fa691cfbe979fa48261b8a",
+      "role": "historical",
+      "kind": "base",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-42",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Dashboards\\Fallback.base",
+      "bytes": 133,
+      "sha256": "3a7be055cbfb9dff3abed33edc858a817556748c1e33420b0082519f3fc86e3a",
+      "role": "historical",
+      "kind": "base",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-43",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Dashboards\\InferredRoot.base",
+      "bytes": 207,
+      "sha256": "97168ff1a38a15217214485838078e9a12992340c05fd25fc4f34f3567fb0ba8",
+      "role": "historical",
+      "kind": "base",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-44",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Dashboards\\Inline.md",
+      "bytes": 245,
+      "sha256": "efac0b35739a0748df6a7d534ebb6a50980a18cb8518741e0621dcb1080c065e",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-45",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Dashboards\\Linked.md",
+      "bytes": 83,
+      "sha256": "d0f9aa2e8e76a64f44af3b6b680d0ca570ae5727ff60c564ef2d8729ec51459f",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-46",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Dashboards\\RootInline.md",
+      "bytes": 248,
+      "sha256": "538ca5acea7a4945cdc778027de571ffc83146d4c217c18bdff3584f8fd5db4a",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-47",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Dashboards\\RootLinked.md",
+      "bytes": 86,
+      "sha256": "0f4722bd7deaf70199ed3b63afef49654c8c262af5cc271b0aaffe65815167bc",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-48",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Nested.md",
+      "bytes": 58,
+      "sha256": "ae902d2f7ef27b1b2e6f07db4a0250aba4ad5aeae736c948d89a982d8183d195",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-49",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\NestedTemplate.base",
+      "bytes": 188,
+      "sha256": "f54c59bb3aa901a2345e455cc00ece40317b4d8255794beda12196d418ab47a7",
+      "role": "historical",
+      "kind": "base",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-50",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Peer.md",
+      "bytes": 59,
+      "sha256": "3c0ea9ab043f5115d53cb9bf7fc062e699bc1a22c80a25d8616392b9128015b7",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-51",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Root fixed conflict Ω.md",
+      "bytes": 30,
+      "sha256": "742e6b73264867f6094c393229c515ddb701f27173ec1fb172171fa3bcfda934",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-52",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\RootCatalog.base",
+      "bytes": 174,
+      "sha256": "ab5c0d483bab6aa0b2c0d928370c93b18d19f9f733821b962d8cf64e5ecbf3e8",
+      "role": "historical",
+      "kind": "base",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-53",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\rootInline exact Ω.md",
+      "bytes": 41,
+      "sha256": "0e72e1b3d0a60c34015027a3622a68cb8f39466b7a78a4ee343c364f36e25831",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-54",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\rootLinked exact Ω.md",
+      "bytes": 41,
+      "sha256": "9f3f81beaff8d59d1c6a76f0e328aa6631763a3d932db2a810fd872944601add",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-55",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\RootSeed.md",
+      "bytes": 125,
+      "sha256": "36fb9208cd32cf996d74fc4e441017e68b857256a313ba7f6c89e43b5f5eae7d",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-56",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\RootTemplate.base",
+      "bytes": 182,
+      "sha256": "7ecdffeb354909ea7aefb47dfa7aa9f03f504d76d272a43b4d786f1a7de54579",
+      "role": "historical",
+      "kind": "base",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-57",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Rows Projects Notes\\Existing.md",
+      "bytes": 28,
+      "sha256": "ccaf2ab45d53253be201930d4a9b31618cded4cbc54f13715954d22fb55b459f",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-58",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Rows Projects Notes\\Untitled.md",
+      "bytes": 117,
+      "sha256": "7957fbb5887ee193822fa9026d078c6e058a17f49dd4f22db31b6114857151e3",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-59",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Rows\\Duplicate owner Ω.md",
+      "bytes": 36,
+      "sha256": "91ca2ac12ddc808a5b6fabef6e630dc37b2027e3454a419a758607954db9aee3",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-60",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Rows\\Fixed conflict Ω.md",
+      "bytes": 25,
+      "sha256": "72015f8c077f8790c5e3e0d1b6ca7b039e3d4940aac97b191b9f9f456f034d7c",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-61",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Rows\\inline draft Ω.md",
+      "bytes": 36,
+      "sha256": "91ca2ac12ddc808a5b6fabef6e630dc37b2027e3454a419a758607954db9aee3",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-62",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Rows\\linked draft Ω.md",
+      "bytes": 36,
+      "sha256": "0371a661f4bdd21db6d8040e3d571eac68268bf86ac7dfb9254cb1332e6e665b",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-63",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Rows\\Nested renderer Ω.md",
+      "bytes": 36,
+      "sha256": "0371a661f4bdd21db6d8040e3d571eac68268bf86ac7dfb9254cb1332e6e665b",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-64",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Rows\\Retained ACK Ω.md",
+      "bytes": 36,
+      "sha256": "91ca2ac12ddc808a5b6fabef6e630dc37b2027e3454a419a758607954db9aee3",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-65",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Rows\\Untitled 1.md",
+      "bytes": 25,
+      "sha256": "d68083561667ab5e51c968089e266d1ada489d2804dc640cdd871991c4e3b317",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-66",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Rows\\Untitled 2.md",
+      "bytes": 34,
+      "sha256": "113f694978cdd20b2941693770fda4f3bd5bc9b5487a11b5a55632abb1d7c178",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-67",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Rows\\Untitled 3.md",
+      "bytes": 96,
+      "sha256": "483e3576d006b180480a1e1efdb42c94265a139e3985ef6e39c565fa2492a288",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-68",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Rows\\Untitled 4.md",
+      "bytes": 109,
+      "sha256": "5b3601030062dea7a2e886f86e2a7f20e402e64e2a64c1767c986f806b422955",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-69",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Rows\\untitled.md",
+      "bytes": 25,
+      "sha256": "d68083561667ab5e51c968089e266d1ada489d2804dc640cdd871991c4e3b317",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-70",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Standalone.base",
+      "bytes": 180,
+      "sha256": "5d75ac0a88b1f535ca778b1391d23a022441e17b6612f7985a4227fe08282ffd",
+      "role": "historical",
+      "kind": "base",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-71",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Templates\\Seed.md",
+      "bytes": 69,
+      "sha256": "7a2c1539cf71a4c65fd30280a60c2e266eb249b55276702bb91b874ac919faa4",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-72",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Templates\\Untitled 1.md",
+      "bytes": 40,
+      "sha256": "e9f5daa69f24810eb901a8a4f21909737488d8a2488ef8869f8b4a7151e153f4",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-73",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Templates\\untitled.md",
+      "bytes": 22,
+      "sha256": "81040fe039660e5880955b1acd07358e92cc9fa23357dae3a8ea1d296e6decd9",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-74",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Untitled 1.md",
+      "bytes": 22,
+      "sha256": "f246968fb641b0cc4fe972b8bf5f99273d26c259199dc3a3fac968ffb4af6718",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-75",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Untitled 2.md",
+      "bytes": 96,
+      "sha256": "483e3576d006b180480a1e1efdb42c94265a139e3985ef6e39c565fa2492a288",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-76",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Untitled 3.md",
+      "bytes": 84,
+      "sha256": "73442cdec93b4ffa9442b60101c14228210ae731db6cc416d1cbf9f16dbfb38b",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-77",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\Untitled 4.md",
+      "bytes": 97,
+      "sha256": "17a3f12e7f52d93c5dfb17d01f0ce6317b8713afc3296a566903e36bb0b372a7",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-78",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\fixture\\untitled.md",
+      "bytes": 18,
+      "sha256": "db0915d90b9edeb3d121b000cce4b43d8ddc85688b616ca8474e25102682be2f",
+      "role": "historical",
+      "kind": "md",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-inferred-root-created-row",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\inferred-root-created-row.png",
+      "bytes": 72405,
+      "sha256": "0208b85f31b3fb3b5f04e24237168d0da702246018b009a857aa3111c0a75ae2",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Acknowledged inferred-root note returns as the sole actual root-query row.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/8/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-inline-draft-exact-review",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\inline-draft-exact-review.png",
+      "bytes": 91632,
+      "sha256": "e57d92467b9f640d591131e5661d30d7cc45321e5f3993dd2dc0e0e5b4594ee8",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Inline exact Rows/inline draft Ω.md review with inline-draft status.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/4/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-inline-narrow-review",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\inline-narrow-review.png",
+      "bytes": 65161,
+      "sha256": "b3e3cdfe308f5549932fd6b11a4766bc3999bad1aaa5c754bbead48308e82766",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Narrow760px inline review keeps full destination, current status and Create/Edit/Cancel readable after normal Notice expiry.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/19/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-inline-new-current-draft",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\inline-new-current-draft.png",
+      "bytes": 81305,
+      "sha256": "96d6157335d9cb9bfd5afc6445583ca43e041a38729308ec0fe3bf4f20aacd87",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Inline current dirty context with enabled shared New action.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/3/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-inline-readonly-new-disabled",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\inline-readonly-new-disabled.png",
+      "bytes": 95975,
+      "sha256": "e97bbb8e2205887bdc19ab92754c63f836eb92fe3aca3dd082ea9053e682f598",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Controlled app read-only state disables the existing inline New action.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/18/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-linked-draft-exact-review",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\linked-draft-exact-review.png",
+      "bytes": 84428,
+      "sha256": "4162e0b5e9dfed6e5147c3df8fe85f079f13f81127cd458a411cccd24d30c071",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Linked exact Rows/linked draft Ω.md review with linked-draft status.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/2/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-linked-new-current-draft",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\linked-new-current-draft.png",
+      "bytes": 72764,
+      "sha256": "d879c5c0df262bc02791bb88c971ede32612288fb701d5242b3c950faeda8703",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Linked current dirty context with enabled shared New action.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/1/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-ordinary-current-folder-control",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\ordinary-current-folder-control.png",
+      "bytes": 110507,
+      "sha256": "e5eae38515c08ce94fa56ad99bce7908ab254e819730bf47c6ed112bbc440bc3",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Absent inferred root retains ordinary current-folder Dashboards/Untitled.md suggestion.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/11/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-87",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "bytes": 160064,
+      "sha256": "c55531abae873e48eba9315c47d5e1ef43fc20e4f3d282dcfdffe70e19663786",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-88",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\retained-ack-observations.json",
+      "bytes": 212160,
+      "sha256": "61e755ab3c399630f90bff14d2ac6badb000c7ec61c5a455813d603f67efb8dd",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-root-template-placement-review",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\root-template-placement-review.png",
+      "bytes": 102286,
+      "sha256": "b591976232e7a3e994036e0e63aa5bfc1eece07759837c4fe5ab16c2765f153f",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Saved root template review uses root Untitled 2.md and preserves large integer, signed zero and null.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/5/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-rootInline-explicit-root-review",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\rootInline-explicit-root-review.png",
+      "bytes": 109462,
+      "sha256": "c7b173d103555947614b211d9691a66db95b6d1cc37994820b2fcca9606975c0",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Dirty inline explicit-root review shows rootInline exact Ω.md and exact current status.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/10/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-rootLinked-explicit-root-review",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\rootLinked-explicit-root-review.png",
+      "bytes": 103307,
+      "sha256": "a28def4a2837b3da470b0a62b1afd150b5f8c4b8353992463a8f1117b270fdf5",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Dirty linked explicit-root review shows rootLinked exact Ω.md and exact current status.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/9/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-92",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\session\\host-live.log",
+      "bytes": 3810,
+      "sha256": "6216bb0313b5c53704788752f0d5151dc498d6af30ab111acd2685b9251a5c0e",
+      "role": "historical",
+      "kind": "log",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-93",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\session\\host.log",
+      "bytes": 3810,
+      "sha256": "6216bb0313b5c53704788752f0d5151dc498d6af30ab111acd2685b9251a5c0e",
+      "role": "historical",
+      "kind": "log",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-94",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\session\\native-performance-errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "historical",
+      "kind": "jsonl",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-95",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\session\\session.json",
+      "bytes": 2591,
+      "sha256": "5e5abe30891bf265f760d9747f4fb19624c9125aab5b6d91f4f1bc890ca4a434",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-native1-standalone-native-untitled-review",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\standalone-native-untitled-review.png",
+      "bytes": 83450,
+      "sha256": "9e5cbb346b502b7e2861b200a85ceebbebc56f53f8239ea413c30ce2469a9676",
+      "role": "historical",
+      "kind": "screenshot",
+      "reviewed": true,
+      "caption": "Observed D2 diagnostic, unedited synthetic local dark native: Standalone exact Rows/Untitled 2.md review with typed standalone status.",
+      "review": "Actually viewed this capture. Principal overview/destination/exact text/actions/result are readable with no principal clipping. Existing success Notices remain in wide images; lower messages clipped at the Notice shelf own scroll boundary are retained and are not principal content. The narrow view follows normal Notice expiry. This observed diagnostic image is excluded from final acceptance counts.",
+      "capturePointer": "/captures/0/path",
+      "report": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-observed-1\\report.json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-97",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-image-review-observed-native1.json",
+      "bytes": 28776,
+      "sha256": "d439701b87f4014d17fd12ded4ada57dd3d24e12a006d9a15ed205d214b93bbd",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-98",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-native4-readonly-diagnosis.json",
+      "bytes": 66376,
+      "sha256": "5dff8571e77fbc141018f8198674563906940e0323ac0582c00a6fbeb8eea0b7",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-99",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-observed1-native-verification.json",
+      "bytes": 8688,
+      "sha256": "10d8c63ab5b79522f9720c63c118401594c06b80800ce377bdbb51a08e6546a2",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-100",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-observed1-owned-exit.json",
+      "bytes": 676,
+      "sha256": "9c633ba7bd1d958ff4ea04964d3b319a3efd27749bb93ae740bfc233f497c0b7",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-101",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-observed1-owned-observations.json",
+      "bytes": 573,
+      "sha256": "adc043b8aee68559af7980d26785cd6203abf10bf30cee57f1559c5060c903ef",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-102",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\diagnose-bases-native4-readonly.mjs",
+      "bytes": 12679,
+      "sha256": "f877cdcaeae05e532c77dead66b62186aac6ca65e617160dd7f0b6a6b504809b",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-103",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observe-retained-ack-v1.mjs",
+      "bytes": 14884,
+      "sha256": "48875698084d10bf8c12a613655f3bee5256c9bd6b918ec45bf2117f3e3b31fa",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-104",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observed-driver-v6\\authorized-invocation.json",
+      "bytes": 1655,
+      "sha256": "5d71f918425e8db942721a60d8fc7c7ec3c786e3c00b4ccd7862409cfafe11aa",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-105",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observed-driver-v6\\before.mjs",
+      "bytes": 50338,
+      "sha256": "ccf4824884d933cb15c16f481dbff49e7dd0be1678290664f65f19c3367d8bf2",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-106",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observed-driver-v6\\exact-diff.json",
+      "bytes": 1392,
+      "sha256": "b2bdb08b19e7fabd4d5175bb029e047ff3e84f0d14f43de61d15814e8b38e87e",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-107",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observed-driver-v6\\launcher-before.mjs",
+      "bytes": 4788,
+      "sha256": "9d339b29849922a7e6934e1d0562a5764a83723ba97145a9e1d9f3d648a3bd12",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-108",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observed-driver-v6\\launcher-proof.json",
+      "bytes": 1404,
+      "sha256": "197f56ca4fec6a5651066a64e137fc5fa95487fe7dde816c5cf459eed90a9743",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-109",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observed-driver-v6\\proof-and-delta.json",
+      "bytes": 3901,
+      "sha256": "ef74c0387a26fcc136397ebedfe54831dc1fe9ed2a9057255a8e52204a10923b",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-110",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observed-driver-v6\\readiness.json",
+      "bytes": 9337,
+      "sha256": "f38b0e2dcde56a61b0617a3017ddf6496bc5a2e3b399bcaaec3a99d972934e48",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-111",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observed-driver-v6\\verifier-before.mjs",
+      "bytes": 11943,
+      "sha256": "ddb2552d52aa94a70219fccdd5c0b2046bf0aae48a1fef196d33b0da207dbbba",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-112",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observed-driver-v6\\verifier-delta.json",
+      "bytes": 4702,
+      "sha256": "543e2b55f325b67e03b8ec9c1030695173d12a668a9b3d75961c67612bda1c1c",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-113",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\prepare-observed-driver-v6.mjs",
+      "bytes": 6122,
+      "sha256": "fff7121181d49793e3e9acea272d922e9a68694bce4a5945b79aa205e944666a",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-114",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\prepare-observed-native-verifier.mjs",
+      "bytes": 5294,
+      "sha256": "cd7c75501a2b5dc0ffc029fdc58820526465338bda45f2fbf133726c4b091951",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-115",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\run-observed-bases-driver-v6.mjs",
+      "bytes": 5046,
+      "sha256": "8f93050aee9bbb549712773693772137a6667db74c7fa972ca3b2db5fa298c7e",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-116",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v6-observations.mjs",
+      "bytes": 50812,
+      "sha256": "ff790152f6a78e07fd699c5aa144aa2f311024cc1f8e9001ca3ab31c5de25c11",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-117",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-observed-driver-v6-readiness.mjs",
+      "bytes": 5188,
+      "sha256": "2191f8d793564277414f00e4746e96bb1026ed47fa01d695ce98340179548b04",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-118",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\verify-bases-observed-native-v1.mjs",
+      "bytes": 14381,
+      "sha256": "b49dfde833e731ff01ccb0fce29c96c82f5b8bbb6dd4818b659b37642d65e498",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-119",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\hidden-session.mjs",
+      "bytes": 9428,
+      "sha256": "d45d784da9a0a062a560727649dd591aaf1c6d43af032d7fc9ec2f616eea7959",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-120",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\desktop\\error-log.cjs",
+      "bytes": 3215,
+      "sha256": "bbe7c802cb95ada3309da7e9a6e355a8afc72b57455c906a0c0143ee995e9512",
+      "role": "historical",
+      "kind": "cjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-121",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\node_modules\\electron\\package.json",
+      "bytes": 586,
+      "sha256": "ca2219f6b1c5749e1b98ad8b806fdb3397ddeccf0485fa8897d61103cf203254",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-122",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\node_modules\\yaml\\package.json",
+      "bytes": 3254,
+      "sha256": "1a541263c65ace454cc9ddaa9157c335855a4ce1617b0c562b67373049e395d7",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-123",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\package-lock.json",
+      "bytes": 136191,
+      "sha256": "4b910f9f8bc35716df3b8ef1e8c24994a39bdd0cccd986572cdd05603fdb1bfe",
+      "role": "historical",
+      "kind": "json",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-124",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\bases-controls-scenarios.mjs",
+      "bytes": 41299,
+      "sha256": "04d02532b41474d279a171c7666bc603306fc86d7e4daa8305de491a2f168d1b",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-125",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\core-verification-inputs.mjs",
+      "bytes": 2838,
+      "sha256": "fd8a4e699e6e4d03aec9c2a509f61eb8ba79e4c1f7cddf793bf85caebdd32997",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-126",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\error-log-audit.mjs",
+      "bytes": 5704,
+      "sha256": "fdd46bda7d47fc27e7a19a5521d46b5137fbfe673d10266c514ea9ed91eaed8f",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-127",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\fixture-recents.mjs",
+      "bytes": 20614,
+      "sha256": "90b54b451a6e8fa6b9df757438d894b3b5e9173e86f02446970986193d34b159",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-128",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\performance\\browser-fixture.mjs",
+      "bytes": 3544,
+      "sha256": "81396e666f9bdfffc3652fe56ddd61f33c6c7922caa3a68aab5edb1a14b00e0d",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-129",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\performance\\cdp.mjs",
+      "bytes": 3825,
+      "sha256": "c4c9284e7426602ab01fb81219bddeac552317f6a7532e199f8d9448d89fd26f",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-130",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\serve-web.mjs",
+      "bytes": 4209,
+      "sha256": "1c487a85839db42d04eec94b7b54f3c82626199b0729ca7296beaf81fad93220",
+      "role": "historical",
+      "kind": "mjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-131",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\web-smoke-host.cjs",
+      "bytes": 6777,
+      "sha256": "58d1f2826abef69e6abeb770fef6015dcfbc5c441e7e28fd021b92e9e970e58f",
+      "role": "historical",
+      "kind": "cjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-132",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\web-smoke-popup-policy.cjs",
+      "bytes": 1623,
+      "sha256": "f645b2f9c31d39ce2bc3afb01e06a90e042f685457d7258c4751facede85386c",
+      "role": "historical",
+      "kind": "cjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-133",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\web-smoke-quit-trace.cjs",
+      "bytes": 2091,
+      "sha256": "8f9b06d2f1eb5ede3aecd070ed6e31dbfdfee9b2405e6df3a8cdfce3c44ac2bb",
+      "role": "historical",
+      "kind": "cjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    },
+    {
+      "id": "bases-observed-d2-artifact-134",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\web-smoke-quit.cjs",
+      "bytes": 5196,
+      "sha256": "c53c68e05f4d3f881e164f19087c2e38cfc231af4e02b83c8d28240c70f8b7b1",
+      "role": "historical",
+      "kind": "cjs",
+      "excludedFromFinalSessionAndImageCounts": true,
+      "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6"
+    }
+  ],
+  "scope": "One explicitly approved normal-host diagnostic on frozen D2 using reviewed reversible observer6. All28original native groups/15ACK/48raw files/30owner witnesses/first-free and query evidence verified; all20images inspected; recorder complete/error-free/unsaturated; normal unforced653ms10s-gate exit and exact actors absent. No OPFS or final acceptance is inferred. Native4 remains an unexplained retained timeout. Notice shelf expiry/recentering is only a source-supported candidate without the original click/Notice timeline; no causal claim or further actor."
+}

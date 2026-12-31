@@ -11,12 +11,14 @@ import { readViewport, type Viewport } from "./viewport";
 import type { WorkspaceLeaf } from "./workspace";
 import { ResponsiveViewPanel } from "./view-panel";
 import { Menu } from "./menu";
+import { createViewImageAction } from "./view-image-menu";
+import { createCanvasCommandAction } from "./canvas-command-action";
 import { CanvasPreview } from "./canvas-preview";
 import { CanvasFileChooser } from "./canvas-chooser";
 import { canvasConnectionPath, canvasDetailsVisible } from "./canvas-interaction-model";
 import { captureCanvasExport } from "./canvas-export";
 import { CanvasExportModal } from "./canvas-export-modal";
-import { convertedCanvasTextCard } from "./canvas-convert";
+import { canvasConversionTextLimit, convertedCanvasTextCard } from "./canvas-convert";
 import { CanvasConvertModal } from "./canvas-convert-modal";
 import { captureCanvasJump, canvasJumpViewport } from "./canvas-jump";
 import { CanvasJumpModal } from "./canvas-jump-modal";
@@ -57,8 +59,36 @@ export class Canvases {
       let commands: () => void;
       try {
         extension = this.app.workspace.registerExtensions("core:canvas", ["canvas"], "canvas");
+        const selectionCommand = (kind: "jump-to-group" | "convert-to-file", checking: boolean): boolean => {
+          const workspace = this.app.workspace, view = workspace.getActiveViewOfType(CanvasView);
+          if (!view || !view.leaf.isVisible()) { return false; }
+          const action = view.createSelectionCommandAction(kind);
+          if (!action.enabled) { return false; }
+          if (!checking) {
+            void core.run(() => {
+              if (this.app.workspace !== workspace || workspace.getActiveViewOfType(CanvasView) !== view || !view.leaf.isVisible()) { throw new Error("The active Canvas changed. Run its command again on the current pane."); }
+              action.run();
+            }).catch(reportError);
+          }
+          return true;
+        };
         commands = this.app.commands.install([
           { id: "canvas:new-file", name: "Create new canvas", callback: () => core.run(() => this.create()) },
+          { id: "canvas:jump-to-group", name: "Jump to group", icon: "lucide-move", checkCallback: checking => selectionCommand("jump-to-group", checking) },
+          { id: "canvas:convert-to-file", name: "Convert to file...", icon: "lucide-file-input", checkCallback: checking => selectionCommand("convert-to-file", checking) },
+          { id: "canvas:export-as-image", name: "Export as image", icon: "lucide-image", checkCallback: checking => {
+            const workspace = this.app.workspace, view = workspace.getActiveViewOfType(CanvasView);
+            if (!view || !view.leaf.isVisible()) { return false; }
+            const action = view.createImageExportAction();
+            if (!action.enabled) { return false; }
+            if (!checking) {
+              void core.run(() => {
+                if (this.app.workspace !== workspace || workspace.getActiveViewOfType(CanvasView) !== view || !view.leaf.isVisible()) { throw new Error("The active Canvas changed. Run Export as image again on its current pane."); }
+                action.run();
+              }).catch(reportError);
+            }
+            return true;
+          } },
           { id: "canvas:jump-to-card", name: "Jump to Canvas card", hotkeys: [{ modifiers: ["Mod"], key: "f" }], checkCallback: checking => {
             const view = this.app.workspace.getActiveViewOfType(CanvasView);
             if (!view || !view.canvas.canJump() || view.canvas.stage.ownerDocument.activeElement?.closest('input,textarea,select,iframe,[contenteditable]:not([contenteditable="false"])')) { return false; }
@@ -156,6 +186,9 @@ export class CanvasBoard {
   private revision = 0;
   private loadedPath: string | null = null;
   private loadedRoot: string | null = null;
+  private resizeObserver: ResizeObserver | null = null;
+  private resizeDocument: Document | null = null;
+  private resizeFrame: { win: Window; id: number } | null = null;
 
   constructor(readonly view: CanvasView, readonly plugin: Canvases) {
     const content = view.contentEl;
@@ -272,9 +305,8 @@ export class CanvasBoard {
       if (zoom) { this.zoom(Math.exp(-y * 0.001), this.screenPoint(event.clientX, event.clientY)); }
       else if (this.camera) { this.camera.x -= event.shiftKey && !x ? y : x; this.camera.y -= event.shiftKey && !x ? 0 : y; this.transform(); this.layoutChanged(); }
     }, { ...owned, passive: false });
-    const observer = new ResizeObserver(() => this.resize());
-    observer.observe(body);
-    view.register(() => { this.disposed = true; this.generation++; events.abort(); observer.disconnect(); this.clear(); });
+    this.observeResize();
+    view.register(() => { this.disposed = true; this.generation++; events.abort(); this.clearResize(); this.clear(); });
     view.registerEvent(view.app.metadataCache.on("changed", file => {
       if (file instanceof TFile) { this.refreshEmbeds(file.path); }
     }));
@@ -420,43 +452,57 @@ export class CanvasBoard {
       && root === app.vault.rootPath && !app.changingVault && (ownedMutation || !app.workspace.isChangingFiles) && app.core.isEnabled("canvas") && !app.core.busy
       && JSON.stringify([...this.selection].sort()) === selection); };
   }
-  exportImage(): void {
+  imageExportCurrent(): () => boolean {
+    const current = this.reviewAuthority();
+    return () => Boolean(this.document?.data.nodes.length) && current();
+  }
+  exportImage(format: "svg" | "png" = "svg", offeredCurrent: () => boolean = () => true): void {
+    if (!offeredCurrent()) { throw new Error("The offered Canvas image owner changed. Open its menu again."); }
     this.stage.focus({ preventScroll: true }); this.closeCreation(); this.closeReviews();
-    const current = this.reviewAuthority(); if (!current() || !this.document || !this.view.file) { throw new Error("Load a current Canvas before exporting an image."); }
+    const owned = this.reviewAuthority(), current = (): boolean => offeredCurrent() && owned(); if (!current() || !this.document || !this.view.file) { throw new Error("Load a current Canvas before exporting an image."); }
     const frame = captureCanvasExport(this.document.data, this.view.file.basename, this.selection);
     const saved = this.view.savedDocument;
-    const modal = new CanvasExportModal(this.view.app, frame, { current, ...(saved && this.view.app.vault.rootPath ? { source: Object.freeze({ root: this.view.app.vault.rootPath, path: this.view.file.path, version: saved.version, content: saved.content, hasBom: saved.hasBom === true }) } : {}), closed: () => { if (this.exportReview === modal) { this.exportReview = null; } } });
-    this.exportReview = modal; modal.open();
+    const modal = new CanvasExportModal(this.view.app, frame, { current, ...(saved && this.view.app.vault.rootPath ? { source: Object.freeze({ root: this.view.app.vault.rootPath, path: this.view.file.path, version: saved.version, content: saved.content, hasBom: saved.hasBom === true }) } : {}), closed: () => { if (this.exportReview === modal) { this.exportReview = null; } } }, format);
+    this.exportReview = modal; modal.open(this.view.containerEl.ownerDocument);
   }
   canJump(): boolean { return this.reviewAuthority()(); }
-  jump(): void {
+  commandCurrent(): (ownedMutation?: boolean) => boolean { return this.reviewAuthority(); }
+  canConvertTextCard(ownedMutation = false): boolean {
+    if (this.view.app.vault.readOnly || this.view.app.changingVault || (!ownedMutation && this.view.isReadOnlyForMutation) || this.selection.size !== 1) { return false; }
+    const node = this.document?.data.nodes.find(node => this.selection.has(node.id));
+    return Boolean(node?.type === "text" && typeof node.text === "string" && node.text.length <= canvasConversionTextLimit);
+  }
+  jump(groupsOnly = false, offeredCurrent: () => boolean = () => true): void {
+    if (!offeredCurrent()) { throw new Error("The offered Canvas changed before Jump could open."); }
     this.stage.focus({ preventScroll: true }); this.closeCreation(); this.closeReviews();
-    const current = this.reviewAuthority();
+    const owned = this.reviewAuthority(), current = (): boolean => offeredCurrent() && owned();
     if (!current() || !this.document) { throw new Error("Load a current Canvas before finding its cards."); }
-    const choices = captureCanvasJump(this.document.data.nodes);
+    const choices = captureCanvasJump(groupsOnly ? this.document.data.nodes.filter(node => node.type === "group") : this.document.data.nodes);
     const modal = new CanvasJumpModal(this.view.app, choices, {
       current,
       apply: id => {
-        this.jumpToCard(id, current);
+        this.jumpToCard(id, current, groupsOnly);
         const focused = this.reviewAuthority();
         return () => { if (focused()) { this.stage.focus({ preventScroll: true }); } };
       },
       closed: () => { if (this.jumpReview === modal) { this.jumpReview = null; } },
-    });
-    this.jumpReview = modal; modal.open();
+    }, groupsOnly);
+    this.jumpReview = modal; modal.open(this.view.containerEl.ownerDocument);
   }
-  private jumpToCard(id: string, current: () => boolean): void {
+  private jumpToCard(id: string, current: () => boolean, groupsOnly = false): void {
     if (!current()) { throw new Error("This Canvas changed. Close Jump and search its current cards again."); }
     const node = this.document?.data.nodes.find(node => node.id === id);
     if (!node) { throw new Error("The selected Canvas card no longer exists."); }
+    if (groupsOnly && node.type !== "group") { throw new Error("Choose a current Canvas group."); }
     const camera = canvasJumpViewport(node, this.stage.clientWidth, this.stage.clientHeight, this.camera);
     if (!current()) { throw new Error("This Canvas changed before navigation could finish."); }
     this.selection.clear(); this.selection.add(id); this.selectedEdge = null; this.camera = camera;
     this.transform(); this.renderSelection(); this.layoutChanged();
   }
-  convertTextCard(): void {
+  convertTextCard(offeredCurrent: (ownedMutation?: boolean) => boolean = () => true): void {
+    if (!offeredCurrent()) { throw new Error("The offered Canvas changed before conversion could open."); }
     this.requireWritable(); this.stage.focus({ preventScroll: true }); this.closeCreation(); this.closeReviews();
-    const current = this.reviewAuthority(), model = this.document, file = this.view.file;
+    const owned = this.reviewAuthority(), current = (ownedMutation = false): boolean => offeredCurrent(ownedMutation) && owned(ownedMutation), model = this.document, file = this.view.file;
     const node = this.selection.size === 1 ? model?.data.nodes.find(node => this.selection.has(node.id)) : null;
     if (!current() || !model || !file || !node || node.type !== "text") { throw new Error("Select one current text card to convert to Markdown."); }
     convertedCanvasTextCard(node, "Review.md");
@@ -471,7 +517,7 @@ export class CanvasBoard {
         }, undefined, committed);
       },
       closed: () => { if (this.conversionReview === modal) { this.conversionReview = null; } },
-    }); this.conversionReview = modal; modal.open();
+    }); this.conversionReview = modal; modal.open(this.view.containerEl.ownerDocument);
   }
 
   private addNode(type: string, position?: { x: number; y: number; width?: number; height?: number }, properties: { file?: string; subpath?: string; url?: string } = {}): void {
@@ -974,9 +1020,36 @@ export class CanvasBoard {
 
   resize(): void {
     if (this.disposed) { return; }
+    this.observeResize();
     this.panel.resize();
     if (!this.camera && this.stage.clientWidth && this.stage.clientHeight && this.document) { this.zoomToFit(false); }
     else { this.geometry(); }
+  }
+  private clearResize(): void {
+    this.resizeObserver?.disconnect();
+    this.resizeObserver = null; this.resizeDocument = null;
+    if (this.resizeFrame) { this.resizeFrame.win.cancelAnimationFrame(this.resizeFrame.id); this.resizeFrame = null; }
+  }
+  private observeResize(): void {
+    const body = this.stage.parentElement, doc = body?.ownerDocument;
+    if (!doc || this.resizeDocument === doc) { return; }
+    this.clearResize();
+    const win = doc.defaultView;
+    if (!win || win.closed || typeof win.ResizeObserver !== "function") { return; }
+    this.resizeDocument = doc;
+    const current = (): boolean => !this.disposed && this.resizeObserver === observer && this.stage.parentElement === body && body.isConnected && body.ownerDocument === doc && doc.defaultView === win && !win.closed;
+    const observer = new win.ResizeObserver(() => {
+      if (!current() || this.resizeFrame) { return; }
+      // The responsive inspector changes layout. Do that outside observer
+      // delivery and in the window currently owning this board.
+      const frame = { win, id: 0 }; this.resizeFrame = frame;
+      frame.id = win.requestAnimationFrame(() => {
+        if (this.resizeFrame !== frame) { return; }
+        this.resizeFrame = null;
+        if (current()) { this.resize(); }
+      });
+    });
+    this.resizeObserver = observer; observer.observe(body);
   }
   setViewport(camera: Viewport | null): void { this.camera = camera; this.transform(); this.resize(); }
   zoomToFit(save = true): void {
@@ -1209,6 +1282,23 @@ export class CanvasView extends TextFileView {
   readonly canvas: CanvasBoard;
   constructor(leaf: WorkspaceLeaf, readonly plugin: Canvases) { super(leaf); this.icon = "layout-dashboard"; this.slopsidianDraftProvider = "core:canvas"; this.canvas = new CanvasBoard(this, plugin); }
   getViewType(): string { return "canvas"; }
+  createSelectionCommandAction(kind: "jump-to-group" | "convert-to-file"): ReturnType<typeof createCanvasCommandAction> {
+    const board = this.canvas, unchanged = board.commandCurrent();
+    return createCanvasCommandAction(this, owned => (!owned || kind === "convert-to-file") && this.canvas === board && unchanged(owned) && (kind === "jump-to-group" || board.canConvertTextCard(owned)), current => {
+      if (kind === "jump-to-group") { board.jump(true, current); }
+      else { board.convertTextCard(current); }
+    });
+  }
+  createImageExportAction(): ReturnType<typeof createViewImageAction> {
+    const board = this.canvas, unchanged = board.imageExportCurrent();
+    const ready = (): boolean => this.app.core.getEnabledPluginById("canvas") === this.plugin && this.canvas === board && unchanged();
+    return createViewImageAction(this, ready, current => board.exportImage("png", () => current() && ready()));
+  }
+  override onPaneMenu(menu: Menu, source: string): void {
+    super.onPaneMenu(menu, source);
+    const action = this.createImageExportAction();
+    menu.addItem(item => { item.setSection("action").setTitle("Export as image").setIcon("lucide-image").setDisabled(!action.enabled).onClick(action.run); item.dom.dataset.canvasPaneExport = "image"; });
+  }
   override canAcceptExtension(extension: string): boolean { return extension.toLowerCase() === "canvas"; }
   getViewData(): string { return this.canvas.getText(); }
   setViewData(data: string, _clear: boolean): void { this.canvas.load(data); }

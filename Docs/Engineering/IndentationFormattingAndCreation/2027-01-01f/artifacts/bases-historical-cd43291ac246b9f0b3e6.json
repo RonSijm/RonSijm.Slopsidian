@@ -1,0 +1,30 @@
+{
+  "status": "red-then-green",
+  "before": {
+    "tests": 31,
+    "pass": 13,
+    "fail": 18
+  },
+  "after": {
+    "tests": 31,
+    "pass": 31,
+    "fail": 0
+  },
+  "test": {
+    "path": "tests/bases-inferred-root.test.mjs",
+    "sha256": "6a80cc9ad98e6b5c58e0a34c21580f9da4f12817ba95aafb589ea2c407a2c1d5"
+  },
+  "scope": "Exact identical final assertions/declared ports on immutable MainC2 production bytes vs private corrected two-path bytes; no Main writes or original UI host.",
+  "paths": [
+    {
+      "path": "client/bases-note-defaults.ts",
+      "before": "69e34b1541e348d3320d901042813123e3a7efcc6c78919cf96575716a48c022",
+      "after": "c58c1d0b4993bffa4a5bbd55c6d1938e348e7ba1c1608dd271c4de4bd4eb2c33"
+    },
+    {
+      "path": "client/bases-creation-settings.ts",
+      "before": "de33ad59907b58050fc338c35983e108704ae916fd06ce68b79d944444515eb0",
+      "after": "d17e468c8982939b5c821ce612865a67de6437f762b616c7e7b59c7f39f9418c"
+    }
+  ]
+}

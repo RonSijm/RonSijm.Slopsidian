@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {isDeepStrictEqual} from 'node:util';
+import {build} from 'esbuild';
+import {nativeContext,reference} from './native-context.mjs';
+import {beforeInputs} from './frozen-source.mjs';
+import {root} from './native-source.mjs';
+import {coreVerificationInputs} from '../../tools/core-verification-inputs.mjs';
+const frozen=process.argv.includes('--before')?await beforeInputs(root):null,outfile=join(import.meta.dirname,frozen?'metadata-before-feature.mjs':'metadata-feature.mjs');
+await build({stdin:{contents:'export * from "./client/bases-expression";export {BaseDocument,queryBase} from "./client/bases-model";export {inferBaseNoteDefaults} from "./client/bases-note-defaults";export {planBaseNote} from "./client/bases-note-creation";'+(frozen?'':'export {readBaseCollection} from "./client/bases-value-collections";'),resolveDir:root},outfile,bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'silent',plugins:frozen?[frozen.plugin]:[]});
+const api=await import(pathToFileURL(outfile).href),clock=Date.parse('2026-12-29T12:00:00Z');
+const file=(path,properties)=>({path,name:path.split('/').at(-1),basename:path.split('/').at(-1).slice(0,-3),extension:'md',properties,types:{},tags:[],links:[],stat:{ctime:1,mtime:2,size:3}});
+const read=(value,key)=>api.readBaseCollection?api.readBaseCollection(value,key):value[key];
+const plain=v=>api.isBaseDate(v)?{$date:v.milliseconds,time:api.baseDateIncludesTime(v)}:api.isBaseLink(v)?{$link:v.path,alias:api.baseLinkDisplay(v)}:Array.isArray(v)?Array.from({length:v.length},(_,i)=>plain(read(v,i))):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).map(k=>[k,plain(read(v,k))])):v??null;
+const cases=[],driverErrors=[];
+function add(name,expression,{before=[],properties,formulas={},context=properties,summary=false}={}){
+ const input=JSON.stringify(properties),native=nativeContext(properties,{formulas,context}),current=file('Rows/Current.md',properties),local=file('Rows/Context.md',context),evaluator=new api.BaseEvaluator(current,local,new Map(Object.entries(formulas).map(([k,v])=>[k,api.parseBaseExpression(v)])),new Map([[current.path,current],[local.path,local]]),{remaining:1000000},clock);let expected,actual,nativeError=null,actualError=null;
+ try{for(const text of before)native.run(text);const value=native.run(expression);expected=summary?native.summary('values.sort().toString()',[value]):native.plain(value)}catch(e){nativeError=String(e);if(e.name==='ReferenceError')driverErrors.push({name,error:String(e)});}
+ try{for(const text of before)evaluator.evaluate(api.parseBaseExpression(text));const value=evaluator.evaluate(api.parseBaseExpression(expression));actual=summary?plain(evaluator.evaluateSummary(api.parseBaseExpression('values.sort().toString()'),[value])):plain(value)}catch(e){actualError=String(e)}
+ assert.equal(JSON.stringify(properties),input,'Saved source must stay unchanged');
+ cases.push({name,expression,before,formulas,native:expected??null,slopsidian:actual??null,nativeError,slopsidianError:actualError,matched:Boolean(nativeError)&&Boolean(actualError)||!nativeError&&!actualError&&isDeepStrictEqual(expected,actual)});
+}
+const shared={label:'z'},properties={items:[shared,{label:'a'}],alias:[shared,{label:'a'}],data:{first:{label:'z'},second:{label:'a'}},nested:[[{label:'z'}],[{label:'a'}]],value:9};
+const preparations=[[],['items[0]'],['items[-1]'],['items.map(value)'],['items.filter(false)'],['items.reduce(acc,0)'],['items.unique()'],['items.join("|")'],['items.toString()'],['items == items'],['items == alias'],['items.contains(items[1])'],['items.slice(0)'],['items.reverse()'],['items.sort()'],['items.flat()']];
+const expressions=['items.sort()','items.map(value).sort()','items.slice(0).sort()','items.reverse().sort()','(items + []).sort()','[items].flat().sort()'];
+for(const before of preparations)for(const expression of expressions)add('read and derived state',expression,{properties,before});
+for(const before of [[],['data.first'],['data.map(value)'],['data.filter(false)'],['data.values()'],['data.toString()']])for(const expression of ['data.values().sort()','data.MAP(value).sort()','data.map(value).sort()','data.filter(true).values().sort()'])add('object values and cached reads',expression,{properties,before});
+for(const before of [[],['items[0]'],['items.map(value)'],['formula.snapshot']])for(const expression of ['formula.snapshot.sort()','formula.identity.sort()'])add('cached formula alias',expression,{properties,before:['formula.snapshot',...before],formulas:{snapshot:'items.slice(0)',identity:'items'}});
+for(const expression of ['nested.flat().sort()','nested.map(value).flat().sort()','nested.map(value.map(value)).flat().sort()','nested[0] + nested[1]','nested.flat().unique().sort()'])add('nested materialization',expression,{properties});
+for(const before of [[],['this.items[0]'],['this.items.map(value)'],['this.note.items[0]']])for(const expression of ['this.items.sort()','this.note.items.slice(0).sort()','items.sort()'])add('separate local note frame',expression,{properties,context:properties,before});
+for(const values of [[null,[null],[''],{label:'z'},{label:'a'}],[[{label:'z'}],[{label:'a'}],['z'],['a']],[{kind:'base-date',milliseconds:0},{kind:'base-date',milliseconds:1}],[{toString:'data',label:'z'},{toString:'data',label:'a'}]])for(const before of [[],['items.map(value)'],['items[0]']])for(const expression of ['items.sort()','items.map(value).sort()','items.slice(0).sort()'])add('raw coercion and ordinary maps',expression,{properties:{items:values},before});
+for(const expression of ['items','items.slice(0)','items.map(value)','data'])add('summary values retain row wrappers',expression,{properties,summary:true});
+for(const expression of ['items.sort()','items.slice(0).sort()','items.map(value).sort()'])add('native factory date/link state',expression,{properties:{items:['2026-12-29','[[Rows/Context]]','text']}});
+const collections=[[],[1,10,2,-1],['10','2','Z','a'],[true,false,null],[null,[null],[''],{label:'z'},{label:'a'}],[[{label:'z'}],[{label:'a'}],['z'],['a']],[{b:2,a:1},{b:1,a:2}],[{child:{label:'z'}},{child:{label:'a'}}],['2026-12-29','2026-01-01','2026-12-29T12:00:00Z'],['[[Rows/Context]]','[[Rows/Current|a]]','text'],[{when:'2026-12-29',target:'[[Rows/Context]]'},{when:'2026-01-01',target:'[[Rows/Current]]'}]];
+for(const items of collections)for(const before of [[],['items[0]'],['items[-1]'],['items.map(value)'],['items.join("|")']])for(const expression of ['items','items.sort()','items.slice(0).sort()','items.reverse().sort()','[items].flat().sort()','items.unique().sort()'])add('expanded native metadata value families',expression,{properties:{items},before});
+for(const before of [[],['data.when'],['data.map(value)'],['data.toString()']])for(const expression of ['data','data.values().sort()','data.filter(true)','data.filter(true).map(value.isType("Date"))'])add('typed nested map materialization',expression,{properties:{data:{when:'2026-12-29',target:'[[Rows/Context]]',text:'plain'}},before});
+const source=await coreVerificationInputs(root),result={status:cases.every(x=>x.matched)&&driverErrors.length===0?'passed':'failed',sourceFingerprint:frozen?.sourceFingerprint??source.sourceFingerprint,frozenBeforeArchive:!!frozen,kind:'Stateful original row/local/formula/summary frames and native lazy collections; labelled finite host adapters, not full original host/application acceptance. Prelude values are deliberately not serialized/materialized by the collector.',reference:reference(),total:cases.length,matched:cases.filter(x=>x.matched).length,driverErrors,cases};
+await writeFile(join(import.meta.dirname,process.argv[2]??'metadata-comparison.json'),JSON.stringify(result,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({status:result.status,total:result.total,matched:result.matched,driverErrors,failures:cases.filter(x=>!x.matched).slice(0,12)}));if(result.status!=='passed')process.exitCode=1;

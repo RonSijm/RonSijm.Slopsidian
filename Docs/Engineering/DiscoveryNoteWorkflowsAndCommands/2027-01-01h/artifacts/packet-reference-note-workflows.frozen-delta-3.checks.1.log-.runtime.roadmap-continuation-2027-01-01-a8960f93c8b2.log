@@ -1,0 +1,65 @@
+✖ template substitutions match retained case-insensitivity, custom-format spaces and literal title dollars (170.7748ms)
+✔ configured Templates formats retain leading/trailing spaces through commands and template defaults (4.8213ms)
+✖ oversized ASCII frontmatter refuses before YAML work or source/history publication (2.1596ms)
+✖ oversized UTF8 frontmatter refuses before YAML work or source/history publication (0.6491ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 349.5073
+
+✖ failing tests:
+
+test at tests\core-note-workflows.test.mjs:53:1
+✖ template substitutions match retained case-insensitivity, custom-format spaces and literal title dollars (170.7748ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '$& Ω| YYYY |00:15|2027-01-02|{{unknown}}|{{title:bad}}|$& Ω'
+  - '$& Ω| YYYY |00:15|2027-01-02|{{unknown}}|{{title:bad}}|{{TITLE:}}'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:55:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '$& Ω| YYYY |00:15|2027-01-02|{{unknown}}|{{title:bad}}|$& Ω',
+    expected: '$& Ω| YYYY |00:15|2027-01-02|{{unknown}}|{{title:bad}}|{{TITLE:}}',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:140:94
+✖ oversized ASCII frontmatter refuses before YAML work or source/history publication (2.1596ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:141:118)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /256 KiB/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:140:94
+✖ oversized UTF8 frontmatter refuses before YAML work or source/history publication (0.6491ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:141:118)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /256 KiB/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

@@ -1,8 +1,14 @@
 # Bookmarks
 
+**2026-12-28 — Tab-group menus, live stacking and group bookmarks:** source-owned dropdowns, sticky horizontal live stacks, pin/veto-aware Close all and captured Bookmark N tabs are implemented on supported main/popup/sidebar/read-only states. Saved main/popup stacks restore and reveal the selected pane after native restart or OPFS reload/Recent Reconnect. Five build/check steps, 5775 default +49 GitHub tests, 82 hidden UI checks, 18 reviewed originals and actual saved JSON support this bounded delivery. Broader parity remains tracked in Beads. [Behavior, captures and validation](../Engineering/CONTEXT-MENU-INVENTORY.md#tab-group-menus-stacking-and-captured-group-bookmarks-2026-12-28).
+
+**2026-12-28 — Search results menus and copy review:** actual default-sidebar/workspace/popup More menus now offer full-result editable Copy (24 formatting choices and remembered writable preferences) and captured-query Bookmark. Read-only copy remains usable and Bookmark is disabled. Five build/check steps, 5748 default +49 GitHub tests, 80 hidden UI checks, 20 reviewed originals and actual configuration/clipboard transcripts support this bounded delivery. Broader parity remains in Beads. [Behavior, captures and validation](../Engineering/CONTEXT-MENU-INVENTORY.md#search-results-menu-and-copy-review-2026-12-28).
+
+**2026-12-28 — Graph and Web bookmark controls:** captured Graph snapshots, native Web Bookmark/Edit and saved-URL header indicators now retain exact main/popup owners. Current-view commands edit existing file/URL items and review URL removal. Five build/check steps, 5732 default +49 GitHub tests, 90 hidden UI checks, 21 reviewed before/current originals and six actual saved JSON outputs support this bounded delivery; broader parity remains in Beads. [Behavior, captures and validation](../Engineering/CONTEXT-MENU-INVENTORY.md#graph-and-web-bookmark-controls-2026-12-28).
+
 [Feature-parity index](../FEATURE-PARITY.md)
 
-**Reviewed:** 2026-10-28. This is an independently implemented shared
+**Reviewed:** 2026-12-27. This is an independently implemented shared
 desktop/WASM subset, not the original private Bookmarks controller.
 
 ## Open and organize
@@ -17,6 +23,36 @@ bookmarks/groups, edit titles/targets, reorder, move and review removals.
 Missing or unsupported targets report an error rather than discarding data.
 Writes use the existing root/version guards; reloading is explicit when an
 external configuration change conflicts.
+
+## File and folder entry points
+
+With Bookmarks enabled, an actual saved file or non-root folder offers
+**Bookmark...** in its contextual file actions. A visible saved-file tab or
+pane includes that same contribution for its own file, including an inactive
+or pinned split. Opening the menu or dialog does not activate a different
+pane. A whole-file/folder bookmark changes the action to **Edit bookmark...**;
+heading and block bookmarks do not replace the whole-file action.
+
+The contextual dialog fixes the offered file/folder target and focuses its
+title. Choose an existing group when adding the item. Editing retains
+the item's creation time and unknown fields. If duplicate whole-file entries
+exist, the last matching entry is edited, following the retained reference's
+lookup behavior. The Bookmarks pane remains the place to remove an item.
+
+An eligible visible saved-file header shows a filled **Bookmarked** action
+when its whole-file bookmark exists; it opens the same Edit dialog. The
+unbookmarked action stays hidden, matching the retained default reference.
+Read-only vaults keep the applicable menu action and existing indicator
+disabled. The vault root has no contextual Add bookmark action.
+
+These controls capture their original file, pane, vault, provider and bookmark
+configuration. Closing or replacing the pane, replacing/renaming the file,
+reloading the configuration or changing permissions/provider invalidates a
+retained dialog. A queued save checks the captured owner again before writing;
+a refused write keeps its draft available for review. Hidden tabs do not
+publish visible-pane file hooks. Graph/browser-specific header contributions,
+full private target APIs, drag/drop and ambiguous rename/path identity remain
+separate work.
 
 The header offers **Collapse all bookmark groups** and **Expand all bookmark
 groups** alongside Add, Add group and Reload. Its actions wrap in a narrow
@@ -105,3 +141,5 @@ records both hosts, physical preservation, reviewed captures and focused REA
 static provenance. No original runtime or native visual-equivalence claim is
 made. Full private trees/controllers, drag/drop, exhaustive target/rename/
 shortcut/accessibility behavior and broader durability remain separate.
+
+[Contextual file/folder actions and header acceptance, 2026-12-27](../Engineering/CONTEXT-MENU-INVENTORY.md#contextual-bookmarks-2026-12-27) records the current background native/OPFS/cached-read-only checks and durable captures. The older evidence above retains its original scope.

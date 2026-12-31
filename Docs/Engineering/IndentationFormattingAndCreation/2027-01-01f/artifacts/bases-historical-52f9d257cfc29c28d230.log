@@ -1,0 +1,445 @@
+✖ base file.folder == "/" keeps root ahead of ordinary Normal (41.8387ms)
+✖ base file.folder == "/" keeps root ahead of ordinary Dashboards (6.2916ms)
+✖ base file.folder == "/" keeps root ahead of ordinary / (4.6477ms)
+✖ view file.folder == "/" keeps root ahead of ordinary Normal (11.0408ms)
+✖ view file.folder == "/" keeps root ahead of ordinary Dashboards (4.2498ms)
+✖ view file.folder == "/" keeps root ahead of ordinary / (2.2258ms)
+✖ base file.inFolder("/") keeps root ahead of ordinary Normal (4.0898ms)
+✖ base file.inFolder("/") keeps root ahead of ordinary Dashboards (4.2175ms)
+✖ base file.inFolder("/") keeps root ahead of ordinary / (5.6304ms)
+✖ view file.inFolder("/") keeps root ahead of ordinary Normal (3.2153ms)
+✖ view file.inFolder("/") keeps root ahead of ordinary Dashboards (2.4742ms)
+✖ view file.inFolder("/") keeps root ahead of ordinary / (3.3821ms)
+✔ file.folder == "" preserves the measured ordinary-placement fallback (3.7751ms)
+✔ file.inFolder("") preserves the measured ordinary-placement fallback (3.5416ms)
+✖ prospective file and saved this frames remain distinct for file.folder == "/" (8.6371ms)
+✖ prospective file and saved this frames remain distinct for file.inFolder("/") (4.5552ms)
+✖ a saved contextual root expression retains its input dependency (3.7168ms)
+✔ configured/template precedence over inferred root: {"folder":"Configured","expected":"Configured/Untitled.md"} (4.4352ms)
+✔ configured/template precedence over inferred root: {"folder":"/","template":"Templates/Seed.md","expected":"Untitled 2.md"} (3.8535ms)
+✔ configured/template precedence over inferred root: {"template":"Templates/Seed.md","expected":"Templates/Untitled.md"} (2.9983ms)
+✔ configured/template precedence over inferred root: {"template":"RootSeed.md","expected":"Untitled 2.md"} (2.5267ms)
+✖ configured/template precedence over inferred root: {"template":"Missing.md","missingTemplate":true,"expected":"Untitled 2.md"} (5.3364ms)
+✔ documented most-specific-folder extension stays explicit: file.inFolder("/") && file.inFolder("Rows") (2.2419ms)
+✔ documented most-specific-folder extension stays explicit: file.inFolder("Rows") && file.inFolder("/") (1.9155ms)
+✔ an exact inferred root conflicts with an incompatible descendant instead of choosing a branch (3.585ms)
+✖ standalone low-level prospective root file has no doubled slash (2.8854ms)
+✔ a reviewed root note writes exact manual typed bytes once, acknowledges, survives owner loss and refuses replay (9.9257ms)
+✖ a late root destination conflict refuses the fixed reviewed name without suffix retarget (3.3264ms)
+✔ root placement retains queued owner preflight (5.241ms)
+✔ root placement retains queued type preflight (4.5607ms)
+✔ root placement retains queued source preflight (4.1232ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 13
+ℹ fail 18
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 946.1008
+
+✖ failing tests:
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ base file.folder == "/" keeps root ahead of ordinary Normal (41.8387ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== '/'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:136)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '/',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ base file.folder == "/" keeps root ahead of ordinary Dashboards (6.2916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== '/'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:136)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '/',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ base file.folder == "/" keeps root ahead of ordinary / (4.6477ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== '/'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:136)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '/',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ view file.folder == "/" keeps root ahead of ordinary Normal (11.0408ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== '/'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:136)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '/',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ view file.folder == "/" keeps root ahead of ordinary Dashboards (4.2498ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== '/'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:136)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '/',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ view file.folder == "/" keeps root ahead of ordinary / (2.2258ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== '/'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:136)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '/',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ base file.inFolder("/") keeps root ahead of ordinary Normal (4.0898ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== '/'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:136)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '/',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ base file.inFolder("/") keeps root ahead of ordinary Dashboards (4.2175ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== '/'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:136)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '/',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ base file.inFolder("/") keeps root ahead of ordinary / (5.6304ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== '/'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:136)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '/',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ view file.inFolder("/") keeps root ahead of ordinary Normal (3.2153ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== '/'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:136)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '/',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ view file.inFolder("/") keeps root ahead of ordinary Dashboards (2.4742ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== '/'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:136)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '/',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ view file.inFolder("/") keeps root ahead of ordinary / (3.3821ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== '/'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:136)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '/',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:30:68
+✖ prospective file and saved this frames remain distinct for file.folder == "/" (8.6371ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Normal/Untitled.md'
+  - 'Untitled 2.md'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:32:60)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Normal/Untitled.md',
+    expected: 'Untitled 2.md',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:30:68
+✖ prospective file and saved this frames remain distinct for file.inFolder("/") (4.5552ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Normal/Untitled.md'
+  - 'Untitled 2.md'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:32:60)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Normal/Untitled.md',
+    expected: 'Untitled 2.md',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:35:1
+✖ a saved contextual root expression retains its input dependency (3.7168ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Normal/Untitled.md'
+  - 'Untitled 2.md'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:35:138)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Normal/Untitled.md',
+    expected: 'Untitled 2.md',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:36:327
+✖ configured/template precedence over inferred root: {"template":"Missing.md","missingTemplate":true,"expected":"Untitled 2.md"} (5.3364ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Normal/Untitled.md'
+  - 'Untitled 2.md'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:36:441)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Normal/Untitled.md',
+    expected: 'Untitled 2.md',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:39:1
+✖ standalone low-level prospective root file has no doubled slash (2.8854ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== '/'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:39:468)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '/',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:43:1
+✖ a late root destination conflict refuses the fixed reviewed name without suffix retarget (3.3264ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Normal/Untitled.md'
+  - 'Untitled 2.md'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:43:145)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Normal/Untitled.md',
+    expected: 'Untitled 2.md',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

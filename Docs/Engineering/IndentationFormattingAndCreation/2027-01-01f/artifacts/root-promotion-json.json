@@ -1,0 +1,62 @@
+{
+  "status": "reviewed-table-history-correction-promoted",
+  "beforeFingerprint": "f4325ad867d48527d74060a62d633751d2764a041ace914f173d7a30af7e379a",
+  "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9",
+  "sourceInputs": 1419,
+  "paths": [
+    "client/editor-formatting.ts",
+    "tests/editor-context-insertions.test.mjs",
+    "tests/fixtures/editor-context-formatting-native.json"
+  ],
+  "entries": [
+    {
+      "path": "client/editor-formatting.ts",
+      "before": {
+        "sha256": "0d99b0b795f1ef7307d37cb8548b6b7146a216c6f558b60d609d42210b0341a9",
+        "bytes": 15454
+      },
+      "after": {
+        "sha256": "589c17a15e7bf7ccc76a3b8d65421624f2001c830c71905fb24319d890905ab2",
+        "bytes": 17584
+      }
+    },
+    {
+      "path": "tests/editor-context-insertions.test.mjs",
+      "before": {
+        "sha256": "53baf61e9d7eb4df4e0a5cec2f849d94e5e5837a93bc160d04cca1c5eb0612e5",
+        "bytes": 15884
+      },
+      "after": {
+        "sha256": "c358bf039dcce4b37eaf593e4438e5bd0db4ade4e1de7d6bd2d65d1ed69c9ab8",
+        "bytes": 21389
+      }
+    },
+    {
+      "path": "tests/fixtures/editor-context-formatting-native.json",
+      "before": {
+        "sha256": "0a452866bb8eb4280065c141f0795601c531413ac5f85584b280dafa6e5c35b1",
+        "bytes": 112662
+      },
+      "after": {
+        "sha256": "78977e4b590c8f87d78d81d21605287e5f59dd48694416c0e8443e8b230b7fd1",
+        "bytes": 122894
+      }
+    }
+  ],
+  "packet": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\table-history-fix-f-2\\delta.json",
+    "bytes": 29501,
+    "sha256": "dcd408ebfc27d588ca7c032bebc4c7b4111ae542155ee241ba90ed00f2cdc24e"
+  },
+  "review": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-editor-settings-2026-12-30d\\.runtime\\editor-settings\\native-table-history-review-1\\table-batch-revision2-independent-controls-1.json",
+    "bytes": 7715,
+    "sha256": "bf41ba1499f8541028539bb7b5a1469700aa1b3bfcf34e3cc77e2a1ac868ada5"
+  },
+  "archive": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\table-history-fix-f-2\\delta.zip",
+    "sha256": "feef1a6aacc65dbf4e35fb5d6895a26e53bb1fe5844b4cc2e8c1c720806932ac",
+    "crcVerifiedMembers": 3
+  },
+  "scope": "Table-only native change/selection history sequencing published atomically via the supported transaction-array API. Initial caret, single Undo and native Redo/multiple-primary semantics checked; rewritten/rejected filtered plans cannot publish partially. Generic prepare/cell Clear and protected grammar remain unchanged. Current f432 feature runs retain their original epoch; final current-source gates/UI remain pending."
+}

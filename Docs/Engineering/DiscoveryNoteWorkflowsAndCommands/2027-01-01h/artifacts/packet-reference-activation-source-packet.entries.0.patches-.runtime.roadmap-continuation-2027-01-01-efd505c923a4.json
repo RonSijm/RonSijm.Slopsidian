@@ -1,0 +1,15 @@
+{
+  "path": "client/app.ts",
+  "exactForward": true,
+  "exactReverse": true,
+  "edits": [
+    {
+      "before": "  async openFile(path: string, mode: PaneType = false): Promise<void> {",
+      "after": "  async openFile(path: string, mode: PaneType = false, options?: { active?: boolean }): Promise<void> {"
+    },
+    {
+      "before": "    await this.workspace.getLeaf(mode).openFile(file);",
+      "after": "    await this.workspace.getLeaf(mode).openFile(file, options);"
+    }
+  ]
+}

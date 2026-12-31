@@ -1,0 +1,70 @@
+✔ template substitutions match retained case-insensitivity, custom-format spaces and literal title dollars (4689.0854ms)
+✔ current date inserts at the main backward-selection head, retains selected source and is one Undo (25.6773ms)
+✔ unique links transform every real CM selection, retaining inner selection orientation and main index (16.4728ms)
+✔ an empty unique link leaves the caret inside the closing brackets with an ordinary Undo (9.8958ms)
+✔ native unique collision advances minutes, keeps global prefix eligibility and refuses constant formats finitely (11.2309ms)
+✔ unique creation honors the configured global new-note parent and exact template title without overwrites (21.599ms)
+✔ unique held-template read refuses a changed root before any create/open (3.8941ms)
+✔ unique held-template read refuses a changed settings before any create/open (2.6129ms)
+✔ unique held-template read refuses a changed module before any create/open (2.9333ms)
+✔ unique readonly refusal happens before save, refresh or creation (2.1013ms)
+✔ readonly Random opens eligible cached Markdown including the active note, without write preparation (2.679ms)
+✔ Random refuses a root change during save and never opens an old-root result (1.2889ms)
+✔ readonly previous/next daily navigation uses cached dates, without save or refresh (3.7302ms)
+✔ daily navigation refuses changed root during save (1.2666ms)
+✔ daily navigation refuses changed settings during save (0.959ms)
+✔ daily navigation refuses changed active source during save (1.2834ms)
+✔ template insertion uses the captured real editor without forcing saves and preserves CRLF with one Undo (5.4117ms)
+✔ held template refuses changed active editor without replay or retarget (6.3457ms)
+✔ held template refuses changed selection without replay or retarget (5.7388ms)
+✔ held template refuses changed source without replay or retarget (1.9105ms)
+✔ held template refuses changed settings without replay or retarget (1.1292ms)
+✔ held template refuses changed module without replay or retarget (0.7551ms)
+✔ held template refuses changed root without replay or retarget (1.1693ms)
+✔ held template refuses changed realm without replay or retarget (3.4016ms)
+✔ template frontmatter outside cursor zero merges properties and inserts only the body in one reversible change (60.0838ms)
+✔ invalid template properties refuse before either source or history changes (4.7097ms)
+✖ cursor-zero template insertion retains the complete frontmatter and BOM rather than merging it (5.5622ms)
+✔ template maps/arrays/null follow retained native merge policy and one Undo/Redo restores exact sources (15.7325ms)
+✔ lossy incoming YAML number 9007199254740993 is refused without changing source/history (3.0205ms)
+✔ lossy incoming YAML number 0.123456789012345678901 is refused without changing source/history (3.0239ms)
+✔ lossy incoming YAML number 1e-1000 is refused without changing source/history (4.7192ms)
+✔ lossy incoming YAML number .inf is refused without changing source/history (2.5908ms)
+✔ valid decimal, exponent and safe hexadecimal template properties remain supported (7.0793ms)
+✔ template file replacement during its read cannot hand an old selection to a newer file (1.6399ms)
+✔ readonly template insertion refuses before a read/save and keeps exact state (1.9239ms)
+✔ a same-text template filter rewrite is refused before publishing a broader change (6.309ms)
+✔ a template preparation filter cannot install a replacement owner then dispatch into the old editor (1.6241ms)
+✔ unique creation retries only create conflicts and preserves the winning existing file (4.5829ms)
+✔ an acknowledged unique create survives module retirement without replay or opening another owner (1.5614ms)
+✔ Random eligibility excludes attachments but keeps the active Markdown note and refuses a disappeared sample (1.2974ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 39
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7509.1231
+
+✖ failing tests:
+
+test at tests\core-note-workflows.test.mjs:99:1
+✖ cursor-zero template insertion retains the complete frontmatter and BOM rather than merging it (5.5622ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '﻿---\nunknown: [1, 2]\n---\nHead Ω\ntail'
+  - '﻿---\r\nunknown: [1, 2]\r\n---\r\nHead Ω\r\ntail'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:100:162)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '﻿---\nunknown: [1, 2]\n---\nHead Ω\ntail',
+    expected: '﻿---\r\nunknown: [1, 2]\r\n---\r\nHead Ω\r\ntail',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

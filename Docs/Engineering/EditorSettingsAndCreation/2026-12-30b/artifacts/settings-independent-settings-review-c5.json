@@ -1,0 +1,415 @@
+{
+  "status": "verified",
+  "scope": "Independent read-only private packet5 correction review: exact unmodified snapshot/remap methods in memory plus actual current SettingTab/controller component suites with declared DOM/host/configuration ports. No native/browser UI host or whole-main acceptance claim.",
+  "manifest": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-settings-2026-12-30b/.runtime/settings-inventory/candidate-5/amendment.json",
+    "sha256": "0ff9176fb85c375c3974acf5d4a69818c1aa4d61cb75cd90a5f58333f9d6a148"
+  },
+  "sourceFingerprint": "b6ba7657f721eb020d47e35a62cde15fc817483bfdf0068a14c4993ccf3896e0",
+  "sourceInputs": 1383,
+  "bindings": [
+    {
+      "path": "client/settings-controller.ts",
+      "bytes": 35600,
+      "rawSha256": "2b13b4153962a73724cfdfb9098b55b6da35be7e0e5a8a9f885c3d2bc68be924"
+    },
+    {
+      "path": "client/settings.ts",
+      "bytes": 41474,
+      "rawSha256": "23e59d3a7ce37ef948483e6ff26cb6d19a9681419a2505841d5c42fa7e59a064"
+    },
+    {
+      "path": "tests/settings-controller.test.mjs",
+      "bytes": 75182,
+      "rawSha256": "7fb0df700b9cf011c982912108fce283bbd9a36ccfdbfc6fde26e706ce801b75"
+    },
+    {
+      "path": "tests/settings-routes.test.mjs",
+      "bytes": 44678,
+      "rawSha256": "8b296c255110f0b182c9d0ffb586b726c22e6a22f0f83d71b8fd639691cb1061"
+    }
+  ],
+  "priorFindings": [
+    {
+      "path": ".runtime/roadmap-continuation-2026-12-30b/independent-settings-review-c3.json"
+    },
+    {
+      "path": ".runtime/roadmap-continuation-2026-12-30b/independent-settings-review-c3-variants.json"
+    },
+    {
+      "path": ".runtime/roadmap-continuation-2026-12-30b/independent-settings-review-c4-sharing-growth.json"
+    }
+  ],
+  "proof": {
+    "exactMethodSources": [
+      {
+        "name": "isGroup",
+        "from": 2438,
+        "to": 2575,
+        "source": "function isGroup(item: SettingDefinitionItem): item is SettingDefinitionGroup {\n  return item.type === \"group\" || item.type === \"list\";\n}",
+        "sha256": "0182643fbd64a206c3d5faa2df0750739fbd85ee0ed2e567697f147c5297069e"
+      },
+      {
+        "name": "indexQueryRoutes",
+        "from": 3095,
+        "to": 3319,
+        "source": "function indexQueryRoutes(items: SettingDefinitionItem[]): QueryRouteIndex | null {\n  try { return collectQueryRoutes(items); }\n  catch { return null; } // Optional inactive plugin metadata must not break the visible page.\n}",
+        "sha256": "a38b9b537e4488049c497ae601e90f5d95385a168d0e5f63072cf68766521627"
+      },
+      {
+        "name": "collectQueryRoutes",
+        "from": 3321,
+        "to": 4904,
+        "source": "function collectQueryRoutes(items: SettingDefinitionItem[]): QueryRouteIndex | null {\n  const nodes = new Map<string, QueryRouteNode>(), occurrences = new Map<SettingDefinitionItem, number[][]>();\n  const stack = [{ items, index: 0, path: [] as number[], ancestors: new Set<SettingDefinitionItem>() }];\n  let visited = 0;\n  while (stack.length) {\n    const frame = stack[stack.length - 1];\n    if (frame.index >= frame.items.length) { stack.pop(); continue; }\n    // Exceptional plugin metadata must not turn a UI-state remap into an\n    // unbounded walk. No storage is read or written by this index.\n    if (++visited > 50_000 || stack.length > 128) { return null; }\n    const index = frame.index++, definition = frame.items[index];\n    if (!definition || typeof definition !== \"object\" || !(definition.type === \"page\" || isGroup(definition))) { continue; }\n    const path = [...frame.path, index], key = path.join(\"/\");\n    nodes.set(key, { definition, type: definition.type, label: definition.type === \"page\" ? definition.name : definition.heading ?? \"\",\n      cls: isGroup(definition) ? definition.cls ?? \"\" : \"\", searchableGroup: isGroup(definition) && Boolean(definition.search) });\n    const positions = occurrences.get(definition) ?? []; positions.push(path); occurrences.set(definition, positions);\n    if (Array.isArray(definition.items) && !frame.ancestors.has(definition)) {\n      const ancestors = new Set(frame.ancestors); ancestors.add(definition);\n      stack.push({ items: definition.items, index: 0, path, ancestors });\n    }\n  }\n  return { nodes, occurrences };\n}",
+        "sha256": "b9db64518f029e86728534acc0f9e0efbf0342886925871a2109669cbd2d77eb"
+      },
+      {
+        "name": "pathContains",
+        "from": 4906,
+        "to": 5086,
+        "source": "function pathContains(parent: readonly number[], path: readonly number[]): boolean {\n  return parent.length <= path.length && parent.every((part, index) => part === path[index]);\n}",
+        "sha256": "652e3fdd95077be2abb5d077f1acb3198200f2285eafd413beb0ea4a45f74c62"
+      },
+      {
+        "name": "queryContextMatches",
+        "from": 5088,
+        "to": 6106,
+        "source": "function queryContextMatches(previous: QueryRouteIndex, next: QueryRouteIndex, before: readonly number[], after: readonly number[], beforeStart = 0, afterStart = 0, owned = false): boolean {\n  if (before.length - beforeStart !== after.length - afterStart) { return false; }\n  for (let offset = 1; offset <= before.length - beforeStart; offset++) {\n    const oldNode = previous.nodes.get(before.slice(0, beforeStart + offset).join(\"/\")), newNode = next.nodes.get(after.slice(0, afterStart + offset).join(\"/\"));\n    if (!oldNode || !newNode) { return false; }\n    if (oldNode.definition === newNode.definition) { continue; }\n    // A known sibling cannot be treated as a fresh replacement just because\n    // its labels and its final shared descendant happen to match.\n    if (previous.occurrences.has(newNode.definition) || !owned && next.occurrences.has(oldNode.definition)\n      || oldNode.type !== newNode.type || oldNode.label !== newNode.label || oldNode.cls !== newNode.cls) { return false; }\n  }\n  return true;\n}",
+        "sha256": "d148404ebfee08f1a47126e826bcff3301a57bca9c838f7282eed28de53c4612"
+      },
+      {
+        "name": "freshQueryOwner",
+        "from": 6108,
+        "to": 6876,
+        "source": "function freshQueryOwner(previous: QueryRouteIndex, next: QueryRouteIndex, path: readonly number[]): number[] | null {\n  for (let depth = path.length - 1; depth > 0; depth--) {\n    const ancestor = previous.nodes.get(path.slice(0, depth).join(\"/\"));\n    if (!ancestor || previous.occurrences.get(ancestor.definition)?.length !== 1) { continue; }\n    const positions = next.occurrences.get(ancestor.definition) ?? [];\n    if (positions.length > 1) { continue; }\n    if (positions.length === 1) {\n      const candidate = [...positions[0], ...path.slice(depth)];\n      return queryContextMatches(previous, next, path, candidate, depth, positions[0].length, true) ? candidate : null;\n    }\n  }\n  return queryContextMatches(previous, next, path, path) ? [...path] : null;\n}",
+        "sha256": "6fdd1afb96d4154e53c669d820d683f13f316f51d15f97d23dd87d6a0d533d92"
+      },
+      {
+        "name": "retainedQueryRoute",
+        "from": 6878,
+        "to": 8557,
+        "source": "function retainedQueryRoute(previous: QueryRouteIndex, next: QueryRouteIndex, path: readonly number[], definition: SettingDefinitionItem): number[] | null | undefined {\n  const oldPositions = previous.occurrences.get(definition) ?? [], newPositions = next.occurrences.get(definition) ?? [];\n  for (let depth = path.length; depth > 0; depth--) {\n    const oldPrefix = path.slice(0, depth), ancestor = previous.nodes.get(oldPrefix.join(\"/\"));\n    if (!ancestor) { continue; }\n    const oldAncestors = previous.occurrences.get(ancestor.definition) ?? [], newAncestors = next.occurrences.get(ancestor.definition) ?? [];\n    if (oldAncestors.length !== 1) { continue; }\n    if (newAncestors.length !== 1) {\n      if (newAncestors.length) { continue; }\n      const replacement = freshQueryOwner(previous, next, oldPrefix);\n      if (!replacement) { return null; }\n      const candidate = [...replacement, ...path.slice(depth)];\n      return queryContextMatches(previous, next, path, candidate, depth, replacement.length, true) ? candidate : null;\n    }\n    const oldMatches = oldPositions.filter(position => pathContains(oldPrefix, position));\n    const newMatches = newPositions.filter(position => pathContains(newAncestors[0], position));\n    if (oldMatches.length === 1 && newMatches.length === 1) { return newMatches[0]; }\n    const candidate = [...newAncestors[0], ...path.slice(depth)];\n    return queryContextMatches(previous, next, path, candidate, depth, newAncestors[0].length, true) ? candidate : null;\n  }\n  if (next.nodes.has(path.join(\"/\"))) { return queryContextMatches(previous, next, path, path) ? [...path] : null; }\n  return newPositions.length ? null : undefined;\n}",
+        "sha256": "f5a7acc4ff55e4738b27fc3de11a603c9c90c025e728b832bb20699b3dd453db"
+      },
+      {
+        "name": "remapQueries",
+        "from": 12372,
+        "to": 14317,
+        "source": "  private remapQueries(next: QueryRouteIndex | null): void {\n    if (!this.queries.size) { return; }\n    const previous = this.queryRoutes;\n    if (!previous || !next) { this.queries.clear(); return; }\n    const proposals = new Map<string, { query: string; identity: boolean }[]>();\n    const propose = (key: string, query: string, identity: boolean): void => {\n      if (!next.nodes.get(key)?.searchableGroup) { return; }\n      const values = proposals.get(key) ?? []; values.push({ query, identity }); proposals.set(key, values);\n    };\n    for (const [key, query] of this.queries) {\n      const owner = previous.nodes.get(key);\n      if (!owner?.searchableGroup) { continue; }\n      const path = key.split(\"/\").map(Number), newPositions = next.occurrences.get(owner.definition) ?? [];\n      // A retained group or a unique retained ancestor identifies the owner\n      // even when sibling scopes swap. Shared occurrences require that exact\n      // ancestor context to contain only one matching group on each side.\n      const destination = retainedQueryRoute(previous, next, path, owner.definition);\n      if (destination === null) { continue; }\n      if (destination) { propose(destination.join(\"/\"), query, true); continue; }\n      if (newPositions.length) { continue; } // A retained owner elsewhere cannot lend its query to a replacement.\n      if (queryContextMatches(previous, next, path, path)) { propose(key, query, false); }\n    }\n    // Resolve every destination before publishing any key. A proven retained\n    // owner wins over a removed sibling's stale route; ambiguous collisions\n    // retire their local filter rather than overwrite or leak another query.\n    this.queries.clear();\n    for (const [key, values] of proposals) {\n      const owned = values.filter(value => value.identity), candidates = owned.length ? owned : values;\n      if (candidates.length === 1) { this.queries.set(key, candidates[0].query); }\n    }\n  }\n",
+        "sha256": "1df9972eae9a67959bcba7171e18c0fa6b8e7554d98cca03f74ec482f644ae2d"
+      }
+    ],
+    "transpiledCode": "function isGroup(item) {\n  return item.type === \"group\" || item.type === \"list\";\n}\nfunction indexQueryRoutes(items) {\n  try {\n    return collectQueryRoutes(items);\n  } catch {\n    return null;\n  }\n}\nfunction collectQueryRoutes(items) {\n  const nodes = /* @__PURE__ */ new Map(), occurrences = /* @__PURE__ */ new Map();\n  const stack = [{ items, index: 0, path: [], ancestors: /* @__PURE__ */ new Set() }];\n  let visited = 0;\n  while (stack.length) {\n    const frame = stack[stack.length - 1];\n    if (frame.index >= frame.items.length) {\n      stack.pop();\n      continue;\n    }\n    if (++visited > 5e4 || stack.length > 128) {\n      return null;\n    }\n    const index = frame.index++, definition = frame.items[index];\n    if (!definition || typeof definition !== \"object\" || !(definition.type === \"page\" || isGroup(definition))) {\n      continue;\n    }\n    const path = [...frame.path, index], key = path.join(\"/\");\n    nodes.set(key, {\n      definition,\n      type: definition.type,\n      label: definition.type === \"page\" ? definition.name : definition.heading ?? \"\",\n      cls: isGroup(definition) ? definition.cls ?? \"\" : \"\",\n      searchableGroup: isGroup(definition) && Boolean(definition.search)\n    });\n    const positions = occurrences.get(definition) ?? [];\n    positions.push(path);\n    occurrences.set(definition, positions);\n    if (Array.isArray(definition.items) && !frame.ancestors.has(definition)) {\n      const ancestors = new Set(frame.ancestors);\n      ancestors.add(definition);\n      stack.push({ items: definition.items, index: 0, path, ancestors });\n    }\n  }\n  return { nodes, occurrences };\n}\nfunction pathContains(parent, path) {\n  return parent.length <= path.length && parent.every((part, index) => part === path[index]);\n}\nfunction queryContextMatches(previous, next, before, after, beforeStart = 0, afterStart = 0, owned = false) {\n  if (before.length - beforeStart !== after.length - afterStart) {\n    return false;\n  }\n  for (let offset = 1; offset <= before.length - beforeStart; offset++) {\n    const oldNode = previous.nodes.get(before.slice(0, beforeStart + offset).join(\"/\")), newNode = next.nodes.get(after.slice(0, afterStart + offset).join(\"/\"));\n    if (!oldNode || !newNode) {\n      return false;\n    }\n    if (oldNode.definition === newNode.definition) {\n      continue;\n    }\n    if (previous.occurrences.has(newNode.definition) || !owned && next.occurrences.has(oldNode.definition) || oldNode.type !== newNode.type || oldNode.label !== newNode.label || oldNode.cls !== newNode.cls) {\n      return false;\n    }\n  }\n  return true;\n}\nfunction freshQueryOwner(previous, next, path) {\n  for (let depth = path.length - 1; depth > 0; depth--) {\n    const ancestor = previous.nodes.get(path.slice(0, depth).join(\"/\"));\n    if (!ancestor || previous.occurrences.get(ancestor.definition)?.length !== 1) {\n      continue;\n    }\n    const positions = next.occurrences.get(ancestor.definition) ?? [];\n    if (positions.length > 1) {\n      continue;\n    }\n    if (positions.length === 1) {\n      const candidate = [...positions[0], ...path.slice(depth)];\n      return queryContextMatches(previous, next, path, candidate, depth, positions[0].length, true) ? candidate : null;\n    }\n  }\n  return queryContextMatches(previous, next, path, path) ? [...path] : null;\n}\nfunction retainedQueryRoute(previous, next, path, definition) {\n  const oldPositions = previous.occurrences.get(definition) ?? [], newPositions = next.occurrences.get(definition) ?? [];\n  for (let depth = path.length; depth > 0; depth--) {\n    const oldPrefix = path.slice(0, depth), ancestor = previous.nodes.get(oldPrefix.join(\"/\"));\n    if (!ancestor) {\n      continue;\n    }\n    const oldAncestors = previous.occurrences.get(ancestor.definition) ?? [], newAncestors = next.occurrences.get(ancestor.definition) ?? [];\n    if (oldAncestors.length !== 1) {\n      continue;\n    }\n    if (newAncestors.length !== 1) {\n      if (newAncestors.length) {\n        continue;\n      }\n      const replacement = freshQueryOwner(previous, next, oldPrefix);\n      if (!replacement) {\n        return null;\n      }\n      const candidate2 = [...replacement, ...path.slice(depth)];\n      return queryContextMatches(previous, next, path, candidate2, depth, replacement.length, true) ? candidate2 : null;\n    }\n    const oldMatches = oldPositions.filter((position) => pathContains(oldPrefix, position));\n    const newMatches = newPositions.filter((position) => pathContains(newAncestors[0], position));\n    if (oldMatches.length === 1 && newMatches.length === 1) {\n      return newMatches[0];\n    }\n    const candidate = [...newAncestors[0], ...path.slice(depth)];\n    return queryContextMatches(previous, next, path, candidate, depth, newAncestors[0].length, true) ? candidate : null;\n  }\n  if (next.nodes.has(path.join(\"/\"))) {\n    return queryContextMatches(previous, next, path, path) ? [...path] : null;\n  }\n  return newPositions.length ? null : void 0;\n}\nclass Probe {\n  constructor(previous, queries) {\n    this.queryRoutes = previous;\n    this.queries = new Map(queries);\n  }\n  remapQueries(next) {\n    if (!this.queries.size) {\n      return;\n    }\n    const previous = this.queryRoutes;\n    if (!previous || !next) {\n      this.queries.clear();\n      return;\n    }\n    const proposals = /* @__PURE__ */ new Map();\n    const propose = (key, query, identity) => {\n      if (!next.nodes.get(key)?.searchableGroup) {\n        return;\n      }\n      const values = proposals.get(key) ?? [];\n      values.push({ query, identity });\n      proposals.set(key, values);\n    };\n    for (const [key, query] of this.queries) {\n      const owner = previous.nodes.get(key);\n      if (!owner?.searchableGroup) {\n        continue;\n      }\n      const path = key.split(\"/\").map(Number), newPositions = next.occurrences.get(owner.definition) ?? [];\n      const destination = retainedQueryRoute(previous, next, path, owner.definition);\n      if (destination === null) {\n        continue;\n      }\n      if (destination) {\n        propose(destination.join(\"/\"), query, true);\n        continue;\n      }\n      if (newPositions.length) {\n        continue;\n      }\n      if (queryContextMatches(previous, next, path, path)) {\n        propose(key, query, false);\n      }\n    }\n    this.queries.clear();\n    for (const [key, values] of proposals) {\n      const owned = values.filter((value) => value.identity), candidates = owned.length ? owned : values;\n      if (candidates.length === 1) {\n        this.queries.set(key, candidates[0].query);\n      }\n    }\n  }\n  go(next) {\n    this.remapQueries(next);\n    return [...this.queries];\n  }\n}\nexport {\n  Probe,\n  indexQueryRoutes,\n  retainedQueryRoute\n};\n",
+    "transpiledSha256": "1808fe3b3fe22751145a17fee3ebeb7fd8c176c6fdf44d4b779a8dcf12b62e99",
+    "results": [
+      {
+        "family": "remove-occurrence-swap",
+        "cached": "both",
+        "actual": [
+          [
+            "0/0",
+            "B query"
+          ]
+        ],
+        "expected": [
+          [
+            "0/0",
+            "B query"
+          ]
+        ],
+        "retiredA": null,
+        "matches": true
+      },
+      {
+        "family": "remove-occurrence-swap",
+        "cached": "removed-only",
+        "actual": [],
+        "expected": [],
+        "retiredA": null,
+        "matches": true
+      },
+      {
+        "family": "remove-occurrence-swap",
+        "cached": "retained-only",
+        "actual": [
+          [
+            "0/0",
+            "B query"
+          ]
+        ],
+        "expected": [
+          [
+            "0/0",
+            "B query"
+          ]
+        ],
+        "retiredA": null,
+        "matches": true
+      },
+      {
+        "family": "remove-closest-owner",
+        "cached": "both",
+        "actual": [
+          [
+            "0/0/0",
+            "B query"
+          ]
+        ],
+        "expected": [
+          [
+            "0/0/0",
+            "B query"
+          ]
+        ],
+        "retiredA": null,
+        "matches": true
+      },
+      {
+        "family": "remove-closest-owner",
+        "cached": "removed-only",
+        "actual": [],
+        "expected": [],
+        "retiredA": null,
+        "matches": true
+      },
+      {
+        "family": "remove-closest-owner",
+        "cached": "retained-only",
+        "actual": [
+          [
+            "0/0/0",
+            "B query"
+          ]
+        ],
+        "expected": [
+          [
+            "0/0/0",
+            "B query"
+          ]
+        ],
+        "retiredA": null,
+        "matches": true
+      },
+      {
+        "family": "equal-label-remove-closest-owner",
+        "cached": "both",
+        "actual": [
+          [
+            "0/0/0",
+            "B query"
+          ]
+        ],
+        "expected": [
+          [
+            "0/0/0",
+            "B query"
+          ]
+        ],
+        "retiredA": null,
+        "matches": true
+      },
+      {
+        "family": "equal-label-remove-closest-owner",
+        "cached": "removed-only",
+        "actual": [],
+        "expected": [],
+        "retiredA": null,
+        "matches": true
+      },
+      {
+        "family": "equal-label-remove-closest-owner",
+        "cached": "retained-only",
+        "actual": [
+          [
+            "0/0/0",
+            "B query"
+          ]
+        ],
+        "expected": [
+          [
+            "0/0/0",
+            "B query"
+          ]
+        ],
+        "retiredA": null,
+        "matches": true
+      },
+      {
+        "family": "shared-ordinals-retained-owner",
+        "actual": [
+          [
+            "1/0",
+            "first"
+          ],
+          [
+            "1/1",
+            "second"
+          ]
+        ],
+        "expected": [
+          [
+            "1/0",
+            "first"
+          ],
+          [
+            "1/1",
+            "second"
+          ]
+        ],
+        "matches": true
+      },
+      {
+        "family": "fresh-parent-shared-child",
+        "actual": [
+          [
+            "0/0",
+            "A"
+          ],
+          [
+            "1/0",
+            "B"
+          ]
+        ],
+        "expected": [
+          [
+            "0/0",
+            "A"
+          ],
+          [
+            "1/0",
+            "B"
+          ]
+        ],
+        "matches": true
+      },
+      {
+        "family": "full-fresh-same-route",
+        "actual": [
+          [
+            "0/0",
+            "A"
+          ],
+          [
+            "1/0",
+            "B"
+          ]
+        ],
+        "expected": [
+          [
+            "0/0",
+            "A"
+          ],
+          [
+            "1/0",
+            "B"
+          ]
+        ],
+        "matches": true
+      },
+      {
+        "family": "fresh-filter-retained-moved-parents",
+        "actual": [
+          [
+            "1/0",
+            "A"
+          ],
+          [
+            "0/0",
+            "B"
+          ]
+        ],
+        "expected": [
+          [
+            "1/0",
+            "A"
+          ],
+          [
+            "0/0",
+            "B"
+          ]
+        ],
+        "matches": true
+      },
+      {
+        "family": "add-shared-group-under-new-sibling",
+        "actual": [
+          [
+            "0/0",
+            "A query"
+          ]
+        ],
+        "expected": [
+          [
+            "0/0",
+            "A query"
+          ]
+        ],
+        "matches": true
+      },
+      {
+        "family": "add-shared-page-under-new-outer",
+        "actual": [
+          [
+            "0/0/0",
+            "A page query"
+          ]
+        ],
+        "expected": [
+          [
+            "0/0/0",
+            "A page query"
+          ]
+        ],
+        "matches": true
+      },
+      {
+        "family": "fresh-child-while-parent-becomes-shared",
+        "actual": [
+          [
+            "0/0/0",
+            "A page query"
+          ]
+        ],
+        "expected": [
+          [
+            "0/0/0",
+            "A page query"
+          ]
+        ],
+        "matches": true
+      }
+    ]
+  },
+  "correctionReview": [
+    "Retired closest old owner returns null and remains authoritative, preventing both originally reproduced leak/erasure families and equal-label variants.",
+    "A previously unique node gaining another occurrence now permits a stronger unique parent/outer context to prove its original owner.",
+    "Same rule preserves fresh descendants while their parent becomes shared.",
+    "Atomic query publication preserves retained sibling data; actual component cases cover shared selected-page retirement/Back origins and no rearming removed queries.",
+    "General recovery source and tests are byte-identical to reviewed packet3 and their60 component cases pass."
+  ],
+  "execution": {
+    "command": [
+      "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "--test",
+      "--test-reporter=tap",
+      "tests/settings-routes.test.mjs",
+      "tests/settings-controller.test.mjs"
+    ],
+    "cwd": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-settings-2026-12-30b",
+    "exitCode": 0,
+    "signal": null,
+    "summary": {
+      "tests": 107,
+      "pass": 107,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "stdout": "TAP version 13\n# Subtest: default Settings uses one auxiliary surface and reuses its page without moving Razor hosts\nok 1 - default Settings uses one auxiliary surface and reuses its page without moving Razor hosts\n  ---\n  duration_ms: 71.5803\n  type: 'test'\n  ...\n# Subtest: separate Settings opens synchronously but renders its page only after current styles are ready\nok 2 - separate Settings opens synchronously but renders its page only after current styles are ready\n  ---\n  duration_ms: 1.8055\n  type: 'test'\n  ...\n# Subtest: failed style readiness falls back once, retires the failed surface and preserves the usable dialog\nok 3 - failed style readiness falls back once, retires the failed surface and preserves the usable dialog\n  ---\n  duration_ms: 1.0939\n  type: 'test'\n  ...\n# Subtest: closing Settings during stylesheet loading does not wait on that resource or revive its page\nok 4 - closing Settings during stylesheet loading does not wait on that resource or revive its page\n  ---\n  duration_ms: 0.8849\n  type: 'test'\n  ...\n# Subtest: a late style resolve from a closed surface cannot replace a new Settings owner\nok 5 - a late style resolve from a closed surface cannot replace a new Settings owner\n  ---\n  duration_ms: 1.165\n  type: 'test'\n  ...\n# Subtest: a late style reject from a closed surface cannot replace a new Settings owner\nok 6 - a late style reject from a closed surface cannot replace a new Settings owner\n  ---\n  duration_ms: 1.6544\n  type: 'test'\n  ...\n# Subtest: a changed vault during readiness cannot render the old requested page\nok 7 - a changed vault during readiness cannot render the old requested page\n  ---\n  duration_ms: 0.8918\n  type: 'test'\n  ...\n# Subtest: ordinary navigation cannot render a style-dependent page before initial readiness\nok 8 - ordinary navigation cannot render a style-dependent page before initial readiness\n  ---\n  duration_ms: 1.5811\n  type: 'test'\n  ...\n# Subtest: search activation waits for initial styles and a close can retire both waiting requests\nok 9 - search activation waits for initial styles and a close can retire both waiting requests\n  ---\n  duration_ms: 2.2906\n  type: 'test'\n  ...\n# Subtest: reopening during initial styles rebuilds navigation for the cleared query and the new epoch\nok 10 - reopening during initial styles rebuilds navigation for the cleared query and the new epoch\n  ---\n  duration_ms: 2.4127\n  type: 'test'\n  ...\n# Subtest: reopened search and Escape retain their behavior after Chromium discards the previous document listeners\nok 11 - reopened search and Escape retain their behavior after Chromium discards the previous document listeners\n  ---\n  duration_ms: 1.6821\n  type: 'test'\n  ...\n# Subtest: the reused Close button remains single-action across repeated listener-discarding reopenings\nok 12 - the reused Close button remains single-action across repeated listener-discarding reopenings\n  ---\n  duration_ms: 1.9388\n  type: 'test'\n  ...\n# Subtest: an explicit false preference uses the existing dialog and host exclusively\nok 13 - an explicit false preference uses the existing dialog and host exclusively\n  ---\n  duration_ms: 0.8416\n  type: 'test'\n  ...\n# Subtest: a delayed dialog close event cannot close reopened Settings but an actual external close still drains\nok 14 - a delayed dialog close event cannot close reopened Settings but an actual external close still drains\n  ---\n  duration_ms: 1.1171\n  type: 'test'\n  ...\n# Subtest: a blocked popup falls back to the original dialog with an explicit usable status\nok 15 - a blocked popup falls back to the original dialog with an explicit usable status\n  ---\n  duration_ms: 0.8112\n  type: 'test'\n  ...\n# Subtest: search and activation retain the current draft/form and query without rerendering the page\nok 16 - search and activation retain the current draft/form and query without rerendering the page\n  ---\n  duration_ms: 1.8922\n  type: 'test'\n  ...\n# Subtest: Show more reveals remaining real matches without touching the selected form\nok 17 - Show more reveals remaining real matches without touching the selected form\n  ---\n  duration_ms: 1.3678\n  type: 'test'\n  ...\n# Subtest: an unmatched preference query never activates a hidden Options page\nok 18 - an unmatched preference query never activates a hidden Options page\n  ---\n  duration_ms: 0.9745\n  type: 'test'\n  ...\n# Subtest: page keyboard traversal uses only current visible buttons and does not activate while moving\nok 19 - page keyboard traversal uses only current visible buttons and does not activate while moving\n  ---\n  duration_ms: 1.328\n  type: 'test'\n  ...\n# Subtest: search keyboard traversal reaches real headers, preferences and Show more in their DOM order\nok 20 - search keyboard traversal reaches real headers, preferences and Show more in their DOM order\n  ---\n  duration_ms: 1.7088\n  type: 'test'\n  ...\n# Subtest: retained sidebar keys cannot target detached, hidden, composing, modified or closing controls\nok 21 - retained sidebar keys cannot target detached, hidden, composing, modified or closing controls\n  ---\n  duration_ms: 2.1298\n  type: 'test'\n  ...\n# Subtest: Escape from a focused result clears search before a second Escape closes Settings\nok 22 - Escape from a focused result clears search before a second Escape closes Settings\n  ---\n  duration_ms: 1.1886\n  type: 'test'\n  ...\n# Subtest: page search groups show their full text-only parent context\nok 23 - page search groups show their full text-only parent context\n  ---\n  duration_ms: 0.8569\n  type: 'test'\n  ...\n# Subtest: keyboard page activation retains the current form when its save drain refuses\nok 24 - keyboard page activation retains the current form when its save drain refuses\n  ---\n  duration_ms: 1.0359\n  type: 'test'\n  ...\n# Subtest: search text editing keeps Home, End and modified arrows under the input's ordinary behavior\nok 25 - search text editing keeps Home, End and modified arrows under the input's ordinary behavior\n  ---\n  duration_ms: 0.7839\n  type: 'test'\n  ...\n# Subtest: page transitions are serialized behind the current page save\nok 26 - page transitions are serialized behind the current page save\n  ---\n  duration_ms: 0.8024\n  type: 'test'\n  ...\n# Subtest: owned search results reject replaced plugin owners, changed vaults and reopened epochs\nok 27 - owned search results reject replaced plugin owners, changed vaults and reopened epochs\n  ---\n  duration_ms: 2.1078\n  type: 'test'\n  ...\n# Subtest: a queued page request cannot cross a vault change\nok 28 - a queued page request cannot cross a vault change\n  ---\n  duration_ms: 1.6217\n  type: 'test'\n  ...\n# Subtest: changed preference navigation is refused and reported while preserving the visible draft\nok 29 - changed preference navigation is refused and reported while preserving the visible draft\n  ---\n  duration_ms: 1.1663\n  type: 'test'\n  ...\n# Subtest: native close approval waits for the selected page flush, defers cleanup and ignores foreign requests\nok 30 - native close approval waits for the selected page flush, defers cleanup and ignores foreign requests\n  ---\n  duration_ms: 1.0091\n  type: 'test'\n  ...\n# Subtest: General preference writes drain before native close approval\nok 31 - General preference writes drain before native close approval\n  ---\n  duration_ms: 0.981\n  type: 'test'\n  ...\n# Subtest: a retired General switch cannot dispatch into its closed replacement\nok 32 - a retired General switch cannot dispatch into its closed replacement\n  ---\n  duration_ms: 0.6236\n  type: 'test'\n  ...\n# Subtest: a retired General switch cannot dispatch into its replacement row replacement\nok 33 - a retired General switch cannot dispatch into its replacement row replacement\n  ---\n  duration_ms: 0.7167\n  type: 'test'\n  ...\n# Subtest: a retired General switch cannot dispatch into its different root replacement\nok 34 - a retired General switch cannot dispatch into its different root replacement\n  ---\n  duration_ms: 0.6865\n  type: 'test'\n  ...\n# Subtest: a retired General switch cannot dispatch into its same-root adapter owner replacement\nok 35 - a retired General switch cannot dispatch into its same-root adapter owner replacement\n  ---\n  duration_ms: 0.6186\n  type: 'test'\n  ...\n# Subtest: a retired General switch cannot dispatch into its configuration owner replacement\nok 36 - a retired General switch cannot dispatch into its configuration owner replacement\n  ---\n  duration_ms: 1.4986\n  type: 'test'\n  ...\n# Subtest: a retired General switch cannot dispatch into its adopted document replacement\nok 37 - a retired General switch cannot dispatch into its adopted document replacement\n  ---\n  duration_ms: 0.6877\n  type: 'test'\n  ...\n# Subtest: ordinary page navigation drains an accepted General save before replacing the switch\nok 38 - ordinary page navigation drains an accepted General save before replacing the switch\n  ---\n  duration_ms: 0.9521\n  type: 'test'\n  ...\n# Subtest: a General intent rechecks its captured source inside a held configuration update\nok 39 - a General intent rechecks its captured source inside a held configuration update\n  ---\n  duration_ms: 0.7404\n  type: 'test'\n  ...\n# Subtest: late General success cannot change a foreign source's status or disabled state\nok 40 - late General success cannot change a foreign source's status or disabled state\n  ---\n  duration_ms: 0.8141\n  type: 'test'\n  ...\n# Subtest: late General error cannot change a foreign source's status or disabled state\nok 41 - late General error cannot change a foreign source's status or disabled state\n  ---\n  duration_ms: 0.5864\n  type: 'test'\n  ...\n# Subtest: an explicitly recovered modal General switch remains usable after its auxiliary closes during a failed save\nok 42 - an explicitly recovered modal General switch remains usable after its auxiliary closes during a failed save\n  ---\n  duration_ms: 0.8828\n  type: 'test'\n  ...\n# Subtest: legitimate document recovery cannot rearm a General switch whose source owner retired\nok 43 - legitimate document recovery cannot rearm a General switch whose source owner retired\n  ---\n  duration_ms: 1.7867\n  type: 'test'\n  ...\n# Subtest: a native close failure rejects its waiter, retains page ownership and drains new edits on retry\nok 44 - a native close failure rejects its waiter, retains page ownership and drains new edits on retry\n  ---\n  duration_ms: 1.3904\n  type: 'test'\n  ...\n# Subtest: failed auxiliary setup cleanup cannot close its fallback or a later replacement surface\nok 45 - failed auxiliary setup cleanup cannot close its fallback or a later replacement surface\n  ---\n  duration_ms: 1.4559\n  type: 'test'\n  ...\n# Subtest: browser close waits for confirmed closure and a beforeunload veto retains the form for retry\nok 46 - browser close waits for confirmed closure and a beforeunload veto retains the form for retry\n  ---\n  duration_ms: 2.9308\n  type: 'test'\n  ...\n# Subtest: App guard registration preserves ordinary Set order, duplicates, unregister and additions during leave\nok 47 - App guard registration preserves ordinary Set order, duplicates, unregister and additions during leave\n  ---\n  duration_ms: 0.3149\n  type: 'test'\n  ...\n# Subtest: actual App.prepareLeave keeps earlier destructive guards behind native Settings approval and veto\nok 48 - actual App.prepareLeave keeps earlier destructive guards behind native Settings approval and veto\n  ---\n  duration_ms: 1.0802\n  type: 'test'\n  ...\n# Subtest: a failed page read cleans partial setup, preserves its original error and permits same-page retry\nok 49 - a failed page read cleans partial setup, preserves its original error and permits same-page retry\n  ---\n  duration_ms: 0.8592\n  type: 'test'\n  ...\n# Subtest: a previous page close failure retains its owner and form before another page opens\nok 50 - a previous page close failure retains its owner and form before another page opens\n  ---\n  duration_ms: 0.6725\n  type: 'test'\n  ...\n# Subtest: native closure during an asynchronous page open cannot publish a retired page owner\nok 51 - native closure during an asynchronous page open cannot publish a retired page owner\n  ---\n  duration_ms: 0.7255\n  type: 'test'\n  ...\n# Subtest: a failed page-switch flush preserves the selected form before any destructive close\nok 52 - a failed page-switch flush preserves the selected form before any destructive close\n  ---\n  duration_ms: 0.6394\n  type: 'test'\n  ...\n# Subtest: General clones populated template.content and preserves original brand/compatibility nodes\nok 53 - General clones populated template.content and preserves original brand/compatibility nodes\n  ---\n  duration_ms: 0.9643\n  type: 'test'\n  ...\n# Subtest: General clones Razor direct template children when template.content is empty\nok 54 - General clones Razor direct template children when template.content is empty\n  ---\n  duration_ms: 0.6444\n  type: 'test'\n  ...\n# Subtest: General preference search focuses the shared switch without changing it or clearing the query\nok 55 - General preference search focuses the shared switch without changing it or clearing the query\n  ---\n  duration_ms: 1.0761\n  type: 'test'\n  ...\n# Subtest: ordinary General and plugin navigation preserves equivalent rebuilt page-button focus\nok 56 - ordinary General and plugin navigation preserves equivalent rebuilt page-button focus\n  ---\n  duration_ms: 1.3908\n  type: 'test'\n  ...\n# Subtest: navigation completion preserves focus the user moved during a held asynchronous open\nok 57 - navigation completion preserves focus the user moved during a held asynchronous open\n  ---\n  duration_ms: 0.9183\n  type: 'test'\n  ...\n# Subtest: removing the focused navigation page falls back to the stable search control\nok 58 - removing the focused navigation page falls back to the stable search control\n  ---\n  duration_ms: 0.8234\n  type: 'test'\n  ...\n# Subtest: a navigation callback still refuses a replacement owner registered under the same page ID\nok 59 - a navigation callback still refuses a replacement owner registered under the same page ID\n  ---\n  duration_ms: 0.8634\n  type: 'test'\n  ...\n# Subtest: search navigation retains rebuilt header focus and lets preference navigation focus its control\nok 60 - search navigation retains rebuilt header focus and lets preference navigation focus its control\n  ---\n  duration_ms: 1.1988\n  type: 'test'\n  ...\n# Subtest: numeric preference navigation selects the second same-label page and focuses/edits its actual control\nok 61 - numeric preference navigation selects the second same-label page and focuses/edits its actual control\n  ---\n  duration_ms: 47.9769\n  type: 'test'\n  ...\n# Subtest: numeric page navigation opens the second duplicate page rather than the first name match\nok 62 - numeric page navigation opens the second duplicate page rather than the first name match\n  ---\n  duration_ms: 1.1218\n  type: 'test'\n  ...\n# Subtest: refresh with fresh declarative objects retains the exact second numeric page route\nok 63 - refresh with fresh declarative objects retains the exact second numeric page route\n  ---\n  duration_ms: 1.1608\n  type: 'test'\n  ...\n# Subtest: refresh follows the retained page object when duplicate pages exchange numeric routes\nok 64 - refresh follows the retained page object when duplicate pages exchange numeric routes\n  ---\n  duration_ms: 0.8784\n  type: 'test'\n  ...\n# Subtest: removing the selected page closes it without falling back to an identically named sibling\nok 65 - removing the selected page closes it without falling back to an identically named sibling\n  ---\n  duration_ms: 0.7503\n  type: 'test'\n  ...\n# Subtest: a changed route (renamed page) closes the selected page instead of substituting a sibling\nok 66 - a changed route (renamed page) closes the selected page instead of substituting a sibling\n  ---\n  duration_ms: 1.1913\n  type: 'test'\n  ...\n# Subtest: a changed route (non-page at the old route) closes the selected page instead of substituting a sibling\nok 67 - a changed route (non-page at the old route) closes the selected page instead of substituting a sibling\n  ---\n  duration_ms: 0.5086\n  type: 'test'\n  ...\n# Subtest: hiding an ancestor invalidates the exact route even while the selected page object survives\nok 68 - hiding an ancestor invalidates the exact route even while the selected page object survives\n  ---\n  duration_ms: 0.6182\n  type: 'test'\n  ...\n# Subtest: duplicate parent and child labels retain their complete numeric route through fresh metadata and branch removal\nok 69 - duplicate parent and child labels retain their complete numeric route through fresh metadata and branch removal\n  ---\n  duration_ms: 0.7551\n  type: 'test'\n  ...\n# Subtest: manual page-row activation captures the selected duplicate route before a refresh\nok 70 - manual page-row activation captures the selected duplicate route before a refresh\n  ---\n  duration_ms: 0.83\n  type: 'test'\n  ...\n# Subtest: the public names-only page API retains its first-match semantics and then keeps that captured route\nok 71 - the public names-only page API retains its first-match semantics and then keeps that captured route\n  ---\n  duration_ms: 0.9022\n  type: 'test'\n  ...\n# Subtest: an exact global result clears only its blocking local filter and retains actual draft/control identities\nok 72 - an exact global result clears only its blocking local filter and retains actual draft/control identities\n  ---\n  duration_ms: 1.3428\n  type: 'test'\n  ...\n# Subtest: global navigation never clears filters to reveal an explicitly hidden or changed preference\nok 73 - global navigation never clears filters to reveal an explicitly hidden or changed preference\n  ---\n  duration_ms: 0.4006\n  type: 'test'\n  ...\n# Subtest: local filters belong to their exact duplicate page route\nok 74 - local filters belong to their exact duplicate page route\n  ---\n  duration_ms: 0.6484\n  type: 'test'\n  ...\n# Subtest: manual nested navigation focuses Back and restores the exact duplicate origin on return\nok 75 - manual nested navigation focuses Back and restores the exact duplicate origin on return\n  ---\n  duration_ms: 0.9103\n  type: 'test'\n  ...\n# Subtest: preference focus skips hidden custom controls and reaches the enabled visible action\nok 76 - preference focus skips hidden custom controls and reaches the enabled visible action\n  ---\n  duration_ms: 0.3465\n  type: 'test'\n  ...\n# Subtest: shared preference objects still focus the exact numeric occurrence\nok 77 - shared preference objects still focus the exact numeric occurrence\n  ---\n  duration_ms: 0.4716\n  type: 'test'\n  ...\n# Subtest: shared page objects retain their exact origin and independent local query\nok 78 - shared page objects retain their exact origin and independent local query\n  ---\n  duration_ms: 0.6362\n  type: 'test'\n  ...\n# Subtest: the exact shared-list occurrence clears its own search without unfiltering its sibling\nok 79 - the exact shared-list occurrence clears its own search without unfiltering its sibling\n  ---\n  duration_ms: 1.1754\n  type: 'test'\n  ...\n# Subtest: disabled or hidden custom descendants cannot receive preference focus even with tabindex zero\nok 80 - disabled or hidden custom descendants cannot receive preference focus even with tabindex zero\n  ---\n  duration_ms: 0.3568\n  type: 'test'\n  ...\n# Subtest: detached or closed preference routes do not change a retained local filter\nok 81 - detached or closed preference routes do not change a retained local filter\n  ---\n  duration_ms: 0.3205\n  type: 'test'\n  ...\n# Subtest: a retained named page keeps its local query through new-array reordering\nok 82 - a retained named page keeps its local query through new-array reordering\n  ---\n  duration_ms: 0.5513\n  type: 'test'\n  ...\n# Subtest: a retained named page keeps its local query through in-place reordering\nok 83 - a retained named page keeps its local query through in-place reordering\n  ---\n  duration_ms: 0.4475\n  type: 'test'\n  ...\n# Subtest: cached sibling queries are remapped atomically when retained pages exchange positions\nok 84 - cached sibling queries are remapped atomically when retained pages exchange positions\n  ---\n  duration_ms: 0.732\n  type: 'test'\n  ...\n# Subtest: a shared group follows its unambiguous retained page owner without merging sibling queries\nok 85 - a shared group follows its unambiguous retained page owner without merging sibling queries\n  ---\n  duration_ms: 0.5659\n  type: 'test'\n  ...\n# Subtest: shared page occurrences follow distinct retained ancestor branches through a move\nok 86 - shared page occurrences follow distinct retained ancestor branches through a move\n  ---\n  duration_ms: 0.7593\n  type: 'test'\n  ...\n# Subtest: fresh same-route metadata retains independent queries after an ordinary refresh\nok 87 - fresh same-route metadata retains independent queries after an ordinary refresh\n  ---\n  duration_ms: 0.7195\n  type: 'test'\n  ...\n# Subtest: a retained group move wins over a removed sibling's otherwise matching numeric fallback\nok 88 - a retained group move wins over a removed sibling's otherwise matching numeric fallback\n  ---\n  duration_ms: 0.5852\n  type: 'test'\n  ...\n# Subtest: replacing a local filter with a semantically different owner does not inherit its stale query\nok 89 - replacing a local filter with a semantically different owner does not inherit its stale query\n  ---\n  duration_ms: 0.3762\n  type: 'test'\n  ...\n# Subtest: an inactive page with unreadable optional child metadata does not break the visible page\nok 90 - an inactive page with unreadable optional child metadata does not break the visible page\n  ---\n  duration_ms: 0.5971\n  type: 'test'\n  ...\n# Subtest: a removed shared group occurrence cannot leak or clobber its surviving sibling (removed cached)\nok 91 - a removed shared group occurrence cannot leak or clobber its surviving sibling (removed cached)\n  ---\n  duration_ms: 0.4668\n  type: 'test'\n  ...\n# Subtest: a removed shared group occurrence cannot leak or clobber its surviving sibling (both cached)\nok 92 - a removed shared group occurrence cannot leak or clobber its surviving sibling (both cached)\n  ---\n  duration_ms: 0.4557\n  type: 'test'\n  ...\n# Subtest: a removed shared group occurrence cannot leak or clobber its surviving sibling (survivor cached)\nok 93 - a removed shared group occurrence cannot leak or clobber its surviving sibling (survivor cached)\n  ---\n  duration_ms: 0.4152\n  type: 'test'\n  ...\n# Subtest: removing a shared page retires its selected occurrence rather than adopting the displaced sibling (removed)\nok 94 - removing a shared page retires its selected occurrence rather than adopting the displaced sibling (removed)\n  ---\n  duration_ms: 0.6218\n  type: 'test'\n  ...\n# Subtest: removing a shared page retires its selected occurrence rather than adopting the displaced sibling (both)\nok 95 - removing a shared page retires its selected occurrence rather than adopting the displaced sibling (both)\n  ---\n  duration_ms: 1.1861\n  type: 'test'\n  ...\n# Subtest: the surviving shared page retains its query and Back origin when another occurrence disappears\nok 96 - the surviving shared page retains its query and Back origin when another occurrence disappears\n  ---\n  duration_ms: 0.4499\n  type: 'test'\n  ...\n# Subtest: two shared ordinal filters stay separate inside an unambiguously moved owner\nok 97 - two shared ordinal filters stay separate inside an unambiguously moved owner\n  ---\n  duration_ms: 0.4253\n  type: 'test'\n  ...\n# Subtest: fresh same-route parent objects can retain separately shared child queries\nok 98 - fresh same-route parent objects can retain separately shared child queries\n  ---\n  duration_ms: 0.4855\n  type: 'test'\n  ...\n# Subtest: fresh filter descendants remain in their retained owning pages when those pages move\nok 99 - fresh filter descendants remain in their retained owning pages when those pages move\n  ---\n  duration_ms: 0.7408\n  type: 'test'\n  ...\n# Subtest: a removed equal-label owner cannot borrow a shared descendant from a looser retained ancestor (removed)\nok 100 - a removed equal-label owner cannot borrow a shared descendant from a looser retained ancestor (removed)\n  ---\n  duration_ms: 0.5478\n  type: 'test'\n  ...\n# Subtest: a removed equal-label owner cannot borrow a shared descendant from a looser retained ancestor (both)\nok 101 - a removed equal-label owner cannot borrow a shared descendant from a looser retained ancestor (both)\n  ---\n  duration_ms: 0.4199\n  type: 'test'\n  ...\n# Subtest: removing an equal-label parent retires the selected shared subpage without following its sibling\nok 102 - removing an equal-label parent retires the selected shared subpage without following its sibling\n  ---\n  duration_ms: 0.7329\n  type: 'test'\n  ...\n# Subtest: the retained equal-label parent and its shared subpage keep Back focus after moving containers\nok 103 - the retained equal-label parent and its shared subpage keep Back focus after moving containers\n  ---\n  duration_ms: 0.632\n  type: 'test'\n  ...\n# Subtest: a newly shared filter keeps its original uniquely retained page's query\nok 104 - a newly shared filter keeps its original uniquely retained page's query\n  ---\n  duration_ms: 0.5434\n  type: 'test'\n  ...\n# Subtest: a newly shared page retains the original ancestor, local query and Back origin\nok 105 - a newly shared page retains the original ancestor, local query and Back origin\n  ---\n  duration_ms: 1.2693\n  type: 'test'\n  ...\n# Subtest: removing then restoring a shared occurrence preserves its survivor without resurrecting the retired query\nok 106 - removing then restoring a shared occurrence preserves its survivor without resurrecting the retired query\n  ---\n  duration_ms: 0.6596\n  type: 'test'\n  ...\n# Subtest: fresh filter descendants keep their original context while their parent becomes shared\nok 107 - fresh filter descendants keep their original context while their parent becomes shared\n  ---\n  duration_ms: 0.5224\n  type: 'test'\n  ...\n1..107\n# tests 107\n# suites 0\n# pass 107\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 235.462\n",
+    "stderr": ""
+  },
+  "limits": "308 full selected Settings regressions and typecheck are peer-reported separate gates, not rerun or added to these two component suites. Final integrated main builds/default/actual hidden native+OPFS acceptance remains Root-owned.",
+  "productionAndTestsEdited": false,
+  "actorsLaunched": 0
+}

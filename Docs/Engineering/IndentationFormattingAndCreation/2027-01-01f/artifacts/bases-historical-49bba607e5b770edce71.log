@@ -1,0 +1,281 @@
+✔ saved configured folder alias preserves raw YAML but uses canonical placement: "Rows" (20.4588ms)
+✔ saved configured folder alias preserves raw YAML but uses canonical placement: "Rows/" (6.614ms)
+✔ saved configured folder alias preserves raw YAML but uses canonical placement: "/Rows" (4.6758ms)
+✔ saved configured folder alias preserves raw YAML but uses canonical placement: "//Rows//" (5.7454ms)
+✔ saved configured folder alias preserves raw YAML but uses canonical placement: "Rows///Child//" (4.1308ms)
+✔ saved configured folder alias preserves raw YAML but uses canonical placement: "/" (2.9054ms)
+✔ saved configured folder alias preserves raw YAML but uses canonical placement: "//" (2.5396ms)
+✔ saved configured folder alias preserves raw YAML but uses canonical placement: "////" (2.5452ms)
+✔ saved configured folder alias preserves raw YAML but uses canonical placement: "é/" (3.4145ms)
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "Rows Projects/" (1.4824ms)
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "Rows Projects/" (0.7248ms)
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "//Rows  Projects//" (0.4338ms)
+✔ saved configured folder alias preserves raw YAML but uses canonical placement: "Rows Projects/" (2.1456ms)
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "Café Notes/" (0.3392ms)
+✔ empty configuration stays ordinary fallback and manual settings review retains an explicitly entered alias (1.2924ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "../out" (0.163ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "/../out" (0.0529ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/../Other" (0.0504ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/./Child" (0.0902ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/.hidden" (0.0426ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "//Rows\\Other" (0.0301ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "https://server/Rows" (0.0347ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "C:/Rows" (0.031ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/CON" (0.0319ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/NUL.txt" (0.0334ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/space /" (0.0374ms)
+✖ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows /" (0.1252ms)
+✖ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows /" (0.09ms)
+✖ normalizing folder separators does not admit unsafe or mistyped configuration: "// //" (0.0672ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/dot./" (0.0617ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/a?" (0.0409ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/<b>" (0.0364ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/\u0000bad" (0.0378ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" (0.0436ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: false (0.0423ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: 42 (0.0294ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: null (0.0272ms)
+✔ template paths keep their exact Markdown file contract independently of folder aliases (0.1909ms)
+✔ creation captures canonical first-free placement and exact typed values for "Rows" (8.1956ms)
+✔ creation captures canonical first-free placement and exact typed values for "Rows/" (2.1212ms)
+✔ creation captures canonical first-free placement and exact typed values for "/Rows" (1.7997ms)
+✔ creation captures canonical first-free placement and exact typed values for "//Rows//" (1.7435ms)
+✔ creation captures canonical first-free placement and exact typed values for "Rows///Child//" (2.3207ms)
+✔ creation captures canonical first-free placement and exact typed values for "/" (1.4762ms)
+✔ creation captures canonical first-free placement and exact typed values for "//" (1.5467ms)
+✔ creation captures canonical first-free placement and exact typed values for "////" (1.4941ms)
+✔ creation captures canonical first-free placement and exact typed values for "é/" (1.4997ms)
+✖ creation captures canonical first-free placement and exact typed values for "Rows Projects/" (1.3186ms)
+✖ creation captures canonical first-free placement and exact typed values for "Rows Projects/" (1.2815ms)
+✖ creation captures canonical first-free placement and exact typed values for "//Rows  Projects//" (1.2493ms)
+✔ creation captures canonical first-free placement and exact typed values for "Rows Projects/" (2.1885ms)
+✖ creation captures canonical first-free placement and exact typed values for "Café Notes/" (1.9489ms)
+✔ canonical alias destination stays immutable when its reviewed name conflicts later (1.4111ms)
+✔ alias placement retains queued owner preflight (1.3618ms)
+✔ alias placement retains queued source preflight (1.3039ms)
+✔ alias placement retains queued type preflight (1.11ms)
+✔ alias placement retains queued readonly preflight (1.1215ms)
+✔ a configured alias to an unavailable folder refuses instead of falling back or creating directories (1.1809ms)
+ℹ tests 58
+ℹ suites 0
+ℹ pass 47
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 388.9415
+
+✖ failing tests:
+
+test at tests\bases-creation-folder-aliases.test.mjs:19:36
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "Rows Projects/" (1.4824ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Rows Projects'
+  - 'Rows Projects'
+         ^
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:21:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Rows Projects',
+    expected: 'Rows Projects',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-creation-folder-aliases.test.mjs:19:36
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "Rows Projects/" (0.7248ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Rows Projects'
+  - 'Rows Projects'
+         ^
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:21:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Rows Projects',
+    expected: 'Rows Projects',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-creation-folder-aliases.test.mjs:19:36
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "//Rows  Projects//" (0.4338ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Rows  Projects'
+  - 'Rows  Projects'
+         ^
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:21:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Rows  Projects',
+    expected: 'Rows  Projects',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-creation-folder-aliases.test.mjs:19:36
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "Café Notes/" (0.3392ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Café Notes'
+  - 'Café Notes'
+         ^
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:21:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Café Notes',
+    expected: 'Café Notes',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-creation-folder-aliases.test.mjs:37:303
+✖ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows /" (0.1252ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:38:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\bases-creation-folder-aliases.test.mjs:37:303
+✖ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows /" (0.09ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:38:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\bases-creation-folder-aliases.test.mjs:37:303
+✖ normalizing folder separators does not admit unsafe or mistyped configuration: "// //" (0.0672ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:38:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\bases-creation-folder-aliases.test.mjs:56:36
+✖ creation captures canonical first-free placement and exact typed values for "Rows Projects/" (1.3186ms)
+  Error: Choose an existing folder for the new note.
+      at BaseNoteCreationReview.requireAbsent (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-C0SGrE/subject.mjs:3717:13)
+      at new BaseNoteCreationReview (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-C0SGrE/subject.mjs:3681:10)
+      at Object.review (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:53:44)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:58:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at tests\bases-creation-folder-aliases.test.mjs:56:36
+✖ creation captures canonical first-free placement and exact typed values for "Rows Projects/" (1.2815ms)
+  Error: Choose an existing folder for the new note.
+      at BaseNoteCreationReview.requireAbsent (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-C0SGrE/subject.mjs:3717:13)
+      at new BaseNoteCreationReview (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-C0SGrE/subject.mjs:3681:10)
+      at Object.review (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:53:44)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:58:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at tests\bases-creation-folder-aliases.test.mjs:56:36
+✖ creation captures canonical first-free placement and exact typed values for "//Rows  Projects//" (1.2493ms)
+  Error: Choose an existing folder for the new note.
+      at BaseNoteCreationReview.requireAbsent (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-C0SGrE/subject.mjs:3717:13)
+      at new BaseNoteCreationReview (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-C0SGrE/subject.mjs:3681:10)
+      at Object.review (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:53:44)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:58:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at tests\bases-creation-folder-aliases.test.mjs:56:36
+✖ creation captures canonical first-free placement and exact typed values for "Café Notes/" (1.9489ms)
+  Error: Choose an existing folder for the new note.
+      at BaseNoteCreationReview.requireAbsent (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-C0SGrE/subject.mjs:3717:13)
+      at new BaseNoteCreationReview (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-C0SGrE/subject.mjs:3681:10)
+      at Object.review (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:53:44)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:58:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

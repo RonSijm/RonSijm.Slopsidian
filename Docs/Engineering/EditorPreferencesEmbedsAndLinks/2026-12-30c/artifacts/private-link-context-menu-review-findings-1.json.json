@@ -1,0 +1,45 @@
+{
+  "status": "four-source-confirmed-regressions",
+  "inputs": [
+    {
+      "path": "client/link-context-menu.ts",
+      "sha256": "745495c8e9086628ed7face79d7ae0c02db08872ec9b9b6704310b36bad21854"
+    },
+    {
+      "path": "client/editor-context-menu.ts",
+      "sha256": "d560b086471f139e58f904b839479ed30859b08ff6673a68903d9597f4dd1f24"
+    },
+    {
+      "path": "client/markdown-context.ts",
+      "sha256": "017fd7c12f1651142394b7ad0fad5f3876da98af8935a1a21f2cef7657b17b3a"
+    },
+    {
+      "path": "client/workspace.ts",
+      "sha256": "f9f691d8885c8779a618613c4832fc51574a01a7a4fbcf6772175745428e8902"
+    },
+    {
+      "path": "client/file-manager.ts",
+      "sha256": "695e3b26ff85949eb10aca0d7891ed5ae140e1fec5afbd8ce9c1aa98cab9430b"
+    }
+  ],
+  "failures": [
+    {
+      "location": "tests\\link-context-menu.test.mjs:49:1",
+      "message": "✖ a source invalidated by metadata reconciliation cannot allocate or activate a destination before refusing (1.1519ms)   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:   "
+    },
+    {
+      "location": "tests\\link-context-menu.test.mjs:50:1",
+      "message": "✖ a replaced source view provider cannot keep a menu for an unchanged different target provider alive (1.0748ms)   AssertionError [ERR_ASSERTION]: Missing expected rejection.       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    },
+    {
+      "location": "tests\\link-context-menu.test.mjs:51:1",
+      "message": "✖ a parsed encoded hash stays part of the clicked filename instead of being reparsed as a heading (2.5462ms)   AssertionError [ERR_ASSERTION]: an existing literal filename publishes file actions       at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/link-context-menu.test.mjs:51:401)"
+    },
+    {
+      "location": "tests\\link-context-menu.test.mjs:59:1",
+      "message": "✖ a valid current-pane create retains the ordinary source SaveGate as a separate navigation boundary (0.7976ms)   Error: The startup navigation owner or its latest view request changed.       at opening (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/link-context-menu-kpJlVZ/feature.mjs:40991:15)"
+    }
+  ],
+  "log": ".runtime/link-context-menu-review/tests-4.log",
+  "scope": "Actual link/token/editor/FileManager/Workspace methods with real CM/history. IO, UI view-body construction, clipboard/external channels and persistence acknowledgements are recording ports; no app/window/HTTP/OS delivery."
+}

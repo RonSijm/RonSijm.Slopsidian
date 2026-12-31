@@ -1,0 +1,46 @@
+✖ browser FileManager move retains a same-byte source recreated after its destination copy (774.4607ms)
+✖ browser edit rollback preserves a same-byte acknowledged output recreated before a later edit fails (2.9212ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 876.7995
+
+✖ failing tests:
+
+test at tests\browser-vault.test.mjs:136:1
+✖ browser FileManager move retains a same-byte source recreated after its destination copy (774.4607ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-vault.test.mjs:150:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-vault.test.mjs:155:1
+✖ browser edit rollback preserves a same-byte acknowledged output recreated before a later edit fails (2.9212ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  507 !== 500
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-vault.test.mjs:164:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 507,
+    expected: 500,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

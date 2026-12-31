@@ -1,0 +1,158 @@
+{
+  "status": "failed-real-product-counterexample-excluded",
+  "issue": "Slopsidian-v16.14.23",
+  "sourceFingerprint": "61eacbf679be5bb13e4f8e4a4b5ca4acc68f0b34e737d9d98f93f6a96ed3f35a",
+  "sourceInputs": 1403,
+  "acceptedFeature": false,
+  "normalShutdownAccepted": false,
+  "ownedActorsAbsent": true,
+  "sourceAnchors": [
+    {
+      "path": "client/workspace.ts",
+      "rawSha256": "c14680cc4e96bfc462634bfd3b2021e393d73b62c3a0a1ef8d7f8d73e1cd1089",
+      "normalizedSha256": "c14680cc4e96bfc462634bfd3b2021e393d73b62c3a0a1ef8d7f8d73e1cd1089",
+      "preserved": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\source-before\\client\\workspace.ts"
+    },
+    {
+      "path": "client/link-context-menu.ts",
+      "rawSha256": "e116719ff2843970483e33e6401b6b02096288dc916d3047fe062a161d1e5248",
+      "normalizedSha256": "e116719ff2843970483e33e6401b6b02096288dc916d3047fe062a161d1e5248",
+      "preserved": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\source-before\\client\\link-context-menu.ts"
+    },
+    {
+      "path": "client/editor-context-menu.ts",
+      "rawSha256": "d560b086471f139e58f904b839479ed30859b08ff6673a68903d9597f4dd1f24",
+      "normalizedSha256": "d560b086471f139e58f904b839479ed30859b08ff6673a68903d9597f4dd1f24",
+      "preserved": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\source-before\\client\\editor-context-menu.ts"
+    },
+    {
+      "path": "client/property-note-drag.ts",
+      "rawSha256": "2d33d79fefaf67cfcee25a9512455a1458a197d8196293bb8cc33422bac8c74e",
+      "normalizedSha256": "2d33d79fefaf67cfcee25a9512455a1458a197d8196293bb8cc33422bac8c74e",
+      "preserved": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\source-before\\client\\property-note-drag.ts"
+    }
+  ],
+  "sequence": [
+    "Synthetic native C1; autosave suspended, markdownAutosave:false, livePreview:false, focusNewTab:false, alwaysUpdateLinks:true, opaque app fields retained",
+    "18 full groups passed, including actual clean-reference Rename/reverse and expected affected-dirty refusal, unrelated dirty Peer, footref deletion/Undo, URI targets, actual Editor focus switch/stages and stale callback refusal",
+    "Insert Ordinary source navigation save Ω CRLF at beginning of Owner.md, making that actual Source session dirty",
+    "Open existing Target in a background tab: actual tab appears, Owner draft remains dirty and saved Owner bytes stay original; close that clean target tab",
+    "At the actual Missing note wiki glyph, choose Create this file",
+    "Missing note.md is physically acknowledged with zero bytes; ordinary same-pane SaveGate physically acknowledges the prefixed Owner draft",
+    "ApplyLeafState emits startup-owner-changed, Source leaf remains Owner.md, then the collector times out and uses failed cleanup; no normal exit or feature acceptance is inferred"
+  ],
+  "actual": {
+    "localNotification": {
+      "schemaVersion": 1,
+      "id": "e4c8d5b1-9bea-4caa-b745-159a68eb27fb:0",
+      "session": "e4c8d5b1-9bea-4caa-b745-159a68eb27fb",
+      "timestamp": "2026-12-30T22:43:17.707Z",
+      "source": "notification",
+      "error": {
+        "name": "Error",
+        "message": "The startup navigation owner or its latest view request changed.",
+        "stack": "Error: The startup navigation owner or its latest view request changed.\n    at opening3 (http://127.0.0.1:50501/js/editor-host.paye57wc5z.js:136052:15)\n    at Workspace.applyLeafState (http://127.0.0.1:50501/js/editor-host.paye57wc5z.js:136298:19)\n    at async http://127.0.0.1:50501/js/editor-host.paye57wc5z.js:136080:7\n    at async guarded (http://127.0.0.1:50501/js/editor-host.paye57wc5z.js:133725:16)",
+        "stackOrigin": "original"
+      },
+      "page": "http://127.0.0.1:50501/",
+      "context": {
+        "vault": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\native\\fixture",
+        "file": "Owner.md",
+        "view": "markdown",
+        "leafId": "d1a5e0ee-3e09-4bfe-b680-3ef43021955b"
+      }
+    },
+    "savedOwner": {
+      "bytes": 580,
+      "sha256": "a14a1d7cdfe7ec60a9ffaec6c5b133764ff5361b7b8fbaed3f1e5bc73639b6da",
+      "prefix": "Ordinary source navigation save Ω\r\n# Synthetic token menus\r\n\r\nWiki [[Target#Section|Existing target]"
+    },
+    "newMissingNoteBytes": 0,
+    "activeFile": "Owner.md",
+    "offeredFile": "Owner.md",
+    "configuration": {
+      "markdownAutosave": false,
+      "livePreview": false,
+      "focusNewTab": false,
+      "alwaysUpdateLinks": true,
+      "settingsPopoutWindow": false,
+      "opaqueMenuFixture": {
+        "keep": [
+          null,
+          "Ω",
+          {
+            "exact": "Café"
+          }
+        ]
+      }
+    },
+    "passedGroupsBeforeFailure": 18
+  },
+  "explanation": {
+    "status": "source-bound-testable-cause",
+    "location": "client/workspace.ts:2833",
+    "behavior": "applyLeafState eagerly awaits leaf.session.save() and calls opening() before the receipt-aware loadMarkdownView path. Saving changes the captured source document identity; the immediate opening check rejects before loadMarkdownView can acknowledge that exact owned save.",
+    "laterReceiptLocation": "client/workspace.ts:2607",
+    "sourceGuardLocation": "client/link-context-menu.ts:34",
+    "focusedRegression": "Exercise actual applyLeafState for an already-loaded dirty Markdown source navigating to another Markdown file through the retained link callback. Confirm exact own SaveGate acknowledgement continues, while foreign session/document/selection/provider changes during the held save still retire the request."
+  },
+  "disposition": "Root owns correction and a new frozen candidate; no production edits or further runtime launches by this child. Retain acknowledged files and journal. This is separate from the unresolved native shutdown bug b98.9.2; the normal-exit gate was not what failed here.",
+  "files": [
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\report.json",
+      "sha256": "57b38b8c65f0542ae828addf237d518ba11073a8b601604db6db1b9ec72eb9ac"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\native\\session\\session.json",
+      "sha256": "d12e78736d254f19099d2d5d867c6ca3812048110bbb22fd3adf3f1ee6f119c9"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\native\\session\\host.log",
+      "sha256": "f34a44e2baefee022b39d7451631c7c070e1966ada653f619b41dddc6888b7b7"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\native\\data\\smoke-profile-budget\\logs\\errors-2026-12-30.jsonl",
+      "sha256": "a73cc3a6491c53e09404564ae74d2dafab4ccbdb880ec40adfce1851cbb7bbab"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\owner-exit.json",
+      "sha256": "b6e3b2b8a6225835cc881f7a3dcd71f1386acf9fb675f04d71f761f365ee8e7e"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\executed-menu-validation.mjs",
+      "sha256": "676cc9b5d7b29bc40be214e6c85568a4f8448c2ca994f4ea3becb8efaf941c70"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\native\\failure.png",
+      "sha256": "93cf2656f80d17079471fc614c46534a50871eb9bbc3602f4f460c657b25e321"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\executed-runtime.json",
+      "sha256": "2827f7f8f227fb5720f3b3134ce2ecc0d5a2ae6b279bd69c875cd4a7b99f5e8d"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\native\\fixture\\Owner.md",
+      "sha256": "a14a1d7cdfe7ec60a9ffaec6c5b133764ff5361b7b8fbaed3f1e5bc73639b6da"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\native\\fixture\\Missing note.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\native\\fixture\\Target.md",
+      "sha256": "7d02c05d694946e82076bcd837ed3d5ecdf9572cf3599acb7138db040271c5db"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\native\\fixture\\Peer.md",
+      "sha256": "6cca75ab44ce0aac8be7e8d39c41cd0e6864483f386c724af78b6e6337a012f8"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\native\\fixture\\.obsidian\\app.json",
+      "sha256": "a07a62037026d35208160aa21a76e500a50cd03f3503363e0417a7bafc4c2217"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-3\\failure-disposition.mjs",
+      "sha256": "aa7e81d70d8888a036df90622fba88a88ae35fc749648917a4623213859da5ec"
+    }
+  ]
+}

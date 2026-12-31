@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "status": "reviewed-no-blocking-findings-in-bounded-scope",
+  "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9",
+  "sourceInputs": 1419,
+  "scope": "Collector-only completion of observer-owned posttasks, with exact import wiring and deterministic source-extracted scheduler controls. No current Base runtime pass, parent acceptance or product fix is claimed.",
+  "observerBefore": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observe-base-ui-actions-v4.mjs",
+    "bytes": 22792,
+    "sha256": "af60e5ff9b983998dd15841c6c517c94fc77ef34da1caf9126ef9b5d50ffa51f"
+  },
+  "observerAfter": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observe-base-ui-actions-v5.mjs",
+    "bytes": 23642,
+    "sha256": "d8267e12d65b6d7581f09211f09208163ce339bc426e0951c95ef98764c71758"
+  },
+  "delta": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\proof-and-delta.json",
+    "bytes": 2738,
+    "sha256": "55770393bdc658ee19f13e3e6d8e4059b65ad038b7386b2e6501f26b48e03a6a"
+  },
+  "failedAction49": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-f-final-2\\ui-action-049-review.json",
+    "bytes": 153020,
+    "sha256": "86ec8463f475bdbf4bed4b0ab485aa27c6db95c97646f4e41982c35df5b0c502"
+  },
+  "fixtureProof": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\proof.json",
+    "bytes": 4321,
+    "sha256": "508737b7ab9638cd6e017e072f31429461e31c20a20a97cd8864ec0fd56d1eee"
+  },
+  "finalReadiness": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\final-driver-v15-f\\readiness.json",
+    "bytes": 7479,
+    "sha256": "560caa0daedb90c6b51670c56ee2f19bfc2bbdfff7a6eb9db3563bcc72e1e259"
+  },
+  "driver": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/validate-inferred-root-creation-v12.mjs",
+    "bytes": 52634,
+    "sha256": "8f3f8900b7e7992a1735390e897dc08509c9dfa5f57ab3d772c644327f57c0ea"
+  },
+  "guard": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/exercise-unavailable-ui-guard-v5.mjs",
+    "bytes": 13456,
+    "sha256": "269e0d506f07b0650807f05ff6d19ceee0bc93daf6393318b158d7efb2f2aa49"
+  },
+  "wrapper": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/run-final-bases-driver-v15-f.mjs",
+    "bytes": 7130,
+    "sha256": "d1e98b0235b750e1dfc0d8550c98584dfde79649142da4dbdf9a3fb757e78f4a"
+  },
+  "sharedObserverModuleURL": "file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/observe-base-ui-actions-v5.mjs",
+  "diagnosis": {
+    "observation": "F2 action49 has10 trusted capture/bubble records, no posttask record, pending event IDs1–5, no errors/drops, and a final open modal at Create note with busyfalse.",
+    "ordering": [
+      {
+        "file": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observe-base-ui-actions-v4.mjs",
+        "line": 45,
+        "claim": "First capture queues a captured-window0ms callback and records timer handle→event ID."
+      },
+      {
+        "file": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/validate-inferred-root-creation-v11.mjs",
+        "line": 84,
+        "claim": "Original Review waits for visible Create and modal not busy, not observer tasks."
+      },
+      {
+        "file": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observe-base-ui-actions-v4.mjs",
+        "line": 72,
+        "claim": "Observation wrapper collects in finally immediately after the original operation returns."
+      },
+      {
+        "file": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observe-base-ui-actions-v4.mjs",
+        "line": 63,
+        "claim": "Node collection evaluates renderer finish directly."
+      },
+      {
+        "file": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observe-base-ui-actions-v4.mjs",
+        "line": 48,
+        "claim": "Synchronous finish copies pending event IDs, then deactivates the observer and clears remaining timer handles before those posttask callbacks can record."
+      }
+    ],
+    "limit": "This establishes the observation-owned cleanup ordering. It does not explain browser timer selection policy or establish an application Review failure or F1cause."
+  },
+  "findings": [
+    {
+      "id": "one-owned-barrier",
+      "result": "verified",
+      "claim": "Only livefinish becomes async. If its own pendingMap is nonempty, it awaits one captured-window0ms observer barrier before reading pendingAfter, final snapshot and original cancellation. No loop, semantic poll, app task drain, clock manipulation, rAF wait, input or original-operation retry is added."
+    },
+    {
+      "id": "strict-completeness",
+      "result": "verified",
+      "claim": "Pending event IDs before/after and barrier times/count are retained. Residual IDs remain in original pendingPosttasks and errors remain probeErrors. Unchanged strict verifiers still reject either; no callback record is fabricated or cleared to waive failure."
+    },
+    {
+      "id": "null-and-cleanup",
+      "result": "verified",
+      "claim": "The full null-window prefix and Node observation wrapper are byte-exact. Full-install null-window controls invoke the original direct method once and no Window/DOM APIs. Existing exact callback/handle and token-owned global/socket cleanup protections remain."
+    },
+    {
+      "id": "scheduler-controls",
+      "result": "verified-as-declared-component-evidence",
+      "claim": "Seven deterministic records match exact extracted listener/livefinish source: V4red10events/5pending; V5green15events/0pending with1barrier; no-event0barrier; remaining/error controls retain5pending and fail completeness; full-install null-window V4/V5 scalar results match exactly. Scheduler/snapshot/DOM ports are synthetic, not an actual runtime pass."
+    },
+    {
+      "id": "shared-wiring-and-budgets",
+      "result": "verified",
+      "claim": "Driver12 exactly reverses to driver11 through two import changes; guard5 reverses through one observer import. Absolute driver and relative guard specifiers resolve to the same V5 module URL, preserving one action sequence. Wrapper15 reverses through declared path/pin/output metadata changes. Strict54actions/53complete+1null and10sCDP/60sACK/10snormal budgets remain unchanged."
+    }
+  ],
+  "cases": [
+    {
+      "version": "v4",
+      "mode": "original-race-red",
+      "status": "passed",
+      "expectedComplete": false,
+      "record": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v4-original-race-red.json",
+        "bytes": 8817,
+        "sha256": "307b265480f6c0d022cbb9d74ae66c2b4536b0d73f5ef5a30394701e9c613059"
+      },
+      "posttasks": 0,
+      "pendingPosttasks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "flush": null
+    },
+    {
+      "version": "v5",
+      "mode": "fifo-completes-green",
+      "status": "passed",
+      "expectedComplete": true,
+      "record": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v5-fifo-completes-green.json",
+        "bytes": 10996,
+        "sha256": "f9bba8a078e95e6be33d5e393f0b574b5b01876309bbd2170a1b72d6d548e69b"
+      },
+      "posttasks": 5,
+      "pendingPosttasks": [],
+      "flush": {
+        "pendingBefore": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pendingAfter": [],
+        "barriers": 1,
+        "startedAt": 11,
+        "barrierStartedAt": 12,
+        "barrierCompletedAt": 18,
+        "completedAt": 19
+      }
+    },
+    {
+      "version": "v5",
+      "mode": "no-events",
+      "status": "passed",
+      "expectedComplete": true,
+      "record": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v5-no-events.json",
+        "bytes": 2225,
+        "sha256": "017c17476525f2e8dfa8ce1d11c86976c2518cf221dded45d86fa206119a1e68"
+      },
+      "posttasks": 0,
+      "pendingPosttasks": [],
+      "flush": {
+        "pendingBefore": [],
+        "pendingAfter": [],
+        "barriers": 0,
+        "startedAt": 1,
+        "barrierStartedAt": null,
+        "barrierCompletedAt": null,
+        "completedAt": 2
+      }
+    },
+    {
+      "version": "v5",
+      "mode": "remaining-pending-refuses",
+      "status": "passed",
+      "expectedComplete": false,
+      "record": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v5-remaining-pending-refuses.json",
+        "bytes": 9521,
+        "sha256": "382393017b79c49fa6fe4da1da2290ae5e54521b2737c53ceb41255db5cbaf05"
+      },
+      "posttasks": 0,
+      "pendingPosttasks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "flush": {
+        "pendingBefore": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pendingAfter": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "barriers": 1,
+        "startedAt": 11,
+        "barrierStartedAt": 12,
+        "barrierCompletedAt": 13,
+        "completedAt": 14
+      }
+    },
+    {
+      "version": "v5",
+      "mode": "barrier-schedule-error",
+      "status": "passed",
+      "expectedComplete": false,
+      "record": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v5-barrier-schedule-error.json",
+        "bytes": 9581,
+        "sha256": "d7aec594a2a9736cd1f617d0c059f79632c6431adcc546a4f5361013c182a45a"
+      },
+      "posttasks": 0,
+      "pendingPosttasks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "flush": {
+        "pendingBefore": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pendingAfter": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "barriers": 1,
+        "startedAt": 11,
+        "barrierStartedAt": 12,
+        "barrierCompletedAt": null,
+        "completedAt": 13
+      }
+    },
+    {
+      "version": "v4",
+      "mode": "null-window",
+      "status": "passed",
+      "expectedComplete": null,
+      "record": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v4-null-window.json",
+        "bytes": 3650,
+        "sha256": "c84543ef499278e30dd4e4e6ad9ddcbddd0cb868d13156e38d484135976f7b83"
+      },
+      "posttasks": 0,
+      "pendingPosttasks": [],
+      "flush": null
+    },
+    {
+      "version": "v5",
+      "mode": "null-window",
+      "status": "passed",
+      "expectedComplete": null,
+      "record": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v5-null-window.json",
+        "bytes": 3650,
+        "sha256": "5352a1ece7a10b44519155c7ead32041cc1d6960e28c885a00daa9890359f07c"
+      },
+      "posttasks": 0,
+      "pendingPosttasks": [],
+      "flush": null
+    }
+  ],
+  "expectedPerProvider": {
+    "groups": 29,
+    "originalActions": 54,
+    "liveDocumentRecords": 53,
+    "explicitNullWindowDirectMethodRefusal": 1,
+    "acknowledgedCreates": 15,
+    "rawFiles": 48,
+    "witnesses": 30,
+    "captures": 22,
+    "newNoteReadinessRecords": 17,
+    "addedReadinessDeadlineMs": 60000,
+    "ownObserverBarrierCount": "0 if no own pending callbacks; otherwise exactly1 captured-window0ms callback",
+    "cdpRequestTimeoutMs": 10000,
+    "ackTimeoutMs": 60000,
+    "unforcedNormalShutdownDeadlineMs": 10000
+  },
+  "remainingBlockingFindings": [],
+  "verifiedAnchors": [
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\proof-and-delta.json",
+      "bytes": 2738,
+      "sha256": "55770393bdc658ee19f13e3e6d8e4059b65ad038b7386b2e6501f26b48e03a6a"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observe-base-ui-actions-v4.mjs",
+      "bytes": 22792,
+      "sha256": "af60e5ff9b983998dd15841c6c517c94fc77ef34da1caf9126ef9b5d50ffa51f"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observe-base-ui-actions-v5.mjs",
+      "bytes": 23642,
+      "sha256": "d8267e12d65b6d7581f09211f09208163ce339bc426e0951c95ef98764c71758"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-f-final-2\\ui-action-049-review.json",
+      "bytes": 153020,
+      "sha256": "86ec8463f475bdbf4bed4b0ab485aa27c6db95c97646f4e41982c35df5b0c502"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\proof.json",
+      "bytes": 4321,
+      "sha256": "508737b7ab9638cd6e017e072f31429461e31c20a20a97cd8864ec0fd56d1eee"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v4-original-race-red.json",
+      "bytes": 8817,
+      "sha256": "307b265480f6c0d022cbb9d74ae66c2b4536b0d73f5ef5a30394701e9c613059"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v5-fifo-completes-green.json",
+      "bytes": 10996,
+      "sha256": "f9bba8a078e95e6be33d5e393f0b574b5b01876309bbd2170a1b72d6d548e69b"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v5-no-events.json",
+      "bytes": 2225,
+      "sha256": "017c17476525f2e8dfa8ce1d11c86976c2518cf221dded45d86fa206119a1e68"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v5-remaining-pending-refuses.json",
+      "bytes": 9521,
+      "sha256": "382393017b79c49fa6fe4da1da2290ae5e54521b2737c53ceb41255db5cbaf05"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v5-barrier-schedule-error.json",
+      "bytes": 9581,
+      "sha256": "d7aec594a2a9736cd1f617d0c059f79632c6431adcc546a4f5361013c182a45a"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v4-null-window.json",
+      "bytes": 3650,
+      "sha256": "c84543ef499278e30dd4e4e6ad9ddcbddd0cb868d13156e38d484135976f7b83"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\scheduler-fixture-v2\\v5-null-window.json",
+      "bytes": 3650,
+      "sha256": "5352a1ece7a10b44519155c7ead32041cc1d6960e28c885a00daa9890359f07c"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observer-posttask-flush-v5\\fixture-v2.mjs",
+      "bytes": 8813,
+      "sha256": "4cee338a5fe7d62e4b7f26285ab853dfdb5f7bf80f3febc79f0254cb8f3641f8"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\final-driver-v15-f\\readiness.json",
+      "bytes": 7479,
+      "sha256": "560caa0daedb90c6b51670c56ee2f19bfc2bbdfff7a6eb9db3563bcc72e1e259"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\run-final-bases-driver-v15-f.mjs",
+      "bytes": 7130,
+      "sha256": "d1e98b0235b750e1dfc0d8550c98584dfde79649142da4dbdf9a3fb757e78f4a"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v12.mjs",
+      "bytes": 52634,
+      "sha256": "8f3f8900b7e7992a1735390e897dc08509c9dfa5f57ab3d772c644327f57c0ea"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\exercise-unavailable-ui-guard-v5.mjs",
+      "bytes": 13456,
+      "sha256": "269e0d506f07b0650807f05ff6d19ceee0bc93daf6393318b158d7efb2f2aa49"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\wait-notice-uncovered-new-v1.mjs",
+      "bytes": 11106,
+      "sha256": "72276ef1a06520601ff9606c9b519238639ca9394550daa070cb6b7bf5d36f88"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v11.mjs",
+      "bytes": 52634,
+      "sha256": "12d685c32db4243b396c43c9d1a08f60647973020e5c6a5209ae914d141ccca4"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\exercise-unavailable-ui-guard-v4.mjs",
+      "bytes": 13456,
+      "sha256": "9b6f64e79ce2590df55e3a51b4ab5c862c18b7a3d9289bc28880b2593baf429f"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-editor-settings-2026-12-30d\\.runtime\\editor-settings\\base-observer-posttasks-review-1\\review-attempt-1.json",
+      "bytes": 852,
+      "sha256": "b22a83cc5bc20a216c9f6088e5e991d8419d72460d8a02f6bdc155728bb111fa"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\run-final-bases-driver-v14-f.mjs",
+      "bytes": 7130,
+      "sha256": "8d4f5c23f8010ca62993fd4b130f25570a9e3b2bc76acd73cd19c3462b24129e"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\verify-bases-runtime-v10.mjs",
+      "bytes": 19172,
+      "sha256": "e0232f3d3e68b0aa964e78bd09e7f9de0cd16b1b04aa64711ba27e1975289ad4"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\verify-ui-action-observations-v10.mjs",
+      "bytes": 8399,
+      "sha256": "497762d29a515a5f5cbc775721300001dc7f23ebaf314178173871f7fdbe9ef4"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\performance\\cdp.mjs",
+      "bytes": 3825,
+      "sha256": "c4c9284e7426602ab01fb81219bddeac552317f6a7532e199f8d9448d89fd26f"
+    }
+  ],
+  "excludedReviewAttempt": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-editor-settings-2026-12-30d\\.runtime\\editor-settings\\base-observer-posttasks-review-1\\review-attempt-1.json",
+    "bytes": 852,
+    "sha256": "b22a83cc5bc20a216c9f6088e5e991d8419d72460d8a02f6bdc155728bb111fa"
+  },
+  "limits": [
+    "One natural event-loop turn can permit ordinary application activity; the collector does not enumerate, drain, fast-forward or invoke application timers/tasks.",
+    "The barrier remains inside unchanged awaited CDP evaluation. A request timeout, remaining callback, error or incomplete record stays a failure; no retry or clock/deadline extension is authorized.",
+    "F1 unknown obstruction and F2 functional completion with incomplete action49 stay historical/excluded. Fresh full native/OPFS evidence and the current parent map remain prerequisites for acceptance.",
+    "One initial review check compared literal import strings; its retained record explains why canonical module URL equality is the correct identity check. No Base source/wiring changed for that correction.",
+    "This reviewer read and rehashed source/fixture records, performed exact reversals, and wrote only separate review JSON. Base owns helper wiring/runtime files; Root owns GO, final proof and closure."
+  ],
+  "applicationActorsByReviewer": 0,
+  "productEditsByReviewer": 0,
+  "parentAcceptance": false
+}

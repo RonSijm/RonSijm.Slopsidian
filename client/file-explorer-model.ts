@@ -17,35 +17,61 @@ export const MAX_EXPLORER_SELECTION = 64;
 export const MAX_EXPLORER_OPEN = 20;
 export interface ExplorerSelectionItem<T extends object> { path: string; file: T }
 export interface ExplorerOpenSelection<T extends object> { revision: number; items: readonly ExplorerSelectionItem<T>[] }
+export interface ExplorerPointer { altKey: boolean; shiftKey: boolean; ctrlKey: boolean; metaKey: boolean; active: boolean; }
 
-/** Transient visible-note selection. Paths alone never authorize a recreated file. */
+/** Transient visible-entry selection. Paths alone never authorize a recreated file. */
 export class ExplorerSelection<T extends object> {
   private readonly selected = new Map<string, T>();
   private anchor: ExplorerSelectionItem<T> | null = null;
+  private pointerAnchor: ExplorerSelectionItem<T> | null = null;
   private revision = 0;
   get size(): number { return this.selected.size; }
+  constructor(private readonly names = { singular: "Markdown note", plural: "Markdown notes" }) {}
   has(path: string, file: T): boolean { return this.selected.get(path) === file; }
   clear(): void {
-    if (this.selected.size || this.anchor) { this.selected.clear(); this.anchor = null; this.revision++; }
+    if (this.selected.size || this.anchor || this.pointerAnchor) { this.selected.clear(); this.anchor = null; this.pointerAnchor = null; this.revision++; }
   }
   reconcile(visible: readonly ExplorerSelectionItem<T>[]): void {
     const current = new Map(visible.map(item => [item.path, item.file]));
     let changed = false;
     for (const [path, file] of this.selected) { if (current.get(path) !== file) { this.selected.delete(path); changed = true; } }
     if (this.anchor && current.get(this.anchor.path) !== this.anchor.file) { this.anchor = null; changed = true; }
+    if (this.pointerAnchor && current.get(this.pointerAnchor.path) !== this.pointerAnchor.file) { this.pointerAnchor = null; changed = true; }
     if (changed) { this.revision++; }
+  }
+  /** Ordinary Files gestures: Alt toggles, Shift adds an anchored visible range; primary modifiers keep opening. */
+  pointer(visible: readonly ExplorerSelectionItem<T>[], item: ExplorerSelectionItem<T>, event: ExplorerPointer): { handled: boolean; message: string | null } {
+    this.reconcile(visible);
+    const index = visible.findIndex(current => current.path === item.path && current.file === item.file);
+    if (index < 0) { return { handled: true, message: `Select a visible ${this.names.singular} in this Files pane.` }; }
+    const primary = event.ctrlKey || event.metaKey;
+    if (!primary && (event.altKey && !event.shiftKey || event.shiftKey)) {
+      const next = new Map(this.selected); let anchor = this.pointerAnchor;
+      if (event.shiftKey) {
+        const from = anchor ? visible.findIndex(current => current.path === anchor!.path && current.file === anchor!.file) : -1;
+        for (const current of visible.slice(Math.min(from < 0 ? index : from, index), Math.max(from < 0 ? index : from, index) + 1)) { next.set(current.path, current.file); }
+      } else if (next.get(item.path) === item.file) { next.delete(item.path); }
+      else { if (anchor) { next.set(anchor.path, anchor.file); } next.set(item.path, item.file); anchor = { ...item }; }
+      if (next.size > MAX_EXPLORER_SELECTION) { return { handled: true, message: `Select up to ${MAX_EXPLORER_SELECTION} visible ${this.names.plural}.` }; }
+      this.selected.clear(); for (const [path, file] of next) { this.selected.set(path, file); }
+      this.pointerAnchor = anchor; this.revision++;
+      return { handled: true, message: null };
+    }
+    if (!primary && event.active) { return { handled: true, message: null }; }
+    this.selected.clear(); this.anchor = null; this.pointerAnchor = { ...item }; this.revision++;
+    return { handled: false, message: null };
   }
   choose(visible: readonly ExplorerSelectionItem<T>[], item: ExplorerSelectionItem<T>, toggle = false, range = false): string | null {
     this.reconcile(visible);
     const index = visible.findIndex(current => current.path === item.path && current.file === item.file);
-    if (index < 0) { return "Select a visible Markdown note in this Files pane."; }
+    if (index < 0) { return `Select a visible ${this.names.singular} in this Files pane.`; }
     const next = toggle ? new Map(this.selected) : new Map<string, T>();
     if (range) {
       const anchor = this.anchor ? visible.findIndex(current => current.path === this.anchor!.path && current.file === this.anchor!.file) : -1;
       for (const current of visible.slice(Math.min(anchor < 0 ? index : anchor, index), Math.max(anchor < 0 ? index : anchor, index) + 1)) { next.set(current.path, current.file); }
     } else if (toggle && next.get(item.path) === item.file) { next.delete(item.path); }
     else { next.set(item.path, item.file); }
-    if (next.size > MAX_EXPLORER_SELECTION) { return `Select up to ${MAX_EXPLORER_SELECTION} visible Markdown notes.`; }
+    if (next.size > MAX_EXPLORER_SELECTION) { return `Select up to ${MAX_EXPLORER_SELECTION} visible ${this.names.plural}.`; }
     this.selected.clear(); for (const [path, file] of next) { this.selected.set(path, file); }
     if (!range || !this.anchor) { this.anchor = { ...item }; }
     this.revision++; return null;
@@ -56,6 +82,22 @@ export class ExplorerSelection<T extends object> {
     if (revision !== this.revision) { return "The selected notes changed. Review the visible selection before opening."; }
     if (!this.size || this.size > MAX_EXPLORER_OPEN) { return `Choose 1–${MAX_EXPLORER_OPEN} visible Markdown notes to open in new tabs.`; }
     return { revision: this.revision, items: visible.filter(item => this.has(item.path, item.file)).map(item => ({ ...item })) };
+  }
+  snapshot(visible: readonly ExplorerSelectionItem<T>[]): ExplorerOpenSelection<T> | string {
+    this.reconcile(visible);
+    if (!this.size) { return "Select at least one visible file or folder."; }
+    return { revision: this.revision, items: visible.filter(item => this.has(item.path, item.file)).map(item => ({ ...item })) };
+  }
+  /** Generic Delete follows the original selection insertion order; other reviews retain visible order. */
+  orderedSnapshot(visible: readonly ExplorerSelectionItem<T>[]): ExplorerOpenSelection<T> | string {
+    this.reconcile(visible);
+    if (!this.size) { return "Select at least one visible file or folder."; }
+    return { revision: this.revision, items: [...this.selected].map(([path, file]) => ({ path, file })) };
+  }
+  chooseAll(visible: readonly ExplorerSelectionItem<T>[]): string | null {
+    if (visible.length > MAX_EXPLORER_SELECTION) { return `Select up to ${MAX_EXPLORER_SELECTION} visible ${this.names.plural}; filter or collapse this tree first.`; }
+    this.selected.clear();for(const item of visible)this.selected.set(item.path,item.file);
+    this.anchor = visible[0] ? { ...visible[0] } : null;this.revision++;return null;
   }
   current(plan: ExplorerOpenSelection<T>, visible: readonly ExplorerSelectionItem<T>[]): boolean {
     if (plan.revision !== this.revision || plan.items.length !== this.size) { return false; }
@@ -86,12 +128,14 @@ export function explorerState(value: unknown): ExplorerState {
 const names = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
 function compare(sort: ExplorerSort, a: ExplorerNode, b: ExplorerNode): number {
   if (a.folder !== b.folder) { return a.folder ? -1 : 1; }
-  const name = names.compare(a.name, b.name) || (a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
-  if (a.folder || sort === "alphabetical" || sort === "alphabeticalReverse") { return sort === "alphabeticalReverse" ? -name : name; }
+  if (a.folder) { return names.compare(a.name,b.name); }
+  const basename=(node:ExplorerNode):string=>{const dot=node.name.lastIndexOf(".");return dot>0?node.name.slice(0,dot):node.name;};
+  const name = names.compare(basename(a),basename(b));
+  if (sort === "alphabetical" || sort === "alphabeticalReverse") { return sort === "alphabeticalReverse" ? -name : name; }
   const key = sort.startsWith("byModified") ? "mtime" : "ctime";
   const time = (node: ExplorerNode): number => Number.isFinite(node[key]) ? node[key]! : 0;
   const first = time(a), second = time(b);
-  return first === second ? name : (first > second ? -1 : 1) * (sort.endsWith("Reverse") ? -1 : 1);
+  return first === second ? 0 : (first > second ? -1 : 1) * (sort.endsWith("Reverse") ? -1 : 1);
 }
 
 /** Build/filter bottom-up so deeply nested vault paths cannot exhaust the call stack. */

@@ -1,0 +1,46 @@
+
+PACKAGED_HOST {"portable":true,"dataDirectory":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\resource-urls-2026-12-29\\candidate-4\\actual-apps\\native\\data"}
+ERROR_LOG D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\resource-urls-2026-12-29\candidate-4\actual-apps\native\data\smoke-profile-budget\logs\errors-2026-12-29.jsonl
+(node:54852) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `Slopsidian --trace-warnings ...` to show where the warning was created)
+
+DevTools listening on ws://127.0.0.1:63203/devtools/browser/960b7d19-710b-4b52-a17e-92006081c0b4
+ELECTRON_HOST_PID 54852
+DOTNET_HOST_PID 33712
+info: RonSijm.Slopsidian.Services.VaultService[0]
+      Opened vault D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\resource-urls-2026-12-29\candidate-4\actual-apps\native\fixture
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:49788
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\package\run-TYEXa7\stage\Slopsidian\resources\app\src\RonSijm.Slopsidian
+VAULT_READY http://127.0.0.1:49788
+SMOKE_WINDOW_STATE {"id":1,"title":"Slopsidian","reason":"created","background":true,"at":"2026-12-29T03:38:07.883Z","destroyed":false,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+SMOKE_DEADLINE {"milliseconds":90000,"defaultMilliseconds":90000,"configured":false,"scheduledAt":"2026-12-29T03:38:08.455Z"}
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/adapter/file
+      RonSijm.Slopsidian.Services.VaultException: The requested file does not exist.
+         at RonSijm.Slopsidian.Services.VaultService.RequireFileOperationFile(String path)
+         at RonSijm.Slopsidian.Services.VaultService.ReadAdapterFileAsync(String root, String path, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/adapter/file
+      RonSijm.Slopsidian.Services.VaultException: The requested file does not exist.
+         at RonSijm.Slopsidian.Services.VaultService.RequireFileOperationFile(String path)
+         at RonSijm.Slopsidian.Services.VaultService.ReadAdapterFileAsync(String root, String path, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/adapter/file
+      RonSijm.Slopsidian.Services.VaultException: The requested file does not exist.
+         at RonSijm.Slopsidian.Services.VaultService.RequireFileOperationFile(String path)
+         at RonSijm.Slopsidian.Services.VaultService.ReadAdapterFileAsync(String root, String path, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+SMOKE_WINDOW_STATE {"id":1,"title":"Slopsidian","reason":"closed","background":true,"at":"2026-12-29T03:38:11.374Z","destroyed":true,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...

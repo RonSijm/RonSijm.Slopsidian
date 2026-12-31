@@ -1,0 +1,7 @@
+{
+  "beforeSha256": "4c91cf4d5eb91df4c640bf9565ee3e89121ce370223df6ff0d9ca43265fbc787",
+  "afterSha256": "973505b31541c26079d47a71748ffcbb39b08a7d9eb7326eee73dd9f834be5b5",
+  "retainedFailure": "final-creation-verification.json",
+  "classification": "Read-only verifier transport logging expectation; actual final app runs unchanged and passed",
+  "correction": "The host consumes the console request rather than echoing it. Bind exact nonce-tagged started CDP expression + corresponding target-closed result to request-accepted/ack-flushed/process-exit0 raw host traces and exact ACK, retaining existing strict10000ms/drain/forced/exit/window/error checks."
+}

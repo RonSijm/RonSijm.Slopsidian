@@ -5,6 +5,7 @@ import { parseBaseExpression } from "./bases-expression";
 import { BaseDocument, baseProperty, supportedBaseView } from "./bases-model";
 import type { BaseViewManagementAuthority, BaseViewPlan } from "./bases-view-management";
 import type { TFile } from "./vault";
+import { planBaseReferenceRewrite } from "./bases-reference-rewrite";
 
 export const baseFormulaAuthoringLimits = Object.freeze({ formulas: 128, name: 256, expression: 4096, label: 256, referenceWork: 25000, references: 128 });
 export type BaseFormulaLabelChange = { kind: "add"; name: string; expression: string }
@@ -40,7 +41,7 @@ function name(value: string): void {
   if (typeof value !== "string" || value.trim() !== value || !value || !unicode(value) || unsafeNames.has(value)) { throw new Error("Choose a nonempty formula name without surrounding whitespace or unsafe names."); }
   baseProperty("formula." + value);
 }
-function expression(value: string): void { if (typeof value !== "string" || !unicode(value)) { throw new Error("Enter a valid Unicode formula expression."); } parseBaseExpression(value); }
+function expression(value: string): void { if (typeof value !== "string" || !value.trim() || !unicode(value)) { throw new Error("Enter a valid Unicode formula expression."); } parseBaseExpression(value); }
 function safeNode(node: Node, comments = false): void {
   let invalid = false;
   visit(node, { Node(_key, item) { if (isAlias(item) || item.tag || "anchor" in item && item.anchor) { invalid = true; } } });
@@ -66,7 +67,7 @@ export function baseFormulaExpressionReferences(value: string): { names: string[
   const found = new Set<string>(); let dynamic = false;
   const walk = (item: unknown, parent?: Record<string, unknown>): void => {
     if (!item || typeof item !== "object") { return; } const n = item as Record<string, unknown>;
-    if (n.type === "name" && n.name === "formula") {
+    if (n.type === "name" && typeof n.name === "string" && n.name.toLowerCase() === "formula") {
       const key = parent?.key as Record<string, unknown> | undefined;
       if (parent?.type === "member" && parent.object === n && key?.type === "literal" && typeof key.value === "string") { found.add(key.value); }
       else { dynamic = true; }
@@ -105,7 +106,7 @@ function referencesFor(s: ReturnType<typeof state>, target: string): BaseFormula
   const expressions = expressionEntries(s.data);
   if (expressions.incomplete) { add({ location: "Reference review limit", detail: "This source exceeds the bounded filter reference traversal. Further formula dependencies cannot be proved; edit destructive name changes explicitly in Source." }); }
   for (const entry of expressions.entries) {
-    try { const refs = baseFormulaExpressionReferences(entry.value); if (refs.names.includes(target)) { add({ location: entry.location, detail: entry.value }); } else if (refs.dynamic) { add({ location: entry.location, detail: "Dynamic formula access cannot prove which name it uses: " + entry.value }); } }
+    try { const refs = baseFormulaExpressionReferences(entry.value); if (refs.names.some(name => name.toLowerCase() === target.toLowerCase())) { add({ location: entry.location, detail: entry.value }); } else if (refs.dynamic) { add({ location: entry.location, detail: "Dynamic formula access cannot prove which name it uses: " + entry.value }); } }
     catch { add({ location: entry.location, detail: "This expression cannot be parsed to prove its formula dependencies. Repair it in source or Edit formula first." }); }
   }
   const key = "formula." + target;
@@ -143,7 +144,7 @@ function referencesFor(s: ReturnType<typeof state>, target: string): BaseFormula
     if (!take()) { return; } if (depth > 64) { incomplete = true; return; }
     if (context === "expression" || context === "filter") { return; }
     if (typeof value === "string") {
-      if (/\bformula\b/u.test(value) && value !== key && !unrelatedIdentifier(value)) { add({ location, detail: "An unknown setting mentions formula access; edit references explicitly in source: " + value }); }
+      if (/\bformula\b/iu.test(value) && value !== key && !unrelatedIdentifier(value)) { add({ location, detail: "An unknown setting mentions formula access; edit references explicitly in source: " + value }); }
     } else if (value && typeof value === "object") {
       const previous = examined.get(value); if (previous?.has(context)) { return; } if (previous) { previous.add(context); } else { examined.set(value, new Set([context])); }
       for (const [field, item] of Object.entries(value)) {
@@ -164,7 +165,8 @@ function referencesFor(s: ReturnType<typeof state>, target: string): BaseFormula
 }
 function validateChangedFormula(data: ReturnType<typeof state>["data"], changed: string): string[] {
   const definitions = data.formulas ?? {}, graph = new Map<string, string[]>(), dynamic: string[] = [];
-  for (const [key, value] of Object.entries(definitions)) { if (typeof value !== "string") { continue; } try { const refs = baseFormulaExpressionReferences(value); graph.set(key, refs.names); if (refs.dynamic) { dynamic.push(key); } } catch { /* Unchanged invalid definitions remain repairable separately. */ } }
+  const resolvedName = (name: string): string => Object.hasOwn(definitions, name) ? name : Object.keys(definitions).find(key => key.toLowerCase() === name.toLowerCase()) ?? name;
+  for (const [key, value] of Object.entries(definitions)) { if (typeof value !== "string") { continue; } try { const refs = baseFormulaExpressionReferences(value); graph.set(key, refs.names.map(resolvedName)); if (refs.dynamic) { dynamic.push(key); } } catch { /* Unchanged invalid definitions remain repairable separately. */ } }
   const visiting = new Set<string>(), visited = new Set<string>(), warnings: string[] = [];
   const visit = (key: string): void => {
     if (visiting.has(key)) { throw new Error("The changed formula would contain a dependency cycle involving “" + key + "”. Keep it in source or remove that dependency."); }
@@ -235,6 +237,10 @@ export function readBaseFormulaLabelState(source: string, selected: string): Bas
 
 /** The selected setting alone is spliced, then the complete resolved candidate is proved. */
 export function planBaseFormulaLabelChange(source: string, selected: string, change: BaseFormulaLabelChange): BaseFormulaLabelPlan {
+  if (change?.kind === "rename") {
+    if (Object.keys(change).sort().join(",") !== "destination,kind,name") throw new Error("The formula action has unsupported fields.");
+    name(change.name); name(change.destination); return planBaseReferenceRewrite(source, selected, { kind: "formula", from: change.name, to: change.destination });
+  }
   const s = state(source, selected), expected = structuredClone(s.data), edits: Edit[] = [], changes: string[] = [], warnings: string[] = [];
   if (!change || typeof change !== "object" || !["add", "edit", "duplicate", "rename", "remove", "label"].includes(change.kind)) { throw new Error("Choose a formula or display-label action."); }
   if (change.kind === "label") {
@@ -258,7 +264,7 @@ export function planBaseFormulaLabelChange(source: string, selected: string, cha
     changes.push("Global label for “" + id + "”: " + (typeof old === "string" ? q(old) : "default property name") + " → " + (change.label === null ? "default property name" : q(change.label)) + ". All views and embeds using this property read the same label.");
   } else {
     name(change.name); const formulas = mappingField(s, "formulas"), existing = s.data.formulas ?? {}, value = existing[change.name], found = Object.hasOwn(existing, change.name);
-    const shape = Object.keys(change).sort().join(","); if (shape !== (change.kind === "add" || change.kind === "edit" ? "expression,kind,name" : change.kind === "duplicate" || change.kind === "rename" ? "destination,kind,name" : "kind,name")) { throw new Error("The formula action has unsupported fields."); }
+    const shape = Object.keys(change).sort().join(","); if (shape !== (change.kind === "add" || change.kind === "edit" ? "expression,kind,name" : change.kind === "duplicate" ? "destination,kind,name" : "kind,name")) { throw new Error("The formula action has unsupported fields."); }
     if (change.kind !== "add" && !found) { throw new Error("The selected formula is no longer defined. Choose its current name."); }
     if (!expected.formulas) { expected.formulas = {}; }
     if (change.kind === "add" || change.kind === "duplicate") {
@@ -278,11 +284,7 @@ export function planBaseFormulaLabelChange(source: string, selected: string, cha
     } else {
       if (!formulas) { throw refuse(); } const references = baseFormulaReferences(source, selected, change.name);
       if (references.length) { throw new Error("Keep formula “" + change.name + "” until its references are edited explicitly:\n" + references.slice(0, 32).map(ref => ref.location + ": " + ref.detail).join("\n") + (references.length > 32 ? "\n… and more references." : "")); }
-      if (change.kind === "rename") {
-        name(change.destination); if (change.destination === change.name) { throw new Error("Choose a different formula name before reviewing."); } if (Object.keys(existing).some(key => key.normalize("NFKC").toLowerCase() === change.destination.normalize("NFKC").toLowerCase())) { throw new Error("Choose a distinct formula name, including letter case and Unicode-normalized spelling."); }
-        const target = pair(formulas, change.name), key = target?.key; if (!isScalar(key) || !key.range || key.anchor || key.tag || /[\r\n]/.test(s.body.slice(key.range[0], key.range[1]))) { throw refuse(); }
-        delete expected.formulas[change.name]; expected.formulas[change.destination] = value; edits.push({ from: key.range[0], to: key.range[1], insert: q(change.destination) }); changes.push("Rename unreferenced formula “" + change.name + "” to “" + change.destination + "”. Its exact expression and all unrelated settings remain.");
-      } else { delete expected.formulas[change.name]; edits.push(removeField(s.body, formulas, change.name)); changes.push("Remove unreferenced formula “" + change.name + "” and its selected entry source. Other definitions and labels remain."); }
+      delete expected.formulas[change.name]; edits.push(removeField(s.body, formulas, change.name)); changes.push("Remove unreferenced formula “" + change.name + "” and its selected entry source. Other definitions and labels remain.");
     }
   }
   let body = s.body, end = body.length; for (const edit of [...edits].sort((a, b) => b.from - a.from)) { if (edit.from < 0 || edit.to < edit.from || edit.to > end) { throw refuse(); } body = body.slice(0, edit.from) + edit.insert + body.slice(edit.to); end = edit.from; }

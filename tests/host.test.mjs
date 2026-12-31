@@ -129,19 +129,19 @@ async function readyFixture(options) {
   return f;
 }
 
-test("native host keeps its launch API, token, environment and port probe and waits only for the ready log", async () => {
+test("native host keeps its launch API, token and environment, owns a dynamic socket and waits only for the ready log", async () => {
   const f = fixture();
   const starting = f.startHost("C:\\fixture", { EXTRA: "explicit", ASPNETCORE_ENVIRONMENT: "Custom" });
   await flush();
   assert.equal(f.spawns.length, 1);
   const [command, args, options] = f.spawns[0];
   assert.equal(command, "dotnet");
-  assert.deepEqual([...args], [join(f.root, "src", "RonSijm.Slopsidian", "bin", "Debug", "net10.0", "RonSijm.Slopsidian.dll"), "--urls", "http://127.0.0.1:54321"]);
+  assert.deepEqual([...args], [join(f.root, "src", "RonSijm.Slopsidian", "bin", "Debug", "net10.0", "RonSijm.Slopsidian.dll"), "--urls", "http://127.0.0.1:0"]);
   assert.equal(options.cwd, join(f.root, "src", "RonSijm.Slopsidian"));
   assert.deepEqual({ ...options.env }, { EXISTING_ENV: "kept", ASPNETCORE_ENVIRONMENT: "Custom", SLOPSIDIAN_TOKEN: "07".repeat(32), SLOPSIDIAN_PARENT: "1", SLOPSIDIAN_VAULT: "C:\\fixture", EXTRA: "explicit" });
   assert.deepEqual([...options.stdio], ["pipe", "pipe", "pipe"]);
-  assert.deepEqual(f.ranges, [[49152, 65536]]);
-  assert.deepEqual(f.probes, [{ port: 54321, address: "127.0.0.1" }]);
+  assert.deepEqual(f.ranges, []);
+  assert.deepEqual(f.probes, []);
   assert.equal(f.requests.length, 0, "Readiness must not send HTTP requests");
   let settled = false;
   starting.then(() => { settled = true; });
@@ -157,6 +157,17 @@ test("native host keeps its launch API, token, environment and port probe and wa
   assert.equal(f.clock.timers.size, 0);
   await host.stop();
   assert.deepEqual(f.child.writes, ["shutdown\n"]);
+});
+
+test("only a complete bound loopback endpoint can settle readiness and every request uses that assigned port", async () => {
+  const f = fixture(), starting = f.startHost(); let settled = false;
+  starting.then(() => { settled = true; });
+  f.child.stdout.write("VAULT_READY http://127.0.0.1:0\nVAULT_READY http://127.0.0.1:65536\nVAULT_READY http://localhost:54321\nVAULT_READY http://example.invalid:54321\n");
+  await flush(); assert.equal(settled, false); assert.equal(f.requests.length, 0);
+  f.child.stdout.write("VAULT_READY http://127.0.0.1:60123\n");
+  const host = await starting; assert.equal(host.endpoint, "http://127.0.0.1:60123");
+  await host.request("/api/health"); assert.equal(f.requests[0][0], "http://127.0.0.1:60123/api/health");
+  assert.equal(f.spawns.length, 1); assert.deepEqual(f.probes, []); await host.stop(); assert.equal(f.clock.timers.size, 0);
 });
 
 test("stop is idempotent and waits for close while draining stdout and stderr after exit", async () => {
@@ -538,3 +549,20 @@ for (const [label, reason] of [
     assert.equal(f.clock.timers.size, 0);
   });
 }
+
+test("an HTTP refusal while bootstrapping configuration remains an HTTP response without a target retry", async () => {
+  const f = await readyFixture({ fetch: () => Promise.resolve(new Response(JSON.stringify({ error: "The selected root was replaced." }), { status: 409 })) });
+  const response = await f.host.request("/api/adapter/stat?path=state.json");
+  assert.equal(response.status, 409); assert.equal((await response.json()).error, "The selected root was replaced.");
+  assert.equal(f.requests.length, 1); assert.equal(f.requests[0][0], "http://127.0.0.1:54321/api/vault");
+  await f.host.stop();
+});
+
+test("a transport-supplied configuration owner stays captured while AbortSignal retains its fourth argument", async () => {
+  const controller = new AbortController();
+  const f = await readyFixture({ fetch: () => Promise.resolve(new Response(JSON.stringify({ root: "/vault", id: "app", data: {}, version: null }))) });
+  const response = await f.host.request("/api/configuration/app?root=%2Fvault", "GET", undefined, controller.signal, { configurationOwner: "captured-owner" });
+  assert.equal(response.status, 200); assert.equal(f.requests.length, 1);
+  assert.equal(f.requests[0][1].headers["X-Vault-Configuration-Owner"], "captured-owner"); assert.equal(f.requests[0][1].signal, controller.signal);
+  await f.host.stop();
+});

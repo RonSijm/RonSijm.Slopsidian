@@ -33,7 +33,7 @@ test('Cards shares table query, formulas, typed groups, multi-sort, limits, summ
   const text = 'formulas:\n  doubled: amount * 2\nproperties:\n  formula.doubled: {displayName: Twice}\n' + grouped.replace('note.amount]', 'note.amount, formula.doubled]') + '    sort: [{property: note.amount, direction: DESC}]\n    limit: 120\n';
   const files = Array.from({length: 135}, (_, index) => file(`Row ${index}.md`, {status: index < 120 ? 'open' : 'done', amount: index})); files.push(file('Skip.png'));
   for (const page of [0, 1]) {const result = query(files, text, {page}); assert.deepEqual({...result, rows: result.rows.map(({cover, ...row}) => row)}, query(files, text.replace('type: cards', 'type: table'), {page})); assert.equal(result.total, 120); assert.equal(result.matched, 135); assert.equal(result.columns[3].label, 'Twice');}
-  assert.equal(query(files, text, {page: 1}).rows.length, 20); assert.equal(query(files, text, {search: 'Row 134.md'}).rows[0].path, 'Row 134.md');
+  assert.equal(query(files, text, {page: 1}).rows.length, 20); assert.equal(query(files, text, {search: 'Row 134'}).rows[0].path, 'Row 134.md');
 });
 test('Cards native YAML options are bounded, invalid source settings stay retained with defaults and warnings', () => {
   const model = new api.BaseDocument(source('    cardSize: 280\n    image: note.cover\n    imageFit: contain\n    imageAspectRatio: 0.5\n'));
@@ -196,7 +196,7 @@ async function restoredCards(t, {enabled = false, changingVault = false, holdSec
   dom(t); t.mock.timers.enable({apis: ['setTimeout']}); document.baseURI = 'http://cards-fixture/';
   const previousWorker = globalThis.Worker, create = URL.createObjectURL, revoke = URL.revokeObjectURL, made = [], released = [], files = [], leaves = [], state = {enabled, reads: 0, binaryReads: 0, release: null};
   const text = source('    image: note.cover\n'), vault = Object.assign(new api.Events(), {rootPath: 'cards-vault', readOnly: false, getFiles: () => files, getFileByPath: path => files.find(file => file.path === path), getAbstractFileByPath: path => files.find(file => file.path === path), assertWritable() {}, async getFileInfo(file) {return {root: this.rootPath, file: {path: file.path}, version: 'image-1'};}, async readDocument(path) {state.reads++; if (holdSecond && state.reads === 2) await new Promise(resolve => {state.release = resolve;}); return {root: this.rootPath, file: {path}, content: text, version: 'base-1', hasBom: false};}});
-  const core = Object.assign(new api.Events(), {busy: !enabled, isEnabled: () => state.enabled}), metadataCache = Object.assign(new api.Events(), {getDocument: path => ({cache: {frontmatter: path.endsWith('.md') ? {cover: 'Pic.png'} : {}, tags: [], errors: []}, outgoing: []})});
+  const core = Object.assign(new api.Events(), {busy: !enabled, isEnabled: () => state.enabled}), metadataCache = Object.assign(new api.Events(), {isUserIgnored: () => false, getDocument: path => ({cache: {frontmatter: path.endsWith('.md') ? {cover: 'Pic.png'} : {}, tags: [], errors: []}, outgoing: []})});
   const workspace = Object.assign(new api.Events(), {isChangingFiles: false, layoutChanged() {}, notifyEditor() {}});
   const app = {changingVault, vault, core, metadataCache, metadataTypeManager: Object.assign(new api.Events(), {getAllProperties: () => ({}), getAssignedWidget: () => undefined}), workspace};
   workspace.app = app;

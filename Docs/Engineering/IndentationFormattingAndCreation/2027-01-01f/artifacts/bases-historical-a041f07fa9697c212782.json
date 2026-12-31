@@ -1,0 +1,74 @@
+{
+  "status": "verified-native-root-assertion-correction",
+  "issue": "Slopsidian-dej.22.8",
+  "baselineMainSource": "d650f8c912d3e13bd6387367cfbf449789f85e28fb91d342f270fe78e2fc97d3",
+  "baselineMainInputs": 1417,
+  "path": "tests/bases-expression-grammar.test.mjs",
+  "before": {
+    "sha256": "6ada80372ad0e9235e29f9aa03b476f9f385f38205276202a9ae8d6d50f09ffc",
+    "bytes": 18295
+  },
+  "after": {
+    "sha256": "ea9b014851ccc63dcf1e534556f26acd3326c5b36f490c4d0460cf089db58eb9",
+    "bytes": 18296
+  },
+  "exactPatch": {
+    "line": 107,
+    "offset": 15878,
+    "onlyInsertedByte": 47,
+    "before": "assert.equal(defaults.folder,'');",
+    "after": "assert.equal(defaults.folder,'/');",
+    "allOtherBytesAndAssertionsRetained": true
+  },
+  "native": {
+    "folder": "/",
+    "properties": {
+      "title": "Ready",
+      "full": "Ready.md"
+    },
+    "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+    "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+    "scope": "Exact original FY/value/parser methods through existing finite contextual/proposed-file adapter; no original app/UI/storage bootstrap."
+  },
+  "current": {
+    "folder": "/",
+    "fileDependent": true,
+    "properties": {
+      "title": "Ready",
+      "full": "Ready.md"
+    }
+  },
+  "tests": {
+    "module": "tests/bases-expression-grammar.test.mjs",
+    "before": {
+      "tests": 28,
+      "pass": 27,
+      "fail": 1
+    },
+    "after": {
+      "tests": 28,
+      "pass": 28,
+      "fail": 0
+    }
+  },
+  "reason": "The earlier test expected the obsolete empty marker. The implemented explicit root survives as / until the placement boundary; native FY also returns /. The whole prospective short/full-name and file-dependency assertions remain unchanged.",
+  "archive": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\grammar-root-assertion\\delta.zip",
+    "sha256": "c31f96038e172b18e21c6959b9c98ad60ce18f61dd7c53ec41ae632b7b81b914",
+    "members": 1
+  },
+  "entry": {
+    "path": "tests/bases-expression-grammar.test.mjs",
+    "payload": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\grammar-root-assertion\\files\\tests\\bases-expression-grammar.test.mjs",
+    "operation": "modify",
+    "baselineRawSha256": "6ada80372ad0e9235e29f9aa03b476f9f385f38205276202a9ae8d6d50f09ffc",
+    "rawSha256": "ea9b014851ccc63dcf1e534556f26acd3326c5b36f490c4d0460cf089db58eb9",
+    "normalizedSha256": "ea9b014851ccc63dcf1e534556f26acd3326c5b36f490c4d0460cf089db58eb9",
+    "bytes": 18296
+  },
+  "limits": [
+    "Test-only correction; all production source unchanged.",
+    "D1 failed full suite and successful D1 actual reports are retained as D1 and are not relabelled as final D2 acceptance.",
+    "Root owns Main promotion, all8gates and fresh final same-source actual roles before any closure."
+  ]
+}

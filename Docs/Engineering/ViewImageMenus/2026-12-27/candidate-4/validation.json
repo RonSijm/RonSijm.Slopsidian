@@ -1,0 +1,1816 @@
+{
+  "status": "passed",
+  "sourceFingerprint": "4348f1888161379f4125bebeefe150578d7792a1d2f9d0fa453a4bb51f228ff4",
+  "sourceInputs": 1162,
+  "beadsIssue": "Slopsidian-v16.14.7",
+  "parent": "Slopsidian-v16.14",
+  "buildSteps": [
+    {
+      "name": "typecheck",
+      "exitCode": 0
+    },
+    {
+      "name": "ui",
+      "exitCode": 0
+    },
+    {
+      "name": "native",
+      "exitCode": 0
+    },
+    {
+      "name": "wasm",
+      "exitCode": 0
+    },
+    {
+      "name": "verify-web",
+      "exitCode": 0
+    }
+  ],
+  "defaultModules": 286,
+  "defaultTests": {
+    "tests": 5642,
+    "pass": 5642,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "githubTests": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "hosts": {
+    "native": {
+      "checks": 61,
+      "imageMenuChecks": 7,
+      "imageMenus": {
+        "status": "passed",
+        "host": "desktop",
+        "checks": [
+          "Actual global Graph tab menu copies its rendered camera as a transparent PNG with computed group alpha and keeps the independent dirty/pinned pane owners and active pane.",
+          "Actual PNG clipboard denial is visible; a deferred platform acknowledgement after scene retirement reports the completed copy without a rollback or a redirected second write.",
+          "A hidden Graph tab retains ordinary tab actions and omits the screenshot pane hook.",
+          "Keyboard Local graph copying uses its own center and current light paint at the owning document's actual 2× pixel ratio, without forcing a complete-index export or fetching notes.",
+          "The Canvas pane menu opens a PNG review of its actual unsaved board and produces an exact real PNG download, retaining source bytes and independent drafts with local-content opt-ins off.",
+          "The real 420px Canvas context menu keeps its painted export row and principal controls contained; complete mobile presentation remains outside this check.",
+          "Actual popup Graph PNG capture uses the popup's computed styles, and Canvas opens its PNG review in that popup document while independent main-window drafts remain exact."
+        ],
+        "products": [
+          {
+            "label": "global-transparent",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-native\\view-image-products-kzkxmt\\global-transparent.png",
+            "bytes": 17372,
+            "sha256": "6e0dce7b0f04ee03507d69828eeb3f97a2900cb04e65adccbb760e37c67b7eb0",
+            "type": "image/png",
+            "pixels": {
+              "width": 337,
+              "height": 705,
+              "transparent": 234072,
+              "painted": 3513,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 337,
+                "height": 705,
+                "x": 174,
+                "y": 305,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "74a265d9-b460-41a4-8f1a-7e452feb7336",
+                "revision": 6,
+                "partial": false,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          },
+          {
+            "label": "clipboard-denied",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-native\\view-image-products-kzkxmt\\clipboard-denied.png",
+            "bytes": 17372,
+            "sha256": "6e0dce7b0f04ee03507d69828eeb3f97a2900cb04e65adccbb760e37c67b7eb0",
+            "type": "image/png",
+            "pixels": {
+              "width": 337,
+              "height": 705,
+              "transparent": 234072,
+              "painted": 3513,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 337,
+                "height": 705,
+                "x": 174,
+                "y": 305,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "74a265d9-b460-41a4-8f1a-7e452feb7336",
+                "revision": 6,
+                "partial": false,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": false,
+            "denied": true
+          },
+          {
+            "label": "clipboard-late-ack",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-native\\view-image-products-kzkxmt\\clipboard-late-ack.png",
+            "bytes": 17039,
+            "sha256": "754ee768ae72ef32297ca122d3ae5bdf855a52e6d1db0d174da641c7012378b6",
+            "type": "image/png",
+            "pixels": {
+              "width": 337,
+              "height": 675,
+              "transparent": 223962,
+              "painted": 3513,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 337,
+                "height": 675,
+                "x": 174,
+                "y": 290,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "74a265d9-b460-41a4-8f1a-7e452feb7336",
+                "revision": 6,
+                "partial": false,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          },
+          {
+            "label": "local-light-dpr-two",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-native\\view-image-products-kzkxmt\\local-light-dpr-two.png",
+            "bytes": 27356,
+            "sha256": "da3be8721cfeb4328b9c6de855f3eb7bd6d95520085808ae126d048286afcb34",
+            "type": "image/png",
+            "pixels": {
+              "width": 673,
+              "height": 1409,
+              "transparent": 946211,
+              "painted": 2046,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 673,
+                "height": 1409,
+                "x": 336,
+                "y": 704,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 2.0000000298023224,
+                "leaf": "74a265d9-b460-41a4-8f1a-7e452feb7336",
+                "revision": 6,
+                "partial": false,
+                "nodes": 1,
+                "arrows": 0,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          },
+          {
+            "label": "view-image-canvas",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-native\\view-image-products-kzkxmt\\view-image-canvas.png",
+            "bytes": 35045,
+            "sha256": "c6a5675aaa60e425197403192bd5a34161c012ab615777e95f7774c5157b4724",
+            "format": "png",
+            "filename": "Image menus board.png",
+            "pixels": {
+              "width": 1000,
+              "height": 700,
+              "transparent": 0,
+              "painted": 700000,
+              "sample": null,
+              "expected": null
+            },
+            "documentOwn": true,
+            "dirty": true,
+            "localContent": false,
+            "backgrounds": false,
+            "type": "image/png",
+            "download": {
+              "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-native\\view-image-downloads-bCaxjW\\Image menus board.png",
+              "sha256": "c6a5675aaa60e425197403192bd5a34161c012ab615777e95f7774c5157b4724"
+            }
+          },
+          {
+            "label": "popup-transparent",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-native\\view-image-products-kzkxmt\\popup-transparent.png",
+            "bytes": 31810,
+            "sha256": "a68e25a9a0a9093a5331d63d07b8dc8ca0a57b77d251a57d4126639e873a7cb5",
+            "type": "image/png",
+            "pixels": {
+              "width": 680,
+              "height": 545,
+              "transparent": 359227,
+              "painted": 11373,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 680,
+                "height": 545,
+                "x": 352,
+                "y": 177,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "329bb85f-655c-4de9-89dd-5d0aa0505854",
+                "revision": 4,
+                "partial": false,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          },
+          {
+            "label": "view-image-popup-canvas",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-native\\view-image-products-kzkxmt\\view-image-popup-canvas.png",
+            "bytes": 35045,
+            "sha256": "c6a5675aaa60e425197403192bd5a34161c012ab615777e95f7774c5157b4724",
+            "format": "png",
+            "filename": "Image menus popup.png",
+            "pixels": {
+              "width": 1000,
+              "height": 700,
+              "transparent": 0,
+              "painted": 700000,
+              "sample": null,
+              "expected": null
+            },
+            "documentOwn": true,
+            "dirty": true,
+            "localContent": false,
+            "backgrounds": false,
+            "type": "image/png",
+            "download": {
+              "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-native\\view-image-downloads-bCaxjW\\Image menus popup.png",
+              "sha256": "c6a5675aaa60e425197403192bd5a34161c012ab615777e95f7774c5157b4724"
+            }
+          }
+        ],
+        "limits": [
+          "Synthetic hidden local native/OPFS/cached-read-only application runs; retained default 1.15.1 static reference, no latest-upstream, physical OS clipboard/picker or deployment claim.",
+          "Real PNG capture/encode/decode/pixels and actual files in an owned download directory; only navigator.clipboard.write is replaced by a recording/denial/deferred-ack boundary. System clipboard contents are never read or overwritten.",
+          "Known Canvas drafts are applied through TextFileView data plus its normal dirty notification without scheduling a save; Markdown drafts use trusted Enter/text and Undo. The browser Canvas pane entry is a Slopsidian extension to the retained desktop-only reference."
+        ],
+        "initial": {
+          "leaf": "74a265d9-b460-41a4-8f1a-7e452feb7336",
+          "source": "b10f98e5-65de-44ba-97f0-125cc98ff993",
+          "peer": "7e5eedeb-cfa4-48ba-9488-225f8cd757dd",
+          "readOnly": false,
+          "viewport": {
+            "width": 1024,
+            "height": 800
+          }
+        },
+        "global": {
+          "witness": {
+            "width": 337,
+            "height": 705,
+            "x": 174,
+            "y": 305,
+            "rgba": [
+              86,
+              169,
+              34,
+              89
+            ],
+            "ratio": 1.0000000149011612,
+            "leaf": "74a265d9-b460-41a4-8f1a-7e452feb7336",
+            "revision": 6,
+            "partial": false,
+            "nodes": 4,
+            "arrows": 2,
+            "ownerDocument": true
+          },
+          "record": {
+            "label": "global-transparent",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-native\\view-image-products-kzkxmt\\global-transparent.png",
+            "bytes": 17372,
+            "sha256": "6e0dce7b0f04ee03507d69828eeb3f97a2900cb04e65adccbb760e37c67b7eb0",
+            "type": "image/png",
+            "pixels": {
+              "width": 337,
+              "height": 705,
+              "transparent": 234072,
+              "painted": 3513,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 337,
+                "height": 705,
+                "x": 174,
+                "y": 305,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "74a265d9-b460-41a4-8f1a-7e452feb7336",
+                "revision": 6,
+                "partial": false,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          }
+        },
+        "local": {
+          "witness": {
+            "width": 673,
+            "height": 1409,
+            "x": 336,
+            "y": 704,
+            "rgba": [
+              86,
+              169,
+              34,
+              89
+            ],
+            "ratio": 2.0000000298023224,
+            "leaf": "74a265d9-b460-41a4-8f1a-7e452feb7336",
+            "revision": 6,
+            "partial": false,
+            "nodes": 1,
+            "arrows": 0,
+            "ownerDocument": true
+          },
+          "record": {
+            "label": "local-light-dpr-two",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-native\\view-image-products-kzkxmt\\local-light-dpr-two.png",
+            "bytes": 27356,
+            "sha256": "da3be8721cfeb4328b9c6de855f3eb7bd6d95520085808ae126d048286afcb34",
+            "type": "image/png",
+            "pixels": {
+              "width": 673,
+              "height": 1409,
+              "transparent": 946211,
+              "painted": 2046,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 673,
+                "height": 1409,
+                "x": 336,
+                "y": 704,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 2.0000000298023224,
+                "leaf": "74a265d9-b460-41a4-8f1a-7e452feb7336",
+                "revision": 6,
+                "partial": false,
+                "nodes": 1,
+                "arrows": 0,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          }
+        },
+        "canvas": {
+          "label": "view-image-canvas",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-native\\view-image-products-kzkxmt\\view-image-canvas.png",
+          "bytes": 35045,
+          "sha256": "c6a5675aaa60e425197403192bd5a34161c012ab615777e95f7774c5157b4724",
+          "format": "png",
+          "filename": "Image menus board.png",
+          "pixels": {
+            "width": 1000,
+            "height": 700,
+            "transparent": 0,
+            "painted": 700000,
+            "sample": null,
+            "expected": null
+          },
+          "documentOwn": true,
+          "dirty": true,
+          "localContent": false,
+          "backgrounds": false,
+          "type": "image/png",
+          "download": {
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-native\\view-image-downloads-bCaxjW\\Image menus board.png",
+            "sha256": "c6a5675aaa60e425197403192bd5a34161c012ab615777e95f7774c5157b4724"
+          }
+        },
+        "narrow": {
+          "x": 202,
+          "y": 40,
+          "right": 412,
+          "bottom": 497.3999938964844,
+          "width": 420,
+          "height": 1000
+        },
+        "popupGraph": {
+          "witness": {
+            "width": 680,
+            "height": 545,
+            "x": 352,
+            "y": 177,
+            "rgba": [
+              86,
+              169,
+              34,
+              89
+            ],
+            "ratio": 1.0000000149011612,
+            "leaf": "329bb85f-655c-4de9-89dd-5d0aa0505854",
+            "revision": 4,
+            "partial": false,
+            "nodes": 4,
+            "arrows": 2,
+            "ownerDocument": true
+          },
+          "record": {
+            "label": "popup-transparent",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-native\\view-image-products-kzkxmt\\popup-transparent.png",
+            "bytes": 31810,
+            "sha256": "a68e25a9a0a9093a5331d63d07b8dc8ca0a57b77d251a57d4126639e873a7cb5",
+            "type": "image/png",
+            "pixels": {
+              "width": 680,
+              "height": 545,
+              "transparent": 359227,
+              "painted": 11373,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 680,
+                "height": 545,
+                "x": 352,
+                "y": 177,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "329bb85f-655c-4de9-89dd-5d0aa0505854",
+                "revision": 4,
+                "partial": false,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          }
+        },
+        "popupCanvas": {
+          "label": "view-image-popup-canvas",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-native\\view-image-products-kzkxmt\\view-image-popup-canvas.png",
+          "bytes": 35045,
+          "sha256": "c6a5675aaa60e425197403192bd5a34161c012ab615777e95f7774c5157b4724",
+          "format": "png",
+          "filename": "Image menus popup.png",
+          "pixels": {
+            "width": 1000,
+            "height": 700,
+            "transparent": 0,
+            "painted": 700000,
+            "sample": null,
+            "expected": null
+          },
+          "documentOwn": true,
+          "dirty": true,
+          "localContent": false,
+          "backgrounds": false,
+          "type": "image/png",
+          "download": {
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-native\\view-image-downloads-bCaxjW\\Image menus popup.png",
+            "sha256": "c6a5675aaa60e425197403192bd5a34161c012ab615777e95f7774c5157b4724"
+          }
+        },
+        "editors": [
+          {
+            "id": "b10f98e5-65de-44ba-97f0-125cc98ff993",
+            "dirty": true,
+            "exact": true
+          },
+          {
+            "id": "7e5eedeb-cfa4-48ba-9488-225f8cd757dd",
+            "dirty": true,
+            "exact": true
+          }
+        ],
+        "ports": {
+          "clipboardDescriptorsRestored": true,
+          "systemClipboardUntouched": true,
+          "objectUrlsReleased": true,
+          "knownCanvasDraftsRestored": true
+        },
+        "cleanup": {
+          "originalsExact": true,
+          "sourceContentsExact": true,
+          "layoutExact": true,
+          "recentsExact": true,
+          "activeExact": true,
+          "ownedClosed": true,
+          "themeRestored": true
+        },
+        "realmAudit": {
+          "restored": true,
+          "records": [
+            {
+              "name": "slopsidian-popout-b867ddb7-350b-4ece-9311-f5217f39461d",
+              "errors": [],
+              "pageHidden": true
+            }
+          ]
+        }
+      },
+      "windowAudit": {
+        "mode": "background",
+        "offscreenRendering": true,
+        "nativeWindowFocusTested": false,
+        "rendererFocusEmulation": true,
+        "suppressedActivations": 279,
+        "states": [
+          {
+            "id": 1,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-27T22:59:12.500Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 2,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-27T22:59:46.820Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 2,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-27T22:59:49.615Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 1,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-27T22:59:50.132Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          }
+        ]
+      }
+    },
+    "opfs": {
+      "checks": 7,
+      "imageMenuChecks": 7,
+      "imageMenus": {
+        "status": "passed",
+        "host": "browser-writable-opfs",
+        "checks": [
+          "Actual global Graph tab menu copies its rendered camera as a transparent PNG with computed group alpha and keeps the independent dirty/pinned pane owners and active pane.",
+          "Actual PNG clipboard denial is visible; a deferred platform acknowledgement after scene retirement reports the completed copy without a rollback or a redirected second write.",
+          "A hidden Graph tab retains ordinary tab actions and omits the screenshot pane hook.",
+          "Keyboard Local graph copying uses its own center and current light paint at the owning document's actual 2× pixel ratio, without forcing a complete-index export or fetching notes.",
+          "The Canvas pane menu opens a PNG review of its actual unsaved board and produces an exact real PNG download, retaining source bytes and independent drafts with local-content opt-ins off.",
+          "The real 420px Canvas context menu keeps its painted export row and principal controls contained; complete mobile presentation remains outside this check.",
+          "Actual popup Graph PNG capture uses the popup's computed styles, and Canvas opens its PNG review in that popup document while independent main-window drafts remain exact."
+        ],
+        "products": [
+          {
+            "label": "global-transparent",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-opfs\\view-image-products-p5172s\\global-transparent.png",
+            "bytes": 17372,
+            "sha256": "6e0dce7b0f04ee03507d69828eeb3f97a2900cb04e65adccbb760e37c67b7eb0",
+            "type": "image/png",
+            "pixels": {
+              "width": 337,
+              "height": 705,
+              "transparent": 234072,
+              "painted": 3513,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 337,
+                "height": 705,
+                "x": 174,
+                "y": 305,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "2776697c-e827-41a0-8374-3a337b5fd80f",
+                "revision": 6,
+                "partial": false,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          },
+          {
+            "label": "clipboard-denied",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-opfs\\view-image-products-p5172s\\clipboard-denied.png",
+            "bytes": 17372,
+            "sha256": "6e0dce7b0f04ee03507d69828eeb3f97a2900cb04e65adccbb760e37c67b7eb0",
+            "type": "image/png",
+            "pixels": {
+              "width": 337,
+              "height": 705,
+              "transparent": 234072,
+              "painted": 3513,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 337,
+                "height": 705,
+                "x": 174,
+                "y": 305,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "2776697c-e827-41a0-8374-3a337b5fd80f",
+                "revision": 6,
+                "partial": false,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": false,
+            "denied": true
+          },
+          {
+            "label": "clipboard-late-ack",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-opfs\\view-image-products-p5172s\\clipboard-late-ack.png",
+            "bytes": 17039,
+            "sha256": "754ee768ae72ef32297ca122d3ae5bdf855a52e6d1db0d174da641c7012378b6",
+            "type": "image/png",
+            "pixels": {
+              "width": 337,
+              "height": 675,
+              "transparent": 223962,
+              "painted": 3513,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 337,
+                "height": 675,
+                "x": 174,
+                "y": 290,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "2776697c-e827-41a0-8374-3a337b5fd80f",
+                "revision": 6,
+                "partial": false,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          },
+          {
+            "label": "local-light-dpr-two",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-opfs\\view-image-products-p5172s\\local-light-dpr-two.png",
+            "bytes": 27356,
+            "sha256": "da3be8721cfeb4328b9c6de855f3eb7bd6d95520085808ae126d048286afcb34",
+            "type": "image/png",
+            "pixels": {
+              "width": 673,
+              "height": 1409,
+              "transparent": 946211,
+              "painted": 2046,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 673,
+                "height": 1409,
+                "x": 336,
+                "y": 704,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 2.0000000298023224,
+                "leaf": "2776697c-e827-41a0-8374-3a337b5fd80f",
+                "revision": 6,
+                "partial": false,
+                "nodes": 1,
+                "arrows": 0,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          },
+          {
+            "label": "view-image-canvas",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-opfs\\view-image-products-p5172s\\view-image-canvas.png",
+            "bytes": 35045,
+            "sha256": "c6a5675aaa60e425197403192bd5a34161c012ab615777e95f7774c5157b4724",
+            "format": "png",
+            "filename": "Image menus board.png",
+            "pixels": {
+              "width": 1000,
+              "height": 700,
+              "transparent": 0,
+              "painted": 700000,
+              "sample": null,
+              "expected": null
+            },
+            "documentOwn": true,
+            "dirty": true,
+            "localContent": false,
+            "backgrounds": false,
+            "type": "image/png",
+            "download": {
+              "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-opfs\\view-image-downloads-VG2aQd\\Image menus board.png",
+              "sha256": "c6a5675aaa60e425197403192bd5a34161c012ab615777e95f7774c5157b4724"
+            }
+          },
+          {
+            "label": "popup-transparent",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-opfs\\view-image-products-p5172s\\popup-transparent.png",
+            "bytes": 31810,
+            "sha256": "a68e25a9a0a9093a5331d63d07b8dc8ca0a57b77d251a57d4126639e873a7cb5",
+            "type": "image/png",
+            "pixels": {
+              "width": 680,
+              "height": 545,
+              "transparent": 359227,
+              "painted": 11373,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 680,
+                "height": 545,
+                "x": 352,
+                "y": 177,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "0380868c-d170-4807-8704-ec505c0848f7",
+                "revision": 4,
+                "partial": false,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          },
+          {
+            "label": "view-image-popup-canvas",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-opfs\\view-image-products-p5172s\\view-image-popup-canvas.png",
+            "bytes": 35045,
+            "sha256": "c6a5675aaa60e425197403192bd5a34161c012ab615777e95f7774c5157b4724",
+            "format": "png",
+            "filename": "Image menus popup.png",
+            "pixels": {
+              "width": 1000,
+              "height": 700,
+              "transparent": 0,
+              "painted": 700000,
+              "sample": null,
+              "expected": null
+            },
+            "documentOwn": true,
+            "dirty": true,
+            "localContent": false,
+            "backgrounds": false,
+            "type": "image/png",
+            "download": {
+              "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-opfs\\view-image-downloads-VG2aQd\\Image menus popup.png",
+              "sha256": "c6a5675aaa60e425197403192bd5a34161c012ab615777e95f7774c5157b4724"
+            }
+          }
+        ],
+        "limits": [
+          "Synthetic hidden local native/OPFS/cached-read-only application runs; retained default 1.15.1 static reference, no latest-upstream, physical OS clipboard/picker or deployment claim.",
+          "Real PNG capture/encode/decode/pixels and actual files in an owned download directory; only navigator.clipboard.write is replaced by a recording/denial/deferred-ack boundary. System clipboard contents are never read or overwritten.",
+          "Known Canvas drafts are applied through TextFileView data plus its normal dirty notification without scheduling a save; Markdown drafts use trusted Enter/text and Undo. The browser Canvas pane entry is a Slopsidian extension to the retained desktop-only reference."
+        ],
+        "initial": {
+          "leaf": "2776697c-e827-41a0-8374-3a337b5fd80f",
+          "source": "99e60c1b-d6d6-4085-9c07-b6df3ec480df",
+          "peer": "5980effc-bc4a-415b-af2e-de25a1108e25",
+          "readOnly": false,
+          "viewport": {
+            "width": 1400,
+            "height": 912
+          }
+        },
+        "global": {
+          "witness": {
+            "width": 337,
+            "height": 705,
+            "x": 174,
+            "y": 305,
+            "rgba": [
+              86,
+              169,
+              34,
+              89
+            ],
+            "ratio": 1.0000000149011612,
+            "leaf": "2776697c-e827-41a0-8374-3a337b5fd80f",
+            "revision": 6,
+            "partial": false,
+            "nodes": 4,
+            "arrows": 2,
+            "ownerDocument": true
+          },
+          "record": {
+            "label": "global-transparent",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-opfs\\view-image-products-p5172s\\global-transparent.png",
+            "bytes": 17372,
+            "sha256": "6e0dce7b0f04ee03507d69828eeb3f97a2900cb04e65adccbb760e37c67b7eb0",
+            "type": "image/png",
+            "pixels": {
+              "width": 337,
+              "height": 705,
+              "transparent": 234072,
+              "painted": 3513,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 337,
+                "height": 705,
+                "x": 174,
+                "y": 305,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "2776697c-e827-41a0-8374-3a337b5fd80f",
+                "revision": 6,
+                "partial": false,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          }
+        },
+        "local": {
+          "witness": {
+            "width": 673,
+            "height": 1409,
+            "x": 336,
+            "y": 704,
+            "rgba": [
+              86,
+              169,
+              34,
+              89
+            ],
+            "ratio": 2.0000000298023224,
+            "leaf": "2776697c-e827-41a0-8374-3a337b5fd80f",
+            "revision": 6,
+            "partial": false,
+            "nodes": 1,
+            "arrows": 0,
+            "ownerDocument": true
+          },
+          "record": {
+            "label": "local-light-dpr-two",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-opfs\\view-image-products-p5172s\\local-light-dpr-two.png",
+            "bytes": 27356,
+            "sha256": "da3be8721cfeb4328b9c6de855f3eb7bd6d95520085808ae126d048286afcb34",
+            "type": "image/png",
+            "pixels": {
+              "width": 673,
+              "height": 1409,
+              "transparent": 946211,
+              "painted": 2046,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 673,
+                "height": 1409,
+                "x": 336,
+                "y": 704,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 2.0000000298023224,
+                "leaf": "2776697c-e827-41a0-8374-3a337b5fd80f",
+                "revision": 6,
+                "partial": false,
+                "nodes": 1,
+                "arrows": 0,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          }
+        },
+        "canvas": {
+          "label": "view-image-canvas",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-opfs\\view-image-products-p5172s\\view-image-canvas.png",
+          "bytes": 35045,
+          "sha256": "c6a5675aaa60e425197403192bd5a34161c012ab615777e95f7774c5157b4724",
+          "format": "png",
+          "filename": "Image menus board.png",
+          "pixels": {
+            "width": 1000,
+            "height": 700,
+            "transparent": 0,
+            "painted": 700000,
+            "sample": null,
+            "expected": null
+          },
+          "documentOwn": true,
+          "dirty": true,
+          "localContent": false,
+          "backgrounds": false,
+          "type": "image/png",
+          "download": {
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-opfs\\view-image-downloads-VG2aQd\\Image menus board.png",
+            "sha256": "c6a5675aaa60e425197403192bd5a34161c012ab615777e95f7774c5157b4724"
+          }
+        },
+        "narrow": {
+          "x": 202,
+          "y": 40,
+          "right": 412,
+          "bottom": 497.3999938964844,
+          "width": 420,
+          "height": 1000
+        },
+        "popupGraph": {
+          "witness": {
+            "width": 680,
+            "height": 545,
+            "x": 352,
+            "y": 177,
+            "rgba": [
+              86,
+              169,
+              34,
+              89
+            ],
+            "ratio": 1.0000000149011612,
+            "leaf": "0380868c-d170-4807-8704-ec505c0848f7",
+            "revision": 4,
+            "partial": false,
+            "nodes": 4,
+            "arrows": 2,
+            "ownerDocument": true
+          },
+          "record": {
+            "label": "popup-transparent",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-opfs\\view-image-products-p5172s\\popup-transparent.png",
+            "bytes": 31810,
+            "sha256": "a68e25a9a0a9093a5331d63d07b8dc8ca0a57b77d251a57d4126639e873a7cb5",
+            "type": "image/png",
+            "pixels": {
+              "width": 680,
+              "height": 545,
+              "transparent": 359227,
+              "painted": 11373,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 680,
+                "height": 545,
+                "x": 352,
+                "y": 177,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "0380868c-d170-4807-8704-ec505c0848f7",
+                "revision": 4,
+                "partial": false,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          }
+        },
+        "popupCanvas": {
+          "label": "view-image-popup-canvas",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-opfs\\view-image-products-p5172s\\view-image-popup-canvas.png",
+          "bytes": 35045,
+          "sha256": "c6a5675aaa60e425197403192bd5a34161c012ab615777e95f7774c5157b4724",
+          "format": "png",
+          "filename": "Image menus popup.png",
+          "pixels": {
+            "width": 1000,
+            "height": 700,
+            "transparent": 0,
+            "painted": 700000,
+            "sample": null,
+            "expected": null
+          },
+          "documentOwn": true,
+          "dirty": true,
+          "localContent": false,
+          "backgrounds": false,
+          "type": "image/png",
+          "download": {
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-opfs\\view-image-downloads-VG2aQd\\Image menus popup.png",
+            "sha256": "c6a5675aaa60e425197403192bd5a34161c012ab615777e95f7774c5157b4724"
+          }
+        },
+        "editors": [
+          {
+            "id": "99e60c1b-d6d6-4085-9c07-b6df3ec480df",
+            "dirty": true,
+            "exact": true
+          },
+          {
+            "id": "5980effc-bc4a-415b-af2e-de25a1108e25",
+            "dirty": true,
+            "exact": true
+          }
+        ],
+        "ports": {
+          "clipboardDescriptorsRestored": true,
+          "systemClipboardUntouched": true,
+          "objectUrlsReleased": true,
+          "knownCanvasDraftsRestored": true
+        },
+        "cleanup": {
+          "originalsExact": true,
+          "sourceContentsExact": true,
+          "layoutExact": true,
+          "recentsExact": true,
+          "activeExact": true,
+          "ownedClosed": true,
+          "themeRestored": true
+        },
+        "realmAudit": {
+          "restored": true,
+          "records": [
+            {
+              "name": "slopsidian-popout-93941709-853b-412d-81de-ed730aaaa342",
+              "errors": [],
+              "pageHidden": true
+            }
+          ]
+        }
+      },
+      "windowAudit": {
+        "status": "passed",
+        "records": 4,
+        "windows": 2,
+        "show": 0,
+        "focus": 0
+      }
+    },
+    "readonly": {
+      "checks": 7,
+      "imageMenuChecks": 7,
+      "imageMenus": {
+        "status": "passed",
+        "host": "browser-cached-readonly",
+        "checks": [
+          "Actual global Graph tab menu copies its rendered camera as a transparent PNG with computed group alpha and keeps the independent dirty/pinned pane owners and active pane.",
+          "Actual PNG clipboard denial is visible; a deferred platform acknowledgement after scene retirement reports the completed copy without a rollback or a redirected second write.",
+          "A hidden Graph tab retains ordinary tab actions and omits the screenshot pane hook.",
+          "Keyboard Local graph copying uses its own center and current light paint at the owning document's actual 2× pixel ratio, without forcing a complete-index export or fetching notes.",
+          "The Canvas pane menu opens a PNG review of its actual unsaved board and produces an exact real PNG download, retaining source bytes and independent drafts with local-content opt-ins off.",
+          "The real 420px Canvas context menu keeps its painted export row and principal controls contained; complete mobile presentation remains outside this check.",
+          "Actual popup Graph PNG capture uses the popup's computed styles, and Canvas opens its PNG review in that popup document while independent main-window drafts remain exact."
+        ],
+        "products": [
+          {
+            "label": "global-transparent",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-readonly\\view-image-products-CmyYqy\\global-transparent.png",
+            "bytes": 17218,
+            "sha256": "8113a1e9e5e3e00f62c6ac323138f5a234938041e8a70cdc59622d9313588ff1",
+            "type": "image/png",
+            "pixels": {
+              "width": 337,
+              "height": 700,
+              "transparent": 232390,
+              "painted": 3510,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 337,
+                "height": 700,
+                "x": 174,
+                "y": 303,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "581e956d-8fdf-4c8c-82fc-aeae1440b573",
+                "revision": 8,
+                "partial": true,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          },
+          {
+            "label": "clipboard-denied",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-readonly\\view-image-products-CmyYqy\\clipboard-denied.png",
+            "bytes": 17218,
+            "sha256": "8113a1e9e5e3e00f62c6ac323138f5a234938041e8a70cdc59622d9313588ff1",
+            "type": "image/png",
+            "pixels": {
+              "width": 337,
+              "height": 700,
+              "transparent": 232390,
+              "painted": 3510,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 337,
+                "height": 700,
+                "x": 174,
+                "y": 303,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "581e956d-8fdf-4c8c-82fc-aeae1440b573",
+                "revision": 8,
+                "partial": true,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": false,
+            "denied": true
+          },
+          {
+            "label": "clipboard-late-ack",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-readonly\\view-image-products-CmyYqy\\clipboard-late-ack.png",
+            "bytes": 16978,
+            "sha256": "3169be2b263c90fcef03a6096172576ffc68272f1a872f8533cd9ddc3a307caa",
+            "type": "image/png",
+            "pixels": {
+              "width": 337,
+              "height": 671,
+              "transparent": 222614,
+              "painted": 3513,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 337,
+                "height": 671,
+                "x": 174,
+                "y": 288,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "581e956d-8fdf-4c8c-82fc-aeae1440b573",
+                "revision": 8,
+                "partial": true,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          },
+          {
+            "label": "local-light-dpr-two",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-readonly\\view-image-products-CmyYqy\\local-light-dpr-two.png",
+            "bytes": 27224,
+            "sha256": "26575a84a8b62e35ec52c234b500fa7ca16702b1d1201ae83f5ae3168c98f64a",
+            "type": "image/png",
+            "pixels": {
+              "width": 673,
+              "height": 1401,
+              "transparent": 940827,
+              "painted": 2046,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 673,
+                "height": 1401,
+                "x": 336,
+                "y": 700,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 2.0000000298023224,
+                "leaf": "581e956d-8fdf-4c8c-82fc-aeae1440b573",
+                "revision": 6,
+                "partial": true,
+                "nodes": 1,
+                "arrows": 0,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          },
+          {
+            "label": "view-image-canvas",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-readonly\\view-image-products-CmyYqy\\view-image-canvas.png",
+            "bytes": 32111,
+            "sha256": "8e7c28d443b88dd802aa4fd9bcb67846b407503056b11281e95171b92a562b72",
+            "format": "png",
+            "filename": "Image menus board.png",
+            "pixels": {
+              "width": 1000,
+              "height": 700,
+              "transparent": 0,
+              "painted": 700000,
+              "sample": null,
+              "expected": null
+            },
+            "documentOwn": true,
+            "dirty": false,
+            "localContent": false,
+            "backgrounds": false,
+            "type": "image/png",
+            "download": {
+              "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-readonly\\view-image-downloads-SEMCCC\\Image menus board.png",
+              "sha256": "8e7c28d443b88dd802aa4fd9bcb67846b407503056b11281e95171b92a562b72"
+            }
+          },
+          {
+            "label": "popup-transparent",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-readonly\\view-image-products-CmyYqy\\popup-transparent.png",
+            "bytes": 31810,
+            "sha256": "a68e25a9a0a9093a5331d63d07b8dc8ca0a57b77d251a57d4126639e873a7cb5",
+            "type": "image/png",
+            "pixels": {
+              "width": 680,
+              "height": 545,
+              "transparent": 359227,
+              "painted": 11373,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 680,
+                "height": 545,
+                "x": 352,
+                "y": 177,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "b9cbdb4f-c097-4408-ab2e-366611099ccf",
+                "revision": 4,
+                "partial": true,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          },
+          {
+            "label": "view-image-popup-canvas",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-readonly\\view-image-products-CmyYqy\\view-image-popup-canvas.png",
+            "bytes": 32111,
+            "sha256": "8e7c28d443b88dd802aa4fd9bcb67846b407503056b11281e95171b92a562b72",
+            "format": "png",
+            "filename": "Image menus popup.png",
+            "pixels": {
+              "width": 1000,
+              "height": 700,
+              "transparent": 0,
+              "painted": 700000,
+              "sample": null,
+              "expected": null
+            },
+            "documentOwn": true,
+            "dirty": false,
+            "localContent": false,
+            "backgrounds": false,
+            "type": "image/png",
+            "download": {
+              "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-readonly\\view-image-downloads-SEMCCC\\Image menus popup.png",
+              "sha256": "8e7c28d443b88dd802aa4fd9bcb67846b407503056b11281e95171b92a562b72"
+            }
+          }
+        ],
+        "limits": [
+          "Synthetic hidden local native/OPFS/cached-read-only application runs; retained default 1.15.1 static reference, no latest-upstream, physical OS clipboard/picker or deployment claim.",
+          "Real PNG capture/encode/decode/pixels and actual files in an owned download directory; only navigator.clipboard.write is replaced by a recording/denial/deferred-ack boundary. System clipboard contents are never read or overwritten.",
+          "Known Canvas drafts are applied through TextFileView data plus its normal dirty notification without scheduling a save; Markdown drafts use trusted Enter/text and Undo. The browser Canvas pane entry is a Slopsidian extension to the retained desktop-only reference."
+        ],
+        "initial": {
+          "leaf": "581e956d-8fdf-4c8c-82fc-aeae1440b573",
+          "source": "cff4dc3f-296c-4a51-a2da-605ba099d79a",
+          "peer": "d7f46c71-4437-484c-ab5e-a844d16824cf",
+          "readOnly": true,
+          "viewport": {
+            "width": 1400,
+            "height": 912
+          }
+        },
+        "global": {
+          "witness": {
+            "width": 337,
+            "height": 700,
+            "x": 174,
+            "y": 303,
+            "rgba": [
+              86,
+              169,
+              34,
+              89
+            ],
+            "ratio": 1.0000000149011612,
+            "leaf": "581e956d-8fdf-4c8c-82fc-aeae1440b573",
+            "revision": 8,
+            "partial": true,
+            "nodes": 4,
+            "arrows": 2,
+            "ownerDocument": true
+          },
+          "record": {
+            "label": "global-transparent",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-readonly\\view-image-products-CmyYqy\\global-transparent.png",
+            "bytes": 17218,
+            "sha256": "8113a1e9e5e3e00f62c6ac323138f5a234938041e8a70cdc59622d9313588ff1",
+            "type": "image/png",
+            "pixels": {
+              "width": 337,
+              "height": 700,
+              "transparent": 232390,
+              "painted": 3510,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 337,
+                "height": 700,
+                "x": 174,
+                "y": 303,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "581e956d-8fdf-4c8c-82fc-aeae1440b573",
+                "revision": 8,
+                "partial": true,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          }
+        },
+        "local": {
+          "witness": {
+            "width": 673,
+            "height": 1401,
+            "x": 336,
+            "y": 700,
+            "rgba": [
+              86,
+              169,
+              34,
+              89
+            ],
+            "ratio": 2.0000000298023224,
+            "leaf": "581e956d-8fdf-4c8c-82fc-aeae1440b573",
+            "revision": 6,
+            "partial": true,
+            "nodes": 1,
+            "arrows": 0,
+            "ownerDocument": true
+          },
+          "record": {
+            "label": "local-light-dpr-two",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-readonly\\view-image-products-CmyYqy\\local-light-dpr-two.png",
+            "bytes": 27224,
+            "sha256": "26575a84a8b62e35ec52c234b500fa7ca16702b1d1201ae83f5ae3168c98f64a",
+            "type": "image/png",
+            "pixels": {
+              "width": 673,
+              "height": 1401,
+              "transparent": 940827,
+              "painted": 2046,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 673,
+                "height": 1401,
+                "x": 336,
+                "y": 700,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 2.0000000298023224,
+                "leaf": "581e956d-8fdf-4c8c-82fc-aeae1440b573",
+                "revision": 6,
+                "partial": true,
+                "nodes": 1,
+                "arrows": 0,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          }
+        },
+        "canvas": {
+          "label": "view-image-canvas",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-readonly\\view-image-products-CmyYqy\\view-image-canvas.png",
+          "bytes": 32111,
+          "sha256": "8e7c28d443b88dd802aa4fd9bcb67846b407503056b11281e95171b92a562b72",
+          "format": "png",
+          "filename": "Image menus board.png",
+          "pixels": {
+            "width": 1000,
+            "height": 700,
+            "transparent": 0,
+            "painted": 700000,
+            "sample": null,
+            "expected": null
+          },
+          "documentOwn": true,
+          "dirty": false,
+          "localContent": false,
+          "backgrounds": false,
+          "type": "image/png",
+          "download": {
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-readonly\\view-image-downloads-SEMCCC\\Image menus board.png",
+            "sha256": "8e7c28d443b88dd802aa4fd9bcb67846b407503056b11281e95171b92a562b72"
+          }
+        },
+        "narrow": {
+          "x": 202,
+          "y": 40,
+          "right": 412,
+          "bottom": 434,
+          "width": 420,
+          "height": 1000
+        },
+        "popupGraph": {
+          "witness": {
+            "width": 680,
+            "height": 545,
+            "x": 352,
+            "y": 177,
+            "rgba": [
+              86,
+              169,
+              34,
+              89
+            ],
+            "ratio": 1.0000000149011612,
+            "leaf": "b9cbdb4f-c097-4408-ab2e-366611099ccf",
+            "revision": 4,
+            "partial": true,
+            "nodes": 4,
+            "arrows": 2,
+            "ownerDocument": true
+          },
+          "record": {
+            "label": "popup-transparent",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-readonly\\view-image-products-CmyYqy\\popup-transparent.png",
+            "bytes": 31810,
+            "sha256": "a68e25a9a0a9093a5331d63d07b8dc8ca0a57b77d251a57d4126639e873a7cb5",
+            "type": "image/png",
+            "pixels": {
+              "width": 680,
+              "height": 545,
+              "transparent": 359227,
+              "painted": 11373,
+              "sample": [
+                86,
+                169,
+                34,
+                89
+              ],
+              "expected": {
+                "width": 680,
+                "height": 545,
+                "x": 352,
+                "y": 177,
+                "rgba": [
+                  86,
+                  169,
+                  34,
+                  89
+                ],
+                "ratio": 1.0000000149011612,
+                "leaf": "b9cbdb4f-c097-4408-ab2e-366611099ccf",
+                "revision": 4,
+                "partial": true,
+                "nodes": 4,
+                "arrows": 2,
+                "ownerDocument": true
+              }
+            },
+            "acknowledged": true
+          }
+        },
+        "popupCanvas": {
+          "label": "view-image-popup-canvas",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-readonly\\view-image-products-CmyYqy\\view-image-popup-canvas.png",
+          "bytes": 32111,
+          "sha256": "8e7c28d443b88dd802aa4fd9bcb67846b407503056b11281e95171b92a562b72",
+          "format": "png",
+          "filename": "Image menus popup.png",
+          "pixels": {
+            "width": 1000,
+            "height": 700,
+            "transparent": 0,
+            "painted": 700000,
+            "sample": null,
+            "expected": null
+          },
+          "documentOwn": true,
+          "dirty": false,
+          "localContent": false,
+          "backgrounds": false,
+          "type": "image/png",
+          "download": {
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-owner-menus-2026-12-27\\candidate-4-readonly\\view-image-downloads-SEMCCC\\Image menus popup.png",
+            "sha256": "8e7c28d443b88dd802aa4fd9bcb67846b407503056b11281e95171b92a562b72"
+          }
+        },
+        "editors": [
+          {
+            "id": "cff4dc3f-296c-4a51-a2da-605ba099d79a",
+            "dirty": false,
+            "exact": true
+          },
+          {
+            "id": "d7f46c71-4437-484c-ab5e-a844d16824cf",
+            "dirty": false,
+            "exact": true
+          }
+        ],
+        "ports": {
+          "clipboardDescriptorsRestored": true,
+          "systemClipboardUntouched": true,
+          "objectUrlsReleased": true,
+          "knownCanvasDraftsRestored": true
+        },
+        "cleanup": {
+          "originalsExact": true,
+          "sourceContentsExact": true,
+          "layoutExact": true,
+          "recentsExact": true,
+          "activeExact": true,
+          "ownedClosed": true,
+          "themeRestored": true
+        },
+        "realmAudit": {
+          "restored": true,
+          "records": [
+            {
+              "name": "slopsidian-popout-ce7f4172-362e-4789-950c-f8ffca06ae59",
+              "errors": [],
+              "pageHidden": true
+            }
+          ]
+        }
+      },
+      "windowAudit": {
+        "status": "passed",
+        "records": 4,
+        "windows": 2,
+        "show": 0,
+        "focus": 0
+      }
+    }
+  },
+  "applicationScreenshots": 33,
+  "actualPngOutputs": 6,
+  "images": 39,
+  "receipt": ".runtime/evidence/view-image-menus-validated-2026-12-27/receipt.json",
+  "reference": {
+    "version": "1.15.1",
+    "kind": "retained default static local JS",
+    "freshUpstreamRuntime": false
+  },
+  "limits": [
+    "Synthetic local native/OPFS/cached-read-only runs; no remote integration or deployment claim.",
+    "Only navigator.clipboard.write is replaced by a declared recording/denial/deferred-acknowledgement port. PNG capture, encoding, decoding and pixels are actual; system clipboard contents are never accessed.",
+    "Canvas uses actual downloads in owned directories through CDP, without native pickers. Its existing long review is scrollable and retains presentation follow-up.",
+    "Retained reference Canvas pane entry is desktop-only; browser exposure is an explicit Slopsidian extension.",
+    "No physical OS input, native picker, complete private/provider integration, general foreground sampling or full mobile presentation acceptance."
+  ]
+}

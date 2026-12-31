@@ -1,0 +1,20 @@
+﻿# Exact reference source Ω
+opaque: {integer: 9007199254740993, spelling: 0012}
+filters: file.inFolder("Rows")
+formulas:
+  New name: "points * 2" # definition kept
+  Derived: 'formula["New name"] + formula[[selector].map(if(value.isType("String") && value.lower() == "old", "New name", value))[0]]' # dependent kept
+  Target: 'file("RenamedTarget.md").properties.score'
+  Child: 'file("Moved/Child.md").properties.score'
+  Row: file
+  Has: 'formula.Row.hasProperty("points")'
+  Via: formula.Row.properties.points
+properties:
+  formula.New name: {displayName: "Computed Ω"}
+views:
+  - type: table
+    name: Main
+    order: [file.name, formula.New name, formula.Derived, formula.Target, formula.Child, formula.Has, formula.Via]
+    sort: [{property: file.name, direction: ASC}]
+    summaries: {formula.Derived: Sum}
+# Tail Ω

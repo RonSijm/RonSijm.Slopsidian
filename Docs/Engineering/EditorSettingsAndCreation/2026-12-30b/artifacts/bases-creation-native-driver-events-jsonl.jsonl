@@ -1,0 +1,480 @@
+{"id":1,"phase":"boot","command":"send","detail":"Emulation.setDeviceMetricsOverride","status":"started"}
+{"id":1,"command":"send","status":"completed","elapsedMs":22.262300000000323}
+{"id":2,"phase":"boot","command":"evaluate","detail":"document.querySelector(\"#core-settings-stash\")?.dataset.coreVerificationSource","status":"started"}
+{"id":2,"command":"evaluate","status":"completed","elapsedMs":6.910100000000057}
+{"id":3,"phase":"boot","command":"wait","detail":"app.workspace.layoutReady&&!app.changingVault&&!app.core.busy&&!app.metadataCache.pending&&!!app.vault.getFileByPath(\"Create.base\")","status":"started"}
+{"id":3,"command":"wait","status":"completed","elapsedMs":953.4312999999997}
+{"id":4,"phase":"boot","command":"evaluate","detail":"(()=>{const tasks=globalThis.__creationTasks??=Object.create(null);if(tasks[\"open-fixture\"])throw Error(\"Duplicate creation operation\");const state=tasks[\"open-fixture\"]={done:false,error:null};void Promise.resolve().then(()=>((async()=>{await app.openFile(\"Peer.md\");globalThis.__creation={peer:app.workspace.activeLeaf};const base=app.workspace.getLeaf(\"tab\");await base.setViewState({type:\"bases\",state:{file:\"Create.base\",view:\"Main\"},active:true});__creation.base=base})())).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":4,"command":"evaluate","status":"completed","elapsedMs":50.641200000000026}
+{"id":5,"phase":"boot","command":"wait","detail":"__creationTasks[\"open-fixture\"].done","status":"started"}
+{"id":5,"command":"wait","status":"completed","elapsedMs":368.4546999999993}
+{"id":6,"phase":"boot","command":"evaluate","detail":"__creationTasks[\"open-fixture\"]","status":"started"}
+{"id":6,"command":"evaluate","status":"completed","elapsedMs":65.41730000000007}
+{"id":7,"phase":"boot","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Create.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.contentEl.dataset.basesComplete===\"true\"&&!app.metadataCache.pending&&!app.core.busy&&!app.workspace.notification})()","status":"started"}
+{"id":7,"command":"wait","status":"completed","elapsedMs":55.40730000000076}
+{"id":8,"phase":"boot","command":"evaluate","detail":"[...__creation.base.view.issues.querySelectorAll(\"li\")].map(n=>n.textContent)","status":"started"}
+{"id":8,"command":"evaluate","status":"completed","elapsedMs":3.561200000000099}
+{"id":9,"phase":"boot","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":9,"command":"evaluate","status":"completed","elapsedMs":21.224299999999857}
+{"id":10,"phase":"boot","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":10,"command":"send","status":"completed","elapsedMs":399.2993999999999}
+{"id":11,"phase":"real unrelated peer draft","command":"evaluate","detail":"app.workspace.setActiveLeaf(__creation.peer)","status":"started"}
+{"id":11,"command":"evaluate","status":"completed","elapsedMs":43.73480000000018}
+{"id":12,"phase":"real unrelated peer draft","command":"evaluate","detail":"__creation.peer.id","status":"started"}
+{"id":12,"command":"evaluate","status":"completed","elapsedMs":9.52850000000035}
+{"id":13,"phase":"real unrelated peer draft","command":"click","detail":"[data-leaf-id=\"0f3d380f-264f-41f3-8a4b-d6fc12bd7590\"] .cm-content","status":"started"}
+{"id":13,"command":"click","status":"completed","elapsedMs":259.10099999999966}
+{"id":14,"phase":"real unrelated peer draft","command":"press","detail":"End","status":"started"}
+{"id":14,"command":"press","status":"completed","elapsedMs":137.26819999999952}
+{"id":15,"phase":"real unrelated peer draft","command":"send","detail":"Input.insertText","status":"started"}
+{"id":15,"command":"send","status":"completed","elapsedMs":82.4375}
+{"id":16,"phase":"real unrelated peer draft","command":"press","detail":"ArrowLeft","status":"started"}
+{"id":16,"command":"press","status":"completed","elapsedMs":71.76469999999972}
+{"id":17,"phase":"real unrelated peer draft","command":"press","detail":"ArrowLeft","status":"started"}
+{"id":17,"command":"press","status":"completed","elapsedMs":49.5631999999996}
+{"id":18,"phase":"real unrelated peer draft","command":"press","detail":"ArrowLeft","status":"started"}
+{"id":18,"command":"press","status":"completed","elapsedMs":11.226300000000265}
+{"id":19,"phase":"real unrelated peer draft","command":"wait","detail":"__creation.peer.view.session.dirty","status":"started"}
+{"id":19,"command":"wait","status":"completed","elapsedMs":112.44390000000021}
+{"id":20,"phase":"real unrelated peer draft","command":"evaluate","detail":"(()=>{const p=__creation.peer,v=p.view,e=v.editor,c=app.plugins.modules[\"@codemirror/commands\"];if(e.cm.state.selection.main.empty)throw Error(\"Needs actual nonempty selection\");__creation.peerTuple={view:v,editor:e,session:v.session,cm:e.cm,doc:e.cm.state.doc,selection:e.cm.state.selection,saved:v.session.document,content:e.getValue(),parent:p.parent,tree:p.getRoot(),history:p.history,historyIndex:p.historyIndex,historyJSON:JSON.stringify(p.history),undo:c.undoDepth(e.cm.state),redo:c.redoDepth(e.cm.state)}})()","status":"started"}
+{"id":20,"command":"evaluate","status":"completed","elapsedMs":10.883899999999812}
+{"id":21,"phase":"real unrelated peer draft","command":"evaluate","detail":"app.workspace.setActiveLeaf(__creation.base)","status":"started"}
+{"id":21,"command":"evaluate","status":"completed","elapsedMs":74.33199999999943}
+{"id":22,"phase":"real unrelated peer draft","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Create.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.contentEl.dataset.basesComplete===\"true\"&&!app.metadataCache.pending&&!app.core.busy&&!app.workspace.notification})()","status":"started"}
+{"id":22,"command":"wait","status":"completed","elapsedMs":194.44820000000072}
+{"id":23,"phase":"native explicit null fallback","command":"evaluate","detail":"__creation.base.id","status":"started"}
+{"id":23,"command":"evaluate","status":"completed","elapsedMs":7.767899999999827}
+{"id":24,"phase":"native explicit null fallback","command":"evaluate","detail":"(function captureControl(selector, key, choose) {\n  const node = document.querySelector(selector); if (!node) return null;\n  const panel = node.closest(\".bases-view[data-bases-view]\"); if (!panel) return null;\n  const leaf = app.workspace.getLeafById(panel.dataset.basesView), view = leaf?.view;\n  if (!leaf || view?.contentEl !== panel || !view.isLoaded || !panel.isConnected || !panel.checkVisibility()) throw Error(\"The original Bases controls owner is unavailable\");\n  const kind = node.matches(\"[data-bases-select]\") ? \"views\" : node.matches(\"[data-bases-group]\") ? \"group\" : node.matches(\"[data","status":"started"}
+{"id":24,"command":"evaluate","status":"completed","elapsedMs":8.812199999999393}
+{"id":25,"phase":"native explicit null fallback","command":"evaluate","detail":"(function controlCurrent(key) { return globalThis.__basesControlActions?.get(key)?.current() === true; })(\"bases-control-71188-1\")","status":"started"}
+{"id":25,"command":"evaluate","status":"completed","elapsedMs":3.893300000000636}
+{"id":26,"phase":"native explicit null fallback","command":"click","detail":"[data-bases-view=\"42dbb3a0-4ed8-4070-89c0-725e530a4fd0\"] [data-bases-toolbar-control=\"new\"]","status":"started"}
+{"id":26,"command":"click","status":"completed","elapsedMs":235.3157000000001}
+{"id":27,"phase":"native explicit null fallback","command":"evaluate","detail":"(function releaseControl(key) { const leases = globalThis.__basesControlActions, lease = leases?.get(key); for (const item of lease?.menus ?? []) if (item.node.getAttribute(\"data-bases-driver-menu\") === item.marker) item.node.removeAttribute(\"data-bases-driver-menu\"); if (lease?.inline?.getAttribute(\"data-bases-driver-inline\") === key) lease.inline.removeAttribute(\"data-bases-driver-inline\"); leases?.delete(key); if (!leases?.size) delete globalThis.__basesControlActions; })(\"bases-control-71188-1\")","status":"started"}
+{"id":27,"command":"evaluate","status":"completed","elapsedMs":17.265300000000025}
+{"id":28,"phase":"native explicit null fallback","command":"wait","detail":"!!document.querySelector(\"[data-bases-note-creation]\")&&__creation.base.view.modal.loading===false&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":28,"command":"wait","status":"completed","elapsedMs":101.03319999999985}
+{"id":29,"phase":"native explicit null fallback","command":"evaluate","detail":"__creation.base.view.modal.seed().preserved.includes(\"label\")","status":"started"}
+{"id":29,"command":"evaluate","status":"completed","elapsedMs":7.498500000000604}
+{"id":30,"phase":"native explicit null fallback","command":"click","detail":"[data-bases-note-creation] [data-bases-note-name]","status":"started"}
+{"id":30,"command":"click","status":"completed","elapsedMs":491.9171000000006}
+{"id":31,"phase":"native explicit null fallback","command":"evaluate","detail":"document.activeElement===document.querySelector(\"[data-bases-note-creation] [data-bases-note-name]\")","status":"started"}
+{"id":31,"command":"evaluate","status":"completed","elapsedMs":5.709899999999834}
+{"id":32,"phase":"native explicit null fallback","command":"press","detail":"a","status":"started"}
+{"id":32,"command":"press","status":"completed","elapsedMs":9.451000000000022}
+{"id":33,"phase":"native explicit null fallback","command":"send","detail":"Input.insertText","status":"started"}
+{"id":33,"command":"send","status":"completed","elapsedMs":4.653699999999844}
+{"id":34,"phase":"native explicit null fallback","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":34,"command":"click","status":"completed","elapsedMs":266.08719999999994}
+{"id":35,"phase":"native explicit null fallback","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-create]\")?.checkVisibility()===true","status":"started"}
+{"id":35,"command":"wait","status":"completed","elapsedMs":6.207000000000335}
+{"id":36,"phase":"native explicit null fallback","command":"evaluate","detail":"(()=>{const r=__creation.base.view.modal.review;return{path:r.path,content:r.plan.content,shownPath:document.querySelector(\"[data-bases-note-creation] [data-bases-note-path]\").textContent,shown:document.querySelector(\"[data-bases-note-creation] [data-bases-note-text]\").textContent,receipt:r.receipt}})()","status":"started"}
+{"id":36,"command":"evaluate","status":"completed","elapsedMs":8.320099999999911}
+{"id":37,"phase":"native explicit null fallback","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":37,"command":"evaluate","status":"completed","elapsedMs":160.55119999999897}
+{"id":38,"phase":"native explicit null fallback","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":38,"command":"send","status":"completed","elapsedMs":400.26800000000003}
+{"id":39,"phase":"native explicit null fallback","command":"send","detail":"Emulation.setDeviceMetricsOverride","status":"started"}
+{"id":39,"command":"send","status":"completed","elapsedMs":97.27759999999944}
+{"id":40,"phase":"native explicit null fallback","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":40,"command":"evaluate","status":"completed","elapsedMs":212.1297999999988}
+{"id":41,"phase":"native explicit null fallback","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":41,"command":"send","status":"completed","elapsedMs":219.28729999999996}
+{"id":42,"phase":"native explicit null fallback","command":"send","detail":"Emulation.setDeviceMetricsOverride","status":"started"}
+{"id":42,"command":"send","status":"completed","elapsedMs":61.01419999999962}
+{"id":43,"phase":"native explicit null fallback","command":"click","detail":"[data-bases-note-creation] [data-bases-note-create]","status":"started"}
+{"id":43,"command":"click","status":"completed","elapsedMs":278.77449999999953}
+{"id":44,"phase":"native explicit null fallback","command":"wait","detail":"__creation.base.view.modal.review.receipt.completed===true","status":"started"}
+{"id":44,"command":"wait","status":"completed","elapsedMs":1369.2506000000012}
+{"id":45,"phase":"native explicit null fallback","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Rows/Native null Ω.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":45,"command":"evaluate","status":"completed","elapsedMs":26.6304999999993}
+{"id":46,"phase":"native explicit null fallback","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":46,"command":"evaluate","status":"completed","elapsedMs":38.54989999999998}
+{"id":47,"phase":"native explicit null fallback","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":47,"command":"send","status":"completed","elapsedMs":491.47129999999925}
+{"id":48,"phase":"native explicit null fallback","command":"click","detail":"[data-bases-note-creation] [data-bases-note-cancel]","status":"started"}
+{"id":48,"command":"click","status":"completed","elapsedMs":312.2584999999999}
+{"id":49,"phase":"native explicit null fallback","command":"wait","detail":"!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":49,"command":"wait","status":"completed","elapsedMs":46.449500000000626}
+{"id":50,"phase":"native explicit null fallback","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Create.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.contentEl.dataset.basesComplete===\"true\"&&!app.metadataCache.pending&&!app.core.busy&&!app.workspace.notification})()","status":"started"}
+{"id":50,"command":"wait","status":"completed","elapsedMs":61.14059999999881}
+{"id":51,"phase":"native explicit null fallback","command":"evaluate","detail":"(()=>{const p=__creation.peer,t=__creation.peerTuple,v=p.view,e=v.editor,s=v.session,c=app.plugins.modules[\"@codemirror/commands\"];return{sameView:v===t.view,sameEditor:e===t.editor,sameSession:s===t.session,sameCM:e.cm===t.cm,sameDoc:e.cm.state.doc===t.doc,sameSelection:e.cm.state.selection===t.selection,sameSaved:s.document===t.saved,text:e.getValue()===t.content,dirty:s.dirty,sameParent:p.parent===t.parent,sameTree:p.getRoot()===t.tree,sameHistory:p.history===t.history&&p.historyIndex===t.historyIndex&&JSON.stringify(p.history)===t.historyJSON,undo:c.undoDepth(e.cm.state)===t.undo,redo:c.re","status":"started"}
+{"id":51,"command":"evaluate","status":"completed","elapsedMs":8.599299999999857}
+{"id":52,"phase":"manual override and removal","command":"evaluate","detail":"__creation.base.id","status":"started"}
+{"id":52,"command":"evaluate","status":"completed","elapsedMs":20.187599999999293}
+{"id":53,"phase":"manual override and removal","command":"evaluate","detail":"(function captureControl(selector, key, choose) {\n  const node = document.querySelector(selector); if (!node) return null;\n  const panel = node.closest(\".bases-view[data-bases-view]\"); if (!panel) return null;\n  const leaf = app.workspace.getLeafById(panel.dataset.basesView), view = leaf?.view;\n  if (!leaf || view?.contentEl !== panel || !view.isLoaded || !panel.isConnected || !panel.checkVisibility()) throw Error(\"The original Bases controls owner is unavailable\");\n  const kind = node.matches(\"[data-bases-select]\") ? \"views\" : node.matches(\"[data-bases-group]\") ? \"group\" : node.matches(\"[data","status":"started"}
+{"id":53,"command":"evaluate","status":"completed","elapsedMs":32.84519999999975}
+{"id":54,"phase":"manual override and removal","command":"evaluate","detail":"(function controlCurrent(key) { return globalThis.__basesControlActions?.get(key)?.current() === true; })(\"bases-control-71188-2\")","status":"started"}
+{"id":54,"command":"evaluate","status":"completed","elapsedMs":9.01640000000043}
+{"id":55,"phase":"manual override and removal","command":"click","detail":"[data-bases-view=\"42dbb3a0-4ed8-4070-89c0-725e530a4fd0\"] [data-bases-toolbar-control=\"new\"]","status":"started"}
+{"id":55,"command":"click","status":"completed","elapsedMs":107.23660000000018}
+{"id":56,"phase":"manual override and removal","command":"evaluate","detail":"(function releaseControl(key) { const leases = globalThis.__basesControlActions, lease = leases?.get(key); for (const item of lease?.menus ?? []) if (item.node.getAttribute(\"data-bases-driver-menu\") === item.marker) item.node.removeAttribute(\"data-bases-driver-menu\"); if (lease?.inline?.getAttribute(\"data-bases-driver-inline\") === key) lease.inline.removeAttribute(\"data-bases-driver-inline\"); leases?.delete(key); if (!leases?.size) delete globalThis.__basesControlActions; })(\"bases-control-71188-2\")","status":"started"}
+{"id":56,"command":"evaluate","status":"completed","elapsedMs":11.158900000000358}
+{"id":57,"phase":"manual override and removal","command":"wait","detail":"!!document.querySelector(\"[data-bases-note-creation]\")&&__creation.base.view.modal.loading===false&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":57,"command":"wait","status":"completed","elapsedMs":245.11659999999938}
+{"id":58,"phase":"manual override and removal","command":"evaluate","detail":"[...document.querySelectorAll(\"[data-bases-note-property]\")].findIndex(n=>n.querySelector(\"[data-bases-note-property-name]\").value===\"manual\")","status":"started"}
+{"id":58,"command":"evaluate","status":"completed","elapsedMs":59.71820000000116}
+{"id":59,"phase":"manual override and removal","command":"click","detail":"[data-bases-note-creation] [data-bases-note-property]:nth-child(2) [data-bases-note-property-value]","status":"started"}
+{"id":59,"command":"click","status":"completed","elapsedMs":42.714600000001155}
+{"id":60,"phase":"manual override and removal","command":"evaluate","detail":"document.activeElement===document.querySelector(\"[data-bases-note-creation] [data-bases-note-property]:nth-child(2) [data-bases-note-property-value]\")","status":"started"}
+{"id":60,"command":"evaluate","status":"completed","elapsedMs":10.156600000000253}
+{"id":61,"phase":"manual override and removal","command":"press","detail":"a","status":"started"}
+{"id":61,"command":"press","status":"completed","elapsedMs":12.570099999999002}
+{"id":62,"phase":"manual override and removal","command":"send","detail":"Input.insertText","status":"started"}
+{"id":62,"command":"send","status":"completed","elapsedMs":7.729900000000271}
+{"id":63,"phase":"manual override and removal","command":"click","detail":"[data-bases-note-preserved-remove=\"label\"]","status":"started"}
+{"id":63,"command":"click","status":"completed","elapsedMs":397.8212000000003}
+{"id":64,"phase":"manual override and removal","command":"click","detail":"[data-bases-note-creation] [data-bases-note-name]","status":"started"}
+{"id":64,"command":"click","status":"completed","elapsedMs":155.863800000001}
+{"id":65,"phase":"manual override and removal","command":"evaluate","detail":"document.activeElement===document.querySelector(\"[data-bases-note-creation] [data-bases-note-name]\")","status":"started"}
+{"id":65,"command":"evaluate","status":"completed","elapsedMs":4.370899999999892}
+{"id":66,"phase":"manual override and removal","command":"press","detail":"a","status":"started"}
+{"id":66,"command":"press","status":"completed","elapsedMs":5.523199999999633}
+{"id":67,"phase":"manual override and removal","command":"send","detail":"Input.insertText","status":"started"}
+{"id":67,"command":"send","status":"completed","elapsedMs":4.9914000000007945}
+{"id":68,"phase":"manual override and removal","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":68,"command":"click","status":"completed","elapsedMs":107.56840000000011}
+{"id":69,"phase":"manual override and removal","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-create]\")?.checkVisibility()===true","status":"started"}
+{"id":69,"command":"wait","status":"completed","elapsedMs":165.2504000000008}
+{"id":70,"phase":"manual override and removal","command":"evaluate","detail":"(()=>{const r=__creation.base.view.modal.review;return{path:r.path,content:r.plan.content,shownPath:document.querySelector(\"[data-bases-note-creation] [data-bases-note-path]\").textContent,shown:document.querySelector(\"[data-bases-note-creation] [data-bases-note-text]\").textContent,receipt:r.receipt}})()","status":"started"}
+{"id":70,"command":"evaluate","status":"completed","elapsedMs":9.788699999999153}
+{"id":71,"phase":"manual override and removal","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":71,"command":"evaluate","status":"completed","elapsedMs":22.68739999999889}
+{"id":72,"phase":"manual override and removal","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":72,"command":"send","status":"completed","elapsedMs":199.9894000000004}
+{"id":73,"phase":"manual override and removal","command":"click","detail":"[data-bases-note-creation] [data-bases-note-cancel]","status":"started"}
+{"id":73,"command":"click","status":"completed","elapsedMs":61.3737000000001}
+{"id":74,"phase":"manual override and removal","command":"wait","detail":"!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":74,"command":"wait","status":"completed","elapsedMs":6.725300000000061}
+{"id":75,"phase":"manual override and removal","command":"evaluate","detail":"app.vault.getAbstractFileByPath(\"Rows/Cancelled manual Ω.md\")","status":"started"}
+{"id":75,"command":"evaluate","status":"completed","elapsedMs":9.828899999998612}
+{"id":76,"phase":"manual override and removal","command":"evaluate","detail":"(()=>{const p=__creation.peer,t=__creation.peerTuple,v=p.view,e=v.editor,s=v.session,c=app.plugins.modules[\"@codemirror/commands\"];return{sameView:v===t.view,sameEditor:e===t.editor,sameSession:s===t.session,sameCM:e.cm===t.cm,sameDoc:e.cm.state.doc===t.doc,sameSelection:e.cm.state.selection===t.selection,sameSaved:s.document===t.saved,text:e.getValue()===t.content,dirty:s.dirty,sameParent:p.parent===t.parent,sameTree:p.getRoot()===t.tree,sameHistory:p.history===t.history&&p.historyIndex===t.historyIndex&&JSON.stringify(p.history)===t.historyJSON,undo:c.undoDepth(e.cm.state)===t.undo,redo:c.re","status":"started"}
+{"id":76,"command":"evaluate","status":"completed","elapsedMs":9.994500000000698}
+{"id":77,"phase":"create-only conflict","command":"evaluate","detail":"__creation.base.id","status":"started"}
+{"id":77,"command":"evaluate","status":"completed","elapsedMs":6.473200000000361}
+{"id":78,"phase":"create-only conflict","command":"evaluate","detail":"(function captureControl(selector, key, choose) {\n  const node = document.querySelector(selector); if (!node) return null;\n  const panel = node.closest(\".bases-view[data-bases-view]\"); if (!panel) return null;\n  const leaf = app.workspace.getLeafById(panel.dataset.basesView), view = leaf?.view;\n  if (!leaf || view?.contentEl !== panel || !view.isLoaded || !panel.isConnected || !panel.checkVisibility()) throw Error(\"The original Bases controls owner is unavailable\");\n  const kind = node.matches(\"[data-bases-select]\") ? \"views\" : node.matches(\"[data-bases-group]\") ? \"group\" : node.matches(\"[data","status":"started"}
+{"id":78,"command":"evaluate","status":"completed","elapsedMs":214.9510999999984}
+{"id":79,"phase":"create-only conflict","command":"evaluate","detail":"(function controlCurrent(key) { return globalThis.__basesControlActions?.get(key)?.current() === true; })(\"bases-control-71188-3\")","status":"started"}
+{"id":79,"command":"evaluate","status":"completed","elapsedMs":10.262899999999718}
+{"id":80,"phase":"create-only conflict","command":"click","detail":"[data-bases-view=\"42dbb3a0-4ed8-4070-89c0-725e530a4fd0\"] [data-bases-toolbar-control=\"new\"]","status":"started"}
+{"id":80,"command":"click","status":"completed","elapsedMs":64.91560000000027}
+{"id":81,"phase":"create-only conflict","command":"evaluate","detail":"(function releaseControl(key) { const leases = globalThis.__basesControlActions, lease = leases?.get(key); for (const item of lease?.menus ?? []) if (item.node.getAttribute(\"data-bases-driver-menu\") === item.marker) item.node.removeAttribute(\"data-bases-driver-menu\"); if (lease?.inline?.getAttribute(\"data-bases-driver-inline\") === key) lease.inline.removeAttribute(\"data-bases-driver-inline\"); leases?.delete(key); if (!leases?.size) delete globalThis.__basesControlActions; })(\"bases-control-71188-3\")","status":"started"}
+{"id":81,"command":"evaluate","status":"completed","elapsedMs":21.367499999998472}
+{"id":82,"phase":"create-only conflict","command":"wait","detail":"!!document.querySelector(\"[data-bases-note-creation]\")&&__creation.base.view.modal.loading===false&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":82,"command":"wait","status":"completed","elapsedMs":18.947299999999814}
+{"id":83,"phase":"create-only conflict","command":"click","detail":"[data-bases-note-creation] [data-bases-note-name]","status":"started"}
+{"id":83,"command":"click","status":"completed","elapsedMs":251.9998999999989}
+{"id":84,"phase":"create-only conflict","command":"evaluate","detail":"document.activeElement===document.querySelector(\"[data-bases-note-creation] [data-bases-note-name]\")","status":"started"}
+{"id":84,"command":"evaluate","status":"completed","elapsedMs":8.6208000000006}
+{"id":85,"phase":"create-only conflict","command":"press","detail":"a","status":"started"}
+{"id":85,"command":"press","status":"completed","elapsedMs":19.340799999999945}
+{"id":86,"phase":"create-only conflict","command":"send","detail":"Input.insertText","status":"started"}
+{"id":86,"command":"send","status":"completed","elapsedMs":15.997799999999188}
+{"id":87,"phase":"create-only conflict","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":87,"command":"click","status":"completed","elapsedMs":260.15970000000016}
+{"id":88,"phase":"create-only conflict","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-status]\").textContent.includes(\"already exists\")","status":"started"}
+{"id":88,"command":"wait","status":"completed","elapsedMs":6.80580000000009}
+{"id":89,"phase":"create-only conflict","command":"evaluate","detail":"__creation.base.view.modal.review===null&&!document.querySelector(\"[data-bases-note-create]\")","status":"started"}
+{"id":89,"command":"evaluate","status":"completed","elapsedMs":5.06210000000101}
+{"id":90,"phase":"create-only conflict","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":90,"command":"evaluate","status":"completed","elapsedMs":82.25900000000001}
+{"id":91,"phase":"create-only conflict","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":91,"command":"send","status":"completed","elapsedMs":609.0110000000004}
+{"id":92,"phase":"create-only conflict","command":"click","detail":"[data-bases-note-creation] [data-bases-note-cancel]","status":"started"}
+{"id":92,"command":"click","status":"completed","elapsedMs":61.8788999999997}
+{"id":93,"phase":"create-only conflict","command":"wait","detail":"!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":93,"command":"wait","status":"completed","elapsedMs":21.222099999999045}
+{"id":94,"phase":"create-only conflict","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Rows/Existing.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":94,"command":"evaluate","status":"completed","elapsedMs":274.53279999999904}
+{"id":95,"phase":"typed clock prototype placement","command":"evaluate","detail":"(()=>{const tasks=globalThis.__creationTasks??=Object.create(null);if(tasks[\"open-Clock.base-94\"])throw Error(\"Duplicate creation operation\");const state=tasks[\"open-Clock.base-94\"]={done:false,error:null};void Promise.resolve().then(()=>(__creation.base.setViewState({type:\"bases\",state:{file:\"Clock.base\",view:\"Main\"},active:true}))).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":95,"command":"evaluate","status":"completed","elapsedMs":20.97609999999986}
+{"id":96,"phase":"typed clock prototype placement","command":"wait","detail":"__creationTasks[\"open-Clock.base-94\"].done","status":"started"}
+{"id":96,"command":"wait","status":"completed","elapsedMs":298.0005000000001}
+{"id":97,"phase":"typed clock prototype placement","command":"evaluate","detail":"__creationTasks[\"open-Clock.base-94\"]","status":"started"}
+{"id":97,"command":"evaluate","status":"completed","elapsedMs":53.6211000000003}
+{"id":98,"phase":"typed clock prototype placement","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Clock.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.contentEl.dataset.basesComplete===\"true\"&&!app.metadataCache.pending&&!app.core.busy&&!app.workspace.notification})()","status":"started"}
+{"id":98,"command":"wait","status":"completed","elapsedMs":5.967500000002474}
+{"id":99,"phase":"typed clock prototype placement","command":"evaluate","detail":"[...__creation.base.view.issues.querySelectorAll(\"li\")].map(n=>n.textContent)","status":"started"}
+{"id":99,"command":"evaluate","status":"completed","elapsedMs":4.569600000002538}
+{"id":100,"phase":"typed clock prototype placement","command":"evaluate","detail":"__creation.base.id","status":"started"}
+{"id":100,"command":"evaluate","status":"completed","elapsedMs":6.077300000000832}
+{"id":101,"phase":"typed clock prototype placement","command":"evaluate","detail":"(function captureControl(selector, key, choose) {\n  const node = document.querySelector(selector); if (!node) return null;\n  const panel = node.closest(\".bases-view[data-bases-view]\"); if (!panel) return null;\n  const leaf = app.workspace.getLeafById(panel.dataset.basesView), view = leaf?.view;\n  if (!leaf || view?.contentEl !== panel || !view.isLoaded || !panel.isConnected || !panel.checkVisibility()) throw Error(\"The original Bases controls owner is unavailable\");\n  const kind = node.matches(\"[data-bases-select]\") ? \"views\" : node.matches(\"[data-bases-group]\") ? \"group\" : node.matches(\"[data","status":"started"}
+{"id":101,"command":"evaluate","status":"completed","elapsedMs":5.846099999998842}
+{"id":102,"phase":"typed clock prototype placement","command":"evaluate","detail":"(function controlCurrent(key) { return globalThis.__basesControlActions?.get(key)?.current() === true; })(\"bases-control-71188-4\")","status":"started"}
+{"id":102,"command":"evaluate","status":"completed","elapsedMs":5.4813000000031025}
+{"id":103,"phase":"typed clock prototype placement","command":"click","detail":"[data-bases-view=\"42dbb3a0-4ed8-4070-89c0-725e530a4fd0\"] [data-bases-toolbar-control=\"new\"]","status":"started"}
+{"id":103,"command":"click","status":"completed","elapsedMs":59.48519999999917}
+{"id":104,"phase":"typed clock prototype placement","command":"evaluate","detail":"(function releaseControl(key) { const leases = globalThis.__basesControlActions, lease = leases?.get(key); for (const item of lease?.menus ?? []) if (item.node.getAttribute(\"data-bases-driver-menu\") === item.marker) item.node.removeAttribute(\"data-bases-driver-menu\"); if (lease?.inline?.getAttribute(\"data-bases-driver-inline\") === key) lease.inline.removeAttribute(\"data-bases-driver-inline\"); leases?.delete(key); if (!leases?.size) delete globalThis.__basesControlActions; })(\"bases-control-71188-4\")","status":"started"}
+{"id":104,"command":"evaluate","status":"completed","elapsedMs":7.4320000000006985}
+{"id":105,"phase":"typed clock prototype placement","command":"wait","detail":"!!document.querySelector(\"[data-bases-note-creation]\")&&__creation.base.view.modal.loading===false&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":105,"command":"wait","status":"completed","elapsedMs":13.851999999998952}
+{"id":106,"phase":"typed clock prototype placement","command":"evaluate","detail":"(()=>{const m=__creation.base.view.modal;return{now:m.defaults?.prototypeTypes,folder:m.defaults?.folder,name:document.querySelector(\"[data-bases-note-name]\").value,hour:window.moment().format(\"HH\")}})()","status":"started"}
+{"id":106,"command":"evaluate","status":"completed","elapsedMs":76.76080000000002}
+{"id":107,"phase":"typed clock prototype placement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-body]","status":"started"}
+{"id":107,"command":"click","status":"completed","elapsedMs":122.21110000000044}
+{"id":108,"phase":"typed clock prototype placement","command":"evaluate","detail":"document.activeElement===document.querySelector(\"[data-bases-note-creation] [data-bases-note-body]\")","status":"started"}
+{"id":108,"command":"evaluate","status":"completed","elapsedMs":8.40769999999975}
+{"id":109,"phase":"typed clock prototype placement","command":"press","detail":"a","status":"started"}
+{"id":109,"command":"press","status":"completed","elapsedMs":14.844099999998434}
+{"id":110,"phase":"typed clock prototype placement","command":"send","detail":"Input.insertText","status":"started"}
+{"id":110,"command":"send","status":"completed","elapsedMs":14.413400000001275}
+{"id":111,"phase":"typed clock prototype placement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-name]","status":"started"}
+{"id":111,"command":"click","status":"completed","elapsedMs":336.1054000000004}
+{"id":112,"phase":"typed clock prototype placement","command":"evaluate","detail":"document.activeElement===document.querySelector(\"[data-bases-note-creation] [data-bases-note-name]\")","status":"started"}
+{"id":112,"command":"evaluate","status":"completed","elapsedMs":11.19800000000032}
+{"id":113,"phase":"typed clock prototype placement","command":"press","detail":"a","status":"started"}
+{"id":113,"command":"press","status":"completed","elapsedMs":12.878799999998591}
+{"id":114,"phase":"typed clock prototype placement","command":"send","detail":"Input.insertText","status":"started"}
+{"id":114,"command":"send","status":"completed","elapsedMs":9.140000000003056}
+{"id":115,"phase":"typed clock prototype placement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":115,"command":"click","status":"completed","elapsedMs":74.67819999999847}
+{"id":116,"phase":"typed clock prototype placement","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-create]\")?.checkVisibility()===true","status":"started"}
+{"id":116,"command":"wait","status":"completed","elapsedMs":19.442699999999604}
+{"id":117,"phase":"typed clock prototype placement","command":"evaluate","detail":"(()=>{const r=__creation.base.view.modal.review;return{path:r.path,content:r.plan.content,shownPath:document.querySelector(\"[data-bases-note-creation] [data-bases-note-path]\").textContent,shown:document.querySelector(\"[data-bases-note-creation] [data-bases-note-text]\").textContent,receipt:r.receipt}})()","status":"started"}
+{"id":117,"command":"evaluate","status":"completed","elapsedMs":13.279099999999744}
+{"id":118,"phase":"typed clock prototype placement","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":118,"command":"evaluate","status":"completed","elapsedMs":537.9231999999975}
+{"id":119,"phase":"typed clock prototype placement","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":119,"command":"send","status":"completed","elapsedMs":307.0646000000015}
+{"id":120,"phase":"typed clock prototype placement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-create]","status":"started"}
+{"id":120,"command":"click","status":"completed","elapsedMs":232.10559999999896}
+{"id":121,"phase":"typed clock prototype placement","command":"wait","detail":"__creation.base.view.modal.review.receipt.completed===true","status":"started"}
+{"id":121,"command":"wait","status":"completed","elapsedMs":512.2677999999978}
+{"id":122,"phase":"typed clock prototype placement","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"21/Clock created Ω.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":122,"command":"evaluate","status":"completed","elapsedMs":43.108100000001286}
+{"id":123,"phase":"typed clock prototype placement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-cancel]","status":"started"}
+{"id":123,"command":"click","status":"completed","elapsedMs":132.46659999999974}
+{"id":124,"phase":"typed clock prototype placement","command":"wait","detail":"!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":124,"command":"wait","status":"completed","elapsedMs":212.359800000002}
+{"id":125,"phase":"typed clock prototype placement","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Clock.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.contentEl.dataset.basesComplete===\"true\"&&!app.metadataCache.pending&&!app.core.busy&&!app.workspace.notification})()","status":"started"}
+{"id":125,"command":"wait","status":"completed","elapsedMs":13.217200000002777}
+{"id":126,"phase":"typed clock prototype placement","command":"evaluate","detail":"(()=>{const p=__creation.peer,t=__creation.peerTuple,v=p.view,e=v.editor,s=v.session,c=app.plugins.modules[\"@codemirror/commands\"];return{sameView:v===t.view,sameEditor:e===t.editor,sameSession:s===t.session,sameCM:e.cm===t.cm,sameDoc:e.cm.state.doc===t.doc,sameSelection:e.cm.state.selection===t.selection,sameSaved:s.document===t.saved,text:e.getValue()===t.content,dirty:s.dirty,sameParent:p.parent===t.parent,sameTree:p.getRoot()===t.tree,sameHistory:p.history===t.history&&p.historyIndex===t.historyIndex&&JSON.stringify(p.history)===t.historyJSON,undo:c.undoDepth(e.cm.state)===t.undo,redo:c.re","status":"started"}
+{"id":126,"command":"evaluate","status":"completed","elapsedMs":17.192699999999604}
+{"id":127,"phase":"prototype type changes during held creation","command":"evaluate","detail":"__creation.base.id","status":"started"}
+{"id":127,"command":"evaluate","status":"completed","elapsedMs":9.498900000002322}
+{"id":128,"phase":"prototype type changes during held creation","command":"evaluate","detail":"(function captureControl(selector, key, choose) {\n  const node = document.querySelector(selector); if (!node) return null;\n  const panel = node.closest(\".bases-view[data-bases-view]\"); if (!panel) return null;\n  const leaf = app.workspace.getLeafById(panel.dataset.basesView), view = leaf?.view;\n  if (!leaf || view?.contentEl !== panel || !view.isLoaded || !panel.isConnected || !panel.checkVisibility()) throw Error(\"The original Bases controls owner is unavailable\");\n  const kind = node.matches(\"[data-bases-select]\") ? \"views\" : node.matches(\"[data-bases-group]\") ? \"group\" : node.matches(\"[data","status":"started"}
+{"id":128,"command":"evaluate","status":"completed","elapsedMs":19.84100000000035}
+{"id":129,"phase":"prototype type changes during held creation","command":"evaluate","detail":"(function controlCurrent(key) { return globalThis.__basesControlActions?.get(key)?.current() === true; })(\"bases-control-71188-5\")","status":"started"}
+{"id":129,"command":"evaluate","status":"completed","elapsedMs":13.21730000000025}
+{"id":130,"phase":"prototype type changes during held creation","command":"click","detail":"[data-bases-view=\"42dbb3a0-4ed8-4070-89c0-725e530a4fd0\"] [data-bases-toolbar-control=\"new\"]","status":"started"}
+{"id":130,"command":"click","status":"completed","elapsedMs":57.513300000002346}
+{"id":131,"phase":"prototype type changes during held creation","command":"evaluate","detail":"(function releaseControl(key) { const leases = globalThis.__basesControlActions, lease = leases?.get(key); for (const item of lease?.menus ?? []) if (item.node.getAttribute(\"data-bases-driver-menu\") === item.marker) item.node.removeAttribute(\"data-bases-driver-menu\"); if (lease?.inline?.getAttribute(\"data-bases-driver-inline\") === key) lease.inline.removeAttribute(\"data-bases-driver-inline\"); leases?.delete(key); if (!leases?.size) delete globalThis.__basesControlActions; })(\"bases-control-71188-5\")","status":"started"}
+{"id":131,"command":"evaluate","status":"completed","elapsedMs":4.8989999999976135}
+{"id":132,"phase":"prototype type changes during held creation","command":"wait","detail":"!!document.querySelector(\"[data-bases-note-creation]\")&&__creation.base.view.modal.loading===false&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":132,"command":"wait","status":"completed","elapsedMs":3.9078999999983353}
+{"id":133,"phase":"prototype type changes during held creation","command":"click","detail":"[data-bases-note-creation] [data-bases-note-name]","status":"started"}
+{"id":133,"command":"click","status":"completed","elapsedMs":178.82500000000073}
+{"id":134,"phase":"prototype type changes during held creation","command":"evaluate","detail":"document.activeElement===document.querySelector(\"[data-bases-note-creation] [data-bases-note-name]\")","status":"started"}
+{"id":134,"command":"evaluate","status":"completed","elapsedMs":11.381199999999808}
+{"id":135,"phase":"prototype type changes during held creation","command":"press","detail":"a","status":"started"}
+{"id":135,"command":"press","status":"completed","elapsedMs":16.052299999999377}
+{"id":136,"phase":"prototype type changes during held creation","command":"send","detail":"Input.insertText","status":"started"}
+{"id":136,"command":"send","status":"completed","elapsedMs":5.452799999999115}
+{"id":137,"phase":"prototype type changes during held creation","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":137,"command":"click","status":"completed","elapsedMs":182.77379999999903}
+{"id":138,"phase":"prototype type changes during held creation","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-create]\")?.checkVisibility()===true","status":"started"}
+{"id":138,"command":"wait","status":"completed","elapsedMs":7.634600000001228}
+{"id":139,"phase":"prototype type changes during held creation","command":"evaluate","detail":"(()=>{const r=__creation.base.view.modal.review;return{path:r.path,content:r.plan.content,shownPath:document.querySelector(\"[data-bases-note-creation] [data-bases-note-path]\").textContent,shown:document.querySelector(\"[data-bases-note-creation] [data-bases-note-text]\").textContent,receipt:r.receipt}})()","status":"started"}
+{"id":139,"command":"evaluate","status":"completed","elapsedMs":9.273199999999633}
+{"id":140,"phase":"prototype type changes during held creation","command":"evaluate","detail":"(path=>{const adapter=app.vault.adapter,exists=adapter.exists;let release;const gate=new Promise(r=>release=r),held=globalThis.__creationHeld={path,entered:false,release,adapter,exists};held.wrapper=async function(p){if(p===path){held.entered=true;await gate}return exists.call(this,p)};adapter.exists=held.wrapper})(\"21/Type refused Ω.md\")","status":"started"}
+{"id":140,"command":"evaluate","status":"completed","elapsedMs":10.84100000000035}
+{"id":141,"phase":"prototype type changes during held creation","command":"click","detail":"[data-bases-note-creation] [data-bases-note-create]","status":"started"}
+{"id":141,"command":"click","status":"completed","elapsedMs":263.47149999999965}
+{"id":142,"phase":"prototype type changes during held creation","command":"wait","detail":"__creationHeld.entered","status":"started"}
+{"id":142,"command":"wait","status":"completed","elapsedMs":50.091599999999744}
+{"id":143,"phase":"prototype type changes during held creation","command":"evaluate","detail":"(()=>{const tasks=globalThis.__creationTasks??=Object.create(null);if(tasks[\"change-prototype-type\"])throw Error(\"Duplicate creation operation\");const state=tasks[\"change-prototype-type\"]={done:false,error:null};void Promise.resolve().then(()=>(app.metadataTypeManager.setType(\"day\",\"datetime\"))).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":143,"command":"evaluate","status":"completed","elapsedMs":68.67950000000201}
+{"id":144,"phase":"prototype type changes during held creation","command":"wait","detail":"__creationTasks[\"change-prototype-type\"].done","status":"started"}
+{"id":144,"command":"wait","status":"completed","elapsedMs":141.5589}
+{"id":145,"phase":"prototype type changes during held creation","command":"evaluate","detail":"__creationTasks[\"change-prototype-type\"]","status":"started"}
+{"id":145,"command":"evaluate","status":"completed","elapsedMs":8.545200000000477}
+{"id":146,"phase":"prototype type changes during held creation","command":"evaluate","detail":"(()=>{const h=__creationHeld;if(h.adapter.exists!==h.wrapper)throw Error(\"Different adapter exists owner\");h.release();return true})()","status":"started"}
+{"id":146,"command":"evaluate","status":"completed","elapsedMs":14.004800000002433}
+{"id":147,"phase":"prototype type changes during held creation","command":"wait","detail":"__creation.base.view.modal.terminal===true","status":"started"}
+{"id":147,"command":"wait","status":"completed","elapsedMs":203.03840000000127}
+{"id":148,"phase":"prototype type changes during held creation","command":"evaluate","detail":"(()=>{const m=__creation.base.view.modal;return{receipt:m.review.receipt,text:document.querySelector(\"[data-bases-note-status]\").textContent}})()","status":"started"}
+{"id":148,"command":"evaluate","status":"completed","elapsedMs":11.467499999998836}
+{"id":149,"phase":"prototype type changes during held creation","command":"evaluate","detail":"app.vault.getFileByPath(\"21/Type refused Ω.md\")","status":"started"}
+{"id":149,"command":"evaluate","status":"completed","elapsedMs":115.4452999999994}
+{"id":150,"phase":"prototype type changes during held creation","command":"evaluate","detail":"(()=>{const h=__creationHeld;if(h.adapter.exists!==h.wrapper)throw Error(\"Different adapter exists owner\");h.adapter.exists=h.exists;delete globalThis.__creationHeld})()","status":"started"}
+{"id":150,"command":"evaluate","status":"completed","elapsedMs":13.159299999999348}
+{"id":151,"phase":"prototype type changes during held creation","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":151,"command":"evaluate","status":"completed","elapsedMs":18.96020000000135}
+{"id":152,"phase":"prototype type changes during held creation","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":152,"command":"send","status":"completed","elapsedMs":249.1294999999991}
+{"id":153,"phase":"prototype type changes during held creation","command":"click","detail":"[data-bases-note-creation] [data-bases-note-cancel]","status":"started"}
+{"id":153,"command":"click","status":"completed","elapsedMs":104.93450000000303}
+{"id":154,"phase":"prototype type changes during held creation","command":"wait","detail":"!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":154,"command":"wait","status":"completed","elapsedMs":120.47950000000128}
+{"id":155,"phase":"prototype type changes during held creation","command":"evaluate","detail":"(()=>{const tasks=globalThis.__creationTasks??=Object.create(null);if(tasks[\"restore-prototype-type\"])throw Error(\"Duplicate creation operation\");const state=tasks[\"restore-prototype-type\"]={done:false,error:null};void Promise.resolve().then(()=>(app.metadataTypeManager.setType(\"day\",\"date\"))).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":155,"command":"evaluate","status":"completed","elapsedMs":78.31390000000101}
+{"id":156,"phase":"prototype type changes during held creation","command":"wait","detail":"__creationTasks[\"restore-prototype-type\"].done","status":"started"}
+{"id":156,"command":"wait","status":"completed","elapsedMs":59.787499999998545}
+{"id":157,"phase":"prototype type changes during held creation","command":"evaluate","detail":"__creationTasks[\"restore-prototype-type\"]","status":"started"}
+{"id":157,"command":"evaluate","status":"completed","elapsedMs":9.246699999999691}
+{"id":158,"phase":"prototype type changes during held creation","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Clock.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.contentEl.dataset.basesComplete===\"true\"&&!app.metadataCache.pending&&!app.core.busy&&!app.workspace.notification})()","status":"started"}
+{"id":158,"command":"wait","status":"completed","elapsedMs":225.12550000000192}
+{"id":159,"phase":"prototype type changes during held creation","command":"evaluate","detail":"(()=>{const p=__creation.peer,t=__creation.peerTuple,v=p.view,e=v.editor,s=v.session,c=app.plugins.modules[\"@codemirror/commands\"];return{sameView:v===t.view,sameEditor:e===t.editor,sameSession:s===t.session,sameCM:e.cm===t.cm,sameDoc:e.cm.state.doc===t.doc,sameSelection:e.cm.state.selection===t.selection,sameSaved:s.document===t.saved,text:e.getValue()===t.content,dirty:s.dirty,sameParent:p.parent===t.parent,sameTree:p.getRoot()===t.tree,sameHistory:p.history===t.history&&p.historyIndex===t.historyIndex&&JSON.stringify(p.history)===t.historyJSON,undo:c.undoDepth(e.cm.state)===t.undo,redo:c.re","status":"started"}
+{"id":159,"command":"evaluate","status":"completed","elapsedMs":7.488099999998667}
+{"id":160,"phase":"saved template precedence","command":"evaluate","detail":"(()=>{const tasks=globalThis.__creationTasks??=Object.create(null);if(tasks[\"open-Template.base-159\"])throw Error(\"Duplicate creation operation\");const state=tasks[\"open-Template.base-159\"]={done:false,error:null};void Promise.resolve().then(()=>(__creation.base.setViewState({type:\"bases\",state:{file:\"Template.base\",view:\"Main\"},active:true}))).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":160,"command":"evaluate","status":"completed","elapsedMs":16.589100000001054}
+{"id":161,"phase":"saved template precedence","command":"wait","detail":"__creationTasks[\"open-Template.base-159\"].done","status":"started"}
+{"id":161,"command":"wait","status":"completed","elapsedMs":344.8146000000015}
+{"id":162,"phase":"saved template precedence","command":"evaluate","detail":"__creationTasks[\"open-Template.base-159\"]","status":"started"}
+{"id":162,"command":"evaluate","status":"completed","elapsedMs":4.785500000001775}
+{"id":163,"phase":"saved template precedence","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Template.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.contentEl.dataset.basesComplete===\"true\"&&!app.metadataCache.pending&&!app.core.busy&&!app.workspace.notification})()","status":"started"}
+{"id":163,"command":"wait","status":"completed","elapsedMs":87.09530000000086}
+{"id":164,"phase":"saved template precedence","command":"evaluate","detail":"[...__creation.base.view.issues.querySelectorAll(\"li\")].map(n=>n.textContent)","status":"started"}
+{"id":164,"command":"evaluate","status":"completed","elapsedMs":3.9271000000007916}
+{"id":165,"phase":"saved template precedence","command":"evaluate","detail":"__creation.base.id","status":"started"}
+{"id":165,"command":"evaluate","status":"completed","elapsedMs":3.382999999997992}
+{"id":166,"phase":"saved template precedence","command":"evaluate","detail":"(function captureControl(selector, key, choose) {\n  const node = document.querySelector(selector); if (!node) return null;\n  const panel = node.closest(\".bases-view[data-bases-view]\"); if (!panel) return null;\n  const leaf = app.workspace.getLeafById(panel.dataset.basesView), view = leaf?.view;\n  if (!leaf || view?.contentEl !== panel || !view.isLoaded || !panel.isConnected || !panel.checkVisibility()) throw Error(\"The original Bases controls owner is unavailable\");\n  const kind = node.matches(\"[data-bases-select]\") ? \"views\" : node.matches(\"[data-bases-group]\") ? \"group\" : node.matches(\"[data","status":"started"}
+{"id":166,"command":"evaluate","status":"completed","elapsedMs":14.261599999997998}
+{"id":167,"phase":"saved template precedence","command":"evaluate","detail":"(function controlCurrent(key) { return globalThis.__basesControlActions?.get(key)?.current() === true; })(\"bases-control-71188-6\")","status":"started"}
+{"id":167,"command":"evaluate","status":"completed","elapsedMs":18.346000000001368}
+{"id":168,"phase":"saved template precedence","command":"click","detail":"[data-bases-view=\"42dbb3a0-4ed8-4070-89c0-725e530a4fd0\"] [data-bases-toolbar-control=\"new\"]","status":"started"}
+{"id":168,"command":"click","status":"completed","elapsedMs":170.74369999999908}
+{"id":169,"phase":"saved template precedence","command":"evaluate","detail":"(function releaseControl(key) { const leases = globalThis.__basesControlActions, lease = leases?.get(key); for (const item of lease?.menus ?? []) if (item.node.getAttribute(\"data-bases-driver-menu\") === item.marker) item.node.removeAttribute(\"data-bases-driver-menu\"); if (lease?.inline?.getAttribute(\"data-bases-driver-inline\") === key) lease.inline.removeAttribute(\"data-bases-driver-inline\"); leases?.delete(key); if (!leases?.size) delete globalThis.__basesControlActions; })(\"bases-control-71188-6\")","status":"started"}
+{"id":169,"command":"evaluate","status":"completed","elapsedMs":24.445999999999913}
+{"id":170,"phase":"saved template precedence","command":"wait","detail":"!!document.querySelector(\"[data-bases-note-creation]\")&&__creation.base.view.modal.loading===false&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":170,"command":"wait","status":"completed","elapsedMs":133.97149999999965}
+{"id":171,"phase":"saved template precedence","command":"click","detail":"[data-bases-note-creation] [data-bases-note-name]","status":"started"}
+{"id":171,"command":"click","status":"completed","elapsedMs":121.69499999999971}
+{"id":172,"phase":"saved template precedence","command":"evaluate","detail":"document.activeElement===document.querySelector(\"[data-bases-note-creation] [data-bases-note-name]\")","status":"started"}
+{"id":172,"command":"evaluate","status":"completed","elapsedMs":6.663899999999558}
+{"id":173,"phase":"saved template precedence","command":"press","detail":"a","status":"started"}
+{"id":173,"command":"press","status":"completed","elapsedMs":12.742400000002817}
+{"id":174,"phase":"saved template precedence","command":"send","detail":"Input.insertText","status":"started"}
+{"id":174,"command":"send","status":"completed","elapsedMs":9.066399999999703}
+{"id":175,"phase":"saved template precedence","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":175,"command":"click","status":"completed","elapsedMs":459.3813999999984}
+{"id":176,"phase":"saved template precedence","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-create]\")?.checkVisibility()===true","status":"started"}
+{"id":176,"command":"wait","status":"completed","elapsedMs":3.6814999999987776}
+{"id":177,"phase":"saved template precedence","command":"evaluate","detail":"(()=>{const r=__creation.base.view.modal.review;return{path:r.path,content:r.plan.content,shownPath:document.querySelector(\"[data-bases-note-creation] [data-bases-note-path]\").textContent,shown:document.querySelector(\"[data-bases-note-creation] [data-bases-note-text]\").textContent,receipt:r.receipt}})()","status":"started"}
+{"id":177,"command":"evaluate","status":"completed","elapsedMs":6.989699999998265}
+{"id":178,"phase":"saved template precedence","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":178,"command":"evaluate","status":"completed","elapsedMs":12.119399999999587}
+{"id":179,"phase":"saved template precedence","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":179,"command":"send","status":"completed","elapsedMs":297.97999999999956}
+{"id":180,"phase":"saved template precedence","command":"click","detail":"[data-bases-note-creation] [data-bases-note-create]","status":"started"}
+{"id":180,"command":"click","status":"completed","elapsedMs":63.867200000000594}
+{"id":181,"phase":"saved template precedence","command":"wait","detail":"__creation.base.view.modal.review.receipt.completed===true","status":"started"}
+{"id":181,"command":"wait","status":"completed","elapsedMs":607.2442999999985}
+{"id":182,"phase":"saved template precedence","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Rows/Template created Ω.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":182,"command":"evaluate","status":"completed","elapsedMs":34.52499999999782}
+{"id":183,"phase":"saved template precedence","command":"click","detail":"[data-bases-note-creation] [data-bases-note-cancel]","status":"started"}
+{"id":183,"command":"click","status":"completed","elapsedMs":105.07969999999841}
+{"id":184,"phase":"saved template precedence","command":"wait","detail":"!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":184,"command":"wait","status":"completed","elapsedMs":222.82470000000103}
+{"id":185,"phase":"saved template precedence","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Template.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.contentEl.dataset.basesComplete===\"true\"&&!app.metadataCache.pending&&!app.core.busy&&!app.workspace.notification})()","status":"started"}
+{"id":185,"command":"wait","status":"completed","elapsedMs":5.198199999998906}
+{"id":186,"phase":"saved template precedence","command":"evaluate","detail":"(()=>{const p=__creation.peer,t=__creation.peerTuple,v=p.view,e=v.editor,s=v.session,c=app.plugins.modules[\"@codemirror/commands\"];return{sameView:v===t.view,sameEditor:e===t.editor,sameSession:s===t.session,sameCM:e.cm===t.cm,sameDoc:e.cm.state.doc===t.doc,sameSelection:e.cm.state.selection===t.selection,sameSaved:s.document===t.saved,text:e.getValue()===t.content,dirty:s.dirty,sameParent:p.parent===t.parent,sameTree:p.getRoot()===t.tree,sameHistory:p.history===t.history&&p.historyIndex===t.historyIndex&&JSON.stringify(p.history)===t.historyJSON,undo:c.undoDepth(e.cm.state)===t.undo,redo:c.re","status":"started"}
+{"id":186,"command":"evaluate","status":"completed","elapsedMs":5.090700000000652}
+{"id":187,"phase":"acknowledged ownership retirement","command":"evaluate","detail":"(()=>{const tasks=globalThis.__creationTasks??=Object.create(null);if(tasks[\"open-Create.base-186\"])throw Error(\"Duplicate creation operation\");const state=tasks[\"open-Create.base-186\"]={done:false,error:null};void Promise.resolve().then(()=>(__creation.base.setViewState({type:\"bases\",state:{file:\"Create.base\",view:\"Main\"},active:true}))).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":187,"command":"evaluate","status":"completed","elapsedMs":18.1333999999988}
+{"id":188,"phase":"acknowledged ownership retirement","command":"wait","detail":"__creationTasks[\"open-Create.base-186\"].done","status":"started"}
+{"id":188,"command":"wait","status":"completed","elapsedMs":251.4429999999993}
+{"id":189,"phase":"acknowledged ownership retirement","command":"evaluate","detail":"__creationTasks[\"open-Create.base-186\"]","status":"started"}
+{"id":189,"command":"evaluate","status":"completed","elapsedMs":68.1849000000002}
+{"id":190,"phase":"acknowledged ownership retirement","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Create.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.contentEl.dataset.basesComplete===\"true\"&&!app.metadataCache.pending&&!app.core.busy&&!app.workspace.notification})()","status":"started"}
+{"id":190,"command":"wait","status":"completed","elapsedMs":7.132399999998597}
+{"id":191,"phase":"acknowledged ownership retirement","command":"evaluate","detail":"[...__creation.base.view.issues.querySelectorAll(\"li\")].map(n=>n.textContent)","status":"started"}
+{"id":191,"command":"evaluate","status":"completed","elapsedMs":10.55659999999989}
+{"id":192,"phase":"acknowledged ownership retirement","command":"evaluate","detail":"__creation.base.id","status":"started"}
+{"id":192,"command":"evaluate","status":"completed","elapsedMs":12.2612999999983}
+{"id":193,"phase":"acknowledged ownership retirement","command":"evaluate","detail":"(function captureControl(selector, key, choose) {\n  const node = document.querySelector(selector); if (!node) return null;\n  const panel = node.closest(\".bases-view[data-bases-view]\"); if (!panel) return null;\n  const leaf = app.workspace.getLeafById(panel.dataset.basesView), view = leaf?.view;\n  if (!leaf || view?.contentEl !== panel || !view.isLoaded || !panel.isConnected || !panel.checkVisibility()) throw Error(\"The original Bases controls owner is unavailable\");\n  const kind = node.matches(\"[data-bases-select]\") ? \"views\" : node.matches(\"[data-bases-group]\") ? \"group\" : node.matches(\"[data","status":"started"}
+{"id":193,"command":"evaluate","status":"completed","elapsedMs":13.802599999999074}
+{"id":194,"phase":"acknowledged ownership retirement","command":"evaluate","detail":"(function controlCurrent(key) { return globalThis.__basesControlActions?.get(key)?.current() === true; })(\"bases-control-71188-7\")","status":"started"}
+{"id":194,"command":"evaluate","status":"completed","elapsedMs":7.864999999997963}
+{"id":195,"phase":"acknowledged ownership retirement","command":"click","detail":"[data-bases-view=\"42dbb3a0-4ed8-4070-89c0-725e530a4fd0\"] [data-bases-toolbar-control=\"new\"]","status":"started"}
+{"id":195,"command":"click","status":"completed","elapsedMs":66.25819999999658}
+{"id":196,"phase":"acknowledged ownership retirement","command":"evaluate","detail":"(function releaseControl(key) { const leases = globalThis.__basesControlActions, lease = leases?.get(key); for (const item of lease?.menus ?? []) if (item.node.getAttribute(\"data-bases-driver-menu\") === item.marker) item.node.removeAttribute(\"data-bases-driver-menu\"); if (lease?.inline?.getAttribute(\"data-bases-driver-inline\") === key) lease.inline.removeAttribute(\"data-bases-driver-inline\"); leases?.delete(key); if (!leases?.size) delete globalThis.__basesControlActions; })(\"bases-control-71188-7\")","status":"started"}
+{"id":196,"command":"evaluate","status":"completed","elapsedMs":9.967800000002171}
+{"id":197,"phase":"acknowledged ownership retirement","command":"wait","detail":"!!document.querySelector(\"[data-bases-note-creation]\")&&__creation.base.view.modal.loading===false&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":197,"command":"wait","status":"completed","elapsedMs":97.5744999999988}
+{"id":198,"phase":"acknowledged ownership retirement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-name]","status":"started"}
+{"id":198,"command":"click","status":"completed","elapsedMs":183.55369999999675}
+{"id":199,"phase":"acknowledged ownership retirement","command":"evaluate","detail":"document.activeElement===document.querySelector(\"[data-bases-note-creation] [data-bases-note-name]\")","status":"started"}
+{"id":199,"command":"evaluate","status":"completed","elapsedMs":15.129099999998289}
+{"id":200,"phase":"acknowledged ownership retirement","command":"press","detail":"a","status":"started"}
+{"id":200,"command":"press","status":"completed","elapsedMs":19.479600000002392}
+{"id":201,"phase":"acknowledged ownership retirement","command":"send","detail":"Input.insertText","status":"started"}
+{"id":201,"command":"send","status":"completed","elapsedMs":17.047200000000885}
+{"id":202,"phase":"acknowledged ownership retirement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":202,"command":"click","status":"completed","elapsedMs":310.2548999999999}
+{"id":203,"phase":"acknowledged ownership retirement","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-create]\")?.checkVisibility()===true","status":"started"}
+{"id":203,"command":"wait","status":"completed","elapsedMs":7.201700000001438}
+{"id":204,"phase":"acknowledged ownership retirement","command":"evaluate","detail":"(()=>{const r=__creation.base.view.modal.review;return{path:r.path,content:r.plan.content,shownPath:document.querySelector(\"[data-bases-note-creation] [data-bases-note-path]\").textContent,shown:document.querySelector(\"[data-bases-note-creation] [data-bases-note-text]\").textContent,receipt:r.receipt}})()","status":"started"}
+{"id":204,"command":"evaluate","status":"completed","elapsedMs":7.90230000000156}
+{"id":205,"phase":"acknowledged ownership retirement","command":"evaluate","detail":"(()=>{const modal=__creation.base.view.modal,create=app.vault.create;__creation.retained=modal.review;__creation.createCalls=0;app.vault.create=async function(path,text,ack){__creation.createCalls++;try{return await create.call(this,path,text,doc=>{ack(doc);modal.close()})}finally{app.vault.create=create}}})()","status":"started"}
+{"id":205,"command":"evaluate","status":"completed","elapsedMs":9.21020000000135}
+{"id":206,"phase":"acknowledged ownership retirement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-create]","status":"started"}
+{"id":206,"command":"click","status":"completed","elapsedMs":264.15390000000116}
+{"id":207,"phase":"acknowledged ownership retirement","command":"wait","detail":"__creation.retained.receipt.completed===true&&!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":207,"command":"wait","status":"completed","elapsedMs":731.6356000000014}
+{"id":208,"phase":"acknowledged ownership retirement","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Rows/Retained after owner Ω.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":208,"command":"evaluate","status":"completed","elapsedMs":28.10699999999997}
+{"id":209,"phase":"acknowledged ownership retirement","command":"evaluate","detail":"(()=>{const tasks=globalThis.__creationTasks??=Object.create(null);if(tasks[\"refuse-replay\"])throw Error(\"Duplicate creation operation\");const state=tasks[\"refuse-replay\"]={done:false,error:null};void Promise.resolve().then(()=>(__creation.retained.create())).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":209,"command":"evaluate","status":"completed","elapsedMs":162.73559999999998}
+{"id":210,"phase":"acknowledged ownership retirement","command":"wait","detail":"__creationTasks[\"refuse-replay\"].done","status":"started"}
+{"id":210,"command":"wait","status":"completed","elapsedMs":15.19289999999819}
+{"id":211,"phase":"acknowledged ownership retirement","command":"evaluate","detail":"__creationTasks[\"refuse-replay\"]","status":"started"}
+{"id":211,"command":"evaluate","status":"completed","elapsedMs":5.957800000000134}
+{"id":212,"phase":"acknowledged ownership retirement","command":"evaluate","detail":"__creation.createCalls","status":"started"}
+{"id":212,"command":"evaluate","status":"completed","elapsedMs":11.915800000002491}
+{"id":213,"phase":"acknowledged ownership retirement","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Create.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.contentEl.dataset.basesComplete===\"true\"&&!app.metadataCache.pending&&!app.core.busy&&!app.workspace.notification})()","status":"started"}
+{"id":213,"command":"wait","status":"completed","elapsedMs":9.906200000001263}
+{"id":214,"phase":"acknowledged ownership retirement","command":"evaluate","detail":"(()=>{const p=__creation.peer,t=__creation.peerTuple,v=p.view,e=v.editor,s=v.session,c=app.plugins.modules[\"@codemirror/commands\"];return{sameView:v===t.view,sameEditor:e===t.editor,sameSession:s===t.session,sameCM:e.cm===t.cm,sameDoc:e.cm.state.doc===t.doc,sameSelection:e.cm.state.selection===t.selection,sameSaved:s.document===t.saved,text:e.getValue()===t.content,dirty:s.dirty,sameParent:p.parent===t.parent,sameTree:p.getRoot()===t.tree,sameHistory:p.history===t.history&&p.historyIndex===t.historyIndex&&JSON.stringify(p.history)===t.historyJSON,undo:c.undoDepth(e.cm.state)===t.undo,redo:c.re","status":"started"}
+{"id":214,"command":"evaluate","status":"completed","elapsedMs":13.030800000000454}
+{"id":215,"phase":"acknowledged ownership retirement","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":215,"command":"evaluate","status":"completed","elapsedMs":31.745700000003126}
+{"id":216,"phase":"acknowledged ownership retirement","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":216,"command":"send","status":"completed","elapsedMs":256.58060000000114}
+{"id":217,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"app.workspace.setActiveLeaf(__creation.peer)","status":"started"}
+{"id":217,"command":"evaluate","status":"completed","elapsedMs":41.58549999999741}
+{"id":218,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"__creation.peer.id","status":"started"}
+{"id":218,"command":"evaluate","status":"completed","elapsedMs":29.643700000000536}
+{"id":219,"phase":"real peer Undo and final bytes","command":"click","detail":"[data-leaf-id=\"0f3d380f-264f-41f3-8a4b-d6fc12bd7590\"] .cm-content","status":"started"}
+{"id":219,"command":"click","status":"completed","elapsedMs":330.00780000000304}
+{"id":220,"phase":"real peer Undo and final bytes","command":"press","detail":"z","status":"started"}
+{"id":220,"command":"press","status":"completed","elapsedMs":140.6864999999998}
+{"id":221,"phase":"real peer Undo and final bytes","command":"wait","detail":"!app.workspace.hasUnsavedChanges","status":"started"}
+{"id":221,"command":"wait","status":"completed","elapsedMs":17.131399999998393}
+{"id":222,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"__creation.peer.view.editor.getValue()","status":"started"}
+{"id":222,"command":"evaluate","status":"completed","elapsedMs":18.296699999998964}
+{"id":223,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"(()=>{const tasks=globalThis.__creationTasks??=Object.create(null);if(tasks[\"flush\"])throw Error(\"Duplicate creation operation\");const state=tasks[\"flush\"]={done:false,error:null};void Promise.resolve().then(()=>((async()=>{await app.workspace.flushLayout();await app.configuration.whenIdle();if(app.metadataCache.pending)await app.metadataCache.pending;await app.workspace.whenIdle()})())).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":223,"command":"evaluate","status":"completed","elapsedMs":142.8784999999989}
+{"id":224,"phase":"real peer Undo and final bytes","command":"wait","detail":"__creationTasks[\"flush\"].done","status":"started"}
+{"id":224,"command":"wait","status":"completed","elapsedMs":99.95449999999983}
+{"id":225,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"__creationTasks[\"flush\"]","status":"started"}
+{"id":225,"command":"evaluate","status":"completed","elapsedMs":6.837999999999738}
+{"id":226,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Peer.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":226,"command":"evaluate","status":"completed","elapsedMs":48.17250000000058}
+{"id":227,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Create.base\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":227,"command":"evaluate","status":"completed","elapsedMs":33.27479999999923}
+{"id":228,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Clock.base\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":228,"command":"evaluate","status":"completed","elapsedMs":37.78139999999985}
+{"id":229,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Template.base\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":229,"command":"evaluate","status":"completed","elapsedMs":101.65580000000045}
+{"id":230,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Template.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":230,"command":"evaluate","status":"completed","elapsedMs":101.09300000000076}
+{"id":231,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Rows/Existing.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":231,"command":"evaluate","status":"completed","elapsedMs":20.260200000000623}
+{"id":232,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Rows/Native null Ω.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":232,"command":"evaluate","status":"completed","elapsedMs":14.886999999998807}
+{"id":233,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"21/Clock created Ω.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":233,"command":"evaluate","status":"completed","elapsedMs":14.981900000002497}
+{"id":234,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Rows/Template created Ω.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":234,"command":"evaluate","status":"completed","elapsedMs":18.796900000001187}
+{"id":235,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Rows/Retained after owner Ω.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":235,"command":"evaluate","status":"completed","elapsedMs":16.521700000001147}
+{"id":236,"phase":"real peer Undo and final bytes","command":"wait","detail":"!app.workspace.hasUnsavedChanges&&!app.metadataCache.pending&&!app.workspace.tasks.size&&app.workspace.notification===null","status":"started"}
+{"id":236,"command":"wait","status":"completed","elapsedMs":5.551800000001094}
+{"id":237,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"slopsidianDiagnostics.flush()","status":"started"}
+{"id":237,"command":"evaluate","status":"completed","elapsedMs":5.983899999999267}
+{"id":238,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"slopsidianDiagnostics.read()","status":"started"}
+{"id":238,"command":"evaluate","status":"completed","elapsedMs":7.729000000002998}
+{"id":239,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"(async function drainFixture() {\n    const result = { app: typeof app !== \"undefined\" && Boolean(app?.workspace), lifecycle: [] };\n    const within = async (promise, name) => {\n      let timer;\n      try {\n        const idle = await Promise.race([Promise.resolve(promise).then(() => true), new Promise(resolve => { timer = setTimeout(() => resolve(false), 5000); })]);\n        result.lifecycle.push({ name, idle });\n      } finally { clearTimeout(timer); }\n    };\n    if (result.app) {\n      await within(app.workspace.whenIdle(), \"workspace\");\n      if (app.configuration?.whenIdle) await within(app","status":"started"}
+{"id":239,"command":"evaluate","status":"completed","elapsedMs":8.283400000000256}
+{"id":240,"phase":"real peer Undo and final bytes","command":"evaluate","detail":"app.workspace.hasUnsavedChanges","status":"started"}
+{"id":240,"command":"evaluate","status":"completed","elapsedMs":5.51759999999922}

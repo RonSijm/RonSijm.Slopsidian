@@ -1,0 +1,5 @@
+--- a/tests/editor-spellcheck.test.mjs
++++ b/tests/editor-spellcheck.test.mjs
+@@ -101,1 +101,1 @@
+-    containerEl: { isConnected: true, remove() { this.isConnected = false; } }, pending: new Set(), pages: [], cleanups: [], domState: [], displayed: false, epoch: 0 });
++    containerEl: { isConnected: true, remove() { this.isConnected = false; } }, pending: new Set(), queries: new Map(), queryRoutes: null, pages: [], cleanups: [], domState: [], displayed: false, epoch: 0 });

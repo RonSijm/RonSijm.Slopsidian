@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {readFile,writeFile} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+const dir=import.meta.dirname,tracker='D:/Source/RonSijm/Beads/Slopsidian',bd='C:/Users/Ron/AppData/Local/Programs/bd/bd.exe',exec=promisify(execFile),log=join(dir,'overlay-followup-creation.json');
+await writeFile(log,JSON.stringify({stage:'prepared',scope:'One distinct open child for window-level main-pane Notice overlap, not modal expiry .25 or a timer diagnosis. No claim/implementation/closure.'},null,2)+'\n',{flag:'wx'});
+const run=async args=>exec(bd,['-C',tracker,'--sandbox',...args],{cwd:tracker,windowsHide:true,maxBuffer:8*1024*1024});
+const info=JSON.parse((await run(['info','--json'])).stdout);assert.equal(info.config.issue_prefix,'Slopsidian');assert.equal(info.mode,'direct');
+const parent=JSON.parse((await run(['show','Slopsidian-v16.14','--json'])).stdout)[0];assert.notEqual(parent.status,'closed');
+const result=await run(['create','Prevent window-level Notice stacks from obscuring main-pane controls','--type=bug','--priority=2','--parent=Slopsidian-v16.14','--body-file',join(dir,'window-notice-overlay-followup.md'),'--acceptance','Demonstrate exact actual main-pane control/Notice bounds and one-gesture hit targets before and through natural expiry. Keep complete messages and original lifetimes readable while principal main controls remain usable under stacked creation outcomes; verify hidden native/OPFS main/popup dark/light/narrow states, exact source/document/history/ownership/byte retention and normal teardown. No dismissal/suppression, force click, timer/deadline relaxation or inferred diagnosis of earlier failures.','--labels=area-ui,remaining-work,roadmap','--json']);
+const created=JSON.parse(result.stdout);assert.match(created.id,/^Slopsidian-v16\.14\.\d+$/);assert.equal(created.status,'open');assert.ok(!created.assignee);await writeFile(log,JSON.stringify({stage:'created-open-followup',issue:created,stderr:result.stderr},null,2)+'\n');console.log(JSON.stringify({id:created.id,status:created.status}));

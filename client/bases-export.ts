@@ -24,8 +24,8 @@ export function baseExportTable(result: BaseResult): BaseExportTable {
     if (row.cells.length !== headers.length) { throw new Error("The export query has inconsistent columns."); }
     return Object.freeze(row.cells.map(cell => {
       checkedText(cell.text); if (cell.error) { throw new Error("Query errors cannot be exported as successful values."); }
-      // Link controls show their path when their display label is empty.
-      const text = cell.text || cell.link || ""; checkedText(text);
+      // File links fall back to their path; an explicit external label may be empty.
+      const text = cell.external ? cell.text : cell.text || cell.link || ""; checkedText(text);
       return Object.freeze({ text, number: cell.exportNumber === true && /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text) && Number.isFinite(Number(text)) });
     }));
   });

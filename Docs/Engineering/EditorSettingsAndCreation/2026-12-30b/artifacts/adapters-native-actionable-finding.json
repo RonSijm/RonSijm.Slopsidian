@@ -1,0 +1,30 @@
+{
+  "status": "unresolved-observed-native-shutdown-deadline",
+  "sourceFingerprint": "91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583",
+  "sourceInputs": 1389,
+  "failureReport": "apps-3/report.json",
+  "failedCasePointer": "/hosts/native/processes/restart",
+  "facts": [
+    "The actual native current/restart raw adapter/configuration/Vault byte and owner checks passed on unchanged C3.",
+    "Current normal exit took5106.8371ms. Restart failed the unchanged strict10-second application-exit gate and was forcibly cleaned up; this failed case is never normal/accepted.",
+    "Restart raw log records launcher57376/backend14292, window destroyed at2026-12-30T20:32:38.359Z, show/focus counters0 and Application is shutting down. The raw log has no backend-exit or app-quit timestamp, so it cannot identify which exact process lingered.",
+    "No exception, console error, JavaScript dialog or application error-journal record was observed; all exact old PIDs/profile actors were subsequently absent.",
+    "Successful unmodified-artifact diagnostic repeat native-exit-diagnostic-2 retained launcher/backend/renderer/GPU/network process identities and observed normal394.3464ms/238.7968ms current/restart exits.",
+    "The observer attached after screenshot and before close, adding timing that can perturb a race. Three raw Process.ExitTime values were1601 sentinel values; treat their exact exit timestamps as unavailable and use observed intervals only. This repeat is noncausal and does not resolve the failed case."
+  ],
+  "sourceFlow": [
+    { "path": "desktop/main.cjs", "line": 294, "behavior": "quitOwnedApplication awaits renderer prepareClose before finishPreparedShutdown." },
+    { "path": "desktop/prepared-shutdown.cjs", "line": 53, "behavior": "finishPreparedShutdown serially confirms actual window closure, waits stopBackend, then invokes final app quit." },
+    { "path": "desktop/main.cjs", "line": 247, "behavior": "stopBackend sends shutdown over stdin and awaits the backend exit promise, with its own10-second kill timer." },
+    { "path": "desktop/main.cjs", "line": 366, "behavior": "backendExited is the Node child exit promise created at spawn, not merely the backend shutdown log." },
+    { "path": "src/RonSijm.Slopsidian/Program.cs", "line": 22, "behavior": "Managed HostOptions.ShutdownTimeout is5seconds; stdin shutdown calls app.Lifetime.StopApplication and RunAsync then drains." },
+    { "path": ".runtime/roadmap-next-2026-12-30/hidden-session.mjs", "line": 50, "behavior": "Independent10-second outer normal application-exit gate starts around Browser.close, before the serial renderer/window/backend phases finish." }
+  ],
+  "boundedHypothesis": {
+    "status": "testable-structural-hypothesis-only",
+    "statement": "Independently started outer and backend10-second timers around serial renderer-close/backend-drain/app-quit leave no shared end-to-end budget. Phase-dependent drain/event-delivery delay could exhaust the outer gate before backend cleanup reports completion. This is a demonstrated budget-composition risk, not an established explanation for apps-3 or proof of a raw adapter defect.",
+    "focusedTest": "Using declared prepared-shutdown owner/backend ports and a deterministic clock, account for renderer/window-close time plus bounded backend drain and app quit under one unchanged10-second total. Preserve close vetoes, actual backend exit and uncertainty; do not make a force pass.",
+    "nextDiscriminator": "Only if further investigation is assigned, use a private desktop instrumentation copy with stage timestamps for prepareClose, window-close commit, backend shutdown request, exact kernel exit versus Node exit event, and app.quit. Attach the identity observer before the workflow so startup after capture does not add a close delay. Capture a failing occurrence before proposing a production fix."
+  },
+  "disposition": "Root owns separate defect tracking and final acceptance. No production fix, deadline relaxation, security-policy change or further launch was made after these bounded diagnostics. C3 browser cases are independently verified; C3 full default gate remains failed/intermediate due an unrelated fixture initialization query."
+}

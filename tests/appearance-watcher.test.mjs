@@ -23,10 +23,11 @@ after(async () => {
 const css = color => `body{--text-accent:${color}}`, THEME = ".obsidian/themes/Watched/theme.css";
 
 /** The real Appearance prototype over a controlled in-memory vault; gates let a test hold a CSS read or a signature stat. */
-function fixture(initial = "#112233") {
-  const files = new Map([[THEME, { content: css(initial), mtime: 1000, size: css(initial).length }]]);
+function fixture(initial = "#112233", configDir = ".obsidian") {
+  const selectedTheme = configDir + "/themes/Watched/theme.css";
+  const files = new Map([[selectedTheme, { content: css(initial), mtime: 1000, size: css(initial).length }]]);
   const gates = { read: null, stat: null, fail: null, onAsset: null }, fetches = [], failures = [], causes = [];
-  const vault = { rootPath: "vault-a", adapter: {
+  const vault = { rootPath: "vault-a", configDir, adapter: {
     async stat(path) {
       if (gates.fail) { throw gates.fail; }
       if (gates.stat) { const gate = gates.stat; gates.stat = null; await gate; }
@@ -62,7 +63,7 @@ function fixture(initial = "#112233") {
     update() {}, recordFailure(error) { failures.push(error.message); causes.push(error.cause); },
   });
   const edit = (color, mtime) => files.set(THEME, { content: color.startsWith("body") ? color : css(color), mtime, size: (color.startsWith("body") ? color : css(color)).length });
-  const accent = () => /#[0-9a-f]{6}/i.exec(appearance.styles.at(-1)?.textContent ?? "")?.[0];
+  const accent = () => /#[0-9a-f]{6}/i.exec(appearance.styles.find(style => style.dataset.appearanceStyle === THEME)?.textContent ?? "")?.[0];
   const poll = () => { const epoch = appearance.assetEpoch; return appearance.enqueue(() => appearance.checkAssets("vault-a", epoch)); };
   return { appearance, files, gates, fetches, failures, causes, config: document, edit, accent, poll, vault };
 }
@@ -76,6 +77,15 @@ test("an external CSS edit made right after apply but before the first poll is a
   assert.equal(f.accent(), "#445566");
   assert.deepEqual(f.failures, []);
   const reads = f.fetches.length; await f.poll(); assert.equal(f.fetches.length, reads, "an unchanged signature must not re-read");
+  f.appearance.clear();
+});
+test("appearance restores theme bytes from the selected folder and leaves the default folder unused", async () => {
+  const f = fixture("#112233", ".alternate");
+  await f.appearance.restore();
+  assert.equal(f.appearance.styles[0].dataset.appearanceStyle, ".alternate/themes/Watched/theme.css");
+  assert.match(f.appearance.styles[0].textContent, /#112233/);
+  assert.deepEqual(f.failures, []); assert.ok(f.fetches.length > 0);
+  assert.ok(f.fetches.every(path => !path.includes(".obsidian")));
   f.appearance.clear();
 });
 

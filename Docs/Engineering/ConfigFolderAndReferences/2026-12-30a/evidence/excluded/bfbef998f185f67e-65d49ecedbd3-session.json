@@ -1,0 +1,12 @@
+{
+  "host": "native",
+  "status": "failed",
+  "startedAt": "2026-12-30T16:39:10.449Z",
+  "mode": "background",
+  "exceptions": [],
+  "consoleErrors": [],
+  "dialogs": [],
+  "pid": 80524,
+  "shellMs": 2458.1265999999996,
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '# Exact reference source Ω\\r\\n' +\n- '﻿# Exact reference source Ω\\r\\n' +\n    'opaque: {integer: 9007199254740993, spelling: 0012}\\r\\n' +\n    'filters: file.inFolder(\"Rows\")\\r\\n' +\n    'formulas:\\r\\n' +\n    '  New name: \"amount * 2\" # definition kept\\r\\n' +\n    `  Derived: 'formula[\"New name\"] + formula[[selector].map(if(value.isType(\"String\") && value.lower() == \"old\", \"New name\", value))[0]]' # dependent kept\\r\\n` +\n\n    at renameFormula (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/bases-validation.mjs:46:406)\n    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/bases-validation.mjs:57:62"
+}

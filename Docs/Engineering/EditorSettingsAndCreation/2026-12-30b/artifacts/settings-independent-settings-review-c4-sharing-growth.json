@@ -1,0 +1,51 @@
+{
+  "status": "material-finding",
+  "sourceFingerprint": "1fc779435ea66199a8747e3d8dc60283aefd7f29bc4083643cdc418b2bae0bea",
+  "sourceInputs": 1383,
+  "sourceEvidence": {
+    "path": ".runtime/roadmap-continuation-2026-12-30b/independent-settings-review-c4.json",
+    "sha256": "15ca26e7316c96562d65c3f246bba18b213ae2690fad92e230832aa75fe708f7"
+  },
+  "scope": "Root-requested additional positive ownership transition against exact retained packet4 bodies; earlier verified13 cases are retained but are not exhaustive acceptance. No source edits or hosts.",
+  "finding": "Adding a new occurrence of a previously unique group/page must not retire the existing occurrence when its retained unique parent/outer context still proves the original route. Current target-first newAncestors.length>1 return null preempts that context.",
+  "results": [
+    {
+      "family": "add-shared-group-under-new-sibling",
+      "oldRoute": [
+        0,
+        0
+      ],
+      "resolved": null,
+      "actual": [],
+      "expected": [
+        [
+          "0/0",
+          "A query"
+        ]
+      ],
+      "matches": false
+    },
+    {
+      "family": "add-shared-page-under-new-outer",
+      "oldRoute": [
+        0,
+        0,
+        0
+      ],
+      "resolved": null,
+      "selectedPageResolved": null,
+      "expectedSelectedPage": [
+        0,
+        0
+      ],
+      "actual": [],
+      "expected": [
+        [
+          "0/0/0",
+          "A page query"
+        ]
+      ],
+      "matches": false
+    }
+  ]
+}

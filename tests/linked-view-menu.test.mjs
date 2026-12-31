@@ -34,7 +34,7 @@ function fixture(type = "outline") {
   const parent = { children: [] }, leaves = [];
   Object.assign(workspace, { app, isChangingFiles: false, isChangingLayout: false, registeredViewCreators: Object.fromEntries(["localgraph", "backlink", "outgoing-link", "outline", "file-properties", "bases"].map(type => [type, () => {}])),
     getLeafById: id => leaves.find(leaf => leaf.id === id) ?? null, getGroup: leaf => groups.get(leaf.id) ?? null, getGroupLeaves: group => leaves.filter(leaf => groups.get(leaf.id) === group),
-    getActiveFile: () => unrelated, requestSaveLayout: async () => { calls.push(["save-layout"]); }, canMoveLeaf: () => true,
+    getActiveFile: () => unrelated, requestSaveLayout: async () => { calls.push(["save-layout"]); }, canMoveLeaf: () => true, popoutSupport: () => ({ok:false,reason:"Fixture host has no popouts"}),
     openLinkedView: async (...args) => { calls.push(["open-linked", ...args]); return {}; }, onStartLink: leaf => calls.push(["start-link", leaf]),
   });
   const attach = (view, id) => {
@@ -55,6 +55,37 @@ function fixture(type = "outline") {
   groups.set(source.id, "group"); groups.set(leaf.id, "group"); workspace.activeLeaf = { id: "unrelated-peer" };
   return { app, workspace, vault, vaultRoot, files, groups, calls, a, b, unrelated, providers, enabled, sourceView, source, view, leaf, parent, tree, document, type };
 }
+
+test("ItemView window actions serve hidden, inactive, read-only and foreign-document tabs without running pane hooks or saving", () => {
+  for (const hidden of [false,true]) for (const readOnly of [false,true]) {
+    const f=fixture(),menu=new OfferedMenu(),active=f.workspace.activeLeaf,window={closed:false}; f.document.defaultView=window; f.vault.readOnly=readOnly; f.source.isVisible=()=>!hidden;
+    const history=f.source.history=[{state:{file:f.b.path},eState:{cursor:3}}],editor=f.sourceView.editor={cm:{state:{doc:{}}}},session=f.sourceView.session={dirty:true,text:"unsaved"};
+    f.workspace.popoutSupport=()=>({ok:true});f.workspace.canPopoutLeaf=()=>true;
+    f.workspace.popoutLeaf=leaf=>{assert.equal(leaf,f.source);assert.equal(leaf.view,f.sourceView);assert.equal(leaf.history,history);assert.equal(leaf.view.editor,editor);assert.equal(leaf.view.session,session);return window;};
+    f.sourceView.onPaneMenu=()=>assert.fail("Hidden pane hooks must not be used by a tab action");
+    f.sourceView.onTabMenu(menu); const action=menu.items.find(item=>item.title==="Move to new window");
+    assert.ok(action);assert.equal(action.icon,"lucide-picture-in-picture");assert.equal(action.section,"open");assert.equal(action.disabled,false);assert.equal(action.dom.dataset.tabWindow,"move");
+    assert.equal(f.workspace.activeLeaf,active);assert.equal(action.callback(),window);assert.deepEqual(f.calls,[]);assert.equal(session.dirty,true);assert.equal(f.source.history,history);
+  }
+});
+
+test("ItemView omits unsupported window actions and disables/refuses capability changes before a real move", () => {
+  const absent=fixture(),none=new OfferedMenu();absent.sourceView.onTabMenu(none);assert.equal(none.items.some(item=>item.title==="Move to new window"),false);
+  for(const initial of [false,true]){
+    const f=fixture(),menu=new OfferedMenu();f.document.defaultView={closed:false};let allowed=initial;
+    f.workspace.popoutSupport=()=>({ok:true});f.workspace.canPopoutLeaf=()=>allowed;f.workspace.popoutLeaf=()=>assert.fail("Unavailable tab moved");
+    f.sourceView.onTabMenu(menu);const action=menu.items.find(item=>item.title==="Move to new window");assert.equal(action.disabled,!initial);allowed=false;assert.throws(()=>action.callback(),/cannot move/);
+  }
+});
+
+test("retained tab-window callbacks refuse pin/group/document/file/vault/adapter/provider and closing-owner changes", () => {
+  for(const change of [f=>f.source.pinned=true,f=>f.groups.set(f.source.id,"new"),f=>f.document.defaultView.closed=true,f=>f.sourceView.containerEl.ownerDocument={},
+    f=>f.vault.adapter={},f=>f.vault.rootPath="changed",f=>f.app.vault={...f.vault},f=>f.app.workspace={},f=>f.source.view={},f=>f.sourceView.isLoaded=false,
+    f=>f.sourceView.containerEl.isConnected=false,f=>f.sourceView.file=f.a,f=>f.workspace.canMoveLeaf=()=>false,f=>f.app.core.busy=true]){
+    const f=fixture(),menu=new OfferedMenu();f.document.defaultView={closed:false};f.workspace.popoutSupport=()=>({ok:true});f.workspace.canPopoutLeaf=()=>true;
+    f.workspace.popoutLeaf=()=>assert.fail("A retired owner moved");f.sourceView.onTabMenu(menu);const action=menu.items.find(item=>item.title==="Move to new window");change(f);assert.throws(()=>action.callback(),/changed|cannot move/);assert.deepEqual(f.calls,[]);
+  }
+});
 
 test("activated providers contribute one owned linked-view section without activating another pane", async () => {
   const f = fixture(), menu = new OfferedMenu(), active = f.workspace.activeLeaf;
@@ -236,4 +267,24 @@ test("Bases linked query permits only the creation authority's bounded owned-mut
   f.view.onLinkedNavigation(f.source,f.b,()=>true);f.requests.at(-1).deliver();const snapshot=f.view.exportQuery;f.workspace.isChangingFiles=true;
   assert.equal(snapshot.linkedContext.current(),false);assert.equal(snapshot.linkedContext.current(true),true);
   f.sourceView.file=f.a;assert.equal(snapshot.linkedContext.current(true),false,"owned mutation never bypasses changed linked source");f.workspace.isChangingFiles=false;f.protectedState();
+}));
+
+test("Bases resumes a metadata query after an acknowledged file operation releases its lock",async()=>withBaseContext(async f=>{
+  f.view.onLinkedNavigation(f.source,f.b,()=>true);f.requests.at(-1).deliver();const count=f.requests.length;
+  f.workspace.isChangingFiles=true;f.view.refresh();assert.equal(f.requests.length,count);assert.equal(f.view.exportQuery,null);assert.equal(f.view.noteCreationButton.disabled,true);assert.equal(f.view.contentEl.dataset.basesComplete,"false");
+  await new Promise(resolve=>setTimeout(resolve,130));assert.equal(f.requests.length,count,"Held operation cannot launch a worker or discard its linked source");
+  f.workspace.isChangingFiles=false;await new Promise(resolve=>setTimeout(resolve,130));assert.equal(f.requests.length,count+1);assert.equal(f.requests.at(-1).request.context.path,f.b.path);
+  f.requests.at(-1).deliver();assert.deepEqual(f.renders.at(-1).rows.map(row=>row.path),[f.b.path]);assert.equal(f.view.exportQuery.linkedContext.current(),true);f.protectedState();
+}));
+
+for(const name of ["source file","source group"])test("Bases deferred query still refuses changed "+name+" after the file lock clears",async()=>withBaseContext(async f=>{
+  f.view.onLinkedNavigation(f.source,f.b,()=>true);f.requests.at(-1).deliver();const count=f.requests.length;
+  f.workspace.isChangingFiles=true;f.view.refresh();if(name==="source file")f.sourceView.file=f.a;else f.groups.delete(f.source.id);
+  f.workspace.isChangingFiles=false;await new Promise(resolve=>setTimeout(resolve,130));assert.equal(f.requests.length,count);assert.equal(f.view.exportQuery,null);assert.equal(f.view.status.textContent,"Query unavailable");assert.match(f.view.error.textContent,/linked note or its group changed/);f.protectedState();
+}));
+
+test("Bases cancels its deferred file-operation query when the view unloads",async()=>withBaseContext(async f=>{
+  f.view.onLinkedNavigation(f.source,f.b,()=>true);f.requests.at(-1).deliver();const count=f.requests.length;
+  f.workspace.isChangingFiles=true;f.view.refresh();f.view.isLoaded=false;f.workspace.isChangingFiles=false;
+  await new Promise(resolve=>setTimeout(resolve,130));assert.equal(f.requests.length,count);assert.equal(f.view.debounce,null);assert.equal(f.view.exportQuery,null);f.protectedState();
 }));

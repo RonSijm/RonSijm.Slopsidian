@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "status": "verified-prelaunch-two-filename-metadata-correction-no-host-spawned",
+  "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9",
+  "sourceInputs": 1419,
+  "before": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/run-final-bases-driver-v15-f.mjs",
+    "sha256": "d1e98b0235b750e1dfc0d8550c98584dfde79649142da4dbdf9a3fb757e78f4a"
+  },
+  "after": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/run-final-bases-driver-v16-f.mjs",
+    "bytes": 7130,
+    "sha256": "08f848dcdcda67f7dbc2ecf87b1f4fa859d5998180dec8a27b3bae6b996a595e"
+  },
+  "edits": [
+    {
+      "before": "join(directory,'exercise-unavailable-ui-guard-v4.mjs')",
+      "after": "join(directory,'exercise-unavailable-ui-guard-v5.mjs')"
+    },
+    {
+      "before": "join(directory,'observe-base-ui-actions-v4.mjs')",
+      "after": "join(directory,'observe-base-ui-actions-v5.mjs')"
+    }
+  ],
+  "byteExactReversalVerified": true,
+  "unchangedAssertionsAndExpectedHashes": true,
+  "checked": [
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/exercise-unavailable-ui-guard-v5.mjs",
+      "bytes": 13456,
+      "sha256": "269e0d506f07b0650807f05ff6d19ceee0bc93daf6393318b158d7efb2f2aa49"
+    },
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/observe-base-ui-actions-v5.mjs",
+      "bytes": 23642,
+      "sha256": "d8267e12d65b6d7581f09211f09208163ce339bc426e0951c95ef98764c71758"
+    },
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/validate-inferred-root-creation-v12.mjs",
+      "bytes": 52634,
+      "sha256": "8f3f8900b7e7992a1735390e897dc08509c9dfa5f57ab3d772c644327f57c0ea"
+    },
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/wait-notice-uncovered-new-v1.mjs",
+      "bytes": 11106,
+      "sha256": "72276ef1a06520601ff9606c9b519238639ca9394550daa070cb6b7bf5d36f88"
+    }
+  ],
+  "syntax": {
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": ""
+  },
+  "originalAttempt": {
+    "exitCode": 1,
+    "stage": "Before collector output/spawn; wrapper guard filename pointed to v4 while expected hash was v5",
+    "actualGuardSha256": "9b6f64e79ce2590df55e3a51b4ab5c862c18b7a3d9289bc28880b2593baf429f",
+    "expectedGuardSha256": "269e0d506f07b0650807f05ff6d19ceee0bc93daf6393318b158d7efb2f2aa49",
+    "invocation": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/final-driver-v15-f/actual-native-invocation.json"
+  },
+  "newOutputStillAbsent": true,
+  "actorInvocations": 0,
+  "scope": "Two prelaunch filename literals only. Guard/observer/driver/Notice code, all expected hashes, source/config/proof/full8quality bindings, freshF3labels, actor flags, functional assertions and deadlines remain byte-exact. No app/input replay."
+}

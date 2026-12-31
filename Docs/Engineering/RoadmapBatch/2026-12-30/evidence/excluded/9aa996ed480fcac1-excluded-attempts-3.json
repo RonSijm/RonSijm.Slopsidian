@@ -1,0 +1,58 @@
+{
+  "status": "excluded-test-fixture-root-guard-refusal",
+  "report": ".runtime/roadmap-next-2026-12-30/files-main-c2/runs/native-copy-1/navigation-controls-smoke.json",
+  "sha256": "ee001310253fadff7b43cd91716de182635948fdbd712471fb62798d79130a1c",
+  "log": ".runtime/roadmap-next-2026-12-30/files-main-c2/native-copy-1.log",
+  "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^\\.runtime\\/smoke-vault-[A-Za-z0-9_-]+$/. Input:\n\n'.runtime/roadmap-next-2026-12-30/files-main-c2/runs/native-copy-1/fixture-9FT6Yo'\n\n    at removalStorage (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tools/mixed-removal-fixtures.mjs:47:55)\n    at async checkMixedCopyToProduct (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-next-2026-12-30/files-main-c2/mixed-copyto-product-c2.mjs:44:17)\n    at async checkMixedCopyTo (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-next-2026-12-30/files-main-c2/mixed-copyto-scenarios-c2.mjs:49:86)\n    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-next-2026-12-30/files-main-c2/copyto-native-c2-current.mjs:1950:104",
+  "featureGroups": 0,
+  "normalExit": true,
+  "errorRecords": 0,
+  "ownedCleanup": {
+    "originalsExact": true,
+    "sourceContentsExact": true,
+    "bookmarkDataExact": true,
+    "layoutExact": true,
+    "recentsExact": true,
+    "activeExact": true,
+    "ownedClosed": true,
+    "themeRestored": true,
+    "popupReleaseAcknowledged": true,
+    "probeReleased": true
+  },
+  "ownerCleanup": {
+    "ownedPathsExact": true,
+    "ownedDraftsRestored": true,
+    "referencesRestoredWithVersions": true,
+    "finalBoundariesRestored": true,
+    "knownFixtureFoldersRemoved": true,
+    "onlyAcknowledgedCopiesRemoved": true,
+    "copyBoundaryRestored": true,
+    "ownedCollisionsRemoved": true
+  },
+  "productionFailure": false,
+  "newHelper": {
+    "number": 3,
+    "scope": "Use a copied frozen test helper whose native realpath guard accepts only one fixture-* child of this exact fresh output; all relative-path, inventory/bytes and cleanup checks unchanged.",
+    "priorManifestSha256": "38d809d595ba83140773201a044cff44ddea3763c402680aad84ddc5a0d1d0c5",
+    "helper": {
+      "path": "mixed-removal-fixtures-main.mjs",
+      "originalPath": "tools/mixed-removal-fixtures.mjs",
+      "originalSha256": "981bfc5785b26f440ff51ff4064531cc1de85ba41fbae7ea18727b07429baff5",
+      "sha256": "49cf647ae5271566ad43e952386b214c5f8d8da486774c7b0317eaccb355c243"
+    },
+    "products": [
+      {
+        "path": "mixed-copyto-product-c2.mjs",
+        "beforeSha256": "d8743ba4b6cb77796af6f8e24c0bdef28c5d535403b8cf6ed37575984468a42d",
+        "afterSha256": "0c4c446625081bfd2631b5c511ebd4da33db877c54e92eb195b1dd0cd6d1441f"
+      },
+      {
+        "path": "mixed-copyto-product-c3.mjs",
+        "beforeSha256": "79f346e08c8004192fa9db57ee9eed6ab679bc4036df4d6e1941b66733e748ad",
+        "afterSha256": "539d1386c7ba79fa4a950313975eda20143d4122824079f33f0759e2028c862b"
+      }
+    ]
+  },
+  "newManifestSha256": "a307272b547649573d880d2108a371f6284cefa60bfaace70dd2b10a6312006b",
+  "limits": "Original failed report retained and excluded; no production tool/source change, broad guard allowance, assertion weakening or unchanged retry."
+}

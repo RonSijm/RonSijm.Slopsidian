@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-not-launched-awaiting-independent-review-and-root-go",
+  "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9",
+  "sourceInputs": 1419,
+  "before": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/validate-inferred-root-creation-v10.mjs",
+    "bytes": 52321,
+    "sha256": "5f8a3228bc237d7d355899baeb4082ebaa3b592e6d457c59789afcb7f01d5fb6"
+  },
+  "after": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/validate-inferred-root-creation-v11.mjs",
+    "bytes": 52634,
+    "sha256": "12d685c32db4243b396c43c9d1a08f60647973020e5c6a5209ae914d141ccca4"
+  },
+  "helper": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/wait-notice-uncovered-new-v1.mjs",
+    "bytes": 11106,
+    "sha256": "72276ef1a06520601ff9606c9b519238639ca9394550daa070cb6b7bf5d36f88"
+  },
+  "edits": [
+    {
+      "before": "import assert from 'node:assert/strict';\r\n",
+      "after": "import assert from 'node:assert/strict';\r\nimport {withNoticeUncoveredNew} from 'file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/wait-notice-uncovered-new-v1.mjs';\r\n"
+    },
+    {
+      "before": "await page.click('[data-creation-driver-embed=\"current\"] [data-bases-embed-create]');",
+      "after": "await withNoticeUncoveredNew({page,out,report,save,selector:'[data-creation-driver-embed=\"current\"] [data-bases-embed-create]'},()=>page.click('[data-creation-driver-embed=\"current\"] [data-bases-embed-create]'));"
+    }
+  ],
+  "byteExactReversalVerified": true,
+  "scope": "Exactly one import and one embedded New-path call site. Original shared exact-center click executes once after bounded Notice-only readiness; all54 original Review/Create/refusal operations, fixtures,29groups,15ACKs,60sACK,10sCDP and10snormalexit remain byte-exact. No app actor launched by preparation; no original F1 cause attribution.",
+  "newReadiness": {
+    "deadlineMs": 60000,
+    "pollMs": 250,
+    "target": "Only exact current embedded New button",
+    "waitOnly": "Connected captured Notice child covers exact center; all captured raw owner identities remain unchanged; matching direct removal and disconnection required before dispatch after waiting.",
+    "nonNoticeOrOwnerChange": "Stop without dispatch",
+    "originalClick": "Shared click unchanged, one operation invocation; final original scroll/two-frame/center hit-check is retained.",
+    "timingEffects": "Additional install/poll/flush CDP roundtrips and nearest scroll/two-frame preparation; natural Notice expiry only. New readiness deadline is explicit, not relabelled original click budget."
+  },
+  "parentAcceptance": false
+}

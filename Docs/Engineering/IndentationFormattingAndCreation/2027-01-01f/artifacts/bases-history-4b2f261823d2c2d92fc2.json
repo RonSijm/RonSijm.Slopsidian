@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "before": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v6-observations.mjs",
+  "after": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v7.mjs",
+  "edits": [
+    {
+      "kind": "import",
+      "afterLiteral": "import assert from 'node:assert/strict';",
+      "before": "",
+      "after": "\r\nimport {exerciseUnavailableUiGuard} from 'file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/exercise-unavailable-ui-guard-v1.mjs';"
+    },
+    {
+      "kind": "one-labelled-negative-scenario",
+      "before": "",
+      "insertBefore": " await phase('Actual popout renderer and realm retirement');",
+      "after": " await phase('Actual UI labelled synthetic inactive-embed guard fault port');\r\n await exerciseUnavailableUiGuard({page,out,report,save,choose,open,review,cancel,capture,task});\r\n await check('Labelled synthetic inline active=false port visibly invalidates the same actual reviewed modal, disables Create with zero writes/no queued replay, restores the exact descriptor and permits fresh Review/Cancel',report.unavailableUIGuard);\r\n\r\n"
+    }
+  ],
+  "byteExactReversalVerified": true
+}

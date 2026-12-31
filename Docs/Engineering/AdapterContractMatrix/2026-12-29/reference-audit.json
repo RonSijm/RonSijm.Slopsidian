@@ -1,0 +1,137 @@
+{
+  "kind": "Static inspection of the isolated retained FileSystemAdapter class definition from locally available Obsidian 1.15.1. No constructor, adapter operation, original application or fresh upstream runtime executed.",
+  "source": ".runtime/ui-reading-outline-2026-11-28/reference-1.15.1/app.js",
+  "sha256": "31c39502ad7ca49b003ea3fb2fef5889b00160c0290e548e3cc5c6506b8c4d31",
+  "export": "FileSystemAdapter -> ai (verified retained export table)",
+  "methods": [
+    {
+      "name": "testInsensitive",
+      "utf8Literals": [
+        "utf8"
+      ],
+      "calls": []
+    },
+    {
+      "name": "read",
+      "utf8Literals": [
+        "utf8"
+      ],
+      "calls": [
+        "readFile"
+      ]
+    },
+    {
+      "name": "readBinary",
+      "utf8Literals": [],
+      "calls": [
+        "readFile"
+      ]
+    },
+    {
+      "name": "write",
+      "utf8Literals": [
+        "utf8"
+      ],
+      "calls": [
+        "writeFile"
+      ]
+    },
+    {
+      "name": "writeBinary",
+      "utf8Literals": [],
+      "calls": [
+        "writeFile"
+      ]
+    },
+    {
+      "name": "append",
+      "utf8Literals": [
+        "utf8"
+      ],
+      "calls": [
+        "appendFile"
+      ]
+    },
+    {
+      "name": "appendBinary",
+      "utf8Literals": [],
+      "calls": [
+        "appendFile"
+      ]
+    },
+    {
+      "name": "process",
+      "utf8Literals": [
+        "utf8"
+      ],
+      "calls": [
+        "readFile",
+        "writeFile"
+      ]
+    },
+    {
+      "name": "startWatchPath",
+      "utf8Literals": [
+        "utf8"
+      ],
+      "calls": [
+        "realpath",
+        "watch"
+      ]
+    }
+  ],
+  "memberNames": [
+    "constructor",
+    "testInsensitive",
+    "getName",
+    "getBasePath",
+    "listAll",
+    "listRecursive",
+    "listRecursiveChild",
+    "mkdir",
+    "trashSystem",
+    "trashLocal",
+    "rmdir",
+    "read",
+    "readBinary",
+    "write",
+    "writeBinary",
+    "append",
+    "appendBinary",
+    "process",
+    "applyWriteOptions",
+    "getResourcePath",
+    "getFilePath",
+    "exportTextFile",
+    "remove",
+    "update",
+    "rename",
+    "copyRecursive",
+    "copy",
+    "exists",
+    "_exists",
+    "stat",
+    "list",
+    "watch",
+    "watchHiddenRecursive",
+    "stopWatch",
+    "startWatchPath",
+    "stopWatchPath",
+    "onFileChange",
+    "reconcileInternalFile",
+    "reconcileFile",
+    "reconcileFileInternal",
+    "reconcileFileCreation",
+    "reconcileFolderCreation",
+    "reconcileSymbolicLinkCreation",
+    "reconcileDeletion",
+    "trigger",
+    "getRealPath",
+    "getFullPath",
+    "getFullRealPath",
+    "kill",
+    "queue",
+    "removeFile"
+  ],
+  "finding": "The retained native adapter uses UTF-8 filesystem calls for text operations. Installed DataAdapter methods have no encoding argument. This is not evidence for automatic UTF-16/legacy conversion support; current strict refusal remains an explicit safety difference from replacement-decoding implementations."
+}

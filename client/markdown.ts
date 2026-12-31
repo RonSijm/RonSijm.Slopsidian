@@ -1,4 +1,5 @@
 import { markdownLanguage } from "@codemirror/lang-markdown";
+import type { Tree } from "@lezer/common";
 import { isAlias, isMap, isNode, isScalar, isSeq, parseDocument, visit, type Document, type YAMLMap } from "yaml";
 
 // --- Math delimiter rules (also re-exported by math-syntax.ts) ---
@@ -173,36 +174,43 @@ interface Frontmatter {
   error?: string;
 }
 
-const individualWordCharacter = /[\u0f00\u0f40-\u0f47\u0f49-\u0f6c\u0f88-\u0f8c\u3041-\u3096\u309d-\u309f\u30a1-\u30fa\u30fc-\u30ff\u4e00-\u9fd5]/u;
-const groupedWordCharacter = new RegExp(`(?!${individualWordCharacter.source})(?=[\\u0000-\\uffff])\\p{L}|[-'\\u2019\\u0b80-\\u0bff]`, "u");
+// Fixed BMP character catalog retained from the Obsidian 1.15.1 UI worker.
+// A modern Unicode property would silently admit characters its legacy catalog excludes.
+const legacyGroupedRanges: readonly (readonly [number, number])[] = [
+  [0x27,0x27], [0x2d,0x2d], [0x41,0x5a], [0x61,0x7a], [0xaa,0xaa], [0xb5,0xb5], [0xba,0xba], [0xc0,0xd6], [0xd8,0xf6], [0xf8,0x2c1], [0x2c6,0x2d1], [0x2e0,0x2e4], [0x2ec,0x2ec], [0x2ee,0x2ee], [0x370,0x374], [0x376,0x377], [0x37a,0x37d], [0x37f,0x37f], [0x386,0x386], [0x388,0x38a], [0x38c,0x38c], [0x38e,0x3a1], [0x3a3,0x3f5], [0x3f7,0x481], [0x48a,0x52f], [0x531,0x556], [0x559,0x559], [0x561,0x587], [0x5d0,0x5ea], [0x5f0,0x5f2], [0x620,0x64a], [0x66e,0x66f], [0x671,0x6d3], [0x6d5,0x6d5], [0x6e5,0x6e6], [0x6ee,0x6ef], [0x6fa,0x6fc], [0x6ff,0x6ff], [0x710,0x710], [0x712,0x72f], [0x74d,0x7a5], [0x7b1,0x7b1], [0x7ca,0x7ea], [0x7f4,0x7f5], [0x7fa,0x7fa], [0x800,0x815], [0x81a,0x81a], [0x824,0x824], [0x828,0x828], [0x840,0x858], [0x8a0,0x8b4], [0x904,0x939], [0x93d,0x93d], [0x950,0x950], [0x958,0x961], [0x971,0x980], [0x985,0x98c], [0x98f,0x990], [0x993,0x9a8], [0x9aa,0x9b0], [0x9b2,0x9b2], [0x9b6,0x9b9], [0x9bd,0x9bd], [0x9ce,0x9ce], [0x9dc,0x9dd], [0x9df,0x9e1], [0x9f0,0x9f1], [0xa05,0xa0a], [0xa0f,0xa10], [0xa13,0xa28], [0xa2a,0xa30], [0xa32,0xa33], [0xa35,0xa36], [0xa38,0xa39], [0xa59,0xa5c], [0xa5e,0xa5e], [0xa72,0xa74], [0xa85,0xa8d], [0xa8f,0xa91], [0xa93,0xaa8], [0xaaa,0xab0], [0xab2,0xab3], [0xab5,0xab9], [0xabd,0xabd], [0xad0,0xad0], [0xae0,0xae1], [0xaf9,0xaf9], [0xb05,0xb0c], [0xb0f,0xb10], [0xb13,0xb28], [0xb2a,0xb30], [0xb32,0xb33], [0xb35,0xb39], [0xb3d,0xb3d], [0xb5c,0xb5d], [0xb5f,0xb61], [0xb71,0xb71], [0xb80,0xbff], [0xc05,0xc0c], [0xc0e,0xc10], [0xc12,0xc28], [0xc2a,0xc39], [0xc3d,0xc3d], [0xc58,0xc5a], [0xc60,0xc61], [0xc85,0xc8c], [0xc8e,0xc90], [0xc92,0xca8], [0xcaa,0xcb3], [0xcb5,0xcb9], [0xcbd,0xcbd], [0xcde,0xcde], [0xce0,0xce1], [0xcf1,0xcf2], [0xd05,0xd0c], [0xd0e,0xd10], [0xd12,0xd3a], [0xd3d,0xd3d], [0xd4e,0xd4e], [0xd5f,0xd61], [0xd7a,0xd7f], [0xd85,0xd96], [0xd9a,0xdb1], [0xdb3,0xdbb], [0xdbd,0xdbd], [0xdc0,0xdc6], [0xe01,0xe30], [0xe32,0xe33], [0xe40,0xe46], [0xe81,0xe82], [0xe84,0xe84], [0xe87,0xe88], [0xe8a,0xe8a], [0xe8d,0xe8d], [0xe94,0xe97], [0xe99,0xe9f], [0xea1,0xea3], [0xea5,0xea5], [0xea7,0xea7], [0xeaa,0xeab], [0xead,0xeb0], [0xeb2,0xeb3], [0xebd,0xebd], [0xec0,0xec4], [0xec6,0xec6], [0xedc,0xedf], [0x1000,0x102a], [0x103f,0x103f], [0x1050,0x1055], [0x105a,0x105d], [0x1061,0x1061], [0x1065,0x1066], [0x106e,0x1070], [0x1075,0x1081], [0x108e,0x108e], [0x10a0,0x10c5], [0x10c7,0x10c7], [0x10cd,0x10cd], [0x10d0,0x10fa], [0x10fc,0x1248], [0x124a,0x124d], [0x1250,0x1256], [0x1258,0x1258], [0x125a,0x125d], [0x1260,0x1288], [0x128a,0x128d], [0x1290,0x12b0], [0x12b2,0x12b5], [0x12b8,0x12be], [0x12c0,0x12c0], [0x12c2,0x12c5], [0x12c8,0x12d6], [0x12d8,0x1310], [0x1312,0x1315], [0x1318,0x135a], [0x1380,0x138f], [0x13a0,0x13f5], [0x13f8,0x13fd], [0x1401,0x166c], [0x166f,0x167f], [0x1681,0x169a], [0x16a0,0x16ea], [0x16f1,0x16f8], [0x1700,0x170c], [0x170e,0x1711], [0x1720,0x1731], [0x1740,0x1751], [0x1760,0x176c], [0x176e,0x1770], [0x1780,0x17b3], [0x17d7,0x17d7], [0x17dc,0x17dc], [0x1820,0x1877], [0x1880,0x18a8], [0x18aa,0x18aa], [0x18b0,0x18f5], [0x1900,0x191e], [0x1950,0x196d], [0x1970,0x1974], [0x1980,0x19ab], [0x19b0,0x19c9], [0x1a00,0x1a16], [0x1a20,0x1a54], [0x1aa7,0x1aa7], [0x1b05,0x1b33], [0x1b45,0x1b4b], [0x1b83,0x1ba0], [0x1bae,0x1baf], [0x1bba,0x1be5], [0x1c00,0x1c23], [0x1c4d,0x1c4f], [0x1c5a,0x1c7d], [0x1ce9,0x1cec], [0x1cee,0x1cf1], [0x1cf5,0x1cf6], [0x1d00,0x1dbf], [0x1e00,0x1f15], [0x1f18,0x1f1d], [0x1f20,0x1f45], [0x1f48,0x1f4d], [0x1f50,0x1f57], [0x1f59,0x1f59], [0x1f5b,0x1f5b], [0x1f5d,0x1f5d], [0x1f5f,0x1f7d], [0x1f80,0x1fb4], [0x1fb6,0x1fbc], [0x1fbe,0x1fbe], [0x1fc2,0x1fc4], [0x1fc6,0x1fcc], [0x1fd0,0x1fd3], [0x1fd6,0x1fdb], [0x1fe0,0x1fec], [0x1ff2,0x1ff4], [0x1ff6,0x1ffc], [0x2019,0x2019], [0x2071,0x2071], [0x207f,0x207f], [0x2090,0x209c], [0x2102,0x2102], [0x2107,0x2107], [0x210a,0x2113], [0x2115,0x2115], [0x2119,0x211d], [0x2124,0x2124], [0x2126,0x2126], [0x2128,0x2128], [0x212a,0x212d], [0x212f,0x2139], [0x213c,0x213f], [0x2145,0x2149], [0x214e,0x214e], [0x2183,0x2184], [0x2c00,0x2c2e], [0x2c30,0x2c5e], [0x2c60,0x2ce4], [0x2ceb,0x2cee], [0x2cf2,0x2cf3], [0x2d00,0x2d25], [0x2d27,0x2d27], [0x2d2d,0x2d2d], [0x2d30,0x2d67], [0x2d6f,0x2d6f], [0x2d80,0x2d96], [0x2da0,0x2da6], [0x2da8,0x2dae], [0x2db0,0x2db6], [0x2db8,0x2dbe], [0x2dc0,0x2dc6], [0x2dc8,0x2dce], [0x2dd0,0x2dd6], [0x2dd8,0x2dde], [0x2e2f,0x2e2f], [0x3005,0x3006], [0x3031,0x3035], [0x303b,0x303c], [0x3105,0x312d], [0x3131,0x318e], [0x31a0,0x31ba], [0x31f0,0x31ff], [0x3400,0x4db5], [0xa000,0xa48c], [0xa4d0,0xa4fd], [0xa500,0xa60c], [0xa610,0xa61f], [0xa62a,0xa62b], [0xa640,0xa66e], [0xa67f,0xa69d], [0xa6a0,0xa6e5], [0xa717,0xa71f], [0xa722,0xa788], [0xa78b,0xa7ad], [0xa7b0,0xa7b7], [0xa7f7,0xa801], [0xa803,0xa805], [0xa807,0xa80a], [0xa80c,0xa822], [0xa840,0xa873], [0xa882,0xa8b3], [0xa8f2,0xa8f7], [0xa8fb,0xa8fb], [0xa8fd,0xa8fd], [0xa90a,0xa925], [0xa930,0xa946], [0xa960,0xa97c], [0xa984,0xa9b2], [0xa9cf,0xa9cf], [0xa9e0,0xa9e4], [0xa9e6,0xa9ef], [0xa9fa,0xa9fe], [0xaa00,0xaa28], [0xaa40,0xaa42], [0xaa44,0xaa4b], [0xaa60,0xaa76], [0xaa7a,0xaa7a], [0xaa7e,0xaaaf], [0xaab1,0xaab1], [0xaab5,0xaab6], [0xaab9,0xaabd], [0xaac0,0xaac0], [0xaac2,0xaac2], [0xaadb,0xaadd], [0xaae0,0xaaea], [0xaaf2,0xaaf4], [0xab01,0xab06], [0xab09,0xab0e], [0xab11,0xab16], [0xab20,0xab26], [0xab28,0xab2e], [0xab30,0xab5a], [0xab5c,0xab65], [0xab70,0xabe2], [0xac00,0xd7a3], [0xd7b0,0xd7c6], [0xd7cb,0xd7fb], [0xf900,0xfa6d], [0xfa70,0xfad9], [0xfb00,0xfb06], [0xfb13,0xfb17], [0xfb1d,0xfb1d], [0xfb1f,0xfb28], [0xfb2a,0xfb36], [0xfb38,0xfb3c], [0xfb3e,0xfb3e], [0xfb40,0xfb41], [0xfb43,0xfb44], [0xfb46,0xfbb1], [0xfbd3,0xfd3d], [0xfd50,0xfd8f], [0xfd92,0xfdc7], [0xfdf0,0xfdfb], [0xfe70,0xfe74], [0xfe76,0xfefc], [0xff21,0xff3a], [0xff41,0xff5a], [0xff66,0xffbe], [0xffc2,0xffc7], [0xffca,0xffcf], [0xffd2,0xffd7], [0xffda,0xffdc]
+];
+const legacyIndividualRanges: readonly (readonly [number, number])[] = [
+  [0xf00,0xf00], [0xf40,0xf47], [0xf49,0xf6c], [0xf88,0xf8c], [0x3041,0x3096], [0x309d,0x309f], [0x30a1,0x30fa], [0x30fc,0x30ff], [0x4e00,0x9fd5]
+];
+let legacyWordCharacters: Uint8Array | null = null;
+function wordCharacters(): Uint8Array {
+  if (!legacyWordCharacters) {
+    const classes = new Uint8Array(0x10000);
+    for (const [from, to] of legacyGroupedRanges) { classes.fill(1, from, to + 1); }
+    for (const [from, to] of legacyIndividualRanges) { classes.fill(2, from, to + 1); }
+    legacyWordCharacters = classes;
+  }
+  return legacyWordCharacters;
+}
 
 export function countWords(content: string): number {
-  const digit = (offset: number): boolean => {
-    const code = content.charCodeAt(offset);
-    return code >= 48 && code <= 57;
-  };
+  const classes = wordCharacters();
+  const digit = (offset: number): boolean => { const code = content.charCodeAt(offset); return code >= 48 && code <= 57; };
+  const grouped = (offset: number): boolean => classes[content.charCodeAt(offset)] === 1;
   let count = 0, offset = 0;
-  // Matching single characters avoids regex-engine stack growth on long letter or numeric runs.
+  // Streaming the legacy grammar keeps long mixed runs independent of regex stack limits.
   while (offset < content.length) {
-    if (digit(offset) || groupedWordCharacter.test(content[offset])) {
+    if (digit(offset) || grouped(offset)) {
       count++;
-      // Numeric groups and letter/punctuation runs can alternate within one word.
       do {
         if (digit(offset)) {
           do { offset++; } while (digit(offset));
           while ((content[offset] === "." || content[offset] === ",") && digit(offset + 1)) {
-            offset++;
-            do { offset++; } while (digit(offset));
+            offset++; do { offset++; } while (digit(offset));
           }
-        } else {
-          do { offset++; } while (offset < content.length && groupedWordCharacter.test(content[offset]));
-        }
-      } while (offset < content.length && (digit(offset) || groupedWordCharacter.test(content[offset])));
-    } else if (individualWordCharacter.test(content[offset])) {
-      count++; offset++;
-    } else {
-      offset++;
-    }
+        } else { do { offset++; } while (offset < content.length && grouped(offset)); }
+      } while (offset < content.length && (digit(offset) || grouped(offset)));
+    } else { if (classes[content.charCodeAt(offset)] === 2) { count++; } offset++; }
   }
   return count;
 }
@@ -240,7 +248,7 @@ export function markdownParseSource(content: string): string {
   return content.includes("\r\n") ? content.replace(/\r(?=\n)/g, " ") : content;
 }
 
-function frontmatter(content: string): Frontmatter | null {
+function frontmatterBounds(content: string): (Omit<Frontmatter, "doc" | "error"> & { closed: boolean }) | null {
   const opening = /^\uFEFF?---[ \t]*\r?\n/.exec(content);
   if (!opening) {
     return null;
@@ -249,9 +257,14 @@ function frontmatter(content: string): Frontmatter | null {
   closing.lastIndex = opening[0].length;
   const end = closing.exec(content);
   const bodyTo = end?.index ?? content.length;
-  const doc = parseDocument(content.slice(opening[0].length, bodyTo), { keepSourceTokens: true, uniqueKeys: true });
-  const error = end ? doc.errors.map(issue => issue.message).join("\n") : "Frontmatter has no closing --- delimiter.";
-  return { from: 0, to: end ? end.index + end[0].length : content.length, bodyFrom: opening[0].length, bodyTo, doc, error: error || undefined };
+  return { from: 0, to: end ? end.index + end[0].length : content.length, bodyFrom: opening[0].length, bodyTo, closed: Boolean(end) };
+}
+
+function frontmatter(content: string): Frontmatter | null {
+  const bounds = frontmatterBounds(content); if (!bounds) { return null; }
+  const doc = parseDocument(content.slice(bounds.bodyFrom, bounds.bodyTo), { keepSourceTokens: true, uniqueKeys: true });
+  const error = bounds.closed ? doc.errors.map(issue => issue.message).join("\n") : "Frontmatter has no closing --- delimiter.";
+  return { from: bounds.from, to: bounds.to, bodyFrom: bounds.bodyFrom, bodyTo: bounds.bodyTo, doc, error: error || undefined };
 }
 
 export function frontmatterPropertyPosition(content: string, name: string): Pos | null {
@@ -441,7 +454,7 @@ export const markdownFormatConversions = [
 ] as const;
 export type MarkdownFormatConversion = typeof markdownFormatConversions[number];
 
-export function convertMarkdownFormats(content: string, formats: readonly MarkdownFormatConversion[], resolve: (id: string) => { link: string; title: string } | null = () => null): { content: string; replacements: number } {
+export function convertMarkdownFormats(content: string, formats: readonly MarkdownFormatConversion[], resolve: (id: string) => { link: string; title: string; format?: (alias?: string) => string } | null = () => null): { content: string; replacements: number } {
   if (formats.some(format => !markdownFormatConversions.includes(format))) {
     throw new Error("An unknown Markdown conversion was selected.");
   }
@@ -479,6 +492,11 @@ export function convertMarkdownFormats(content: string, formats: readonly Markdo
       const destination = resolve(id);
       if (!destination) { return original; }
       const alias = destination.title.replace(id, "").trim();
+      if (destination.format) {
+        const link = destination.format(format === "zettelkasten-aliases" ? alias : undefined);
+        if (typeof link !== "string" || !link || /[\r\n]/.test(link)) { throw new Error("The numeric-link formatter must return one nonempty link."); }
+        return replacement(original, link);
+      }
       if (!destination.link || /[#^[\]|\r\n]/.test(destination.link) || format === "zettelkasten-aliases" && /[[\]|\r\n]/.test(alias)) {
         throw new Error("The numeric-link destination cannot be represented safely as a wiki link: " + destination.link);
       }
@@ -888,6 +906,28 @@ function markdownTarget(value: string): string {
     });
 }
 
+/**
+ * Exact raw matches of (!?)\[\[([^\]\r\n]+)\]\], without restarting
+ * a failed suffix for every unclosed [[. Escapes, target validation and source
+ * masks belong to the metadata consumer; match spans remain raw UTF-16.
+ */
+export function* wikiLinkMatches(content: string): IterableIterator<RegExpExecArray> {
+  let opening = -1;
+  for (let at = 0; at < content.length; at++) {
+    const character = content[at];
+    if (character === "\r" || character === "\n") { opening = -1; }
+    else if (opening < 0 && character === "[" && content[at + 1] === "[") { opening = at; at++; }
+    else if (opening >= 0 && character === "]") {
+      if (at > opening + 2 && content[at + 1] === "]") {
+        const from = content[opening - 1] === "!" ? opening - 1 : opening, to = at + 2;
+        yield Object.assign([content.slice(from, to), from < opening ? "!" : "", content.slice(opening + 2, at)] as [string, string, string], { index: from, input: content, groups: undefined });
+        at++;
+      }
+      opening = -1;
+    }
+  }
+}
+
 function wikiTarget(value: string): { target: string; alias?: string } {
   for (let index = 0; index < value.length; index++) {
     if (value[index] === "|" && !isEscaped(value, index)) {
@@ -1024,10 +1064,24 @@ function readFootnotes(content: string, position: (from: number, to: number) => 
 }
 
 export function parseMarkdown(content: string): CachedMetadata {
+  return collectMarkdown(content);
+}
+
+const structuralTrees = new WeakMap<CachedMetadata, Tree>();
+/** Reuse the metadata collector's exact existing parse without forcing editor grammar work. */
+export function markdownStructuralTree(cache: CachedMetadata): Tree | null { return structuralTrees.get(cache) ?? null; }
+
+/** Internal formatting projection of this exact, already complete editor tree. */
+export function markdownFormattingMetadata(content: string, tree: Tree): Pick<CachedMetadata, "links" | "embeds" | "tags" | "footnotes" | "footnoteRefs" | "frontmatterPosition"> {
+  if (tree.length !== content.length || tree.topNode.name !== "Document") { throw new Error("Formatting metadata requires this complete document tree."); }
+  return collectMarkdown(content, tree);
+}
+
+function collectMarkdown(content: string, formattingTree?: Tree): CachedMetadata {
   const position = sourcePositions(content);
   const cache: CachedMetadata = { headings: [], links: [], embeds: [], tags: [], blocks: Object.create(null), frontmatterLinks: [], footnotes: [], footnoteRefs: [], sections: [], listItems: [], ignored: [], literal: [], math: [], errors: [] };
   const topLevelSections: CachedMetadata["sections"] = [];
-  const header = frontmatter(content);
+  const fullHeader = formattingTree ? null : frontmatter(content), header = fullHeader ?? (formattingTree ? frontmatterBounds(content) : null);
   const excluded: SourceRange[] = header ? [{ from: header.from, to: header.to }] : [];
   for (const comment of content.matchAll(/<!--[\s\S]*?(?:-->|$)/g)) {
     excluded.push({ from: comment.index, to: comment.index + comment[0].length });
@@ -1035,17 +1089,17 @@ export function parseMarkdown(content: string): CachedMetadata {
   if (header) {
     cache.frontmatterPosition = position(header.from, header.to);
     try {
-      cache.frontmatter = frontmatterValue(header);
+      if (fullHeader) { cache.frontmatter = frontmatterValue(fullHeader); }
     } catch (error) {
       cache.errors.push(error instanceof Error ? error.message : String(error));
     }
   }
-  const source = markdownParseSource(header ? content.slice(0, header.to).replace(/[^\r\n]/g, " ") + content.slice(header.to) : content);
-  const tree = markdownLanguage.parser.parse(source);
+  const source = formattingTree ? content : markdownParseSource(header ? content.slice(0, header.to).replace(/[^\r\n]/g, " ") + content.slice(header.to) : content);
+  const tree = formattingTree ?? markdownLanguage.parser.parse(source);
   // The GFM extension rejects a delimiter's final pipe followed by whitespace.
   // For table ownership only, use its equivalent optional-pipe spelling and
   // equal-width spaces. Ordinary syntax keeps its logical-line tree.
-  const tableSource = source.includes("|") ? source.replace(/^[ \t|:-]+$/gm, line => {
+  const tableSource = !formattingTree && source.includes("|") ? source.replace(/^[ \t|:-]+$/gm, line => {
       let end = line.length;
       while (end > 0 && (line[end - 1] === " " || line[end - 1] === "\t")) { end--; }
       return end < line.length && line[end - 1] === "|" && line.includes("-")
@@ -1053,12 +1107,13 @@ export function parseMarkdown(content: string): CachedMetadata {
     }) : source;
   const tableTree = tableSource === source ? tree : markdownLanguage.parser.parse(tableSource);
   const tables: SourceRange[] = [];
-  tableTree.iterate({ enter(node) {
+  if (!formattingTree) { tableTree.iterate({ enter(node) {
     if (node.name === "Table" && node.node.parent?.name === "Document") { tables.push({ from: node.from, to: node.to }); return false; }
-  } });
+  } }); }
   const code: SourceRange[] = [];
   tree.iterate({
     enter(node) {
+      if (formattingTree && node.name === "Frontmatter") { return false; }
       if (["FencedCode", "CodeBlock", "InlineCode", "HTMLBlock", "HTMLTag", "CommentBlock"].includes(node.name)) {
         code.push({ from: node.from, to: node.to });
         return false;
@@ -1067,17 +1122,23 @@ export function parseMarkdown(content: string): CachedMetadata {
   });
   const initial = mergeRanges([...excluded, ...code.filter(range => !/^[ \t]/.test(content.slice(range.from, range.to)))]);
   cache.footnotes = readFootnotes(content, position, initial);
+  const formattingNotes = formattingTree ? mergeRanges(cache.footnotes.map(note => ({ from: note.position.start.offset, to: note.position.end.offset }))) : [];
+  const inFormattingNote = (from: number, to: number): boolean => {
+    let low = 0, high = formattingNotes.length;
+    while (low < high) { const middle = (low + high) >>> 1; if (formattingNotes[middle].to <= from) { low = middle + 1; } else { high = middle; } }
+    const note = formattingNotes[low]; return Boolean(note && note.from < from && note.to >= to - 1);
+  };
   for (const range of code) {
     const lineStart = content.lastIndexOf("\n", range.from - 1) + 1;
     const indentation = content.slice(lineStart, range.from);
-    const continuation = /^(?: {4}|\t)$/.test(indentation) && cache.footnotes.some(note => note.position.start.offset < range.from && note.position.end.offset >= range.to - 1);
+    const continuation = /^(?: {4}|\t)$/.test(indentation) && (formattingTree ? inFormattingNote(range.from, range.to) : cache.footnotes.some(note => note.position.start.offset < range.from && note.position.end.offset >= range.to - 1));
     if (!continuation) {
       excluded.push(range);
     }
   }
   cache.literal = mergeRanges(excluded);
   const wikiAtoms: { match: RegExpMatchArray; target: string; alias?: string }[] = [];
-  for (const match of content.matchAll(/(!?)\[\[([^\]\r\n]+)\]\]/g)) {
+  for (const match of wikiLinkMatches(content)) {
     if (isEscaped(content, match.index) || overlaps(cache.literal, match.index, match.index + match[0].length)) { continue; }
     const { target, alias } = wikiTarget(match[2]);
     if (target.trim() && !externalLink(target)) { wikiAtoms.push({ match, target, alias }); }
@@ -1115,7 +1176,7 @@ export function parseMarkdown(content: string): CachedMetadata {
   const wikiIgnored = mergeRanges(wikiRanges);
   tree.iterate({
     enter(node) {
-      if (["FencedCode", "CodeBlock"].includes(node.name) && node.from >= (header?.to ?? 0)) {
+      if (!formattingTree && ["FencedCode", "CodeBlock"].includes(node.name) && node.from >= (header?.to ?? 0)) {
         const section = { type: "code", position: position(node.from, node.to) };
         cache.sections.push(section);
         if (node.node.parent?.name === "Document") { topLevelSections.push(section); }
@@ -1123,7 +1184,7 @@ export function parseMarkdown(content: string): CachedMetadata {
       if (overlaps(cache.ignored, node.from)) {
         return;
       }
-      const heading = /^(?:ATX|Setext)Heading([1-6])$/.exec(node.name);
+      const heading = formattingTree ? null : /^(?:ATX|Setext)Heading([1-6])$/.exec(node.name);
       if (heading) {
         const text = content.slice(node.from, node.to).replace(/\r$/, "");
         const value = node.name.startsWith("ATX")
@@ -1131,12 +1192,12 @@ export function parseMarkdown(content: string): CachedMetadata {
           : text.replace(/\r?\n {0,3}[=-]+[ \t]*$/, "").replace(/\r?\n/g, " ").trim();
         cache.headings.push({ heading: value, level: Number(heading[1]), position: position(node.from, node.to) });
       }
-      if (["Paragraph", "FencedCode", "CodeBlock", "Blockquote", "BulletList", "OrderedList"].includes(node.name) || heading) {
+      if (!formattingTree && (["Paragraph", "FencedCode", "CodeBlock", "Blockquote", "BulletList", "OrderedList"].includes(node.name) || heading)) {
         const section = { type: heading ? "heading" : node.name === "Paragraph" ? "paragraph" : node.name.endsWith("Code") || node.name === "CodeBlock" ? "code" : node.name.toLowerCase(), position: position(node.from, node.to) };
         cache.sections.push(section);
         if (node.node.parent?.name === "Document") { topLevelSections.push(section); }
       }
-      if (node.name === "ListItem") {
+      if (!formattingTree && node.name === "ListItem") {
         const task = /^[*+-][ \t]+\[([ xX])\]/.exec(content.slice(node.from, node.to));
         let parent = node.node.parent;
         while (parent && parent.name !== "ListItem") {
@@ -1207,16 +1268,17 @@ export function parseMarkdown(content: string): CachedMetadata {
     cache.sections.sort((left, right) => left.position.start.offset - right.position.start.offset);
     topLevelSections.sort((left, right) => left.position.start.offset - right.position.start.offset);
   }
+  const formattingLinks = formattingTree ? mergeRanges([...cache.links, ...cache.embeds].map(link => ({ from: link.position.start.offset, to: link.position.end.offset }))) : [];
   for (const match of content.matchAll(/#[\p{L}\p{N}_/-]+/gu)) {
     const previous = Array.from(content.slice(Math.max(0, match.index - 2), match.index)).at(-1) ?? "";
     if (validTag(match[0].slice(1)) && !/[\p{L}\p{N}_/#(]/u.test(previous) && !isEscaped(content, match.index) && !overlaps(cache.ignored, match.index, match.index + match[0].length)) {
-      const inLink = [...cache.links, ...cache.embeds].some(link => match.index >= link.position.start.offset && match.index < link.position.end.offset);
+      const inLink = formattingTree ? overlaps(formattingLinks, match.index) : [...cache.links, ...cache.embeds].some(link => match.index >= link.position.start.offset && match.index < link.position.end.offset);
       if (!inLink) {
         cache.tags.push({ tag: match[0], position: position(match.index, match.index + match[0].length) });
       }
     }
   }
-  for (const match of content.matchAll(/(?:^|[ \t])\^([A-Za-z0-9-]+)[ \t]*\r?$/gm)) {
+  if (!formattingTree) { for (const match of content.matchAll(/(?:^|[ \t])\^([A-Za-z0-9-]+)[ \t]*\r?$/gm)) {
     const from = match.index + match[0].indexOf("^");
     if (overlaps(cache.ignored, from) || isEscaped(content, from)) {
       continue;
@@ -1233,9 +1295,10 @@ export function parseMarkdown(content: string): CachedMetadata {
     const start = section?.position.start.offset ?? lineStart;
     const end = section?.position.end.offset ?? from;
     cache.blocks[match[1]] = { id: match[1], position: position(start, end), idPosition: position(from, from + match[1].length + 1) };
-  }
+  } }
+  const formattingLabels = formattingTree ? new Set(cache.footnotes.map(note => note.labelPosition.start.offset)) : null;
   for (const match of content.matchAll(/\[\^([^\]\r\n]+)\]/g)) {
-    if (!isEscaped(content, match.index) && !overlaps(cache.ignored, match.index, match.index + match[0].length) && !cache.footnotes.some(note => note.labelPosition.start.offset === match.index)) {
+    if (!isEscaped(content, match.index) && !overlaps(cache.ignored, match.index, match.index + match[0].length) && !(formattingLabels ? formattingLabels.has(match.index) : cache.footnotes.some(note => note.labelPosition.start.offset === match.index))) {
       cache.footnoteRefs.push({ id: match[1], position: position(match.index, match.index + match[0].length) });
     }
   }
@@ -1266,7 +1329,7 @@ export function parseMarkdown(content: string): CachedMetadata {
     cache.footnotes.push({ id, content: inline.content, position: span, labelPosition: span, inline: true });
   }
   cache.footnotes.sort((a, b) => a.position.start.offset - b.position.start.offset);
-  if (header && cache.frontmatter) {
+  if (fullHeader && cache.frontmatter) {
     const visited = new WeakSet<object>();
     const collect = (value: unknown, path: (string | number)[]): void => {
       if (value !== null && typeof value === "object") {
@@ -1276,10 +1339,10 @@ export function parseMarkdown(content: string): CachedMetadata {
         visited.add(value);
       }
       if (typeof value === "string") {
-        const node = header.doc.getIn(path, true);
+        const node = fullHeader.doc.getIn(path, true);
         const range = isScalar(node) ? node.range : undefined;
-        const from = header.bodyFrom + (range?.[0] ?? 0);
-        const to = header.bodyFrom + (range?.[1] ?? header.bodyTo - header.bodyFrom);
+        const from = fullHeader.bodyFrom + (range?.[0] ?? 0);
+        const to = fullHeader.bodyFrom + (range?.[1] ?? fullHeader.bodyTo - fullHeader.bodyFrom);
         for (const match of value.matchAll(/\[\[([^\]\r\n]+)\]\]/g)) {
           const { target, alias } = wikiTarget(match[1]);
           if (!target.trim() || externalLink(target)) {
@@ -1302,5 +1365,6 @@ export function parseMarkdown(content: string): CachedMetadata {
   }
   cache.links.sort((left, right) => left.position.start.offset - right.position.start.offset);
   cache.embeds.sort((left, right) => left.position.start.offset - right.position.start.offset);
+  structuralTrees.set(cache, tree);
   return cache;
 }

@@ -8,7 +8,12 @@ const start = source.indexOf("export async function initialize("), end = source.
 assert.ok(start >= 0 && end > start, "The actual asynchronous entry and synchronous host constructor boundary exist");
 const compiled = (await transform(source.slice(start, end).replace(/^export\s+/, ""), { loader: "ts", target: "es2022" })).code;
 function gate(){let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});return{promise,resolve,reject}}
-function fixture(loadBuiltinIcons){const calls=[],context=vm.createContext({application:null,initializing:false,loadBuiltinIcons,initializeHost(parent,dotNet){calls.push({parent,dotNet});context.application={parent,dotNet}}});const initialize=vm.runInContext(compiled+"\ninitialize",context);return{context,initialize,calls}}
+function fixture(loadBuiltinIcons,initializeVaultResources=async()=>{}){const calls=[],context=vm.createContext({application:null,initializing:false,loadBuiltinIcons,initializeVaultResources,initializeHost(parent,dotNet){calls.push({parent,dotNet});context.application={parent,dotNet}}});const initialize=vm.runInContext(compiled+"\ninitialize",context);return{context,initialize,calls}}
+test("resource worker setup settles before plugins can use synchronous resource URL methods",async()=>{
+  const hold=gate(),f=fixture(async()=>{},()=>hold.promise),opening=f.initialize({},{});
+  await Promise.resolve();assert.equal(f.context.initializing,true);assert.equal(f.context.application,null);assert.deepEqual(f.calls,[]);
+  hold.resolve();await opening;assert.equal(f.calls.length,1);assert.equal(f.context.initializing,false);
+});
 test("the actual initializer awaits core icon assets before constructing any editor host",async()=>{
   const hold=gate(),f=fixture(()=>hold.promise),parent={},dotNet={};const opening=f.initialize(parent,dotNet);
   assert.equal(f.context.initializing,true);assert.equal(f.context.application,null);assert.deepEqual(f.calls,[]);

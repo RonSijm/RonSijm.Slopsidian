@@ -1,0 +1,36 @@
+✔ wiki owners include all brackets while native editing selects the body including alias (7.9639ms)
+✔ inline Markdown URL owns its label, title and delimiters but only the destination is edited (2.7293ms)
+✔ external Markdown links normalize URL hosts, Unicode and entities without changing edit offsets (0.9279ms)
+✔ escaped balanced destination delimiters are decoded only in their semantic value (1.304ms)
+✔ bare and angle autolinks support URL and mail tokens with source-specific destinations (2.3906ms)
+✔ explicit, collapsed and shortcut references resolve first mixed-case definition without editing it (2.2875ms)
+✔ relative reference destinations retain native external-ref classification and literal href normalization (0.6208ms)
+✔ reference labels use Unicode case folding and collapsed internal whitespace (0.5487ms)
+✔ unresolved references and malformed percent-encoded internal links remain ordinary text (0.6071ms)
+✔ tags preserve the hashtag owner and select only the editable name (0.932ms)
+✔ tags and footnote-shaped strings in a real URL belong to the URL token (0.4423ms)
+✔ footrefs find the first case-folded definition and expose only its exact raw definition span (1.1294ms)
+✔ missing footnote definitions do not disable the clicked ref token or borrow another definition (0.4313ms)
+✔ block IDs at repeated positions keep the exact clicked marker rather than the cache's last duplicate (0.3104ms)
+✔ code, raw HTML, YAML, math and closed or unclosed comments never manufacture clicked links/tags/refs (6.8514ms)
+✔ escaped markup stays plain while valid atoms outside comments and code remain available (0.585ms)
+✔ wiki-like strings in URL/title and footrefs in inline footnotes cannot retarget another owner (0.4505ms)
+✔ mixed line endings and astral Unicode preserve original UTF-16 owner and edit ranges (0.6946ms)
+✔ adjacent duplicate owners and endpoint offsets select a deterministic exact source occurrence (0.2623ms)
+✔ closing comments override hidden URL/code/math states, while literal percent markers in real owners stay literal (1.3597ms)
+✔ references ignore hidden definitions and comment masks preserve exact visible footnote ownership (0.7506ms)
+✔ native escaped wiki alias spelling and literal URI-percent filenames keep their separate semantics (0.2959ms)
+✔ cached results retain source identity and cannot be corrupted by a caller editing its returned token (0.38ms)
+✔ structured destinations decode canonical URI once and split literal fragments before decoding reserved bytes (0.5518ms)
+✔ escaped reference labels and Unicode folding resolve the first accepted grammar definition (0.3281ms)
+✔ escaped terminal label brackets are not stripped a second time during reference lookup (0.221ms)
+✔ escaped wiki closing brackets retain native body text and canonical path ownership (0.1561ms)
+✔ HTML comment-shaped text inside grammar code or YAML cannot hide a later real clickable owner (1.3142ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 247.3371

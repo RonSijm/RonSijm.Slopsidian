@@ -1,0 +1,36 @@
+✔ an initially missing configuration retains empty/null semantics and never creates a preference file (94.0685ms)
+✔ a post-presence NotFoundError at getFile recovers the complete fresh configuration and exact byte version (5.6148ms)
+✔ a post-presence NotFoundError at arrayBuffer recovers the complete fresh configuration and exact byte version (1.7516ms)
+✔ a post-presence NotReadableError at getFile recovers the complete fresh configuration and exact byte version (1.1046ms)
+✔ a post-presence NotReadableError at arrayBuffer recovers the complete fresh configuration and exact byte version (1.1316ms)
+✔ persistent disappearance after a present handle fails instead of publishing an empty default document (2.7933ms)
+✔ persistent NotFoundError has a finite fresh-read budget and preserves an explicit failure (0.9321ms)
+✔ persistent NotReadableError has a finite fresh-read budget and preserves an explicit failure (0.498ms)
+✔ NotAllowedError is preserved without retrying a configuration read (0.7201ms)
+✔ SecurityError is preserved without retrying a configuration read (0.4858ms)
+✔ AbortError is preserved without retrying a configuration read (0.3524ms)
+✔ a generic error named like a stale DOM exception is not retried or replaced (2.7948ms)
+✔ a stale-read-looking error before any file handle was observed is not given a post-presence retry (0.6353ms)
+✔ malformed or non-object configuration {broken json is not normalized or retried (2.5363ms)
+✔ malformed or non-object configuration [] is not normalized or retried (2.4356ms)
+✔ malformed or non-object configuration null is not normalized or retried (0.9485ms)
+✔ a malformed complete replacement remains a parse failure after recovery, retaining its exact bytes (1.6603ms)
+✔ replacement with a directory remains an explicit wrong-kind error rather than absence (0.6319ms)
+✔ unsupported configuration IDs stay rejected before file lookup (0.4949ms)
+✔ same-root configuration clear cannot accept a recovered old configuration request (1.9978ms)
+✔ root change cannot accept a recovered old configuration request (1.4291ms)
+✔ adapter reselection with lifecycle reset cannot accept a recovered old configuration request (1.0418ms)
+✔ configuration-directory switch with lifecycle reset cannot accept a recovered old configuration request (1.548ms)
+✔ configuration owner replacement cannot accept a recovered old configuration request (1.1413ms)
+✔ a held earlier recovered response cannot replace a newer accepted read (1.3557ms)
+✔ a held recovered response cannot roll back a newer acknowledged preference write (6.0506ms)
+✔ a recovered PUT baseline still rejects an older client version without writing over the replacement (1.4039ms)
+✔ configuration polling recovers a transient snapshot without error callbacks or accidental writes (14.4132ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 637.4066

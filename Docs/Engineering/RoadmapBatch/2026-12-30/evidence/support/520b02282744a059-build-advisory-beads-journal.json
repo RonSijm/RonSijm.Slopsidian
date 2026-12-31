@@ -1,0 +1,41 @@
+[
+  {
+    "args": [
+      "--readonly",
+      "info",
+      "--json"
+    ],
+    "stdout": "{\n  \"config\": {\n    \"auto_compact_enabled\": \"false\",\n    \"compact_batch_size\": \"50\",\n    \"compact_parallel_workers\": \"5\",\n    \"compact_tier1_days\": \"30\",\n    \"compact_tier1_dep_levels\": \"2\",\n    \"compact_tier2_commits\": \"100\",\n    \"compact_tier2_days\": \"90\",\n    \"compact_tier2_dep_levels\": \"5\",\n    \"compaction_enabled\": \"false\",\n    \"issue_prefix\": \"Slopsidian\"\n  },\n  \"database_path\": \"D:\\\\Source\\\\RonSijm\\\\Beads\\\\Slopsidian\\\\.beads\\\\embeddeddolt\",\n  \"issue_count\": 401,\n  \"mode\": \"direct\",\n  \"schema_version\": 1\n}\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "--readonly",
+      "search",
+      "GHSA-rqwp-67g9-2w53",
+      "--json"
+    ],
+    "stdout": "[]\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "create",
+      "--type",
+      "bug",
+      "--priority",
+      "1",
+      "--title",
+      "Resolve the WASM build-reported Microsoft.Extensions.Validation advisory",
+      "--description",
+      "The frozen roadmap C2 publish-web build (source90b33c2c45d592267e24b65bc9339612e1dbff4fe133d4c90117fd2d1654784f, Code/.runtime/roadmap-next-2026-12-30/candidate-2/publish-web.log) succeeds but emits NU1903 for pinned Microsoft.Extensions.Validation10.0.13, identifying a high severity advisory GHSA-rqwp-67g9-2w53. This records the actual build warning, not an independently established exploit or a claim that the release is security-clean. No dependency, SDK or signing-policy change was made during this feature iteration. Assess and resolve it in the established pinned dependency workflow, preserving the existing native/WASM behavior and build tooling.",
+      "--acceptance",
+      "Verify the current advisory and affected/patched package scope from authoritative package/advisory sources; apply a compatible pinned remediation or document an evidence-backed disposition. Run TypeScript, Debug, native package, WASM publish/verification, default and separate GitHub regressions on the resulting source. Confirm the warning is resolved without suppressing vulnerability diagnostics, installing an unrequested SDK or changing signing/application-control policy. Retain the original successful-but-warning build log and record the precise package/runtime/version change and remaining release limits.",
+      "--labels",
+      "area-security,remaining-work",
+      "--json"
+    ],
+    "stdout": "{\n  \"acceptance_criteria\": \"Verify the current advisory and affected/patched package scope from authoritative package/advisory sources; apply a compatible pinned remediation or document an evidence-backed disposition. Run TypeScript, Debug, native package, WASM publish/verification, default and separate GitHub regressions on the resulting source. Confirm the warning is resolved without suppressing vulnerability diagnostics, installing an unrequested SDK or changing signing/application-control policy. Retain the original successful-but-warning build log and record the precise package/runtime/version change and remaining release limits.\",\n  \"created_at\": \"2026-12-30T14:22:58.4518861Z\",\n  \"created_by\": \"RonSijm\",\n  \"description\": \"The frozen roadmap C2 publish-web build (source90b33c2c45d592267e24b65bc9339612e1dbff4fe133d4c90117fd2d1654784f, Code/.runtime/roadmap-next-2026-12-30/candidate-2/publish-web.log) succeeds but emits NU1903 for pinned Microsoft.Extensions.Validation10.0.13, identifying a high severity advisory GHSA-rqwp-67g9-2w53. This records the actual build warning, not an independently established exploit or a claim that the release is security-clean. No dependency, SDK or signing-policy change was made during this feature iteration. Assess and resolve it in the established pinned dependency workflow, preserving the existing native/WASM behavior and build tooling.\",\n  \"id\": \"Slopsidian-rwb\",\n  \"issue_type\": \"bug\",\n  \"labels\": [\n    \"area-security\",\n    \"remaining-work\"\n  ],\n  \"owner\": \"RonSijm\",\n  \"priority\": 1,\n  \"schema_version\": 1,\n  \"status\": \"open\",\n  \"title\": \"Resolve the WASM build-reported Microsoft.Extensions.Validation advisory\",\n  \"updated_at\": \"2026-12-30T14:22:58.4518861Z\"\n}\n",
+    "stderr": "beads: auto-export warning: no Dolt remote configured.\nbeads: .beads/issues.jsonl is an export, not cross-machine sync or source of truth.\nbeads: repair: add a git origin, then run 'bd dolt remote add origin <git-remote-url>' and 'bd dolt push'.\n"
+  }
+]

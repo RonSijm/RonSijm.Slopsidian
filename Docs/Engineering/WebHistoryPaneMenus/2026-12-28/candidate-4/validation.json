@@ -1,0 +1,1149 @@
+{
+  "status": "passed",
+  "issue": "Slopsidian-v16.14.13",
+  "parentsRemainOpen": [
+    "Slopsidian-v16.14",
+    "Slopsidian-7re.8",
+    "Slopsidian-17l.41"
+  ],
+  "sourceFingerprint": "c12cc0471d015198f912049ba338c8f523a480cd36b93e7f8063bf3a64f36d74",
+  "sourceInputs": 1181,
+  "defaultModules": 293,
+  "defaultTests": {
+    "tests": 5719,
+    "pass": 5719,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "githubTests": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "focusedTests": {
+    "tests": 84,
+    "pass": 84,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "focusedModules": 11,
+  "buildSteps": [
+    {
+      "name": "typecheck",
+      "exitCode": 0
+    },
+    {
+      "name": "ui",
+      "exitCode": 0
+    },
+    {
+      "name": "native",
+      "exitCode": 0
+    },
+    {
+      "name": "wasm",
+      "exitCode": 0
+    },
+    {
+      "name": "verify-web",
+      "exitCode": 0
+    }
+  ],
+  "nativeChecks": 65,
+  "newChecks": 11,
+  "retainedNativeWebChecks": 64,
+  "browserPopupChecks": 70,
+  "totalUiChecks": 199,
+  "currentImages": 20,
+  "beforeImages": 2,
+  "reviewedImages": 22,
+  "windowCount": 10,
+  "windowShow": 0,
+  "windowFocus": 0,
+  "actualPersistedJson": [
+    "Docs/Engineering/WebHistoryPaneMenus/2026-12-28/candidate-4/history-cleared.json",
+    "Docs/Engineering/WebHistoryPaneMenus/2026-12-28/candidate-4/history-restored.json"
+  ],
+  "observations": {
+    "status": "passed",
+    "baseline": false,
+    "checks": [
+      "The actual inactive Web history tab offers a painted Clear history action without activation, clearing or peer draft/history changes.",
+      "The restored visible shared history header ellipsis opens its actual menu with the reference eraser row.",
+      "Menu Clear reviews all three captured saved visits despite a one-row filter; actual Cancel leaves the exact original history bytes and independent Undo/Redo branches.",
+      "An actual pin change retires an already-open clear review; its real Confirm refuses visibly without changing any history bytes or independent owner.",
+      "At an explicitly declared read-only capability boundary, the actual native menu disables Clear history and trusted pointer input creates no review or write; the exact original capability restores.",
+      "An actual refresh waiting behind a controlled owned history queue disables Clear history; releasing the original queue restores its saved snapshot without a write.",
+      "An actual inactive popup menu reviews its captured history in that popup only; trusted Escape cancels without a write or an independent main editor change.",
+      "The actual popup menu remains reachable by Shift+F10 in an emulated 420×560 light viewport and returns to dark normal size with the independent document/selection/Undo history exact.",
+      "Actual popup Confirm clears all three reviewed visits through acknowledged configuration persistence, retains opaque/settings data exactly and disables Clear history for the real empty snapshot.",
+      "Trusted actual Undo restores visit identities/order/opaque fields and recording/settings; Redo requires its own review, Cancel retains them, confirmed Redo removes them and final Undo restores exact original data.",
+      "The actual hidden Web history tab keeps ordinary tab actions and omits the pane-specific destructive history action."
+    ],
+    "menus": [
+      {
+        "label": "main-inactive-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Clear history",
+            "disabled": false,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "main-review-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Clear history",
+            "disabled": false,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "main-stale-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Clear history",
+            "disabled": false,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "main-pin-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Clear history",
+            "disabled": false,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "main-unpin-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Unpin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Clear history",
+            "disabled": false,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "readonly-capability-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Clear history",
+            "disabled": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "main-loading-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Clear history",
+            "disabled": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "popup-inactive-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Clear history",
+            "disabled": false,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "popup-light-narrow-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Clear history",
+            "disabled": false,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "popup-clear-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Clear history",
+            "disabled": false,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "label": "popup-empty-menu",
+        "rows": [
+          {
+            "title": "Close",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Pin",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Link tab",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Move to new window",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split right",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Split down",
+            "disabled": false,
+            "painted": true
+          },
+          {
+            "title": "Clear history",
+            "disabled": true,
+            "painted": true
+          }
+        ]
+      }
+    ],
+    "limits": [
+      "Synthetic local native history fixture. No HTTP page is loaded and no OS clipboard, native picker or external browser is used.",
+      "Retained default 1.15.1 static reference. Slopsidian retains its existing explicit confirmation and Undo/Redo rather than the reference immediate destructive clear."
+    ],
+    "initial": {
+      "main": "375e0e14-779e-45c3-9bf9-b98dbeb55e4f",
+      "active": "43a6138f-6c11-42db-b145-dc1b0116ae6f",
+      "headerHidden": false
+    },
+    "peer": {
+      "id": "b2b13908-a383-4618-9b73-51f1a4ce3951"
+    },
+    "peerHistory": {
+      "undo": 1,
+      "redo": 1
+    },
+    "historyBefore": {
+      "bytes": 738,
+      "data": {
+        "version": 1,
+        "recording": false,
+        "retentionDays": 30,
+        "visitLimit": 1000,
+        "opaque": {
+          "keep": [
+            "Synthetic local history menu fixture Ω"
+          ]
+        },
+        "entries": [
+          {
+            "id": "menu_old",
+            "url": "https://history.example.invalid/first",
+            "title": "First saved walk Ω",
+            "visitedAt": 1767225600000,
+            "opaque": {
+              "keep": "old"
+            }
+          },
+          {
+            "id": "menu_mid",
+            "url": "https://history.example.invalid/second",
+            "title": "Second saved walk 中文",
+            "visitedAt": 1767312000000
+          },
+          {
+            "id": "menu_new",
+            "url": "https://history.example.invalid/first",
+            "title": "Return to the first walk",
+            "visitedAt": 1767398400000
+          }
+        ]
+      }
+    },
+    "preserved": [
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      },
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      },
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      },
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      },
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      },
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      },
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      },
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      },
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      },
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      },
+      {
+        "editor": true,
+        "session": true,
+        "saved": true,
+        "text": true,
+        "cm": true,
+        "doc": true,
+        "selection": true,
+        "undo": true,
+        "redo": true,
+        "undoHistory": true,
+        "history": true,
+        "historyText": true,
+        "historyIndex": true,
+        "document": true,
+        "parent": true,
+        "root": true,
+        "pinned": true,
+        "group": true
+      }
+    ],
+    "headerActive": "375e0e14-779e-45c3-9bf9-b98dbeb55e4f",
+    "mainReview": {
+      "shown": 1,
+      "all": 3,
+      "query": null,
+      "text": "Clear all 3 saved visits? Clear saved visitsCancel",
+      "documentOwn": true
+    },
+    "readOnlyCapability": {
+      "boundary": "Temporary own readOnly descriptor only; the underlying native storage remains the actual writable fixture.",
+      "renderedDisabled": true,
+      "unchangedHistoryBytes": true,
+      "restored": true,
+      "genuineReadOnlyHostTested": false
+    },
+    "popup": {
+      "id": "6db3c768-dd6c-48c9-a624-a234177e51d8",
+      "name": "slopsidian-popout-10a3a09d-a9cd-452b-811d-e3e72f4ca2b5"
+    },
+    "popupReview": {
+      "documentOwn": true,
+      "shown": 1,
+      "all": 3,
+      "mainHasReview": false
+    },
+    "cleared": {
+      "bytes": 204,
+      "data": {
+        "version": 1,
+        "recording": false,
+        "retentionDays": 30,
+        "visitLimit": 1000,
+        "opaque": {
+          "keep": [
+            "Synthetic local history menu fixture Ω"
+          ]
+        },
+        "entries": []
+      }
+    },
+    "restored": {
+      "bytes": 784,
+      "data": {
+        "version": 1,
+        "recording": false,
+        "retentionDays": 30,
+        "visitLimit": 1000,
+        "opaque": {
+          "keep": [
+            "Synthetic local history menu fixture Ω"
+          ]
+        },
+        "entries": [
+          {
+            "id": "menu_old",
+            "url": "https://history.example.invalid/first",
+            "title": "First saved walk Ω",
+            "visitedAt": 1767225600000,
+            "opaque": {
+              "keep": "old"
+            }
+          },
+          {
+            "id": "menu_mid",
+            "url": "https://history.example.invalid/second",
+            "title": "Second saved walk 中文",
+            "visitedAt": 1767312000000
+          },
+          {
+            "id": "menu_new",
+            "url": "https://history.example.invalid/first",
+            "title": "Return to the first walk",
+            "visitedAt": 1767398400000
+          }
+        ]
+      }
+    },
+    "hidden": {
+      "id": "0517641a-1881-4f7d-89fa-68d4adef068e"
+    },
+    "cleanup": {
+      "originalOwnersExact": true,
+      "ownedViewsReleased": true,
+      "activeRestored": true,
+      "layoutRestored": true,
+      "recentsRestored": true,
+      "layoutBefore": {
+        "version": 1,
+        "main": {
+          "id": "5a212b08-4c94-4e2a-9807-167b84c9e5a4",
+          "type": "split",
+          "direction": "vertical",
+          "children": [
+            {
+              "id": "d66a91da-32ee-4b33-8bcb-150420c94dc7",
+              "type": "tabs",
+              "children": [
+                {
+                  "id": "43a6138f-6c11-42db-b145-dc1b0116ae6f",
+                  "type": "leaf",
+                  "state": {
+                    "type": "empty",
+                    "state": {},
+                    "pinned": false
+                  }
+                }
+              ],
+              "currentTab": 0
+            }
+          ]
+        },
+        "active": "43a6138f-6c11-42db-b145-dc1b0116ae6f",
+        "left": {
+          "width": 300,
+          "collapsed": false
+        },
+        "right": {
+          "width": 300,
+          "collapsed": true
+        },
+        "views": {
+          "workspace-navigation": {
+            "lastMainLeaf": "43a6138f-6c11-42db-b145-dc1b0116ae6f",
+            "lastFile": null
+          }
+        }
+      },
+      "layoutAfter": {
+        "version": 1,
+        "main": {
+          "id": "5a212b08-4c94-4e2a-9807-167b84c9e5a4",
+          "type": "split",
+          "direction": "vertical",
+          "children": [
+            {
+              "id": "d66a91da-32ee-4b33-8bcb-150420c94dc7",
+              "type": "tabs",
+              "children": [
+                {
+                  "id": "43a6138f-6c11-42db-b145-dc1b0116ae6f",
+                  "type": "leaf",
+                  "state": {
+                    "type": "empty",
+                    "state": {},
+                    "pinned": false
+                  }
+                }
+              ],
+              "currentTab": 0
+            }
+          ]
+        },
+        "active": "43a6138f-6c11-42db-b145-dc1b0116ae6f",
+        "left": {
+          "width": 300,
+          "collapsed": false
+        },
+        "right": {
+          "width": 300,
+          "collapsed": true
+        },
+        "views": {
+          "workspace-navigation": {
+            "lastMainLeaf": "43a6138f-6c11-42db-b145-dc1b0116ae6f",
+            "lastFile": null
+          }
+        }
+      }
+    },
+    "realmAudit": {
+      "restored": true,
+      "records": [
+        {
+          "name": "slopsidian-popout-10a3a09d-a9cd-452b-811d-e3e72f4ca2b5",
+          "errors": [],
+          "pageHidden": true
+        }
+      ]
+    }
+  },
+  "regressionSummary": {
+    "webpane": {
+      "checks": 64,
+      "status": "passed",
+      "stylesheet": {
+        "sameLink": true,
+        "sameSheet": true,
+        "loaded": true
+      },
+      "sourcePopupArticle": true
+    },
+    "opfs": {
+      "status": "passed",
+      "checks": 36,
+      "sourceIdentityUnchanged": true,
+      "menuCleanup": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true
+      },
+      "windowAudit": {
+        "status": "passed",
+        "records": 6,
+        "windows": 3,
+        "show": 0,
+        "focus": 0
+      },
+      "errors": 0,
+      "shutdown": {
+        "exitCode": 0,
+        "forced": false,
+        "acknowledged": true
+      },
+      "protectedBytesUnchanged": true,
+      "layoutUnchanged": true,
+      "inventoryUnchanged": true,
+      "originalOwnersUnchanged": true,
+      "opfsCleanup": {
+        "installed": true,
+        "preparedClose": true,
+        "watchersCleared": true,
+        "sameEntry": true,
+        "directoryRemoved": true,
+        "storedHandleRemoved": true,
+        "chooserRestored": true
+      }
+    },
+    "readonly": {
+      "status": "passed",
+      "checks": 34,
+      "sourceIdentityUnchanged": true,
+      "menuCleanup": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true
+      },
+      "windowAudit": {
+        "status": "passed",
+        "records": 6,
+        "windows": 3,
+        "show": 0,
+        "focus": 0
+      },
+      "errors": 0,
+      "shutdown": {
+        "exitCode": 0,
+        "forced": false,
+        "acknowledged": true
+      }
+    }
+  },
+  "reference": {
+    "kind": "Retained default 1.15.1 static JS; no fresh latest-upstream runtime claim",
+    "sha256": "31c39502ad7ca49b003ea3fb2fef5889b00160c0290e548e3cc5c6506b8c4d31",
+    "paneOffset": 2582315,
+    "viewType": "webviewer-history",
+    "title": "Clear history",
+    "icon": "lucide-eraser",
+    "section": "action",
+    "original": "Ordinary shared header; reference clears history directly on click.",
+    "existingExtension": "Preserve Slopsidian explicit all-history review and Undo/Redo rather than introducing immediate destructive clearing.",
+    "headerPointerActivation": {
+      "offset": 1389790,
+      "observation": "WorkspaceLeaf pointerdown in capture phase and focusin explicitly activate the clicked pane; passive menu composition has no separate activation."
+    },
+    "disabledButtonObservation": {
+      "production": "MenuItem.dom is an actual HTMLButtonElement using its disabled property and native disabled semantics.",
+      "correctCollector": "Read HTMLButtonElement.disabled; aria-disabled is not separately set by MenuItem."
+    }
+  },
+  "limits": [
+    "Retained default 1.15.1 static reference; no fresh latest-upstream runtime or pixel-equivalence acceptance.",
+    "The existing history toolbar, inline confirmation and Undo/Redo are explicit Slopsidian extensions; the reference clears directly. Full upstream tree, private API and native platform presentation stay open.",
+    "Physical header pointer activation follows the reference. Passive menu composition and actual inactive-tab right clicks keep the independent peer active.",
+    "The read-only native control check uses a declared temporary readOnly capability descriptor. Native persistence is tested on a genuine writable local fixture; genuine read-only native-host integration is not claimed.",
+    "The loading check uses the real history queue and actual refresh; only the timing of an owned queued task is controlled. No read result or configuration write is fabricated.",
+    "All images use synthetic local data and hidden/offscreen windows. Narrow viewport emulation does not prove a physical mobile device, OS focus/input or complete dense history-toolbar layout.",
+    "WASM intentionally has no native Web viewer/history provider. Browser popup runs verify retained shared behavior rather than claiming this native feature exists there."
+  ]
+}

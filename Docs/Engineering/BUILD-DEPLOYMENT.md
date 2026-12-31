@@ -1,5 +1,7 @@
 # Build, deployment and performance
 
+> **2026-12-29 performance update:** [Current supported-scale performance budgets](PerformanceBudgets/2026-12-29/README.md) now have a full source-bound native/WASM matrix and enforced checks in the existing build workflow. Earlier statements below that no product budget was accepted describe their recorded historical checkpoints. Distribution, signing, remote CI/deployment, broader optimization and platform acceptance remain separate.
+
 [Feature-parity index](../FEATURE-PARITY.md)
 
 The [2026-11-03 follow-up](CONTINUATION-2026-11-03.md) records renewed package
@@ -24,6 +26,18 @@ outputs remain local and ignored; the application packages do not need them.
 The shared runtime now dispatches real in-app CLI callbacks, including the
 unchanged Templater handler on both hosts. This does not add a Windows command
 executable, protocol handler or OS CLI compatibility.
+
+**Local package retention.** `npm run package:desktop` and
+`node tools/package-desktop.mjs --isolated-work` automatically prune older owned
+`run-*` directories under `.runtime/package` before building and after a
+successful package. The latest successful build remains available if a new
+build fails; abandoned failed runs are collected on the next attempt. Running
+builders are retained until a later cleanup. Release completion times determine
+the latest build, including the ordinary package output. Unrelated directories,
+evidence and linked paths are preserved. Cleanup failures produce
+`PACKAGE_CLEANUP_WARNING` messages and are retried on the next invocation.
+Copy any historical packages needed for long-term comparison outside these
+temporary `run-*` directories.
 
 **Packaging safeguards, reviewed 2026-11-02.** Package scanning rejects local
 reference/private directory families and original application archives. Text

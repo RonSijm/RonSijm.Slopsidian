@@ -1,0 +1,234 @@
+✖ native absent indentation defaults are tabs and four visual columns without changing imported data (135.1602ms)
+✖ native indent unit stays four spaces at visual width 2 (2.5163ms)
+✔ native indent unit stays a tab at visual width 2 (4.6793ms)
+✖ native indent unit stays four spaces at visual width 3 (0.5973ms)
+✔ native indent unit stays a tab at visual width 3 (0.7005ms)
+✔ native indent unit stays four spaces at visual width 4 (1.0501ms)
+✔ native indent unit stays a tab at visual width 4 (0.524ms)
+✖ native indent unit stays four spaces at visual width 5 (0.4027ms)
+✔ native indent unit stays a tab at visual width 5 (0.7391ms)
+✖ native indent unit stays four spaces at visual width 6 (0.5403ms)
+✔ native indent unit stays a tab at visual width 6 (0.5356ms)
+✖ native indent unit stays four spaces at visual width 7 (0.4247ms)
+✔ native indent unit stays a tab at visual width 7 (0.3976ms)
+✖ native indent unit stays four spaces at visual width 8 (0.3118ms)
+✔ native indent unit stays a tab at visual width 8 (0.3823ms)
+✖ ordinary Tab and Shift-Tab reach real indentation while higher-priority plugin bindings retain first refusal (0.5023ms)
+✔ indentation reconfiguration changes rendering width without rewriting existing raw whitespace, selection or Undo (1.1556ms)
+✖ native Editor order/group headings and legacy search aliases retain explicit additional controls (1.6426ms)
+✖ native width control is an integer 2–8 slider with a Restore default4 action using the normal typed field (4.0284ms)
+✖ Editor status reads the real Core setting rather than an unrelated app.json key (0.2155ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 9
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 311.0011
+
+✖ failing tests:
+
+test at tests\editor-native-controls.test.mjs:19:1
+✖ native absent indentation defaults are tabs and four visual columns without changing imported data (135.1602ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-editor-settings-2026-12-30d/tests/editor-native-controls.test.mjs:19:162)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\editor-native-controls.test.mjs:20:71
+✖ native indent unit stays four spaces at visual width 2 (2.5163ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '  ' !== '    '
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-editor-settings-2026-12-30d/tests/editor-native-controls.test.mjs:20:254)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '  ',
+    expected: '    ',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\editor-native-controls.test.mjs:20:71
+✖ native indent unit stays four spaces at visual width 3 (0.5973ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '   ' !== '    '
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-editor-settings-2026-12-30d/tests/editor-native-controls.test.mjs:20:254)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '   ',
+    expected: '    ',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\editor-native-controls.test.mjs:20:71
+✖ native indent unit stays four spaces at visual width 5 (0.4027ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '     ' !== '    '
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-editor-settings-2026-12-30d/tests/editor-native-controls.test.mjs:20:254)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '     ',
+    expected: '    ',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\editor-native-controls.test.mjs:20:71
+✖ native indent unit stays four spaces at visual width 6 (0.5403ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '      ' !== '    '
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-editor-settings-2026-12-30d/tests/editor-native-controls.test.mjs:20:254)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '      ',
+    expected: '    ',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\editor-native-controls.test.mjs:20:71
+✖ native indent unit stays four spaces at visual width 7 (0.4247ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '       ' !== '    '
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-editor-settings-2026-12-30d/tests/editor-native-controls.test.mjs:20:254)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '       ',
+    expected: '    ',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\editor-native-controls.test.mjs:20:71
+✖ native indent unit stays four spaces at visual width 8 (0.3118ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '        ' !== '    '
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-editor-settings-2026-12-30d/tests/editor-native-controls.test.mjs:20:254)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '        ',
+    expected: '    ',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\editor-native-controls.test.mjs:21:1
+✖ ordinary Tab and Shift-Tab reach real indentation while higher-priority plugin bindings retain first refusal (0.5023ms)
+  AssertionError [ERR_ASSERTION]: Actual base setup must bind Tab
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-editor-settings-2026-12-30d/tests/editor-native-controls.test.mjs:21:268)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\editor-native-controls.test.mjs:23:1
+✖ native Editor order/group headings and legacy search aliases retain explicit additional controls (1.6426ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'Always focus new tabs',
+      'Default view for new tabs',
+      'Default editing mode',
+  +   'Spellcheck'
+  -   'Show editing mode in status bar'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-editor-settings-2026-12-30d/tests/editor-native-controls.test.mjs:23:233)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Always focus new tabs', 'Default view for new tabs', 'Default editing mode', 'Spellcheck' ],
+    expected: [ 'Always focus new tabs', 'Default view for new tabs', 'Default editing mode', 'Show editing mode in status bar' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\editor-native-controls.test.mjs:24:1
+✖ native width control is an integer 2–8 slider with a Restore default4 action using the normal typed field (4.0284ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(row)
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-editor-settings-2026-12-30d/tests/editor-native-controls.test.mjs:24:243)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\editor-native-controls.test.mjs:25:1
+✖ Editor status reads the real Core setting rather than an unrelated app.json key (0.2155ms)
+  Error: This editor preference is not supported.
+      at EditorSpellcheckSettings.getControlValue (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-editor-settings-2026-12-30d/.runtime/editor-native-controls-2dNHJh/feature.mjs:5820:13)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-editor-settings-2026-12-30d/tests/editor-native-controls.test.mjs:25:130)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 1,
+  "issue": "Slopsidian-6rz.5.2.4",
+  "createdAt": "2026-12-30T10:20:54.676Z",
+  "candidate": "candidate-4",
+  "kind": "Durable scoped backend evidence from local synthetic OPFS hosts; no deployment/latest-app/general-adapter claim.",
+  "before": {
+    "sourceFingerprint": "c478732b34dd9999c263936a027524f171ae6ca473fbe823f18b2682ab6b7512",
+    "report": "evidence/before/report.json",
+    "source": "evidence/before/source.json",
+    "session": "evidence/before/session.json",
+    "journal": "evidence/before/errors.jsonl"
+  },
+  "current": {
+    "sourceFingerprint": "66ef07d2f247ce0b549b05b247ba7613cb279da0c686f79ad6fad5de83a91f92",
+    "sourceInputs": 1335,
+    "report": "evidence/candidate-4/report.json",
+    "source": "evidence/candidate-4/source.json",
+    "session": "evidence/candidate-4/session.json",
+    "journal": "evidence/candidate-4/errors.jsonl"
+  },
+  "sources": [
+    {
+      "kind": "before",
+      "original": "client/browser-vault.ts",
+      "copy": "evidence/before/browser-vault.ts",
+      "normalizedSha256": "120029754c253611740fccd52c62d31964f5fc971d7d46d9338d74efdc63708c"
+    },
+    {
+      "kind": "current",
+      "original": "client/browser-vault.ts",
+      "copy": "evidence/candidate-4/browser-vault.ts",
+      "normalizedSha256": "3ad972e9fc9b03a8a6c3a8e4c96c8df543ce6c1eddb6c7943847acffacd8a3e7"
+    },
+    {
+      "kind": "current",
+      "original": "client/configuration.ts",
+      "copy": "evidence/candidate-4/configuration.ts",
+      "normalizedSha256": "d3d77f7ccec96e38179cdf158564b6ea3cd071232cf94ad3b3ce6c7caeda6dfd"
+    },
+    {
+      "kind": "current",
+      "original": "tests/browser-configuration-snapshot.test.mjs",
+      "copy": "evidence/candidate-4/browser-configuration-snapshot.test.mjs",
+      "normalizedSha256": "4badb6847c3936045ed26ba033b4831e8bbac67f0ef940c261c135347cf100d3"
+    }
+  ],
+  "identicalPrograms": [
+    {
+      "before": "evidence/before/executed-preferences-configuration-runtime.mjs",
+      "current": "evidence/candidate-4/executed-preferences-configuration-runtime.mjs"
+    },
+    {
+      "before": "evidence/before/executed-preferences-configuration-probes.mjs",
+      "current": "evidence/candidate-4/executed-preferences-configuration-probes.mjs"
+    }
+  ],
+  "testLogs": [
+    {
+      "path": "evidence/development/preferences-configuration-before.log",
+      "counts": {
+        "tests": 28,
+        "pass": 11,
+        "fail": 17,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "scope": "Development original-reader counterexample"
+    },
+    {
+      "path": "evidence/development/preferences-configuration-after-2.log",
+      "counts": {
+        "tests": 28,
+        "pass": 28,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "scope": "Development fixed-reader regressions"
+    },
+    {
+      "path": "evidence/development/preferences-configuration-focused-1.log",
+      "counts": {
+        "tests": 161,
+        "pass": 161,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "scope": "Development focused suite before integration freeze; includes the 28 snapshot regressions"
+    }
+  ],
+  "build": {
+    "externalArtifacts": [
+      {
+        "path": ".runtime/settings-deletion-2026-12-30/candidate-4/published-web/wwwroot/js/browser-host.js",
+        "bytes": 208571,
+        "sha256": "689bc17248a600d9f79e870c9340efd23675adfe9862998b52b368b0c62450a4"
+      },
+      {
+        "path": ".runtime/settings-deletion-2026-12-30/candidate-4/published-web/wwwroot/js/editor-host.js",
+        "bytes": 8507390,
+        "sha256": "7272c4dad5a6bfae896128f39027e40cd64e886c7109a5846f8fe69a8c2d6673"
+      },
+      {
+        "path": ".runtime/settings-deletion-2026-12-30/candidate-4-source.zip",
+        "bytes": 6834733,
+        "sha256": "24b75e04f17b72ce19d358265c76dd324695d36f346f3a423246c242f0c435bb"
+      }
+    ],
+    "releaseManifest": "evidence/candidate-4/release-manifest.json",
+    "publishedCore": "evidence/candidate-4/published-core.json"
+  },
+  "fixture": "evidence/fixture-seed.json",
+  "typecheck": "evidence/development/typecheck.log",
+  "originalFailure": {
+    "report": "evidence/original-failure/report.json",
+    "journal": "evidence/original-failure/errors.jsonl"
+  },
+  "failedAttempts": [
+    {
+      "collection": "preferences-runtime-snapshot-1",
+      "reason": "Real stale snapshot yielded NotReadableError409, not the initial NotFoundError404 expectation.",
+      "report": "evidence/attempts/preferences-runtime-snapshot-1/report.json",
+      "log": "evidence/attempts/preferences-runtime-snapshot-1/run.log"
+    },
+    {
+      "collection": "preferences-runtime-commit-1",
+      "reason": "Declared commit-overlap schedule did not reproduce404.",
+      "report": "evidence/attempts/preferences-runtime-commit-1/report.json",
+      "log": "evidence/attempts/preferences-runtime-commit-1/run.log"
+    },
+    {
+      "collection": "preferences-runtime-replacement-1",
+      "reason": "Explicit remove/recreate still invalidated File snapshots with NotReadableError409.",
+      "report": "evidence/attempts/preferences-runtime-replacement-1/report.json",
+      "log": "evidence/attempts/preferences-runtime-replacement-1/run.log"
+    },
+    {
+      "collection": "preferences-configuration-runtime-before-1",
+      "reason": "Collector omitted the required absolute fixture argument; no application case ran.",
+      "report": "evidence/attempts/preferences-configuration-runtime-before-1/report.json",
+      "log": "evidence/attempts/preferences-configuration-runtime-before-1/run.log"
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence/attempts/preferences-configuration-runtime-before-1/report.json",
+      "bytes": 6000,
+      "sha256": "105fed8aabc99156291b6b06636193640e44cd4eb2babca3606f2afd6e1a6177"
+    },
+    {
+      "path": "evidence/attempts/preferences-configuration-runtime-before-1/run.log",
+      "bytes": 580,
+      "sha256": "0c03ac450004275bfccdbec3f68f089c1a1513cfc77e33b0fa4e3116ce69c78e"
+    },
+    {
+      "path": "evidence/attempts/preferences-runtime-commit-1/report.json",
+      "bytes": 609429,
+      "sha256": "2d47be4c455ddc9ecc43be7eb551f1304ab18117000976d4cc9b0b45f82c0da6"
+    },
+    {
+      "path": "evidence/attempts/preferences-runtime-commit-1/run.log",
+      "bytes": 481,
+      "sha256": "7c7a79096ec2f3541a798d55a25afa77a7d29771e65e40b94607e5a399c0c763"
+    },
+    {
+      "path": "evidence/attempts/preferences-runtime-replacement-1/report.json",
+      "bytes": 64720,
+      "sha256": "975d0dceee7c961b40e0fa59238af9b3e584af5aa5260051694b472300dddd87"
+    },
+    {
+      "path": "evidence/attempts/preferences-runtime-replacement-1/run.log",
+      "bytes": 571,
+      "sha256": "d1b6c854cecd5ab74ee99b964876689226fba3230ec14df1338ca8f6f20b0d7e"
+    },
+    {
+      "path": "evidence/attempts/preferences-runtime-snapshot-1/report.json",
+      "bytes": 66436,
+      "sha256": "6fe8ce59d33c92cc87ada6078a7adbe4939c23d3159d18f42dd4497870f0adbf"
+    },
+    {
+      "path": "evidence/attempts/preferences-runtime-snapshot-1/run.log",
+      "bytes": 568,
+      "sha256": "7bfd6e36afa99e8ca1dcbb590b77e53a82f52b1b316d2114641a0ccb5bf14654"
+    },
+    {
+      "path": "evidence/attempts/verification-first-draft.mjs",
+      "bytes": 6369,
+      "sha256": "7e73ece28080f6049f98f67a14569f6945d82a7aa47b1d74ca9bb4dc7a910c54"
+    },
+    {
+      "path": "evidence/before/browser-vault.ts",
+      "bytes": 159530,
+      "sha256": "120029754c253611740fccd52c62d31964f5fc971d7d46d9338d74efdc63708c"
+    },
+    {
+      "path": "evidence/before/errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/before/executed-fixture.mjs",
+      "bytes": 2026,
+      "sha256": "39bba9340f18af9e17661a545958ebeea9be1266cd40881803b2636f19e02540"
+    },
+    {
+      "path": "evidence/before/executed-hidden-session.mjs",
+      "bytes": 9428,
+      "sha256": "d45d784da9a0a062a560727649dd591aaf1c6d43af032d7fc9ec2f616eea7959"
+    },
+    {
+      "path": "evidence/before/executed-preferences-configuration-probes.mjs",
+      "bytes": 7935,
+      "sha256": "f3ae1f3812166279793756c3b2c8aa997537621cd4f4644c3b14f372e7c63d4d"
+    },
+    {
+      "path": "evidence/before/executed-preferences-configuration-runtime.mjs",
+      "bytes": 6571,
+      "sha256": "cb783d69c80daa2c33021964dcfbd5e670ca90e881561c5472c5defae00e5857"
+    },
+    {
+      "path": "evidence/before/host.log",
+      "bytes": 2848,
+      "sha256": "356b2d96d0c43cf8e054457652da73a270d322663c7f1110c89bcf4d575d182d"
+    },
+    {
+      "path": "evidence/before/report.json",
+      "bytes": 55960,
+      "sha256": "c60e81d4943f7a5854694b17c3da0ec8ea074f92210d0b464af5edb9fbed5b2c"
+    },
+    {
+      "path": "evidence/before/run.log",
+      "bytes": 1515,
+      "sha256": "907aba69016969c6af0c166d8718df77f7b6fd120169192911f4b75b2c22cab5"
+    },
+    {
+      "path": "evidence/before/session.json",
+      "bytes": 2861,
+      "sha256": "3e5d429df51649c8bda525b869264219ca310e687a8b16cebd8d1343116434b2"
+    },
+    {
+      "path": "evidence/before/source.json",
+      "bytes": 194631,
+      "sha256": "782059c53e191c01e30e53b8aabd462f08a947c87cf078f3edb88616d03b1d91"
+    },
+    {
+      "path": "evidence/candidate-4/browser-configuration-snapshot.test.mjs",
+      "bytes": 16501,
+      "sha256": "4badb6847c3936045ed26ba033b4831e8bbac67f0ef940c261c135347cf100d3"
+    },
+    {
+      "path": "evidence/candidate-4/browser-vault.ts",
+      "bytes": 160119,
+      "sha256": "3ad972e9fc9b03a8a6c3a8e4c96c8df543ce6c1eddb6c7943847acffacd8a3e7"
+    },
+    {
+      "path": "evidence/candidate-4/configuration.ts",
+      "bytes": 9130,
+      "sha256": "d3d77f7ccec96e38179cdf158564b6ea3cd071232cf94ad3b3ce6c7caeda6dfd"
+    },
+    {
+      "path": "evidence/candidate-4/errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/candidate-4/executed-fixture.mjs",
+      "bytes": 2232,
+      "sha256": "a06ece6deafe6b983063a31f78b418140f14290c5a512d49e05404e3eb307e89"
+    },
+    {
+      "path": "evidence/candidate-4/executed-hidden-session.mjs",
+      "bytes": 9428,
+      "sha256": "d45d784da9a0a062a560727649dd591aaf1c6d43af032d7fc9ec2f616eea7959"
+    },
+    {
+      "path": "evidence/candidate-4/executed-preferences-configuration-probes.mjs",
+      "bytes": 7935,
+      "sha256": "f3ae1f3812166279793756c3b2c8aa997537621cd4f4644c3b14f372e7c63d4d"
+    },
+    {
+      "path": "evidence/candidate-4/executed-preferences-configuration-runtime.mjs",
+      "bytes": 6571,
+      "sha256": "cb783d69c80daa2c33021964dcfbd5e670ca90e881561c5472c5defae00e5857"
+    },
+    {
+      "path": "evidence/candidate-4/host.log",
+      "bytes": 2850,
+      "sha256": "193af91033d2ffc83e83ca0ae225b74127b18e95da2dbc144c768c6ea2a1f9cf"
+    },
+    {
+      "path": "evidence/candidate-4/published-core.json",
+      "bytes": 167,
+      "sha256": "a8d8390c2105d4661f6acb6486a1f7df4ea8e551a033682122ec3fc1f221de1b"
+    },
+    {
+      "path": "evidence/candidate-4/README.md",
+      "bytes": 1135,
+      "sha256": "f37119f6674d1f82d50b47678fbb47ea60871be0c5832b11d7dbe0adda268d8c"
+    },
+    {
+      "path": "evidence/candidate-4/release-manifest.json",
+      "bytes": 1184,
+      "sha256": "ae42006f444cc389c0003c226d4a62e41d22ad2982dc102b33785e0b63d2849d"
+    },
+    {
+      "path": "evidence/candidate-4/report.json",
+      "bytes": 53867,
+      "sha256": "2c2a1959cbbc77df97bb1783ecff9a653d55fc1b37d75cbea0ccc5fe1b529d8e"
+    },
+    {
+      "path": "evidence/candidate-4/run.log",
+      "bytes": 982,
+      "sha256": "f6c73b91940f195e7a695c7d1a85aed429bced83244aedf46835a45d7fd95e96"
+    },
+    {
+      "path": "evidence/candidate-4/session.json",
+      "bytes": 2862,
+      "sha256": "82f6224ba1732da5bd526e07027d7833bcc556fcebd71d9a41eedf651b533aee"
+    },
+    {
+      "path": "evidence/candidate-4/source.json",
+      "bytes": 195366,
+      "sha256": "02753652e8c27bf94a9cd9be6b59cf518dfc6151111c44fdeac03702401401ec"
+    },
+    {
+      "path": "evidence/candidate-4/verify-evidence.mjs",
+      "bytes": 8845,
+      "sha256": "b012669a20b0b48b9dba471b9ab2a0cab188051dcc769c032d6d7f56354e4d6f"
+    },
+    {
+      "path": "evidence/candidate-4/verify-web.log",
+      "bytes": 74,
+      "sha256": "85cb26dd10f3dfddee1501e7f058395f4ef4b7dc141b9aef68cd58264d2995ea"
+    },
+    {
+      "path": "evidence/development/preferences-configuration-after-2.log",
+      "bytes": 3008,
+      "sha256": "a1607f6602707d604a743d2a89f61be1750f18aedb32201bf1f8c2fb49efb0a3"
+    },
+    {
+      "path": "evidence/development/preferences-configuration-after.log",
+      "bytes": 4259,
+      "sha256": "6d652060ecc21fce462e17b6056fad752f3000fe6cab3184ece60e99ca73ba20"
+    },
+    {
+      "path": "evidence/development/preferences-configuration-before.log",
+      "bytes": 22235,
+      "sha256": "d16eb5300d14bacdcb80f89cd13cdfe694cfc1a905f95d26253753071ed45783"
+    },
+    {
+      "path": "evidence/development/preferences-configuration-focused-1.log",
+      "bytes": 19684,
+      "sha256": "115cea3ec28db90adf14be6d54b98d9adbbb18e7333755697b87d3d556e06f7a"
+    },
+    {
+      "path": "evidence/development/preferences-configuration-implementation.md",
+      "bytes": 7148,
+      "sha256": "0903f77e2879a32d95ccddccab025ece3106991057c7ac9607b0d6025b82294c"
+    },
+    {
+      "path": "evidence/development/preferences-runtime-diagnosis.md",
+      "bytes": 10722,
+      "sha256": "9b1973bd42ac2b54e210d25fb7b3aef8b85ec785810f57c34abce19a8271dd26"
+    },
+    {
+      "path": "evidence/development/typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/fixture-seed.json",
+      "bytes": 4731,
+      "sha256": "a615ec9466091569fdd702ff8108bcdbc6b6546e418a94ba859615a8c57645d1"
+    },
+    {
+      "path": "evidence/original-failure/errors.jsonl",
+      "bytes": 2050,
+      "sha256": "59a597fe0a2ad695a1c9f1eae80168d5ee79e5fdef87cff86110ae6a804637fb"
+    },
+    {
+      "path": "evidence/original-failure/report.json",
+      "bytes": 78255,
+      "sha256": "fe3b49262ba96401ba0a38f7cfa50f69c176cebeb1490287c923dc2de56438d6"
+    },
+    {
+      "path": "evidence/original-failure/run.log",
+      "bytes": 3467,
+      "sha256": "023991a85b592b672925c13a344efa0f6f7283efafbb14e183db0fb5f28e078b"
+    },
+    {
+      "path": "evidence/original-failure/session.json",
+      "bytes": 3361,
+      "sha256": "ea6db360d27dd0c9f74fd04b861fe1a6ee88a813492fd7315c53f4490c654d75"
+    },
+    {
+      "path": "evidence/reproduction/fixture-seed.json",
+      "bytes": 4731,
+      "sha256": "a615ec9466091569fdd702ff8108bcdbc6b6546e418a94ba859615a8c57645d1"
+    },
+    {
+      "path": "evidence/reproduction/fixture.mjs",
+      "bytes": 185,
+      "sha256": "86d9becc83f95f0306df8676064ecfe0629a6df04d3278d25bbf0e9add86d899"
+    },
+    {
+      "path": "evidence/reproduction/hidden-session.mjs",
+      "bytes": 9428,
+      "sha256": "d45d784da9a0a062a560727649dd591aaf1c6d43af032d7fc9ec2f616eea7959"
+    },
+    {
+      "path": "evidence/reproduction/preferences-configuration-probes.mjs",
+      "bytes": 7935,
+      "sha256": "f3ae1f3812166279793756c3b2c8aa997537621cd4f4644c3b14f372e7c63d4d"
+    },
+    {
+      "path": "evidence/reproduction/preferences-configuration-runtime.mjs",
+      "bytes": 6571,
+      "sha256": "cb783d69c80daa2c33021964dcfbd5e670ca90e881561c5472c5defae00e5857"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "Slopsidian-prl.10",
+    "title": "Complete Daily notes and Templates native edge cases",
+    "description": "The fixed candidate contracts and supported date/time/folder/title substitutions are implemented. Finish original runtime behavior and additional template/editor/date/collision variants; core Templates is separate from Templater.\n\nRemaining roadmap work: do not infer completion from an older fixed candidate score or a passing retry. Keep host limitations, version-specific evidence and intentional extensions explicit.\n\nProvenance: roadmap-backfill-2026-12-27; source checkout D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code; checkout HEAD f479a9f71551fdf40c50218e08dd44b943d55e3b. Source excerpts retain their original dated evidence and may mention narrower or superseded historical gaps; the normalized scope above controls this issue.\n\nSource evidence:\n\nDocs/Features/CORE-PLUGINS.md:106-107\nSHA-256 of source file: a3c1dac7cbfde5ccb50e16a519a57748a75fc594290885bd020fbdd37663ac3e\n| Daily notes / `daily-notes` | Candidate-complete | 5/5 | Original-runtime equivalence and any behavior beyond the fixed candidate contract. |\n| Templates / `templates` | Candidate-complete | 5/5 | Original-runtime equivalence and additional template/editor edge cases. This is not Templater support. |\n\nDocs/Features/CORE-PLUGINS.md:194-199\nSHA-256 of source file: a3c1dac7cbfde5ccb50e16a519a57748a75fc594290885bd020fbdd37663ac3e\n**Daily notes, Templates and Unique note creator** read compatible module\nconfiguration, preserve unknown fields, and implement the exercised date/time,\nfolder, template and collision workflows. Existing notes/templates must not be\nsilently overwritten. Core Templates implements its supported\n`{{title}}` / `{{date}}` / `{{time}}` substitutions; it is not a JavaScript\ntemplate engine.",
+    "acceptance_criteria": "Compare versioned native settings/date-format/timezone/selection/template/folder/collision fixtures, implement missing behavior and verify exact files/Undo/restart without overwriting existing notes.",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "assignee": "RonSijm",
+    "owner": "RonSijm",
+    "created_at": "2026-12-27T12:33:06Z",
+    "created_by": "RonSijm",
+    "updated_at": "2027-01-01T16:55:12Z",
+    "started_at": "2027-01-01T13:18:48Z",
+    "closed_at": "2027-01-01T16:55:12Z",
+    "close_reason": "Completed the finite retained1.15.1 settings/date/timezone/template/folder contract: raw custom formats, main-head and main-from-zero template behavior, lossless frontmatter, exact files/Undo/Redo, stale owner/picker refusal and actual main/popout workflows/restarts. Native/OPFS positives pass; GitHub cache intentionally disables Daily/Templates, and actual unavailable-command refusals plus ordinary existing-file navigation/bytes/restart are verified without fake enablement.\n\nDurable reviewed evidence: D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\DiscoveryNoteWorkflowsAndCommands\\2027-01-01h\\README.md; manifest55bb70f7…; selected actual H6 Native/OPFS and H10 cached provider pointers,79 inspected PNGs/six normal sessions. H6 whole failed campaign remains failed; only its passed provider slices count. Full20511+56@e497 is retained with exact5-input bridge, current388 affected and prior25 cancellation checks/six current build gates; no fresh full2ab invocation claimed. Earlier G source0d stays labelled. Root is pausing after this batch; no next work is claimed.\n",
+    "external_ref": "slopsidian-roadmap:daily-templates",
+    "metadata": {
+      "roadmap_import": {
+        "key": "daily-templates",
+        "batch": "roadmap-backfill-2026-12-27",
+        "sources": [
+          {
+            "end": 107,
+            "file": "Docs/Features/CORE-PLUGINS.md",
+            "line": 106,
+            "sha256": "a3c1dac7cbfde5ccb50e16a519a57748a75fc594290885bd020fbdd37663ac3e"
+          },
+          {
+            "end": 199,
+            "file": "Docs/Features/CORE-PLUGINS.md",
+            "line": 194,
+            "sha256": "a3c1dac7cbfde5ccb50e16a519a57748a75fc594290885bd020fbdd37663ac3e"
+          }
+        ],
+        "source_head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+        "source_root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+        "classification": "remaining-work"
+      }
+    },
+    "labels": [
+      "area-core",
+      "remaining-work",
+      "roadmap"
+    ]
+  }
+]

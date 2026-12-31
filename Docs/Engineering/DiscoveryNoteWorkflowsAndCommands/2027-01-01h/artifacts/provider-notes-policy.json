@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-no-actors",
+  "before": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\note-workflows\\ui-cases-v3.mjs",
+    "bytes": 34005,
+    "sha256": "cbe6170f680aba411c3e3676ac4a09f3d3649f73771508546c2d76ff74eb4b10"
+  },
+  "after": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\note-workflows\\ui-cases-v4.mjs",
+    "bytes": 36884,
+    "sha256": "819601e5fcb9cb8f24c0cceb67ef1e29cfe10548acf788e3433863f69d15933c"
+  },
+  "edits": [
+    {
+      "before": " readonlyCases:['cached-daily-navigation','cached-random-and-write-refusals','cached-restart-configuration-and-files'],",
+      "after": " readonlyCases:['cached-existing-file-navigation-with-unavailable-daily','cached-random-and-unavailable-command-refusals','cached-restart-configuration-and-files'],"
+    },
+    {
+      "before": "async function cleanup(){",
+      "after": "function cachedPolicy(){const o=__hNoteWorkflows,a=o.app,ids=['daily-notes','templates','zk-prefixer','random-note'],commands=['daily-notes','daily-notes:goto-next','daily-notes:goto-prev','templates:insert-template','templates:insert-current-date','templates:insert-current-time','zk-prefixer','zk-prefixer:insert-unique-link','random-note'];return{readOnly:a.vault.readOnly,root:a.vault.rootPath,rootSame:a.vault.rootPath===o.root,modules:Object.fromEntries(ids.map(id=>{const s=a.core.state(id);return[id,{implemented:s.implemented,configuredEnabled:s.configuredEnabled,enabled:s.enabled,runtimeEnabled:a.core.isEnabled(id)}]})),commands:Object.fromEntries(commands.map(id=>[id,Object.hasOwn(a.commands.commands,id)]))};}\nasync function cleanup(){"
+    },
+    {
+      "before": " const expectedFiles=Object.fromEntries(inputs);",
+      "after": " const validateCachedPolicy=value=>{assert.equal(value.readOnly,true);assert.equal(value.rootSame,true);assert.equal(value.root,report.initial.root);for(const id of ['daily-notes','templates','zk-prefixer'])assert.deepEqual(value.modules[id],{implemented:false,configuredEnabled:false,enabled:false,runtimeEnabled:false},id+' is explicitly unavailable in the GitHub provider');assert.deepEqual(value.modules['random-note'],{implemented:true,configuredEnabled:true,enabled:true,runtimeEnabled:true});for(const[id,registered]of Object.entries(value.commands))assert.equal(registered,id==='random-note',id+' actual registry presence');};\n const expectedFiles=Object.fromEntries(inputs);"
+    },
+    {
+      "before": "for(const id of requirements.corePlugins)assert.equal(await page.evaluate('__hNoteWorkflows.app.core.isEnabled('+q(id)+')'),true,id);",
+      "after": "if(provider==='cached-readonly'){report.baseline=await ev(inventory,namespace,requirements.corePlugins);report.cachePolicy=await ev(cachedPolicy);await save();validateCachedPolicy(report.cachePolicy);}else{for(const id of requirements.corePlugins)assert.equal(await page.evaluate('__hNoteWorkflows.app.core.isEnabled('+q(id)+')'),true,id);}"
+    },
+    {
+      "before": "const baseline=await ev(inventory,namespace,requirements.corePlugins);report.baseline=baseline;await save();",
+      "after": "const baseline=report.baseline??await ev(inventory,namespace,requirements.corePlugins);report.baseline=baseline;await save();"
+    },
+    {
+      "before": "  if(readonly){\n   await page.evaluate('__hNoteWorkflows.app.core.notes.openDailyDate(\"2001-02-01\")');await idle();assert.equal(await page.evaluate('__hNoteWorkflows.app.workspace.getActiveFile().path'),daily+'/2001-02-01.md');await navigation('daily-notes:goto-next');assert.equal(await page.evaluate('__hNoteWorkflows.app.workspace.getActiveFile().path'),daily+'/2001-02-03.md');await navigation('daily-notes:goto-prev');assert.equal(await page.evaluate('__hNoteWorkflows.app.workspace.getActiveFile().path'),daily+'/2001-02-01.md');await check('cached-daily-navigation',{existing:true,next:true,previous:true,actualReadonly:true});\n   const eligible=await page.evaluate('__hNoteWorkflows.app.vault.getMarkdownFiles().map(f=>f.path)');await command('random-note');const opened=await page.evaluate('__hNoteWorkflows.app.workspace.getActiveFile().path');assert.ok(eligible.includes(opened));await ev(openTarget,target);const before=await snap('Readonly write refusals before');const uniqueRefusal=await command('zk-prefixer',true),templateRefusal=await command('templates:insert-template',true);assert.match(uniqueRefusal.error,/read.only/i);assert.equal((await snap('Readonly write refusals after')).text,before.text);await capture('notes-readonly','Synthetic genuine cache-only H: existing Daily/Random navigation and refused Unique/Templates writes; no readonly flag was set by this hook.',page);await check('cached-random-and-write-refusals',{eligible,opened,uniqueRefusal,templateRefusal});\n",
+      "after": "  if(readonly){\n   const visited=[];for(const path of [daily+'/2001-02-01.md',daily+'/2001-02-03.md',daily+'/2001-02-01.md']){await ev(openTarget,path);await idle();const value=await snap('Ordinary cached existing-file navigation');assert.equal(value.path,path);assert.equal(value.text,expectedFiles[path]);assert.equal(await page.evaluate('__hNoteWorkflows.app.workspace.getActiveFile().path'),path);visited.push({path,text:value.text});}await check('cached-existing-file-navigation-with-unavailable-daily',{visited,policy:report.cachePolicy,route:'Public existing-file leaf.openFile navigation; NOT Daily commands or Daily previous/next functionality.'});\n   const eligible=await page.evaluate('__hNoteWorkflows.app.vault.getMarkdownFiles().map(f=>f.path)');await command('random-note');await idle();const opened=await page.evaluate('__hNoteWorkflows.app.workspace.getActiveFile().path');assert.ok(eligible.includes(opened));await ev(openTarget,target);await idle();const beforeRefusal=await snap('Cached unavailable command refusals before'),filesBefore=await page.evaluate('__hNoteWorkflows.app.vault.getFiles().map(f=>f.path).sort()');await page.evaluate('__hNoteWorkflows.hold();true');const refusals=[];for(const id of Object.keys(report.cachePolicy.commands).filter(id=>id!=='random-note')){const receipt=await command(id,true);assert.equal(receipt.error,'Command is unavailable: '+id);refusals.push(receipt);}const afterRefusal=await snap('Cached unavailable command refusals after'),retained=await page.evaluate('__hNoteWorkflows.retained()');assert.ok(Object.values(retained).every(value=>value===true),JSON.stringify(retained));assert.equal(afterRefusal.text,beforeRefusal.text);assert.equal(afterRefusal.picker.open,false);assert.deepEqual(await page.evaluate('__hNoteWorkflows.app.vault.getFiles().map(f=>f.path).sort()'),filesBefore);report.cachePolicyAfterRefusals=await ev(cachedPolicy);validateCachedPolicy(report.cachePolicyAfterRefusals);assert.deepEqual(report.cachePolicyAfterRefusals,report.cachePolicy);await capture('notes-readonly','Synthetic genuine cache-only H: supported ordinary existing-file navigation and registered Random; Daily/Templates/Unique are explicitly unavailable and their commands refused without source/history/file changes. No module or readonly flag was changed.',page);await check('cached-random-and-unavailable-command-refusals',{eligible,opened,refusals,retained,noPicker:true,noNewFiles:true,scope:'GitHub provider policy; no cached Daily/Templates/Unique positive execution is claimed.'});\n"
+    },
+    {
+      "before": "assert.equal((await snap('Fresh restarted owner')).text,targetText);",
+      "after": "assert.equal((await snap('Fresh restarted owner')).text,targetText);if(readonly){report.cachePolicyAfterRestart=await ev(cachedPolicy);validateCachedPolicy(report.cachePolicyAfterRestart);assert.deepEqual(report.cachePolicyAfterRestart,report.cachePolicy);await save();}"
+    }
+  ],
+  "inverseRestoresOriginal": true,
+  "scope": "Cached-only GitHub unavailable-module policy; no native/OPFS positive case or source implementation changes."
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-held-not-executed-awaiting-root-d4-go",
+  "preparedAtUtc": "2026-12-31T09:37:49.995Z",
+  "sourceFingerprint": "3f640998461cca033103a892c91e6eb5a4989d2e84dfe1f0856c1bee2c066f02",
+  "sourceInputs": 1417,
+  "config": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30d\\runtime-hosts-4.json",
+  "launcher": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\run-final-bases-driver-v10-d4.mjs",
+    "bytes": 5362,
+    "sha256": "e4cd038682ea83436fa9ed9275926c116fc7b5947ee14c443634b31d30f68f26"
+  },
+  "pins": [
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v10.mjs",
+      "bytes": 52321,
+      "sha256": "5f8a3228bc237d7d355899baeb4082ebaa3b592e6d457c59789afcb7f01d5fb6"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\exercise-unavailable-ui-guard-v4.mjs",
+      "bytes": 13456,
+      "sha256": "9b6f64e79ce2590df55e3a51b4ab5c862c18b7a3d9289bc28880b2593baf429f"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observe-base-ui-actions-v4.mjs",
+      "bytes": 22792,
+      "sha256": "af60e5ff9b983998dd15841c6c517c94fc77ef34da1caf9126ef9b5d50ffa51f"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\verify-bases-runtime-v10.mjs",
+      "bytes": 19172,
+      "sha256": "e0232f3d3e68b0aa964e78bd09e7f9de0cd16b1b04aa64711ba27e1975289ad4"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\verify-ui-action-observations-v10.mjs",
+      "bytes": 8399,
+      "sha256": "497762d29a515a5f5cbc775721300001dc7f23ebaf314178173871f7fdbe9ef4"
+    }
+  ],
+  "sequence": [
+    {
+      "provider": "native",
+      "output": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-d4-final-1",
+      "toolArguments": {
+        "cmd": "& 'C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe' 'Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\run-final-bases-driver-v10-d4.mjs' '--config=D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30d\\runtime-hosts-4.json' '--host=native' '--out=bases-creation-native-d4-final-1' '--run=D4-GO'",
+        "workdir": "D:\\Source\\RonSijm\\RonSijm.Slopsidian",
+        "sandbox_permissions": "require_escalated",
+        "login": false,
+        "yield_time_ms": 1000,
+        "max_output_tokens": 4000,
+        "justification": "Run the Root-authorized final D4 Bases native validation using the pinned driver and hidden normal host context."
+      }
+    },
+    {
+      "provider": "opfs",
+      "output": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-opfs-d4-final-1",
+      "toolArguments": {
+        "cmd": "& 'C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe' 'Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\run-final-bases-driver-v10-d4.mjs' '--config=D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30d\\runtime-hosts-4.json' '--host=opfs' '--out=bases-creation-opfs-d4-final-1' '--run=D4-GO'",
+        "workdir": "D:\\Source\\RonSijm\\RonSijm.Slopsidian",
+        "sandbox_permissions": "require_escalated",
+        "login": false,
+        "yield_time_ms": 1000,
+        "max_output_tokens": 4000,
+        "justification": "Run the Root-authorized final D4 Bases opfs validation using the pinned driver and hidden normal host context."
+      }
+    }
+  ],
+  "serialOnly": true,
+  "actorAuthorizationReceived": false,
+  "runtimeConfigValidated": false,
+  "runtimeAcceptance": false,
+  "parentAcceptance": false,
+  "expectedPerProvider": {
+    "semanticGroups": 29,
+    "originalActions": 54,
+    "liveDocumentObservationRecords": 53,
+    "explicitNullWindowDirectMethodRefusalRecords": 1,
+    "acknowledgedCreates": 15,
+    "rawFiles": 48,
+    "originalOwnerWitnesses": 30,
+    "captures": 22,
+    "normalUnforcedExitDeadlineMs": 10000
+  },
+  "limits": [
+    "These are planned literal outer tool arguments, not a claim that execution has occurred or is authorized. Persist a separate actual invocation record at each eventual authorized launch.",
+    "Root final runtime-hosts-4/prepackageproof6 GO and final full gates remain required; config did not exist during preparation.",
+    "All D1/D2/D3 evidence remains historical on changed D4 source. No source/Main/Beads writes or lifecycle/security/graphics/SDK/dependency changes."
+  ]
+}

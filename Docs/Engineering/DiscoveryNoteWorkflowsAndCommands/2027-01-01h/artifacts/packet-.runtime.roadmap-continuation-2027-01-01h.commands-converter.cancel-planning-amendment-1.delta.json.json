@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "owner": "commands-converter",
+  "issue": "Slopsidian-prl.15",
+  "status": "private-targeted-passed",
+  "baseSourceFingerprint": "e4976e18196190ac386590227caba81bdfcfe2179e9375134e8722baa41ba234",
+  "baseSourceInputs": 1443,
+  "entries": [
+    {
+      "path": "client/format-converter.ts",
+      "before": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\commands-converter\\cancel-planning-amendment-1\\before\\client\\format-converter.ts",
+        "sha256": "f0eb900c66e4a03c670065329c2350d8ab0e4a53d9cd8558313daef5eecab80c",
+        "bytes": 21072
+      },
+      "after": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\commands-converter\\cancel-planning-amendment-1\\payload\\client\\format-converter.ts",
+        "sha256": "522d94a1984418d7ff1c69d3bd45f6b4f79c13e1e8aed35c947b24dc243306b2",
+        "bytes": 21008
+      }
+    },
+    {
+      "path": "tests/format-converter-workflow.test.mjs",
+      "before": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\commands-converter\\cancel-planning-amendment-1\\before\\tests\\format-converter-workflow.test.mjs",
+        "sha256": "b8d77a041ac6196913d6b06848a917d6ace16a416bdaced25d4c943e11b619b8",
+        "bytes": 15041
+      },
+      "after": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\commands-converter\\cancel-planning-amendment-1\\payload\\tests\\format-converter-workflow.test.mjs",
+        "sha256": "a8e85eb90cf80b92f4d4bcabb0b710559d61bf62ea2dfe05e6d5bdff87a76d6c",
+        "bytes": 15675
+      }
+    }
+  ],
+  "archive": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\commands-converter\\cancel-planning-amendment-1\\payload.zip",
+    "sha256": "b7fd652ce4f7c81959980e966b907a0d83e4302b83fe1b87a51d4e07a8b83e76",
+    "bytes": 10629,
+    "crcVerified": true,
+    "members": [
+      {
+        "name": "client/format-converter.ts",
+        "size": 21008,
+        "compressed": 5803,
+        "method": 8,
+        "sha256": "522d94a1984418d7ff1c69d3bd45f6b4f79c13e1e8aed35c947b24dc243306b2"
+      },
+      {
+        "name": "tests/format-converter-workflow.test.mjs",
+        "size": 15675,
+        "compressed": 4520,
+        "method": 8,
+        "sha256": "a8e85eb90cf80b92f4d4bcabb0b710559d61bf62ea2dfe05e6d5bdff87a76d6c"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\commands-converter\\cancel-planning-delta2-red-1.log",
+      "sha256": "a3269cbba98278658539411aee96e3670daf0d076cd8dff02b41fc5470a045a3",
+      "bytes": 1168
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\commands-converter\\cancel-planning-delta3-green-1.log",
+      "sha256": "2ece62b28340f5763a0ba5603ae3a5eb661de9f814472f31341deb486a16641b",
+      "bytes": 2659
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\commands-converter\\cancel-planning-delta3-tsc-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\commands-converter\\cancel-planning-delta3-command.json",
+      "sha256": "815e36aab19a8253483c23aaabe1c28676d3a44a0532fb1771ef067443824dd6",
+      "bytes": 1207
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\commands-converter\\frozen-delta-2\\delta.json",
+      "sha256": "662398f54554074a22582081a061ba5936cf01922f43d2a2ceb962d6c2f8ddb6",
+      "bytes": 26279
+    }
+  ],
+  "change": "Only remove !operation.control.cancelled from the apply/Undo single-note writer review leases. Once a note attempt has started, Cancel lets that current note finish under all existing source/root/view/config guards; the engine observes cancellation before another attempt. Closing/retiring the dialog still invalidates its current owner and no new notes start. No host error is reclassified or suppressed.",
+  "regression": "Actual Converter Modal plus actual FileManager on declared DOM/storage/metadata ports: Cancel at the awaited single-note planning boundary formerly produced apply-error; it now reports apply-cancelled, performs at most the current note, and retains exact ACK Undo eligibility. Existing after-ACK cancellation/closed owner/version conflict controls remain green.",
+  "checks": {
+    "tests": 25,
+    "passed": 25,
+    "failed": 0,
+    "typecheckExit": 0
+  },
+  "limits": [
+    "No app actors, host/package changes, Main edits, native converter equivalence or global gate rerun by this lane. Root owns promotion and relevant runtime regeneration."
+  ],
+  "priorSourcePacket": "frozen-delta-2/delta.json (other12paths unchanged)"
+}

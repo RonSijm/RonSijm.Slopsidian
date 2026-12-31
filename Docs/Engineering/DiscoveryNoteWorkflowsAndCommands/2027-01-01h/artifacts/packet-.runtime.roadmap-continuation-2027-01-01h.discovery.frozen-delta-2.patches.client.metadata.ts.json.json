@@ -1,0 +1,15 @@
+{
+  "path": "client/metadata.ts",
+  "exactForward": true,
+  "exactReverse": true,
+  "edits": [
+    {
+      "before": "import { UserIgnoreFilters, type UserIgnoreIssue } from \"./user-ignore\";",
+      "after": "import { UserIgnoreFilters, type UserIgnoreIssue } from \"./user-ignore\";\nimport { countTagOccurrences } from \"./tags-pane-model\";"
+    },
+    {
+      "before": "  getTags(): Record<string, number> {\n    const result: Record<string, number> = Object.create(null);\n    for (const entry of this.getDocuments()) {\n      if (this.isUserIgnored(entry.document.file.path)) { continue; }\n      for (const tag of allTags(entry.cache)) {\n        const parts = tag.split(\"/\");\n        for (let length = 1; length <= parts.length; length++) {\n          const key = parts.slice(0, length).join(\"/\");\n          result[key] = (result[key] ?? 0) + 1;\n        }\n      }\n    }\n    return result;\n  }\n\n",
+      "after": "  getTags(): Record<string, number> {\n    const documents: string[][] = [];\n    for (const entry of this.getDocuments()) {\n      if (this.isUserIgnored(entry.document.file.path)) { continue; }\n      const tags = allTags(entry.cache), inline = entry.cache.tags.length;\n      // The reference visits frontmatter before inline occurrences; equal case totals keep first spelling.\n      documents.push([...tags.slice(inline), ...tags.slice(0, inline)]);\n    }\n    return countTagOccurrences(documents);\n  }\n\n"
+    }
+  ]
+}

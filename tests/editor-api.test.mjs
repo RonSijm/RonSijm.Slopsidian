@@ -4,8 +4,9 @@ import { build } from "esbuild";
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { Compartment, EditorState, Transaction } from "@codemirror/state";
-import { history } from "@codemirror/commands";
+import { Compartment, EditorState, StateField, Transaction } from "@codemirror/state";
+import { EditorView } from "@codemirror/view";
+import { history, undoDepth, redoDepth } from "@codemirror/commands";
 import { codeFolding, foldedRanges } from "@codemirror/language";
 import { markdown } from "@codemirror/lang-markdown";
 import { MutationLock } from "../client/editor-barrier.ts";
@@ -47,6 +48,74 @@ function editor(text, options = {}) {
   return { editor: result, view, events, lock, measurements: () => measured };
 }
 const pos = (line, ch = 0) => ({ line, ch });
+
+// Invoke the actual production state builder and its real source decorations.
+// Only rendering/focus/scroll ports are supplied here; installed CodeMirror
+// state, syntax, preferences, plugin fields and Undo transactions are real.
+function sourceEditor(text) {
+  const api = Object.create(Editor.prototype), marker = {}, plugin = StateField.define({ create: () => marker, update: value => value });
+  const owner = { app: { vault: { readOnly: false }, configuration: { get() {} } }, contentEl: { scrollTop: 0 }, getEditingMode: () => "source", getMode: () => "source" };
+  const view = { state: null, scrollDOM: owner.contentEl, dom: {}, contentDOM: {}, focus() {}, requestMeasure() {}, dispatch(...specs) { const transaction = specs[0]?.startState ? specs[0] : this.state.update(...specs); this.state = transaction.state; } }; view.dispatch = view.dispatch.bind(view);
+  Object.assign(api, { cm: view, owner, darkMode: false, plugins: new Map([["source-state-probe", [plugin]]]), mutationLock: new MutationLock(), previewExtension: [], synchronizing: false, foldState: null, columnLayout: { measure() {} } });
+  for (const key of ["pluginCompartment", "editableCompartment", "lineSeparatorCompartment", "previewCompartment", "themeCompartment", "spellcheckCompartment", "preferencesCompartment"]) api[key] = new Compartment();
+  view.state = api.state(text, true);
+  const headings = () => { const result = []; for (const set of view.state.facet(EditorView.decorations)) { if (typeof set !== "function") set.between(0, view.state.doc.length, (from, _to, value) => { if (/\bHyperMD-header\b/.test(value.spec.class ?? "")) result.push(from); }); } return result; };
+  return { api, view, marker, plugin, headings };
+}
+// Exact mixed-EOL note which failed actual OPFS workspace startup. Synthetic
+// non-sensitive data; its raw newline spelling is intentionally not normalized.
+const configurationMixedSource = "---\ntags: [visible-configuration]\nstatus: visible-configuration\n---\n# Default configuration\r\n\nSynthetic local default workspace.\nconfiguration-advanced-sentinel [[Archive/Hidden]]\n";
+
+test("actual source editor opens mixed LF/CRLF notes with correct heading lines and raw text", () => {
+  for (const [source, headingLines] of [
+    [configurationMixedSource, [4]],
+    ["# First\r\n\n## Second\nTail Ω\r\n", [0, 2]],
+    ["\ufeff---\r\nlabel: Cafe\u0301\n---\r\n# Mixed Ω\nTail\r\n", [3]],
+  ]) {
+    const f = sourceEditor(source);
+    assert.equal(f.api.getValue(), source, "loading preserves every raw CR/LF and Unicode character");
+    assert.equal(f.api.lineCount(), source.split("\n").length, "each logical LF boundary is available to source metadata and editor positions");
+    assert.deepEqual(f.headings(), headingLines.map(line => f.view.state.doc.line(line + 1).from), "real source heading decorations mark their own logical lines");
+    assert.equal(f.view.state.field(f.plugin), f.marker);
+  }
+});
+
+test("mixed-EOL source no-op and one real edit/Undo retain raw bytes, selection and plugin state", () => {
+  const f = sourceEditor(configurationMixedSource), offset = configurationMixedSource.indexOf("Synthetic local");
+  assert.equal(f.api.posToOffset(pos(6)), offset); assert.deepEqual(f.api.offsetToPos(offset), pos(6));
+  f.api.setSelection(pos(6, 2), pos(6, 9)); const doc = f.view.state.doc, selection = f.view.state.selection;
+  f.api.syncValue(configurationMixedSource, true); assert.equal(f.view.state.doc, doc); assert.equal(f.view.state.selection, selection); assert.equal(undoDepth(f.view.state), 0);
+  f.api.replaceRange("OWNED Ω ", pos(6), undefined, "input.mixed-eol-probe"); const edited = configurationMixedSource.slice(0, offset) + "OWNED Ω " + configurationMixedSource.slice(offset);
+  assert.equal(f.api.getValue(), edited); assert.equal(undoDepth(f.view.state), 1); assert.equal(f.view.state.field(f.plugin), f.marker);
+  f.api.undo(); assert.equal(f.api.getValue(), configurationMixedSource); assert.equal(redoDepth(f.view.state), 1);
+  f.api.redo(); assert.equal(f.api.getValue(), edited); f.api.undo(); assert.equal(f.api.getValue(), configurationMixedSource); assert.equal(f.view.state.field(f.plugin), f.marker);
+});
+
+test("acknowledged synchronization into mixed-EOL notes retains raw text and real source decorations", () => {
+  for (const original of ["# Before\nTail\n", "# Before\r\nTail\r\n"]) {
+    const f = sourceEditor(original), cm = f.api.cm;
+    f.api.syncValue(configurationMixedSource, true);
+    assert.equal(f.api.cm, cm); assert.equal(f.api.getValue(), configurationMixedSource); assert.equal(f.api.lineCount(), 9);
+    assert.deepEqual(f.headings(), [f.view.state.doc.line(5).from]); assert.equal(f.view.state.field(f.plugin), f.marker); assert.equal(undoDepth(f.view.state), 0);
+  }
+});
+
+test("synchronizing after an edit removes the last lone LF uses the actual current editor separator", () => {
+  const f = sourceEditor("# First\r\n\n# Second\r\n");
+  f.api.replaceRange("", pos(1), pos(2), "input.remove-empty-line");
+  assert.equal(f.api.getValue(), "# First\r\n# Second\r\n");
+  f.api.syncValue("# First\r\n# Second changed Ω\r\n", true);
+  assert.equal(f.api.getValue(), "# First\r\n# Second changed Ω\r\n", "retained literal CR characters are not doubled by reconfiguration");
+  assert.equal(f.api.lineCount(), 3); assert.deepEqual(f.headings(), [f.view.state.doc.line(1).from, f.view.state.doc.line(2).from]); assert.equal(f.view.state.field(f.plugin), f.marker);
+});
+
+test("existing LF, uniform CRLF and standalone CR raw round trips survive source load, no-op and Undo", () => {
+  for (const source of ["# LF\nTail Ω\n", "# CRLF\r\nTail Ω\r\n", "# CR-only literal\rTail Ω\r"]) {
+    const f = sourceEditor(source), doc = f.view.state.doc, selection = f.view.state.selection;
+    assert.equal(f.api.getValue(), source); f.api.syncValue(source, true); assert.equal(f.view.state.doc, doc); assert.equal(f.view.state.selection, selection);
+    f.api.replaceRange("owned ", pos(0, 2)); f.api.undo(); assert.equal(f.api.getValue(), source); assert.equal(f.view.state.field(f.plugin), f.marker);
+  }
+});
 
 test("acknowledged block synchronization maps earlier Redo without making the marker an Undo step", () => {
   const original = "# Target\r\n\r\nTarget paragraph λ 😀.\r\n", marked = original.replace("λ 😀.", "λ 😀. ^abc123");

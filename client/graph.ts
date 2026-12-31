@@ -11,6 +11,10 @@ import { readViewport as viewport, type Viewport } from "./viewport";
 import { ResponsiveViewPanel } from "./view-panel";
 import { captureGraphExport } from "./graph-export";
 import { GraphExportModal } from "./graph-export-modal";
+import { canCopyGraphScreenshot, copyGraphScreenshot } from "./graph-screenshot";
+import { createViewImageAction } from "./view-image-menu";
+import type { Menu } from "./menu";
+import { Notice } from "./ui";
 import { bindLinkedViewFollowing, hasLinkedGroup, linkedNavigationCurrent, registerLinkedViewMenu, unlinkedNavigationCurrent } from "./linked-view-menu";
 
 export class Graphs {
@@ -132,10 +136,15 @@ export class GraphPane {
   private timeout: ReturnType<typeof setTimeout> | null = null;
   private debounce: ReturnType<typeof setTimeout> | null = null;
   private disposed = false;
+  private resizeObserver: ResizeObserver | null = null;
+  private resizeDocument: Document | null = null;
+  private resizeFrame: { win: Window; id: number } | null = null;
   private persistenceRevision = 0;
   private sceneRevision = 0;
   private sourceCurrent: (() => boolean) | null = null;
   private exportReview: GraphExportModal | null = null;
+  private screenshotReady = false;
+  private screenshotJob: AbortController | null = null;
   private readonly controlsRoot: string | null;
   private drag: { id: number; node: GraphNode | null; startX: number; startY: number; x: number; y: number; moved: boolean; newTab: boolean } | null = null;
   private readonly positions = new Map<string, SVGGElement>();
@@ -221,10 +230,9 @@ export class GraphPane {
     view.registerEvent(view.app.vault.on("rename", () => this.refresh()));
     view.registerEvent(view.app.core.on("changed", () => this.invalidateExport()));
     view.registerEvent(view.app.metadataCache.on("error", message => this.fail("Metadata update failed: " + String(message))));
-    view.register(() => { this.disposed = true; this.cancel(); this.exportReview?.close(); this.exportReview = null; });
-    const observer = new ResizeObserver(() => this.resize());
-    observer.observe(content);
-    view.register(() => observer.disconnect());
+    view.register(() => { this.disposed = true; this.cancel(); this.exportReview?.close(); this.exportReview = null; this.screenshotJob?.abort(); });
+    this.observeResize();
+    view.register(() => this.clearResize());
     view.registerDomEvent(this.surface, "pointerdown", event => { if (event instanceof PointerEvent) { this.pointerDown(event); } });
     view.registerDomEvent(this.surface, "pointermove", event => { if (event instanceof PointerEvent) { this.pointerMove(event); } });
     view.registerDomEvent(this.surface, "pointerup", event => { if (event instanceof PointerEvent) { this.pointerUp(event); } });
@@ -253,8 +261,43 @@ export class GraphPane {
 
   resize(): void {
     if (this.disposed) { return; }
+    this.observeResize();
     this.panel.resize();
     this.view.contentEl.querySelector('[data-graph-action="toggle-controls"]')?.setAttribute("aria-pressed", String(this.controls.checkVisibility()));
+  }
+
+  private clearResize(): void {
+    this.resizeObserver?.disconnect();
+    this.resizeObserver = null;
+    this.resizeDocument = null;
+    if (this.resizeFrame) {
+      this.resizeFrame.win.cancelAnimationFrame(this.resizeFrame.id);
+      this.resizeFrame = null;
+    }
+  }
+
+  private observeResize(): void {
+    const content = this.view.contentEl, doc = content.ownerDocument;
+    if (this.resizeDocument === doc) { return; }
+    this.clearResize();
+    const win = doc.defaultView;
+    if (!win || win.closed || typeof win.ResizeObserver !== "function") { return; }
+    this.resizeDocument = doc;
+    const current = (): boolean => !this.disposed && this.resizeObserver === observer && content.ownerDocument === doc
+      && doc.defaultView === win && !win.closed && content.isConnected;
+    const observer = new win.ResizeObserver(() => {
+      if (!current() || this.resizeFrame) { return; }
+      // Responsive controls change layout. Run outside observer delivery, in the document that owns the pane.
+      const frame = { win, id: 0 };
+      this.resizeFrame = frame;
+      frame.id = win.requestAnimationFrame(() => {
+        if (this.resizeFrame !== frame) { return; }
+        this.resizeFrame = null;
+        if (current()) { this.resize(); }
+      });
+    });
+    this.resizeObserver = observer;
+    observer.observe(content);
   }
 
   private section(title: string, key: string): HTMLElement {
@@ -456,6 +499,7 @@ export class GraphPane {
   }
 
   private fail(message: string): void {
+    this.screenshotReady = false;
     this.invalidateExport(); this.sourceCurrent = null;
     this.cancel();
     this.status.classList.add("is-error");
@@ -475,7 +519,8 @@ export class GraphPane {
     this.status.classList.remove("is-error");
     try {
       const worker = this.worker = new Worker(new URL("js/graph-worker.js", document.baseURI), { type: "module" });
-      const current = (): boolean => !this.disposed && this.worker === worker && id === this.serial && root === this.view.app.vault.rootPath && !this.view.app.changingVault && this.view.leaf.view === this.view && this.graphs.app.core.isEnabled(this.graphs.id);
+      const ignoreKey = this.view.app.metadataCache.getUserIgnoreKey();
+      const current = (): boolean => !this.disposed && this.worker === worker && id === this.serial && root === this.view.app.vault.rootPath && !this.view.app.changingVault && this.view.leaf.view === this.view && this.graphs.app.core.isEnabled(this.graphs.id) && this.view.app.metadataCache.getUserIgnoreKey() === ignoreKey;
       this.timeout = setTimeout(() => { if (current()) { this.fail("Graph exceeded the three-second limit. Simplify the query or use a narrower filter."); } }, 3000);
       worker.onerror = event => { event.preventDefault(); if (current()) { this.fail("Graph engine failed: " + event.message); } };
       worker.onmessage = (event: MessageEvent<GraphResponse>) => {
@@ -499,7 +544,7 @@ export class GraphPane {
       };
       const sourceCurrent = this.sourceWitness();
       const request: GraphRequest = {
-        id, files: this.view.app.vault.getFiles().map(file => ({ path: file.path, extension: file.extension })),
+        id, files: this.view.app.vault.getFiles().map(file => ({ path: file.path, extension: file.extension, excluded: this.view.app.metadataCache.isUserIgnored(file.path) })),
         documents: this.view.app.metadataCache.getDocuments().map(entry => ({ path: entry.document.file.path, text: entry.text, cache: entry.cache })),
         options: this.options, ...(this.local ? { center: this.local.file?.path ?? null } : {}),
       };
@@ -554,6 +599,7 @@ export class GraphPane {
     }
     if (!this.camera) { this.fit(); }
     this.updatePositions();
+    this.screenshotReady = true;
   }
 
   private updatePositions(): void {
@@ -605,15 +651,41 @@ export class GraphPane {
 
   private invalidateExport(): void { this.sceneRevision++; this.exportReview?.invalidate(); }
 
+  addScreenshotMenu(menu: Menu): void {
+    const graphView = this.view as GraphView | LocalGraphView;
+    const ownerCurrent = (): boolean => !this.disposed && graphView.ownsScreenshotPane(this) && this.controlsRoot === this.view.app.vault.rootPath && this.view.app.core.isEnabled(this.graphs.id);
+    const action = createViewImageAction(this.view, () => ownerCurrent() && this.screenshotReady && !this.drag && !this.screenshotJob && canCopyGraphScreenshot(this.surface), current => this.view.app.workspace.track(this.copyScreenshot(() => current() && ownerCurrent())));
+    menu.addItem(item => {
+      item.setSection("action").setTitle("Copy screenshot").setIcon("lucide-image").setDisabled(!action.enabled).onClick(action.run);
+      item.dom.dataset.graphScreenshot = "copy";
+    });
+  }
+
+  private async copyScreenshot(current: () => boolean): Promise<void> {
+    if (this.screenshotJob || !current()) { throw new Error("This graph's screenshot owner changed. Open its menu again."); }
+    const job = this.screenshotJob = new AbortController(), revision = this.sceneRevision, document = this.surface.ownerDocument, dark = document.body.classList.contains("theme-dark");
+    try {
+      const result = await copyGraphScreenshot(this.surface, { signal: job.signal, current: () => this.screenshotJob === job && current() });
+      const sameScene = result.sourceCurrent && revision === this.sceneRevision && document.body.classList.contains("theme-dark") === dark;
+      // Clearing a prior error changes this viewport's height. Freeze and copy
+      // the clicked frame before changing that UI, and retain newer errors.
+      if (sameScene) { this.error.textContent = ""; }
+      new Notice(sameScene ? "Screenshot copied to the clipboard." : "Screenshot copied; its graph changed while the clipboard operation completed.");
+    } catch (error) {
+      if (current()) { const message = error instanceof Error ? error.message : String(error); this.error.textContent = message; new Notice(message); }
+    } finally { if (this.screenshotJob === job) { this.screenshotJob = null; } }
+  }
+
   /** Observes already-loaded inventory/index/session state. Export never asks the provider to fetch. */
   private sourceWitness(): () => boolean {
     const app = this.view.app, root = app.vault.rootPath, readOnly = app.vault.readOnly, generation = this.graphs.generation;
+    const ignoreKey = app.metadataCache.getUserIgnoreKey();
     const files = app.vault.getFiles().map(file => ({ file, path: file.path, size: file.stat.size, mtime: file.stat.mtime }));
     const entries = app.metadataCache.getDocuments().map(entry => ({ entry, path: entry.document.file.path, text: entry.text, version: entry.document.version, cache: entry.cache, dirty: entry.dirty }));
     const indexed = new Set(entries.map(entry => entry.path));
     const complete = files.every(({ file, path }) => file.extension.toLowerCase() !== "md" || indexed.has(path));
     return () => {
-      if (!complete || !root || root !== app.vault.rootPath || readOnly !== app.vault.readOnly || generation !== this.graphs.generation || app.changingVault || app.core.busy || !app.core.isEnabled(this.graphs.id) || app.workspace.isChangingFiles || app.workspace.isChangingLayout || app.metadataCache.error || app.metadataCache.getIssues().length) { return false; }
+      if (!complete || !root || root !== app.vault.rootPath || readOnly !== app.vault.readOnly || generation !== this.graphs.generation || app.changingVault || app.core.busy || !app.core.isEnabled(this.graphs.id) || app.workspace.isChangingFiles || app.workspace.isChangingLayout || app.metadataCache.error || app.metadataCache.getIssues().length || app.metadataCache.getUserIgnoreKey() !== ignoreKey) { return false; }
       const currentFiles = app.vault.getFiles(), currentEntries = app.metadataCache.getDocuments();
       return currentFiles.length === files.length && currentEntries.length === entries.length
         && files.every(({ file, path, size, mtime }) => app.vault.getFileByPath(path) === file && file.path === path && file.stat.size === size && file.stat.mtime === mtime)
@@ -665,14 +737,22 @@ export class GraphPane {
   }
 }
 
+function addGraphScreenshotMenu(menu: Menu, pane: GraphPane | null): void {
+  if (pane) { pane.addScreenshotMenu(menu); }
+  else { menu.addItem(item => item.setSection("action").setTitle("Copy screenshot").setIcon("lucide-image").setDisabled(true)); }
+}
+
 export class GraphView extends ItemView {
   override navigation = true;
   private pane: GraphPane | null = null;
   constructor(leaf: WorkspaceLeaf, readonly graphs: Graphs) { super(leaf); this.icon = "git-fork"; }
   getViewType(): string { return "graph"; }
   getDisplayText(): string { return "Graph view"; }
+  ownsScreenshotPane(pane: GraphPane): boolean { return this.pane === pane && pane.graphs === this.graphs; }
+  override onPaneMenu(menu: Menu, source: string): void { super.onPaneMenu(menu, source); addGraphScreenshotMenu(menu, this.pane); }
   getOptions(): GraphOptions { return readGraphOptions(this.pane?.options ?? this.graphs.options); }
   override onResize(): void { this.pane?.resize(); }
+  override onWindowMoved(): void { this.pane?.resize(); }
   reloadControls(): void {
     const state = this.getState();
     if (this.pane?.usesSavedOptions) { state.options = this.graphs.options; }
@@ -721,9 +801,12 @@ export class LocalGraphView extends FileView {
     if (await this.loadFile(file, current) && current()) { await this.app.workspace.requestSaveLayout(); }
   }
   getViewType(): string { return "localgraph"; }
+  ownsScreenshotPane(pane: GraphPane): boolean { return this.pane === pane && pane.graphs === this.graphs; }
+  override onPaneMenu(menu: Menu, source: string): void { super.onPaneMenu(menu, source); addGraphScreenshotMenu(menu, this.pane); }
   override getDisplayText(): string { return this.file ? "Local graph: " + this.file.basename : "Local graph"; }
   override canAcceptExtension(_extension: string): boolean { return true; }
   override onResize(): void { this.pane?.resize(); }
+  override onWindowMoved(): void { this.pane?.resize(); }
   protected override async onOpen(): Promise<void> {
     this.pane = new GraphPane(this, this.graphs, this);
     this.registerEvent(this.app.workspace.on("file-open", file => {

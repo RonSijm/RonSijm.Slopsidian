@@ -1,0 +1,92 @@
+[
+  {
+    "id": "Slopsidian-prl.15",
+    "title": "Complete Format converter sequential, timestamp and bulk-Undo semantics",
+    "description": "Seven opt-in formats with guarded preview/apply/inverse Undo are delivered. Finish native sequential cancellation/failure counts, bulk Undo/timestamps, original link-format preferences and private behavior.\n\nRemaining roadmap work: do not infer completion from an older fixed candidate score or a passing retry. Keep host limitations, version-specific evidence and intentional extensions explicit.\n\nProvenance: roadmap-backfill-2026-12-27; source checkout D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code; checkout HEAD f479a9f71551fdf40c50218e08dd44b943d55e3b. Source excerpts retain their original dated evidence and may mention narrower or superseded historical gaps; the normalized scope above controls this issue.\n\nSource evidence:\n\nDocs/Features/CORE-PLUGINS.md:113\nSHA-256 of source file: a3c1dac7cbfde5ccb50e16a519a57748a75fc594290885bd020fbdd37663ac3e\n| Format converter / `markdown-importer` | Verified seven-format shared subset | 4/4 | Native sequential cancellation/failure counts, bulk-undo/timestamp semantics, original link-format preferences and original-runtime/private interface comparison. |\n\nDocs/Features/CORE-PLUGINS.md:179-192\nSHA-256 of source file: a3c1dac7cbfde5ccb50e16a519a57748a75fc594290885bd020fbdd37663ac3e\n**Format converter** implements all seven observed choices: Roam tags,\nRoam highlights/tasks, Bear highlights, numeric Zettelkasten links, numeric\nlinks with readable aliases, and legacy frontmatter names/list values.\nEvery choice is opt-in. Its real modal provides read-only per-file previews,\nexplicit apply confirmation and version-guarded inverse undo while the dialog\nremains open. Matching raw code/comments are converted too, as the warning\nstates; these are not parser-excluded transformations. The shared batch refuses\ndirty views, changed roots/versions, ambiguous numeric IDs, unreadable notes,\napplicable invalid YAML and more than 256 changed notes. Supported YAML edits\nretain precise numeric literals, comments/anchors, BOM/CRLF and untouched data.\nActual desktop and real-folder browser scenarios cover cancellation, a retained\nclosed-dialog action, apply/undo, clean editor refresh, concurrent changes,\ndisable-owned cleanup and restart/reconnect. Native sequential/bulk-undo\nbehavior and timestamp preservation are not claimed.",
+    "acceptance_criteria": "Compare native conversions and cancel/partial results on fixed inputs, implement agreed order/count/timestamp/link policies and reversible outcomes, and verify conflicts/unknown YAML/source bytes/restart.",
+    "status": "in_progress",
+    "priority": 2,
+    "issue_type": "task",
+    "assignee": "RonSijm",
+    "owner": "RonSijm",
+    "created_at": "2026-12-27T12:33:11Z",
+    "created_by": "RonSijm",
+    "updated_at": "2027-01-01T13:18:52Z",
+    "started_at": "2027-01-01T13:18:52Z",
+    "lease_expires_at": "2027-01-01T13:23:52Z",
+    "heartbeat_at": "2027-01-01T13:18:52Z",
+    "external_ref": "slopsidian-roadmap:converter-native",
+    "metadata": {
+      "roadmap_import": {
+        "key": "converter-native",
+        "batch": "roadmap-backfill-2026-12-27",
+        "sources": [
+          {
+            "end": 113,
+            "file": "Docs/Features/CORE-PLUGINS.md",
+            "line": 113,
+            "sha256": "a3c1dac7cbfde5ccb50e16a519a57748a75fc594290885bd020fbdd37663ac3e"
+          },
+          {
+            "end": 192,
+            "file": "Docs/Features/CORE-PLUGINS.md",
+            "line": 179,
+            "sha256": "a3c1dac7cbfde5ccb50e16a519a57748a75fc594290885bd020fbdd37663ac3e"
+          }
+        ],
+        "source_head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+        "source_root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+        "classification": "remaining-work"
+      }
+    },
+    "labels": [
+      "area-core",
+      "remaining-work",
+      "roadmap"
+    ],
+    "dependencies": [
+      {
+        "id": "Slopsidian-prl",
+        "title": "Core note utilities and command workflows",
+        "description": "Complete wider Daily notes, Templates, Unique/Random notes, composer, palette, Slash, Slides and converter behavior. Fixed candidate contracts are bounded historical results.\n\nRemaining roadmap work: do not infer completion from an older fixed candidate score or a passing retry. Keep host limitations, version-specific evidence and intentional extensions explicit.\n\nProvenance: roadmap-backfill-2026-12-27; source checkout D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code; checkout HEAD f479a9f71551fdf40c50218e08dd44b943d55e3b. Source excerpts retain their original dated evidence and may mention narrower or superseded historical gaps; the normalized scope above controls this issue.\n\nSource evidence:\n\nDocs/Project/ROADMAP.md:265-277\nSHA-256 of source file: 0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b\nOther genuine gaps include broader highlighting languages/dialects, unrestricted\nReading regex and wider grammar/scale, heading output beyond ATX and grammar beyond\nsupported document-level ATX/Setext ancestry, authoring beyond supported top-level\nprose/lists/quotes/closed fences/tables/callouts, file-tree transfers beyond reviewed\nsame-app selected-Markdown folder drops across Files panes and binary/folder batch operations, binary/folder bulk removal and recovery beyond saved Markdown notes, browser direct folder restoration, complete Properties types/\nstructured link widgets/ranking, complete native\ncursor/scroll/history equivalence, broader text controls, native macOS/Linux and\nactual OS dictionary word-write acceptance, non-Markdown/popout export,\nlocalization and OS file associations. The detailed feature pages and package\nrows retain these requirements. Completed subsets do not close their broader\nparity packages.\n\n[Reviewed adjacent map/list moves in proven YAML layouts](../Engineering/NAVIGATION-CREATION-2026-11-20.md) and [arbitrary final-position moves in proven layouts](../Engineering/FILTERS-POSITION-FORMATTING-2026-11-21.md) are delivered. Current open structured-Properties work is wider or ambiguous map/list layouts, reordering outside the proved layouts/review limits, broader types/link widgets/ranking and full serialization parity. [Proven implicit-null insertion, nested key rename and empty Map/List creation](../Engineering/EDITABLE-DATA-AND-CANVAS-2026-11-20.md) are delivered. Eligible closed-note nested operations now use [explicit visible Source review](../Engineering/EXPORT-HANDOFF-HISTORY-2026-11-20.md). Reviewed scalar insertion and entry removal in the [proven structural subset](../Engineering/INLINE-STRUCTURE-AUDIO-2026-11-19.md) are delivered. Inline-note work still includes nested/cross-paragraph grammar and native editable embeds. Recovery retains native database import/storage/privacy/API, unobserved/ambiguous rename identity, unsaved-draft and abrupt-failure requirements. Actual selected-note Windows Recycle Bin execution is accepted only within the later [rich-editing scope](../Engineering/RICH-EDITING-2026-11-18.md); folder/binary/root batches, other platforms and atomic/crash-durable transactions remain open.",
+        "acceptance_criteria": "Remaining child work has a verified disposition; supported behavior has reproducible source-bound runtime evidence and documented host limits. Close the epic only when its agreed remaining contract is fulfilled.",
+        "status": "open",
+        "priority": 2,
+        "issue_type": "epic",
+        "owner": "RonSijm",
+        "created_at": "2026-12-27T12:28:27Z",
+        "created_by": "RonSijm",
+        "updated_at": "2026-12-27T12:28:27Z",
+        "external_ref": "slopsidian-roadmap:epic-core",
+        "metadata": {
+          "roadmap_import": {
+            "key": "epic-core",
+            "batch": "roadmap-backfill-2026-12-27",
+            "sources": [
+              {
+                "end": 277,
+                "file": "Docs/Project/ROADMAP.md",
+                "line": 265,
+                "sha256": "0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b"
+              }
+            ],
+            "source_head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+            "source_root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+            "classification": "area-epic"
+          }
+        },
+        "labels": [
+          "area-core",
+          "roadmap"
+        ],
+        "dependency_type": "parent-child"
+      }
+    ],
+    "parent": "Slopsidian-prl",
+    "dependent_count": 0,
+    "dependency_count": 1,
+    "comment_count": 1,
+    "comments_omitted": true,
+    "revision": "3546385468675025033"
+  }
+]

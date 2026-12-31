@@ -1,0 +1,504 @@
+✖ native one mixed Markdown/Canvas/Base aggregate acknowledges exact BOM/CRLF bytes and stored versions (624.079ms)
+✖ native stale Base in a mixed aggregate rejects every note/canvas/base write (413.7595ms)
+✖ native reference aggregate still refuses unsupported/protected path Other.txt (393.0535ms)
+✖ native reference aggregate still refuses unsupported/protected path .obsidian/Secret.base (392.4622ms)
+✖ native file rename and mixed references share the ordinary versioned writer (363.8018ms)
+✖ native folder move applies inside Base and outside Canvas references in the same manifest transaction (502.0205ms)
+✖ browser actual aggregate implementation acknowledges one mixed Markdown/Canvas/Base batch with exact BOM/CRLF/version (101.2304ms)
+✖ browser stale Base rejects every member of its mixed aggregate before writes (7.4217ms)
+✔ browser mixed aggregate retains unsupported/protected refusal Other.txt (3.8348ms)
+✔ browser mixed aggregate retains unsupported/protected refusal .obsidian/Secret.base (2.1618ms)
+✖ browser mixed aggregate rolls acknowledged Markdown bytes back when the later Base write fails (2.96ms)
+✖ browser file rename shares mixed Base references and returned source versions (4.2197ms)
+✖ browser folder manifest and inside Base/outside Canvas edits use the same aggregate path (3.8553ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 2
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2810.0213
+
+✖ failing tests:
+
+test at tests\bases-reference-aggregate.test.mjs:12:1
+✖ native one mixed Markdown/Canvas/Base aggregate acknowledges exact BOM/CRLF bytes and stored versions (624.079ms)
+  Error: Host did not start.
+  Native host: {"pid":73448,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+  stdout/stderr:
+  Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+     at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+     at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+     at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+     at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+     at Program.<Main>(String[] args)
+  
+      at startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:130:19)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+      ... 2 lines matching cause stack trace ...
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    cleanupError: AssertionError [ERR_ASSERTION]: Native host: {"pid":73448,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+    stdout/stderr:
+    Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+       at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+       at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+       at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+       at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+       at Program.<Main>(String[] args)
+    
+    
+    3762504530 !== 0
+    
+        at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:121:16
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:129:11)
+        at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+        at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:12:128)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3),
+    nativeHost: { pid: 73448, exitCode: 3762504530, signal: null, exited: true, closed: true, forcedCleanup: null, childErrors: [], stdinErrors: [], outputErrors: [], log: 'Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.\r\n   at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 111\r\n   at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 141\r\n   at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.cs:line 28\r\n   at Program.<Main>$(String[] args) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Program.cs:line 149\r\n   at Program.<Main>(String[] args)\r\n' },
+    [cause]: AssertionError [ERR_ASSERTION]: Native host: {"pid":73448,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+    stdout/stderr:
+    Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+       at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+       at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+       at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+       at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+       at Program.<Main>(String[] args)
+    
+    
+    3762504530 !== 0
+    
+        at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:121:16
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:129:11)
+        at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+        at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:12:128)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+      generatedMessage: false,
+      code: 'ERR_ASSERTION',
+      actual: 3762504530,
+      expected: 0,
+      operator: 'strictEqual',
+      diff: 'simple',
+      nativeHost: { pid: 73448, exitCode: 3762504530, signal: null, exited: true, closed: true, forcedCleanup: null, childErrors: [], stdinErrors: [], outputErrors: [], log: 'Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.\r\n   at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 111\r\n   at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 141\r\n   at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.cs:line 28\r\n   at Program.<Main>$(String[] args) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Program.cs:line 149\r\n   at Program.<Main>(String[] args)\r\n' }
+    }
+  }
+
+test at tests\bases-reference-aggregate.test.mjs:13:1
+✖ native stale Base in a mixed aggregate rejects every note/canvas/base write (413.7595ms)
+  Error: Host did not start.
+  Native host: {"pid":82916,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+  stdout/stderr:
+  Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+     at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+     at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+     at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+     at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+     at Program.<Main>(String[] args)
+  
+      at startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:130:19)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+      ... 2 lines matching cause stack trace ...
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    cleanupError: AssertionError [ERR_ASSERTION]: Native host: {"pid":82916,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+    stdout/stderr:
+    Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+       at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+       at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+       at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+       at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+       at Program.<Main>(String[] args)
+    
+    
+    3762504530 !== 0
+    
+        at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:121:16
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:129:11)
+        at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+        at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:13:102)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    nativeHost: { pid: 82916, exitCode: 3762504530, signal: null, exited: true, closed: true, forcedCleanup: null, childErrors: [], stdinErrors: [], outputErrors: [], log: 'Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.\r\n   at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 111\r\n   at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 141\r\n   at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.cs:line 28\r\n   at Program.<Main>$(String[] args) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Program.cs:line 149\r\n   at Program.<Main>(String[] args)\r\n' },
+    [cause]: AssertionError [ERR_ASSERTION]: Native host: {"pid":82916,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+    stdout/stderr:
+    Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+       at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+       at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+       at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+       at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+       at Program.<Main>(String[] args)
+    
+    
+    3762504530 !== 0
+    
+        at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:121:16
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:129:11)
+        at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+        at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:13:102)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+      generatedMessage: false,
+      code: 'ERR_ASSERTION',
+      actual: 3762504530,
+      expected: 0,
+      operator: 'strictEqual',
+      diff: 'simple',
+      nativeHost: { pid: 82916, exitCode: 3762504530, signal: null, exited: true, closed: true, forcedCleanup: null, childErrors: [], stdinErrors: [], outputErrors: [], log: 'Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.\r\n   at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 111\r\n   at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 141\r\n   at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.cs:line 28\r\n   at Program.<Main>$(String[] args) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Program.cs:line 149\r\n   at Program.<Main>(String[] args)\r\n' }
+    }
+  }
+
+test at tests\bases-reference-aggregate.test.mjs:14:57
+✖ native reference aggregate still refuses unsupported/protected path Other.txt (393.0535ms)
+  Error: Host did not start.
+  Native host: {"pid":75260,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+  stdout/stderr:
+  Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+     at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+     at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+     at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+     at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+     at Program.<Main>(String[] args)
+  
+      at startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:130:19)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+      ... 2 lines matching cause stack trace ...
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    cleanupError: AssertionError [ERR_ASSERTION]: Native host: {"pid":75260,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+    stdout/stderr:
+    Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+       at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+       at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+       at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+       at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+       at Program.<Main>(String[] args)
+    
+    
+    3762504530 !== 0
+    
+        at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:121:16
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:129:11)
+        at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+        at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:14:156)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    nativeHost: { pid: 75260, exitCode: 3762504530, signal: null, exited: true, closed: true, forcedCleanup: null, childErrors: [], stdinErrors: [], outputErrors: [], log: 'Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.\r\n   at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 111\r\n   at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 141\r\n   at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.cs:line 28\r\n   at Program.<Main>$(String[] args) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Program.cs:line 149\r\n   at Program.<Main>(String[] args)\r\n' },
+    [cause]: AssertionError [ERR_ASSERTION]: Native host: {"pid":75260,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+    stdout/stderr:
+    Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+       at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+       at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+       at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+       at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+       at Program.<Main>(String[] args)
+    
+    
+    3762504530 !== 0
+    
+        at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:121:16
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:129:11)
+        at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+        at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:14:156)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+      generatedMessage: false,
+      code: 'ERR_ASSERTION',
+      actual: 3762504530,
+      expected: 0,
+      operator: 'strictEqual',
+      diff: 'simple',
+      nativeHost: { pid: 75260, exitCode: 3762504530, signal: null, exited: true, closed: true, forcedCleanup: null, childErrors: [], stdinErrors: [], outputErrors: [], log: 'Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.\r\n   at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 111\r\n   at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 141\r\n   at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.cs:line 28\r\n   at Program.<Main>$(String[] args) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Program.cs:line 149\r\n   at Program.<Main>(String[] args)\r\n' }
+    }
+  }
+
+test at tests\bases-reference-aggregate.test.mjs:14:57
+✖ native reference aggregate still refuses unsupported/protected path .obsidian/Secret.base (392.4622ms)
+  Error: Host did not start.
+  Native host: {"pid":54464,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+  stdout/stderr:
+  Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+     at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+     at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+     at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+     at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+     at Program.<Main>(String[] args)
+  
+      at startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:130:19)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+      ... 2 lines matching cause stack trace ...
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    cleanupError: AssertionError [ERR_ASSERTION]: Native host: {"pid":54464,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+    stdout/stderr:
+    Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+       at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+       at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+       at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+       at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+       at Program.<Main>(String[] args)
+    
+    
+    3762504530 !== 0
+    
+        at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:121:16
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:129:11)
+        at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+        at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:14:156)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    nativeHost: { pid: 54464, exitCode: 3762504530, signal: null, exited: true, closed: true, forcedCleanup: null, childErrors: [], stdinErrors: [], outputErrors: [], log: 'Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.\r\n   at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 111\r\n   at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 141\r\n   at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.cs:line 28\r\n   at Program.<Main>$(String[] args) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Program.cs:line 149\r\n   at Program.<Main>(String[] args)\r\n' },
+    [cause]: AssertionError [ERR_ASSERTION]: Native host: {"pid":54464,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+    stdout/stderr:
+    Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+       at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+       at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+       at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+       at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+       at Program.<Main>(String[] args)
+    
+    
+    3762504530 !== 0
+    
+        at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:121:16
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:129:11)
+        at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+        at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:14:156)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+      generatedMessage: false,
+      code: 'ERR_ASSERTION',
+      actual: 3762504530,
+      expected: 0,
+      operator: 'strictEqual',
+      diff: 'simple',
+      nativeHost: { pid: 54464, exitCode: 3762504530, signal: null, exited: true, closed: true, forcedCleanup: null, childErrors: [], stdinErrors: [], outputErrors: [], log: 'Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.\r\n   at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 111\r\n   at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 141\r\n   at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.cs:line 28\r\n   at Program.<Main>$(String[] args) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Program.cs:line 149\r\n   at Program.<Main>(String[] args)\r\n' }
+    }
+  }
+
+test at tests\bases-reference-aggregate.test.mjs:15:1
+✖ native file rename and mixed references share the ordinary versioned writer (363.8018ms)
+  Error: Host did not start.
+  Native host: {"pid":74128,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+  stdout/stderr:
+  Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+     at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+     at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+     at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+     at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+     at Program.<Main>(String[] args)
+  
+      at startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:130:19)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+      ... 2 lines matching cause stack trace ...
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    cleanupError: AssertionError [ERR_ASSERTION]: Native host: {"pid":74128,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+    stdout/stderr:
+    Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+       at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+       at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+       at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+       at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+       at Program.<Main>(String[] args)
+    
+    
+    3762504530 !== 0
+    
+        at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:121:16
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:129:11)
+        at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+        at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:15:102)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    nativeHost: { pid: 74128, exitCode: 3762504530, signal: null, exited: true, closed: true, forcedCleanup: null, childErrors: [], stdinErrors: [], outputErrors: [], log: 'Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.\r\n   at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 111\r\n   at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 141\r\n   at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.cs:line 28\r\n   at Program.<Main>$(String[] args) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Program.cs:line 149\r\n   at Program.<Main>(String[] args)\r\n' },
+    [cause]: AssertionError [ERR_ASSERTION]: Native host: {"pid":74128,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+    stdout/stderr:
+    Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+       at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+       at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+       at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+       at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+       at Program.<Main>(String[] args)
+    
+    
+    3762504530 !== 0
+    
+        at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:121:16
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:129:11)
+        at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+        at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:15:102)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+      generatedMessage: false,
+      code: 'ERR_ASSERTION',
+      actual: 3762504530,
+      expected: 0,
+      operator: 'strictEqual',
+      diff: 'simple',
+      nativeHost: { pid: 74128, exitCode: 3762504530, signal: null, exited: true, closed: true, forcedCleanup: null, childErrors: [], stdinErrors: [], outputErrors: [], log: 'Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.\r\n   at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 111\r\n   at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 141\r\n   at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.cs:line 28\r\n   at Program.<Main>$(String[] args) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Program.cs:line 149\r\n   at Program.<Main>(String[] args)\r\n' }
+    }
+  }
+
+test at tests\bases-reference-aggregate.test.mjs:16:1
+✖ native folder move applies inside Base and outside Canvas references in the same manifest transaction (502.0205ms)
+  Error: Host did not start.
+  Native host: {"pid":56284,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+  stdout/stderr:
+  Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+     at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+     at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+     at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+     at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+     at Program.<Main>(String[] args)
+  
+      at startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:130:19)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+      ... 2 lines matching cause stack trace ...
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    cleanupError: AssertionError [ERR_ASSERTION]: Native host: {"pid":56284,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+    stdout/stderr:
+    Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+       at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+       at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+       at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+       at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+       at Program.<Main>(String[] args)
+    
+    
+    3762504530 !== 0
+    
+        at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:121:16
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:129:11)
+        at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+        at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:16:128)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    nativeHost: { pid: 56284, exitCode: 3762504530, signal: null, exited: true, closed: true, forcedCleanup: null, childErrors: [], stdinErrors: [], outputErrors: [], log: 'Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.\r\n   at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 111\r\n   at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 141\r\n   at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.cs:line 28\r\n   at Program.<Main>$(String[] args) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Program.cs:line 149\r\n   at Program.<Main>(String[] args)\r\n' },
+    [cause]: AssertionError [ERR_ASSERTION]: Native host: {"pid":56284,"exitCode":3762504530,"signal":null,"exited":true,"closed":true,"forcedCleanup":null,"childErrors":[],"stdinErrors":[],"outputErrors":[]}
+    stdout/stderr:
+    Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.
+       at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 111
+       at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.ConfigurationDirectory.cs:line 141
+       at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Services\VaultService.cs:line 28
+       at Program.<Main>$(String[] args) in D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\bases-writer-working-1\src\RonSijm.Slopsidian\Program.cs:line 149
+       at Program.<Main>(String[] args)
+    
+    
+    3762504530 !== 0
+    
+        at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:121:16
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async startHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/host.mjs:129:11)
+        at async fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:8:404)
+        at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:16:128)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+      generatedMessage: false,
+      code: 'ERR_ASSERTION',
+      actual: 3762504530,
+      expected: 0,
+      operator: 'strictEqual',
+      diff: 'simple',
+      nativeHost: { pid: 56284, exitCode: 3762504530, signal: null, exited: true, closed: true, forcedCleanup: null, childErrors: [], stdinErrors: [], outputErrors: [], log: 'Unhandled exception. RonSijm.Slopsidian.Services.VaultException: The owned application profile is unavailable.\r\n   at RonSijm.Slopsidian.Services.VaultService.ConfigurationPreferencePath(String directory, Boolean required) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 111\r\n   at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationDirectorySelectionAsync(String directory, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.ConfigurationDirectory.cs:line 141\r\n   at RonSijm.Slopsidian.Services.VaultService.OpenAsync(String path, CancellationToken cancellationToken) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Services\\VaultService.cs:line 28\r\n   at Program.<Main>$(String[] args) in D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1\\src\\RonSijm.Slopsidian\\Program.cs:line 149\r\n   at Program.<Main>(String[] args)\r\n' }
+    }
+  }
+
+test at tests\browser-bases-reference-aggregate.test.mjs:9:1
+✖ browser actual aggregate implementation acknowledges one mixed Markdown/Canvas/Base batch with exact BOM/CRLF/version (101.2304ms)
+  AssertionError [ERR_ASSERTION]: Edit batches need distinct Markdown/Canvas file paths.
+  
+  400 !== 200
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/browser-bases-reference-aggregate.test.mjs:9:220)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-bases-reference-aggregate.test.mjs:10:1
+✖ browser stale Base rejects every member of its mixed aggregate before writes (7.4217ms)
+  AssertionError [ERR_ASSERTION]: Edit batches need distinct Markdown/Canvas file paths.
+  
+  400 !== 409
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/browser-bases-reference-aggregate.test.mjs:10:262)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-bases-reference-aggregate.test.mjs:12:1
+✖ browser mixed aggregate rolls acknowledged Markdown bytes back when the later Base write fails (2.96ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Declared storage refusal/. Input:
+  
+  'Edit batches need distinct Markdown/Canvas file paths.'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/browser-bases-reference-aggregate.test.mjs:12:322)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Edit batches need distinct Markdown/Canvas file paths.',
+    expected: /Declared storage refusal/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\browser-bases-reference-aggregate.test.mjs:13:1
+✖ browser file rename shares mixed Base references and returned source versions (4.2197ms)
+  AssertionError [ERR_ASSERTION]: Edit batches need distinct Markdown/Canvas file paths.
+  
+  400 !== 200
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/browser-bases-reference-aggregate.test.mjs:13:251)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-bases-reference-aggregate.test.mjs:14:1
+✖ browser folder manifest and inside Base/outside Canvas edits use the same aggregate path (3.8553ms)
+  AssertionError [ERR_ASSERTION]: Edit batches need distinct Markdown/Canvas file paths.
+  
+  400 !== 200
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/browser-bases-reference-aggregate.test.mjs:14:582)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,13 @@
+{
+  "status": "private-production-correction-awaiting-tests",
+  "path": "client/workspace.ts",
+  "before": {
+    "bytes": 210291,
+    "sha256": "c14680cc4e96bfc462634bfd3b2021e393d73b62c3a0a1ef8d7f8d73e1cd1089"
+  },
+  "after": {
+    "bytes": 211066,
+    "sha256": "4e3c4735cc12e0729e1457c659d2a4139d53289bbabf870440a0b30534d8e3cc"
+  },
+  "reason": "The actual applyLeafState eager SaveGate ran before loadMarkdownView and invalidated its own captured source document. Both save boundaries now use the same genuine receipt handoff; stale or foreign acknowledgements remain ineligible."
+}

@@ -1,0 +1,15 @@
+{
+  "host": "browser",
+  "status": "failed",
+  "startedAt": "2026-12-30T16:37:30.404Z",
+  "mode": "background",
+  "exceptions": [],
+  "consoleErrors": [
+    "fail: RonSijm.Slopsidian.Components.Pages.Home[0]\n      Vault operation failed\nMicrosoft.JSInterop.JSException: The vault returned an invalid configuration selection.\nError: The vault returned an invalid configuration selection.\n    at _Vault.setSnapshot (http://127.0.0.1:56720/js/editor-host.js:46573:13)\n    at App.setVault (http://127.0.0.1:56720/js/editor-host.js:196542:16)\n    at async Module.setVault (http://127.0.0.1:56720/js/editor-host.js:208974:22)\n    at async w.beginInvokeJSFromDotNet (http://127.0.0.1:56720/_framework/blazor.webassembly.js:1:4177)\n   at Microsoft.JSInterop.JSRuntime.<InvokeAsync>d__23`1[[Microsoft.JSInterop.Infrastructure.IJSVoidResult, Microsoft.JSInterop, Version=10.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60]].MoveNext()\n   at Microsoft.JSInterop.JSObjectReferenceExtensions.InvokeVoidAsync(IJSObjectReference , String , Object[] )\n   at RonSijm.Slopsidian.Components.Pages.Home.LoadVaultAsync(VaultSnapshot value)\n   at RonSijm.Slopsidian.Components.Pages.Home.<OnAfterRenderAsync>b__36_0()\n   at RonSijm.Slopsidian.Components.Pages.Home.RunAsync(Func`1 operation)",
+    "fail: RonSijm.Slopsidian.Components.Pages.Home[0]\n      Vault operation failed\nMicrosoft.JSInterop.JSException: The vault returned an invalid configuration selection.\nError: The vault returned an invalid configuration selection.\n    at _Vault.setSnapshot (http://127.0.0.1:56720/js/editor-host.js:46573:13)\n    at App.setVault (http://127.0.0.1:56720/js/editor-host.js:196542:16)\n    at async Module.setVault (http://127.0.0.1:56720/js/editor-host.js:208974:22)\n    at async w.beginInvokeJSFromDotNet (http://127.0.0.1:56720/_framework/blazor.webassembly.js:1:4177)\n   at Microsoft.JSInterop.JSRuntime.<InvokeAsync>d__23`1[[Microsoft.JSInterop.Infrastructure.IJSVoidResult, Microsoft.JSInterop, Version=10.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60]].MoveNext()\n   at Microsoft.JSInterop.JSObjectReferenceExtensions.InvokeVoidAsync(IJSObjectReference , String , Object[] )\n   at RonSijm.Slopsidian.Components.Pages.Home.LoadVaultAsync(VaultSnapshot value)\n   at RonSijm.Slopsidian.Components.Pages.Home.<OnAfterRenderAsync>b__36_0()\n   at RonSijm.Slopsidian.Components.Pages.Home.RunAsync(Func`1 operation)"
+  ],
+  "dialogs": [],
+  "pid": 82888,
+  "shellMs": 3987.0199,
+  "error": "AssertionError [ERR_ASSERTION]: HostError: Host 404: Unsupported vault configuration: workspace\n    at browserRequest (http://127.0.0.1:56720/js/editor-host.js:144:11)\n    at async requestJson (http://127.0.0.1:56720/js/editor-host.js:163:23)\n    at async VaultConfiguration.read (http://127.0.0.1:56720/js/editor-host.js:142375:23)\n    at async appState (eval at <anonymous> (:1:42), <anonymous>:3:176)\n    at Object.evaluate (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tools/performance/cdp.mjs:21:14)\n    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/browser-validation.mjs:170:30"
+}

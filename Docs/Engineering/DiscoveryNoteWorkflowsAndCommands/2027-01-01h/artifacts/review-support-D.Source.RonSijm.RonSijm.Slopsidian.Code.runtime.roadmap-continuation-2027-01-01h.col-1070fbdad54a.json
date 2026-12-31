@@ -1,0 +1,19 @@
+{
+  "status": "metadata-collector-failed-before-durable-writes",
+  "collector": "collect-batch-checkpoint-v4.mjs",
+  "exitCode": 1,
+  "failure": "opfs restart measured close: validator expected shutdown.elapsedMs, but the original browser acknowledged-quit protocol records elapsed time in its ordered process-exited timeline event.",
+  "actualExample": {
+    "deadlineMs": 10000,
+    "requestDispatchedMs": 0.07490000000689179,
+    "acknowledgedMs": 2.8426000000035856,
+    "processExitedMs": 364.61530000000494,
+    "exitCode": 0,
+    "signal": null,
+    "forced": false,
+    "deadlineHit": false
+  },
+  "durableDestinationExistedAfterFailure": false,
+  "correction": "Versioned v5 validates each original protocol's real measured field and all original flags; raw reports are unchanged.",
+  "appsTestsBuildsRepeated": false
+}

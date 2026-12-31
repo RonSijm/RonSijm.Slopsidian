@@ -1,0 +1,215 @@
+{
+  "status": "passed",
+  "provider": "opfs",
+  "before": true,
+  "sourceFingerprint": "cc8359ea6af12d070b7d9aa9d402ca1bd95fcec8fb5d82950c739b684716f426",
+  "sourceInputs": 1383,
+  "collectorSha256": "f1b7f858a6504d19bbead5c7576c054202c271932d842ded2e752df6fff18bed",
+  "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\editor-before-opfs-1\\fixture",
+  "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\editor-format-F7SdSb",
+  "config": {
+    "sourceManifest": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-config-references-2026-12-30a\\candidate-8\\source.json",
+    "fingerprint": "cc8359ea6af12d070b7d9aa9d402ca1bd95fcec8fb5d82950c739b684716f426",
+    "sourceInputs": 1383,
+    "native": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\package\\run-6NQrBj\\stage\\Slopsidian\\Slopsidian.exe",
+    "web": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-config-references-2026-12-30a\\candidate-8\\published-web",
+    "candidate": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-config-references-2026-12-30a\\candidate-8",
+    "runtimeReady": true,
+    "phase": "Build and focused regression gates passed; full default candidate-8 validation remains pending. Runtime acceptance and parent closure are separate.",
+    "policy": "Synthetic fixtures only, explicitly owned data directories, hidden/unfocused windows and strict normal teardown. No foreground OS input, clipboard, pickers, external delivery or security policy changes."
+  },
+  "checks": [
+    {
+      "name": "Actual source editor context menu opens for the exact saved note",
+      "details": [
+        {
+          "title": "Cut",
+          "disabled": false,
+          "checked": null,
+          "icons": 0
+        },
+        {
+          "title": "Copy",
+          "disabled": false,
+          "checked": null,
+          "icons": 0
+        },
+        {
+          "title": "Paste",
+          "disabled": false,
+          "checked": null,
+          "icons": 0
+        },
+        {
+          "title": "Select all",
+          "disabled": false,
+          "checked": null,
+          "icons": 0
+        }
+      ]
+    },
+    {
+      "name": "Accepted prior C8 application proves Formatting/Paragraph/Insert are absent"
+    }
+  ],
+  "captures": [
+    {
+      "name": "before-source-menu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\editor-before-opfs-1\\before-source-menu.png",
+      "scope": "Unedited local synthetic hidden opfs accepted prior C8 source"
+    }
+  ],
+  "scope": "Local synthetic hidden native/standalone-WASM genuine OPFS. Menu opening is an explicitly synthetic browser contextmenu event; menu activation/keyboard shortcuts use owned CDP input. No physical OS input, clipboard, picker UI or foreground windows.",
+  "initialRows": [
+    {
+      "title": "Cut",
+      "disabled": false,
+      "checked": null,
+      "icons": 0
+    },
+    {
+      "title": "Copy",
+      "disabled": false,
+      "checked": null,
+      "icons": 0
+    },
+    {
+      "title": "Paste",
+      "disabled": false,
+      "checked": null,
+      "icons": 0
+    },
+    {
+      "title": "Select all",
+      "disabled": false,
+      "checked": null,
+      "icons": 0
+    }
+  ],
+  "originals": {},
+  "opfs": {
+    "files": 5,
+    "originalBytesExact": true,
+    "sameDirectory": true
+  },
+  "session": {
+    "host": "browser",
+    "status": "passed",
+    "startedAt": "2026-12-30T19:14:48.493Z",
+    "mode": "background",
+    "exceptions": [],
+    "consoleErrors": [],
+    "dialogs": [],
+    "pid": 78488,
+    "shellMs": 1755.8745999999999,
+    "shutdown": {
+      "drain": {
+        "app": true,
+        "lifecycle": [
+          {
+            "name": "workspace",
+            "idle": true
+          },
+          {
+            "name": "configuration",
+            "idle": true
+          }
+        ],
+        "polls": 0,
+        "drained": true,
+        "preparedClose": true
+      },
+      "committed": true,
+      "acknowledged": true,
+      "exited": true,
+      "forced": false,
+      "early": false,
+      "deadlineHit": false,
+      "requestError": null,
+      "deadlineMs": 10000,
+      "timeline": [
+        {
+          "phase": "drain-started",
+          "at": "2026-12-30T19:14:52.752Z",
+          "elapsedMs": 0.07269999999971333
+        },
+        {
+          "phase": "drain-finished",
+          "at": "2026-12-30T19:14:52.752Z",
+          "elapsedMs": 0.11709999999948195,
+          "drained": true
+        },
+        {
+          "phase": "request-dispatched",
+          "at": "2026-12-30T19:14:52.752Z",
+          "elapsedMs": 0.17599999999947613
+        },
+        {
+          "phase": "acknowledged",
+          "at": "2026-12-30T19:14:52.761Z",
+          "elapsedMs": 9.590099999999438
+        },
+        {
+          "phase": "process-exited",
+          "at": "2026-12-30T19:14:53.563Z",
+          "elapsedMs": 810.9984999999997,
+          "exitCode": 0,
+          "signal": null
+        }
+      ]
+    },
+    "windows": {
+      "count": 1,
+      "show": 0,
+      "focus": 0,
+      "states": [
+        {
+          "id": 1,
+          "title": "",
+          "reason": "created",
+          "background": true,
+          "at": "2026-12-30T19:14:48.794Z",
+          "destroyed": false,
+          "isVisible": false,
+          "isFocused": false,
+          "events": {
+            "show": 0,
+            "hide": 0,
+            "focus": 0,
+            "blur": 0
+          },
+          "windowCount": 1
+        },
+        {
+          "id": 1,
+          "title": "",
+          "reason": "closed",
+          "background": true,
+          "at": "2026-12-30T19:14:52.763Z",
+          "destroyed": true,
+          "isVisible": false,
+          "isFocused": false,
+          "events": {
+            "show": 0,
+            "hide": 0,
+            "focus": 0,
+            "blur": 0
+          },
+          "windowCount": 0
+        }
+      ]
+    },
+    "errorLogAudit": {
+      "status": "passed",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\editor-before-opfs-1\\session\\browser-performance-errors.jsonl",
+      "nativePaths": [
+        "C:\\Users\\Ron\\AppData\\Local\\Temp\\editor-format-F7SdSb\\logs\\errors-web-host.jsonl"
+      ],
+      "records": 0,
+      "expected": 0,
+      "unexpected": [],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "includesFinalTeardown": true
+    }
+  }
+}

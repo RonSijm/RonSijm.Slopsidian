@@ -1,0 +1,6 @@
+﻿# Synthetic shared New fixture Ω
+filters: "file.folder == \"/\" && where == file.path && enabled == false && amount == -0"
+views:
+  - type: table
+    name: Main
+    order: [file.name, note.status]

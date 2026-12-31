@@ -1,0 +1,52 @@
+{
+  "status": "integrated-runtime-passed-awaiting-parent-closeout",
+  "issue": "Slopsidian-tyv.21.3",
+  "parent": "Slopsidian-tyv.21",
+  "originalParentAcceptance": "Compare supported native item schemas and gestures, preserve unknown items/fields and exact guarded writes, and verify rename/path reuse/invalid targets, restart and cache-only readonly behavior.",
+  "sourceFingerprint": "66ef07d2f247ce0b549b05b247ba7613cb279da0c686f79ad6fad5de83a91f92",
+  "sourceInputs": 1335,
+  "mainSourceArchiveSha256": "24b75e04f17b72ce19d358265c76dd324695d36f346f3a423246c242f0c435bb",
+  "nativePortableSha256": "dbcda5f102fc43cb4c27b67710f8057333cc5b0032b601131e134748167f577a",
+  "nativeMembers": 1134,
+  "broaderPackageSourceFingerprint": "c890c90cc3287eb5f2639ef69cc943295eb11a73e6c04d036280780470b12713",
+  "integratedFiles": [
+    {
+      "path": "client/bookmark-clipboard.ts",
+      "sha256": "36ee75d41fa94722106bc5a3c1049c559b00c0b0045fb5a1380d210dc8da2605"
+    },
+    {
+      "path": "client/bookmarks.ts",
+      "sha256": "4a49bf9bb20e9db5ac6e83f0f59c3efa2a0d20f68e051510b2a72cd2c7211d05"
+    },
+    {
+      "path": "tests/bookmark-clipboard.test.mjs",
+      "sha256": "f909835a4768f22fa889406112790f0648c6f84d86842d0ce683b0dd7a067b1e"
+    }
+  ],
+  "referenceCases": 36,
+  "newClipboardTests": 33,
+  "isolatedFocusedTests": 140,
+  "currentRuntimeChecks": 15,
+  "freshProcessChecks": 12,
+  "beforeChecks": 6,
+  "totalRuntimeChecks": 33,
+  "strictHiddenWindows": 9,
+  "reviewedImages": 17,
+  "independentDirtyOwner": "Both integrated writable cohorts hold the exact editor/session/CodeMirror document and selection/saved document/dirty bit, Undo/Redo, parent/root/pin/group/navigation history through every clipboard step; only the declared draft is undone at cleanup.",
+  "parentGates": "Parent owns final integrated TypeScript/default/GitHub/focused/build closeout; add its verified results before closing the bounded child.",
+  "limits": [
+    "Synthetic clipboard event ports prove app routing and storage, not real OS clipboard/physical shortcut interoperability.",
+    "Original component functions are pinned 1.12.7 evidence, not original full bootstrap or latest-version equivalence.",
+    "Clipboard budgets/typed validation and a single guarded batch write are intentional stricter behavior than the original. Unknown JSON target records/fields within supported bounds survive.",
+    "Original broad parent stays in progress for private/native APIs, unobserved/physically ambiguous identity/path reuse, remaining invalid native target families, arbitrary external/OS transfers, physical input/platform/mobile/DPI/formal accessibility."
+  ],
+  "failedAttempts": [
+    "Isolated reference1 lacked the declared TypeScript spread-helper port v; corrected harness only.",
+    "Sandbox isolated package1 failed NU1301 signature metadata network access; approved normal host build preserved verification and passed.",
+    "Local archive collector1 used wrong stage root; corrected collector passed all source/package CRC and byte comparisons."
+  ],
+  "noOsClipboard": true,
+  "noForegroundDesktop": true,
+  "noExternalFetches": true,
+  "noCommitPushPrDeployment": true
+}

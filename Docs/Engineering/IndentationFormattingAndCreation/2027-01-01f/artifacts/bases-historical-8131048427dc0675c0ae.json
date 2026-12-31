@@ -1,0 +1,782 @@
+{
+  "status": "parent-implementation-audit-complete-runtime-pending",
+  "issue": "Slopsidian-dej.22",
+  "parent": {
+    "id": "Slopsidian-dej.22",
+    "title": "Create Bases rows using inferred filter and template defaults",
+    "description": "Reviewed explicit one-note creation exists. Inference of row/file defaults from filters and wider templates/configuration remains open.\n\nRemaining roadmap work: do not infer completion from an older fixed candidate score or a passing retry. Keep host limitations, version-specific evidence and intentional extensions explicit.\n\nProvenance: roadmap-backfill-2026-12-27; source checkout D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code; checkout HEAD f479a9f71551fdf40c50218e08dd44b943d55e3b. Source excerpts retain their original dated evidence and may mention narrower or superseded historical gaps; the normalized scope above controls this issue.\n\nSource evidence:\n\nDocs/Features/BASES.md:329-333\nSHA-256 of source file: d42561421d8916d028ad4b67411e9849e0cd8eedc371e9077f5164a962d837a6\nRemaining requirements include other reference view renderers, remote/arbitrary covers and virtualization,\nwider-fence/other-document/static/nested embed authoring, self-row edits, further group value types/presentation, visual filters and formula/label authoring outside proved saved-view layouts, and presentation beyond the current\ncolumns/sort/limit/grouping controls, inferred row/file defaults from filters, larger/raw-typed/wider export formats,\nthe full formula/date/link/type system, plugin registration/public/private\nBases APIs, wider contextual `this` behavior beyond supported local note embeds, larger vaults and\n\nDocs/Engineering/CONFIG-MULTILINE-EXPORT-2026-11-21.md:45-47\nSHA-256 of source file: b578a80a146fac68f61fe415a96c50640898ee5bc4d7019106cbc565dd852acb\n## Remaining work\n\nWider Bases filters/configuration/templates/inferred defaults, additional view types and complete formula/type/plugin APIs remain open. Properties retains unsupported YAML ownership/layouts, wider widgets and serialization/provider parity. Canvas retains rich Markdown/media rendering in exports, more formats, larger-scale/device/gesture and original-runtime comparison. Physical audio-device acceptance, additional codecs/durations, authorized Sync/Publish services, signing/distribution/updates and broader accessibility/localization/release acceptance remain separate.",
+    "acceptance_criteria": "Compare native inference and placement rules, show unambiguous resulting values/filename before creation, preserve exact typed values and conflict/create-only guards, and verify acknowledged-file retention when later ownership changes.",
+    "status": "in_progress",
+    "priority": 2,
+    "issue_type": "task",
+    "assignee": "RonSijm",
+    "owner": "RonSijm",
+    "created_at": "2026-12-27T12:32:16Z",
+    "created_by": "RonSijm",
+    "updated_at": "2026-12-29T09:20:27Z",
+    "started_at": "2026-12-29T09:20:27Z",
+    "lease_expires_at": "2026-12-29T09:25:27Z",
+    "heartbeat_at": "2026-12-29T09:20:27Z",
+    "external_ref": "slopsidian-roadmap:bases-inferred-defaults",
+    "metadata": {
+      "roadmap_import": {
+        "key": "bases-inferred-defaults",
+        "batch": "roadmap-backfill-2026-12-27",
+        "sources": [
+          {
+            "end": 333,
+            "file": "Docs/Features/BASES.md",
+            "line": 329,
+            "sha256": "d42561421d8916d028ad4b67411e9849e0cd8eedc371e9077f5164a962d837a6"
+          },
+          {
+            "end": 47,
+            "file": "Docs/Engineering/CONFIG-MULTILINE-EXPORT-2026-11-21.md",
+            "line": 45,
+            "sha256": "b578a80a146fac68f61fe415a96c50640898ee5bc4d7019106cbc565dd852acb"
+          }
+        ],
+        "source_head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+        "source_root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+        "classification": "remaining-work"
+      }
+    },
+    "labels": [
+      "area-bases",
+      "remaining-work",
+      "roadmap"
+    ],
+    "dependencies": [
+      {
+        "id": "Slopsidian-dej",
+        "title": "Bases views, expressions and data authoring",
+        "description": "Complete remaining Bases view, formula/type, presentation, authoring, API and scale requirements. Table/List/Cards and their accepted incremental capabilities remain closed scopes.\n\nRemaining roadmap work: do not infer completion from an older fixed candidate score or a passing retry. Keep host limitations, version-specific evidence and intentional extensions explicit.\n\nProvenance: roadmap-backfill-2026-12-27; source checkout D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code; checkout HEAD f479a9f71551fdf40c50218e08dd44b943d55e3b. Source excerpts retain their original dated evidence and may mention narrower or superseded historical gaps; the normalized scope above controls this issue.\n\nSource evidence:\n\nDocs/Project/ROADMAP.md:265-277\nSHA-256 of source file: 0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b\nOther genuine gaps include broader highlighting languages/dialects, unrestricted\nReading regex and wider grammar/scale, heading output beyond ATX and grammar beyond\nsupported document-level ATX/Setext ancestry, authoring beyond supported top-level\nprose/lists/quotes/closed fences/tables/callouts, file-tree transfers beyond reviewed\nsame-app selected-Markdown folder drops across Files panes and binary/folder batch operations, binary/folder bulk removal and recovery beyond saved Markdown notes, browser direct folder restoration, complete Properties types/\nstructured link widgets/ranking, complete native\ncursor/scroll/history equivalence, broader text controls, native macOS/Linux and\nactual OS dictionary word-write acceptance, non-Markdown/popout export,\nlocalization and OS file associations. The detailed feature pages and package\nrows retain these requirements. Completed subsets do not close their broader\nparity packages.\n\n[Reviewed adjacent map/list moves in proven YAML layouts](../Engineering/NAVIGATION-CREATION-2026-11-20.md) and [arbitrary final-position moves in proven layouts](../Engineering/FILTERS-POSITION-FORMATTING-2026-11-21.md) are delivered. Current open structured-Properties work is wider or ambiguous map/list layouts, reordering outside the proved layouts/review limits, broader types/link widgets/ranking and full serialization parity. [Proven implicit-null insertion, nested key rename and empty Map/List creation](../Engineering/EDITABLE-DATA-AND-CANVAS-2026-11-20.md) are delivered. Eligible closed-note nested operations now use [explicit visible Source review](../Engineering/EXPORT-HANDOFF-HISTORY-2026-11-20.md). Reviewed scalar insertion and entry removal in the [proven structural subset](../Engineering/INLINE-STRUCTURE-AUDIO-2026-11-19.md) are delivered. Inline-note work still includes nested/cross-paragraph grammar and native editable embeds. Recovery retains native database import/storage/privacy/API, unobserved/ambiguous rename identity, unsaved-draft and abrupt-failure requirements. Actual selected-note Windows Recycle Bin execution is accepted only within the later [rich-editing scope](../Engineering/RICH-EDITING-2026-11-18.md); folder/binary/root batches, other platforms and atomic/crash-durable transactions remain open.",
+        "acceptance_criteria": "Remaining child work has a verified disposition; supported behavior has reproducible source-bound runtime evidence and documented host limits. Close the epic only when its agreed remaining contract is fulfilled.",
+        "status": "open",
+        "priority": 1,
+        "issue_type": "epic",
+        "owner": "RonSijm",
+        "created_at": "2026-12-27T12:28:20Z",
+        "created_by": "RonSijm",
+        "updated_at": "2026-12-27T12:28:20Z",
+        "external_ref": "slopsidian-roadmap:epic-bases",
+        "metadata": {
+          "roadmap_import": {
+            "key": "epic-bases",
+            "batch": "roadmap-backfill-2026-12-27",
+            "sources": [
+              {
+                "end": 277,
+                "file": "Docs/Project/ROADMAP.md",
+                "line": 265,
+                "sha256": "0e1b20028e554fd1787a1552f4d9ac02bf71549b02733b53b8aea1437ffc411b"
+              }
+            ],
+            "source_head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+            "source_root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+            "classification": "area-epic"
+          }
+        },
+        "labels": [
+          "area-bases",
+          "roadmap"
+        ],
+        "dependency_type": "parent-child"
+      }
+    ],
+    "comments": [
+      {
+        "id": "93bea963-245f-59f5-8267-61eaf7d25756",
+        "issue_id": "Slopsidian-dej.22",
+        "author": "RonSijm",
+        "text": "Progress: Slopsidian-dej.22.1 is verified complete for editable literal-filter creation defaults and visible long-form creation feedback. The bounded child covers mandatory combined base/active-view equality clauses, exact typed fields, compatible existing folder/root suggestions, conflict/manual-value explanations and the existing explicit create-only review lifecycle. Table/List/Cards, cancellation/removal/editing, stale ownership/collision/replay guards, exact bytes and acknowledgement retention pass in actual hidden native and genuine OPFS/WASM applications.\n\nFinal source 129f4f8c1f45f25097b42058ab7334e4b53421eb34b8306b119acda37cc00f3f (1289 inputs): 6457 tests, 24 new actual-app checks, native package + fresh WASM/static verification, 15 inspected durable screenshots. Guide: D:/Source/RonSijm/RonSijm.Slopsidian/Code/Docs/Engineering/BasesNoteDefaults/2026-12-29/README.md. Receipt SHA256 470d305cff217c144c4a708a842ecfcf133a277dcb6285bfa332c79d1e65918c. All accepted windows stayed hidden and exited normally. Older receipts and mixed worktree changes retained; no stage/commit/push/remote sync.\n\nThis parent remains IN PROGRESS under its original acceptance. Remaining work includes fuller inference (OR/NOT/general expressions, tag/existence, null/object/date/link and broader filename/placement rules), templates/wider configuration and a fresh complete native reference comparison. The official global/view AND semantics inform the bounded implementation; the new local screenshots are not upstream parity or deployment evidence. Separate browser/CDP and acknowledged helper-quit investigations are not closed by these clean feature runs.\n",
+        "created_at": "2026-12-29T09:52:10Z"
+      },
+      {
+        "id": "ce898b4c-4684-54cc-9f37-11db791111b7",
+        "issue_id": "Slopsidian-dej.22",
+        "author": "RonSijm",
+        "text": "Completed child Slopsidian-dej.22.2: native newItemFolder/newItemTemplate configuration, actual New note defaults editor with exact source review/save, saved rich template property copying/editing/removal and strong template lifecycle/physical-byte guards through creation. Template bodies are excluded; placeholders stay literal. Destination precedence is explicit folder (/ root), existing non-root template parent, nonempty supported inferred folder, then normal note preference. Nine retained-original component cases confirm this control flow. Correction to the previous bounded iteration: an empty inferred folder is fallback, not an explicit root request; the old sealed evidence remains untouched and the new guide explains the superseding result.\n\nSource e94c7b2b7192d4dc98e7c6be6edde238fd27ee417d070bf1bc8017d737593ce3: 6487 main/separate tests passed; focused 92 overlap. Actual local unsigned Windows Release and fresh WASM/genuine OPFS each pass 13 UI checks (26 total), exact file/inventory/peer/template and dirty-editor preservation, normal unforced shutdown, zero show/focus events. Durable 20 reviewed before/after light/dark screenshots, runtime evidence and reproduction: Code/Docs/Engineering/BasesCreationRules/2026-12-29/README.md. New immutable local receipt Code/.runtime/evidence/bases-creation-rules-2026-12-29/receipt.json SHA256 63b02b5d58a5371be0535a09fb8edcc08bb07a54436e09cdda6eda89727324a2; independent rehash verifies 1146 outputs, 4 source archives, portable ZIP and all 9 preceding receipts. Existing mixed dirty work preserved, staging empty; no commit/push/deployment.\n\nKeep this parent in progress under its original acceptance. Remaining work includes broader native filter inference (including further operators/property/tag conditions), dynamic/contextual expressions and type behavior, plus complete original-application comparison. The retained-original New-menu function uses synthetic Vault/FileManager/inference/UI adapters for its nine component cases; it does not execute the original filter evaluator, native storage or whole app. Partial REA syntax evidence is not exhaustive runtime/semantic parity. Separate performance, signing/distribution and intermittent browser input/shutdown issues remain open.\n",
+        "created_at": "2026-12-29T10:58:57Z"
+      },
+      {
+        "id": "b074f67b-c49d-573d-b7e9-2caca1815563",
+        "issue_id": "Slopsidian-dej.22",
+        "author": "RonSijm",
+        "text": "Slopsidian-dej.22.3 is now implemented and verified as a bounded child: inclusive/method/tag/presence/null-column defaults; eligible formula/date/link/list/saved linked-context values; exact rich source review/removal; destination-sensitive prospective-file refresh preserving manual edits; template precedence; physical saved-input/type/editor ownership guards and retention after actual acknowledgement. Main 6,475 + separate GitHub-vault 49 tests pass, focused Bases 734 overlap, with 22 actual hidden native/WASM-genuine-OPFS UI checks and 24 inspected durable images. Show/focus events 0 and normal clean unforced teardown. Selected retained original 1.12.7 bodies match 59 cases with 5 explicit inference safeguards/extensions, using labelled synthetic component adapters, not full original-app execution.\n\nGuide and exact reproduction/evidence: D:/Source/RonSijm/RonSijm.Slopsidian/Code/Docs/Engineering/BasesFilterInference/2026-12-29/README.md. Immutable receipt e12dd3f1f8612aed362f2c8909dc0d5b86d24585b9aecbb47fe54697152f651c preserves 10 prior receipts. History includes retained product/collector/reference failures and the explicitly missing initial restricted raw test log; no failed cohort is counted as final acceptance.\n\nKeep this parent in_progress and preserve its original description and acceptance. Remaining work includes broader native parser/evaluator and right-hand value semantics, complete type coercion/loose equality, wider context/formula/file-property behavior and complete original-application comparison. Preview timestamp/host differences, observed OPFS identity limits and unsupported/ambiguous inference remain explicit. This child does not close browser reliability, performance, signing/distribution or other-platform/device requirements.\n",
+        "created_at": "2026-12-29T12:47:27Z"
+      },
+      {
+        "id": "eec702e8-263c-55ab-b8a3-a094a221a5ff",
+        "issue_id": "Slopsidian-dej.22",
+        "author": "RonSijm",
+        "text": "Completed child Slopsidian-dej.22.4: shared value truthiness/comparison, lazy conditionals, list/string/type/property behavior, automatic groups, compatible/absent summaries and inferred expressions now follow the proved original selected rules. Compared-link dependencies and exact deep-context values remain protected. Final acceptance: 6557 main/separate tests, 767 overlapping focused tests, 2324 original component cases, 22 hidden actual native/WASM checks and 32 inspected durable screenshots. Guide: Code/Docs/Engineering/BasesValueSemantics/2026-12-29/README.md. Receipt 93ada0be4a1cf826b96daaf182ae552a306f1a95aa74949edcffc7619d9d4a7d, independently rehashed before closing only the child.\n\nThis parent remains in_progress and its description/acceptance is unchanged. Complete original parser/function registry/app, wider metadata/value/context/file/formula and manual-order/presentation parity remain open. The selected original-code comparisons and bounded local workflows do not establish that wider acceptance.\n",
+        "created_at": "2026-12-29T14:28:07Z"
+      },
+      {
+        "id": "e8e65231-e5b5-5b4f-a706-8d469928507b",
+        "issue_id": "Slopsidian-dej.22",
+        "author": "RonSijm",
+        "text": "Completed bounded child Slopsidian-dej.22.5 for native Duration and literal-target inference. Final native/OPFS exact review/create/manual/template/conflict/ack retention pass, preserving the original guarded writer and dirty peer/history owners. Selected native comparison has69 matches plus five explicit safeguards/extensions. Complete original inference/parser/context/template/placement/mobile/locale acceptance remains in progress.\n\nFinal combined source a30d390eaed979d75d9599660e994cc8cee4634777cc9a158e7ae3461f3d852a; 7,343 distinct default/GitHub tests and all build gates pass. Durable current overview: Docs/Engineering/DeletionSettings/2026-12-30/README.md. Receipt: .runtime/evidence/settings-deletion-2026-12-30/receipt.json (SHA-256 859831dfe36dc965c5c369a3a6c76b052c9ab51c93d285daa3ce7c2b4b470c6c). Earlier receipts and failed attempts retained.\n",
+        "created_at": "2026-12-30T11:10:20Z"
+      },
+      {
+        "id": "1dcc15c8-2539-5161-829e-6f507d36905d",
+        "issue_id": "Slopsidian-dej.22",
+        "author": "RonSijm",
+        "text": "Closed bounded childSlopsidian-dej.22.6; wider Bases authoring/template/placement/grammar/locale/platform scope remains in progress.\n\nFinal C4 source 48b2424b9cc48a7c04bdbdf1df695185be31225a275928753f886e83bb110429/1389 passes all eight gates:19462 default+56 separate GitHub tests (19518 distinct), typecheck, UI/Debug/native package/WASM publish+verification. Three bounded roles pass85 actual functional groups in7 primary normal sessions/16 wholly hidden unfocused windows, with64 inspected principal images. Editor uses C4; Settings/Bases reports retain C3 91560f21... and exact raw two-epoch proof shows the only changed input is a39-byte spellcheck test-fixture initialization, with all assertions retained. Both1389-member archives, all1388 other raw inputs and7817 broader build inputs are bound. All1134 portable members/exact stage/no Data extras match.31 prior formal receipts, unchanged HEAD/empty staged diff and all4271 baseline dirty records remain retained. Durable guide:Code/Docs/Engineering/EditorSettingsAndCreation/2026-12-30b/README.md; manifest and recorded runtime epochs are authoritative. Selected supplied original1.12.7 methods/declared ports only, not latest/full-original bootstrap. Adapter native restart timeout is unresolved in Slopsidian-b98.9.2; its failed cohort and noncausal diagnostic are excluded from these three completed roles. No dependency/SDK/security-policy changes, source commits or remote sync. Broader roadmap and user goal remain active.\n",
+        "created_at": "2026-12-30T21:12:43Z"
+      },
+      {
+        "id": "191a1e0f-a2ef-5f1d-b8bd-d9989b2a704e",
+        "issue_id": "Slopsidian-dej.22",
+        "author": "RonSijm",
+        "text": "Closed finite child Slopsidian-dej.22.7: shared standalone/inline/linked dirty/nested/duplicate/popout creation, exact reviewed defaults/destination, native first-free/root-template correction and guarded retirement. Continue broader types/placement/templates/API/private/native-runtime and physical read-only/locale/platform parity.\n\nFinal C2 b8487c4d600d116df411153efee9f30e9930a9ce89d64cc897c09d6aeeea2f7b/1404 passes all eight gates: 20054 default plus 56 separate GitHub tests (20110 distinct), TypeScript/UI/.NET Debug/native portable/WASM publish+verification. Three bounded roles pass 125 actual functional groups in 7 primary normal sessions/9 wholly hidden unfocused windows, with 73 inspected principal images, zero complete final error records/show/focus. Every accepted runtime uses this exact C2. All 1134 portable members/exact stage/no Data extras match. All32prior formal receipts, unchanged HEAD/empty staged diff and all4721 baseline dirty records remain retained. Durable guide:Code/Docs/Engineering/EditorPreferencesEmbedsAndLinks/2026-12-30c/README.md; manifest and raw reports are authoritative. Supplied original1.12.7 selected exact methods/declared ports only, not latest/full-original bootstrap. C1 actual menu failure and all excluded collector attempts retain their original source labels. Native restart timeout remains unresolved in Slopsidian-b98.9.2 and still blocks Slopsidian-6rz.5.2.5. No dependency/SDK/security-policy changes, source commits or remote sync. Broader roadmap/user goal remain active.\n",
+        "created_at": "2026-12-30T23:15:46Z"
+      }
+    ],
+    "parent": "Slopsidian-dej",
+    "dependent_count": 8,
+    "dependency_count": 1,
+    "comment_count": 7,
+    "revision": "2211080791030499872",
+    "sourceObject": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\original-parent-card.json",
+      "bytes": 20455,
+      "sha256": "0da7b45aeb51a001561d1a5577f1a90a07b489177a33dea08232f15c075dd468"
+    },
+    "snapshotScope": "Exact earlier fresh full original parent object, unchanged fields/comments. Root must separately re-read current full contract/revision immediately before any CAS closure."
+  },
+  "baseline": {
+    "sourceFingerprint": "b8487c4d600d116df411153efee9f30e9930a9ce89d64cc897c09d6aeeea2f7b",
+    "sourceInputs": 1404
+  },
+  "privateFrozenDelta": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\frozen-delta-v3\\delta-manifest.json",
+    "bytes": 229683,
+    "sha256": "b64476ea8e21577ea9ce9c13b084b1b89c9dff5862a217e3ecd19885c631a1fc"
+  },
+  "source": [
+    {
+      "path": "client/bases-note-defaults.ts",
+      "bytes": 18747,
+      "sha256": "0753f20e13dfbc89409b113e016b4cda9f7b406118bddf6164d92ba18e827e94"
+    },
+    {
+      "path": "client/bases-creation-settings.ts",
+      "bytes": 9221,
+      "sha256": "d29372d11f0303b81ef1ef8423e6fe9ce2cb361339846c524fe280a0fa0d60c8"
+    },
+    {
+      "path": "client/bases-note-context.ts",
+      "bytes": 8002,
+      "sha256": "a68ce9ab361f7943ee92aa92dd392a0bac5b62b217a6b6868fb9e28744e088de"
+    },
+    {
+      "path": "client/bases-note-creation.ts",
+      "bytes": 12436,
+      "sha256": "10bb2e781fc362508fe1d146f66227dfd7249cc8038a6b15cc9b680b90b756b7"
+    },
+    {
+      "path": "client/bases-note-creation-modal.ts",
+      "bytes": 24773,
+      "sha256": "667e322c9f283ede4db7e8e2e11d94ef1ef26dac2a4dd8ac4f1f001af6ed08a5"
+    },
+    {
+      "path": "client/bases-note-template.ts",
+      "bytes": 15778,
+      "sha256": "7041b6622479b7ab8348a74944e207ea7ea88d06bd4560c8f315c83932bd636c"
+    },
+    {
+      "path": "client/bases-note-inference-binding.ts",
+      "bytes": 5346,
+      "sha256": "752f92b9bcbf0f1f2f3d5519e54e2b3634d81b389661e388dfd3734b61c76171"
+    },
+    {
+      "path": "client/base-embed.ts",
+      "bytes": 42673,
+      "sha256": "4c4b30afdd2fd753fb83c591db20c7a95b7612aa013851bd3dfe6b7bda1d884c"
+    },
+    {
+      "path": "client/bases.ts",
+      "bytes": 114381,
+      "sha256": "d62cd7aaa4dea977a34e393d5bdea1dd9d64d5999da7b982488dd817640372ed"
+    }
+  ],
+  "children": [
+    {
+      "id": "Slopsidian-dej.22.1",
+      "title": "Infer reviewed Bases note defaults from mandatory literal filters",
+      "status": "closed",
+      "acceptance_criteria": "Exercise mixed base/view expressions, quoted keys, negative zero, false/zero, typed conflicts and folder compatibility; review shows exact filename/content and editable defaults; native and genuine OPFS hidden app flows create exact bytes and refuse stale/colliding/replayed offers; retain acknowledged files on later ownership/refresh failure. Document supported inference and unverified broader/native/template behavior with source-bound runtime evidence.",
+      "close_reason": "Verified bounded editable literal-filter note defaults and creation-feedback visibility. 129f4f8c1f45f25097b42058ab7334e4b53421eb34b8306b119acda37cc00f3f; 6457 tests; 24 hidden actual-app checks; 15 durable screenshots. Guide: Docs/Engineering/BasesNoteDefaults/2026-12-29/README.md. Receipt SHA256 470d305cff217c144c4a708a842ecfcf133a277dcb6285bfa332c79d1e65918c. Wider inference/templates/native comparison remain under parent Slopsidian-dej.22.\n",
+      "evidence": [
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\BasesNoteDefaults\\2026-12-29\\README.md",
+          "relativePath": "Docs/Engineering/BasesNoteDefaults/2026-12-29/README.md",
+          "bytes": 10954,
+          "sha256": "823c4f75efad1fdd70e651aae456202835a68992c5dd7669b0e4bd754afddb09"
+        },
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\BasesNoteDefaults\\2026-12-29\\evidence.json",
+          "relativePath": "Docs/Engineering/BasesNoteDefaults/2026-12-29/evidence.json",
+          "bytes": 36730,
+          "sha256": "91c2c0915308694801e77bbe9c4025cf8a273026d856f47767469c6fa624ea3b"
+        }
+      ]
+    },
+    {
+      "id": "Slopsidian-dej.22.2",
+      "title": "Add native Bases creation settings and saved-template property defaults",
+      "status": "closed",
+      "acceptance_criteria": "Configuration source round-trips preserve comments/BOM/CRLF/opaque values and host/version guards; actual hidden native and genuine OPFS/WASM UI can configure folders/templates, preview exact rich template properties, create one exact absent file, and retain acknowledged files. Exercise precedence, template-body exclusion, richer YAML and editable/removable defaults, selection/config/query/type/physical-template changes, refusal/cancel/collision/replay, and unchanged peer/template/base bytes. Keep durable labelled screenshots, reference provenance and source-bound runtime results; do not close wider parent from static component evidence alone.",
+      "close_reason": "Verified native Bases creation settings and saved-template property defaults, exact settings/note review, rich YAML preservation and guarded create-only/retention. Final source e94c7b2b7192d4dc98e7c6be6edde238fd27ee417d070bf1bc8017d737593ce3 passes 6487 main/separate tests, 92 overlapping focused tests and 26 actual hidden native/WASM-OPFS UI checks. Durable guide/screenshots: Code/Docs/Engineering/BasesCreationRules/2026-12-29/README.md. Immutable receipt SHA256 63b02b5d58a5371be0535a09fb8edcc08bb07a54436e09cdda6eda89727324a2 independently reverified. Parent Slopsidian-dej.22 stays in progress for broader native inference/type/context and full original-application comparison; component evidence alone does not close it.\n",
+      "evidence": [
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\BasesCreationRules\\2026-12-29\\README.md",
+          "relativePath": "Docs/Engineering/BasesCreationRules/2026-12-29/README.md",
+          "bytes": 13537,
+          "sha256": "4039f1a41902760744f7d411455337fcb5412cf2103029d49aa108af2358dd20"
+        },
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\BasesCreationRules\\2026-12-29\\evidence.json",
+          "relativePath": "Docs/Engineering/BasesCreationRules/2026-12-29/evidence.json",
+          "bytes": 84147,
+          "sha256": "750b0b56f63cdfc898db2de386d2a936f57594471851fec3195e8da1bea61220"
+        },
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\BasesCreationRules\\2026-12-29\\reference-component-report.json",
+          "relativePath": "Docs/Engineering/BasesCreationRules/2026-12-29/reference-component-report.json",
+          "bytes": 8024,
+          "sha256": "94c091982db3180f994ce73bc0f528c510622d7176581009118cc6f9699361a4"
+        }
+      ]
+    },
+    {
+      "id": "Slopsidian-dej.22.3",
+      "title": "Infer native Bases filter, method and visible-column note defaults",
+      "status": "closed",
+      "acceptance_criteria": "Actual UI supplies and can edit/remove the inferred properties, retaining null/list/structured values and exact numbers, and creates exact absent files on native and OPFS. Base plus active-view required rules and visible note columns contribute; OR/negated/strict comparisons do not invent values; unsafe/conflicting values are explicit. Native reference provenance, focused/full tests, background show/focus and clean teardown, durable labelled screenshots and source-bound artifacts establish only verified scope.",
+      "close_reason": "Verified bounded native Bases filter/method/visible-column defaults and eligible saved-context expressions, rich exact review/edit/removal, prospective destination refresh, saved input/type ownership guards and acknowledged-file retention. Final main 6475 + GitHub-vault 49 tests pass (6524 total), focused Bases 734 overlap; 22 actual hidden native/WASM-genuine-OPFS UI checks plus 2 before checks, 24 inspected durable images, clean unforced show/focus=0 teardown. Selected original 1.12.7 component bodies: 59 matching cases and 5 explicit inference guards/extensions; broader original parser/runtime/type/context/app parity remains with parent Slopsidian-dej.22, which stays in_progress. Guide: Code/Docs/Engineering/BasesFilterInference/2026-12-29/README.md. Immutable receipt e12dd3f1f8612aed362f2c8909dc0d5b86d24585b9aecbb47fe54697152f651c; independent rehash/source/Git closeout passed. No staging/commit/push/deployment/remote sync.\n",
+      "evidence": [
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\BasesFilterInference\\2026-12-29\\README.md",
+          "relativePath": "Docs/Engineering/BasesFilterInference/2026-12-29/README.md",
+          "bytes": 16850,
+          "sha256": "78dad346d12ad664d2778b29bd25f51c02aa0d4b00bae2339293c43f73a284cb"
+        },
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\BasesFilterInference\\2026-12-29\\evidence.json",
+          "relativePath": "Docs/Engineering/BasesFilterInference/2026-12-29/evidence.json",
+          "bytes": 119536,
+          "sha256": "432bf481083391d279faaf03dc2ac0874daa90e80763c9902d23da4b3b07fc37"
+        },
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\BasesFilterInference\\2026-12-29\\native-inference-report.json",
+          "relativePath": "Docs/Engineering/BasesFilterInference/2026-12-29/native-inference-report.json",
+          "bytes": 18232,
+          "sha256": "f7d287d3ccfa57aef6c453c45d5e148ce4433c8f6ab06eedcf91f727dc49b0b5"
+        }
+      ]
+    },
+    {
+      "id": "Slopsidian-dej.22.4",
+      "title": "Align Bases typed value comparison and truthiness with native rules",
+      "status": "closed",
+      "acceptance_criteria": "Original selected typed value/operator bodies establish the implemented rules; native and WASM actual UI show correct filters, formula/list/group/default behavior without source or unrelated dirty-peer mutation. Exact rich values, recursion/work limits, create-only and changed-input guards remain. Full/focused tests, matching source/builds, durable labelled screenshots and zero-foreground normal teardown prove the claimed families; retain failed counterexamples and keep broader parent acceptance open.",
+      "close_reason": "Verified the bounded Bases typed value/truthiness implementation with 6557 passing main/separate tests, 767 overlapping focused tests, 2324 original-code component comparisons, exact deep-context preservation, 22 hidden native/WASM workflows, 32 inspected durable screenshots and independently rehashed evidence 93ada0be4a1cf826b96daaf182ae552a306f1a95aa74949edcffc7619d9d4a7d. Broader parent acceptance remains open and unchanged. See Code/Docs/Engineering/BasesValueSemantics/2026-12-29/README.md.\n",
+      "evidence": [
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\BasesValueSemantics\\2026-12-29\\README.md",
+          "relativePath": "Docs/Engineering/BasesValueSemantics/2026-12-29/README.md",
+          "bytes": 19464,
+          "sha256": "29a23d369b75bb482d0cf4441af3d6098a35e1a78b9384c145a3d92825712cff"
+        },
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\BasesValueSemantics\\2026-12-29\\evidence.json",
+          "relativePath": "Docs/Engineering/BasesValueSemantics/2026-12-29/evidence.json",
+          "bytes": 713965,
+          "sha256": "7975e97d9123d6640082a9e3593414cda1824e532a1aaabb600410ef085133c8"
+        },
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\BasesValueSemantics\\2026-12-29\\native-values-report.json",
+          "relativePath": "Docs/Engineering/BasesValueSemantics/2026-12-29/native-values-report.json",
+          "bytes": 524875,
+          "sha256": "768f2384cde358af49b870fee9389ec22d9ff24d3e9caf4230498fa372e7551c"
+        }
+      ]
+    },
+    {
+      "id": "Slopsidian-dej.22.5",
+      "title": "Match native Duration and literal property defaults in Bases note creation",
+      "status": "closed",
+      "acceptance_criteria": "Bind the selected native classifier/inference/conversion bodies to the exact supplied Obsidian 1.12.7 artifact and execute actual current parser/evaluator/inference comparisons. Native-matching cases cover nested Duration text, primitive literal namespace keys and rejected ordinary computed keys; classify the existing stronger safeguards explicitly. Show exact inferred values and filename in the actual creation review, preserve typed/manual-removed values, templates, Unicode/EOL/signed-zero behavior, exact create-only conflict guards and acknowledged-file retention after later ownership changes. Meaningful regressions must fail on the immutable baseline and pass on the final integrated source. Complete before/final actual hidden native and genuine OPFS creation, manual edit/removal/cancel, template/conflict and stale-ack checks with full saved-byte documents, unrelated dirty peer/history/selection preservation, strict error journals and normal shutdown. Retain immutable sources/build identities, failed attempts, directly reviewed durable screenshots/reproduction, TypeScript, full/default/GitHub regressions and native/WASM build verification. Keep the full parent in progress under its unchanged contract.",
+      "close_reason": "Verified bounded delivery on final candidate5, source a30d390eaed979d75d9599660e994cc8cee4634777cc9a158e7ae3461f3d852a.\n\nNative Duration serialization and literal-index target inference match69 selected original outcomes with five explicit stronger safeguards/extensions. Both final hidden hosts prove exact reviewed creation, edit/removal/cancel/template/conflict/acknowledged retention and unrelated dirty peer/history/selection preservation.\n\nEvidence: Docs/Engineering/BasesInference/2026-12-30/CURRENT.md\nReceipt: .runtime/evidence/settings-deletion-2026-12-30/receipt.json (SHA-256 859831dfe36dc965c5c369a3a6c76b052c9ab51c93d285daa3ce7c2b4b470c6c). Independent closeout-verification.json passed. 7,293 default +50 GitHub tests pass (7,343 distinct); 1,469 focused tests overlap. TypeScript, Debug, unsigned native package, standalone WASM publish/verification all pass. Parent contracts remain unchanged; full Settings/menu/visual/defaults/Bases/Bookmarks/adapters/latest-full-app and SDK acceptance remain open. No source was staged, committed, pushed or deployed.\n",
+      "evidence": [
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\BasesInference\\2026-12-30\\CURRENT.md",
+          "relativePath": "Docs/Engineering/BasesInference/2026-12-30/CURRENT.md",
+          "bytes": 1417,
+          "sha256": "dbc84332d52541ea7970c979caeef13a66597eea7272cf5cededcc02b09c8f40"
+        },
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\BasesInference\\2026-12-30\\README.md",
+          "relativePath": "Docs/Engineering/BasesInference/2026-12-30/README.md",
+          "bytes": 10549,
+          "sha256": "ebe59b6bb4a287094c6a07079c5f50e844d5ed3927387820f36252dcf1a78f6a"
+        },
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\BasesInference\\2026-12-30\\CANDIDATE5-INTEGRATION.json",
+          "relativePath": "Docs/Engineering/BasesInference/2026-12-30/CANDIDATE5-INTEGRATION.json",
+          "bytes": 30506,
+          "sha256": "8ebd18b1b279a003c7232baa1fec6f7d05b115a5f4edb3595e82cc5308662205"
+        },
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\BasesInference\\2026-12-30\\CANDIDATE5-REVIEW-NOTES.json",
+          "relativePath": "Docs/Engineering/BasesInference/2026-12-30/CANDIDATE5-REVIEW-NOTES.json",
+          "bytes": 4413,
+          "sha256": "381e8ab56e6b0757d85ccbff9f2be18d7d6810ddd458e8ca06f6fdff54d03f42"
+        }
+      ]
+    },
+    {
+      "id": "Slopsidian-dej.22.6",
+      "title": "Bases creation fallback metadata frames, explicit nulls and typed date prototypes",
+      "status": "closed",
+      "acceptance_criteria": "Selected exact original fallback/default/placement comparisons pass alongside finite/fuel/security/cycle controls. Actual hidden native and writable browser review/create/template/manual/conflict and acknowledged retention keep original notes and dirty peers exact. Type registry changes retire held review; ordinary evaluator failures retain their existing contract. Full integrated tests/builds and durable representative captures pass; parent scope stays intact.",
+      "close_reason": "Completed Bases creation fallback saved File metadata frames separate from Note/This prototypes, explicit native null fallback and exact typed date/datetime snapshot clocks. Saved-property placement and full observed prototype input registry bind review leases; real type changes/revert retire them while unchanged metadata refresh stays usable. Ordinary evaluator failure/fuel/cycle/security contracts are retained. Actual C3 native+genuine OPFS pass20groups/two hidden windows/eight exact create acknowledgements, with original bytes, dirty-peer state/Undo, template/manual/Cancel/conflict/stale/acknowledged retention and replay refusal verified. Seven principal images inspected. Preview JSON is explicitly pre-ACK; post-ACK is proved by strict completion checkpoints/journals+independent bytes. PID reuse and excluded collector attempts remain documented. Broader Bases creation parent stays open.\n\nFinal C4 source 48b2424b9cc48a7c04bdbdf1df695185be31225a275928753f886e83bb110429/1389 passes all eight gates:19462 default+56 separate GitHub tests (19518 distinct), typecheck, UI/Debug/native package/WASM publish+verification. Three bounded roles pass85 actual functional groups in7 primary normal sessions/16 wholly hidden unfocused windows, with64 inspected principal images. Editor uses C4; Settings/Bases reports retain C3 91560f21... and exact raw two-epoch proof shows the only changed input is a39-byte spellcheck test-fixture initialization, with all assertions retained. Both1389-member archives, all1388 other raw inputs and7817 broader build inputs are bound. All1134 portable members/exact stage/no Data extras match.31 prior formal receipts, unchanged HEAD/empty staged diff and all4271 baseline dirty records remain retained. Durable guide:Code/Docs/Engineering/EditorSettingsAndCreation/2026-12-30b/README.md; manifest and recorded runtime epochs are authoritative. Selected supplied original1.12.7 methods/declared ports only, not latest/full-original bootstrap. Adapter native restart timeout is unresolved in Slopsidian-b98.9.2; its failed cohort and noncausal diagnostic are excluded from these three completed roles. No dependency/SDK/security-policy changes, source commits or remote sync. Broader roadmap and user goal remain active.\n",
+      "evidence": [
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\EditorSettingsAndCreation\\2026-12-30b\\README.md",
+          "relativePath": "Docs/Engineering/EditorSettingsAndCreation/2026-12-30b/README.md",
+          "bytes": 10811,
+          "sha256": "63f501db5b55cf9aff35f43e53e2a3aa513a937bbbda28c5d2039ed568e50e0f"
+        },
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\EditorSettingsAndCreation\\2026-12-30b\\manifest.json",
+          "relativePath": "Docs/Engineering/EditorSettingsAndCreation/2026-12-30b/manifest.json",
+          "bytes": 273821,
+          "sha256": "6e57e7603fbfe14b1499166a8c74183941a8571b6b11e8430b64f4d81efeed6d"
+        },
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\EditorSettingsAndCreation\\2026-12-30b\\verification.json",
+          "relativePath": "Docs/Engineering/EditorSettingsAndCreation/2026-12-30b/verification.json",
+          "bytes": 796,
+          "sha256": "1faf3dbfbdaeda3584e4c0ba1b532f974b7d626ce9c71473a7ff36ebd13f8a92"
+        }
+      ]
+    },
+    {
+      "id": "Slopsidian-dej.22.7",
+      "title": "Create notes from inline and linked Bases with captured draft context",
+      "status": "closed",
+      "acceptance_criteria": "Compare the original shared creation surfaces, inference/context and first-free filename methods. Actual existing standalone, linked and inline Bases expose reviewed creation with exact typed/default/template/placement behavior; current dirty containing notes are supported where their original behavior and retained source envelope prove it, without saving/modifying them. Bind saved versions and exact live query/editor/session/window/realm ownership; preserve independent drafts/selection/Undo. Keep one create-only writer, immutable reviewed destination, conflict refusal and acknowledged-file retention/replay guards. Verify actual hidden native and writable browser surfaces/current draft/retirement/readonly states, inspected representative screenshots and full combined gates. Preserve original broader parent scope.",
+      "close_reason": "Implemented one shared reviewed note-creation pipeline for standalone, linked and inline Bases, including current dirty containing notes, nested/duplicate/popout realms, captured immutable destination/query/type/template/defaults and first-free name suggestion. Fixed demonstrated native root-template placement discrepancy;85selected original placement/context ports agree. Later real save/version change retires held review explicitly. Final native+genuine OPFS pass38groups/16actual exact acknowledged creates/4normal hidden windows/8inspected images; independent bytes, dirty-peer editor/selection/history/Undo, conflict/type/query/leaf/Save/raw-version/realm retirements and acknowledged file retention are verified. ReadOnly fault ports are labelled; no physical read-only mount claim. Broader Bases creation/types/API/native-runtime parity remains open.\n\nFinal C2 b8487c4d600d116df411153efee9f30e9930a9ce89d64cc897c09d6aeeea2f7b/1404 passes all eight gates: 20054 default plus 56 separate GitHub tests (20110 distinct), TypeScript/UI/.NET Debug/native portable/WASM publish+verification. Three bounded roles pass 125 actual functional groups in 7 primary normal sessions/9 wholly hidden unfocused windows, with 73 inspected principal images, zero complete final error records/show/focus. Every accepted runtime uses this exact C2. All 1134 portable members/exact stage/no Data extras match. All32prior formal receipts, unchanged HEAD/empty staged diff and all4721 baseline dirty records remain retained. Durable guide:Code/Docs/Engineering/EditorPreferencesEmbedsAndLinks/2026-12-30c/README.md; manifest and raw reports are authoritative. Supplied original1.12.7 selected exact methods/declared ports only, not latest/full-original bootstrap. C1 actual menu failure and all excluded collector attempts retain their original source labels. Native restart timeout remains unresolved in Slopsidian-b98.9.2 and still blocks Slopsidian-6rz.5.2.5. No dependency/SDK/security-policy changes, source commits or remote sync. Broader roadmap/user goal remain active.\n",
+      "evidence": [
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\EditorPreferencesEmbedsAndLinks\\2026-12-30c\\README.md",
+          "relativePath": "Docs/Engineering/EditorPreferencesEmbedsAndLinks/2026-12-30c/README.md",
+          "bytes": 11382,
+          "sha256": "b19be0b1ac1ab9fc6eba3d0592a8f6815037791872425cfdb8632163e283b783"
+        },
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\EditorPreferencesEmbedsAndLinks\\2026-12-30c\\manifest.json",
+          "relativePath": "Docs/Engineering/EditorPreferencesEmbedsAndLinks/2026-12-30c/manifest.json",
+          "bytes": 461414,
+          "sha256": "ebc2f14c98abb685f90aefe3057a444948cc431db613c122a0f8e9c50da8c79f"
+        },
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\Docs\\Engineering\\EditorPreferencesEmbedsAndLinks\\2026-12-30c\\verification.json",
+          "relativePath": "Docs/Engineering/EditorPreferencesEmbedsAndLinks/2026-12-30c/verification.json",
+          "bytes": 794,
+          "sha256": "70ac62a711223ffc55c457792abe3461da66368fce94b046d9bfabbbf39b6cf2"
+        }
+      ]
+    },
+    {
+      "id": "Slopsidian-dej.22.8",
+      "title": "Preserve explicit inferred vault-root placement in Bases creation",
+      "status": "in_progress",
+      "acceptance_criteria": "Prove exact original/current root-expression and root-method counterexamples and matching ordinary/empty/config/template controls. Preserve explicit \"/\" through public inferred defaults and canonical root placement, first-free case-insensitive suggestions, manual filename/review/reinference and actual standalone/inline/linked creation. Preserve typed values, immutable destination/query/type/template/source ownership, conflict/create-only guards, empty-string ordinary preference, accepted acknowledgements and retained files after later retirement. Exercise root/current/folder preference matrices and native rule classifications, meaningful regressions, raw bytes and actual hidden native/browser creation plus combined full gates. Provide an evidence map for every explicit dej.22 parent requirement and report remaining concrete gaps without silently broadening or narrowing its contract.",
+      "close_reason": null,
+      "evidence": [
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\frozen-delta\\delta-manifest.json",
+          "bytes": 222934,
+          "sha256": "18eaa74b22ec3e6e354ec6c814ccd7d0104a843cf8f25da7ac7f746b3fadead8"
+        },
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\inferred-root-identical-tests-v2.json",
+          "bytes": 958,
+          "sha256": "1686a97b0e152f164f767536730872fb655a33e3d3bf55f644b4cdad470a3c43"
+        },
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\native-inferred-root-current.json",
+          "bytes": 137332,
+          "sha256": "2ff4d7a39119102517bb58f1472f077faf0838c079ccdf573df542609bba8b48"
+        }
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "requirement": "Compare native inference and placement rules",
+      "children": [
+        ".1",
+        ".2",
+        ".3",
+        ".4",
+        ".5",
+        ".6",
+        ".7",
+        ".8"
+      ],
+      "currentSource": [
+        "client/bases-note-defaults.ts",
+        "client/bases-creation-settings.ts",
+        "client/bases-note-context.ts"
+      ],
+      "proof": "All actual FY/RY/BY/AY/DY/shared New.open branches listed separately below; old59/2324/69/95 selected corpora and new65+prior85 comparisons are not conflated into full-original-app execution.",
+      "remaining": "Final Root-integrated frozen candidate must pass combined gates and actual hidden native/genuine OPFS inferred-root/configured-alias review/create/query/typed/source/dirty-peer/ACK checks. Existing earlier child evidence remains source-epoch labelled.",
+      "revision3Evidence": [
+        "native-inferred-root-current-v3.json",
+        "native-configured-folder-aliases-v3.json",
+        "native-folder-transform-boundary.json",
+        "configured-folder-tu-before.log",
+        "configured-folder-tu-current.log",
+        "creation-focused-tu-final.log",
+        "root-created-query-proof.json",
+        "root-driver-fixture-proof-v4.json"
+      ]
+    },
+    {
+      "requirement": "Show unambiguous resulting values/filename before creation",
+      "children": [
+        ".1",
+        ".2",
+        ".3",
+        ".5",
+        ".6",
+        ".7",
+        ".8"
+      ],
+      "currentSource": [
+        "client/bases-note-creation-modal.ts",
+        "client/bases-note-context.ts"
+      ],
+      "proof": "Real Review shows complete fixed path and exact text, including rich preserved data, nulls and typed edits. Filename-dependent defaults refresh with retained manual overrides/removals. Current C2 .7 native+OPFS19groups each exercise standalone/linked/inline, dirty/nested/duplicate/popout owners and actual Review/Cancel/Create.",
+      "remaining": "Final Root-integrated frozen candidate must pass combined gates and actual hidden native/genuine OPFS inferred-root/configured-alias review/create/query/typed/source/dirty-peer/ACK checks. Existing earlier child evidence remains source-epoch labelled.",
+      "revision3Evidence": [
+        "native-configured-folder-aliases-v3.json",
+        "root-driver-fixture-proof-v4.json"
+      ]
+    },
+    {
+      "requirement": "Preserve exact typed values",
+      "children": [
+        ".1",
+        ".2",
+        ".3",
+        ".4",
+        ".5",
+        ".6",
+        ".7",
+        ".8"
+      ],
+      "currentSource": [
+        "client/bases-note-defaults.ts",
+        "client/bases-note-template.ts",
+        "client/bases-note-inference-binding.ts",
+        "client/bases-note-creation.ts"
+      ],
+      "proof": "Exact YAML, signedzero, false/zero, large integer/structured template lexemes, Duration/date/link/list/map conversion, manual edit/removal and bound input/type frames. No coercion into an incompatible editable widget; exact rich data stays preserved. New root tests retain typed/prospective/saved-frame values and existing421related cases pass.",
+      "remaining": "Final Root-integrated frozen candidate must pass combined gates and actual hidden native/genuine OPFS inferred-root/configured-alias review/create/query/typed/source/dirty-peer/ACK checks. Existing earlier child evidence remains source-epoch labelled.",
+      "revision3Evidence": [
+        "creation-focused-tu-final.log",
+        "native-configured-folder-aliases-v3.json"
+      ]
+    },
+    {
+      "requirement": "Preserve conflict/create-only guards",
+      "children": [
+        ".1",
+        ".2",
+        ".3",
+        ".5",
+        ".6",
+        ".7",
+        ".8"
+      ],
+      "currentSource": [
+        "client/bases-note-creation.ts",
+        "client/bases-note-template.ts",
+        "client/bases-note-inference-binding.ts",
+        "client/bases-note-context.ts"
+      ],
+      "proof": "One ordinary Workspace.withFileMutation and one Vault.create; exact absent destination including case, existing folder only, source/config/type/query/provider/root/realm/session/physical version and pending guards. No silent name retarget after Review. .7 actual late conflict and queued type/query/leaf/Save/raw-version/realm cases pass. New root unit tests retain same guard/writer and conflict semantics.",
+      "remaining": "Final Root-integrated frozen candidate must pass combined gates and actual hidden native/genuine OPFS inferred-root/configured-alias review/create/query/typed/source/dirty-peer/ACK checks. Existing earlier child evidence remains source-epoch labelled.",
+      "revision3Evidence": [
+        "tests/bases-creation-folder-aliases.test.mjs",
+        "creation-focused-tu-final.log"
+      ]
+    },
+    {
+      "requirement": "Verify acknowledged-file retention when later ownership changes",
+      "children": [
+        ".1",
+        ".2",
+        ".3",
+        ".5",
+        ".6",
+        ".7",
+        ".8"
+      ],
+      "currentSource": [
+        "client/bases-note-creation.ts",
+        "client/bases-note-creation-modal.ts"
+      ],
+      "proof": "Actual post-ACK callback/version/content and independent physical/rawOPFS bytes are retained; pre-Create preview JSON is explicitly separate. Later modal/query/root ownership or refresh cannot delete confirmed output or replay the review. .7 final C2 has16actualACKcreates and .8 root unit proves ACK then owner loss/replay refusal.",
+      "remaining": "Final Root-integrated frozen candidate must pass combined gates and actual hidden native/genuine OPFS inferred-root/configured-alias review/create/query/typed/source/dirty-peer/ACK checks. Existing earlier child evidence remains source-epoch labelled.",
+      "revision3Evidence": [
+        "tests/bases-creation-folder-aliases.test.mjs",
+        "creation-focused-tu-final.log"
+      ]
+    }
+  ],
+  "nativeBranchCoverage": [
+    {
+      "native": "FY required global+active-view rule iteration",
+      "current": "inferBaseNoteDefaults.filter/expression",
+      "evidence": [
+        ".1",
+        ".3",
+        ".8"
+      ],
+      "coverage": "Base/view AND and conjunctions are combined. OR/negated/general strict rules do not invent a branch; this is an explicit existing inference guard, not universal formula solving."
+    },
+    {
+      "native": "FY unary nonempty, ==/>=/<= note target and folder ==",
+      "current": "expression unary/binary + target + assign/addFolder",
+      "evidence": [
+        ".1",
+        ".3",
+        ".5",
+        ".8"
+      ],
+      "coverage": "Primitive/namespace targets, nonempty/presence defaults and inclusive values; reversed equality and repeated-conflict refusal are labelled extensions. Explicit root sentinel was the concrete remaining placement defect and is corrected by .8."
+    },
+    {
+      "native": "FY startsWith/endsWith/contains/containsAny/containsAll and multitext wrapping",
+      "current": "expression call + current metadata registry type projection",
+      "evidence": [
+        ".3",
+        ".4"
+      ],
+      "coverage": "All five positive method names are handled. Source audit of native getTypeInfo(name) without a value confirms assigned widget first, then known observed widget, matching the creation projection."
+    },
+    {
+      "native": "FY file.hasTag / inFolder / hasProperty and visible order nulls",
+      "current": "expression call + selected order fill",
+      "evidence": [
+        ".3",
+        ".8"
+      ],
+      "coverage": "Tags, inferred placement and null existence/column hints; existing presence hints deliberately do not overwrite an exact inferred value."
+    },
+    {
+      "native": "RY prospective expression first, then DY metadata/prototype fallback",
+      "current": "BaseEvaluator.evaluate / evaluateDefault and observed dependency frames",
+      "evidence": [
+        ".3",
+        ".4",
+        ".6"
+      ],
+      "coverage": "Actual prospective file is separate from original saved File and registry Note/This prototypes; nullable fallback and snapshot date/datetime prototypes are retained."
+    },
+    {
+      "native": "BY recursive typed conversion",
+      "current": "convert + exact flow YAML + readBaseNoteTemplate",
+      "evidence": [
+        ".3",
+        ".4",
+        ".5",
+        ".6"
+      ],
+      "coverage": "Primitive/null, file/link, date, Duration, list and map families are covered, with precision/size/cycle/unsafe-name guards and preserved rich values instead of coercion."
+    },
+    {
+      "native": "AY and DY prototype/type registry",
+      "current": "BaseEvaluator.inferredDefaults + BaseNoteInferenceBinding",
+      "evidence": [
+        ".4",
+        ".6"
+      ],
+      "coverage": "File/folder/text, number, checkbox, date/datetime, tags, aliases/multitext and unknown/null prototype cases; all observed registry signatures are bound even if output property names differ."
+    },
+    {
+      "native": "shared New.open template/config/folder/current-file ordering and available filename",
+      "current": "readBaseCreationSettings/baseCreationFolder/baseNoteContext/baseNoteInitialName",
+      "evidence": [
+        ".2",
+        ".7",
+        ".8"
+      ],
+      "coverage": "Configured folder, existing root/nested template parent, inferred nonempty or explicit root, then ordinary FileManager placement. Missing template falls back visibly. Original root, path normalization, Untitled and case-insensitive numeric suffix methods are compared."
+    }
+  ],
+  "demonstratedGap": {
+    "inferredRoot": {
+      "before": "Explicit inferred / (and native slash-normalized root aliases) collapsed into empty/normal placement in both literal folder and inFolder rules.",
+      "after": "Explicit / marker survives inference until the existing placement boundary, preserving empty fallback and existing config/template/intersection/conflict behavior.",
+      "evidence": [
+        "inferred-root-before.json",
+        "inferred-root-identical-tests-v2.json",
+        "native-inferred-root-current.json"
+      ],
+      "status": "corrected-in-private-frozen-.8-delta"
+    },
+    "configuredFolderAliases": {
+      "before": "Saved Rows/, /Rows, // and slash/NFC aliases refused before New; the first alias correction omitted native tu space folding, missing existing ASCII folders for NBSP/U+202F.",
+      "after": "Raw stored settings/YAML stay exact. Supported effective placement follows native slash-collapse/outer-slash-trim, NBSP/U+202F to ASCII, then NFC. Root/ordinary fallback are distinct; settings precedence and immutable reviewed writer remain intact.",
+      "nativeProof": "68 full New.open comparisons plus the22642-input exact-cu finite boundary; traversal/invalid/backslash/template guards are classified separately, never counted native matches.",
+      "evidence": [
+        "native-inferred-root-current-v3.json",
+        "native-configured-folder-aliases-v3.json",
+        "native-folder-transform-boundary.json",
+        "configured-folder-tu-before.log",
+        "configured-folder-tu-current.log",
+        "creation-focused-tu-final.log",
+        "root-created-query-proof.json",
+        "root-driver-fixture-proof-v4.json"
+      ],
+      "status": "corrected-in-private-frozen-revision3-not-yet-actual-final-hosts"
+    }
+  },
+  "safeguards": {
+    "mostSpecific": "Existing most-specific compatible-folder / conflicting exact-folder behavior is intentionally stronger than original FY last assignment. Three new differences remain classified separately.",
+    "citations": [
+      {
+        "path": "Docs/Engineering/BasesNoteDefaults/2026-12-29/README.md",
+        "line": 18
+      },
+      {
+        "path": "tests/bases-note-defaults.test.mjs",
+        "line": 56
+      },
+      {
+        "bead": "Slopsidian-dej.22.5",
+        "field": "description: preserve existing OR/conflict/case/presence/reversed-equality safeguards"
+      }
+    ],
+    "historicalCorrection": "Sealed .1 README line16 called empty file.folder an explicit root; .2 parent comment already superseded it: empty is ordinary fallback. Old receipts remain immutable; / is the explicit request. This audit retains that distinction."
+  },
+  "verdict": {
+    "additionalDemonstratedParentImplementationGaps": [],
+    "mayCloseParentNow": false,
+    "reason": "Revision1 audit was incomplete at the supported configured-folder normalization boundary; independent review found slash aliases and later tu folds. These are now corrected/proved in revision3, with old packets/audits retained. Root combined integration/gates and actual final native/OPFS proof still remain.",
+    "afterThosePass": "Root can evaluate the unchanged five-obligation parent for CAS closure using fresh full contract plus a NEW source-bound final acceptance record. No Bases epic/API/view/platform/full-original/bootstrap completion is implied."
+  },
+  "scopeLimits": [
+    "Selected authorized Obsidian1.12.7 methods with actual parser/value/control bodies and declared finite cache/vault/widget/UI ports; no latest/full-original bootstrap claim.",
+    "Historical broad progress comments are retained as history; imported sibling/API/view/scale/platform excerpts do not silently widen this normalized five-obligation parent into the entire Bases epic.",
+    "Reviewed one atomic final-text create, exact source retention and stronger owner/conflict/resource/precision guards remain explicit Slopsidian extensions to native empty-create+frontmatter processing.",
+    "All shared/private Bases APIs, additional view types/presentation, physical read-only mount/other OS/device, locale, service and whole-original-app equivalence stay separate; this parent closure would not infer them."
+  ],
+  "revision": 2,
+  "priorAudit": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\parent-obligation-audit.json",
+    "bytes": 51725,
+    "sha256": "bdf03193d542eee20c44d066a749f1730d551875e27b442014e01defc85ebd94"
+  },
+  "sourceFingerprint": "af04d630fdd3c828621cc56cd8044aa50e392ba02902e6cc240b20574550e647",
+  "sourceInputs": 1406,
+  "historicalRemaindersDisposed": true,
+  "independentReviewPassed": true,
+  "independentReview": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-editor-settings-2026-12-30d\\.runtime\\editor-settings\\bases-r3-independent-review.json",
+    "bytes": 7141,
+    "sha256": "ba1ef3ac865b69040357b668ed33c17d66ba61209c8412bd197feb80b02646d5"
+  },
+  "actualSameCandidateRuntime": false,
+  "fiveObligationsVerified": false,
+  "remainingConcreteGaps": [
+    "Final same-candidate actual native/OPFS evidence for the newly corrected inferred-root and configured-folder branches is still pending; this is an acceptance gap, not an additional implemented-code claim."
+  ],
+  "remainingConcreteImplementationGaps": [],
+  "finalRuntimePlan": {
+    "driver": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v4.mjs",
+      "bytes": 49523,
+      "sha256": "24802ddbdec478a1c3586d5c9f44aa878d1f45eef131b3019fbf685b439370be"
+    },
+    "preparation": {
+      "status": "prepared-not-launched",
+      "issue": "Slopsidian-dej.22.8",
+      "revision": 4,
+      "before": {
+        "path": "validate-inferred-root-creation-v3.mjs",
+        "sha256": "e89cfbb2ad62a7bd2699231682c92976553f7c7e11e384d1f6895440e38d483c"
+      },
+      "after": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v4.mjs",
+        "sha256": "24802ddbdec478a1c3586d5c9f44aa878d1f45eef131b3019fbf685b439370be"
+      },
+      "expected": {
+        "groups": 28,
+        "creates": 15,
+        "originalFiles": 30,
+        "physicalFiles": 48,
+        "windows": 2
+      },
+      "changes": [
+        "Actual saved newItemFolder uses NBSP+U+202F, while the actual vault contains only the ASCII-normalized folder. Raw Base bytes are retained.",
+        "Both native tu folds and canonical prospective file values are reviewed, acknowledged through the ordinary writer, checked in physical/rawOPFS bytes and actual returned query row.",
+        "Prior27groups/shared New/draft/Undo/guard/template/root/alias/popout and strict normal10s/hidden/error checks remain unchanged."
+      ],
+      "scope": "Preparation and syntax/fixture validation only; Root runtimeReady GO required before any launch."
+    },
+    "launchStatus": "not-launched-awaiting-Root-final-GO"
+  },
+  "evidence": [
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\native-inferred-root-current-v3.json",
+      "bytes": 137332,
+      "sha256": "9ef29495acbd6b6068f11a42f6af86e8d6151f39d5fc1d4ad2539aa96ea43253"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\native-configured-folder-aliases-v3.json",
+      "bytes": 176996,
+      "sha256": "e2cedd7f5f6e13b686b100ec0ec5c9c4c9bfe0a9d8b0089cfc83158f2d0027cf"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\native-folder-transform-boundary.json",
+      "bytes": 6418,
+      "sha256": "e4abf70394b34467fc77ce80dbf4046b064f04a17d98fee2966b34757202874a"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\configured-folder-tu-before.log",
+      "bytes": 19704,
+      "sha256": "baf1c589353684769bf4d57cc8e18eb6ccf7bb62631c80940dd946ca3cb49b4f"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\configured-folder-tu-current.log",
+      "bytes": 6371,
+      "sha256": "9c7120e8dfc4284fa2353de00ae6737cd51e50c9c4bc7bd9ba3289ab94c53d48"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\creation-focused-tu-final.log",
+      "bytes": 44208,
+      "sha256": "c109cb56d27ae8e5256845b9ae93d41f1257f093e6c6b50d6b3a09f88a80382c"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\root-created-query-proof.json",
+      "bytes": 3010,
+      "sha256": "a63d6790b81bf5a1bb56e784a3e818fd3d14e5880f523102e1d01cff31b3ae80"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\root-driver-fixture-proof-v4.json",
+      "bytes": 1070,
+      "sha256": "eaa33c2ffbde48a06f5d0e729c1f8794f06f2d54c9bb7d72639e572568441799"
+    }
+  ]
+}

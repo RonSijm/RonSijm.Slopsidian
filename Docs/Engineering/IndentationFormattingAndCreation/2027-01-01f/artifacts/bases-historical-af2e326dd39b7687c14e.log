@@ -1,0 +1,60 @@
+✔ Native literal forms retain decimal tails, empty expressions and the supported string escapes (8.3343ms)
+✔ Native Unicode identifier boundaries include symbols and continuation spaces while rejecting unpaired surrogates (3.9143ms)
+✔ Computed and parenthesized call targets stay unavailable while grouped receivers retain named methods (5.388ms)
+✔ Lists use numeric negative indices and strings use native character indexing (2.358ms)
+✔ Maps require string computed keys and missing built-in properties are explicit errors (2.83ms)
+✔ Null receivers and typed Null arguments short circuit before unused expressions or later arity checks (3.5483ms)
+✔ Typed calls enforce required, optional and variadic parameters without coercing argument types (1.8544ms)
+✔ Ordinary registered calls resolve case insensitively and unregistered functions stay unavailable (1.7761ms)
+✔ Lowercase lazy forms and ordinary registry spellings retain their different native evaluation rules (1.8423ms)
+✔ Map iteration binds key/value and retains outer list, index and accumulator scopes (2.3202ms)
+✔ Non-lazy map registry spellings retain the original value or value-list result (1.1423ms)
+✔ Nested iteration restores every lexical binding after failure (1.3161ms)
+✔ Derived metadata maps with internal-looking keys remain ordinary source data (1.2867ms)
+✔ Collection concatenation and recursive flattening preserve input objects and duplicate arrays (1.2592ms)
+✔ Flattening, concatenation and object iteration retain size, cycle, depth and query-work limits (19.0354ms)
+✔ String title, reversal, repetition and limited splitting use the native rules (1.0493ms)
+✔ Native numeric rounding and fixed precision remain separate from decimal parsing (0.4533ms)
+✔ List sorting keeps native case-equivalent stability and numeric text ordering (0.8635ms)
+✔ Date casts preserve typed dates, invalid dates return Null and relative dates retain Date behavior (5.1247ms)
+✔ Markdown short names, full names, other extensions and root folders follow original file access (0.5276ms)
+✔ The fullname column keeps a live file link independently of the shorter name label (22.9369ms)
+✔ The same native arithmetic and call rules apply to custom summaries without leaking scope (0.6904ms)
+✔ Inferred defaults retain native collection results and saved-context dependencies (15.9568ms)
+✖ A root-folder filter and native short/full filenames supply prospective reviewed defaults (10.4526ms)
+✔ Static Unicode/bracket formula references remain visible and reviewed renames keep their source guard (26.2335ms)
+✔ A 1,500-row saved query uses the new forms consistently through filtering, sorting and pagination (121.9207ms)
+✔ Random remains a typed zero-argument call and cannot bypass ordinary argument validation (0.5636ms)
+✔ New syntax cannot reach constructors, prototypes, globals or arbitrary JavaScript call targets (1.0056ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 27
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2353.3417
+
+✖ failing tests:
+
+test at D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\continuation-bases-2026-12-30d\tests\bases-expression-grammar.test.mjs:106:1
+✖ A root-folder filter and native short/full filenames supply prospective reviewed defaults (10.4526ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '/' !== ''
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-expression-grammar.test.mjs:107:439)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '/',
+    expected: '',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

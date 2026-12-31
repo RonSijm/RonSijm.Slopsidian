@@ -7,7 +7,7 @@ export const MAX_FOLD_SOURCE = 1_048_576;
 export const MAX_FOLD_RECORDS = 128;
 export const MAX_FOLD_STORAGE_BYTES = 2_097_152;
 export interface FoldRange { from: number; to: number }
-export type FoldStateChannel = "editor" | "reading-headings" | "reading-lists" | "reading-callouts";
+export type FoldStateChannel = "editor" | "reading-headings" | "reading-lists" | "reading-callouts" | "editor-callouts";
 export type FoldStatePayload = readonly number[] | readonly FoldRange[];
 export interface FoldStatePort {
   load(path: string, source: string): unknown | null;
@@ -21,7 +21,7 @@ export interface FoldStateBackend {
   onError?(error: unknown): void;
 }
 interface RecordEntry { channel: FoldStateChannel; path: string; source: string; length: number; value: FoldStatePayload }
-const channels = new Set<FoldStateChannel>(["editor", "reading-headings", "reading-lists", "reading-callouts"]);
+const channels = new Set<FoldStateChannel>(["editor", "reading-headings", "reading-lists", "reading-callouts", "editor-callouts"]);
 const pathValid = (path: unknown): path is string => typeof path === "string" && path.length > 0 && path.length <= 2_048
   && !/[\\\u0000-\u001f:]/.test(path) && !path.startsWith("/") && path.split("/").every(part => Boolean(part) && part !== "." && part !== "..");
 const byteLength = (value: unknown): number => new TextEncoder().encode(JSON.stringify(value)).byteLength;

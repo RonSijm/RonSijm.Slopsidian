@@ -1,0 +1,1 @@
+function(e){var t=e.clipboardData.getData("obsidian/bookmarks");if(t){var n=this.tree.focusedItem,i=[];try{i=JSON.parse(t)}catch(e){console.log(e)}if(i&&Array.isArray(i)){var r=void 0;n&&(n instanceof r3?r=n.item:n.parent instanceof r3&&(r=n.parent.item));for(var o=Date.now(),a=0,s=i;a<s.length;a++){var l=s[a];this.plugin.addItem(v(v({},l),{ctime:o}),r)}}}}

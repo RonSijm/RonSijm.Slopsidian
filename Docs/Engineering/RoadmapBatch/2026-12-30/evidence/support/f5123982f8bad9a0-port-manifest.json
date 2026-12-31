@@ -1,0 +1,1797 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-not-executed",
+  "sourceFingerprint": "90b33c2c45d592267e24b65bc9339612e1dbff4fe133d4c90117fd2d1654784f",
+  "sourceInputs": 1360,
+  "sourceArchiveSha256": "c1db35e1c0730a2fc019caa932b39f9caf7c12daa057cb876765705b3ba33eeb",
+  "originalManifest": "Docs/Engineering/FilesBatches/2026-12-30/manifest.json",
+  "originalManifestSha256": "b1d2e3f776f9b2762bb4e8453481bab43e2d3be5319b3355e94bb9da44149ab7",
+  "cases": {
+    "native-parity": {
+      "driver": "parity-native-c3-retained.mjs",
+      "arguments": [
+        "--mixed-copyto"
+      ],
+      "accepted": "native-parity",
+      "detail": "filesParity",
+      "minimumGroups": 4
+    },
+    "opfs-parity": {
+      "driver": "parity-opfs-c3.mjs",
+      "arguments": [
+        "--mixed-copyto"
+      ],
+      "accepted": "opfs-parity",
+      "detail": "filesParity",
+      "minimumGroups": 4
+    },
+    "readonly-parity": {
+      "driver": "parity-readonly-c3-close.mjs",
+      "arguments": [
+        "--mixed-copyto"
+      ],
+      "accepted": "readonly-parity",
+      "detail": "filesParity",
+      "minimumGroups": 3
+    },
+    "native-copy": {
+      "driver": "copyto-native-c2-current.mjs",
+      "arguments": [
+        "--mixed-copyto"
+      ],
+      "accepted": "native-copy",
+      "detail": "mixedCopyTo",
+      "minimumGroups": 8
+    },
+    "opfs-copy": {
+      "driver": "copyto-opfs-c3.mjs",
+      "arguments": [
+        "--mixed-copyto"
+      ],
+      "accepted": "opfs-copy",
+      "detail": "mixedCopyTo",
+      "minimumGroups": 8
+    },
+    "readonly-copy": {
+      "driver": "copyto-readonly-c2-current.mjs",
+      "arguments": [
+        "--mixed-copyto"
+      ],
+      "accepted": "readonly-copy",
+      "detail": "mixedCopyTo",
+      "minimumGroups": 2
+    },
+    "native-move": {
+      "driver": "move-native-c3-retained.mjs",
+      "arguments": [
+        "--file-move"
+      ],
+      "accepted": "native-move",
+      "detail": "fileMove",
+      "minimumGroups": 9
+    },
+    "opfs-move": {
+      "driver": "copyto-opfs-c3.mjs",
+      "arguments": [
+        "--file-move"
+      ],
+      "accepted": "opfs-move",
+      "detail": "fileMove",
+      "minimumGroups": 9
+    },
+    "readonly-move": {
+      "driver": "move-readonly-c3-close.mjs",
+      "arguments": [
+        "--file-move"
+      ],
+      "accepted": "readonly-move",
+      "detail": "fileMove",
+      "minimumGroups": 2
+    }
+  },
+  "files": [
+    {
+      "path": "parity-native-c3-retained.mjs",
+      "originalPath": "Docs/Engineering/FilesBatches/2026-12-30/evidence/collectors/parity-native-c3-retained.mjs",
+      "originalBytes": 245392,
+      "originalSha256": "ebf16322dcfcc7fbea770c6a6965bf096c83e15982656a5a2781ee037a8ef795",
+      "bytes": 246139,
+      "sha256": "06a2bb9171e509c8375e608d81bb2235b633596d39a6e0d8501cd481edaf2e02",
+      "transformations": [
+        {
+          "before": "../../tools/",
+          "after": "../../../tools/",
+          "utf8OffsetsInPriorRevision": [
+            161,
+            280,
+            402,
+            513,
+            620,
+            730,
+            830,
+            927,
+            1020,
+            1116,
+            1671,
+            1751,
+            1840,
+            1932,
+            2030,
+            24623,
+            27469,
+            27829,
+            28233,
+            28727,
+            28942,
+            29288,
+            29718,
+            30153,
+            30586,
+            31365,
+            78654,
+            78938,
+            79218,
+            94179,
+            94742,
+            95294,
+            95882,
+            96522,
+            97567,
+            98359,
+            98460,
+            99560,
+            99716,
+            99895,
+            100497,
+            100862,
+            106702,
+            123909,
+            124568,
+            125248,
+            125857,
+            126351,
+            126774,
+            127426,
+            128071,
+            128711,
+            129294,
+            129889,
+            130541,
+            131147,
+            131693,
+            131953,
+            132288,
+            132478,
+            132863,
+            133423,
+            133982,
+            134543,
+            135003,
+            135570,
+            136837,
+            160707,
+            161358,
+            162351,
+            162997,
+            163553,
+            164183,
+            164811,
+            165405,
+            166861,
+            167548,
+            168165,
+            168506,
+            169199,
+            170033,
+            171159,
+            171811,
+            172319,
+            172990,
+            173653,
+            174887,
+            175792,
+            175891,
+            177289,
+            177885,
+            178506,
+            179196,
+            180918,
+            181007,
+            181597,
+            181831,
+            182509,
+            182728,
+            183395,
+            183608,
+            184245,
+            184450,
+            185088,
+            185291,
+            185926,
+            186132,
+            186767,
+            187058,
+            187907,
+            188530,
+            188746,
+            189375,
+            189593,
+            190228,
+            190450,
+            191081,
+            191295,
+            191922,
+            192140,
+            192763,
+            192973,
+            193606,
+            193835,
+            194489,
+            194737,
+            195622,
+            195877,
+            196538,
+            197355,
+            197614,
+            198263,
+            198792,
+            199043,
+            199806,
+            200136,
+            200713,
+            201292,
+            201868,
+            202443,
+            203010,
+            203599,
+            204314,
+            205040,
+            205747,
+            206429,
+            207124,
+            207799,
+            208457,
+            209105,
+            209730,
+            210369,
+            211039,
+            211697,
+            212324,
+            212937,
+            213568,
+            214180,
+            214839,
+            215509,
+            216164,
+            216824,
+            217472,
+            218122,
+            218777,
+            219410,
+            220046,
+            220692,
+            221354,
+            222000,
+            222634,
+            223262,
+            223899,
+            224546,
+            225141,
+            225734,
+            226377,
+            227041,
+            227378,
+            227743,
+            227851,
+            227960,
+            228071,
+            228162,
+            228873,
+            229190,
+            229861,
+            230462,
+            230781,
+            231101,
+            231645,
+            232196,
+            233030,
+            233367,
+            233889,
+            234435,
+            234748,
+            235063,
+            235367
+          ],
+          "beforeSha256": "ebf16322dcfcc7fbea770c6a6965bf096c83e15982656a5a2781ee037a8ef795",
+          "afterSha256": "0a8381300de9932d4a8ac2ca0f0a007edf5a6dd34a384498ac31f039ed46dc3a"
+        },
+        {
+          "before": "new URL(\"../../\", import.meta.url)",
+          "after": "new URL(\"../../../\", import.meta.url)",
+          "utf8OffsetsInPriorRevision": [
+            4364
+          ],
+          "beforeSha256": "0a8381300de9932d4a8ac2ca0f0a007edf5a6dd34a384498ac31f039ed46dc3a",
+          "afterSha256": "46e8e348265355647a9d8129fe347d8edcdcd28cb0e75465968bde2c7475881c"
+        },
+        {
+          "before": "const evidence = join(root, \".runtime/files-batches-2026-12-30/candidate-3/native-parity-2\");",
+          "after": "const evidence = filesMainConfiguration.output;",
+          "utf8OffsetsInPriorRevision": [
+            24701
+          ],
+          "beforeSha256": "46e8e348265355647a9d8129fe347d8edcdcd28cb0e75465968bde2c7475881c",
+          "afterSha256": "9006e9dfaa4211c38956b94ca2a9e95e48f3911c81f1386f5303bb439d5f7dd4"
+        },
+        {
+          "before": "const executable = join(root, \".runtime/package/run-hDQZ1v/stage/Slopsidian/Slopsidian.exe\");",
+          "after": "const executable = join(filesMainConfiguration.packageWork, \"stage/Slopsidian/Slopsidian.exe\");",
+          "utf8OffsetsInPriorRevision": [
+            40840
+          ],
+          "beforeSha256": "9006e9dfaa4211c38956b94ca2a9e95e48f3911c81f1386f5303bb439d5f7dd4",
+          "afterSha256": "b8f8aece654d7782212880df2cf15611e6064d226684b5fc357e3ff341c6f3e5"
+        },
+        {
+          "before": "await mkdtemp(join(root, \".runtime\", \"smoke-vault-\"))",
+          "after": "await mkdtemp(join(evidence, \"fixture-\"))",
+          "utf8OffsetsInPriorRevision": [
+            24928
+          ],
+          "beforeSha256": "b8f8aece654d7782212880df2cf15611e6064d226684b5fc357e3ff341c6f3e5",
+          "afterSha256": "c9d13bd68a9197301a6d2b927bd3861d413f3ab6f10fd4c75e8021af6767e7a0"
+        },
+        {
+          "before": "report.sourceFingerprint = await evaluate('document.querySelector(\"#core-settings-stash\").dataset.coreVerificationSource');",
+          "after": "report.sourceFingerprint = await evaluate('document.querySelector(\"#core-settings-stash\").dataset.coreVerificationSource');\n  assert.equal(report.sourceFingerprint, filesMainConfiguration.sourceFingerprint, \"Native artifact must be the frozen MAIN candidate\");",
+          "utf8OffsetsInPriorRevision": [
+            123173
+          ],
+          "beforeSha256": "c9d13bd68a9197301a6d2b927bd3861d413f3ab6f10fd4c75e8021af6767e7a0",
+          "afterSha256": "334264b3f6f2864a8d38ec01fd711a24cc0f81e7d2ede5039873a36a16a9edce"
+        },
+        {
+          "before": "",
+          "after": "import { filesMainConfiguration } from \"./files-main-config.mjs\";\n",
+          "utf8OffsetsInPriorRevision": [
+            0
+          ],
+          "beforeSha256": "334264b3f6f2864a8d38ec01fd711a24cc0f81e7d2ede5039873a36a16a9edce",
+          "afterSha256": "06a2bb9171e509c8375e608d81bb2235b633596d39a6e0d8501cd481edaf2e02",
+          "insertPrefix": true
+        }
+      ]
+    },
+    {
+      "path": "parity-opfs-c3.mjs",
+      "originalPath": "Docs/Engineering/FilesBatches/2026-12-30/evidence/collectors/parity-opfs-c3.mjs",
+      "originalBytes": 90067,
+      "originalSha256": "2bc135d5da695fe653049867097e8762612ed8c65a23452097fccf0dea304521",
+      "bytes": 90075,
+      "sha256": "e87d12844498469c44fcb4e3c365ccc94458a77c49d884d4ea6c69243b56ce8e",
+      "transformations": [
+        {
+          "before": "../../tools/",
+          "after": "../../../tools/",
+          "utf8OffsetsInPriorRevision": [
+            722,
+            790,
+            870,
+            943,
+            1017,
+            1096,
+            1176,
+            1254,
+            1334,
+            1415,
+            1492,
+            1577,
+            1659,
+            1764,
+            1856,
+            1972,
+            2047,
+            2126,
+            2241,
+            2333,
+            2443,
+            2551,
+            2648,
+            2721,
+            2796,
+            2872,
+            3017,
+            3093,
+            3172,
+            3290,
+            3468,
+            3560,
+            71883
+          ],
+          "beforeSha256": "2bc135d5da695fe653049867097e8762612ed8c65a23452097fccf0dea304521",
+          "afterSha256": "45b7f3cab3e4acba8f9f401280402fdc3290cb186ebaf68bdf90d018cf61990f"
+        },
+        {
+          "before": "new URL(\"../../\", import.meta.url)",
+          "after": "new URL(\"../../../\", import.meta.url)",
+          "utf8OffsetsInPriorRevision": [
+            3723
+          ],
+          "beforeSha256": "45b7f3cab3e4acba8f9f401280402fdc3290cb186ebaf68bdf90d018cf61990f",
+          "afterSha256": "0730dcf2d031b9062501a9fb4fea61860be150ead800c3fa0e95d95e938a3a1a"
+        },
+        {
+          "before": "const output = resolve(root, outputArguments[0]?.slice(\"--output=\".length) || \".runtime/evidence\");",
+          "after": "const output = filesMainConfiguration.output;",
+          "utf8OffsetsInPriorRevision": [
+            9789
+          ],
+          "beforeSha256": "0730dcf2d031b9062501a9fb4fea61860be150ead800c3fa0e95d95e938a3a1a",
+          "afterSha256": "32e1b7d3314c8b4617b21eb9d7c9b3338c1b527ad7ef4ab557bfbe04f17402f7"
+        },
+        {
+          "before": "join(root, \".runtime/files-batches-2026-12-30/candidate-3/published-web\")",
+          "after": "filesMainConfiguration.webOutput",
+          "utf8OffsetsInPriorRevision": [
+            9853
+          ],
+          "beforeSha256": "32e1b7d3314c8b4617b21eb9d7c9b3338c1b527ad7ef4ab557bfbe04f17402f7",
+          "afterSha256": "b0893784e5cc73bdb8ea8b039ed18d339197a15e3179f163c459d4e7d19e64a3"
+        },
+        {
+          "before": "await mkdtemp(join(root, \".runtime/document-actions-web-fixture-\"))",
+          "after": "await mkdtemp(join(output, \"fixture-\"))",
+          "utf8OffsetsInPriorRevision": [
+            11194
+          ],
+          "beforeSha256": "b0893784e5cc73bdb8ea8b039ed18d339197a15e3179f163c459d4e7d19e64a3",
+          "afterSha256": "bb48a60454366145ac0f5223564a5b95df83e704a004b79036998a166149202c"
+        },
+        {
+          "before": "",
+          "after": "import { filesMainConfiguration } from \"./files-main-config.mjs\";\n",
+          "utf8OffsetsInPriorRevision": [
+            0
+          ],
+          "beforeSha256": "bb48a60454366145ac0f5223564a5b95df83e704a004b79036998a166149202c",
+          "afterSha256": "0215b66c3af47b8133b96cda9f87d9e5986962fa3f33672e96376727b16123f5",
+          "insertPrefix": true
+        },
+        {
+          "before": "[fixture, join(root, \".runtime\"), \"document-actions-web-fixture-\"]",
+          "after": "[fixture, output, \"fixture-\"]",
+          "utf8OffsetsInPriorRevision": [
+            88675
+          ],
+          "beforeSha256": "0215b66c3af47b8133b96cda9f87d9e5986962fa3f33672e96376727b16123f5",
+          "afterSha256": "e87d12844498469c44fcb4e3c365ccc94458a77c49d884d4ea6c69243b56ce8e"
+        }
+      ]
+    },
+    {
+      "path": "parity-readonly-c3-close.mjs",
+      "originalPath": "Docs/Engineering/FilesBatches/2026-12-30/evidence/collectors/parity-readonly-c3-close.mjs",
+      "originalBytes": 48313,
+      "originalSha256": "8a3fe562ca098a7170ad1805a4ce5639536b03b02d96518162ea9dd9472c8340",
+      "bytes": 48331,
+      "sha256": "8439af4b151b2c5dabd622b324322085322ada012af5e496fe7e741a77baa7d2",
+      "transformations": [
+        {
+          "before": "../../tools/",
+          "after": "../../../tools/",
+          "utf8OffsetsInPriorRevision": [
+            736,
+            804,
+            910,
+            987,
+            1060,
+            1145,
+            1219,
+            1304,
+            1404,
+            1559,
+            1713,
+            1811,
+            1899,
+            1991,
+            2107,
+            2182,
+            2261,
+            2376,
+            2468,
+            2578,
+            2686,
+            2783,
+            2856,
+            2931,
+            3007,
+            3152,
+            3228,
+            3307,
+            3404,
+            3582,
+            3674
+          ],
+          "beforeSha256": "8a3fe562ca098a7170ad1805a4ce5639536b03b02d96518162ea9dd9472c8340",
+          "afterSha256": "77ed966aae57063dc85c48ae2f68a6bb20b3609d9df39b022e0828dab40a61d4"
+        },
+        {
+          "before": "new URL(\"../../\", import.meta.url)",
+          "after": "new URL(\"../../../\", import.meta.url)",
+          "utf8OffsetsInPriorRevision": [
+            3834
+          ],
+          "beforeSha256": "77ed966aae57063dc85c48ae2f68a6bb20b3609d9df39b022e0828dab40a61d4",
+          "afterSha256": "1ac7800c42efdda32351cb957c91937fc83a1aa68d6a9e18bb9d2aec882ff948"
+        },
+        {
+          "before": "const output = resolve(root, outputArguments[0]?.slice(\"--output=\".length) || \".runtime/evidence\");",
+          "after": "const output = filesMainConfiguration.output;",
+          "utf8OffsetsInPriorRevision": [
+            9456
+          ],
+          "beforeSha256": "1ac7800c42efdda32351cb957c91937fc83a1aa68d6a9e18bb9d2aec882ff948",
+          "afterSha256": "1fac5995913fa5149cd4134dae2cb2908e0377e722c6c4fbbf92e5a58cd66ec1"
+        },
+        {
+          "before": "join(root, \".runtime/files-batches-2026-12-30/candidate-3/published-web\")",
+          "after": "filesMainConfiguration.webOutput",
+          "utf8OffsetsInPriorRevision": [
+            9520
+          ],
+          "beforeSha256": "1fac5995913fa5149cd4134dae2cb2908e0377e722c6c4fbbf92e5a58cd66ec1",
+          "afterSha256": "acf7b920222b1a38029af05aa57bc8c81b2988ab9406a52caffc8ce55e82fd41"
+        },
+        {
+          "before": "await mkdtemp(join(root, \".runtime/settings-web-fixture-\"))",
+          "after": "await mkdtemp(join(output, \"fixture-\"))",
+          "utf8OffsetsInPriorRevision": [
+            10781
+          ],
+          "beforeSha256": "acf7b920222b1a38029af05aa57bc8c81b2988ab9406a52caffc8ce55e82fd41",
+          "afterSha256": "370a7acd715a9ea8de31f14a51463c87aa2ded956586f23ce947bafffc962143"
+        },
+        {
+          "before": "",
+          "after": "import { filesMainConfiguration } from \"./files-main-config.mjs\";\n",
+          "utf8OffsetsInPriorRevision": [
+            0
+          ],
+          "beforeSha256": "370a7acd715a9ea8de31f14a51463c87aa2ded956586f23ce947bafffc962143",
+          "afterSha256": "e32807a73f03c36501d5e4da1bec0c7365ce5ff58f7a3cb173a295eb362cac90",
+          "insertPrefix": true
+        },
+        {
+          "before": "[fixture, join(root, \".runtime\"), \"settings-web-fixture-\"]",
+          "after": "[fixture, output, \"fixture-\"]",
+          "utf8OffsetsInPriorRevision": [
+            46947
+          ],
+          "beforeSha256": "e32807a73f03c36501d5e4da1bec0c7365ce5ff58f7a3cb173a295eb362cac90",
+          "afterSha256": "8439af4b151b2c5dabd622b324322085322ada012af5e496fe7e741a77baa7d2"
+        }
+      ]
+    },
+    {
+      "path": "copyto-native-c2-current.mjs",
+      "originalPath": "Docs/Engineering/FilesBatches/2026-12-30/evidence/collectors/copyto-native-c2-current.mjs",
+      "originalBytes": 245404,
+      "originalSha256": "9d03e8ff1b36bb6d76a13c1e0993a6171e2313943b9f052e6d25c661f3f6b782",
+      "bytes": 246143,
+      "sha256": "f878e4b606b5d7631237750df6132db52b9e0369913402a8b71ccf368326f7f0",
+      "transformations": [
+        {
+          "before": "../../tools/",
+          "after": "../../../tools/",
+          "utf8OffsetsInPriorRevision": [
+            161,
+            280,
+            402,
+            513,
+            620,
+            730,
+            830,
+            927,
+            1020,
+            1116,
+            1671,
+            1751,
+            1840,
+            1932,
+            2030,
+            24623,
+            27477,
+            27837,
+            28241,
+            28735,
+            28950,
+            29296,
+            29726,
+            30161,
+            30594,
+            31373,
+            78662,
+            78946,
+            79226,
+            94187,
+            94750,
+            95302,
+            95890,
+            96530,
+            97575,
+            98367,
+            98468,
+            99568,
+            99724,
+            99903,
+            100505,
+            100870,
+            106710,
+            123917,
+            124576,
+            125256,
+            125865,
+            126359,
+            126782,
+            127434,
+            128079,
+            128719,
+            129302,
+            129897,
+            130549,
+            131155,
+            131701,
+            131961,
+            132296,
+            132486,
+            132871,
+            133431,
+            133990,
+            134551,
+            135011,
+            135578,
+            136845,
+            160715,
+            161366,
+            162359,
+            163005,
+            163561,
+            164191,
+            164819,
+            165413,
+            166869,
+            167556,
+            168173,
+            168514,
+            169207,
+            170041,
+            171167,
+            171819,
+            172327,
+            172998,
+            173661,
+            174895,
+            175800,
+            175899,
+            177297,
+            177893,
+            178514,
+            179204,
+            180926,
+            181015,
+            181605,
+            181839,
+            182517,
+            182736,
+            183403,
+            183616,
+            184253,
+            184458,
+            185096,
+            185299,
+            185934,
+            186140,
+            186775,
+            187066,
+            187915,
+            188542,
+            188758,
+            189387,
+            189605,
+            190240,
+            190462,
+            191093,
+            191307,
+            191934,
+            192152,
+            192775,
+            192985,
+            193618,
+            193847,
+            194501,
+            194749,
+            195634,
+            195889,
+            196550,
+            197367,
+            197626,
+            198275,
+            198804,
+            199055,
+            199818,
+            200148,
+            200725,
+            201304,
+            201880,
+            202455,
+            203022,
+            203611,
+            204326,
+            205052,
+            205759,
+            206441,
+            207136,
+            207811,
+            208469,
+            209117,
+            209742,
+            210381,
+            211051,
+            211709,
+            212336,
+            212949,
+            213580,
+            214192,
+            214851,
+            215521,
+            216176,
+            216836,
+            217484,
+            218134,
+            218789,
+            219422,
+            220058,
+            220704,
+            221366,
+            222012,
+            222646,
+            223274,
+            223911,
+            224558,
+            225153,
+            225746,
+            226389,
+            227053,
+            227390,
+            227755,
+            227863,
+            227972,
+            228083,
+            228174,
+            228885,
+            229202,
+            229873,
+            230474,
+            230793,
+            231113,
+            231657,
+            232208,
+            233042,
+            233379,
+            233901,
+            234447,
+            234760,
+            235075,
+            235379
+          ],
+          "beforeSha256": "9d03e8ff1b36bb6d76a13c1e0993a6171e2313943b9f052e6d25c661f3f6b782",
+          "afterSha256": "a130331596e845b3ac3825ecd6868480ef26b12c1b0ebc350d68c33361decc88"
+        },
+        {
+          "before": "new URL(\"../../\", import.meta.url)",
+          "after": "new URL(\"../../../\", import.meta.url)",
+          "utf8OffsetsInPriorRevision": [
+            4364
+          ],
+          "beforeSha256": "a130331596e845b3ac3825ecd6868480ef26b12c1b0ebc350d68c33361decc88",
+          "afterSha256": "a1e191cd438649b883d2cd7e8cb8d08336d157773e67e3632e47c0342943d36f"
+        },
+        {
+          "before": "const evidence = join(root, \".runtime/files-batches-2026-12-30/candidate-2/native-copyto-current-1\");",
+          "after": "const evidence = filesMainConfiguration.output;",
+          "utf8OffsetsInPriorRevision": [
+            24701
+          ],
+          "beforeSha256": "a1e191cd438649b883d2cd7e8cb8d08336d157773e67e3632e47c0342943d36f",
+          "afterSha256": "2545357c83abc43c6b0a7c975b3aa1a584451357aa7f229f289abec5238153c2"
+        },
+        {
+          "before": "const executable = join(root, \".runtime/package/run-ue3mrB/stage/Slopsidian/Slopsidian.exe\");",
+          "after": "const executable = join(filesMainConfiguration.packageWork, \"stage/Slopsidian/Slopsidian.exe\");",
+          "utf8OffsetsInPriorRevision": [
+            40840
+          ],
+          "beforeSha256": "2545357c83abc43c6b0a7c975b3aa1a584451357aa7f229f289abec5238153c2",
+          "afterSha256": "dfb01f3579f71056ae449a5a2657ce169c4979a7e94dff55ba4ae5c687526328"
+        },
+        {
+          "before": "await mkdtemp(join(root, \".runtime\", \"smoke-vault-\"))",
+          "after": "await mkdtemp(join(evidence, \"fixture-\"))",
+          "utf8OffsetsInPriorRevision": [
+            24928
+          ],
+          "beforeSha256": "dfb01f3579f71056ae449a5a2657ce169c4979a7e94dff55ba4ae5c687526328",
+          "afterSha256": "88cf5a1107f0516ac17b980fc274469e07561bf984e784a9ee544a3ba3c3bae2"
+        },
+        {
+          "before": "report.sourceFingerprint = await evaluate('document.querySelector(\"#core-settings-stash\").dataset.coreVerificationSource');",
+          "after": "report.sourceFingerprint = await evaluate('document.querySelector(\"#core-settings-stash\").dataset.coreVerificationSource');\n  assert.equal(report.sourceFingerprint, filesMainConfiguration.sourceFingerprint, \"Native artifact must be the frozen MAIN candidate\");",
+          "utf8OffsetsInPriorRevision": [
+            123173
+          ],
+          "beforeSha256": "88cf5a1107f0516ac17b980fc274469e07561bf984e784a9ee544a3ba3c3bae2",
+          "afterSha256": "ed5dcd975fbadc0c1a76a7ebe66a9f28795eb7a13b9820d1216cc1d55cf5ad11"
+        },
+        {
+          "before": "",
+          "after": "import { filesMainConfiguration } from \"./files-main-config.mjs\";\n",
+          "utf8OffsetsInPriorRevision": [
+            0
+          ],
+          "beforeSha256": "ed5dcd975fbadc0c1a76a7ebe66a9f28795eb7a13b9820d1216cc1d55cf5ad11",
+          "afterSha256": "f878e4b606b5d7631237750df6132db52b9e0369913402a8b71ccf368326f7f0",
+          "insertPrefix": true
+        }
+      ]
+    },
+    {
+      "path": "copyto-opfs-c3.mjs",
+      "originalPath": "Docs/Engineering/FilesBatches/2026-12-30/evidence/collectors/copyto-opfs-c3.mjs",
+      "originalBytes": 90067,
+      "originalSha256": "8cfc8e458102e069634a4121ce3edf418584fa167a9b06250eb1079f53d02c4e",
+      "bytes": 90075,
+      "sha256": "c5ac7143f1017ecd18fd8019305b6b2a96e425cfd505e06f601863f675bbe983",
+      "transformations": [
+        {
+          "before": "../../tools/",
+          "after": "../../../tools/",
+          "utf8OffsetsInPriorRevision": [
+            722,
+            790,
+            870,
+            943,
+            1017,
+            1096,
+            1176,
+            1254,
+            1334,
+            1415,
+            1492,
+            1577,
+            1659,
+            1764,
+            1856,
+            1972,
+            2047,
+            2126,
+            2241,
+            2333,
+            2443,
+            2551,
+            2648,
+            2721,
+            2796,
+            2872,
+            3017,
+            3093,
+            3172,
+            3290,
+            3468,
+            3560,
+            71883
+          ],
+          "beforeSha256": "8cfc8e458102e069634a4121ce3edf418584fa167a9b06250eb1079f53d02c4e",
+          "afterSha256": "7804356a8abae5c73fed96cbc10a195b85be5089043ebc8a057d42277a9e6128"
+        },
+        {
+          "before": "new URL(\"../../\", import.meta.url)",
+          "after": "new URL(\"../../../\", import.meta.url)",
+          "utf8OffsetsInPriorRevision": [
+            3723
+          ],
+          "beforeSha256": "7804356a8abae5c73fed96cbc10a195b85be5089043ebc8a057d42277a9e6128",
+          "afterSha256": "ca4637235551105a2cc2152ab6aca7333d0141a6fae43c3ad24315742abbbcf2"
+        },
+        {
+          "before": "const output = resolve(root, outputArguments[0]?.slice(\"--output=\".length) || \".runtime/evidence\");",
+          "after": "const output = filesMainConfiguration.output;",
+          "utf8OffsetsInPriorRevision": [
+            9789
+          ],
+          "beforeSha256": "ca4637235551105a2cc2152ab6aca7333d0141a6fae43c3ad24315742abbbcf2",
+          "afterSha256": "5d4fb61ce3db11a5493ea6117b0c739b3fa87ed38d156512158a67737650e8fb"
+        },
+        {
+          "before": "join(root, \".runtime/files-batches-2026-12-30/candidate-3/published-web\")",
+          "after": "filesMainConfiguration.webOutput",
+          "utf8OffsetsInPriorRevision": [
+            9853
+          ],
+          "beforeSha256": "5d4fb61ce3db11a5493ea6117b0c739b3fa87ed38d156512158a67737650e8fb",
+          "afterSha256": "1839758f4b5401c0728ff5705bf54b1777f905c1f6c73416b7fdcaada131bca4"
+        },
+        {
+          "before": "await mkdtemp(join(root, \".runtime/document-actions-web-fixture-\"))",
+          "after": "await mkdtemp(join(output, \"fixture-\"))",
+          "utf8OffsetsInPriorRevision": [
+            11194
+          ],
+          "beforeSha256": "1839758f4b5401c0728ff5705bf54b1777f905c1f6c73416b7fdcaada131bca4",
+          "afterSha256": "ac7778497cef68c849306663d6c42f6511bc162f7a0c4ac6cab861d19915fe46"
+        },
+        {
+          "before": "",
+          "after": "import { filesMainConfiguration } from \"./files-main-config.mjs\";\n",
+          "utf8OffsetsInPriorRevision": [
+            0
+          ],
+          "beforeSha256": "ac7778497cef68c849306663d6c42f6511bc162f7a0c4ac6cab861d19915fe46",
+          "afterSha256": "39540a4459034d759b3dcb2c1ae286e853401594e5894f001b31bf16932f8de7",
+          "insertPrefix": true
+        },
+        {
+          "before": "[fixture, join(root, \".runtime\"), \"document-actions-web-fixture-\"]",
+          "after": "[fixture, output, \"fixture-\"]",
+          "utf8OffsetsInPriorRevision": [
+            88675
+          ],
+          "beforeSha256": "39540a4459034d759b3dcb2c1ae286e853401594e5894f001b31bf16932f8de7",
+          "afterSha256": "c5ac7143f1017ecd18fd8019305b6b2a96e425cfd505e06f601863f675bbe983"
+        }
+      ]
+    },
+    {
+      "path": "copyto-readonly-c2-current.mjs",
+      "originalPath": "Docs/Engineering/FilesBatches/2026-12-30/evidence/collectors/copyto-readonly-c2-current.mjs",
+      "originalBytes": 48079,
+      "originalSha256": "7871a4d75e526304c97e3b25d1964b437474e8317ce543eedcf51543bf85f5c2",
+      "bytes": 48331,
+      "sha256": "fdb90d4ae0ec0bc97d59dd221a51129d9546b7b36b43c9ef4b4dc41dea16dede",
+      "transformations": [
+        {
+          "before": "../../tools/",
+          "after": "../../../tools/",
+          "utf8OffsetsInPriorRevision": [
+            736,
+            804,
+            910,
+            987,
+            1060,
+            1145,
+            1219,
+            1304,
+            1404,
+            1559,
+            1713,
+            1811,
+            1899,
+            1991,
+            2107,
+            2182,
+            2261,
+            2376,
+            2468,
+            2578,
+            2686,
+            2783,
+            2856,
+            2931,
+            3007,
+            3152,
+            3228,
+            3307,
+            3404,
+            3582,
+            3674
+          ],
+          "beforeSha256": "7871a4d75e526304c97e3b25d1964b437474e8317ce543eedcf51543bf85f5c2",
+          "afterSha256": "6b25c2583011450aff92926665b19da36674a735b7a803f95fb4b163c1b47232"
+        },
+        {
+          "before": "new URL(\"../../\", import.meta.url)",
+          "after": "new URL(\"../../../\", import.meta.url)",
+          "utf8OffsetsInPriorRevision": [
+            3834
+          ],
+          "beforeSha256": "6b25c2583011450aff92926665b19da36674a735b7a803f95fb4b163c1b47232",
+          "afterSha256": "7dfa5148cfe1367a11efb52c5819035d98db43a12ce6453f8d0c5bba4e3546f4"
+        },
+        {
+          "before": "const output = resolve(root, outputArguments[0]?.slice(\"--output=\".length) || \".runtime/evidence\");",
+          "after": "const output = filesMainConfiguration.output;",
+          "utf8OffsetsInPriorRevision": [
+            9456
+          ],
+          "beforeSha256": "7dfa5148cfe1367a11efb52c5819035d98db43a12ce6453f8d0c5bba4e3546f4",
+          "afterSha256": "6bdb48df85c37919317dc86a61c935ddb41ca073eeb6bb7a328976485a0cc930"
+        },
+        {
+          "before": "join(root, \".runtime/files-batches-2026-12-30/candidate-2/published-web\")",
+          "after": "filesMainConfiguration.webOutput",
+          "utf8OffsetsInPriorRevision": [
+            9520
+          ],
+          "beforeSha256": "6bdb48df85c37919317dc86a61c935ddb41ca073eeb6bb7a328976485a0cc930",
+          "afterSha256": "b81b1108b51f02deeccf13b0f728819636465b65cc077229d3bcb746c15f9379"
+        },
+        {
+          "before": "await mkdtemp(join(root, \".runtime/settings-web-fixture-\"))",
+          "after": "await mkdtemp(join(output, \"fixture-\"))",
+          "utf8OffsetsInPriorRevision": [
+            10781
+          ],
+          "beforeSha256": "b81b1108b51f02deeccf13b0f728819636465b65cc077229d3bcb746c15f9379",
+          "afterSha256": "8127a6b5dcab5e0e9ed1e8a1e36b412948d524d4fd14d8d9954613e06308827e"
+        },
+        {
+          "before": "try { await main.evaluate(\"app.settingsController.close()\"); await errorAudit.flush(main.evaluate); return await main.evaluate(fixtureDrainScript()); }",
+          "after": "try { await main.evaluate(\"app.settingsController.close()\"); await errorAudit.flush(main.evaluate); const drain = await main.evaluate(fixtureDrainScript()); if (!drain.drained) return drain; await main.evaluate(\"slopsidian.prepareClose()\"); assert.equal(await main.evaluate(\"app.changingVault\"), true); await errorAudit.flush(main.evaluate); drain.preparedClose = true; return drain; }",
+          "utf8OffsetsInPriorRevision": [
+            41673
+          ],
+          "beforeSha256": "8127a6b5dcab5e0e9ed1e8a1e36b412948d524d4fd14d8d9954613e06308827e",
+          "afterSha256": "f6c8f385a37bf9e1f4884dffba572767b9347a385692587f4dd3a696c22c26d4"
+        },
+        {
+          "before": "",
+          "after": "import { filesMainConfiguration } from \"./files-main-config.mjs\";\n",
+          "utf8OffsetsInPriorRevision": [
+            0
+          ],
+          "beforeSha256": "f6c8f385a37bf9e1f4884dffba572767b9347a385692587f4dd3a696c22c26d4",
+          "afterSha256": "20339a313d219359ae80ca32908a50e722cdb05a9ee860ebc24c1b06a54cf099",
+          "insertPrefix": true
+        },
+        {
+          "before": "[fixture, join(root, \".runtime\"), \"settings-web-fixture-\"]",
+          "after": "[fixture, output, \"fixture-\"]",
+          "utf8OffsetsInPriorRevision": [
+            46947
+          ],
+          "beforeSha256": "20339a313d219359ae80ca32908a50e722cdb05a9ee860ebc24c1b06a54cf099",
+          "afterSha256": "fdb90d4ae0ec0bc97d59dd221a51129d9546b7b36b43c9ef4b4dc41dea16dede"
+        }
+      ]
+    },
+    {
+      "path": "move-native-c3-retained.mjs",
+      "originalPath": "Docs/Engineering/FilesBatches/2026-12-30/evidence/collectors/move-native-c3-retained.mjs",
+      "originalBytes": 245404,
+      "originalSha256": "07db18cc0844862f72d708339aa0c405c173643c72d4a5d37b8bc04f6f6e7ae5",
+      "bytes": 246142,
+      "sha256": "9477f6ffe80af76e3764c98b71b6b0951ce4e19ae7b03058db1f72efc327f1e7",
+      "transformations": [
+        {
+          "before": "../../tools/",
+          "after": "../../../tools/",
+          "utf8OffsetsInPriorRevision": [
+            161,
+            280,
+            402,
+            513,
+            620,
+            730,
+            830,
+            927,
+            1020,
+            1116,
+            1671,
+            1751,
+            1840,
+            1932,
+            2030,
+            24623,
+            27475,
+            27835,
+            28239,
+            28733,
+            28948,
+            29726,
+            30161,
+            30594,
+            31373,
+            78662,
+            78946,
+            79226,
+            94187,
+            94750,
+            95302,
+            95890,
+            96530,
+            97575,
+            98367,
+            98468,
+            99568,
+            99724,
+            99903,
+            100505,
+            100870,
+            106710,
+            123917,
+            124576,
+            125256,
+            125865,
+            126359,
+            126782,
+            127434,
+            128079,
+            128719,
+            129302,
+            129897,
+            130549,
+            131155,
+            131701,
+            131961,
+            132296,
+            132486,
+            132871,
+            133431,
+            133990,
+            134551,
+            135011,
+            135578,
+            136845,
+            160715,
+            161366,
+            162359,
+            163005,
+            163561,
+            164191,
+            164819,
+            165413,
+            166869,
+            167556,
+            168173,
+            168514,
+            169207,
+            170041,
+            171167,
+            171819,
+            172327,
+            172998,
+            173661,
+            174895,
+            175800,
+            175899,
+            177297,
+            177893,
+            178514,
+            179204,
+            180926,
+            181015,
+            181605,
+            181839,
+            182517,
+            182736,
+            183403,
+            183616,
+            184253,
+            184458,
+            185096,
+            185299,
+            185934,
+            186140,
+            186775,
+            187066,
+            187915,
+            188542,
+            188758,
+            189387,
+            189605,
+            190240,
+            190462,
+            191093,
+            191307,
+            191934,
+            192152,
+            192775,
+            192985,
+            193618,
+            193847,
+            194501,
+            194749,
+            195634,
+            195889,
+            196550,
+            197367,
+            197626,
+            198275,
+            198804,
+            199055,
+            199818,
+            200148,
+            200725,
+            201304,
+            201880,
+            202455,
+            203022,
+            203611,
+            204326,
+            205052,
+            205759,
+            206441,
+            207136,
+            207811,
+            208469,
+            209117,
+            209742,
+            210381,
+            211051,
+            211709,
+            212336,
+            212949,
+            213580,
+            214192,
+            214851,
+            215521,
+            216176,
+            216836,
+            217484,
+            218134,
+            218789,
+            219422,
+            220058,
+            220704,
+            221366,
+            222012,
+            222646,
+            223274,
+            223911,
+            224558,
+            225153,
+            225746,
+            226389,
+            227053,
+            227390,
+            227755,
+            227863,
+            227972,
+            228083,
+            228174,
+            228885,
+            229202,
+            229873,
+            230474,
+            230793,
+            231113,
+            231657,
+            232208,
+            233042,
+            233379,
+            233901,
+            234447,
+            234760,
+            235075,
+            235379
+          ],
+          "beforeSha256": "07db18cc0844862f72d708339aa0c405c173643c72d4a5d37b8bc04f6f6e7ae5",
+          "afterSha256": "528e7f230778bbb26224a7f72ca1f4e99b0d09c8b3c60d8237616e77a7ac52b4"
+        },
+        {
+          "before": "new URL(\"../../\", import.meta.url)",
+          "after": "new URL(\"../../../\", import.meta.url)",
+          "utf8OffsetsInPriorRevision": [
+            4364
+          ],
+          "beforeSha256": "528e7f230778bbb26224a7f72ca1f4e99b0d09c8b3c60d8237616e77a7ac52b4",
+          "afterSha256": "597eba6bde6e7a58f15207fc59fae5746d8a72873c520a40d152d635cdd4a51f"
+        },
+        {
+          "before": "const evidence = join(root, \".runtime/files-batches-2026-12-30/candidate-3/native-move-current-2\");",
+          "after": "const evidence = filesMainConfiguration.output;",
+          "utf8OffsetsInPriorRevision": [
+            24701
+          ],
+          "beforeSha256": "597eba6bde6e7a58f15207fc59fae5746d8a72873c520a40d152d635cdd4a51f",
+          "afterSha256": "4d77cb6cdb79f441eb2daf32bc38761ce17f9971479c5eab1a22c209d0e30414"
+        },
+        {
+          "before": "const executable = join(root, \".runtime/package/run-hDQZ1v/stage/Slopsidian/Slopsidian.exe\");",
+          "after": "const executable = join(filesMainConfiguration.packageWork, \"stage/Slopsidian/Slopsidian.exe\");",
+          "utf8OffsetsInPriorRevision": [
+            40839
+          ],
+          "beforeSha256": "4d77cb6cdb79f441eb2daf32bc38761ce17f9971479c5eab1a22c209d0e30414",
+          "afterSha256": "8a86223c10e4b7dcfc474dd87c26ebcc37893b89f9dd3e953d0d3dfaef1e9eb5"
+        },
+        {
+          "before": "await mkdtemp(join(root, \".runtime\", \"smoke-vault-\"))",
+          "after": "await mkdtemp(join(evidence, \"fixture-\"))",
+          "utf8OffsetsInPriorRevision": [
+            24928
+          ],
+          "beforeSha256": "8a86223c10e4b7dcfc474dd87c26ebcc37893b89f9dd3e953d0d3dfaef1e9eb5",
+          "afterSha256": "81c2143dbe57e8cb684302968e20033ddc5cb081038c565c224d7cca829f33ed"
+        },
+        {
+          "before": "report.sourceFingerprint = await evaluate('document.querySelector(\"#core-settings-stash\").dataset.coreVerificationSource');",
+          "after": "report.sourceFingerprint = await evaluate('document.querySelector(\"#core-settings-stash\").dataset.coreVerificationSource');\n  assert.equal(report.sourceFingerprint, filesMainConfiguration.sourceFingerprint, \"Native artifact must be the frozen MAIN candidate\");",
+          "utf8OffsetsInPriorRevision": [
+            123172
+          ],
+          "beforeSha256": "81c2143dbe57e8cb684302968e20033ddc5cb081038c565c224d7cca829f33ed",
+          "afterSha256": "3c453ee8ee911efab8a7c0d49a387ea627dc07b485942f5b3071460ecb51862a"
+        },
+        {
+          "before": "",
+          "after": "import { filesMainConfiguration } from \"./files-main-config.mjs\";\n",
+          "utf8OffsetsInPriorRevision": [
+            0
+          ],
+          "beforeSha256": "3c453ee8ee911efab8a7c0d49a387ea627dc07b485942f5b3071460ecb51862a",
+          "afterSha256": "9477f6ffe80af76e3764c98b71b6b0951ce4e19ae7b03058db1f72efc327f1e7",
+          "insertPrefix": true
+        }
+      ]
+    },
+    {
+      "path": "move-readonly-c3-close.mjs",
+      "originalPath": "Docs/Engineering/FilesBatches/2026-12-30/evidence/collectors/move-readonly-c3-close.mjs",
+      "originalBytes": 48313,
+      "originalSha256": "c166fb6b353c78956cbfb604d62bf08a97ab163f760ca6d704cdbf2026623836",
+      "bytes": 48331,
+      "sha256": "50e44c0c1e19fe4384654550514cf9d8795170edb5919d8c52b26c0180a9dfd3",
+      "transformations": [
+        {
+          "before": "../../tools/",
+          "after": "../../../tools/",
+          "utf8OffsetsInPriorRevision": [
+            736,
+            804,
+            910,
+            987,
+            1060,
+            1145,
+            1219,
+            1304,
+            1404,
+            1559,
+            1713,
+            1811,
+            1899,
+            1991,
+            2107,
+            2182,
+            2261,
+            2376,
+            2468,
+            2578,
+            2686,
+            2783,
+            2856,
+            2931,
+            3007,
+            3152,
+            3228,
+            3307,
+            3404,
+            3582,
+            3674
+          ],
+          "beforeSha256": "c166fb6b353c78956cbfb604d62bf08a97ab163f760ca6d704cdbf2026623836",
+          "afterSha256": "e554a4b10c30887f9418fb40a9e6541710c9a5c850d1f487482455b46d16ecc3"
+        },
+        {
+          "before": "new URL(\"../../\", import.meta.url)",
+          "after": "new URL(\"../../../\", import.meta.url)",
+          "utf8OffsetsInPriorRevision": [
+            3834
+          ],
+          "beforeSha256": "e554a4b10c30887f9418fb40a9e6541710c9a5c850d1f487482455b46d16ecc3",
+          "afterSha256": "faa1d8cef962ad21d90f94dc5e64c40b8ceaf40efd8dec1fe1bebeddf52bb209"
+        },
+        {
+          "before": "const output = resolve(root, outputArguments[0]?.slice(\"--output=\".length) || \".runtime/evidence\");",
+          "after": "const output = filesMainConfiguration.output;",
+          "utf8OffsetsInPriorRevision": [
+            9456
+          ],
+          "beforeSha256": "faa1d8cef962ad21d90f94dc5e64c40b8ceaf40efd8dec1fe1bebeddf52bb209",
+          "afterSha256": "d80e1565f764594629b0e452c3c57602eaf9fd63ee7fe9ea2542693e0b46b270"
+        },
+        {
+          "before": "join(root, \".runtime/files-batches-2026-12-30/candidate-3/published-web\")",
+          "after": "filesMainConfiguration.webOutput",
+          "utf8OffsetsInPriorRevision": [
+            9520
+          ],
+          "beforeSha256": "d80e1565f764594629b0e452c3c57602eaf9fd63ee7fe9ea2542693e0b46b270",
+          "afterSha256": "697b42c5706d732315fcb1a480b2cf1cc89c9fd2b0e3707dac86ff2260690ec2"
+        },
+        {
+          "before": "await mkdtemp(join(root, \".runtime/settings-web-fixture-\"))",
+          "after": "await mkdtemp(join(output, \"fixture-\"))",
+          "utf8OffsetsInPriorRevision": [
+            10781
+          ],
+          "beforeSha256": "697b42c5706d732315fcb1a480b2cf1cc89c9fd2b0e3707dac86ff2260690ec2",
+          "afterSha256": "7aa94e60e8cd2c898dbd52cdf09a44fa3c7b1f4de3c06405bc54329e443c7701"
+        },
+        {
+          "before": "",
+          "after": "import { filesMainConfiguration } from \"./files-main-config.mjs\";\n",
+          "utf8OffsetsInPriorRevision": [
+            0
+          ],
+          "beforeSha256": "7aa94e60e8cd2c898dbd52cdf09a44fa3c7b1f4de3c06405bc54329e443c7701",
+          "afterSha256": "788d9b71641413843fdaad2131eefad0b6ed8248b7600d12c36d1db423493835",
+          "insertPrefix": true
+        },
+        {
+          "before": "[fixture, join(root, \".runtime\"), \"settings-web-fixture-\"]",
+          "after": "[fixture, output, \"fixture-\"]",
+          "utf8OffsetsInPriorRevision": [
+            46947
+          ],
+          "beforeSha256": "788d9b71641413843fdaad2131eefad0b6ed8248b7600d12c36d1db423493835",
+          "afterSha256": "50e44c0c1e19fe4384654550514cf9d8795170edb5919d8c52b26c0180a9dfd3"
+        }
+      ]
+    },
+    {
+      "path": "actual-drag-source.mjs",
+      "originalPath": "Docs/Engineering/FilesBatches/2026-12-30/evidence/collectors/actual-drag-source.mjs",
+      "originalBytes": 995,
+      "originalSha256": "4b3ad1736574ede8b13bc286b9f238fdccac35ffee8e7dd4fa16eb91c7a706a2",
+      "bytes": 998,
+      "sha256": "c9a2c40d2518dd531e59b076deb7030a45cb8e26b5f741e2821d0776276aa9d9",
+      "transformations": [
+        {
+          "before": "../../tools/",
+          "after": "../../../tools/",
+          "utf8OffsetsInPriorRevision": [
+            67
+          ],
+          "beforeSha256": "4b3ad1736574ede8b13bc286b9f238fdccac35ffee8e7dd4fa16eb91c7a706a2",
+          "afterSha256": "c9a2c40d2518dd531e59b076deb7030a45cb8e26b5f741e2821d0776276aa9d9"
+        }
+      ]
+    },
+    {
+      "path": "files-parity-scenarios-v3.mjs",
+      "originalPath": "Docs/Engineering/FilesBatches/2026-12-30/evidence/collectors/files-parity-scenarios-v3.mjs",
+      "originalBytes": 26929,
+      "originalSha256": "7c0cb63a76a24d4e65053913a7d0c482bbb4fa89cea23a831f277ed9f71965c4",
+      "bytes": 26941,
+      "sha256": "407a03ed53f3d38737bd3cea83873e3ee0babfd625bcb575f9c115f1620109e1",
+      "transformations": [
+        {
+          "before": "../../tools/",
+          "after": "../../../tools/",
+          "utf8OffsetsInPriorRevision": [
+            230,
+            340,
+            446,
+            518
+          ],
+          "beforeSha256": "7c0cb63a76a24d4e65053913a7d0c482bbb4fa89cea23a831f277ed9f71965c4",
+          "afterSha256": "407a03ed53f3d38737bd3cea83873e3ee0babfd625bcb575f9c115f1620109e1"
+        }
+      ]
+    },
+    {
+      "path": "files-parity-scenarios-v4.mjs",
+      "originalPath": "Docs/Engineering/FilesBatches/2026-12-30/evidence/collectors/files-parity-scenarios-v4.mjs",
+      "originalBytes": 27450,
+      "originalSha256": "78c55d4ba830dd93e3c058e5c06831845e07ab303d277864ece7ee043ec31499",
+      "bytes": 27462,
+      "sha256": "7221ae52dc2ba7083314e0a4547d4d9008ce046d5a9866e515298f56645cc66c",
+      "transformations": [
+        {
+          "before": "../../tools/",
+          "after": "../../../tools/",
+          "utf8OffsetsInPriorRevision": [
+            230,
+            340,
+            446,
+            518
+          ],
+          "beforeSha256": "78c55d4ba830dd93e3c058e5c06831845e07ab303d277864ece7ee043ec31499",
+          "afterSha256": "7221ae52dc2ba7083314e0a4547d4d9008ce046d5a9866e515298f56645cc66c"
+        }
+      ]
+    },
+    {
+      "path": "files-visual-check.mjs",
+      "originalPath": "Docs/Engineering/FilesBatches/2026-12-30/evidence/collectors/files-visual-check.mjs",
+      "originalBytes": 1174,
+      "originalSha256": "bdf89852ccebfa8d017af1d706939f3de1793a52ae17999f311008932912418e",
+      "bytes": 1174,
+      "sha256": "bdf89852ccebfa8d017af1d706939f3de1793a52ae17999f311008932912418e",
+      "transformations": []
+    },
+    {
+      "path": "file-move-scenarios-retained-c3.mjs",
+      "originalPath": "Docs/Engineering/FilesBatches/2026-12-30/evidence/collectors/file-move-scenarios-retained-c3.mjs",
+      "originalBytes": 8577,
+      "originalSha256": "39d35f2dfa746a5fd1f002c2ce158032c223672cd512490f13056561235cce7f",
+      "bytes": 8586,
+      "sha256": "d8e86beef3ab51916efea5f6f2695b1726a1a63ee7e7bdcdad29570a2a2d1d60",
+      "transformations": [
+        {
+          "before": "../../tools/",
+          "after": "../../../tools/",
+          "utf8OffsetsInPriorRevision": [
+            95,
+            205,
+            312
+          ],
+          "beforeSha256": "39d35f2dfa746a5fd1f002c2ce158032c223672cd512490f13056561235cce7f",
+          "afterSha256": "d8e86beef3ab51916efea5f6f2695b1726a1a63ee7e7bdcdad29570a2a2d1d60"
+        }
+      ]
+    },
+    {
+      "path": "mixed-copyto-scenarios-c2.mjs",
+      "originalPath": "Docs/Engineering/FilesBatches/2026-12-30/evidence/collectors/mixed-copyto-scenarios-c2.mjs",
+      "originalBytes": 14303,
+      "originalSha256": "18f61ef90315abeda37973c503041a1f87a3b4b7a081e7b5a5d59c77e5746fc2",
+      "bytes": 14318,
+      "sha256": "755a5febc59e9bf4137c98a110808233a995b25bb7ee7d774575dc191e2fcca9",
+      "transformations": [
+        {
+          "before": "../../tools/",
+          "after": "../../../tools/",
+          "utf8OffsetsInPriorRevision": [
+            153,
+            260,
+            363,
+            496,
+            565
+          ],
+          "beforeSha256": "18f61ef90315abeda37973c503041a1f87a3b4b7a081e7b5a5d59c77e5746fc2",
+          "afterSha256": "755a5febc59e9bf4137c98a110808233a995b25bb7ee7d774575dc191e2fcca9"
+        }
+      ]
+    },
+    {
+      "path": "mixed-copyto-product-c2.mjs",
+      "originalPath": "Docs/Engineering/FilesBatches/2026-12-30/evidence/collectors/mixed-copyto-product-c2.mjs",
+      "originalBytes": 26824,
+      "originalSha256": "74e366015c2416a6fefa31f54957c0fd4d59f55e04a5d6535de6b23541bf03ce",
+      "bytes": 26828,
+      "sha256": "0c4c446625081bfd2631b5c511ebd4da33db877c54e92eb195b1dd0cd6d1441f",
+      "transformations": [
+        {
+          "before": "../../tools/",
+          "after": "../../../tools/",
+          "utf8OffsetsInPriorRevision": [
+            154,
+            249,
+            313,
+            386
+          ],
+          "beforeSha256": "74e366015c2416a6fefa31f54957c0fd4d59f55e04a5d6535de6b23541bf03ce",
+          "afterSha256": "d8743ba4b6cb77796af6f8e24c0bdef28c5d535403b8cf6ed37575984468a42d"
+        },
+        {
+          "before": "'../../../tools/mixed-removal-fixtures.mjs'",
+          "after": "'./mixed-removal-fixtures-main.mjs'",
+          "utf8OffsetsInPriorRevision": [
+            318
+          ],
+          "beforeSha256": "d8743ba4b6cb77796af6f8e24c0bdef28c5d535403b8cf6ed37575984468a42d",
+          "afterSha256": "0c4c446625081bfd2631b5c511ebd4da33db877c54e92eb195b1dd0cd6d1441f"
+        }
+      ]
+    },
+    {
+      "path": "mixed-copyto-scenarios-c3.mjs",
+      "originalPath": "Docs/Engineering/FilesBatches/2026-12-30/evidence/collectors/mixed-copyto-scenarios-c3.mjs",
+      "originalBytes": 14303,
+      "originalSha256": "b6b90b3739783d218034b5126b46aba19f9e408b2dd50178fc6b8c9a8153c74e",
+      "bytes": 14318,
+      "sha256": "9a096a6bde27bd0531eb9b69868b2fb2d74622d151de6f206fe1abd967cf383d",
+      "transformations": [
+        {
+          "before": "../../tools/",
+          "after": "../../../tools/",
+          "utf8OffsetsInPriorRevision": [
+            153,
+            260,
+            363,
+            496,
+            565
+          ],
+          "beforeSha256": "b6b90b3739783d218034b5126b46aba19f9e408b2dd50178fc6b8c9a8153c74e",
+          "afterSha256": "9a096a6bde27bd0531eb9b69868b2fb2d74622d151de6f206fe1abd967cf383d"
+        }
+      ]
+    },
+    {
+      "path": "mixed-copyto-product-c3.mjs",
+      "originalPath": "Docs/Engineering/FilesBatches/2026-12-30/evidence/collectors/mixed-copyto-product-c3.mjs",
+      "originalBytes": 27087,
+      "originalSha256": "fbac51a4673ba6750f804b4367b319bd21c702b98b851a62a5662849dec256e1",
+      "bytes": 27091,
+      "sha256": "539d1386c7ba79fa4a950313975eda20143d4122824079f33f0759e2028c862b",
+      "transformations": [
+        {
+          "before": "../../tools/",
+          "after": "../../../tools/",
+          "utf8OffsetsInPriorRevision": [
+            154,
+            249,
+            313,
+            386
+          ],
+          "beforeSha256": "fbac51a4673ba6750f804b4367b319bd21c702b98b851a62a5662849dec256e1",
+          "afterSha256": "79f346e08c8004192fa9db57ee9eed6ab679bc4036df4d6e1941b66733e748ad"
+        },
+        {
+          "before": "'../../../tools/mixed-removal-fixtures.mjs'",
+          "after": "'./mixed-removal-fixtures-main.mjs'",
+          "utf8OffsetsInPriorRevision": [
+            318
+          ],
+          "beforeSha256": "79f346e08c8004192fa9db57ee9eed6ab679bc4036df4d6e1941b66733e748ad",
+          "afterSha256": "539d1386c7ba79fa4a950313975eda20143d4122824079f33f0759e2028c862b"
+        }
+      ]
+    },
+    {
+      "path": "mixed-removal-fixtures-main.mjs",
+      "originalPath": "tools/mixed-removal-fixtures.mjs",
+      "originalBytes": 14407,
+      "originalSha256": "981bfc5785b26f440ff51ff4064531cc1de85ba41fbae7ea18727b07429baff5",
+      "bytes": 14501,
+      "sha256": "49cf647ae5271566ad43e952386b214c5f8d8da486774c7b0317eaccb355c243",
+      "transformations": [
+        {
+          "before": "'./system-trash-restore.mjs'",
+          "after": "'../../../tools/system-trash-restore.mjs'",
+          "utf8OffsetsInPriorRevision": [
+            203
+          ],
+          "beforeSha256": "981bfc5785b26f440ff51ff4064531cc1de85ba41fbae7ea18727b07429baff5",
+          "afterSha256": "aec3d5a31d90b8de052c15a17937e890adcd24f3b5b66deadbf2ab8283c6a898"
+        },
+        {
+          "before": " if(native){vault=await fs.realpath(directory);assert.match(relative(resolve(import.meta.dirname,'..'),vault).replaceAll('\\\\','/'),/^\\.runtime\\/smoke-vault-[A-Za-z0-9_-]+$/)}",
+          "after": " if(native){vault=await fs.realpath(directory);const output=await fs.realpath(filesMainConfiguration.output);assert.match(relative(output,vault).replaceAll('\\\\','/'),/^fixture-[A-Za-z0-9_-]+$/)}",
+          "utf8OffsetsInPriorRevision": [
+            5870
+          ],
+          "beforeSha256": "aec3d5a31d90b8de052c15a17937e890adcd24f3b5b66deadbf2ab8283c6a898",
+          "afterSha256": "abb3db0801cdf828130faeec31e17548238c7228c654835a79993308909621b1"
+        },
+        {
+          "before": "",
+          "after": "import{filesMainConfiguration}from'./files-main-config.mjs';\n",
+          "utf8OffsetsInPriorRevision": [
+            0
+          ],
+          "beforeSha256": "abb3db0801cdf828130faeec31e17548238c7228c654835a79993308909621b1",
+          "afterSha256": "49cf647ae5271566ad43e952386b214c5f8d8da486774c7b0317eaccb355c243",
+          "insertPrefix": true
+        }
+      ]
+    }
+  ],
+  "retainedDefinition": {
+    "path": "reference-cases-2/definitions.json",
+    "bytes": 6406,
+    "sha256": "a56ab32dc323b630f4fadd1b96bd6a35307a349091a125e80145eb02d0ca04a8"
+  },
+  "limits": [
+    "No application/build was launched during preparation.",
+    "All feature assertions, state/byte/error/normal10s-exit checks remain unchanged; readonly-copy additionally uses the established prepareClose-before-ack ordering.",
+    "The two accepted C2 copy cohorts retain their original C2 drivers/helpers and are explicitly labelled, with the final current MAIN assets selected through required configuration.",
+    "Frozen full current-source guard, explicit assets, output ownership and forced-hidden flags are collector guards, not claimed product changes."
+  ],
+  "rebind": {
+    "from": ".runtime/roadmap-next-2026-12-30/files-main/port-manifest.json",
+    "fromSha256": "b3940f5d2dab80bcb1de72381da0c856aae7d3c6e266df0bc2971f5ae115f84e",
+    "scope": "Fresh C2 source/archive binding; all seventeen existing driver/helper byte transforms and assertions unchanged. C1 directory is immutable."
+  },
+  "collectorRevision": {
+    "number": 2,
+    "scope": "Pair relocated browser fixture creation with its exact new cleanup parent and generated prefix; strict dirname/prefix/child-exit assertions unchanged.",
+    "priorManifestSha256": "987c81b4916fe387ea07ea80c70bc776a6b26e415a17d7c4dc3f0b51ed854753",
+    "revisions": [
+      {
+        "path": "parity-opfs-c3.mjs",
+        "beforeSha256": "0215b66c3af47b8133b96cda9f87d9e5986962fa3f33672e96376727b16123f5",
+        "afterSha256": "e87d12844498469c44fcb4e3c365ccc94458a77c49d884d4ea6c69243b56ce8e",
+        "change": {
+          "before": "[fixture, join(root, \".runtime\"), \"document-actions-web-fixture-\"]",
+          "after": "[fixture, output, \"fixture-\"]",
+          "utf8OffsetsInPriorRevision": [
+            88675
+          ],
+          "beforeSha256": "0215b66c3af47b8133b96cda9f87d9e5986962fa3f33672e96376727b16123f5",
+          "afterSha256": "e87d12844498469c44fcb4e3c365ccc94458a77c49d884d4ea6c69243b56ce8e"
+        }
+      },
+      {
+        "path": "copyto-opfs-c3.mjs",
+        "beforeSha256": "39540a4459034d759b3dcb2c1ae286e853401594e5894f001b31bf16932f8de7",
+        "afterSha256": "c5ac7143f1017ecd18fd8019305b6b2a96e425cfd505e06f601863f675bbe983",
+        "change": {
+          "before": "[fixture, join(root, \".runtime\"), \"document-actions-web-fixture-\"]",
+          "after": "[fixture, output, \"fixture-\"]",
+          "utf8OffsetsInPriorRevision": [
+            88675
+          ],
+          "beforeSha256": "39540a4459034d759b3dcb2c1ae286e853401594e5894f001b31bf16932f8de7",
+          "afterSha256": "c5ac7143f1017ecd18fd8019305b6b2a96e425cfd505e06f601863f675bbe983"
+        }
+      },
+      {
+        "path": "parity-readonly-c3-close.mjs",
+        "beforeSha256": "e32807a73f03c36501d5e4da1bec0c7365ce5ff58f7a3cb173a295eb362cac90",
+        "afterSha256": "8439af4b151b2c5dabd622b324322085322ada012af5e496fe7e741a77baa7d2",
+        "change": {
+          "before": "[fixture, join(root, \".runtime\"), \"settings-web-fixture-\"]",
+          "after": "[fixture, output, \"fixture-\"]",
+          "utf8OffsetsInPriorRevision": [
+            46947
+          ],
+          "beforeSha256": "e32807a73f03c36501d5e4da1bec0c7365ce5ff58f7a3cb173a295eb362cac90",
+          "afterSha256": "8439af4b151b2c5dabd622b324322085322ada012af5e496fe7e741a77baa7d2"
+        }
+      },
+      {
+        "path": "copyto-readonly-c2-current.mjs",
+        "beforeSha256": "20339a313d219359ae80ca32908a50e722cdb05a9ee860ebc24c1b06a54cf099",
+        "afterSha256": "fdb90d4ae0ec0bc97d59dd221a51129d9546b7b36b43c9ef4b4dc41dea16dede",
+        "change": {
+          "before": "[fixture, join(root, \".runtime\"), \"settings-web-fixture-\"]",
+          "after": "[fixture, output, \"fixture-\"]",
+          "utf8OffsetsInPriorRevision": [
+            46947
+          ],
+          "beforeSha256": "20339a313d219359ae80ca32908a50e722cdb05a9ee860ebc24c1b06a54cf099",
+          "afterSha256": "fdb90d4ae0ec0bc97d59dd221a51129d9546b7b36b43c9ef4b4dc41dea16dede"
+        }
+      },
+      {
+        "path": "move-readonly-c3-close.mjs",
+        "beforeSha256": "788d9b71641413843fdaad2131eefad0b6ed8248b7600d12c36d1db423493835",
+        "afterSha256": "50e44c0c1e19fe4384654550514cf9d8795170edb5919d8c52b26c0180a9dfd3",
+        "change": {
+          "before": "[fixture, join(root, \".runtime\"), \"settings-web-fixture-\"]",
+          "after": "[fixture, output, \"fixture-\"]",
+          "utf8OffsetsInPriorRevision": [
+            46947
+          ],
+          "beforeSha256": "788d9b71641413843fdaad2131eefad0b6ed8248b7600d12c36d1db423493835",
+          "afterSha256": "50e44c0c1e19fe4384654550514cf9d8795170edb5919d8c52b26c0180a9dfd3"
+        }
+      }
+    ]
+  },
+  "fixtureGuardRevision": {
+    "number": 3,
+    "scope": "Use a copied frozen test helper whose native realpath guard accepts only one fixture-* child of this exact fresh output; all relative-path, inventory/bytes and cleanup checks unchanged.",
+    "priorManifestSha256": "38d809d595ba83140773201a044cff44ddea3763c402680aad84ddc5a0d1d0c5",
+    "helper": {
+      "path": "mixed-removal-fixtures-main.mjs",
+      "originalPath": "tools/mixed-removal-fixtures.mjs",
+      "originalSha256": "981bfc5785b26f440ff51ff4064531cc1de85ba41fbae7ea18727b07429baff5",
+      "sha256": "49cf647ae5271566ad43e952386b214c5f8d8da486774c7b0317eaccb355c243"
+    },
+    "products": [
+      {
+        "path": "mixed-copyto-product-c2.mjs",
+        "beforeSha256": "d8743ba4b6cb77796af6f8e24c0bdef28c5d535403b8cf6ed37575984468a42d",
+        "afterSha256": "0c4c446625081bfd2631b5c511ebd4da33db877c54e92eb195b1dd0cd6d1441f"
+      },
+      {
+        "path": "mixed-copyto-product-c3.mjs",
+        "beforeSha256": "79f346e08c8004192fa9db57ee9eed6ab679bc4036df4d6e1941b66733e748ad",
+        "afterSha256": "539d1386c7ba79fa4a950313975eda20143d4122824079f33f0759e2028c862b"
+      }
+    ]
+  }
+}

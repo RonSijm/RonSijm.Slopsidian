@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "status": "corrected-original-driver-proof-epoch-binding",
+  "before": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/verify-bases-runtime-v12.mjs",
+    "sha256": "743989a27010ee1879d5855806cc6637dd5ece1a328519980b4471fa6d744c3d"
+  },
+  "after": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/verify-bases-runtime-v13.mjs",
+    "sha256": "f8c4937f07a9f12cdb26d30ffa64700794bda88765c65978f27c397230e22bda"
+  },
+  "edit": {
+    "before": "assert.equal(proof10.driver.sha256,driverHash);",
+    "after": "assert.equal(proof10.driver.sha256,'5f8a3228bc237d7d355899baeb4082ebaa3b592e6d457c59789afcb7f01d5fb6');"
+  },
+  "byteExactReversalVerified": true,
+  "reason": "proof10 is the frozen original driver10 proof and must retain its exact5f8 hash. Current driver12 is independently pinned8f3 and reversed per host through import/readiness deltas before this historical chain. Every functional byte/query/owner/session/action/readiness assertion is unchanged.",
+  "originalAttemptLog": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/bases-runtime-verification-f-v12.log",
+  "appRelaunched": false
+}

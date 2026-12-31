@@ -9,19 +9,20 @@ import { root, startHost } from "./host.mjs";
 
 // Real Vault + FileManager + BrowserVault over in-memory directory handles; workspace/metadata are recording stand-ins.
 let directory, BrowserVault, Vault, FileManager, TFolder, configureBrowserHost, parseMarkdown, linkDestination, definitions;
-let current = null, planSelectedNoteMoves, moveSelectedNotes, planSelectedNoteRenames, renameSelectedNotes, reviewSelectedNoteTrash, trashSelectedNotes;
+let current = null, planSelectedNoteMoves, moveSelectedNotes, planSelectedNoteRenames, renameSelectedNotes, reviewSelectedNoteTrash, trashSelectedNotes, FileRemovalOperation, captureFileMove, FileRenameOperation, FileCopyOperation;
 before(async () => {
   await mkdir(join(root, ".runtime"), { recursive: true });
   directory = await mkdtemp(join(root, ".runtime", "client-folder-tests-"));
   const entry = join(directory, "client.mjs");
   await build({
-    stdin: { contents: 'export { BrowserVault } from "./client/browser-vault"; export { Vault, TFolder } from "./client/vault"; export { FileManager } from "./client/file-manager"; export { configureBrowserHost } from "./client/contracts"; export { parseMarkdown } from "./client/markdown"; export { linkDestination } from "./client/links"; export { planSelectedNoteMoves, moveSelectedNotes } from "./client/explorer-move"; export { planSelectedNoteRenames, renameSelectedNotes } from "./client/explorer-rename"; export { reviewSelectedNoteTrash, trashSelectedNotes } from "./client/explorer-trash";', resolveDir: root, loader: "ts" },
+    stdin: { contents: 'export { BrowserVault } from "./client/browser-vault"; export { Vault, TFolder } from "./client/vault"; export { FileManager } from "./client/file-manager"; export { configureBrowserHost } from "./client/contracts"; export { parseMarkdown } from "./client/markdown"; export { linkDestination } from "./client/links"; export { planSelectedNoteMoves, moveSelectedNotes } from "./client/explorer-move"; export { planSelectedNoteRenames, renameSelectedNotes } from "./client/explorer-rename"; export { reviewSelectedNoteTrash, trashSelectedNotes } from "./client/explorer-trash"; export { FileRemovalOperation } from "./client/file-removal"; export { FileRenameOperation } from "./client/file-rename"; export { FileCopyOperation } from "./client/file-copy"; export { captureFileMove } from "./client/file-move";', resolveDir: root, loader: "ts" },
     outfile: entry, bundle: true, platform: "node", format: "esm", packages: "external", logLevel: "silent",
   });
   ({ BrowserVault, Vault, FileManager, TFolder, configureBrowserHost, parseMarkdown, linkDestination } = await import(pathToFileURL(entry).href));
   ({ planSelectedNoteMoves, moveSelectedNotes } = await import(pathToFileURL(entry).href));
   ({ planSelectedNoteRenames, renameSelectedNotes } = await import(pathToFileURL(entry).href));
   ({ reviewSelectedNoteTrash, trashSelectedNotes } = await import(pathToFileURL(entry).href));
+  ({ FileRemovalOperation, captureFileMove, FileRenameOperation, FileCopyOperation } = await import(pathToFileURL(entry).href));
   configureBrowserHost({ request: (...args) => current.request(...args), chooseDirectory: async () => null, getVaultChoices: () => ({}) });
   const host = await startHost();
   try { definitions = (await (await host.request("/api/core")).json()).plugins.map(plugin => ({ ...plugin, defaultOn: plugin.configuredEnabled })); }
@@ -89,6 +90,81 @@ function dump(folder, prefix = "") {
 }
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 
+test("shared Vault and adapter copy APIs preserve stored bytes and emit new-entry events without saving drafts", async () => {
+  const f = await fixture({ "Source.md": "\ufeffStored source\r\n", "Data.bin": Buffer.from([0,255,1,13,10]), "Folder/a.md": "nested\r\n" });
+  await (await f.folder.getDirectoryHandle("Folder")).getDirectoryHandle("Empty", { create: true }); await f.vault.refresh();
+  const source = f.vault.getFileByPath("Source.md"), draft = { dirty: true, text: "Unwritten source draft", save: () => assert.fail("A copied source draft was saved") };
+  f.workspace.sessions.set(source.path, draft); f.workspace.hasUnsavedChanges = true;
+  const copied = await f.vault.copy(source, "Source 1.md");
+  assert.notEqual(copied, source); assert.equal(f.vault.getFileByPath(source.path), source); assert.equal(f.vault.getFileByPath(copied.path), copied);
+  assert.deepEqual(Buffer.from(lookup(f.folder,"Source 1.md").bytes), Buffer.from("\ufeffStored source\r\n"));
+  assert.equal(f.workspace.sessions.get(source.path), draft); assert.equal(draft.dirty,true); assert.equal(f.log.saved,0);
+  await f.vault.adapter.copy("Data.bin","Data 1.bin"); assert.deepEqual(Buffer.from(lookup(f.folder,"Data 1.bin").bytes),Buffer.from([0,255,1,13,10]));
+  const folder = await f.vault.copy(f.vault.getFolderByPath("Folder"),"Folder 1"); assert.ok(folder instanceof TFolder); assert.equal(lookup(f.folder,"Folder 1/Empty").kind,"directory");
+  assert.equal(f.vault.getAvailablePath("Folder"),"Folder 2"); assert.equal(f.vault.getAvailablePath("Source","md"),"Source 2.md");
+  for(const path of ["Source 1.md","Data 1.bin","Folder 1","Folder 1/Empty","Folder 1/a.md"])assert.equal(f.log.events.filter(([kind,name])=>kind==="create"&&name===path).length,1,path);
+  await f.vault.adapter.copy("Folder","Adapter Folder");assert.deepEqual(lookup(f.folder,"Adapter Folder/a.md").bytes,lookup(f.folder,"Folder/a.md").bytes);assert.equal(lookup(f.folder,"Adapter Folder/Empty").kind,"directory");assert.equal(f.log.saved,0);await assert.rejects(f.vault.copy(f.vault.getRoot(),"Rejected"),/non-root/);
+  f.vault.readOnly=true;await assert.rejects(f.vault.copy(source,"Rejected.md"),/read-only/);assert.equal(lookup(f.folder,"Rejected.md"),null);
+});
+
+test("copy receipts precede failing create hooks and retain acknowledged file and folder bytes",async()=>{
+  for(const folder of [false,true]){
+    const f=await fixture({"Source.md":"\ufeffStored source\r\n","Folder/a.md":"\ufeffNested\r\n","Folder/Raw.bin":Buffer.from([0,255,1,13,10])});
+    const source=folder?f.vault.getFolderByPath("Folder"):f.vault.getFileByPath("Source.md"),path=folder?"Folder 1":"Source 1.md",order=[];let receipt;
+    f.vault.on("create",file=>{order.push("create:"+file.path);assert.equal(receipt,f.vault.getAbstractFileByPath(path));throw Error("Fixture create consumer refused after receipt")});
+    await assert.rejects(f.vault.copy(source,path,copied=>{order.push("ack:"+copied.path);receipt=copied;assert.notEqual(copied,source);assert.equal(f.vault.getAbstractFileByPath(path),copied)}),/copy was created.*No automatic removal/);
+    assert.deepEqual(order,["ack:"+path,"create:"+path]);assert.equal(f.vault.getAbstractFileByPath(path),receipt);assert.equal(f.log.saved,0);
+    if(folder){assert.deepEqual(Buffer.from(lookup(f.folder,"Folder 1/a.md").bytes),Buffer.from("\ufeffNested\r\n"));assert.deepEqual(Buffer.from(lookup(f.folder,"Folder 1/Raw.bin").bytes),Buffer.from([0,255,1,13,10]))}
+    else assert.deepEqual(Buffer.from(lookup(f.folder,path).bytes),Buffer.from("\ufeffStored source\r\n"));
+    f.vault.readOnly=true;await assert.rejects(f.vault.copy(source,folder?"Rejected":"Rejected.md",()=>assert.fail("A refused read-only copy was acknowledged")),/read-only/);
+  }
+});
+
+test("copy acknowledgements from a subsequently replaced selected vault retain their bytes without returning a new owner",async()=>{
+  const f=await fixture({"Source.md":"stored\r\n"}),source=f.vault.getFileByPath("Source.md");
+  f.vault.onFilesChanged=async()=>f.vault.setSnapshot({root:"later-vault",name:"Later",files:[],folders:[],plugins:[]});
+  await assert.rejects(f.vault.copy(source,"Retained.md"),/copy was created.*No automatic removal was attempted/);
+  assert.equal(f.vault.rootPath,"later-vault");assert.equal(f.vault.getFileByPath("Retained.md"),null);assert.equal(Buffer.from(lookup(f.folder,"Retained.md").bytes).toString(),"stored\r\n");
+});
+
+test("reentrant copy create callbacks cannot emit descendants belonging to a later vault",async()=>{
+  const f=await fixture({"Folder/a.md":"original\r\n","Folder/Nested/b.md":"nested\n"}),source=f.vault.getFolderByPath("Folder");
+  let refreshed=0;f.vault.onFilesChanged=async()=>{refreshed++};
+  f.vault.on("create",file=>{if(file.path==="Folder 1")f.vault.setSnapshot({root:"foreign-vault",name:"Foreign",folders:["Folder 1","Folder 1/Nested"],files:[{path:"Folder 1/a.md",name:"a.md",basename:"a",extension:"md",stat:{size:7,ctime:1,mtime:1}}],plugins:[]})});
+  await assert.rejects(f.vault.copy(source,"Folder 1"),/copy was created.*No automatic removal was attempted/);
+  assert.equal(f.vault.rootPath,"foreign-vault");assert.equal(refreshed,0);assert.deepEqual(f.log.events.filter(([kind])=>kind==="create").map(([,path])=>path),["Folder 1"]);
+  assert.equal(Buffer.from(lookup(f.folder,"Folder 1/a.md").bytes).toString(),"original\r\n");assert.equal(Buffer.from(lookup(f.folder,"Folder 1/Nested/b.md").bytes).toString(),"nested\n");
+  assert.equal(f.vault.getFileByPath("Folder 1/a.md").stat.size,7);
+});
+
+test("reentrant snapshot callbacks cannot announce a copied entry in a replaced vault",async()=>{
+  const f=await fixture({"Source.md":"stored\n"}),source=f.vault.getFileByPath("Source.md");let switched=false;
+  f.vault.on("snapshot-changed",()=>{if(!switched&&f.vault.getFileByPath("Source 1.md")){switched=true;f.vault.setSnapshot({root:"foreign-vault",name:"Foreign",folders:[],files:[],plugins:[]})}});
+  await assert.rejects(f.vault.copy(source,"Source 1.md"),/copy was created.*No automatic removal was attempted/);
+  assert.equal(f.vault.rootPath,"foreign-vault");assert.deepEqual(f.log.events.filter(([kind])=>kind==="create"),[]);assert.equal(Buffer.from(lookup(f.folder,"Source 1.md").bytes).toString(),"stored\n");
+});
+
+test("the scoped rename of a created copy preserves independent dirty sessions and stored notes",async()=>{
+  for(const folder of [false,true]){
+    const f=await fixture({"Source.md":"source\r\n","Folder/a.md":"nested\n","Peer.md":"stored peer\n"}),draft={dirty:true,text:"unwritten peer draft"};
+    f.workspace.sessions.set("Peer.md",draft);f.workspace.hasUnsavedChanges=true;
+    const copied=await f.vault.copy(folder?f.vault.getFolderByPath("Folder"):f.vault.getFileByPath("Source.md"),folder?"Folder 1":"Source 1.md");
+    await f.app.fileManager.renameFileWithDecision(copied,folder?"Renamed folder":"Renamed.md",false,undefined,undefined,true);
+    assert.equal(f.workspace.sessions.get("Peer.md"),draft);assert.equal(draft.dirty,true);assert.equal(draft.text,"unwritten peer draft");assert.equal(f.log.saved,0);
+    assert.equal(Buffer.from(lookup(f.folder,"Peer.md").bytes).toString(),"stored peer\n");assert.equal(Buffer.from(lookup(f.folder,"Source.md").bytes).toString(),"source\r\n");
+    assert.ok(lookup(f.folder,folder?"Renamed folder/a.md":"Renamed.md"));assert.equal(lookup(f.folder,folder?"Folder 1":"Source 1.md"),null);
+  }
+});
+
+test("created-copy rename refuses affected dirty references until link updates are explicitly turned off",async()=>{
+  const f=await fixture({"Source.md":"source\n","Peer.md":"See [[Source 1]]\n"}),copied=await f.vault.copy(f.vault.getFileByPath("Source.md"),"Source 1.md"),draft={dirty:true,text:"See [[Source 1]]\nUnwritten draft"};
+  f.workspace.sessions.set("Peer.md",draft);f.workspace.hasUnsavedChanges=true;
+  await assert.rejects(f.app.fileManager.renameFileWithDecision(copied,"Renamed.md",true,undefined,undefined,true),/would affect unsaved drafts.*Peer.md/);
+  assert.ok(lookup(f.folder,"Source 1.md"));assert.equal(lookup(f.folder,"Renamed.md"),null);assert.equal(f.log.saved,0);assert.equal(draft.dirty,true);
+  assert.equal(Buffer.from(lookup(f.folder,"Peer.md").bytes).toString(),"See [[Source 1]]\n");
+  await f.app.fileManager.renameFileWithDecision(copied,"Renamed.md",false,undefined,undefined,true);assert.ok(lookup(f.folder,"Renamed.md"));assert.equal(draft.dirty,true);assert.equal(f.log.saved,0);
+});
+
 async function fixture(files, options = {}) {
   const folder = new Folder("Client folder fixture");
   for (const [path, content] of Object.entries(files)) { await put(folder, path, content); }
@@ -98,9 +174,10 @@ async function fixture(files, options = {}) {
   const id = await host.select(folder);
   assert.equal((await host.request("/api/vault/open", "POST", { path: id })).status, 200);
   current = host;
-  const log = { renames: [], trashStages: [], rollbacks: [], commits: [], mutations: [], events: [], saved: 0 };
+  const log = { renames: [], trashStages: [], prepares: [], rollbacks: [], commits: [], mutations: [], events: [], saved: 0 };
   const app = { changingVault: false, core: { busy: false, isEnabled: id => id === "file-explorer" } };
-  const vault = new Vault(async () => {}, { renameFile: (file, path) => app.fileManager.renameFile(file, path, true), trashFile: (file, system) => app.fileManager.trashFile(file, system), deleteFile: file => app.fileManager.deleteFile(file), createFolder: path => app.fileManager.createFolder(path) });
+  // An empty application settings boundary lets the real Vault supply its normal defaults.
+  const vault = new Vault(async () => {}, { adapterOperation: request => app.fileManager.adapterOperation(request), renameFile: (file, path) => app.fileManager.renameFile(file, path, true), trashFile: (file, system) => app.fileManager.trashFile(file, system), deleteFile: file => app.fileManager.deleteFile(file), createFolder: path => app.fileManager.createFolder(path) }, () => undefined);
   app.vault = vault;
   vault.setSnapshot((await host.request("/api/vault")).value);
   for (const name of ["rename", "delete", "modify", "create"]) { vault.on(name, (file, old) => log.events.push([name, file.path, old])); }
@@ -117,9 +194,10 @@ async function fixture(files, options = {}) {
     getDocuments: () => documents, getDocument: path => documents.find(entry => entry.document.file.path === path), getIssues: () => [],
     pause: async () => {}, resume: () => {}, acceptFileMutation: (file, old, entry) => log.mutations.push([file.path, old, entry?.path ?? null]),
   };
+  let activeFileMutation=null;
   const workspace = {
     unsaved: false, stageFailure: null, dirtyAfterStage: false,
-    withFileMutation: async action => action(), hasUnsavedChanges: false, isChangingFiles: false, isChangingLayout: false,
+    withFileMutation: async action => {const previous=activeFileMutation;activeFileMutation={};try{return await action(activeFileMutation)}finally{activeFileMutation=previous}}, ownsFileMutation: value=>value===activeFileMutation&&value!==null, hasUnsavedChanges: false, isChangingFiles: false, isChangingLayout: false,
     leaves: () => [], sessions: new Map(), track: () => {}, trigger: () => {}, getActiveFile: () => null,
     acceptFileRename: (file, old, entry) => log.renames.push([file, old, entry.path]),
     acceptExternalDocuments: () => {},
@@ -129,6 +207,8 @@ async function fixture(files, options = {}) {
       if (workspace.dirtyAfterStage) { workspace.hasUnsavedChanges = true; }
       return { commit: () => log.commits.push(file.path), rollback: async () => { log.rollbacks.push(file.path); } };
     },
+    // View preparation is a recording boundary here; the real Workspace method and renderer owners are checked separately.
+    prepareFileRemoval:async file=>{if(workspace.stageFailure===file.path)throw Error("View refused removal preparation");log.prepares.push(file.path);workspace.afterPrepare?.(file);return{current:()=>!workspace.retirePrepared,commit:()=>log.commits.push(file.path),rollback:()=>log.rollbacks.push(file.path)}},
   };
   Object.assign(app, { metadataCache, workspace, notifyEditor: async () => {}, saveAll: async () => { log.saved++; }, metadataTypeManager: { accept: () => {} } });
   app.fileManager = new FileManager(app);
@@ -340,11 +420,13 @@ test("selected-note moves refuse stale owners, roots, folders, identities and la
   assert.equal(result.moved.length, 0); assert.deepEqual(dump(folder), before);
 });
 
-test("a reviewed move rechecks its owner after real SaveAll and immediately before the versioned backend rename", async () => {
-  for (const phase of ["save", "read"]) {
+test("a reviewed move rechecks its owner after async refresh and source reads without saving unrelated drafts", async () => {
+  for (const phase of ["refresh", "read", "version"]) {
     const { app, vault, folder, log } = await fixture(selectedFiles), plan = selectedPlan(vault), before = dump(folder);
     let currentOwner = true;
-    if (phase === "save") { app.saveAll = async () => { currentOwner = false; }; }
+    app.saveAll = async () => assert.fail("A reviewed move must preserve unrelated drafts");
+    if (phase === "refresh") { const refresh = app.metadataCache.refresh.bind(app.metadataCache); app.metadataCache.refresh = async () => { await refresh(); currentOwner = false; }; }
+    else if (phase === "version") { const info = vault.getFileInfo.bind(vault); vault.getFileInfo = async file => { const result = await info(file); currentOwner = false; return result; }; }
     else {
       const original = vault.readDocument.bind(vault);
       vault.readDocument = async path => { const doc = await original(path); if (path === "Outside.md") { currentOwner = false; } return doc; };
@@ -356,7 +438,9 @@ test("a reviewed move rechecks its owner after real SaveAll and immediately befo
 
 test("a physical destination created after review is retained and the source stays untouched", async () => {
   const { app, vault, folder } = await fixture(selectedFiles), plan = selectedPlan(vault);
-  app.saveAll = async () => { await put(folder, "Dest/α.md", "outside writer λ 😀\r\n"); };
+  app.saveAll = async () => assert.fail("A reviewed move must preserve unrelated drafts");
+  const refresh = app.metadataCache.refresh.bind(app.metadataCache); let appeared = false;
+  app.metadataCache.refresh = async () => { await refresh(); if (!appeared) { appeared = true; await put(folder, "Dest/α.md", "outside writer λ 😀\r\n"); } };
   const result = await moveSelectedNotes(app, plan, true, () => true);
   assert.equal(result.moved.length, 0); assert.ok(result.error);
   assert.equal(Buffer.from(lookup(folder, "Dest/α.md").bytes).toString("utf8"), "outside writer λ 😀\r\n");
@@ -632,7 +716,8 @@ test("native folder system trash stages every owner, restores on refusal and com
   assert.deepEqual(log.commits, []);
   assert.ok(dir());
 
-  await assert.rejects(vault.trash(dir(), false), /Vault-local folder trash is not supported/);
+  const originalTrash=vault.trashFolder;let vaultTrashReached=false;vault.trashFolder=async()=>{vaultTrashReached=true;throw Error("Declared folder vault-trash refusal")};
+  await assert.rejects(vault.trash(dir(), false), /Declared folder vault-trash refusal/);assert.equal(vaultTrashReached,true);vault.trashFolder=originalTrash;
   workspace.dirtyAfterStage = true;
   log.trashStages.length = 0; log.rollbacks.length = 0; sent.length = 0;
   await assert.rejects(vault.trash(dir(), true), /open view changed/);
@@ -679,7 +764,7 @@ test("a binary replacement rechecks live file identity and write policy after it
   }
 });
 
-test("adapter binary, remove, rmdir and rename use guarded paths and reject hidden or root paths", async () => {
+test("adapter binary paths and hidden mutations preserve bytes while folder removals retain kind and root guards", async () => {
   const { vault, folder, log } = await fixture({ "Data/seed.bin": Buffer.from([1, 2, 3]), "Data/Sub/x.md": "x\n" });
   const bytes = new Uint8Array([0, 255, 10, 13, 26]);
   await vault.adapter.writeBinary("Data/new.bin", bytes.buffer);
@@ -688,7 +773,12 @@ test("adapter binary, remove, rmdir and rename use guarded paths and reject hidd
   assert.equal(dump(folder)["Data/new.bin"], "\u0009\u0009");
   assert.ok(log.events.some(([name, path]) => name === "modify" && path === "Data/new.bin"));
   await assert.rejects(vault.adapter.rmdir("Data", false), /not empty/);
-  await assert.rejects(vault.adapter.readBinary(".obsidian/app.json"), /hidden|not supported/);
+  await assert.rejects(vault.adapter.readBinary(".obsidian/app.json"), error => error.status === 404);
+  await vault.adapter.writeBinary(".obsidian/cache/bytes.bin", bytes.buffer);
+  assert.deepEqual([...new Uint8Array(await vault.adapter.readBinary(".obsidian/cache/bytes.bin"))], [...bytes]);
+  assert.equal(vault.getAbstractFileByPath(".obsidian/cache/bytes.bin"), null);
+  await vault.adapter.rename(".obsidian/cache/bytes.bin", "Other.bin");assert.deepEqual([...new Uint8Array(await vault.adapter.readBinary("Other.bin"))],[...bytes]);await vault.adapter.remove("Other.bin");
+  await vault.adapter.writeBinary(".obsidian/cache/hidden.bin",bytes.buffer);await vault.adapter.remove(".obsidian/cache/hidden.bin");assert.equal(lookup(folder,".obsidian/cache/hidden.bin"),null);
   await assert.rejects(vault.adapter.remove("/"), /root|not supported/);
   await vault.adapter.remove("Data/seed.bin");
   assert.ok(!lookup(folder, "Data/seed.bin"));
@@ -697,4 +787,208 @@ test("adapter binary, remove, rmdir and rename use guarded paths and reject hidd
   await vault.adapter.rmdir("Data", true);
   assert.ok(!lookup(folder, "Data"));
   assert.equal(sha(Buffer.from(bytes)).length, 64);
+});
+
+test("raw adapter removals refuse selected drafts and retired preparations without saving unrelated dirty sessions",async()=>{
+  const f=await fixture({"Selected.md":"stored\r\n","Unrelated.md":"other\r\n"}),selected={dirty:true,isSaving:false,isReloading:false},unrelated={dirty:true,isSaving:false,isReloading:false};
+  f.workspace.sessions.set("Selected.md",selected);f.workspace.sessions.set("Unrelated.md",unrelated);
+  await assert.rejects(f.vault.adapter.remove("Selected.md"),/Save or reload the selected file/);assert.equal(dump(f.folder)["Selected.md"],"stored\r\n");assert.equal(f.log.saved,0);assert.deepEqual(f.log.prepares,[]);
+  selected.dirty=false;f.workspace.afterPrepare=()=>{f.workspace.retirePrepared=true};await assert.rejects(f.vault.adapter.remove("Selected.md"),/affected adapter view changed/);assert.equal(dump(f.folder)["Selected.md"],"stored\r\n");assert.deepEqual(f.log.commits,[]);assert.deepEqual(f.log.rollbacks,["Selected.md"]);
+  f.workspace.afterPrepare=null;f.workspace.retirePrepared=false;await f.vault.adapter.remove("Selected.md");assert.equal(lookup(f.folder,"Selected.md"),null);assert.deepEqual(f.log.commits,["Selected.md"]);assert.equal(f.workspace.sessions.get("Unrelated.md"),unrelated);assert.equal(unrelated.dirty,true);assert.equal(f.log.saved,0);
+});
+
+test("raw adapter rename retains a dirty source's saved anchor, rejects mismatches and copies actual stored bytes",async()=>{
+  const f=await fixture({"Source.md":"\ufeffstored Ω\r\n","Unrelated.md":"other\r\n"}),file=f.vault.getFileByPath("Source.md"),document=await f.vault.readDocument(file.path),session={dirty:true,isSaving:false,isReloading:false,document,text:"unsaved source Ω"};
+  f.workspace.sessions.set(file.path,session);const version=document.version;session.document={...document,version:"changed"};await assert.rejects(f.vault.adapter.rename("Source.md","Moved.md"),/stored file before renaming/);assert.ok(lookup(f.folder,"Source.md"));assert.equal(lookup(f.folder,"Moved.md"),null);
+  session.document={...document,version};await f.vault.adapter.rename("Source.md","Moved.md");assert.equal(f.vault.getFileByPath("Moved.md"),file);assert.equal(session.dirty,true);assert.equal(session.text,"unsaved source Ω");assert.equal(session.document.version,version);assert.equal(f.log.saved,0);
+  await f.vault.adapter.copy("Moved.md","Copy.md");assert.deepEqual(Buffer.from(lookup(f.folder,"Copy.md").bytes),Buffer.from("\ufeffstored Ω\r\n"));assert.equal(session.text,"unsaved source Ω");assert.equal(f.log.saved,0);
+});
+
+async function entryRemovalReview(f,file,acknowledged=()=>{}){
+ return{...(file instanceof TFolder?{manifest:await f.vault.folderManifest(file),folders:f.vault.getAllLoadedFiles().filter(entry=>entry instanceof TFolder&&entry.path.startsWith(file.path+"/")).map(entry=>entry.path).sort()}:{version:(await f.vault.getFileInfo(file)).version}),current:()=>true,acknowledged};
+}
+
+for (const change of ["file bytes", "folder bytes", "empty directories"]) {
+  test("reviewed copy binds browser " + change + " changed after real FileManager preflight", async () => {
+    const folder = change !== "file bytes", path = folder ? "Reviewed" : "Reviewed.bin", target = folder ? "Copied" : "Copied.bin", saved = Buffer.from([255, 0, 254, 13, 10]);
+    const f = await fixture({ [folder ? path + "/Raw.bin" : path]: saved });
+    if (folder) { await lookup(f.folder, path).getDirectoryHandle("Empty", { create: true }); await f.vault.refresh(); }
+    const source = f.vault.getAbstractFileByPath(path), review = folder ? { manifest: await f.vault.folderManifest(source), folders: [path + "/Empty"] } : { version: (await f.vault.getFileInfo(source)).version };
+    let injected = false, acknowledgements = 0, error;
+    const request = f.host.request.bind(f.host);
+    f.host.request = async (endpoint, method, ...rest) => {
+      if (!injected && endpoint === "/api/files/copy" && method === "POST") {
+        injected = true;
+        if (change === "empty directories") { await lookup(f.folder, path).getDirectoryHandle("Added after review", { create: true }); }
+        else { lookup(f.folder, folder ? path + "/Raw.bin" : path).set(Buffer.from([1, 2, 3, 4, 5])); }
+      }
+      return request(endpoint, method, ...rest);
+    };
+    try { await f.app.fileManager.copyReviewedEntry(source, target, { ...review, current: () => true, acknowledged: () => { acknowledgements++; } }); }
+    catch (issue) { error = issue; }
+    assert.equal(injected, true, "Real FileManager validation reached the real Vault/browser copy request before the external change");
+    assert.ok(error, "A changed reviewed source must refuse, rather than acknowledge newer bytes/tree: " + JSON.stringify({ acknowledgements, copyPresent: !!lookup(f.folder, target) }));
+    assert.equal(acknowledgements, 0); assert.equal(lookup(f.folder, target), null); assert.ok(lookup(f.folder, path)); assert.equal(f.log.saved, 0);
+  });
+}
+test("real browser folder vault trash keeps BOM/CRLF, arbitrary binary and empty descendants while retaining prior trash",async()=>{
+ const f=await fixture({"Dir/A.md":"\ufeffsaved\r\n","Dir/Sub/Raw.bin":Buffer.from([0,255,1,128]),".trash/Dir/Retained.bin":Buffer.from([3,2,1]),"Peer.md":"peer\r\n"});await(await f.folder.getDirectoryHandle("Dir")).getDirectoryHandle("Empty",{create:true});await f.vault.refresh();const source=f.vault.getFolderByPath("Dir"),review=await entryRemovalReview(f,source),receipts=[];
+ f.workspace.sessions.set("Peer.md",{dirty:true,text:"unsaved independent peer"});f.workspace.hasUnsavedChanges=true;await f.app.fileManager.removeReviewedEntry(source,"vault",{...review,acknowledged:r=>receipts.push(r)});assert.equal(f.log.saved,0);assert.equal(receipts.length,1);assert.match(receipts[0].storedPath,/^\.trash\/Dir\./);assert.deepEqual(Buffer.from(lookup(f.folder,receipts[0].storedPath+"/A.md").bytes),Buffer.from("\ufeffsaved\r\n"));assert.deepEqual(Buffer.from(lookup(f.folder,receipts[0].storedPath+"/Sub/Raw.bin").bytes),Buffer.from([0,255,1,128]));assert.equal(lookup(f.folder,receipts[0].storedPath+"/Empty").kind,"directory");assert.deepEqual(Buffer.from(lookup(f.folder,".trash/Dir/Retained.bin").bytes),Buffer.from([3,2,1]));assert.equal(f.vault.getFolderByPath("Dir"),null);assert.equal(f.workspace.sessions.get("Peer.md").dirty,true);assert.equal(f.log.trashStages.length,0);assert.deepEqual(f.log.prepares.toSorted(),["Dir/A.md","Dir/Sub/Raw.bin"]);
+});
+test("real reviewed binary trash acknowledges before failing delete consumers without saving unrelated drafts",async()=>{
+ const bytes=Buffer.from([255,0,254,13,10]),f=await fixture({"Raw.fixturebin":bytes,"Peer.md":"peer\r\n"}),file=f.vault.getFileByPath("Raw.fixturebin"),receipts=[],review=await entryRemovalReview(f,file,r=>receipts.push(r));f.workspace.sessions.set("Peer.md",{dirty:true});f.workspace.hasUnsavedChanges=true;const trigger=f.vault.trigger.bind(f.vault);f.vault.trigger=(name,...args)=>{if(name==="delete"){assert.equal(receipts.length,1);throw Error("Declared delete consumer failure after storage receipt")}return trigger(name,...args)};
+ await assert.rejects(f.app.fileManager.removeReviewedEntry(file,"vault",review),/delete consumer failure/);assert.equal(receipts.length,1);assert.deepEqual(Buffer.from(lookup(f.folder,receipts[0].storedPath).bytes),bytes);assert.equal(f.vault.getFileByPath(file.path),null);assert.equal(f.log.saved,0);assert.deepEqual(f.log.commits,[file.path]);
+});
+test("real reviewed folder receipts precede all descendant delete consumers and keep acknowledged stored bytes after a later refusal",async()=>{
+ const f=await fixture({"Dir/A.md":"a\r\n","Dir/B.bin":Buffer.from([255,0])}),file=f.vault.getFolderByPath("Dir"),receipts=[],review=await entryRemovalReview(f,file,r=>receipts.push(r)),trigger=f.vault.trigger.bind(f.vault);f.vault.trigger=(name,...args)=>{if(name==="delete"){assert.equal(receipts.length,1);throw Error("Declared folder consumer refusal after receipt")}return trigger(name,...args)};await assert.rejects(f.app.fileManager.removeReviewedEntry(file,"vault",review),/acknowledged.*consumers/);assert.equal(receipts.length,1);assert.equal(lookup(f.folder,"Dir"),null);assert.deepEqual(Buffer.from(lookup(f.folder,receipts[0].storedPath+"/B.bin").bytes),Buffer.from([255,0]));assert.deepEqual(f.log.commits.toSorted(),["Dir/A.md","Dir/B.bin"]);assert.equal(f.log.saved,0);
+});
+test("dirty selected descendants and changed reviewed empty folders refuse before real browser storage",async()=>{
+ const f=await fixture({"Dir/A.md":"a\r\n","Peer.md":"peer"}),source=f.vault.getFolderByPath("Dir"),review=await entryRemovalReview(f,source);f.workspace.sessions.set("Dir/A.md",{dirty:true});await assert.rejects(f.app.fileManager.removeReviewedEntry(source,"vault",review),/selected file.*draft was retained/);assert.equal(f.log.prepares.length,0);assert.equal(lookup(f.folder,".trash"),null);f.workspace.sessions.clear();await(await f.folder.getDirectoryHandle("Dir")).getDirectoryHandle("AddedEmpty",{create:true});await assert.rejects(f.app.fileManager.removeReviewedEntry(source,"vault",review),/reviewed folder contents changed/);assert.equal(lookup(f.folder,"Dir/A.md").kind,"file");assert.equal(lookup(f.folder,".trash"),null);assert.equal(f.log.saved,0);
+});
+test("a reviewed clean-view preparation refusal never reaches real folder or binary storage",async()=>{
+ for(const path of["Dir","Raw.bin"]){const f=await fixture({"Dir/A.md":"a","Raw.bin":Buffer.from([0,255])}),file=f.vault.getAbstractFileByPath(path),review=await entryRemovalReview(f,file);f.workspace.retirePrepared=true;await assert.rejects(f.app.fileManager.removeReviewedEntry(file,"vault",review),/affected view|affected views/);assert.ok(lookup(f.folder,path));assert.equal(lookup(f.folder,".trash"),null);assert.equal(f.log.commits.length,0);assert.equal(f.log.rollbacks.length,1);assert.equal(f.log.saved,0)}
+});
+test("partial browser folder trash retains the complete verified copy and surviving source without an acknowledgement or unsafe replay",async()=>{
+ const f=await fixture({"Dir/A.md":"a\r\n","Dir/Sub/B.bin":Buffer.from([0,255])}),file=f.vault.getFolderByPath("Dir"),receipts=[],review=await entryRemovalReview(f,file,r=>receipts.push(r));lookup(f.folder,"Dir/Sub").failRemove="B.bin";await assert.rejects(f.app.fileManager.removeReviewedEntry(file,"vault",review),/partial or unconfirmed.*copied.*\.trash\/Dir.*Both locations are retained/);assert.equal(receipts.length,0);assert.equal(lookup(f.folder,"Dir/A.md"),null);assert.deepEqual(Buffer.from(lookup(f.folder,"Dir/Sub/B.bin").bytes),Buffer.from([0,255]));assert.equal(Buffer.from(lookup(f.folder,".trash/Dir/A.md").bytes).toString(),"a\r\n");assert.deepEqual(Buffer.from(lookup(f.folder,".trash/Dir/Sub/B.bin").bytes),Buffer.from([0,255]));assert.deepEqual(f.log.commits,["Dir/A.md"]);assert.deepEqual(f.log.rollbacks,["Dir/Sub/B.bin"]);assert.equal(f.log.saved,0);
+});
+test("real reviewed permanent folder removal uses the complete manifest and preserves unrelated dirty sessions",async()=>{
+ const f=await fixture({"Dir/A.md":"a","Dir/B.bin":Buffer.from([0,255]),"Peer.md":"peer"}),file=f.vault.getFolderByPath("Dir"),receipts=[],review=await entryRemovalReview(f,file,r=>receipts.push(r));f.workspace.sessions.set("Peer.md",{dirty:true});f.workspace.hasUnsavedChanges=true;await f.app.fileManager.removeReviewedEntry(file,"permanent",review);assert.equal(lookup(f.folder,"Dir"),null);assert.equal(lookup(f.folder,".trash"),null);assert.equal(receipts[0].storedPath,null);assert.equal(receipts[0].mode,"permanent");assert.equal(f.workspace.sessions.get("Peer.md").dirty,true);assert.equal(f.log.saved,0);
+});
+test("real cached-read-only reviewed folder and binary removal refuses before mutation, view preparation or transport",async()=>{
+ const f=await fixture({"Dir/A.md":"a","Raw.bin":Buffer.from([0,255])}),folder=f.vault.getFolderByPath("Dir"),file=f.vault.getFileByPath("Raw.bin"),reviews=[await entryRemovalReview(f,folder),await entryRemovalReview(f,file)];f.vault.readOnly=true;for(const[entry,review]of[[folder,reviews[0]],[file,reviews[1]]])await assert.rejects(f.app.fileManager.removeReviewedEntry(entry,"vault",review),/read-only/);assert.equal(f.log.saved,0);assert.equal(f.log.prepares.length,0);assert.ok(lookup(f.folder,"Dir/A.md"));assert.ok(lookup(f.folder,"Raw.bin"));assert.equal(lookup(f.folder,".trash"),null);
+});
+
+test("complete stored-tree preflight refuses a changed later folder before removing an earlier selected binary",async()=>{
+ for(const change of ["added empty directory","removed empty directory","added file","removed file"]){
+  const bytes=Buffer.from([255,0,254,13,10]),f=await fixture({"Earlier.bin":bytes,"Later/Child.md":"saved child\r\n","Later/Keep.bin":Buffer.from([0,255,1])});
+  await lookup(f.folder,"Later").getDirectoryHandle("Empty",{create:true});await f.vault.refresh();
+  // Real Vault/FileManager/BrowserVault/storage; the existing fixture's workspace and this source document are declared recording boundaries.
+  Object.assign(f.workspace,{windows:[],registeredViewCreators:{},viewTypeForExtension:()=>null});
+  const doc={defaultView:{closed:false},body:{isConnected:true}},selected=[f.vault.getFileByPath("Earlier.bin"),f.vault.getFolderByPath("Later")],captured=captureFileMove(f.app,selected,doc);assert.ok(captured);
+  const operation=new FileRemovalOperation(captured,()=>true);await operation.review("vault");
+  if(change==="added empty directory")await lookup(f.folder,"Later").getDirectoryHandle("External empty",{create:true});
+  if(change==="removed empty directory")await lookup(f.folder,"Later").removeEntry("Empty");
+  if(change==="added file")await put(f.folder,"Later/External.bin",Buffer.from([128,0,255]));
+  if(change==="removed file")await lookup(f.folder,"Later").removeEntry("Keep.bin");
+  assert.equal(f.vault.getFolderByPath("Later/External empty"),null,"The external change must not refresh the cached model");
+  const result=await operation.confirm("vault");assert.ok(result.error,change);
+  assert.equal(result.completed.length,0,"No earlier selected root may be removed before the complete later stored tree is checked: "+change);
+  assert.deepEqual(Buffer.from(lookup(f.folder,"Earlier.bin").bytes),bytes);assert.ok(lookup(f.folder,"Later/Child.md"));assert.equal(lookup(f.folder,".trash"),null);assert.equal(f.log.saved,0);assert.equal(f.log.prepares.length,0);
+ }
+});
+
+test("reviewed folder directory lists refuse an external empty tree added during a real queued link decision",async()=>{
+ const f=await fixture({"Source/Child.md":"\ufeff# Saved child\r\n","Outside.md":"[[Source/Child]]\r\n"});
+ await lookup(f.folder,"Source").getDirectoryHandle("Empty",{create:true});await f.vault.refresh();
+ const source=f.vault.getFolderByPath("Source"),manifest=await f.vault.folderManifest(source),folders=["Source/Empty"];let decisions=0,acknowledgements=0,error;
+ try{await f.app.fileManager.moveReviewedEntry(source,"Renamed",{manifest,folders,current:()=>true,acknowledged:()=>{acknowledgements++}},async()=>{
+  decisions++;await lookup(f.folder,"Source").getDirectoryHandle("External empty",{create:true});return false;
+ })}catch(issue){error=issue}
+ assert.equal(decisions,1,"The actual FileManager must reach its ordinary link decision before the external change");
+ assert.ok(error,"The queued folder decision must not move a tree with unreviewed empty directories: "+JSON.stringify({acknowledgements,sourcePresent:!!lookup(f.folder,"Source"),destinationPresent:!!lookup(f.folder,"Renamed")}));
+ assert.match(error.message,/descendant folders|reviewed.*folder|folder.*changed/i);assert.equal(acknowledgements,0);assert.equal(lookup(f.folder,"Renamed"),null);assert.ok(lookup(f.folder,"Source/Empty"));assert.ok(lookup(f.folder,"Source/External empty"));assert.deepEqual(Buffer.from(lookup(f.folder,"Source/Child.md").bytes),Buffer.from("\ufeff# Saved child\r\n"));assert.equal(Buffer.from(lookup(f.folder,"Outside.md").bytes).toString(),"[[Source/Child]]\r\n");assert.equal(f.log.saved,0);
+});
+
+function mixedRename(f,paths,decide=async()=>true){
+ Object.assign(f.workspace,{windows:[],registeredViewCreators:{},viewTypeForExtension:()=>null});
+ const captured=captureFileMove(f.app,paths.map(path=>f.vault.getAbstractFileByPath(path)),{defaultView:{closed:false},body:{isConnected:true}});assert.ok(captured);
+ return new FileRenameOperation(captured,()=>true,decide);
+}
+
+function mixedCopy(f, paths, acknowledged = () => {}) {
+  Object.assign(f.workspace, { windows: [], registeredViewCreators: {}, viewTypeForExtension: () => null });
+  const captured = captureFileMove(f.app, paths.map(path => f.vault.getAbstractFileByPath(path)), { defaultView: { closed: false }, body: { isConnected: true } });
+  assert.ok(captured); return new FileCopyOperation(captured, () => true, acknowledged);
+}
+
+test("real mixed copy destination review reserves collision names and preserves raw originals, empty trees and dirty peers", async () => {
+  const bytes = Buffer.from([255, 0, 254, 13, 10]), f = await fixture({ "Tree/Child.md": "\ufeffsaved child\r\n", "Tree/Raw.bin": bytes, "Saved.md": "\ufeffsaved note\r\n", "Raw.bin": bytes, "Dest/Saved.md": "existing\r\n", "Peer.md": "stored peer\r\n" });
+  await lookup(f.folder, "Tree").getDirectoryHandle("Empty", { create: true }); await f.vault.refresh(); const source = f.vault.getFolderByPath("Tree"), note = f.vault.getFileByPath("Saved.md"), peer = { dirty: true, text: "Unwritten peer" }; f.workspace.sessions.set("Peer.md", peer); f.workspace.hasUnsavedChanges = true;
+  const operation = mixedCopy(f, ["Tree", "Tree/Child.md", "Saved.md", "Raw.bin"]), review = await operation.review("Dest");
+  assert.deepEqual(review.items.map(item => item.to), ["Dest/Tree", "Dest/Saved 1.md", "Dest/Raw.bin"]); assert.equal(lookup(f.folder, "Dest/Tree"), null);
+  assert.equal((await operation.confirm("Dest")).error, null); assert.equal(operation.completed.size, 3);
+  assert.equal(f.vault.getFolderByPath("Tree"), source); assert.equal(f.vault.getFileByPath("Saved.md"), note); assert.notEqual(f.vault.getFolderByPath("Dest/Tree"), source);
+  assert.deepEqual(Buffer.from(lookup(f.folder, "Dest/Tree/Raw.bin").bytes), bytes); assert.deepEqual(Buffer.from(lookup(f.folder, "Dest/Raw.bin").bytes), bytes);
+  assert.equal(Buffer.from(lookup(f.folder, "Dest/Tree/Child.md").bytes).toString(), "\ufeffsaved child\r\n"); assert.equal(Buffer.from(lookup(f.folder, "Dest/Saved 1.md").bytes).toString(), "\ufeffsaved note\r\n"); assert.equal(Buffer.from(lookup(f.folder, "Dest/Saved.md").bytes).toString(), "existing\r\n"); assert.ok(lookup(f.folder, "Dest/Tree/Empty")); assert.equal(f.workspace.sessions.get("Peer.md"), peer); assert.equal(f.log.saved, 0);
+});
+
+test("real mixed copies reserve distinct root names for equal basenames and same-parent originals", async () => {
+  const f = await fixture({ "A/Same.md": "first\r\n", "B/Same.md": "second\n", "Same.md": "existing\r\n" }), operation = mixedCopy(f, ["A/Same.md", "B/Same.md", "Same.md"]);
+  const review = await operation.review("/"); assert.deepEqual(review.items.map(item => item.to), ["Same 1.md", "Same 2.md", "Same 3.md"]);
+  assert.equal((await operation.confirm("/")).error, null); for (const [path, content] of [["Same 1.md", "first\r\n"], ["Same 2.md", "second\n"], ["Same 3.md", "existing\r\n"]]) assert.equal(Buffer.from(lookup(f.folder, path).bytes).toString(), content); assert.equal(f.log.saved, 0);
+});
+
+test("real mixed copy creates a reviewed missing nested destination only on confirmation", async () => {
+  const f = await fixture({ "Source.md": "\ufeffsaved\r\n", "Raw.bin": Buffer.from([0, 255]) }), operation = mixedCopy(f, ["Source.md", "Raw.bin"]);
+  await operation.review("New/Nested", true); assert.equal(lookup(f.folder, "New"), null);
+  const result = await operation.confirm("New/Nested", true); assert.equal(result.error, null); assert.deepEqual(operation.created, ["New/Nested"]); assert.equal(Buffer.from(lookup(f.folder, "New/Nested/Source.md").bytes).toString(), "\ufeffsaved\r\n"); assert.deepEqual(Buffer.from(lookup(f.folder, "New/Nested/Raw.bin").bytes), Buffer.from([0, 255])); assert.equal(f.log.saved, 0);
+});
+
+test("real mixed copy keeps post-acknowledgement outcomes before create consumers and retries only unfinished roots", async () => {
+  const f = await fixture({ "First.md": "first\r\n", "Second.bin": Buffer.from([255, 0]), "Dest/Keep.md": "keep" }), operation = mixedCopy(f, ["First.md", "Second.bin"]), calls = [], copy = f.app.fileManager.copyReviewedEntry.bind(f.app.fileManager); let denyConsumer = true;
+  f.app.fileManager.copyReviewedEntry = (...args) => { calls.push(args[0].path); return copy(...args); };
+  f.vault.on("create", file => { if (file.path === "Dest/First.md") { assert.equal(operation.completed.size, 1, "The operation records the real receipt before consumer callbacks"); if (denyConsumer) throw Error("Declared create consumer refusal after real acknowledgement"); } });
+  await operation.review("Dest"); const first = await operation.confirm("Dest"); assert.equal(first.completed.length, 1); assert.equal(first.remaining, 1); assert.ok(first.error); assert.ok(lookup(f.folder, "Dest/First.md")); assert.equal(lookup(f.folder, "Dest/Second.bin"), null); denyConsumer = false;
+  assert.equal((await operation.confirm("Dest")).error, null); assert.deepEqual(calls, ["First.md", "Second.bin"]); assert.deepEqual(Buffer.from(lookup(f.folder, "Dest/Second.bin").bytes), Buffer.from([255, 0])); assert.equal(f.log.saved, 0);
+});
+
+test("real mixed copy retries only the final refused binary with its original fixed name", async () => {
+  const f = await fixture({ "First.md": "first\r\n", "Raw.bin": Buffer.from([255, 0]), "Dest/Raw.bin": "occupied" }), operation = mixedCopy(f, ["First.md", "Raw.bin"]), calls = [], copy = f.app.fileManager.copyReviewedEntry.bind(f.app.fileManager); let deny = true;
+  f.app.fileManager.copyReviewedEntry = async (...args) => { calls.push([args[0].path, args[1]]); if (deny && args[0].path === "Raw.bin") throw Error("Declared final binary refusal before storage"); return copy(...args); };
+  await operation.review("Dest"); const first = await operation.confirm("Dest"); assert.equal(first.completed.length, 1); assert.equal(first.remaining, 1); assert.match(first.error, /final binary refusal/); await assert.rejects(operation.review("/"), /fixed remaining destinations/); deny = false;
+  // A refused attempt to choose another folder cannot silently reserve new names or erase the retained plan.
+  await operation.review("Dest"); assert.equal((await operation.confirm("Dest")).error, null); assert.deepEqual(calls, [["First.md", "Dest/First.md"], ["Raw.bin", "Dest/Raw 1.bin"], ["Raw.bin", "Dest/Raw 1.bin"]]); assert.equal(Buffer.from(lookup(f.folder, "Dest/Raw.bin").bytes).toString(), "occupied");
+});
+
+test("real mixed copy refuses a changed later folder before publishing an earlier selected file", async () => {
+  const f = await fixture({ "First.bin": Buffer.from([255, 0]), "Later/A.md": "saved\r\n", "Dest/Keep.md": "keep" }), operation = mixedCopy(f, ["First.bin", "Later"]), copy = f.app.fileManager.copyReviewedEntry.bind(f.app.fileManager); let calls = 0;
+  f.app.fileManager.copyReviewedEntry = (...args) => { calls++; return copy(...args); }; await operation.review("Dest"); await lookup(f.folder, "Later").getDirectoryHandle("External empty", { create: true }); await f.vault.refresh();
+  const result = await operation.confirm("Dest"); assert.ok(result.error); assert.equal(result.completed.length, 0); assert.equal(calls, 0); assert.equal(lookup(f.folder, "Dest/First.bin"), null); assert.equal(lookup(f.folder, "Dest/Later"), null); assert.ok(lookup(f.folder, "Later/External empty"));
+});
+
+test("real mixed copy retires a lost acknowledgement and retains both complete physical locations without replay", async () => {
+  const bytes = Buffer.from([0, 255, 13, 10]), f = await fixture({ "Tree/A.md": "\ufeffsaved\r\n", "Tree/Raw.bin": bytes, "Dest/Keep.md": "keep" }), operation = mixedCopy(f, ["Tree"]), request = f.host.request.bind(f.host); let copies = 0;
+  f.host.request = async (endpoint, method, ...rest) => { const response = await request(endpoint, method, ...rest); if (endpoint === "/api/files/copy" && method === "POST") { copies++; assert.equal(response.status, 200); return { status: 500, error: "Declared lost successful copy acknowledgement" }; } return response; };
+  await operation.review("Dest"); const result = await operation.confirm("Dest"); assert.equal(result.completed.length, 0); assert.equal(result.retired, true); assert.match(result.error, /unconfirmed.*Tree.*Dest\/Tree/); assert.doesNotMatch(result.error, /Host 500/);
+  // FileManager may refresh the real physical inventory after a failed response. Observation does not invent a receipt.
+  assert.equal(operation.completed.size, 0); const observed = f.vault.getFolderByPath("Dest/Tree"); if (observed) assert.notEqual(observed, f.vault.getFolderByPath("Tree"));
+  for (const path of ["Tree/Raw.bin", "Dest/Tree/Raw.bin"]) assert.deepEqual(Buffer.from(lookup(f.folder, path).bytes), bytes); assert.equal((await operation.confirm("Dest")).retired, true); assert.equal(copies, 1); assert.equal(f.log.saved, 0);
+});
+const mixedRenameOptions={find:"",replace:"",prefix:"Renamed ",suffix:""};
+
+test("real mixed rename keeps raw bytes, empty folders and acknowledged roots while retrying only an unfinished binary",async()=>{
+ const raw=Buffer.from([255,0,254,13,10]),f=await fixture({"Tree/Child.md":"\ufeffsaved child\r\n","Tree/Raw.bin":raw,"Saved.md":"\ufeffsaved note\r\n","Raw.fixturebin":raw,"Peer.md":"stored peer\r\n"});
+ await lookup(f.folder,"Tree").getDirectoryHandle("Empty",{create:true});await f.vault.refresh();const original=f.vault.getFolderByPath("Tree"),child=f.vault.getFileByPath("Tree/Child.md"),note=f.vault.getFileByPath("Saved.md"),draft={dirty:true,text:"unwritten independent peer"};f.workspace.sessions.set("Peer.md",draft);f.workspace.hasUnsavedChanges=true;
+ const operation=mixedRename(f,["Tree","Tree/Child.md","Saved.md","Raw.fixturebin"]),calls=[],move=f.app.fileManager.moveReviewedEntry.bind(f.app.fileManager);let deny=true;
+ f.app.fileManager.moveReviewedEntry=async(...args)=>{calls.push(args[0].path);if(deny&&args[0].path==="Raw.fixturebin")throw Error("Declared final binary refusal before storage");return move(...args)};
+ await operation.review(mixedRenameOptions,false);const first=await operation.confirm(mixedRenameOptions,false);assert.equal(first.completed.length,2);assert.equal(first.remaining,1);assert.match(first.error,/Declared final binary refusal/);assert.equal(f.vault.getFolderByPath("Renamed Tree"),original);assert.equal(f.vault.getFileByPath("Renamed Tree/Child.md"),child);assert.equal(f.vault.getFileByPath("Renamed Saved.md"),note);deny=false;assert.equal((await operation.confirm(mixedRenameOptions,false)).error,null);
+ assert.deepEqual(calls,["Tree","Saved.md","Raw.fixturebin","Raw.fixturebin"]);assert.deepEqual(Buffer.from(lookup(f.folder,"Renamed Tree/Raw.bin").bytes),raw);assert.deepEqual(Buffer.from(lookup(f.folder,"Renamed Raw.fixturebin").bytes),raw);assert.deepEqual(Buffer.from(lookup(f.folder,"Renamed Tree/Child.md").bytes),Buffer.from("\ufeffsaved child\r\n"));assert.deepEqual(Buffer.from(lookup(f.folder,"Renamed Saved.md").bytes),Buffer.from("\ufeffsaved note\r\n"));assert.equal(lookup(f.folder,"Renamed Tree/Empty").kind,"directory");assert.equal(f.workspace.sessions.get("Peer.md"),draft);assert.equal(draft.dirty,true);assert.equal(f.log.saved,0);
+});
+
+test("real mixed folder renames adopt only acknowledged reference versions in later selected folders",async()=>{
+ const f=await fixture({"First/a.md":"\ufeff[[Second/b]]\r\n","Second/b.md":"\ufeff[[First/a]]\r\n","Outside.md":"[[First/a]] [[Second/b]]\r\n","First/Raw.bin":Buffer.from([255,0])}),operation=mixedRename(f,["First","Second"]),first=f.vault.getFolderByPath("First"),second=f.vault.getFolderByPath("Second");
+ await operation.review(mixedRenameOptions,true);const result=await operation.confirm(mixedRenameOptions,true);assert.equal(result.error,null);assert.equal(result.completed.length,2);assert.equal(f.vault.getFolderByPath("Renamed First"),first);assert.equal(f.vault.getFolderByPath("Renamed Second"),second);assert.equal(Buffer.from(lookup(f.folder,"Renamed First/a.md").bytes).toString(),"\ufeff[[Renamed Second/b]]\r\n");assert.equal(Buffer.from(lookup(f.folder,"Renamed Second/b.md").bytes).toString(),"\ufeff[[Renamed First/a]]\r\n");assert.equal(Buffer.from(lookup(f.folder,"Outside.md").bytes).toString(),"[[Renamed First/a]] [[Renamed Second/b]]\r\n");assert.deepEqual(Buffer.from(lookup(f.folder,"Renamed First/Raw.bin").bytes),Buffer.from([255,0]));assert.equal(f.log.saved,0);
+});
+
+test("real mixed rename retains dirty incoming references until link updates are explicitly turned off",async()=>{
+ const f=await fixture({"Source/a.md":"saved\r\n","Outside.md":"[[Source/a]]\r\n"}),draft={dirty:true,text:"[[Source/a]]\r\nUnwritten draft"},operation=mixedRename(f,["Source"]);f.workspace.sessions.set("Outside.md",draft);f.workspace.hasUnsavedChanges=true;
+ await operation.review(mixedRenameOptions,true);const refused=await operation.confirm(mixedRenameOptions,true);assert.ok(refused.error);assert.equal(refused.completed.length,0);assert.ok(lookup(f.folder,"Source/a.md"));assert.equal(lookup(f.folder,"Renamed Source"),null);assert.equal(f.workspace.sessions.get("Outside.md"),draft);assert.equal(draft.dirty,true);
+ await operation.review(mixedRenameOptions,false);assert.equal((await operation.confirm(mixedRenameOptions,false)).error,null);assert.ok(lookup(f.folder,"Renamed Source/a.md"));assert.equal(Buffer.from(lookup(f.folder,"Outside.md").bytes).toString(),"[[Source/a]]\r\n");assert.equal(f.workspace.sessions.get("Outside.md"),draft);assert.equal(f.log.saved,0);
+});
+
+test("real mixed rename retires an unconfirmed partial folder copy without removing unknown destinations or replaying storage",async()=>{
+ const f=await fixture({"Tree/A.md":"\ufeffa\r\n","Tree/Sub/Raw.bin":Buffer.from([255,0])}),operation=mixedRename(f,["Tree"]),move=f.app.fileManager.moveReviewedEntry.bind(f.app.fileManager);let calls=0;f.app.fileManager.moveReviewedEntry=(...args)=>{calls++;return move(...args)};lookup(f.folder,"Tree/Sub").failRemove="Raw.bin";
+ await operation.review(mixedRenameOptions,false);const result=await operation.confirm(mixedRenameOptions,false);assert.equal(result.retired,true);assert.equal(result.completed.length,0);assert.match(result.error,/Both locations are retained/);assert.match(result.error,/outcome is unconfirmed/);assert.equal(lookup(f.folder,"Tree/A.md"),null);assert.deepEqual(Buffer.from(lookup(f.folder,"Tree/Sub/Raw.bin").bytes),Buffer.from([255,0]));assert.deepEqual(Buffer.from(lookup(f.folder,"Renamed Tree/A.md").bytes),Buffer.from("\ufeffa\r\n"));assert.deepEqual(Buffer.from(lookup(f.folder,"Renamed Tree/Sub/Raw.bin").bytes),Buffer.from([255,0]));await operation.confirm(mixedRenameOptions,false);assert.equal(calls,1);assert.equal(f.log.saved,0);
+});
+
+test("browser reviewed folder directories are rechecked after reference writes and rollback only their own edits",async()=>{
+ const original="\ufeff[[Source/a]]\r\n",f=await fixture({"Source/a.md":"source\r\n","Outside.md":original}),source=f.vault.getFolderByPath("Source"),manifest=await f.vault.folderManifest(source),outside=lookup(f.folder,"Outside.md"),set=outside.set.bind(outside);let injected=false;
+ outside.set=value=>{set(value);if(!injected){injected=true;lookup(f.folder,"Source").child("External empty","directory",true)}};
+ await assert.rejects(f.app.fileManager.moveReviewedEntry(source,"Renamed",{manifest,folders:[],current:()=>true,acknowledged:()=>assert.fail("The changed tree must not be acknowledged")},async()=>true),/descendant folders|folder.*changed/i);
+ assert.equal(injected,true);assert.equal(lookup(f.folder,"Renamed"),null);assert.ok(lookup(f.folder,"Source/External empty"));assert.equal(Buffer.from(lookup(f.folder,"Outside.md").bytes).toString(),original);assert.equal(f.log.saved,0);
+});
+
+test("read-only mixed rename and invalid link flags refuse before any writer or source preparation",async()=>{
+ const f=await fixture({"Source/a.md":"saved\r\n","Raw.bin":Buffer.from([0,255])}),operation=mixedRename(f,["Source","Raw.bin"]),move=f.app.fileManager.moveReviewedEntry.bind(f.app.fileManager);let calls=0;f.app.fileManager.moveReviewedEntry=(...args)=>{calls++;return move(...args)};f.vault.readOnly=true;await assert.rejects(operation.review(mixedRenameOptions,false),/changed/);assert.equal(calls,0);f.vault.readOnly=false;
+ await assert.rejects(move(f.vault.getFileByPath("Raw.bin"),"New.bin",{current:()=>true,version:"unused",acknowledged:()=>assert.fail("No invalid-flag acknowledgement")},async()=>true,"false"),/whether to update links/);assert.ok(lookup(f.folder,"Raw.bin"));assert.equal(lookup(f.folder,"New.bin"),null);assert.equal(f.log.saved,0);
 });

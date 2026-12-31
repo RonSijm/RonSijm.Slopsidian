@@ -7,8 +7,12 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".wasm": "application/wasm", ".txt": "text/plain; charset=utf-8" };
 
-export async function startWebServer({ port = 5173, output = join(root, ".runtime", "web") } = {}) {
+export async function startWebServer({ port = 5173, output = join(root, ".runtime", "web"), cacheImmutable = false } = {}) {
   const directory = join(output, "wwwroot");
+  if (cacheImmutable && await readFile(join(output,".slopsidian-web-output"),"utf8") !== "fresh isolated web publish\n") {
+    throw new Error("Cacheable measurements require a fresh isolated immutable publication.");
+  }
+  const cacheControl = cacheImmutable ? "public, max-age=3600, immutable" : "no-store";
   const { basePath } = JSON.parse(await readFile(join(output, "publish-info.json"), "utf8"));
   const server = createServer(async (request, response) => {
     try {
@@ -38,7 +42,7 @@ export async function startWebServer({ port = 5173, output = join(root, ".runtim
         return;
       }
       const content = await readFile(file);
-      response.writeHead(200, { "Content-Type": types[extname(file)] ?? "application/octet-stream", "Cache-Control": "no-store", "Content-Length": content.length });
+      response.writeHead(200, { "Content-Type": types[extname(file)] ?? "application/octet-stream", "Cache-Control": cacheControl, "Content-Length": content.length });
       response.end(request.method === "HEAD" ? undefined : content);
     } catch (error) {
       if (error.code === "ENOENT") {
@@ -56,7 +60,7 @@ export async function startWebServer({ port = 5173, output = join(root, ".runtim
     server.listen(port, "127.0.0.1", resolve);
   });
   const endpoint = `http://127.0.0.1:${server.address().port}${basePath}`;
-  return { server, endpoint, close: () => new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve())) };
+  return { server, endpoint, cacheControl, close: () => new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve())) };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

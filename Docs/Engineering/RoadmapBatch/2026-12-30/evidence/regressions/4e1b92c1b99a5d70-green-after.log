@@ -1,0 +1,45 @@
+✔ callback query append retains native separators, duplicate keys, fragments and URI encoding (383.0186ms)
+✔ URI callbacks native: disabled is inert; enabled emits exact file fields and the active address (5.7705ms)
+✔ URI callbacks browser: disabled is inert; enabled emits exact file fields and the active address (2.7853ms)
+✔ the hook returns a native-shaped NotFound error only while the preference is enabled (0.6972ms)
+✔ unsupported callback import "true" remains disabled without rewriting it (0.44ms)
+✔ unsupported callback import "false" remains disabled without rewriting it (0.278ms)
+✔ unsupported callback import 1 remains disabled without rewriting it (0.2878ms)
+✔ unsupported callback import null remains disabled without rewriting it (0.2908ms)
+✔ unsupported callback import {} remains disabled without rewriting it (0.3977ms)
+✔ an accepted callback refuses a changed disable before reaching the external host (1.901ms)
+✔ an accepted callback refuses a changed epoch before reaching the external host (0.9589ms)
+✔ an accepted callback refuses a changed root before reaching the external host (0.6305ms)
+✔ an accepted callback refuses a changed file before reaching the external host (0.4716ms)
+✔ an accepted callback refuses a changed workspace before reaching the external host (0.4503ms)
+✔ an accepted callback refuses a changed configuration before reaching the external host (0.7629ms)
+✔ callback refuses a renderer/local-file destination: file:///C:/Windows/ignored.txt (0.7966ms)
+✔ callback refuses a renderer/local-file destination: javascript:ignored() (0.5196ms)
+✔ callback refuses a renderer/local-file destination: data:text/plain,ignored (0.6722ms)
+✔ callback refuses a renderer/local-file destination: about:blank (0.3643ms)
+✔ callback refuses a renderer/local-file destination: blob:https://example.invalid/fixture (0.242ms)
+✔ callback refuses a renderer/local-file destination: not an absolute URI (0.2698ms)
+✔ protocol callbacks await the actual external acknowledgement and retained ingress refuses a same-root reset (9.7059ms)
+✔ a failed save prevents cache reads, cache changes and native relaunch (1.167ms)
+✔ a held pre-rebuild save refuses changed epoch without reading metadata (0.6038ms)
+✔ a held pre-rebuild save refuses changed root without reading metadata (0.2482ms)
+✔ a held pre-rebuild save refuses changed workspace without reading metadata (0.2304ms)
+✔ a held pre-rebuild save refuses changed dirty without reading metadata (0.3329ms)
+✔ a held pre-rebuild save refuses changed owner without reading metadata (0.2799ms)
+✔ an already dirty peer refuses rebuilding before any save or index I/O (0.299ms)
+✔ cache rebuild reparses unchanged versions, retains old caches until success and preserves live document identity (32.5883ms)
+✔ queued cache rebuild refuses a changed settings owner before new I/O (included snapshot) (6.9286ms)
+✔ queued cache rebuild refuses a changed dirty peer before new I/O (included snapshot) (4.2978ms)
+✔ queued cache rebuild refuses a changed settings owner before new I/O (separate snapshot) (2.4949ms)
+✔ queued cache rebuild refuses a changed dirty peer before new I/O (separate snapshot) (2.5293ms)
+✔ refused forced refresh cannot turn an ordinary queued revision poll into an index read (1.765ms)
+✔ cache rebuild refuses a changed settings owner before a sequential fallback snapshot read (1.5311ms)
+✔ cache rebuild refuses a changed dirty peer before a sequential fallback snapshot read (1.2221ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 731.2177

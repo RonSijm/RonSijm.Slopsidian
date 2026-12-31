@@ -13,6 +13,7 @@ import { WebHistoryView } from "./web-history-view";
 import { WebFavicons } from "./web-favicons";
 import { WebSiteZoom } from "./web-site-zoom";
 import { Menu } from "./menu";
+import { captureWebPaneOwner } from "./web-pane-owner";
 import { siteZoomOrigin } from "../shared/web-site-zoom.cjs";
 import { WebReaderFrame } from "./web-reader-frame";
 import { readerArticle } from "./web-reader-policy";
@@ -49,6 +50,7 @@ interface SiteZoomReview {
   root: string | null; lifetime: number; generation: number; owner: number;
   navigationId: number; zoomRevision: number; origin: string; factor: number;
 }
+type WebPaneAction = "save" | "find" | "external" | WebZoomAction;
 
 export class WebViewers {
   readonly id = "webviewer";
@@ -78,10 +80,11 @@ export class WebViewers {
         { id: "webviewer:open", name: "Open web viewer", callback: () => core.run(() => this.openUrl(String(this.options.homepage || "about:blank"), true)) },
         { id: "webviewer:manage-filters", name: "Manage web viewer ad filters", callback: () => core.run(async () => this.openFilters()) },
         { id: "webviewer:open-history", name: "Show web history", callback: () => core.run(() => this.openHistory()) },
-        { id: "webviewer:save-to-vault", name: "Save web article to vault", checkCallback: checking => {
+        { id: "webviewer:save-to-vault", name: "Save to vault", icon: "lucide-file-down", checkCallback: checking => {
           const view = this.app.workspace.getActiveViewOfType(WebViewerView);
-          if (!view) { return false; }
-          if (!checking) { view.saveAsMarkdown(); }
+          const action = view?.getPaneMenuAction("save");
+          if (!action?.enabled) { return false; }
+          if (!checking) { void action.run().catch(reportError); }
           return true;
         } },
         { id: "webviewer:save-page-to-vault", name: "Save web page to vault", checkCallback: checking => {
@@ -116,11 +119,13 @@ export class WebViewers {
         } },
         ...(["in", "out", "reset"] as const).map(action => ({
           id: "webviewer:zoom-" + action,
-          name: action === "reset" ? "Reset web page zoom" : "Zoom " + action + " web page",
+          name: action === "reset" ? "Reset zoom" : "Zoom " + action,
+          icon: action === "reset" ? "rotate-cw" : "zoom-" + action,
           checkCallback: (checking: boolean): boolean => {
             const view = this.app.workspace.getActiveViewOfType(WebViewerView);
-            if (!view) { return false; }
-            if (!checking) { void view.changeZoom(action).catch(reportError); }
+            const offered = view?.getPaneMenuAction(action);
+            if (!offered?.enabled) { return false; }
+            if (!checking) { void offered.run().catch(reportError); }
             return true;
           },
         })),
@@ -249,7 +254,7 @@ export class WebViewerView extends ItemView {
     const ipc = webViewerIpc();
     if (!ipc) { throw new Error("Web viewer requires the desktop application."); }
     this.ipc = ipc;
-    this.headerEl.hidden = true;
+    this.headerEl.classList.add("view-header-always-show");
     this.contentEl.classList.add("webviewer");
     this.contentEl.dataset.webviewer = leaf.id;
     const toolbar = document.createElement("form");
@@ -454,6 +459,48 @@ export class WebViewerView extends ItemView {
   }
 
   override onResize(): void { this.scheduleBounds(); }
+  /** Committed page identity for Bookmarks; this neither focuses nor queries the native guest. */
+  getBookmarkTarget(requireVisible = true): { url: string; title: string; current(): boolean } | null {
+    const owner = captureWebPaneOwner(this, this.provider, requireVisible), url = this.url, title = this.getDisplayText(), navigation = this.navigationId;
+    const current = (): boolean => owner.current() && this.created && !this.disposed && this.navigationId > 0 && !this.loading && !this.message.textContent
+      && this.url === url && this.navigationId === navigation && this.getDisplayText() === title;
+    return /^https?:\/\//i.test(url) && current() ? { url, title, current } : null;
+  }
+  override onPaneMenu(menu: Menu, source: string): void {
+    super.onPaneMenu(menu, source);
+    for (const [action, title, icon, section] of [
+      ["save", "Save to vault", "lucide-file-down", ""],
+      ["find", "Find...", "lucide-file-search", "action"],
+      ["external", "Open in default browser", "lucide-globe-2", "action"],
+      ["in", "Zoom in", "zoom-in", "zoom"],
+      ["reset", "Reset zoom", "rotate-cw", "zoom"],
+      ["out", "Zoom out", "zoom-out", "zoom"],
+    ] as const) {
+      const offered = this.getPaneMenuAction(action);
+      menu.addItem(item => { item.setTitle(title).setIcon(icon).setSection(section).setDisabled(!offered.enabled).onClick(() => offered.run()); item.dom.dataset.webPaneAction = action; });
+    }
+  }
+  /** Capability checks capture identity only; page capture and native work begin on invocation. */
+  getPaneMenuAction(action: WebPaneAction): { enabled: boolean; run(): Promise<void> } {
+    const owner = captureWebPaneOwner(this, this.provider), url = this.url, navigation = this.navigationId, zoom = this.zoomRevision, reader = this.reader, generation = this.readerGeneration;
+    const current = (ownedMutation = false): boolean => owner.current(ownedMutation) && this.created && !this.disposed && this.url === url && this.navigationId === navigation
+      && this.zoomRevision === zoom && this.reader === reader && this.readerGeneration === generation;
+    const available = (): boolean => action === "save" ? !this.app.vault.readOnly && this.canSavePage()
+      : action === "external" ? !this.loading && /^https?:\/\//i.test(url) && !this.message.textContent
+      : action === "in" ? this.zoomFactor < WEB_ZOOM_MAX : action === "out" ? this.zoomFactor > WEB_ZOOM_MIN : action !== "reset" || this.zoomFactor !== 1;
+    let used = false;
+    return { enabled: current() && available(), run: async (): Promise<void> => {
+      if (used || !current() || !available()) { throw new Error("This Web action's pane or page changed. Open its menu again."); }
+      used = true;
+      await this.app.core.run(() => {
+        if (!current() || !available()) { throw new Error("This Web action's pane or page changed. Open its menu again."); }
+        if (action === "save") { this.saveAsMarkdown(false, false, current); }
+        else if (action === "find") { this.showFind(); }
+        else if (action === "external") { return this.request("external"); }
+        else { return this.changeZoom(action); }
+      });
+    } };
+  }
   override focus(): void { this.focusAddress(); }
   focusAddress(): void { this.address.focus(); this.address.select(); }
   showFind(): void { this.findForm.hidden = false; this.findInput.focus(); this.findInput.select(); this.scheduleBounds(); }
@@ -678,7 +725,7 @@ export class WebViewerView extends ItemView {
     this.readerButton.textContent = this.readerBusy ? "Cancel reader" : this.reader ? "Original page" : "Reader";
     this.readerButton.setAttribute("aria-pressed", String(Boolean(this.reader)));
     this.readerButton.disabled = !this.readerWanted && (this.loading || !/^https?:\/\//i.test(this.url) || Boolean(this.message.textContent));
-    this.clipButton.disabled = this.loading || this.readerBusy || !/^https?:\/\//i.test(this.url) || Boolean(this.message.textContent);
+    this.clipButton.disabled = this.app.vault.readOnly || this.loading || this.readerBusy || !/^https?:\/\//i.test(this.url) || Boolean(this.message.textContent);
     if (this.pageButton) { this.pageButton.disabled = this.clipButton.disabled; }
     this.selectionButton.disabled = !this.canSaveSelection();
     this.contentEl.dataset.webviewerReaderMode = this.reader ? "reader" : this.readerBusy ? "preparing" : "page";
@@ -691,15 +738,17 @@ export class WebViewerView extends ItemView {
     return this.created && !this.disposed && this._loaded && this.leaf.view === this && !this.app.changingVault
       && this.app.core.isEnabled(this.provider.id) && !this.loading && !this.readerBusy && /^https?:\/\//i.test(this.url) && !this.message.textContent;
   }
-  saveAsMarkdown(selection = false, fullPage = false): void {
-    if (this.disposed || this.app.changingVault || !this.app.core.isEnabled(this.provider.id)) { return; }
+  saveAsMarkdown(selection = false, fullPage = false, sourceCurrent?: (ownedMutation?: boolean) => boolean): void {
+    if (this.disposed || !this.created || this.app.changingVault || !this.app.core.isEnabled(this.provider.id)) { return; }
+    const owner = captureWebPaneOwner(this, this.provider);
+    if (this.app.vault.readOnly || !owner.current() || sourceCurrent && !sourceCurrent()) { return; }
     if (selection && !this.canSaveSelection()) { return; }
     if (fullPage && (!this.canSavePage() || selection)) { return; }
     if (this.clip?.isOpen) { this.clip.modalEl.focus(); return; }
     const url = this.url, navigationId = this.navigationId, root = this.app.vault.rootPath;
     const selectedReader = selection ? this.reader : null, revision = selectedReader?.documentRevision;
-    const guard = (): void => {
-      if (!root || root !== this.app.vault.rootPath || this.app.changingVault || this.disposed || !this.app.core.isEnabled(this.provider.id)
+    const guard = (ownedMutation = false): void => {
+      if (!owner.current(ownedMutation) || sourceCurrent && !sourceCurrent(ownedMutation) || !root || root !== this.app.vault.rootPath || this.app.changingVault || this.disposed || !this.app.core.isEnabled(this.provider.id)
         || this.url !== url || this.navigationId !== navigationId || this.loading
         || fullPage && (!this._loaded || this.leaf.view !== this || !this.created)
         || selection && (this.reader !== selectedReader || this.readerBusy || selectedReader?.documentRevision !== revision)) {
@@ -723,9 +772,10 @@ export class WebViewerView extends ItemView {
       folder: () => this.provider.options.markdownPath,
       guard,
       verify: async () => { await this.request("check-article", { url, navigationId }); },
+      openSaved: async file => { if (owner.current()) { await this.app.workspace.createTab(this.leaf.parent).openFile(file); } },
       closed: () => { if (this.clip === modal) { this.clip = null; } this.scheduleBounds(); },
     });
-    this.clip = modal; modal.open(); this.scheduleBounds();
+    this.clip = modal; modal.open(owner.document); this.scheduleBounds();
   }
   private resetReader(): void {
     if (this.clip?.isSelection) { this.clip.invalidate(); }

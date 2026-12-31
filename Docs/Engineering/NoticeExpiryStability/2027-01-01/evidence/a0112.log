@@ -1,0 +1,40 @@
+✔ one document keeps the same ordered live region, literal text and nodes (45.7312ms)
+✔ a notice-free Modal is unchanged and does not create observers or a region (0.3201ms)
+✔ existing and later notices share the active Modal shelf without recreating a message (0.6153ms)
+✔ nested Modal close returns the same nodes to the preceding live owner (0.3041ms)
+✔ a native dialog open/close moves the live region before top-layer clipping can hide it (0.4709ms)
+✔ native beforetoggle returns connected messages before immediate dialog removal (0.2932ms)
+✔ unrelated/opening toggles do not retire a notice owner and pagehide removes the close hook (0.2225ms)
+✔ the last native dialog opened wins even when it occurs earlier in document order (0.2201ms)
+✔ a hidden Modal under another native dialog cannot capture the visible shelf (0.1981ms)
+✔ dialog markup inside a notification is never treated as its own shelf owner (0.2587ms)
+✔ native removal and replacement retain messages without adopting a new document (0.2051ms)
+✔ fragment action handlers and focused controls survive connected state-preserving moves (0.184ms)
+✔ a browser without moveBefore retains text and action identities through the normal DOM fallback (0.125ms)
+✔ pagehide disconnects the observer and late cleanup never mounts into a newer owner (0.0959ms)
+✔ a replaced body starts a new region while old messages stay retired (0.1422ms)
+✔ the real Notice API uses its source window clock and does not reset expiry on layout changes (0.2832ms)
+✔ setMessage keeps the public root, persistent notices and explicit hide semantics (0.1027ms)
+✔ hiding a timed notice after its popup closes does not call the retired window clock (0.1973ms)
+✔ natural default expiry removes the actual message but retains the measured shelf and mode until its exact modal closes (0.2161ms)
+✔ earlier notice expiry retains the high-water shelf and never recreates or extends another message (0.208ms)
+✔ nested surfaces retain separate bounded reservations and the same connected live region returns to its former owner (0.9168ms)
+✔ an unrelated new notice-free modal gets no reservation or shelf while the earlier measured empty shelf remains owned (0.1763ms)
+✔ native beforetoggle retires its own reservation and returns an existing underlying reservation without carrying height across owners (0.2103ms)
+✔ retirement restores only the owned inline property and preserves a preexisting shelf class and property priority (0.1543ms)
+✔ a later inline property owner is preserved during late release and modal retirement (0.1383ms)
+✔ pagehide and body replacement release exact reservations and leave later layout owners intact (0.167ms)
+✔ retained CSS size remains capped by the same viewport rule when the viewport gets smaller (0.19ms)
+✔ adopted exact surface survives late old cleanup and its new owner eventually restores the original baseline (0.3558ms)
+✔ an original notice timer after document adoption reserves only the current owner without moving or unlocking it (0.2379ms)
+✔ late release of a notice adopted away from the shared region does not reserve unrelated current messages (0.1358ms)
+✔ a shelved open Settings dialog keeps flex flow despite the later ordinary Settings block rule (336.6562ms)
+✔ ordinary Settings and generic Modal retain their notice-free and shelved surface modes (340.7356ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 818.2941

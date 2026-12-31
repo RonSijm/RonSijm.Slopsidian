@@ -1,0 +1,2828 @@
+{
+  "schemaVersion": 1,
+  "status": "reviewed-no-blocking-findings-in-bounded-scope",
+  "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9",
+  "sourceInputs": 1419,
+  "report": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\report.json",
+    "bytes": 3131492,
+    "sha256": "7532defc2fc11e0192d8098f935eeb0481794e4ab2f0a68933faa10d2d497af6"
+  },
+  "qualityGates": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\quality-gates.json",
+    "bytes": 6690,
+    "sha256": "319f93e0efc98507084481d525475ae98f917593916a23b30e8faff4e548d165"
+  },
+  "groups": 44,
+  "windows": 2,
+  "imagesDirectlyInspected": 22,
+  "rawJournals": [
+    {
+      "provider": "native",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\session\\native-performance-errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "provider": "native",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\data\\smoke-profile-budget\\logs\\errors-2027-01-01.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "provider": "opfs",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\session\\browser-performance-errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "provider": "opfs",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\profile\\logs\\errors-web-host.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "ownerReceipt": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\owner-exit-1.json",
+    "bytes": 519,
+    "sha256": "e3f4c06e285de58a60e257e5d51340a3668e03afd0d9a38ca5df931891c562e7"
+  },
+  "hosts": [
+    {
+      "provider": "native",
+      "groups": 22,
+      "windows": 1,
+      "session": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\session\\session.json",
+        "bytes": 1897,
+        "sha256": "6285f2d0983e5b7cc5c0d4bd6f206013ecb2cece0771d9d7156edaaaf020a363"
+      },
+      "shutdown": {
+        "exited": true,
+        "forced": false,
+        "elapsedMs": 395.65350000000035,
+        "deadlineMs": 10000
+      },
+      "matrix": [
+        {
+          "pointer": "/hosts/native/fullContractMatrix/0",
+          "id": "source multiple/backward Clear",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 48,
+                "head": 24
+              },
+              {
+                "anchor": 50,
+                "head": 74
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 39,
+                "head": 24
+              },
+              {
+                "anchor": 41,
+                "head": 55
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 48,
+                "head": 24
+              },
+              {
+                "anchor": 50,
+                "head": 74
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 39,
+                "head": 24
+              },
+              {
+                "anchor": 41,
+                "head": 55
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 47,
+                  "head": 29
+                },
+                {
+                  "anchor": 52,
+                  "head": 73
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 48,
+                  "head": 24
+                },
+                {
+                  "anchor": 50,
+                  "head": 74
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/1",
+          "id": "live-preview multiple/backward Clear",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 48,
+                "head": 24
+              },
+              {
+                "anchor": 50,
+                "head": 74
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 39,
+                "head": 24
+              },
+              {
+                "anchor": 41,
+                "head": 55
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 48,
+                "head": 24
+              },
+              {
+                "anchor": 50,
+                "head": 74
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 39,
+                "head": 24
+              },
+              {
+                "anchor": 41,
+                "head": 55
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 47,
+                  "head": 29
+                },
+                {
+                  "anchor": 52,
+                  "head": 73
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 48,
+                  "head": 24
+                },
+                {
+                  "anchor": 50,
+                  "head": 74
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/2",
+          "id": "source parser boundary native-boundary-1",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 36,
+                "head": 54
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 36,
+                "head": 48
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 36,
+                "head": 54
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 36,
+                "head": 48
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 37,
+                  "head": 52
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 36,
+                  "head": 54
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/3",
+          "id": "source parser boundary native-boundary-2",
+          "noOp": true,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 56,
+                "head": 66
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 56,
+                "head": 66
+              }
+            ],
+            "main": 0
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/4",
+          "id": "source parser boundary native-boundary-3",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 68,
+                "head": 111
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 68,
+                "head": 107
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 68,
+                "head": 111
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 68,
+                "head": 107
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 69,
+                  "head": 110
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 68,
+                  "head": 111
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/5",
+          "id": "source parser boundary native-boundary-4",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 113,
+                "head": 129
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 113,
+                "head": 123
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 113,
+                "head": 129
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 113,
+                "head": 123
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 115,
+                  "head": 127
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 113,
+                  "head": 129
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/6",
+          "id": "source parser boundary native-boundary-5",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 131,
+                "head": 153
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 131,
+                "head": 147
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 131,
+                "head": 153
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 131,
+                "head": 147
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 132,
+                  "head": 151
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 131,
+                  "head": 153
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/7",
+          "id": "source parser boundary native-boundary-6",
+          "noOp": true,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 155,
+                "head": 172
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 155,
+                "head": 172
+              }
+            ],
+            "main": 0
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/8",
+          "id": "source parser boundary native-boundary-7",
+          "noOp": true,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 174,
+                "head": 188
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 174,
+                "head": 188
+              }
+            ],
+            "main": 0
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/9",
+          "id": "source parser boundary native-boundary-8",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 190,
+                "head": 207
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 190,
+                "head": 199
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 190,
+                "head": 207
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 190,
+                "head": 199
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 195,
+                  "head": 204
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 190,
+                  "head": 207
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/10",
+          "id": "live-preview parser boundary native-boundary-1",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 36,
+                "head": 54
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 36,
+                "head": 48
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 36,
+                "head": 54
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 36,
+                "head": 48
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 37,
+                  "head": 52
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 36,
+                  "head": 54
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/11",
+          "id": "live-preview parser boundary native-boundary-2",
+          "noOp": true,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 56,
+                "head": 66
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 56,
+                "head": 66
+              }
+            ],
+            "main": 0
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/12",
+          "id": "live-preview parser boundary native-boundary-3",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 68,
+                "head": 111
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 68,
+                "head": 107
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 68,
+                "head": 111
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 68,
+                "head": 107
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 69,
+                  "head": 110
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 68,
+                  "head": 111
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/13",
+          "id": "live-preview parser boundary native-boundary-4",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 113,
+                "head": 129
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 113,
+                "head": 123
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 113,
+                "head": 129
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 113,
+                "head": 123
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 115,
+                  "head": 127
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 113,
+                  "head": 129
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/14",
+          "id": "live-preview parser boundary native-boundary-5",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 131,
+                "head": 153
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 131,
+                "head": 147
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 131,
+                "head": 153
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 131,
+                "head": 147
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 132,
+                  "head": 151
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 131,
+                  "head": 153
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/15",
+          "id": "live-preview parser boundary native-boundary-6",
+          "noOp": true,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 155,
+                "head": 172
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 155,
+                "head": 172
+              }
+            ],
+            "main": 0
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/16",
+          "id": "live-preview parser boundary native-boundary-7",
+          "noOp": true,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 174,
+                "head": 188
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 174,
+                "head": 188
+              }
+            ],
+            "main": 0
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/17",
+          "id": "live-preview parser boundary native-boundary-8",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 190,
+                "head": 207
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 190,
+                "head": 199
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 190,
+                "head": 207
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 190,
+                "head": 199
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 195,
+                  "head": 204
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 190,
+                  "head": 207
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/18",
+          "id": "source native Table empty line",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 23,
+                "head": 23
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 25,
+                "head": 25
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 23,
+                "head": 23
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 23,
+                "head": 23
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 23,
+                  "head": 23
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 23,
+                  "head": 23
+                }
+              ],
+              "main": 0
+            },
+            "equal": true,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/native/fullContractMatrix/19",
+          "id": "live-preview native Table occupied backward/multiple",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 81,
+                "head": 76
+              },
+              {
+                "anchor": 168,
+                "head": 173
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 112,
+                "head": 112
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 81,
+                "head": 76
+              },
+              {
+                "anchor": 168,
+                "head": 173
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 81,
+                "head": 76
+              },
+              {
+                "anchor": 212,
+                "head": 217
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 81,
+                  "head": 76
+                },
+                {
+                  "anchor": 168,
+                  "head": 173
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 81,
+                  "head": 76
+                },
+                {
+                  "anchor": 168,
+                  "head": 173
+                }
+              ],
+              "main": 0
+            },
+            "equal": true,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        }
+      ]
+    },
+    {
+      "provider": "opfs",
+      "groups": 22,
+      "windows": 1,
+      "session": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\session\\session.json",
+        "bytes": 3003,
+        "sha256": "c2e23d38070fc6ef3674f814c9fb2bff51178dd3aaff174715de3af974356529"
+      },
+      "shutdown": {
+        "drain": {
+          "app": true,
+          "lifecycle": [
+            {
+              "name": "workspace",
+              "idle": true
+            },
+            {
+              "name": "configuration",
+              "idle": true
+            }
+          ],
+          "polls": 0,
+          "drained": true,
+          "preparedClose": true
+        },
+        "committed": true,
+        "acknowledged": true,
+        "exited": true,
+        "forced": false,
+        "early": false,
+        "deadlineHit": false,
+        "requestError": null,
+        "deadlineMs": 10000,
+        "timeline": [
+          {
+            "phase": "drain-started",
+            "at": "2027-01-01T10:33:09.495Z",
+            "elapsedMs": 0.049299999998766
+          },
+          {
+            "phase": "drain-finished",
+            "at": "2027-01-01T10:33:09.495Z",
+            "elapsedMs": 0.07480000000214204,
+            "drained": true
+          },
+          {
+            "phase": "request-dispatched",
+            "at": "2027-01-01T10:33:09.495Z",
+            "elapsedMs": 0.11040000000139116
+          },
+          {
+            "phase": "acknowledged",
+            "at": "2027-01-01T10:33:09.499Z",
+            "elapsedMs": 4.145300000000134
+          },
+          {
+            "phase": "process-exited",
+            "at": "2027-01-01T10:33:09.746Z",
+            "elapsedMs": 251.92859999999928,
+            "exitCode": 0,
+            "signal": null
+          }
+        ]
+      },
+      "matrix": [
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/0",
+          "id": "source multiple/backward Clear",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 48,
+                "head": 24
+              },
+              {
+                "anchor": 50,
+                "head": 74
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 39,
+                "head": 24
+              },
+              {
+                "anchor": 41,
+                "head": 55
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 48,
+                "head": 24
+              },
+              {
+                "anchor": 50,
+                "head": 74
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 39,
+                "head": 24
+              },
+              {
+                "anchor": 41,
+                "head": 55
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 47,
+                  "head": 29
+                },
+                {
+                  "anchor": 52,
+                  "head": 73
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 48,
+                  "head": 24
+                },
+                {
+                  "anchor": 50,
+                  "head": 74
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/1",
+          "id": "live-preview multiple/backward Clear",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 48,
+                "head": 24
+              },
+              {
+                "anchor": 50,
+                "head": 74
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 39,
+                "head": 24
+              },
+              {
+                "anchor": 41,
+                "head": 55
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 48,
+                "head": 24
+              },
+              {
+                "anchor": 50,
+                "head": 74
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 39,
+                "head": 24
+              },
+              {
+                "anchor": 41,
+                "head": 55
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 47,
+                  "head": 29
+                },
+                {
+                  "anchor": 52,
+                  "head": 73
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 48,
+                  "head": 24
+                },
+                {
+                  "anchor": 50,
+                  "head": 74
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/2",
+          "id": "source parser boundary native-boundary-1",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 36,
+                "head": 54
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 36,
+                "head": 48
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 36,
+                "head": 54
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 36,
+                "head": 48
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 37,
+                  "head": 52
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 36,
+                  "head": 54
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/3",
+          "id": "source parser boundary native-boundary-2",
+          "noOp": true,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 56,
+                "head": 66
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 56,
+                "head": 66
+              }
+            ],
+            "main": 0
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/4",
+          "id": "source parser boundary native-boundary-3",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 68,
+                "head": 111
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 68,
+                "head": 107
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 68,
+                "head": 111
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 68,
+                "head": 107
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 69,
+                  "head": 110
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 68,
+                  "head": 111
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/5",
+          "id": "source parser boundary native-boundary-4",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 113,
+                "head": 129
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 113,
+                "head": 123
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 113,
+                "head": 129
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 113,
+                "head": 123
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 115,
+                  "head": 127
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 113,
+                  "head": 129
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/6",
+          "id": "source parser boundary native-boundary-5",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 131,
+                "head": 153
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 131,
+                "head": 147
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 131,
+                "head": 153
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 131,
+                "head": 147
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 132,
+                  "head": 151
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 131,
+                  "head": 153
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/7",
+          "id": "source parser boundary native-boundary-6",
+          "noOp": true,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 155,
+                "head": 172
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 155,
+                "head": 172
+              }
+            ],
+            "main": 0
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/8",
+          "id": "source parser boundary native-boundary-7",
+          "noOp": true,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 174,
+                "head": 188
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 174,
+                "head": 188
+              }
+            ],
+            "main": 0
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/9",
+          "id": "source parser boundary native-boundary-8",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 190,
+                "head": 207
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 190,
+                "head": 199
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 190,
+                "head": 207
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 190,
+                "head": 199
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 195,
+                  "head": 204
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 190,
+                  "head": 207
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/10",
+          "id": "live-preview parser boundary native-boundary-1",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 36,
+                "head": 54
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 36,
+                "head": 48
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 36,
+                "head": 54
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 36,
+                "head": 48
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 37,
+                  "head": 52
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 36,
+                  "head": 54
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/11",
+          "id": "live-preview parser boundary native-boundary-2",
+          "noOp": true,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 56,
+                "head": 66
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 56,
+                "head": 66
+              }
+            ],
+            "main": 0
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/12",
+          "id": "live-preview parser boundary native-boundary-3",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 68,
+                "head": 111
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 68,
+                "head": 107
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 68,
+                "head": 111
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 68,
+                "head": 107
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 69,
+                  "head": 110
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 68,
+                  "head": 111
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/13",
+          "id": "live-preview parser boundary native-boundary-4",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 113,
+                "head": 129
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 113,
+                "head": 123
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 113,
+                "head": 129
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 113,
+                "head": 123
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 115,
+                  "head": 127
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 113,
+                  "head": 129
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/14",
+          "id": "live-preview parser boundary native-boundary-5",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 131,
+                "head": 153
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 131,
+                "head": 147
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 131,
+                "head": 153
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 131,
+                "head": 147
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 132,
+                  "head": 151
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 131,
+                  "head": 153
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/15",
+          "id": "live-preview parser boundary native-boundary-6",
+          "noOp": true,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 155,
+                "head": 172
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 155,
+                "head": 172
+              }
+            ],
+            "main": 0
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/16",
+          "id": "live-preview parser boundary native-boundary-7",
+          "noOp": true,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 174,
+                "head": 188
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 174,
+                "head": 188
+              }
+            ],
+            "main": 0
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/17",
+          "id": "live-preview parser boundary native-boundary-8",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 190,
+                "head": 207
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 190,
+                "head": 199
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 190,
+                "head": 207
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 190,
+                "head": 199
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 195,
+                  "head": 204
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 190,
+                  "head": 207
+                }
+              ],
+              "main": 0
+            },
+            "equal": false,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/18",
+          "id": "source native Table empty line",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 23,
+                "head": 23
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 25,
+                "head": 25
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 23,
+                "head": 23
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 23,
+                "head": 23
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 23,
+                  "head": 23
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 23,
+                  "head": 23
+                }
+              ],
+              "main": 0
+            },
+            "equal": true,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        },
+        {
+          "pointer": "/hosts/opfs/fullContractMatrix/19",
+          "id": "live-preview native Table occupied backward/multiple",
+          "noOp": false,
+          "beforeSelection": {
+            "ranges": [
+              {
+                "anchor": 81,
+                "head": 76
+              },
+              {
+                "anchor": 168,
+                "head": 173
+              }
+            ],
+            "main": 0
+          },
+          "initialSelection": {
+            "ranges": [
+              {
+                "anchor": 112,
+                "head": 112
+              }
+            ],
+            "main": 0
+          },
+          "firstUndoSelection": {
+            "ranges": [
+              {
+                "anchor": 81,
+                "head": 76
+              },
+              {
+                "anchor": 168,
+                "head": 173
+              }
+            ],
+            "main": 0
+          },
+          "firstRedoSelection": {
+            "ranges": [
+              {
+                "anchor": 81,
+                "head": 76
+              },
+              {
+                "anchor": 212,
+                "head": 217
+              }
+            ],
+            "main": 0
+          },
+          "cleanupSelectionObservation": {
+            "actual": {
+              "ranges": [
+                {
+                  "anchor": 81,
+                  "head": 76
+                },
+                {
+                  "anchor": 168,
+                  "head": 173
+                }
+              ],
+              "main": 0
+            },
+            "initial": {
+              "ranges": [
+                {
+                  "anchor": 81,
+                  "head": 76
+                },
+                {
+                  "anchor": 168,
+                  "head": 173
+                }
+              ],
+              "main": 0
+            },
+            "equal": true,
+            "scope": "Extra second Undo is fixture cleanup; its selection is recorded without a native-equivalence claim."
+          },
+          "firstCycleRawTextAndSelectionVerified": true
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "provider": "native",
+      "id": "source-format-menu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\source-format-menu.png",
+      "bytes": 58408,
+      "sha256": "4a50dcbe96774677c4310ad5047311391fbd3d500b8df1d9ba8a9dc0a6bf2619",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/native/captures/0",
+      "reviewed": true,
+      "caption": "Synthetic local final native: actual Format submenu includes Clear formatting; selected Source and independently dirty Peer are retained.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. Principal Format submenu and Clear formatting label are readable with captured Source and dirty Peer visible."
+    },
+    {
+      "provider": "native",
+      "id": "source-cleared",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\source-cleared.png",
+      "bytes": 40960,
+      "sha256": "5f8f393be538ccc1f88578945396148d90f4c2e549281af006c4ea9947455a4e",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/native/captures/1",
+      "reviewed": true,
+      "caption": "Synthetic local final native: Clear removes owned heading/emphasis markers in one real editor transaction without touching unrelated Peer.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. The cleared selected Source text and unrelated dirty Peer remain readable."
+    },
+    {
+      "provider": "native",
+      "id": "insert-table-menu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\insert-table-menu.png",
+      "bytes": 58294,
+      "sha256": "d63786f263e42bee886c802fa30889f26aa901c728e58aafe0ced6c8abce6a0c",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/native/captures/2",
+      "reviewed": true,
+      "caption": "Synthetic local final native: actual native2×2 Table row is available in Insert.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. Insert submenu Table row and surrounding actions are readable."
+    },
+    {
+      "provider": "native",
+      "id": "readonly-port-menu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\readonly-port-menu.png",
+      "bytes": 49104,
+      "sha256": "eca554a0fc75249869f2175dbe14c4bf5915ef797c1782c955305e66281a3b5e",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/native/captures/3",
+      "reviewed": true,
+      "caption": "Synthetic local final native: explicit synthetic readonly-provider flag port disables actual formatting controls; this is not a cache-only provider cohort.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. Disabled formatting controls remain identifiable; this is explicitly a synthetic readonly flag on the actual writable provider."
+    },
+    {
+      "provider": "native",
+      "id": "local-table-clear-menu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\local-table-clear-menu.png",
+      "bytes": 57362,
+      "sha256": "45f43354338fe6d0707cba61da01f4350940f0d7f7a983af5103a8cbe47e6f00",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/native/captures/4",
+      "reviewed": true,
+      "caption": "Synthetic local final native: trusted renderer CDP opened the real table-controller menu while preserving the exact selected inner editor.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. Actual table Format submenu and Clear formatting are readable; underlying content is partly covered by the open menu."
+    },
+    {
+      "provider": "native",
+      "id": "local-table-cleared",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\local-table-cleared.png",
+      "bytes": 43039,
+      "sha256": "a97def02ff7f48e5c8f48f1d5a37d7c99fcf7411acbdc620574df4842e47db9a",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/native/captures/5",
+      "reviewed": true,
+      "caption": "Synthetic local final native: real table Clear commits one parent source transaction and retains the owned inner field focus.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. The selected inner text one and two and adjacent cell are readable after Clear."
+    },
+    {
+      "provider": "native",
+      "id": "common-table-clear-menu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\common-table-clear-menu.png",
+      "bytes": 60792,
+      "sha256": "d6ff049ff498c9b85039a773508a2f7bd07cd786e801ba1ce7047cabd66c4115",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/native/captures/6",
+      "reviewed": true,
+      "caption": "Synthetic local final native: common shared menu on the real captured inner field, with synthetic context event explicitly labelled; block/Insert writers are disabled. Actual menu activation uses trusted CDP.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. Shared Format/Clear submenu and disabled Paragraph/Insert rows are readable."
+    },
+    {
+      "provider": "native",
+      "id": "source-multiple-clear",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\source-multiple-clear.png",
+      "bytes": 40519,
+      "sha256": "1984e2f5a9cb1aa8540ebd1ac79f2b5f7c996cc0b56605ae9216dd3e05e72165",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/native/captures/7",
+      "reviewed": true,
+      "caption": "Synthetic local final native: source multiple/backward Clear actual one-action result and selected ranges; no saved note or dirty peer changed.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. Both resulting selected text ranges and unrelated Peer are readable."
+    },
+    {
+      "provider": "native",
+      "id": "lp-multiple-clear",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\lp-multiple-clear.png",
+      "bytes": 41233,
+      "sha256": "f429fff200fc705295f1960c97a9d3ffa1bef23e3b2da5ceccb58747acad01c0",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/native/captures/8",
+      "reviewed": true,
+      "caption": "Synthetic local final native: live-preview multiple/backward Clear actual one-action result and selected ranges; no saved note or dirty peer changed.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. Live Preview resulting selections and rendered table are readable; the table uses a horizontal pane scrollbar."
+    },
+    {
+      "provider": "native",
+      "id": "lp-table-menu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\lp-table-menu.png",
+      "bytes": 57432,
+      "sha256": "5dff810e1aaf97473de682d6f05acb4b95767bed177e6b20dd221aaf9c1918e0",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/native/captures/9",
+      "reviewed": true,
+      "caption": "Synthetic local final native: Actual Live Preview Insert Table menu on backward/multiple source selections; native primary-anchor line controls insertion.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. Actual Live Preview Insert/Table submenu and backward/multiple selection context are readable."
+    },
+    {
+      "provider": "native",
+      "id": "light-narrow-clear-menu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\light-narrow-clear-menu.png",
+      "bytes": 36943,
+      "sha256": "a39ac7828513d0d9bc8228eac10e4db97db0b1c499447211723819f0a0268a56",
+      "width": 420,
+      "height": 900,
+      "capturePointer": "/hosts/native/captures/10",
+      "reviewed": true,
+      "caption": "Synthetic local final native: 420px light Format menu and Clear row remain inside the actual viewport after explicitly closing the restored clean Peer.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. At420px the child Format menu and Clear row are readable and contained. The child overlaps the ancestor menu, obscuring some ancestor rows; this is not a full layout parity claim."
+    },
+    {
+      "provider": "opfs",
+      "id": "source-format-menu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\source-format-menu.png",
+      "bytes": 68744,
+      "sha256": "da987bf0bc2b1d14b348bda05730ee97aa2e66249685fdfb7121b43bb574bca5",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/opfs/captures/0",
+      "reviewed": true,
+      "caption": "Synthetic local final opfs: actual Format submenu includes Clear formatting; selected Source and independently dirty Peer are retained.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. Principal Format submenu and Clear formatting label are readable with captured Source and dirty Peer visible."
+    },
+    {
+      "provider": "opfs",
+      "id": "source-cleared",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\source-cleared.png",
+      "bytes": 47536,
+      "sha256": "4c1d45e77a8c03bba4034e7f591ce6f2091776142119b2303e8b522ebbcc015c",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/opfs/captures/1",
+      "reviewed": true,
+      "caption": "Synthetic local final opfs: Clear removes owned heading/emphasis markers in one real editor transaction without touching unrelated Peer.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. The cleared selected Source text and unrelated dirty Peer remain readable."
+    },
+    {
+      "provider": "opfs",
+      "id": "insert-table-menu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\insert-table-menu.png",
+      "bytes": 68895,
+      "sha256": "3056b0a67985ad06d225cf0bc50d446558f636381ad3d3e033ae73618fc1c9df",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/opfs/captures/2",
+      "reviewed": true,
+      "caption": "Synthetic local final opfs: actual native2×2 Table row is available in Insert.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. Insert submenu Table row and surrounding actions are readable."
+    },
+    {
+      "provider": "opfs",
+      "id": "readonly-port-menu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\readonly-port-menu.png",
+      "bytes": 57562,
+      "sha256": "fa855b6860bd22e5b7f3a05075fabbfc8d2f145a97590817e0e1a1006c9a0409",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/opfs/captures/3",
+      "reviewed": true,
+      "caption": "Synthetic local final opfs: explicit synthetic readonly-provider flag port disables actual formatting controls; this is not a cache-only provider cohort.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. Disabled formatting controls remain identifiable; this is explicitly a synthetic readonly flag on the actual writable provider."
+    },
+    {
+      "provider": "opfs",
+      "id": "local-table-clear-menu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\local-table-clear-menu.png",
+      "bytes": 68152,
+      "sha256": "a35122c23262146f8c2a0a0ae3a5772264d30546255cd217f52d123d4e6dd463",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/opfs/captures/4",
+      "reviewed": true,
+      "caption": "Synthetic local final opfs: trusted renderer CDP opened the real table-controller menu while preserving the exact selected inner editor.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. Actual table Format submenu and Clear formatting are readable; underlying content is partly covered by the open menu."
+    },
+    {
+      "provider": "opfs",
+      "id": "local-table-cleared",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\local-table-cleared.png",
+      "bytes": 49961,
+      "sha256": "bfe2b5c6460f623438ce33855e38e6b0d9775e83d63dd337e0358f8aea7f98e5",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/opfs/captures/5",
+      "reviewed": true,
+      "caption": "Synthetic local final opfs: real table Clear commits one parent source transaction and retains the owned inner field focus.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. The selected inner text one and two and adjacent cell are readable after Clear."
+    },
+    {
+      "provider": "opfs",
+      "id": "common-table-clear-menu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\common-table-clear-menu.png",
+      "bytes": 71682,
+      "sha256": "1b3e90cdb8626307108d063ebfab5ba582eb3ca0fc2442adcb1242534f3cd180",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/opfs/captures/6",
+      "reviewed": true,
+      "caption": "Synthetic local final opfs: common shared menu on the real captured inner field, with synthetic context event explicitly labelled; block/Insert writers are disabled. Actual menu activation uses trusted CDP.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. Shared Format/Clear submenu and disabled Paragraph/Insert rows are readable."
+    },
+    {
+      "provider": "opfs",
+      "id": "source-multiple-clear",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\source-multiple-clear.png",
+      "bytes": 47155,
+      "sha256": "3d25a96f1560b4459728936a81c59510c88632c6c38e3b0deca3d0e454ded0d2",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/opfs/captures/7",
+      "reviewed": true,
+      "caption": "Synthetic local final opfs: source multiple/backward Clear actual one-action result and selected ranges; no saved note or dirty peer changed.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. Both resulting selected text ranges and unrelated Peer are readable."
+    },
+    {
+      "provider": "opfs",
+      "id": "lp-multiple-clear",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\lp-multiple-clear.png",
+      "bytes": 47921,
+      "sha256": "f635ce9c9b34816a5d6742b5b91d4a19aa23590c3ccedf75525f9f9b460213ed",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/opfs/captures/8",
+      "reviewed": true,
+      "caption": "Synthetic local final opfs: live-preview multiple/backward Clear actual one-action result and selected ranges; no saved note or dirty peer changed.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. Live Preview resulting selections and rendered table are readable; the table uses a horizontal pane scrollbar."
+    },
+    {
+      "provider": "opfs",
+      "id": "lp-table-menu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\lp-table-menu.png",
+      "bytes": 68166,
+      "sha256": "664ae314fb9af571c2f9d086a32fe60b033650eaeab5a9fd1b67ab70cfae2334",
+      "width": 1280,
+      "height": 900,
+      "capturePointer": "/hosts/opfs/captures/9",
+      "reviewed": true,
+      "caption": "Synthetic local final opfs: Actual Live Preview Insert Table menu on backward/multiple source selections; native primary-anchor line controls insertion.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. Actual Live Preview Insert/Table submenu and backward/multiple selection context are readable."
+    },
+    {
+      "provider": "opfs",
+      "id": "light-narrow-clear-menu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\light-narrow-clear-menu.png",
+      "bytes": 40234,
+      "sha256": "873679bcc8c3e80d6e9a28ff10ff4048db52e540303c70152f0123f60bd78cb7",
+      "width": 420,
+      "height": 900,
+      "capturePointer": "/hosts/opfs/captures/10",
+      "reviewed": true,
+      "caption": "Synthetic local final opfs: 420px light Format menu and Clear row remain inside the actual viewport after explicitly closing the restored clean Peer.",
+      "inspection": "Directly opened the original PNG with view_image in this independent review. At420px the child Format menu and Clear row are readable and contained. The child overlaps the ancestor menu, obscuring some ancestor rows; this is not a full layout parity claim."
+    }
+  ],
+  "verifiedAnchors": [
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\report.json",
+      "bytes": 3131492,
+      "sha256": "7532defc2fc11e0192d8098f935eeb0481794e4ab2f0a68933faa10d2d497af6"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tests\\fixtures\\editor-context-formatting-native.json",
+      "bytes": 122894,
+      "sha256": "78977e4b590c8f87d78d81d21605287e5f59dd48694416c0e8443e8b230b7fd1"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\session\\session.json",
+      "bytes": 1897,
+      "sha256": "6285f2d0983e5b7cc5c0d4bd6f206013ecb2cece0771d9d7156edaaaf020a363"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\session\\host.log",
+      "bytes": 2155,
+      "sha256": "8eec0a7352c39548369c0615c72243b59ef074187e196ac452ec87b777e7aba0"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\session\\native-performance-errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\data\\smoke-profile-budget\\logs\\errors-2027-01-01.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\source-format-menu.png",
+      "bytes": 58408,
+      "sha256": "4a50dcbe96774677c4310ad5047311391fbd3d500b8df1d9ba8a9dc0a6bf2619"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\source-cleared.png",
+      "bytes": 40960,
+      "sha256": "5f8f393be538ccc1f88578945396148d90f4c2e549281af006c4ea9947455a4e"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\insert-table-menu.png",
+      "bytes": 58294,
+      "sha256": "d63786f263e42bee886c802fa30889f26aa901c728e58aafe0ced6c8abce6a0c"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\readonly-port-menu.png",
+      "bytes": 49104,
+      "sha256": "eca554a0fc75249869f2175dbe14c4bf5915ef797c1782c955305e66281a3b5e"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\local-table-clear-menu.png",
+      "bytes": 57362,
+      "sha256": "45f43354338fe6d0707cba61da01f4350940f0d7f7a983af5103a8cbe47e6f00"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\local-table-cleared.png",
+      "bytes": 43039,
+      "sha256": "a97def02ff7f48e5c8f48f1d5a37d7c99fcf7411acbdc620574df4842e47db9a"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\common-table-clear-menu.png",
+      "bytes": 60792,
+      "sha256": "d6ff049ff498c9b85039a773508a2f7bd07cd786e801ba1ce7047cabd66c4115"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\source-multiple-clear.png",
+      "bytes": 40519,
+      "sha256": "1984e2f5a9cb1aa8540ebd1ac79f2b5f7c996cc0b56605ae9216dd3e05e72165"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\lp-multiple-clear.png",
+      "bytes": 41233,
+      "sha256": "f429fff200fc705295f1960c97a9d3ffa1bef23e3b2da5ceccb58747acad01c0"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\lp-table-menu.png",
+      "bytes": 57432,
+      "sha256": "5dff810e1aaf97473de682d6f05acb4b95767bed177e6b20dd221aaf9c1918e0"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\native\\light-narrow-clear-menu.png",
+      "bytes": 36943,
+      "sha256": "a39ac7828513d0d9bc8228eac10e4db97db0b1c499447211723819f0a0268a56"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\session\\session.json",
+      "bytes": 3003,
+      "sha256": "c2e23d38070fc6ef3674f814c9fb2bff51178dd3aaff174715de3af974356529"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\session\\host.log",
+      "bytes": 2950,
+      "sha256": "40981c5f8dabdb9e16ce22439348f9ae858a56b5056a1b9043538d3324de061a"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\session\\browser-performance-errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\profile\\logs\\errors-web-host.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\source-format-menu.png",
+      "bytes": 68744,
+      "sha256": "da987bf0bc2b1d14b348bda05730ee97aa2e66249685fdfb7121b43bb574bca5"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\source-cleared.png",
+      "bytes": 47536,
+      "sha256": "4c1d45e77a8c03bba4034e7f591ce6f2091776142119b2303e8b522ebbcc015c"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\insert-table-menu.png",
+      "bytes": 68895,
+      "sha256": "3056b0a67985ad06d225cf0bc50d446558f636381ad3d3e033ae73618fc1c9df"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\readonly-port-menu.png",
+      "bytes": 57562,
+      "sha256": "fa855b6860bd22e5b7f3a05075fabbfc8d2f145a97590817e0e1a1006c9a0409"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\local-table-clear-menu.png",
+      "bytes": 68152,
+      "sha256": "a35122c23262146f8c2a0a0ae3a5772264d30546255cd217f52d123d4e6dd463"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\local-table-cleared.png",
+      "bytes": 49961,
+      "sha256": "bfe2b5c6460f623438ce33855e38e6b0d9775e83d63dd337e0358f8aea7f98e5"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\common-table-clear-menu.png",
+      "bytes": 71682,
+      "sha256": "1b3e90cdb8626307108d063ebfab5ba582eb3ca0fc2442adcb1242534f3cd180"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\source-multiple-clear.png",
+      "bytes": 47155,
+      "sha256": "3d25a96f1560b4459728936a81c59510c88632c6c38e3b0deca3d0e454ded0d2"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\lp-multiple-clear.png",
+      "bytes": 47921,
+      "sha256": "f635ce9c9b34816a5d6742b5b91d4a19aa23590c3ccedf75525f9f9b460213ed"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\lp-table-menu.png",
+      "bytes": 68166,
+      "sha256": "664ae314fb9af571c2f9d086a32fe60b033650eaeab5a9fd1b67ab70cfae2334"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\opfs\\light-narrow-clear-menu.png",
+      "bytes": 40234,
+      "sha256": "873679bcc8c3e80d6e9a28ff10ff4048db52e540303c70152f0123f60bd78cb7"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-4\\owner-exit-1.json",
+      "bytes": 519,
+      "sha256": "e3f4c06e285de58a60e257e5d51340a3668e03afd0d9a38ca5df931891c562e7"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\quality-gates.json",
+      "bytes": 6690,
+      "sha256": "319f93e0efc98507084481d525475ae98f917593916a23b30e8faff4e548d165"
+    }
+  ],
+  "findings": [
+    "Actual Source empty-line Table is initial25/firstUndo23/firstRedo23 on both native and genuineOPFS, matching the exact selected native command/history facts. Actual LP occupied backward/multiple firstRedo retains both mapped ranges.",
+    "All40 raw first-cycle matrix records were independently checked for UTF16/raw/logicalLF consistency, no-op history or exact firstUndo/Redo text/selection, and unchanged captured owner/Peer witnesses. No explicit setup/reset occurs between the recorded beforeUndo and firstUndo or beforeRedo and firstRedo snapshots.",
+    "All22 original images were directly inspected. Principal actions and results are readable in dark native, light OPFS and420px narrow states. Narrow child-menu ancestor overlap and LP table horizontal pane scrolling are explicitly captioned.",
+    "Both sessions stayed hidden/unfocused and exited normally before10s; allfour main/profile journals are complete and empty. The owned receipt binds both main PIDs, native backend and exact collector absence."
+  ],
+  "limits": [
+    "Synthetic local native and genuineOPFS fixtures only. Readonly menu state is a labelled synthetic flag, not a genuine cache-only mount. Several context events and retained callback refusals are explicitly bounded ports; trusted CDP activation is renderer input, not physical OS delivery.",
+    "Screenshots do not establish numerical caret/history or file bytes; those claims use the raw report and selected native component facts.",
+    "Extra second Undo used for Clear fixture cleanup records a selection observation without native-equivalence classification. Global/native repeated Clear history parity remains outside this fix and is not inferred from Table.",
+    "No product edits, new actors, reruns, tracker updates or raw report edits by this reviewer. Root owns the final source/package/batch proof and acceptance."
+  ],
+  "applicationActorsByReviewer": 0,
+  "productEditsByReviewer": 0
+}

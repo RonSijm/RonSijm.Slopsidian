@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-null-window-observation-correction-no-actor",
+  "sourceFingerprint": "df29818860c3ac7605e39927785969b1549d9136b118160c2c05f3d358a3ec4f",
+  "sourceInputs": 1417,
+  "driver": {
+    "before": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v9.mjs",
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v10.mjs",
+    "beforeSha256": "03e144b2f1ecbc09d8f5e31c201b51e14fb8f3417627f3bf52458b640c39c06a",
+    "sha256": "5f8a3228bc237d7d355899baeb4082ebaa3b592e6d457c59789afcb7f01d5fb6",
+    "bytes": 52321
+  },
+  "guard": {
+    "before": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\exercise-unavailable-ui-guard-v3.mjs",
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\exercise-unavailable-ui-guard-v4.mjs",
+    "beforeSha256": "5ca0d563fd4348c6ee7e92664bbeebc5a2ae0581c53df3f2b673859a6dccc8b5",
+    "sha256": "9b6f64e79ce2590df55e3a51b4ab5c862c18b7a3d9289bc28880b2593baf429f",
+    "bytes": 13456
+  },
+  "observer": {
+    "preimage": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\all-action-driver-v10\\observer-before.mjs",
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observe-base-ui-actions-v4.mjs",
+    "beforeSha256": "f94b80802270e048514501db8daaf981603a58758931335a17cbb9f2dad76aef",
+    "sha256": "af60e5ff9b983998dd15841c6c517c94fc77ef34da1caf9126ef9b5d50ffa51f",
+    "bytes": 22792,
+    "addedExactText": "  if(action.delivery==='method'&&win===null){\n    const heldReview=modal.review,heldWriter=__bc.write,objectIds=new WeakMap();let counter=0;\n    const scalarId=value=>{if(value==null)return null;if(typeof value!=='object'&&typeof value!=='function')return String(value);let n=objectIds.get(value);if(!n){n=++counter;objectIds.set(value,n)}return n;};\n    const documentScalar=value=>value?{path:value.file?.path??null,version:value.version??null,content:value.content??null,hasBom:value.hasBom??null}:null;\n    const reviewScalar=value=>value?{id:scalarId(value),started:value.started,closed:value.closed,creating:value.creating,receipt:{path:value.path,attempted:value.attempted,completed:value.completed,document:documentScalar(value.document)}}:null;\n    const scalarSnapshot=label=>({label,at:performance.now(),identity:{modal:scalarId(modal),heldReview:scalarId(heldReview),globalModal:scalarId(__bc.modal),globalReview:scalarId(__bc.review),modalReview:scalarId(modal.review),sameGlobalModal:modal===__bc.modal,sameModalReview:modal.review===heldReview,sameWriterState:__bc.write===heldWriter,sameInstalledWriter:app.vault.create===heldWriter?.wrapper,runOwner:scalarId(modal.runOwner)},modal:{open:modal.isOpen,connected:modal.containerEl.isConnected,sameCapturedDocument:modal.containerEl.ownerDocument===doc,loading:modal.loading,busy:modal.busy,terminal:modal.terminal,stale:modal.stale,pending:modal.pending?.size??null,cleanupErrorsCount:modal.cleanupErrors?.length??null,cleanupErrors:(modal.cleanupErrors??[]).slice(0,8).map(error=>error?.stack??String(error)),status:modal.status?.textContent??null,actionText:modal.action?.textContent??null},review:reviewScalar(heldReview),currentModalReview:modal.review===heldReview?null:reviewScalar(modal.review),writer:{callsCount:__bc.write?.calls?.length??null,acksCount:__bc.write?.acks?.length??null},unavailableReason:'captured-document-has-null-defaultView'});\n    const initial=scalarSnapshot('before-original-direct-method-in-retired-document');\n    const controller={ownerToken:action.ownerToken,finish(){const final=scalarSnapshot('after-original-direct-method-and-expected-error-handling');const errors=[];if(globalThis[key]===controller)delete globalThis[key];else errors.push({where:'exact-owned scalar recorder cleanup',error:'A newer global owner was preserved'});return{schemaVersion:3,action,observationMode:'dom-unavailable-direct-method',unavailableReason:'captured-document-has-null-defaultView',initial,final,events:[],geometry:[],probeErrors:errors,droppedEvents:0,pendingPosttasks:[],notice:{observationMode:'unavailable',reason:'captured-document-has-null-defaultView',records:[],errors:[],dropped:0,errorDropped:0,bindings:0,bindingDropped:0,initialContainerCount:null},limits:{events:0,geometryFrames:0,noticeRecords:0},scope:'Retired document has no window. Only passive scalar controller/review/receipt/writer fields are recorded before/after the unchanged original direct method operation. No DOM observation, listeners, timers, rAF, rect/visibility reads or window API is attempted; this is not a fabricated complete DOM observation.'}}};\n    Object.defineProperty(globalThis,key,{configurable:true,value:controller});return{installed:true,observationMode:'dom-unavailable-direct-method',unavailableReason:'captured-document-has-null-defaultView',initial};\n  }\n"
+  },
+  "driverAndGuardOnlyImportPathChanges": true,
+  "byteExactAllReversalVerified": true,
+  "scope": "Only observer correction for method delivery with a captured document defaultView:null. Explicit DOM-unavailable record stores initial/final scalar controller/review/receipt/writer state without listeners/timers/rAF/rects or window API use. Original direct method callback/expected-error handling still executes once. Driver/guard imports point to corrected copies; all original29checks/54actions/15ACK/48files/60swaits/normal10s unchanged. Original failed diagnostic and every raw action stay retained; no actor or product change."
+}

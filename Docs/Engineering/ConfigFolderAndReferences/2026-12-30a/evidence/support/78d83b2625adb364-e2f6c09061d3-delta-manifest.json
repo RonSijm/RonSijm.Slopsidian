@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-verified-bounded-property-reference-delta",
+  "baseline": {
+    "sourceFingerprint": "50b26d87f3100e3b6417e5db9ed13bcbcf7d2b73c1c44acf9e653af3d36c65c6",
+    "sourceInputs": 1379
+  },
+  "normalization": "Exact repository standard: UTF-8 decode then CRLF to LF; raw hashes preserve bytes",
+  "paths": [
+    {
+      "path": "client/bases-reference-rewrite.ts",
+      "kind": "modified",
+      "baseline": {
+        "bytes": 33310,
+        "rawSha256": "c0eb692d5e4fb48c430fb3dfee1e52e5a5555fe27b996213f40d8ce47e654b93",
+        "normalizedSha256": "c0eb692d5e4fb48c430fb3dfee1e52e5a5555fe27b996213f40d8ce47e654b93"
+      },
+      "final": {
+        "bytes": 39783,
+        "rawSha256": "6042f47f432c06504892b9eaa2fc63e40c37772c3a9aad142631208bf718bf7e",
+        "normalizedSha256": "6042f47f432c06504892b9eaa2fc63e40c37772c3a9aad142631208bf718bf7e"
+      }
+    },
+    {
+      "path": "tests/bases-reference-rewrite.test.mjs",
+      "kind": "modified",
+      "baseline": {
+        "bytes": 15660,
+        "rawSha256": "a5a2b5dcf89400b2e6875942a1843afb69392fc9ec1b4b77e9f11a9a9e6cea53",
+        "normalizedSha256": "a5a2b5dcf89400b2e6875942a1843afb69392fc9ec1b4b77e9f11a9a9e6cea53"
+      },
+      "final": {
+        "bytes": 19644,
+        "rawSha256": "a1a9ca0ef32db297c411c5d5484dcc0692f646e77bd9534f4e88f9f80acb0025",
+        "normalizedSha256": "a1a9ca0ef32db297c411c5d5484dcc0692f646e77bd9534f4e88f9f80acb0025"
+      }
+    },
+    {
+      "path": "tests/bases-reference-transaction.test.mjs",
+      "kind": "modified",
+      "baseline": {
+        "bytes": 16176,
+        "rawSha256": "b4e82899b82c1ea83511a980eda705a30c0362e9e4716d74f22c97d6e3438252",
+        "normalizedSha256": "b4e82899b82c1ea83511a980eda705a30c0362e9e4716d74f22c97d6e3438252"
+      },
+      "final": {
+        "bytes": 17622,
+        "rawSha256": "ac941ce64537a17a13b4ec6f963bf74970650fb33e6caa75fb4577885d901a40",
+        "normalizedSha256": "ac941ce64537a17a13b4ec6f963bf74970650fb33e6caa75fb4577885d901a40"
+      }
+    }
+  ],
+  "behavior": [
+    "Preserve direct and computed File.hasProperty names with an original-language single-evaluation mapping.",
+    "Prove File/note/This provenance through static formula aliases, if branches, File constructors and Link.asFile. Preserve ignored-target migration classification.",
+    "Affected unknown formula/function/method owners and mixed ignored/migrated destinations explicitly refuse before any note/configuration/storage mutation. Ordinary metadata objects and method names stay data.",
+    "Numeric/null literal indexes are not mistaken for changed string-property names; original lazy binding and call errors remain."
+  ],
+  "gates": [
+    {
+      "command": "node --test --test-name-pattern=<new8cases> tests/bases-reference-rewrite.test.mjs tests/bases-reference-transaction.test.mjs",
+      "phase": "before-production-change",
+      "exitCode": 1,
+      "expectedFailures": 8,
+      "log": "red-before.log"
+    },
+    {
+      "command": "node --test all tests/bases*.test.mjs +scaling/markdown/heading/nested-property/file-move/file-rename/file-copy/file-link-update",
+      "phase": "final",
+      "exitCode": 0,
+      "tests": 12791,
+      "pass": 12791,
+      "fail": 0,
+      "log": "focused-1.log"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "phase": "final",
+      "exitCode": 0,
+      "log": "typecheck-1.log"
+    }
+  ],
+  "retainedIntermediate": "green-1.log34/35 before correcting the preexisting numeric-list-index false ambiguity; finalfocused includesall8newcases and previousregressions.",
+  "classification": "Explicit preserve-reference extension; supplied original1.12.7 name callback still rekeys definition/order only. No evaluator/function/value changes, host/build/default test run or tracker mutation.",
+  "remaining": "Root owns final integratedC6 builds/full gates and actual hidden native/OPFS replay; conservative unknown/computed-method/source-layout refusals are explicit limits, not universal reference rewrite claims."
+}

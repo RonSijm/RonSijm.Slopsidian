@@ -1,0 +1,390 @@
+✔ saved configured folder alias preserves raw YAML but uses canonical placement: "Rows" (16.966ms)
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "Rows/" (0.5743ms)
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "/Rows" (0.4777ms)
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "//Rows//" (0.4431ms)
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "Rows///Child//" (0.4094ms)
+✔ saved configured folder alias preserves raw YAML but uses canonical placement: "/" (3.3466ms)
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "//" (0.3485ms)
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "////" (0.295ms)
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "é/" (0.5449ms)
+✖ empty configuration stays ordinary fallback and manual settings review retains an explicitly entered alias (0.5493ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "../out" (0.1977ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "/../out" (0.0758ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/../Other" (0.0573ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/./Child" (0.0542ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/.hidden" (0.0511ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "//Rows\\Other" (0.0566ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "https://server/Rows" (0.0455ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "C:/Rows" (0.0489ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/CON" (0.058ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/NUL.txt" (0.0431ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/space /" (0.0356ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/dot./" (0.0305ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/a?" (0.033ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/<b>" (0.0287ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/\u0000bad" (0.0313ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: "Rows/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" (0.05ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: false (0.0304ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: 42 (0.0289ms)
+✔ normalizing folder separators does not admit unsafe or mistyped configuration: null (0.0338ms)
+✖ template paths keep their exact Markdown file contract independently of folder aliases (0.1515ms)
+✖ creation captures canonical first-free placement and exact typed values for "Rows" (7.1387ms)
+✖ creation captures canonical first-free placement and exact typed values for "Rows/" (0.8088ms)
+✖ creation captures canonical first-free placement and exact typed values for "/Rows" (0.7168ms)
+✖ creation captures canonical first-free placement and exact typed values for "//Rows//" (0.6853ms)
+✖ creation captures canonical first-free placement and exact typed values for "Rows///Child//" (0.7122ms)
+✖ creation captures canonical first-free placement and exact typed values for "/" (2.0878ms)
+✖ creation captures canonical first-free placement and exact typed values for "//" (0.7347ms)
+✖ creation captures canonical first-free placement and exact typed values for "////" (1.2528ms)
+✖ creation captures canonical first-free placement and exact typed values for "é/" (0.5767ms)
+✖ canonical alias destination stays immutable when its reviewed name conflicts later (0.7042ms)
+✖ alias placement retains queued owner preflight (0.7962ms)
+✖ alias placement retains queued source preflight (0.734ms)
+✖ alias placement retains queued type preflight (0.7931ms)
+✖ alias placement retains queued readonly preflight (0.5673ms)
+✖ a configured alias to an unavailable folder refuses instead of falling back or creating directories (0.5877ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 21
+ℹ fail 24
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 312.2396
+
+✖ failing tests:
+
+test at tests\bases-creation-folder-aliases.test.mjs:19:36
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "Rows/" (0.5743ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at Module.readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:20:45)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests\bases-creation-folder-aliases.test.mjs:19:36
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "/Rows" (0.4777ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at Module.readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:20:45)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\bases-creation-folder-aliases.test.mjs:19:36
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "//Rows//" (0.4431ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at Module.readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:20:45)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\bases-creation-folder-aliases.test.mjs:19:36
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "Rows///Child//" (0.4094ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at Module.readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:20:45)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\bases-creation-folder-aliases.test.mjs:19:36
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "//" (0.3485ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at Module.readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:20:45)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\bases-creation-folder-aliases.test.mjs:19:36
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "////" (0.295ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at Module.readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:20:45)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\bases-creation-folder-aliases.test.mjs:19:36
+✖ saved configured folder alias preserves raw YAML but uses canonical placement: "é/" (0.5449ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at Module.readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:20:45)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\bases-creation-folder-aliases.test.mjs:30:1
+✖ empty configuration stays ordinary fallback and manual settings review retains an explicitly entered alias (0.5493ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at Module.planBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2637:20)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:33:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\bases-creation-folder-aliases.test.mjs:40:1
+✖ template paths keep their exact Markdown file contract independently of folder aliases (0.1515ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at Module.validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:42:23)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\bases-creation-folder-aliases.test.mjs:56:36
+✖ creation captures canonical first-free placement and exact typed values for "Rows" (7.1387ms)
+  TypeError [Error]: this.app.vault.getAbstractFileByPath is not a function
+      at BaseNoteCreationReview.requireAbsent (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:3710:24)
+      at new BaseNoteCreationReview (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:3679:10)
+      at Object.review (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:53:44)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:58:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at tests\bases-creation-folder-aliases.test.mjs:56:36
+✖ creation captures canonical first-free placement and exact typed values for "Rows/" (0.8088ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at Module.baseNoteContext (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:3556:20)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:52:101)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:57:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests\bases-creation-folder-aliases.test.mjs:56:36
+✖ creation captures canonical first-free placement and exact typed values for "/Rows" (0.7168ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at Module.baseNoteContext (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:3556:20)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:52:101)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:57:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests\bases-creation-folder-aliases.test.mjs:56:36
+✖ creation captures canonical first-free placement and exact typed values for "//Rows//" (0.6853ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at Module.baseNoteContext (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:3556:20)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:52:101)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:57:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests\bases-creation-folder-aliases.test.mjs:56:36
+✖ creation captures canonical first-free placement and exact typed values for "Rows///Child//" (0.7122ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at Module.baseNoteContext (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:3556:20)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:52:101)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:57:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests\bases-creation-folder-aliases.test.mjs:56:36
+✖ creation captures canonical first-free placement and exact typed values for "/" (2.0878ms)
+  TypeError [Error]: this.app.vault.getAbstractFileByPath is not a function
+      at BaseNoteCreationReview.requireAbsent (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:3710:24)
+      at new BaseNoteCreationReview (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:3679:10)
+      at Object.review (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:53:44)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:58:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at tests\bases-creation-folder-aliases.test.mjs:56:36
+✖ creation captures canonical first-free placement and exact typed values for "//" (0.7347ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at Module.baseNoteContext (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:3556:20)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:52:101)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:57:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests\bases-creation-folder-aliases.test.mjs:56:36
+✖ creation captures canonical first-free placement and exact typed values for "////" (1.2528ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at Module.baseNoteContext (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:3556:20)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:52:101)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:57:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests\bases-creation-folder-aliases.test.mjs:56:36
+✖ creation captures canonical first-free placement and exact typed values for "é/" (0.5767ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at Module.baseNoteContext (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:3556:20)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:52:101)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:57:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests\bases-creation-folder-aliases.test.mjs:63:1
+✖ canonical alias destination stays immutable when its reviewed name conflicts later (0.7042ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at Module.baseNoteContext (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:3556:20)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:52:101)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:64:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests\bases-creation-folder-aliases.test.mjs:67:57
+✖ alias placement retains queued owner preflight (0.7962ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at Module.baseNoteContext (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:3556:20)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:52:101)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:68:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests\bases-creation-folder-aliases.test.mjs:67:57
+✖ alias placement retains queued source preflight (0.734ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at Module.baseNoteContext (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:3556:20)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:52:101)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:68:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests\bases-creation-folder-aliases.test.mjs:67:57
+✖ alias placement retains queued type preflight (0.7931ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at Module.baseNoteContext (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:3556:20)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:52:101)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:68:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests\bases-creation-folder-aliases.test.mjs:67:57
+✖ alias placement retains queued readonly preflight (0.5673ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at Module.baseNoteContext (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:3556:20)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:52:101)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:68:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests\bases-creation-folder-aliases.test.mjs:71:1
+✖ a configured alias to an unavailable folder refuses instead of falling back or creating directories (0.5877ms)
+  Error: Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template.
+      at validateBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2614:175)
+      at readBaseCreationSettings (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:2620:10)
+      at Module.baseNoteContext (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/bases-folder-aliases-5mfYns/subject.mjs:3556:20)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:52:101)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-creation-folder-aliases.test.mjs:72:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)

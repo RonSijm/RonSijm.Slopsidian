@@ -1,0 +1,41 @@
+✔ spellcheck defaults on but malformed saved values are explicitly disabled (176.6097ms)
+✔ a held older native context cannot dispatch after a newer request or clear that request's ownership (0.2758ms)
+✔ spelling attributes follow editability and mutation locks without changing CRLF text, selections or Undo (1.7821ms)
+✔ refreshing the actual Editor facade retains its state history and reads the accepted vault preference (0.8789ms)
+✔ native word targeting requires the entire exact clicked Unicode word with raw CRLF offsets (1.0796ms)
+✔ Editor settings use the opened version, preserve unknown data, and reject invalid or inactive writes (0.9421ms)
+✔ a refused versioned settings write keeps its baseline and a queued write cannot follow a vault change (0.1824ms)
+✔ closed and still-connected hidden Editor controls cannot save or adopt held open/Reload responses (1.2854ms)
+✔ native language initialization preserves choices, prefers the supported locale, and has a bounded English fallback (0.2846ms)
+✔ native dictionary info is scoped to an owned local main frame and never replaces document text (0.9853ms)
+✔ native context can arrive after its request; mismatched coordinates and stale contexts are unavailable (949.644ms)
+✔ add-to-dictionary requires the current native token and cannot survive navigation, expiry or reuse (0.6444ms)
+✔ only registered same-owner popouts obtain dictionary context (0.1741ms)
+✔ native management snapshots are bounded capabilities and never expose mutation without a persistent supported host (2.4375ms)
+✔ language choices persist in the owned profile file, preserve opaque fields and restore on another install (16.2698ms)
+✔ unsupported, duplicate, empty and excessive language selections refuse before touching native choices or profile bytes (1.2187ms)
+✔ external preference or dictionary changes invalidate a reviewed management capability (2.4592ms)
+✔ an external language change during an awaited dictionary read cannot be overwritten by an older language snapshot (0.8005ms)
+✔ profile publication races refuse and restore the previous native language choice without overwriting external bytes (2.7626ms)
+✔ custom-word add/remove calls are tested only with the explicit in-memory session double, with exact identities and single-use snapshots (0.8404ms)
+✔ navigation, explicit release, expiry, superseded review and window closing refuse held native spelling management writes (2.4228ms)
+✔ native management rechecks token expiry after queue admission and the awaited host dictionary read (0.6227ms)
+✔ legacy context adds serialize with dictionary review, revoke management capabilities and recheck the queued context (2.0427ms)
+✔ management refuses malformed profile files and oversized/unsupported native dictionary data without partial results (6.9731ms)
+✔ renderer management snapshots validate bounded native data without coercion and keep accepted arrays immutable (0.5385ms)
+✔ renderer management discards superseded replies but refreshes busy state when the final old read drains (0.2924ms)
+✔ closing renderer controls drains an accepted mutation, invalidates spelling contexts and never adopts or revives its late UI (0.2732ms)
+✔ a dispatched mutation followed by a rejected or malformed review still invalidates retained contexts and requires Reload (0.35ms)
+✔ the actual declarative settings render and later state refresh keep browser spelling management disabled with its host boundary visible (1.3853ms)
+✔ detached language checkboxes cannot change the current language draft after the filter rebuilds controls (0.5598ms)
+✔ unsupported native controls explicitly describe unavailable management without implying an empty dictionary (0.2438ms)
+✔ two synchronous Manage actions waiting for one old dialog drain create only one replacement modal (0.7144ms)
+✔ a held old spelling dialog drain cannot tear down a rapidly reopened Editor settings page (0.2729ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1328.4014

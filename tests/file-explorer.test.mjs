@@ -6,7 +6,7 @@ import { join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-let directory, explorerState, explorerTree, ExplorerSelection, FileExplorerView, ViewTFile, ViewTFolder, EXPLORER_NOTE_DRAG, EXPLORER_DRAG_EXPAND_DELAY, retireExplorerNoteDrag;
+let directory, explorerState, explorerTree, ExplorerSelection, FileExplorerView, ViewTFile, ViewTFolder, EXPLORER_NOTE_DRAG, EXPLORER_FILE_DRAG, EXPLORER_DRAG_EXPAND_DELAY, retireExplorerNoteDrag;
 before(async () => {
   await mkdir(join(root, ".runtime"), { recursive: true });
   directory = await mkdtemp(join(root, ".runtime/file-explorer-tests-"));
@@ -19,16 +19,19 @@ before(async () => {
     "./dom": "export function reportError(error){globalThis.explorerScheduleErrors?.push(error)}",
     "./icons": "export function icon(){}; export function iconButton(){}; export function setIcon(){}",
     "./menu": "export class Menu {}",
-    "./ui": "export class Modal {}",
+    "./native-file-actions": "export function canUseNativeFiles(app){return app.nativeFiles===true}",
+    "./file-selection-menu": "export function selectedFilesMenu(app,files,document,current,leaf){if(globalThis.selectedFilesMenuFixture)return globalThis.selectedFilesMenuFixture({app,files,document,current,leaf});return {hide(){},showAtMouseEvent(){},showAtPosition(){}}}",
+    "./explorer-file-drag": "export function beginMixedExplorerDrag(app,transfer,source){return globalThis.explorerMixedDragFixture?.({app,transfer,source})??null}export function captureExplorerDropTarget(){return()=>false}export function eligibleExplorerDropFolder(){return false}export function explorerFileDropAction(event){return globalThis.explorerDropActionFixture?.(event)??'move'}",
+ "./ui": "export class Modal {}",
     "./vault": "export class TAbstractFile{};export class TFile extends TAbstractFile{};export class TFolder extends TAbstractFile{}",
   };
-  await build({ stdin: { contents: (await readFile(join(root, "client/file-explorer-view.ts"), "utf8")) + '\nexport {TFile,TFolder}; export {retireExplorerNoteDrag} from "./explorer-note-drag";', loader: "ts", resolveDir: join(root, "client") }, outfile: viewOutput, bundle: true, platform: "node", format: "esm", logLevel: "silent",
+  await build({ stdin: { contents: (await readFile(join(root, "client/file-explorer-view.ts"), "utf8")) + '\nexport {TFile,TFolder,EXPLORER_FILE_DRAG}; export {retireExplorerNoteDrag} from "./explorer-note-drag";', loader: "ts", resolveDir: join(root, "client") }, outfile: viewOutput, bundle: true, platform: "node", format: "esm", logLevel: "silent",
     plugins: [{ name: "isolated-view-lifecycle", setup(plugin) {
-      plugin.onResolve({ filter: /^\.\/(?:views|dom|icons|menu|vault|ui)$/ }, args => ({ path: args.path, namespace: "view-lifecycle-stub" }));
+      plugin.onResolve({ filter: /^\.\/(?:views|dom|icons|menu|vault|ui|native-file-actions|file-selection-menu|explorer-file-drag)$/ }, args => ({ path: args.path, namespace: "view-lifecycle-stub" }));
       plugin.onLoad({ filter: /.*/, namespace: "view-lifecycle-stub" }, args => ({ contents: stubs[args.path], loader: "js" }));
     } }],
   });
-  ({ FileExplorerView, TFile: ViewTFile, TFolder: ViewTFolder, EXPLORER_NOTE_DRAG, EXPLORER_DRAG_EXPAND_DELAY, retireExplorerNoteDrag } = await import(pathToFileURL(viewOutput).href));
+  ({ FileExplorerView, TFile: ViewTFile, TFolder: ViewTFolder, EXPLORER_NOTE_DRAG, EXPLORER_FILE_DRAG, EXPLORER_DRAG_EXPAND_DELAY, retireExplorerNoteDrag } = await import(pathToFileURL(viewOutput).href));
 });
 after(async () => {
   if (directory) { assert.match(relative(root, directory).replaceAll("\\", "/"), /^\.runtime\/file-explorer-tests-[^/]+$/); await rm(directory, { recursive: true }); }
@@ -53,13 +56,13 @@ test("malformed saved controls fail before applying state, including prototype k
 test("natural name ordering remains folders first in either direction and leaves the snapshot untouched", () => {
   const entries = [file("Note 10.md"), folder("Folder 10"), file("Note 2.md"), folder("Folder 2"), file("a.md")], before = structuredClone(entries);
   assert.deepEqual(names(explorerTree(entries, "alphabetical", "")), ["Folder 2", "Folder 10", "a.md", "Note 2.md", "Note 10.md"]);
-  assert.deepEqual(names(explorerTree(entries, "alphabeticalReverse", "")), ["Folder 10", "Folder 2", "Note 10.md", "Note 2.md", "a.md"]);
+  assert.deepEqual(names(explorerTree(entries, "alphabeticalReverse", "")), ["Folder 2", "Folder 10", "Note 10.md", "Note 2.md", "a.md"]);
   assert.deepEqual(entries, before);
 });
-test("modified and created ordering uses the right field, deterministic ties, and folders first", () => {
+test("modified and created ordering uses the right field, stable supplied ties, and folders first", () => {
   const entries = [file("B.md", 20, 10), file("A.md", 20, 30), folder("Z"), file("C.md", 5, 20)];
-  assert.deepEqual(names(explorerTree(entries, "byModifiedTime", "")), ["Z", "A.md", "B.md", "C.md"]);
-  assert.deepEqual(names(explorerTree(entries, "byModifiedTimeReverse", "")), ["Z", "C.md", "A.md", "B.md"]);
+  assert.deepEqual(names(explorerTree(entries, "byModifiedTime", "")), ["Z", "B.md", "A.md", "C.md"]);
+  assert.deepEqual(names(explorerTree(entries, "byModifiedTimeReverse", "")), ["Z", "C.md", "B.md", "A.md"]);
   assert.deepEqual(names(explorerTree(entries, "byCreatedTime", "")), ["Z", "A.md", "C.md", "B.md"]);
   assert.deepEqual(names(explorerTree(entries, "byCreatedTimeReverse", "")), ["Z", "B.md", "C.md", "A.md"]);
   assert.deepEqual(names(explorerTree([file("A", NaN), file("B", Infinity), file("C", 1)], "byModifiedTime", "")), ["C", "A", "B"]);
@@ -160,18 +163,36 @@ test("per-pane selection is isolated, does not mutate visible snapshots, and is 
 
 const drain = () => new Promise(resolve => setImmediate(resolve));
 
+test("mixed entry snapshots retain folders and binary identities beyond the note-open limit",()=>{
+  const visible=Array.from({length:32},(_,i)=>({path:i===0?"Tree":"Entry "+i+(i%2?".bin":".md"),file:{id:i}})),selection=new ExplorerSelection({singular:"file or folder",plural:"files and folders"});
+  assert.equal(selection.chooseAll(visible),null);const snapshot=selection.snapshot(visible);assert.equal(snapshot.items.length,32);assert.equal(snapshot.items[0].file,visible[0].file);assert.deepEqual(snapshot.items.map(x=>x.path),visible.map(x=>x.path));assert.match(selection.plan(visible),/Choose 1–20/);
+  snapshot.items.pop();assert.equal(selection.size,32);
+});
+test("mixed ranges and toggles use the complete visible ordering and never replace entry identities",()=>{
+  const entries=[{path:"Folder",file:{folder:true}},{path:"Folder/Child.md",file:{}},{path:"Raw.bin",file:{}}],selection=new ExplorerSelection({singular:"file or folder",plural:"files and folders"});
+  selection.choose(entries,entries[0]);selection.choose(entries,entries[2],false,true);assert.deepEqual(selection.snapshot(entries).items.map(x=>x.file),entries.map(x=>x.file));
+  selection.choose(entries,entries[1],true);assert.deepEqual(selection.snapshot(entries).items.map(x=>x.path),["Folder","Raw.bin"]);
+  selection.reconcile([{path:"Folder",file:{}},entries[1],entries[2]]);assert.deepEqual(selection.snapshot(entries).items.map(x=>x.path),["Raw.bin"]);
+});
+test("select-all refuses an oversized tree atomically and old snapshots retire after a range is restored",()=>{
+  const entries=Array.from({length:65},(_,i)=>({path:"Item "+i+".bin",file:{}})),selection=new ExplorerSelection({singular:"file or folder",plural:"files and folders"});
+  selection.choose(entries,entries[0]);const snapshot=selection.snapshot(entries);assert.match(selection.chooseAll(entries),/up to 64/);assert.equal(selection.current(snapshot,entries),true);
+  selection.choose(entries,entries[1]);selection.choose(entries,entries[0]);assert.equal(selection.current(snapshot,entries),false);assert.equal(selection.size,1);
+  selection.chooseAll(entries.slice(0,64));assert.equal(selection.snapshot(entries).items.length,64);
+});
+
 test("Files rendering keeps recovery and creation disabled in cached mounts while browsing remains usable", () => {
-  const controls = ["new-note", "new-folder", "sort", "auto-reveal", "collapse", "open-selected", "move-selected", "rename-selected", "trash-selected", "clear-selection"];
+  const controls = ["new-note", "new-folder", "sort", "auto-reveal", "collapse", "actions-selected", "open-selected", "move-selected", "rename-selected", "trash-selected", "clear-selection"];
   const buttons = new Map(controls.map(action => [action, { disabled: false, dataset: {}, classList: { toggle() {} }, setAttribute() {} }]));
   const workspace = { isChangingLayout: false, isChangingFiles: false, getActiveFile: () => null };
-  const vault = { rootPath: "cached-fixture", readOnly: true, getAllLoadedFiles: () => [] };
+  const vault = { rootPath: "cached-fixture", readOnly: true, getConfig: () => false, getAllLoadedFiles: () => [] };
   const app = { vault, workspace, changingVault: false, core: { isEnabled: () => true, busy: false } }, leaf = {};
   const view = Object.assign(Object.create(FileExplorerView.prototype), {
-    app, leaf, isLoaded: true, sourceRoot: vault.rootPath, containerEl: { isConnected: true },
-    tree: { contains: () => false, setAttribute() {}, replaceChildren() {} }, buttons,
+    app, leaf, isLoaded: true, sourceRoot: vault.rootPath, containerEl: { isConnected: true, ownerDocument: {activeElement:null} },
+    tree: { dataset: {}, contains: () => false, setAttribute() {}, replaceChildren() {} }, buttons,
     search: {}, status: {}, options: explorerState({}), fileItems: Object.create(null), selection: new ExplorerSelection(),
     selectionMode: false, renderRevision: 0, refreshing: false, openingSelection: null, mutatingSelection: null,
-    noteDrag: null, noteDragHover: null, clearNoteDrag() {}, clearNoteDropTarget() {}, visibleNotes: () => [], rows: () => [], roving() {},
+    noteDrag: null, noteDragHover: null, clearNoteDrag() {}, clearNoteDropTarget() {}, visibleEntries: () => [], rows: () => [], roving() {},
   });
   leaf.view = view;
   const prior = globalThis.document; globalThis.document = { activeElement: null, createDocumentFragment: () => ({}) };
@@ -234,7 +255,7 @@ test("a settled observer leaves pointer-owned rows alone when another update alr
 
 
 function dragFixture(count = 2) {
-  const vault = { rootPath: "drag-vault", readOnly: false }, inventory = new Map(), tree = {}, rows = [], opened = [];
+  const vault = { rootPath: "drag-vault", readOnly: false, getConfig: () => false }, inventory = new Map(), tree = {}, rows = [], opened = [];
   const app = { vault, workspace: { isChangingFiles: false, isChangingLayout: false, viewTypeForExtension: extension => extension === "md" ? "markdown" : null }, changingVault: false, core: { isEnabled: () => true, busy: false } }, leaf = {};
   const selection = new ExplorerSelection(), view = Object.assign(Object.create(FileExplorerView.prototype), { app, leaf, isLoaded: true, sourceRoot: vault.rootPath, containerEl: { isConnected: true }, tree, fileItems: Object.create(null), refreshing: false, openingSelection: null, mutatingSelection: null, noteDrag: null, selectionMode: true, selection }); leaf.view = view;
   const add = (path, folder = false) => {
@@ -245,10 +266,25 @@ function dragFixture(count = 2) {
   const sources = Array.from({ length: count }, (_, index) => add("From/Note " + index + ".md")), destination = add("Dest", true), other = add("Elsewhere.md"), attachment = add("Image.png");
   Object.assign(vault, { getAbstractFileByPath: path => inventory.get(path) ?? null, getFolderByPath: path => inventory.get(path) instanceof ViewTFolder ? inventory.get(path) : null });
   view.rows = () => rows; view.say = message => { view.message = message; }; view.mutateSelected = (...args) => opened.push(args);
-  for (const source of sources) selection.choose(view.visibleNotes(), { path: source.file.path, file: source.file }, true);
+  for (const source of sources) selection.choose(view.visibleEntries(), { path: source.file.path, file: source.file }, true);
   const data = new Map(), transfer = { types: [], setData(type, value) { data.set(type, value); if (!this.types.includes(type)) this.types.push(type); }, getData: type => data.get(type) ?? "" };
   return { app, view, vault, selection, sources, destination, other, attachment, transfer, inventory, rows, opened };
 }
+
+test("an ordinary folder starts the shared mixed transfer without entering selection or changing selected notes",()=>{
+ const f=dragFixture(),root={};f.view.selectionMode=false;f.view.selectionEpoch=0;f.view.tree.contains=row=>f.rows.includes(row);Object.assign(f.view.leaf,{id:"ordinary",parent:{},getRoot:()=>root});f.app.workspace.getLeafById=()=>f.view.leaf;
+ const before=f.selection.snapshot(f.view.visibleEntries());let supplied,drag;
+ globalThis.explorerMixedDragFixture=({source})=>{supplied=source;return drag={mime:EXPLORER_FILE_DRAG,plan:source.plan,cleanups:new Set(),current:source.gestureCurrent}};
+ try{assert.equal(f.view.beginNoteDrag(f.destination.row,f.transfer),true);assert.deepEqual(supplied.plan.items.map(i=>i.file),[f.destination.file]);assert.equal(f.view.selectionMode,false);assert.deepEqual(f.selection.snapshot(f.view.visibleEntries()),before);assert.equal(supplied.leaseCurrent(),true);assert.equal(supplied.gestureCurrent(),true);assert.equal(f.view.currentNoteDrag(),true);assert.deepEqual(f.opened,[]);f.view.selectionEpoch++;assert.equal(supplied.leaseCurrent(),false);f.view.clearNoteDrag();}finally{delete globalThis.explorerMixedDragFixture;}
+});
+
+test("ordinary Alt and primary clicks use real pane dispatch without converting normal opens into selection-only behavior",async()=>{
+ const f=dragFixture(3);f.selection.clear();f.view.selectionMode=false;f.view.nativeSelection=false;f.view.selectionEpoch=0;f.view.render=()=>{};f.view.activate=(...args)=>{f.opened.push(args);return Promise.resolve()};f.app.workspace.getActiveFile=()=>null;for(const row of f.rows)row.focus=()=>{};
+ const click=options=>({altKey:false,shiftKey:false,ctrlKey:false,metaKey:false,...options});
+ await f.view.pointerRow(f.sources[0].row,click());assert.deepEqual(f.opened,[[f.sources[0].file.path,false]]);assert.equal(f.view.selectionMode,false);
+ f.view.pointerRow(f.sources[2].row,click({altKey:true}));assert.equal(f.view.nativeSelection,true);assert.equal(f.selection.size,2);assert.deepEqual(f.opened,[[f.sources[0].file.path,false]]);
+ await f.view.pointerRow(f.sources[1].row,click({ctrlKey:true}));assert.equal(f.view.selectionMode,false);assert.equal(f.selection.size,0);assert.deepEqual(f.opened.at(-1),[f.sources[1].file.path,true]);
+});
 
 test("selected-note drag consumes an opaque same-pane token and opens a prefilled review without a file mutation", async () => {
   const f = dragFixture(), before = [...f.inventory.entries()];
@@ -278,16 +314,17 @@ test("Escape retires the app-owned drag when focus is outside either Files tree"
   assert.equal(peer.view.dropNotes(peer.destination, f.transfer), false);
 });
 
-test("drag start refuses nonselected/attachment/folder/ordinary/read-only and oversized groups without truncation", () => {
+test("drag start refuses unselected entries and ordinary/read-only views, and forwards larger groups whole to the captured mixed handler", () => {
   for (const target of ["other", "attachment", "destination"]) { const f = dragFixture(); assert.equal(f.view.beginNoteDrag(f[target].row, f.transfer), false); assert.equal(f.view.noteDrag, null); }
   for (const revoke of [f => { f.view.selectionMode = false; }, f => { f.vault.readOnly = true; }, f => { f.app.workspace.isChangingFiles = true; }, f => { f.app.core.busy = true; }]) {
     const f = dragFixture(); revoke(f); assert.equal(f.view.beginNoteDrag(f.sources[0].row, f.transfer), false); assert.equal(f.transfer.types.length, 0);
   }
-  const f = dragFixture(21); assert.equal(f.view.beginNoteDrag(f.sources[0].row, f.transfer), false); assert.equal(f.selection.size, 21); assert.equal(f.view.noteDrag, null);
+  const f = dragFixture(21);let supplied;globalThis.explorerMixedDragFixture=({source})=>{supplied=source;return null};
+  try{assert.equal(f.view.beginNoteDrag(f.sources[0].row,f.transfer),false);assert.equal(supplied.source,f.view);assert.deepEqual(supplied.plan.items.map(i=>i.file),f.sources.map(s=>s.file));assert.equal(f.selection.size,21);assert.equal(f.view.noteDrag,null)}finally{delete globalThis.explorerMixedDragFixture}
 });
 
 test("held note drops refuse stale selection, visible order, identities, owners and mutation availability", async () => {
-  for (const revoke of [f => f.selection.clear(), f => f.selection.choose(f.view.visibleNotes(), { path: f.other.file.path, file: f.other.file }), f => f.rows.reverse(), f => f.rows.splice(0, 1), f => f.inventory.set(f.sources[0].file.path, {}), f => { f.sources[0].file.path = "Renamed.md"; }, f => { f.vault.rootPath = "Other vault"; }, f => { f.vault.readOnly = true; }, f => { f.app.workspace.isChangingFiles = true; }, f => { f.app.workspace.isChangingLayout = true; }, f => { f.app.core.busy = true; }, f => { f.view.leaf.view = {}; }, f => { f.view.isLoaded = false; }]) {
+  for (const revoke of [f => f.selection.clear(), f => f.selection.choose(f.view.visibleEntries(), { path: f.other.file.path, file: f.other.file }), f => f.rows.reverse(), f => f.rows.splice(0, 1), f => f.inventory.set(f.sources[0].file.path, {}), f => { f.sources[0].file.path = "Renamed.md"; }, f => { f.vault.rootPath = "Other vault"; }, f => { f.vault.readOnly = true; }, f => { f.app.workspace.isChangingFiles = true; }, f => { f.app.workspace.isChangingLayout = true; }, f => { f.app.core.busy = true; }, f => { f.view.leaf.view = {}; }, f => { f.view.isLoaded = false; }]) {
     const f = dragFixture(); assert.equal(f.view.beginNoteDrag(f.sources[0].row, f.transfer), true); revoke(f);
     assert.equal(f.view.dropNotes(f.destination.row, f.transfer), false); await drain(); assert.deepEqual(f.opened, []); assert.equal(f.view.noteDrag, null);
   }
@@ -322,7 +359,7 @@ function peerDragPane(f) {
 
 test("a different Files pane reviews the source group and preserves its independent destination selection", async () => {
   const f = dragFixture(), peer = peerDragPane(f), before = [...f.inventory.entries()];
-  peer.view.selectionMode = true; peer.selection.choose(peer.view.visibleNotes(), { path: f.other.file.path, file: f.other.file });
+  peer.view.selectionMode = true; peer.selection.choose(peer.view.visibleEntries(), { path: f.other.file.path, file: f.other.file });
   assert.equal(f.view.beginNoteDrag(f.sources[0].row, f.transfer), true);
   assert.equal(peer.view.noteDropFolder(peer.destination), f.destination.file);
   assert.equal(peer.view.dropNotes(peer.destination, f.transfer), true); await drain();
@@ -360,7 +397,7 @@ test("stale coordinator and hover cleanup cannot retire an unrelated replacement
 
 test("publishing a newer drag retires all older source and receiving-pane marks without clearing selections", () => {
   const f = dragFixture(), peer = peerDragPane(f); peer.view.selectionMode = true;
-  peer.selection.choose(peer.view.visibleNotes(), { path: f.other.file.path, file: f.other.file });
+  peer.selection.choose(peer.view.visibleEntries(), { path: f.other.file.path, file: f.other.file });
   f.destination.file.children = [];
   f.view.beginNoteDrag(f.sources[0].row, f.transfer); peer.view.hoverNoteDropFolder(peer.destination, f.destination.file);
   assert.equal(peer.destination.classList.contains("is-note-drop-target"), true);

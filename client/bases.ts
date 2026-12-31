@@ -10,8 +10,9 @@ import { Modal } from "./ui";
 import { TextFileView } from "./views";
 import { TFile } from "./vault";
 import { bindLinkedViewFollowing, hasLinkedGroup, linkedNavigationCurrent } from "./linked-view-menu";
+import { BaseRichRenderer } from "./bases-rich-render";
 import type { WorkspaceLeaf } from "./workspace";
-import { webViewerIpc } from "./webviewer-bridge";
+import { baseExternalTarget, openBaseExternalUrl } from "./bases-navigation";
 import { BaseDocument, baseProperty, supportedBaseView, baseGroupRenderRows, baseListCellVisible, baseListRowVisible, MAX_BASE_LIST_SEPARATOR, type BaseCell, type BaseColumn, type BaseFile, type BaseRequest, type BaseResponse, type BaseResult, type BaseSummaryCell } from "./bases-model";
 import { builtinSummaries, summaryName } from "./bases-summaries";
 import { BaseGroupFolds, readBaseGroupFoldState, type BaseGroupScope } from "./bases-group-state";
@@ -21,6 +22,8 @@ import { BaseExportModal } from "./bases-export-modal";
 import { baseExportTable, serializeBaseExport } from "./bases-export";
 import { baseClipboardPayload, copyBasePayload, inlineBaseCsvFilename } from "./bases-inline-export";
 import { BaseNoteCreationModal } from "./bases-note-creation-modal";
+import { baseNoteContext } from "./bases-note-context";
+import { BaseCreationSettingsModal } from "./bases-creation-settings-modal";
 import { BaseViewManagementModal } from "./bases-view-management-modal";
 import { BaseViewConfigurationModal } from "./bases-view-configuration-modal";
 import { BaseFiltersModal } from "./bases-filters-modal";
@@ -138,6 +141,7 @@ export class BasesView extends TextFileView {
   private linkedContext: { file: TFile; current: (ownedMutation?: boolean) => boolean } | undefined;
   private linkedContextEnabled = false;
   private contextEpoch = 0;
+  private richValues: BaseRichRenderer | null = null;
 
   constructor(leaf: WorkspaceLeaf, readonly provider: Bases) {
     super(leaf);
@@ -183,6 +187,7 @@ export class BasesView extends TextFileView {
         "manage-views": this.viewManagementButton, "configure-view": this.viewConfigurationButton, filters: this.filtersButton,
         "formulas-labels": this.formulasLabelsButton, "manage-summaries": this.summaryAuthoringButton, "group-order": this.groupOrderButton, "table-presentation": this.tablePresentationButton },
       activate: button => this.controlActions?.get(button)?.(),
+      configureNew: () => { try { this.openCreationSettings(); } catch (issue) { this.setError(issue); } },
       captureOwner: () => {
         const current = this.renderOwner(), file = this.file, path = file?.path, model = this.model, text = this.text, linked = this.linkedContext;
         const vault = this.app.vault, readOnly = vault.readOnly, parent = this.containerEl.parentElement, document = this.containerEl.ownerDocument;
@@ -352,6 +357,7 @@ export class BasesView extends TextFileView {
     } catch (error) { this.populateControls(); this.setError(error); }
   }
   private stop(preservePendingRefresh = false): void {
+    if (this.richValues) { this.removeChild(this.richValues); this.richValues = null; }
     this.retireExport();
     this.serial++;
     this.cardCovers?.dispose(); this.cardCovers = null;
@@ -395,11 +401,13 @@ export class BasesView extends TextFileView {
     if (!current(false) || this.noteCreationButton.disabled) { throw new Error("Wait for a complete supported query before creating a note. Queries with warnings require source review."); }
     this.modal?.close();
     const suggestions = model!.view(selected).order.flatMap(key => { const property = baseProperty(key); return property.kind === "note" ? [property.name] : []; });
+    const context = baseNoteContext(this.app, { model: model!, selected, context: snapshot!.request.context, files: snapshot!.request.files, placementPath: path!,
+      baselines: [{ path: path!, file: file!, document: this.savedDocument }] });
     const modal = new BaseNoteCreationModal(this.app, file!, suggestions, text.includes("\r\n") ? "\r\n" : "\n", {
       current: ownedMutation => this.modal === modal && current(ownedMutation), savedSource: () => this.savedDocument,
       refresh: async () => { await this.app.metadataCache.refresh(); if (this.file === file && this.leaf.view === this && this.isLoaded && this.app.vault.rootPath === root && !this.app.changingVault) { this.refresh(); } },
       closed: () => { if (this.modal === modal) { this.modal = null; } },
-    });
+    }, context.initial.defaults, { settings: context.settings, inferenceBaselines: context.initial.baselines, reinfer: context.infer, initialName: context.initialName, nameForFolder: context.nameForFolder });
     this.modal = modal; modal.open();
   }
   private inlineOwner(writable = true): () => boolean {
@@ -434,7 +442,7 @@ export class BasesView extends TextFileView {
       if (!context) throw Error("This base's query context is no longer available. Refresh its current view.");
       const suggestions = [...new Set([...model.view(this.selected).order, ...model.view(this.selected).sort.map(item => item.property),
         ...Object.keys(this.app.metadataCache.getAllPropertyInfos()).map(name => "note." + name), ...[...model.formulas.keys(), ...model.formulaErrors.keys()].map(name => "formula." + name),
-        "file.name", "file.path", "file.folder", "file.ext", "file.size", "file.ctime", "file.mtime"] )];
+        "file.name", "file.basename", "file.fullname", "file.path", "file.folder", "file.ext", "file.size", "file.ctime", "file.mtime"] )];
       const token: InlineBaseToken = { model, selected: this.selected, text: this.text, version: saved.version, hasBom: Boolean(saved.hasBom) };
       const data: BaseInlineSnapshot = { source: this.text, selected: this.selected, model: new BaseDocument(this.text), version: saved.version, hasBom: token.hasBom, suggestions, files, context };
       return { data, token };
@@ -545,16 +553,18 @@ export class BasesView extends TextFileView {
   private openSummaryAuthoring(): void { this.openViewManagement(false, false, false, true); }
   private openGroupOrder(): void { this.openViewManagement(false, false, false, false, true); }
   private openTablePresentation(): void { this.openViewManagement(false, false, false, false, false, true); }
-  private openViewManagement(configuration = false, filters = false, formulasLabels = false, summaries = false, groupOrder = false, tablePresentation = false): void {
+  private openCreationSettings(): void { this.openViewManagement(false, false, false, false, false, false, true); }
+  private openViewManagement(configuration = false, filters = false, formulasLabels = false, summaries = false, groupOrder = false, tablePresentation = false, creation = false): void {
     this.assertEditable();
     if (!this.model || !this.savedDocument || this.isDirty || this.isSaving || this.checkingExternal || this.app.core.busy) {
       throw new Error("Wait for the current saved base, or save or reload its unsaved source before managing or configuring views.");
     }
     const file = this.file!, path = file.path, root = this.app.vault.rootPath, text = this.text, model = this.model, selected = this.selected, saved = this.savedDocument;
+    const extraOwner = creation ? this.inlineOwner() : () => true;
     const current = (): boolean => Boolean(this.file === file && file.path === path && this.app.vault.getFileByPath(path) === file && this.app.vault.rootPath === root
       && this.model === model && this.text === text && this.selected === selected && this.savedDocument?.version === saved.version && this.savedDocument?.content === saved.content
       && Boolean(this.savedDocument?.hasBom) === Boolean(saved.hasBom) && !this.isDirty && !this.isSaving && !this.isReadOnly && this.isLoaded && this.leaf.view === this
-      && this.containerEl.isConnected && this.containerEl.checkVisibility() && this.app.core.isEnabled("bases") && !this.app.core.busy && !this.app.changingVault && !this.app.workspace.isChangingFiles);
+      && this.containerEl.isConnected && this.containerEl.checkVisibility() && this.app.core.isEnabled("bases") && !this.app.core.busy && !this.app.changingVault && !this.app.workspace.isChangingFiles && extraOwner());
     if (!current()) { throw new Error("This base or view owner changed. Reopen its current named view."); }
     if (configuration && !supportedBaseView(model.view(selected).type)) { throw new Error("Visual configuration supports Table, List and Cards. This imported view is kept; edit its source explicitly."); }
     if (filters && !supportedBaseView(model.view(selected).type)) { throw new Error("Visual filters support Table, List and Cards. This imported view is kept; edit its source explicitly."); }
@@ -568,8 +578,8 @@ export class BasesView extends TextFileView {
       save: async plan => { if (this.modal !== modal || !current()) { throw new Error("The base or review owner changed before saving."); } this.commitSource(plan.source, plan.selected); await this.save(); this.app.workspace.layoutChanged(); },
       closed: () => { if (this.modal === modal) { this.modal = null; } },
     };
-    const suggestions = configuration || filters || formulasLabels ? [...model.view(selected).order, ...model.view(selected).sort.map(item => item.property), ...Object.keys(this.app.metadataCache.getAllPropertyInfos()).map(name => "note." + name), ...[...model.formulas.keys(), ...model.formulaErrors.keys()].map(name => "formula." + name), "file.name", "file.path", "file.folder", "file.ext", "file.size", "file.mtime"] : [];
-    const modal: Modal = tablePresentation ? new BaseTablePresentationModal(this.app, file, text, selected, authority) : groupOrder ? new BaseGroupOrderModal(this.app, file, text, selected, authority, this.snapshot()) : summaries ? new BaseSummaryAuthoringModal(this.app, file, text, selected, authority) : formulasLabels ? new BaseFormulasLabelsModal(this.app, file, text, selected, authority, suggestions) : filters ? new BaseFiltersModal(this.app, file, text, selected, authority, suggestions) : configuration ? new BaseViewConfigurationModal(this.app, file, text, selected, authority, suggestions) : new BaseViewManagementModal(this.app, file, text, selected, authority);
+    const suggestions = configuration || filters || formulasLabels ? [...model.view(selected).order, ...model.view(selected).sort.map(item => item.property), ...Object.keys(this.app.metadataCache.getAllPropertyInfos()).map(name => "note." + name), ...[...model.formulas.keys(), ...model.formulaErrors.keys()].map(name => "formula." + name), "file.name", "file.basename", "file.fullname", "file.path", "file.folder", "file.ext", "file.size", "file.mtime"] : [];
+    const modal: Modal = creation ? new BaseCreationSettingsModal(this.app, file, text, selected, authority) : tablePresentation ? new BaseTablePresentationModal(this.app, file, text, selected, authority) : groupOrder ? new BaseGroupOrderModal(this.app, file, text, selected, authority, this.snapshot()) : summaries ? new BaseSummaryAuthoringModal(this.app, file, text, selected, authority) : formulasLabels ? new BaseFormulasLabelsModal(this.app, file, text, selected, authority, suggestions) : filters ? new BaseFiltersModal(this.app, file, text, selected, authority, suggestions) : configuration ? new BaseViewConfigurationModal(this.app, file, text, selected, authority, suggestions) : new BaseViewManagementModal(this.app, file, text, selected,authority);
     this.modal = modal; modal.open();
   }
   private async exportInlineResults(action: "copy" | "csv"): Promise<void> {
@@ -667,6 +677,9 @@ export class BasesView extends TextFileView {
     const model = this.model, file = this.file;
     if (!model || !file || !this.isLoaded) { this.table.replaceChildren(); return; }
     this.status.textContent = "Updating base…"; this.contentEl.dataset.basesComplete = "false";
+    // Metadata can finish while an acknowledged creation is still releasing its
+    // workspace lock. Retry after that interval; it does not retire the context.
+    if (this.app.workspace.isChangingFiles) { this.schedule(); return; }
     try {
       const files = this.snapshot();
       const linked = this.linkedContext;
@@ -703,6 +716,7 @@ export class BasesView extends TextFileView {
     } catch (error) { this.stop(); this.table.replaceChildren(); this.pagination.replaceChildren(); this.setError(error); this.status.textContent = "Query unavailable"; }
   }
   private render(result: BaseResult): void {
+    if (this.richValues) { this.removeChild(this.richValues); this.richValues = null; }
     this.page = result.page;
     this.table.replaceChildren(); this.pagination.replaceChildren(); this.issues.replaceChildren();
     const messages = [...result.warnings, ...result.errors];
@@ -800,19 +814,9 @@ export class BasesView extends TextFileView {
       for (const [index, value] of row.cells.entries()) {
         const column = result.columns[index], cell = document.createElement("td"); cell.dataset.basesCell = column.key;
         const content = baseTableValueContainer(cell);
-        if (value.error) { content.textContent = "#ERROR"; cell.title = value.error; cell.className = "bases-cell-error"; }
-        else if (value.link) {
-          const button = document.createElement("button"); button.type = "button"; button.className = "bases-file-link"; button.textContent = value.text || value.link;
-          button.dataset.basesLink = value.link;
-          button.addEventListener("click", () => { this.openTarget(value.link!).catch(error => this.setError(error)); });
-          content.append(button);
-        } else if (baseProperty(column.key).kind === "note" && /\.md$/i.test(row.path)) {
-          const button = document.createElement("button"); button.type = "button"; button.className = "bases-cell-edit";
-          button.textContent = value.text || "—"; button.setAttribute("aria-label", "Edit " + column.label + " in " + row.path);
-          button.disabled = this.isReadOnly;
-          button.addEventListener("click", () => { try { this.editProperty(row.path, baseProperty(column.key).name); } catch (error) { this.setError(error); } });
-          content.append(button);
-        } else { content.textContent = value.text || "—"; }
+        if (value.error) { cell.title = value.error; cell.className = "bases-cell-error"; }
+        const current = this.renderOwner();
+        this.listValue(content, column, row.path, value, node => node.isConnected && this.table.contains(node) && current());
         line.append(cell);
       }
       body.append(line);
@@ -1063,6 +1067,7 @@ export class BasesView extends TextFileView {
   private listValue(cell: HTMLElement, column: BaseColumn, path: string, value: BaseCell, active: (button: HTMLButtonElement) => boolean): void {
     renderBaseValue(cell, column, path, value, {
       current: active, readOnly: this.isReadOnly,
+      rich: (node, rich) => { this.richValues ??= this.addChild(new BaseRichRenderer(this.app, this.renderOwner())); this.richValues.render(node, rich, link => { this.openTarget(link).catch(error => this.setError(error)); }, () => active(node as HTMLButtonElement)); },
       open: link => { this.openTarget(link).catch(error => this.setError(error)); },
       edit: (path, property) => { try { this.editProperty(path, property); } catch (error) { this.setError(error); } },
     });
@@ -1078,7 +1083,8 @@ export class BasesView extends TextFileView {
       button.type = "button"; button.className = "bases-summary-button"; button.disabled = this.isReadOnly;
       button.setAttribute("aria-label", `Summarize ${column.label}: ${label}, ${value.name}: ${value.text}`);
       const name = document.createElement("span"); name.className = "bases-summary-name"; name.textContent = value.name;
-      const result = document.createElement("span"); result.dataset.basesSummaryValue = ""; result.textContent = value.text; button.append(name, result);
+      const result = document.createElement("span"); result.dataset.basesSummaryValue = ""; result.textContent = value.text; button.append(name);
+      if (value.rich || value.parts || value.link) { this.renderSummaryValue(result, column, value, current); definition.append(result); } else button.append(result);
       if (value.error) { pair.classList.add("bases-cell-error"); button.title = value.error; }
       button.addEventListener("click", () => { if (button.isConnected && this.table.contains(button) && current()) { try { this.summaryDialog(column); } catch (error) { this.setError(error); } } });
       definition.append(button); pair.append(term, definition); list.append(pair);
@@ -1097,13 +1103,18 @@ export class BasesView extends TextFileView {
       const name = document.createElement("span"); name.className = "bases-summary-name"; name.textContent = value?.name ?? "Summarize…";
       button.append(name);
       if (value) {
-        const result = document.createElement("span"); result.dataset.basesSummaryValue = ""; result.textContent = value.text; button.append(result);
+        const result = document.createElement("span"); result.dataset.basesSummaryValue = ""; result.textContent = value.text;
+        if (value.rich || value.parts || value.link) { this.renderSummaryValue(result, column, value, this.renderOwner()); cell.append(result); } else button.append(result);
         if (value.error) { cell.classList.add("bases-cell-error"); button.title = value.error; }
       }
       button.addEventListener("click", () => { try { this.summaryDialog(column); } catch (error) { this.setError(error); } });
       cell.append(button); row.append(cell);
     }
     return row;
+  }
+  private renderSummaryValue(node: HTMLElement, column: BaseColumn, value: BaseCell, current: () => boolean): void {
+    renderBaseValue(node, column, "", value, { current: () => current(), open: link => { this.openTarget(link).catch(error => this.setError(error)); },
+      rich: (target, rich) => { this.richValues ??= this.addChild(new BaseRichRenderer(this.app, this.renderOwner())); this.richValues.render(target, rich, link => { this.openTarget(link).catch(error => this.setError(error)); }, current); } });
   }
   private summaryDialog(column: BaseColumn): void {
     this.assertEditable();
@@ -1156,13 +1167,7 @@ export class BasesView extends TextFileView {
     modal.contentEl.append(form); modal.open(); select.focus();
   }
   private async openTarget(path: string): Promise<void> {
-    if (/^https?:\/\//i.test(path)) {
-      const viewer = this.app.core.getEnabledPluginById("webviewer");
-      if (viewer?.options.openExternalURLs === true && "openUrl" in viewer && typeof viewer.openUrl === "function") { await viewer.openUrl(path, true); }
-      else if (webViewerIpc()) { await require("electron").shell.openExternal(path); }
-      else { window.open(path, "_blank", "noopener,noreferrer"); }
-      return;
-    }
+    if (baseExternalTarget(path)) { await openBaseExternalUrl(this.app, path, this.contentEl.ownerDocument.defaultView ?? window); return; }
     await this.app.workspace.openLinkText(path, this.file?.path ?? "", true);
   }
   private assertEditable(): void {

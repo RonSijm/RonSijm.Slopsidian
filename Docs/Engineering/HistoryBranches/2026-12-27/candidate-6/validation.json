@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "status": "passed-local-history-presentation-and-modifiers",
+  "validatedAt": "2026-12-27T19:05:30.168Z",
+  "beadsIssue": "Slopsidian-v16.14.3",
+  "resizeBug": "Slopsidian-v16.14.3.1",
+  "nativeTestHostBug": "Slopsidian-v16.14.3.2",
+  "concurrentReadOnlyStress": [
+    {
+      "family": "all-realms",
+      "host": "a",
+      "cycles": 40,
+      "earlyPopupErrorCoverage": true,
+      "unexpectedErrors": 0
+    },
+    {
+      "family": "all-realms",
+      "host": "b",
+      "cycles": 40,
+      "earlyPopupErrorCoverage": true,
+      "unexpectedErrors": 0
+    }
+  ],
+  "totalStressCycles": 80,
+  "parent": "Slopsidian-v16.14",
+  "sourceFingerprint": "671a3756df667981ad9f75a6ce5f9670384b92c12ec89a7a992a5453eb778fcc",
+  "sourceInputs": 1147,
+  "head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+  "builds": [
+    {
+      "name": "typecheck",
+      "exitCode": 0
+    },
+    {
+      "name": "ui",
+      "exitCode": 0
+    },
+    {
+      "name": "native",
+      "exitCode": 0
+    },
+    {
+      "name": "wasm",
+      "exitCode": 0
+    },
+    {
+      "name": "verify-web",
+      "exitCode": 0
+    }
+  ],
+  "defaultModules": 280,
+  "defaultTests": {
+    "tests": 5536,
+    "pass": 5536,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "githubTests": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "newHistoryBranchChecks": 27,
+  "retainedHistoryMenuChecks": 18,
+  "nativeCollectionChecks": 69,
+  "reviewedScreenshots": 18,
+  "actualOwnedPopouts": 3,
+  "windowShow": 0,
+  "windowFocus": 0,
+  "globalOsForegroundSampled": false,
+  "immutableReceipt": ".runtime/evidence/history-branches-validated-2026-12-27/receipt.json",
+  "independentVerification": ".runtime/ui-history-branches-2026-12-27/verification.json",
+  "runDirectory": ".runtime/ui-history-branches-2026-12-27/candidate-6-*",
+  "limits": [
+    "Retained Obsidian 1.15.1 static reference, no fresh upstream runtime comparison.",
+    "Metadata JSON serialization/restoration is regression-tested and actual Graph presentation is checked in serialized application state; this collection does not perform an additional full application restart.",
+    "Windows modifier input and actual background popouts are exercised; Mac mapping is source-tested only.",
+    "Existing Graph controls, split proportions, full private/custom view behavior, gesture timing and physical OS/mobile/window equivalence remain separate."
+  ]
+}

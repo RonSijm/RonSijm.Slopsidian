@@ -1,0 +1,4022 @@
+{
+  "status": "verified-native-configured-folder-aliases",
+  "matches": 36,
+  "beforeRejected": 28,
+  "source": [
+    {
+      "path": "client/bases-creation-settings.ts",
+      "bytes": 9191,
+      "sha256": "3a5eb0ffefee65c4d17bf6e7e05596c76ec32b3fb75e538ce2f4ac1e541d3997"
+    },
+    {
+      "path": "client/bases-note-context.ts",
+      "bytes": 8002,
+      "sha256": "a68ce9ab361f7943ee92aa92dd392a0bac5b62b217a6b6868fb9e28744e088de"
+    },
+    {
+      "path": "tests/bases-creation-folder-aliases.test.mjs",
+      "bytes": 10463,
+      "sha256": "f8faaa19c9debd1a2e7e7557c660d897bbd4481f77e5f52e3408b71f62b4b91c"
+    }
+  ],
+  "reference": {
+    "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+    "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+    "i18nSha256": "d21c841f151b6b3696b8e940c6afebe605d328f8c1ad8d60359574c7afb6ace9",
+    "labels": {
+      "new": "New",
+      "untitled": "Untitled"
+    },
+    "definitions": [
+      {
+        "name": "y",
+        "at": 257249,
+        "end": 257542,
+        "byteAt": 261600,
+        "byteEnd": 261893,
+        "sha256": "90e9def6107b0c58217c26e168d44602bb462c03785721bc1bc035bbc2ce6f21",
+        "body": "function y(e,t,n,i){return new(n||(n=Promise))((function(r,o){function a(e){try{l(i.next(e))}catch(e){o(e)}}function s(e){try{l(i.throw(e))}catch(e){o(e)}}function l(e){var t;e.done?r(e.value):(t=e.value,t instanceof n?t:new n((function(e){e(t)}))).then(a,s)}l((i=i.apply(e,t||[])).next())}))}"
+      },
+      {
+        "name": "b",
+        "at": 257542,
+        "end": 258625,
+        "byteAt": 261893,
+        "byteEnd": 262976,
+        "sha256": "290e79d8ad70a3ba2e8ed9e02d515ba39aca141332c0d436c6da4263acda9254",
+        "body": "function b(e,t){var n,i,r,o,a={label:0,sent:function(){if(1&r[0])throw r[1];return r[1]},trys:[],ops:[]};return o={next:s(0),throw:s(1),return:s(2)},\"function\"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function s(s){return function(l){return function(s){if(n)throw new TypeError(\"Generator is already executing.\");for(;o&&(o=0,s[0]&&(a=0)),a;)try{if(n=1,i&&(r=2&s[0]?i.return:s[0]?i.throw||((r=i.return)&&r.call(i),0):i.next)&&!(r=r.call(i,s[1])).done)return r;switch(i=0,r&&(s=[2&s[0],r.value]),s[0]){case 0:case 1:r=s;break;case 4:return a.label++,{value:s[1],done:!1};case 5:a.label++,i=s[1],s=[0];continue;case 7:s=a.ops.pop(),a.trys.pop();continue;default:if(!(r=a.trys,(r=r.length>0&&r[r.length-1])||6!==s[0]&&2!==s[0])){a=0;continue}if(3===s[0]&&(!r||s[1]>r[0]&&s[1]<r[3])){a.label=s[1];break}if(6===s[0]&&a.label<r[1]){a.label=r[1],r=s;break}if(r&&a.label<r[2]){a.label=r[2],a.ops.push(s);break}r[2]&&a.ops.pop(),a.trys.pop();continue}s=t.call(e,a)}catch(e){s=[6,e],i=0}finally{n=r=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,l])}}}"
+      },
+      {
+        "name": "nu",
+        "at": 560876,
+        "end": 560944,
+        "byteAt": 565265,
+        "byteEnd": 565333,
+        "sha256": "eeba205ccead4eb66aea89ebbafd7171d2ea7f71f1a447a34d2db67d7a5354b3",
+        "body": "function nu(e){var t=e.lastIndexOf(\"/\");return-1===t?e:e.slice(t+1)}"
+      },
+      {
+        "name": "ou",
+        "at": 561088,
+        "end": 561188,
+        "byteAt": 565477,
+        "byteEnd": 565577,
+        "sha256": "3ffc80477ea37120fb7f809d5c39768570b07f14417e8ccaa596f63073d09612",
+        "body": "function ou(e){var t=nu(e),n=t.lastIndexOf(\".\");return-1===n||n===t.length-1||0===n?t:t.substr(0,n)}"
+      },
+      {
+        "name": "uu",
+        "at": 561472,
+        "end": 561567,
+        "byteAt": 565861,
+        "byteEnd": 565956,
+        "sha256": "f88f0e4d06c61fc93032360af74e8c08cea28399f0a791cfa8f3385c373b2ad2",
+        "body": "function uu(e){return\"\"===(e=e.replace(/([\\\\/])+/g,\"/\").replace(/(^\\/+|\\/+$)/g,\"\"))&&(e=\"/\"),e}"
+      },
+      {
+        "name": "tu",
+        "at": 560836,
+        "end": 560876,
+        "byteAt": 565225,
+        "byteEnd": 565265,
+        "sha256": "c8bfa3c83c4c7235cd383ece171d6260db4c2cfa01cd2f7fcd398d5f7c543987",
+        "body": "function tu(e){return e.replace(eu,\" \")}"
+      },
+      {
+        "name": "cu",
+        "at": 561423,
+        "end": 561472,
+        "byteAt": 565812,
+        "byteEnd": 565861,
+        "sha256": "c35173f1ad4763d91605aaa136c7636821ac8c2a8b26c74f345ab5cfa49140fe",
+        "body": "function cu(e){return tu(uu(e)).normalize(\"NFC\")}"
+      },
+      {
+        "name": "lu",
+        "at": 561387,
+        "end": 561423,
+        "byteAt": 565776,
+        "byteEnd": 565812,
+        "sha256": "3c0d3e06aaf112c73b5437bef34d7d90ef2c026bde8b1904536e9054df962202",
+        "body": "function lu(e,t){return t?e+\".\"+t:e}"
+      },
+      {
+        "name": "eu",
+        "at": 560819,
+        "end": 560835,
+        "byteAt": 565208,
+        "byteEnd": 565224,
+        "sha256": "da2cb17d869027b4a91d6811eff15aa9dab06d4f2a73856e40597dbd5c2a8719",
+        "body": "/\\u00A0|\\u202F/g"
+      },
+      {
+        "name": "NewItem.open",
+        "at": 2322561,
+        "end": 2324181,
+        "byteAt": 2327275,
+        "byteEnd": 2328895,
+        "sha256": "fd18682be9be819e0a8ecc8f86b6bcb6e752294ce07e853281e28716376b45ac",
+        "body": "function(e,t){return y(this,void 0,void 0,(function(){var n,i,r,o,a,s,l,c,u,h,p,d,f,m,v,g,y,w,k,C,E=this;return b(this,(function(b){switch(b.label){case 0:return i=(n=this).app,r=n.containerEl,o=n.query,a=n.viewConfig,o&&a?(s={},l=o.newItemTemplate,c=o.newItemFolder||\"\",u=!1,l&&(h=i.vault.getFileByPath(l))&&(\"\"===c&&(c=(null===(w=h.parent)||void 0===w?void 0:w.path)||\"\"),s=i.metadataCache.getFileCache(h).frontmatter||{},u=!0),\"\"===c&&(c=FY(i,o,a).folder),\"\"===c&&((p=null===(k=this.queryController.getCurrentFile())||void 0===k?void 0:k.path)||(p=null===(C=i.workspace.getActiveViewOfType(HX))||void 0===C?void 0:C.file.path),c=i.fileManager.getNewFileParent(p||\"\").path),c&&!c.endsWith(\"/\")&&(c+=\"/\"),d=\"\".concat(c).concat(ou(e||qX.labelUntitledFile())),f=i.vault.getAvailablePath(cu(d),\"md\"),[4,i.vault.create(f,\"\")]):(this.close(),[2]);case 1:return m=b.sent(),u||(v=new oY(this.queryController.ctx,m),s=FY(i,o,a,v).frontmatter),[4,i.fileManager.processFrontMatter(m,(function(e){for(var n in s)e[n]=s[n];t&&t(e)}))];case 2:return b.sent(),Yl.isPhone?(i.workspace.getLeaf(\"tab\").openFile(m,{active:!0,eState:{rename:\"all\"}}),[2]):(this.newlyCreatedFile=m,this.buttonEl.addClass(\"has-active-menu\"),y=this,[4,S$.create({app:i,hoverParent:this,targetEl:r,linktext:m.path,sourcePath:m.path,state:{mode:\"source\"},waitTime:0})]);case 3:return g=y.popover=b.sent(),this.addChild(g),g.setIsFocused(!0),g.hoverEl.addClass(\"bases-new-item-popover\"),g.register((function(){var e;null===(e=E.errorEl)||void 0===e||e.detach(),E.buttonEl.removeClass(\"has-active-menu\")})),g.embed instanceof lJ&&g.embed.focusTitle(),[2]}}))}))}"
+      },
+      {
+        "name": "Vault.getAvailablePath",
+        "at": 1351467,
+        "end": 1351574,
+        "byteAt": 1356088,
+        "byteEnd": 1356195,
+        "sha256": "9450c7ce43c59cd31822c854d82dd2a4fc94757d9617accd637897461d404c51",
+        "body": "function(e,t){for(var n=1,i=lu(e,t);this.getAbstractFileByPathInsensitive(i);)i=lu(e+\" \"+n,t),n++;return i}"
+      }
+    ],
+    "reused": {
+      "version": "1.12.7",
+      "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+      "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+      "definitions": [
+        {
+          "name": "function.qV",
+          "at": 1775692,
+          "end": 1775855,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 1780352,
+          "byteEnd": 1780515,
+          "sha256": "57696830ca2ae3b9968cb7c2611f49850f4a983888215aafef63ed6734f435e2",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-71-56.js"
+        },
+        {
+          "name": "function.xW",
+          "at": 2037145,
+          "end": 2037192,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2041821,
+          "byteEnd": 2041868,
+          "sha256": "a67655cba9ac6ed0b96d8a7cc678eaeefa6fafe04a3dfd9e659ac04cde3925c2",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-78-57.js"
+        },
+        {
+          "name": "function.ET",
+          "at": 1331871,
+          "end": 1331939,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 1336490,
+          "byteEnd": 1336558,
+          "sha256": "d545a84ec86f1c7ea489adeb1aa7c9637629d8ae8662f3c0a0d3069e47b5986d",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-45-54.js"
+        },
+        {
+          "name": "function.VV",
+          "at": 1775390,
+          "end": 1775438,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 1780050,
+          "byteEnd": 1780098,
+          "sha256": "071751fd09bafa0363f12b89e0510802ecac777da6fe3cededebbd19d8d3a866",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-56-56.js"
+        },
+        {
+          "name": "function.HV",
+          "at": 1775438,
+          "end": 1775581,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 1780098,
+          "byteEnd": 1780241,
+          "sha256": "c071efc84637b5c29143eb355a74b77acd403153a27c3999db4dfdfcde25aecb",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-48-56.js"
+        },
+        {
+          "name": "function.zV",
+          "at": 1775581,
+          "end": 1775692,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 1780241,
+          "byteEnd": 1780352,
+          "sha256": "f18c75f129315dae47d65aca17415f6c14db46f6007f428cc7a495e8f2fd12f7",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-7a-56.js"
+        },
+        {
+          "name": "function.zW",
+          "at": 2050865,
+          "end": 2051248,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2055541,
+          "byteEnd": 2055924,
+          "sha256": "cc77aebc13c82fc10cf716cd85e9efaeaec4aec40ae8f3095df34d32ccdc763d",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-7a-57.js"
+        },
+        {
+          "name": "function.jW",
+          "at": 2051273,
+          "end": 2051370,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2055949,
+          "byteEnd": 2056046,
+          "sha256": "eb243e015fb2849d82b28a9cbe55aff7587f27f06c118bc205d528d96b5a028b",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-6a-57.js"
+        },
+        {
+          "name": "function.UW",
+          "at": 2051370,
+          "end": 2051479,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2056046,
+          "byteEnd": 2056155,
+          "sha256": "d5bf36b18ac9d85ac5e92ef52cdd49d1560d7c91a5fc719f11853d91170a03bb",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-55-57.js"
+        },
+        {
+          "name": "function.WW",
+          "at": 2051479,
+          "end": 2051590,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2056155,
+          "byteEnd": 2056266,
+          "sha256": "c82ef4b9dce7cc2d784c1adafe397bd0202681eda589eccbc31173f6fa32d01d",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-57-57.js"
+        },
+        {
+          "name": "function._W",
+          "at": 2051590,
+          "end": 2051704,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2056266,
+          "byteEnd": 2056380,
+          "sha256": "6cbe2f3e6b530aa399d3daa0bf16ac9d1b253e46ae9a19b22951fc7bb08e87ea",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-5f-57.js"
+        },
+        {
+          "name": "function.QG",
+          "at": 2124796,
+          "end": 2124892,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2129496,
+          "byteEnd": 2129592,
+          "sha256": "b64045409abe257747261df01638391eb68b0e97dc0895ed533d84049ecedc49",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-51-47.js"
+        },
+        {
+          "name": "variable.gW",
+          "at": 2029659,
+          "end": 2030360,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2034333,
+          "byteEnd": 2035034,
+          "sha256": "e89ffab42bd95506c81b23ced44e304f7c6f8ee8f267a0b4971c5394c326d115",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-67-57.js"
+        },
+        {
+          "name": "variable.wW",
+          "at": 2031394,
+          "end": 2031486,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2036068,
+          "byteEnd": 2036160,
+          "sha256": "87816d5466523a62037e089ad7c1644301e91e1af8a8209f5c365ee9c3986910",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-77-57.js"
+        },
+        {
+          "name": "variable.kW",
+          "at": 2031490,
+          "end": 2031824,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2036164,
+          "byteEnd": 2036498,
+          "sha256": "3ed7d9d2a8adfb62db1a05bc9a3721f4223e6f1ae2f1faa7d96a896b1a8771c5",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-6b-57.js"
+        },
+        {
+          "name": "variable.bW",
+          "at": 2031033,
+          "end": 2031390,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2035707,
+          "byteEnd": 2036064,
+          "sha256": "6ad9e36a59b01f21b7f988c9713ce67ce0d7eaef505e4351c8a659a7dc98da35",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-62-57.js"
+        },
+        {
+          "name": "variable.yW",
+          "at": 2030364,
+          "end": 2031029,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2035038,
+          "byteEnd": 2035703,
+          "sha256": "88c77704b6f5fc4452ad3590f3e1e2baae97e1faa35eca9202e477ad9966637b",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-79-57.js"
+        },
+        {
+          "name": "variable.CW",
+          "at": 2031828,
+          "end": 2032289,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2036502,
+          "byteEnd": 2036963,
+          "sha256": "1b86c9d15c60c0141ef52df34ddcf6ea068a54bd0fb0a0f6a0bbe017b374e348",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-43-57.js"
+        },
+        {
+          "name": "variable.EW",
+          "at": 2032293,
+          "end": 2032548,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2036967,
+          "byteEnd": 2037224,
+          "sha256": "19d3078521b95a9e72599e0320e25205d1a6a16d78a2e431f27b3b89e065b51b",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-45-57.js"
+        },
+        {
+          "name": "variable.MW",
+          "at": 2032552,
+          "end": 2032857,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2037228,
+          "byteEnd": 2037533,
+          "sha256": "c2393b9a2cb8e3b07eb3a650108e2fad4dcb7a296dc4d26ba4c486b42afded8f",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-4d-57.js"
+        },
+        {
+          "name": "variable.SW",
+          "at": 2032861,
+          "end": 2037144,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2037537,
+          "byteEnd": 2041820,
+          "sha256": "e4461ce40260d62304a5bf2e4f14444c52d6f9cc58a4153fb01eb915d297cc8b",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-53-57.js"
+        },
+        {
+          "name": "variable.AW",
+          "at": 2037865,
+          "end": 2039489,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2042541,
+          "byteEnd": 2044165,
+          "sha256": "4f57fe888edf8e2059e25041a160bca823466bb7bf883052ed401d4acd505ea2",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-41-57.js"
+        },
+        {
+          "name": "variable.PW",
+          "at": 2039493,
+          "end": 2039727,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2044169,
+          "byteEnd": 2044403,
+          "sha256": "90905bb22d9b853eaf1f8db25cd3c80e545b65cf256311f45e8aad28a99ac3cc",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-50-57.js"
+        },
+        {
+          "name": "variable.LW",
+          "at": 2039731,
+          "end": 2041808,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2044407,
+          "byteEnd": 2046484,
+          "sha256": "9ff085cd80c254715238b0a94dbe29030f9872ebe249fdbdc3c9d0b61ba83c95",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-4c-57.js"
+        },
+        {
+          "name": "variable.IW",
+          "at": 2041812,
+          "end": 2042069,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2046488,
+          "byteEnd": 2046745,
+          "sha256": "b987ac5fa4ad4503f4b9ef026d9a6005a48b67a8f3892805e107e40a89a22ed4",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-49-57.js"
+        },
+        {
+          "name": "variable.OW",
+          "at": 2042073,
+          "end": 2045236,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2046749,
+          "byteEnd": 2049912,
+          "sha256": "3d4f046c542968f88965a98966e39a367992b93828e2ea8c4483b19766751d59",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-4f-57.js"
+        },
+        {
+          "name": "variable.RW",
+          "at": 2048212,
+          "end": 2048531,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2052888,
+          "byteEnd": 2053207,
+          "sha256": "39c7cf568d9d7c9548e7863523d9bb13e3ecb3029b3de77ad053d6960a7e992d",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-52-57.js"
+        },
+        {
+          "name": "variable.BW",
+          "at": 2048535,
+          "end": 2049758,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2053211,
+          "byteEnd": 2054434,
+          "sha256": "dbd2e328e0b9d950bf564a205ec922ff326b08d8938ec314de5600353343f40d",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-42-57.js"
+        },
+        {
+          "name": "variable.NW",
+          "at": 2045473,
+          "end": 2048208,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2050149,
+          "byteEnd": 2052884,
+          "sha256": "cc24014ee44008975064dc6789304c5c3e2107295dafbe9b2a8d87ba6bbff042",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-4e-57.js"
+        },
+        {
+          "name": "variable.TW",
+          "at": 2037199,
+          "end": 2037603,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2041875,
+          "byteEnd": 2042279,
+          "sha256": "3c9b19f4b3591da1d37f29f75b6d9c889812076d700e38d24c1802441ab7927e",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-54-57.js"
+        },
+        {
+          "name": "variable.DW",
+          "at": 2037607,
+          "end": 2037861,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2042283,
+          "byteEnd": 2042537,
+          "sha256": "9ef6f761f4cdf844791cee98bf9c0179ac11698e7e6959fe0cff827a63bbe655",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-44-57.js"
+        },
+        {
+          "name": "variable.GW",
+          "at": 2051711,
+          "end": 2052080,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2056387,
+          "byteEnd": 2056756,
+          "sha256": "1f72395dc52496efc746698ef6d79d9e0d31456d14f1eda4d6808f89e0c907b4",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-47-57.js"
+        },
+        {
+          "name": "variable.KW",
+          "at": 2052084,
+          "end": 2052492,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2056760,
+          "byteEnd": 2057168,
+          "sha256": "9c19011ab78c2f501281adfa120d0e9f5049730c30b6d71f5f1cd2e2000b9684",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-4b-57.js"
+        },
+        {
+          "name": "variable.XW",
+          "at": 2064944,
+          "end": 2065136,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2069620,
+          "byteEnd": 2069812,
+          "sha256": "0af30796f1aabaa6a805ae1c831072718f4a4052fa159ff9b74080d9240acfb1",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-58-57.js"
+        },
+        {
+          "name": "variable.YW",
+          "at": 2052496,
+          "end": 2053482,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2057172,
+          "byteEnd": 2058158,
+          "sha256": "713c2511d48db0a92bd37ab6ea114a01370c2d7fba918484c56625dc6dcf733b",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-59-57.js"
+        },
+        {
+          "name": "variable.QW",
+          "at": 2053486,
+          "end": 2053492,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2058162,
+          "byteEnd": 2058168,
+          "sha256": "a5b026a41d42505b04e216ec6a4f578799f7c75809e663f1fc5e1fd8588c8841",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-51-57.js"
+        },
+        {
+          "name": "variable.SK",
+          "at": 2154623,
+          "end": 2154664,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2159323,
+          "byteEnd": 2159364,
+          "sha256": "685452323741b7f79fa12b64f74e577ab00e6fb4b4a7ff61ba94744a3d9e3746",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-53-4b.js"
+        },
+        {
+          "name": "variable.xK",
+          "at": 2154668,
+          "end": 2160051,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2159368,
+          "byteEnd": 2164753,
+          "sha256": "b1ba1040442c2ad4021e483dee99a6c6764b92d330a696a3a0113fedd7ff3dec",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-78-4b.js"
+        },
+        {
+          "name": "variable.cb",
+          "at": 1089380,
+          "end": 1089458,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 1093981,
+          "byteEnd": 1094059,
+          "sha256": "e8d1d1f190d47bf6cbb1b06d7d86bb70dc086df9ae638df8ea7bd1c74e770d96",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-63-62.js"
+        },
+        {
+          "name": "variable.ub",
+          "at": 1089462,
+          "end": 1089464,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 1094063,
+          "byteEnd": 1094065,
+          "sha256": "103d6254a6d94bacc82e822885185f56c69cb799ec5124c0aa405e386975151b",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-75-62.js"
+        },
+        {
+          "name": "selected-file-method.TFile.getShortName",
+          "at": 1337315,
+          "end": 1337378,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 1341936,
+          "byteEnd": 1341999,
+          "sha256": "80578faf7393efdf189f408acaea9674490aad3c29fc88d3a9c1e5b1843086f4",
+          "file": "reference/73-65-6c-65-63-74-65-64-2d-66-69-6c-65-2d-6d-65-74-68-6f-64-2e-54-46-69-6c-65-2e-67-65-74-53-68-6f-72-74-4e-61-6d-65.js"
+        },
+        {
+          "name": "function.PK",
+          "at": 2160821,
+          "end": 2161347,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2165523,
+          "byteEnd": 2166049,
+          "sha256": "a8df7f057ce6c06f3beaed02d8d7cf6f753fc1d5e5deb2719e653a7742d7d557",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-50-4b.js"
+        },
+        {
+          "name": "function.LK",
+          "at": 2161347,
+          "end": 2161392,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2166049,
+          "byteEnd": 2166094,
+          "sha256": "072cc12f6b4415ab157c89a72b9a49fd4f1711485d6a01972989d211f0caec4f",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-4c-4b.js"
+        },
+        {
+          "name": "function.IK",
+          "at": 2161392,
+          "end": 2161455,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2166094,
+          "byteEnd": 2166157,
+          "sha256": "c704c35f9636d23b0f9a44c2c8623999ffe6529d9918cc1db0b9945ea47e5d08",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-49-4b.js"
+        },
+        {
+          "name": "function.OK",
+          "at": 2161455,
+          "end": 2161572,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2166157,
+          "byteEnd": 2166276,
+          "sha256": "4b415d67e1644a3c4a920aab7e86f8c1ef6e8bfc2ee890d4cf4e4db08a35796b",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-4f-4b.js"
+        },
+        {
+          "name": "function.FK",
+          "at": 2161572,
+          "end": 2163887,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2166276,
+          "byteEnd": 2168591,
+          "sha256": "95dcb84f0fb4e9c19cb459de005cc09f8f7351860db671387661327fed537d0a",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-46-4b.js"
+        },
+        {
+          "name": "variable.NK",
+          "at": 2163894,
+          "end": 2165027,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2168598,
+          "byteEnd": 2169731,
+          "sha256": "ae9bebb6c8a03018af463ffa7c6f173f7ead4d0261cb499f833de1d350eea1d8",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-4e-4b.js"
+        },
+        {
+          "name": "variable.RK",
+          "at": 2165031,
+          "end": 2165411,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2169735,
+          "byteEnd": 2170115,
+          "sha256": "15a9a7dcc7f94b61a027b74893f517bdcd0a21eb1215c336c5079a506f08cde5",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-52-4b.js"
+        },
+        {
+          "name": "variable.BK",
+          "at": 2165415,
+          "end": 2165626,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2170119,
+          "byteEnd": 2170330,
+          "sha256": "c329d8dd0d307286ef7958f30265ff8a2b771cd7aa25c8eec7ab81a56a6584e9",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-42-4b.js"
+        },
+        {
+          "name": "variable.VK",
+          "at": 2165630,
+          "end": 2166838,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2170334,
+          "byteEnd": 2171542,
+          "sha256": "97aac029b27e2b31a50c1f4c69f5db11016f9deb357653653a539d3804c8a879",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-56-4b.js"
+        },
+        {
+          "name": "variable.HK",
+          "at": 2166842,
+          "end": 2168547,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2171546,
+          "byteEnd": 2173251,
+          "sha256": "853e19c4e59a0b6ce3e0b7f5ccc789202f08cd2b0dbb4dbe57a1b756c22f62bf",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-48-4b.js"
+        },
+        {
+          "name": "variable.zK",
+          "at": 2168551,
+          "end": 2168905,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2173255,
+          "byteEnd": 2173609,
+          "sha256": "6103c3f3af7b984ab061412981edfac17566cb12f6a1499a95409abaafc544ba",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-7a-4b.js"
+        },
+        {
+          "name": "variable.qK",
+          "at": 2168909,
+          "end": 2169184,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2173613,
+          "byteEnd": 2173888,
+          "sha256": "1f705230bef6ea5cf49bd85373859699b42f925ccff52c15560b84518d43b2fc",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-71-4b.js"
+        },
+        {
+          "name": "variable.jK",
+          "at": 2169188,
+          "end": 2172881,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2173892,
+          "byteEnd": 2177585,
+          "sha256": "71df1dbd5470c8a1e8325b61b3804cac15804dd79c074f5fa665efe9c7f9689d",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-6a-4b.js"
+        },
+        {
+          "name": "variable.UK",
+          "at": 2172885,
+          "end": 2174154,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2177589,
+          "byteEnd": 2178858,
+          "sha256": "286e01c2aaf4225308df75e438c72e397bce44bcd175916b0906a34ffed1f547",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-55-4b.js"
+        },
+        {
+          "name": "variable.WK",
+          "at": 2174158,
+          "end": 2174850,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2178862,
+          "byteEnd": 2179554,
+          "sha256": "824a49c3bbd2c8f1031b0a9a02d9ef9c67dd00494f04a75622c5c73fee02796a",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-57-4b.js"
+        },
+        {
+          "name": "variable._K",
+          "at": 2174854,
+          "end": 2175096,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2179558,
+          "byteEnd": 2179800,
+          "sha256": "f393c2472c4e715b43423ae54097775eeafc3abce33d78b3d805d01342441374",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-5f-4b.js"
+        },
+        {
+          "name": "variable.GK",
+          "at": 2175100,
+          "end": 2175311,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2179804,
+          "byteEnd": 2180015,
+          "sha256": "f77fc0393509040a88f52a8930a49542f1f6fce8108a72e54555db7d5bd2d35b",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-47-4b.js"
+        },
+        {
+          "name": "variable.KK",
+          "at": 2175315,
+          "end": 2175549,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2180019,
+          "byteEnd": 2180253,
+          "sha256": "27c7fbc1abab8cc92c00a8e424428de56d66bce7c508edd66cb29a1beb8ee3d9",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-4b-4b.js"
+        },
+        {
+          "name": "variable.YK",
+          "at": 2175553,
+          "end": 2175934,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2180257,
+          "byteEnd": 2180638,
+          "sha256": "d88ee2ce2cda494b49052434a482a153d6c32d8e67fd03dcb43505f3ce15e50f",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-59-4b.js"
+        },
+        {
+          "name": "variable.QK",
+          "at": 2175938,
+          "end": 2176155,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2180642,
+          "byteEnd": 2180859,
+          "sha256": "0cc9088156ae768094e441aafbfbdd15d4f3526285900112708f526a544be8d4",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-51-4b.js"
+        },
+        {
+          "name": "variable.DK",
+          "at": 2160074,
+          "end": 2160352,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2164776,
+          "byteEnd": 2165054,
+          "sha256": "cbc184bd7dc80c9a0b8b77cb08e06f3eecd926e0de0c986735f21989fb875bf4",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-44-4b.js"
+        },
+        {
+          "name": "registration.global.now",
+          "at": 2053493,
+          "end": 2053724,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2058169,
+          "byteEnd": 2058400,
+          "sha256": "fa4a29a1f19977a02778dc396080949033e87af498939d4cea4b7fb0ad17116c",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-6c-6f-62-61-6c-2e-6e-6f-77.js"
+        },
+        {
+          "name": "registration.global.today",
+          "at": 2053725,
+          "end": 2053968,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2058401,
+          "byteEnd": 2058644,
+          "sha256": "d66ab91eff22ae76b82798f94b8aa11aee89c20358a21e21af1e64fac766e395",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-6c-6f-62-61-6c-2e-74-6f-64-61-79.js"
+        },
+        {
+          "name": "registration.global.date",
+          "at": 2053969,
+          "end": 2054736,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2058645,
+          "byteEnd": 2059412,
+          "sha256": "e454a78f77fa644bfd4718a28d8836310c78082a30d924c5e6b1752b95c7d1ee",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-6c-6f-62-61-6c-2e-64-61-74-65.js"
+        },
+        {
+          "name": "registration.global.if",
+          "at": 2054737,
+          "end": 2055033,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2059413,
+          "byteEnd": 2059709,
+          "sha256": "b9bbbc453d4f62a0758655f6b6ff1874fb1b3fc5acc84e8bb9addff82941f098",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-6c-6f-62-61-6c-2e-69-66.js"
+        },
+        {
+          "name": "registration.global.random",
+          "at": 2055034,
+          "end": 2055273,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2059710,
+          "byteEnd": 2059949,
+          "sha256": "4c6351331bef90857a8396b7585cdf42b274861aad80fb106715479a52823d7b",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-6c-6f-62-61-6c-2e-72-61-6e-64-6f-6d.js"
+        },
+        {
+          "name": "registration.global.min",
+          "at": 2055274,
+          "end": 2055672,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2059950,
+          "byteEnd": 2060348,
+          "sha256": "0a2d6d8fcdd8b101084411606d8b3c329d7e0d42b166566cc37231f300fa889f",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-6c-6f-62-61-6c-2e-6d-69-6e.js"
+        },
+        {
+          "name": "registration.global.max",
+          "at": 2055673,
+          "end": 2056071,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2060349,
+          "byteEnd": 2060747,
+          "sha256": "eac39bbded01b157854b0b30e79bb90f09324f6503b8cac66c5dca628491005c",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-6c-6f-62-61-6c-2e-6d-61-78.js"
+        },
+        {
+          "name": "registration.global.list",
+          "at": 2056072,
+          "end": 2056329,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2060748,
+          "byteEnd": 2061005,
+          "sha256": "d4896436dc3fd2386c65b7470f54766dc923d78e019d183900281c4c0942c3d3",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-6c-6f-62-61-6c-2e-6c-69-73-74.js"
+        },
+        {
+          "name": "registration.global.link",
+          "at": 2056330,
+          "end": 2056800,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2061006,
+          "byteEnd": 2061476,
+          "sha256": "509fd5dd6c348acdf314b187beabcb31903fdb621ba9a719eb2b6be05b671ef4",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-6c-6f-62-61-6c-2e-6c-69-6e-6b.js"
+        },
+        {
+          "name": "registration.global.number",
+          "at": 2056801,
+          "end": 2057382,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2061477,
+          "byteEnd": 2062058,
+          "sha256": "44adfe8dc3d3b6f2ae4f0b12d49fb5425f1b2c97418bdc65d552347f3893ecdb",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-6c-6f-62-61-6c-2e-6e-75-6d-62-65-72.js"
+        },
+        {
+          "name": "registration.global.duration",
+          "at": 2057383,
+          "end": 2057686,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2062059,
+          "byteEnd": 2062362,
+          "sha256": "2c175a961bb5a80a002334ca77b8f5afb52ad2abba66b70e0fe567718a2b1d45",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-6c-6f-62-61-6c-2e-64-75-72-61-74-69-6f-6e.js"
+        },
+        {
+          "name": "registration.global.image",
+          "at": 2057687,
+          "end": 2058090,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2062363,
+          "byteEnd": 2062766,
+          "sha256": "fbef041d2829d2e566df9ccc5bbfaeae3f2bf1c5d55a58381e6c894d51cd0c60",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-6c-6f-62-61-6c-2e-69-6d-61-67-65.js"
+        },
+        {
+          "name": "registration.global.icon",
+          "at": 2058091,
+          "end": 2058334,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2062767,
+          "byteEnd": 2063010,
+          "sha256": "a6bac21c18721916fc15b7b8c43633cd1290fa930ab4a838260c11afb87a6dd8",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-6c-6f-62-61-6c-2e-69-63-6f-6e.js"
+        },
+        {
+          "name": "registration.global.file",
+          "at": 2058335,
+          "end": 2058744,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2063011,
+          "byteEnd": 2063420,
+          "sha256": "2bb3c5afc78472b5b1a0e423cad2b22b438221fd07704829c7173e6225ecee74",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-6c-6f-62-61-6c-2e-66-69-6c-65.js"
+        },
+        {
+          "name": "registration.global.html",
+          "at": 2058745,
+          "end": 2058988,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2063421,
+          "byteEnd": 2063664,
+          "sha256": "e37bf27e5400fcb2be7457d87e6b50acf49a34d065597f7d54e6c2e42013b83f",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-6c-6f-62-61-6c-2e-68-74-6d-6c.js"
+        },
+        {
+          "name": "registration.global.escapeHTML",
+          "at": 2058989,
+          "end": 2059284,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2063665,
+          "byteEnd": 2063960,
+          "sha256": "848658e1edcc04596a11bddb466a6867161d68863a175558a1d9345dddd62f33",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-6c-6f-62-61-6c-2e-65-73-63-61-70-65-48-54-4d-4c.js"
+        },
+        {
+          "name": "registration.gW.toString",
+          "at": 2059285,
+          "end": 2059544,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2063961,
+          "byteEnd": 2064220,
+          "sha256": "aa0f973a918fa5358464b0e51fd7ae5463a57bebadaa973f49015b8e54d64f62",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-57-2e-74-6f-53-74-72-69-6e-67.js"
+        },
+        {
+          "name": "registration.gW.isTruthy",
+          "at": 2059545,
+          "end": 2059804,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2064221,
+          "byteEnd": 2064480,
+          "sha256": "0b6ddcd09a5fc8fe891c81dd0b84e40f65e9314f7e95aaac333788d34ba2f73e",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-57-2e-69-73-54-72-75-74-68-79.js"
+        },
+        {
+          "name": "registration.gW.isType",
+          "at": 2059805,
+          "end": 2060205,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2064481,
+          "byteEnd": 2064881,
+          "sha256": "2dd76a3ae1e02d60d3e9e7f03b90fc47fea44ab66950f09b68a11a2ad2e86135",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-67-57-2e-69-73-54-79-70-65.js"
+        },
+        {
+          "name": "registration.bW.isEmpty",
+          "at": 2060206,
+          "end": 2060445,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2064882,
+          "byteEnd": 2065121,
+          "sha256": "b867068822e5a76f13ab19ae76f500f5f12e7b7e6eb5ac0759e1d96cea8a0f2d",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-62-57-2e-69-73-45-6d-70-74-79.js"
+        },
+        {
+          "name": "registration.CW.startsWith",
+          "at": 2060446,
+          "end": 2060734,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2065122,
+          "byteEnd": 2065410,
+          "sha256": "860668a833b1294c51d4a488d5e707cb7448c0b4572b85b53062d20e660b9695",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-43-57-2e-73-74-61-72-74-73-57-69-74-68.js"
+        },
+        {
+          "name": "registration.CW.endsWith",
+          "at": 2060735,
+          "end": 2061017,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2065411,
+          "byteEnd": 2065693,
+          "sha256": "c310c258bd04cee426ce9514566b9ace043bf37958b33cb52ea6f38d778e6ec9",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-43-57-2e-65-6e-64-73-57-69-74-68.js"
+        },
+        {
+          "name": "registration.CW.trim",
+          "at": 2061018,
+          "end": 2061292,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2065694,
+          "byteEnd": 2065968,
+          "sha256": "4d39bc9bf4df59c3b77db99420b8a5d49301f65c8bb28b2f3771d6ef7238b244",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-43-57-2e-74-72-69-6d.js"
+        },
+        {
+          "name": "registration.CW.title",
+          "at": 2061293,
+          "end": 2061640,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2065969,
+          "byteEnd": 2066316,
+          "sha256": "3d79bb0b55a956f590f5bef01dc52540bd70bd21543aa9328c5a8f555f8fe9e6",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-43-57-2e-74-69-74-6c-65.js"
+        },
+        {
+          "name": "registration.CW.isEmpty",
+          "at": 2061641,
+          "end": 2061898,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2066317,
+          "byteEnd": 2066574,
+          "sha256": "5eadbf8dde5e9a1e351c5dea033b4fba557afa01a8ba73290e676f6617188d6c",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-43-57-2e-69-73-45-6d-70-74-79.js"
+        },
+        {
+          "name": "registration.CW.replace",
+          "at": 2061899,
+          "end": 2062294,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2066575,
+          "byteEnd": 2066970,
+          "sha256": "6073c5ef2695d2c7d23cdb1831ee5a61018075295018368c6cb5ff47fbcc708f",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-43-57-2e-72-65-70-6c-61-63-65.js"
+        },
+        {
+          "name": "registration.CW.reverse",
+          "at": 2062295,
+          "end": 2062542,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2066971,
+          "byteEnd": 2067218,
+          "sha256": "30e2e13d3d26b6b02485fddbac72622144457bfe6807e6c3435c086f4236afbf",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-43-57-2e-72-65-76-65-72-73-65.js"
+        },
+        {
+          "name": "registration.CW.lower",
+          "at": 2062543,
+          "end": 2062805,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2067219,
+          "byteEnd": 2067481,
+          "sha256": "053b71755879c724761b27dbf274a6fb43ad9b47b422523121c6500b4148c9e5",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-43-57-2e-6c-6f-77-65-72.js"
+        },
+        {
+          "name": "registration.CW.split",
+          "at": 2062806,
+          "end": 2063166,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2067482,
+          "byteEnd": 2067842,
+          "sha256": "bf4843823c9ba1c939c294fe71550d5671576862d3042ecfa8fe1ca0e20b6416",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-43-57-2e-73-70-6c-69-74.js"
+        },
+        {
+          "name": "registration.CW.contains",
+          "at": 2063167,
+          "end": 2063489,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2067843,
+          "byteEnd": 2068165,
+          "sha256": "c7c0e36332dfaa7ee300b669cab79650c5502e6f23ec2ec9d3808b57d03ffbfd",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-43-57-2e-63-6f-6e-74-61-69-6e-73.js"
+        },
+        {
+          "name": "registration.CW.containsAny",
+          "at": 2063490,
+          "end": 2063909,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2068166,
+          "byteEnd": 2068585,
+          "sha256": "58b8ead1de4de5de83ea66469317ac7b991d90643b6fdfa41cff70f7f17167e3",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-43-57-2e-63-6f-6e-74-61-69-6e-73-41-6e-79.js"
+        },
+        {
+          "name": "registration.CW.containsAll",
+          "at": 2063910,
+          "end": 2064330,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2068586,
+          "byteEnd": 2069006,
+          "sha256": "e5a71b69010f0a21886a25f800bcaf90641d2d2bbf897fea620e2e8554631ebb",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-43-57-2e-63-6f-6e-74-61-69-6e-73-41-6c-6c.js"
+        },
+        {
+          "name": "registration.CW.slice",
+          "at": 2064331,
+          "end": 2064653,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2069007,
+          "byteEnd": 2069329,
+          "sha256": "025f0de16fa5c08e1f17d531c6ba7ecf47738e8df011a2ab132f82794911a56f",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-43-57-2e-73-6c-69-63-65.js"
+        },
+        {
+          "name": "registration.CW.repeat",
+          "at": 2064654,
+          "end": 2064936,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2069330,
+          "byteEnd": 2069612,
+          "sha256": "9261407daf1f0936d5b63f4f3277e8df970cd5f205cf3d8ac905b92731d3433c",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-43-57-2e-72-65-70-65-61-74.js"
+        },
+        {
+          "name": "registration.EW.round",
+          "at": 2065137,
+          "end": 2065495,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2069813,
+          "byteEnd": 2070171,
+          "sha256": "e00c2c688e4713e91b09a439388d17c30de4c88a32f36f67093bb7519840c2c9",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-45-57-2e-72-6f-75-6e-64.js"
+        },
+        {
+          "name": "registration.EW.ceil",
+          "at": 2065496,
+          "end": 2065717,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2070172,
+          "byteEnd": 2070393,
+          "sha256": "45cc76d10580fdeeabd1ef431cd87674df66ee98fe32e312921f873f7fbc26d0",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-45-57-2e-63-65-69-6c.js"
+        },
+        {
+          "name": "registration.EW.floor",
+          "at": 2065718,
+          "end": 2065942,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2070394,
+          "byteEnd": 2070618,
+          "sha256": "0ff975477289e12eef35634ca79a7825bb6bde8ea0819f4dfab953a5ed2f23af",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-45-57-2e-66-6c-6f-6f-72.js"
+        },
+        {
+          "name": "registration.EW.abs",
+          "at": 2065943,
+          "end": 2066161,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2070619,
+          "byteEnd": 2070837,
+          "sha256": "06015fac208cd904b8d134af7a81c5ef8f1ce2ae2ccbadf0cd148b1945a7a19d",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-45-57-2e-61-62-73.js"
+        },
+        {
+          "name": "registration.EW.toFixed",
+          "at": 2066162,
+          "end": 2066451,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2070838,
+          "byteEnd": 2071127,
+          "sha256": "5d7530e2ba6109e7ed2c857e96cc9a8ff7687c65e25925aac32decc0e2e5d673",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-45-57-2e-74-6f-46-69-78-65-64.js"
+        },
+        {
+          "name": "registration.EW.isEmpty",
+          "at": 2066452,
+          "end": 2066693,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2071128,
+          "byteEnd": 2071369,
+          "sha256": "f6c693f880c0d47934af209db19116c4526f97b9c7a4d26c145cb4aa47b6b63e",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-45-57-2e-69-73-45-6d-70-74-79.js"
+        },
+        {
+          "name": "registration.SW.isEmpty",
+          "at": 2066694,
+          "end": 2066946,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2071370,
+          "byteEnd": 2071622,
+          "sha256": "2d1a5d795cdd6cc69189c36ae28227e8c0cbe0156bdcf467ab3f7130827dbc2f",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-69-73-45-6d-70-74-79.js"
+        },
+        {
+          "name": "registration.SW.earliest",
+          "at": 2066947,
+          "end": 2067203,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2071623,
+          "byteEnd": 2071879,
+          "sha256": "b6f0eaeea5370f7e0b4de340f79de4ef8754e1532f2b8f3c8749a43802e13d59",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-65-61-72-6c-69-65-73-74.js"
+        },
+        {
+          "name": "registration.SW.latest",
+          "at": 2067204,
+          "end": 2067456,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2071880,
+          "byteEnd": 2072132,
+          "sha256": "8b1fc23a77d3ca0c688e9d690a823bd3635f8182dd0cb7d3b9c363a1546e34ed",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-6c-61-74-65-73-74.js"
+        },
+        {
+          "name": "registration.SW.median",
+          "at": 2067457,
+          "end": 2067701,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2072133,
+          "byteEnd": 2072377,
+          "sha256": "e4c8dfbc809389538243e69b40f3e9865332645313f49186b590ed7fed3b7efa",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-6d-65-64-69-61-6e.js"
+        },
+        {
+          "name": "registration.SW.mean",
+          "at": 2067702,
+          "end": 2067940,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2072378,
+          "byteEnd": 2072616,
+          "sha256": "92252cb3cad783b89d1ce7aa9bdd2f4c75fdf3c794db7e7481d7e6baca963d7c",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-6d-65-61-6e.js"
+        },
+        {
+          "name": "registration.SW.max",
+          "at": 2067941,
+          "end": 2068179,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2072617,
+          "byteEnd": 2072855,
+          "sha256": "72e3ba31cb0fe527536b421038b08b36c11cda568f4af7771fb1f7404ccc086d",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-6d-61-78.js"
+        },
+        {
+          "name": "registration.SW.min",
+          "at": 2068180,
+          "end": 2068418,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2072856,
+          "byteEnd": 2073094,
+          "sha256": "90b73c92e4b1ed04ddf16af18711dac5a68a726345cccb7bcd43df46d8aa5831",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-6d-69-6e.js"
+        },
+        {
+          "name": "registration.SW.sum",
+          "at": 2068419,
+          "end": 2068654,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2073095,
+          "byteEnd": 2073330,
+          "sha256": "cb0badf9f05b9a68289e4850641ba0b82a0a03461c5e3f8fcafc588df62ecf56",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-73-75-6d.js"
+        },
+        {
+          "name": "registration.SW.stddev",
+          "at": 2068655,
+          "end": 2068901,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2073331,
+          "byteEnd": 2073577,
+          "sha256": "6d7041a30ee5c41fbf74f6c4b8ea558b39be93c973b4f50cea95cf591b33d61e",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-73-74-64-64-65-76.js"
+        },
+        {
+          "name": "registration.SW.join",
+          "at": 2068902,
+          "end": 2069167,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2073578,
+          "byteEnd": 2073843,
+          "sha256": "59c877786adc531f3821ec8b3117a696ad49ccac833462b2e955493871555063",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-6a-6f-69-6e.js"
+        },
+        {
+          "name": "registration.SW.reverse",
+          "at": 2069168,
+          "end": 2069415,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2073844,
+          "byteEnd": 2074091,
+          "sha256": "8b48ba3dcd1e3156ffb797e698f658ea7e8607ce1d144682a3cef3898b2644b5",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-72-65-76-65-72-73-65.js"
+        },
+        {
+          "name": "registration.SW.flat",
+          "at": 2069416,
+          "end": 2069657,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2074092,
+          "byteEnd": 2074333,
+          "sha256": "a77e1873491f27749ba8a2bb24a24f9f4bdb1c610084024e27f765851bf2089a",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-66-6c-61-74.js"
+        },
+        {
+          "name": "registration.SW.unique",
+          "at": 2069658,
+          "end": 2069902,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2074334,
+          "byteEnd": 2074578,
+          "sha256": "ce94a02a52365dd4d20070734f7f9ea8efb2ed47b38d92cb1cca8812759947e5",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-75-6e-69-71-75-65.js"
+        },
+        {
+          "name": "registration.SW.contains",
+          "at": 2069903,
+          "end": 2070180,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2074579,
+          "byteEnd": 2074856,
+          "sha256": "4f343693057c181d8112fce4c12b8359ec7f0cbe240be6a2af90124eae6a7039",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-63-6f-6e-74-61-69-6e-73.js"
+        },
+        {
+          "name": "registration.SW.containsAny",
+          "at": 2070181,
+          "end": 2070670,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2074857,
+          "byteEnd": 2075346,
+          "sha256": "5f19159c17aba3644ca57894c8c8c2cf4694dc426268faa692ef0d7b0e133a04",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-63-6f-6e-74-61-69-6e-73-41-6e-79.js"
+        },
+        {
+          "name": "registration.SW.containsAll",
+          "at": 2070671,
+          "end": 2071162,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2075347,
+          "byteEnd": 2075838,
+          "sha256": "0f90a59ca7a922122fc0200f54e929c79ca935f248cbf14c38215212f63ef9f4",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-63-6f-6e-74-61-69-6e-73-41-6c-6c.js"
+        },
+        {
+          "name": "registration.SW.slice",
+          "at": 2071163,
+          "end": 2071470,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2075839,
+          "byteEnd": 2076146,
+          "sha256": "c0214662fd7dc2ff93e69db325eb37fa667a6fee08958633a64989ceb64a2fa6",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-73-6c-69-63-65.js"
+        },
+        {
+          "name": "registration.SW.sort",
+          "at": 2071471,
+          "end": 2071709,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2076147,
+          "byteEnd": 2076385,
+          "sha256": "0611f4aee2d8ced146b4f72d0b2e27652b94b2ffea16eb940f19fa3830d7c165",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-73-6f-72-74.js"
+        },
+        {
+          "name": "registration.SW.map",
+          "at": 2071710,
+          "end": 2071956,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2076386,
+          "byteEnd": 2076632,
+          "sha256": "c179ada25c2f37694857cfc0c12111dfcb2d2eb504524eb3c38e4c01d57afffb",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-6d-61-70.js"
+        },
+        {
+          "name": "registration.SW.filter",
+          "at": 2071957,
+          "end": 2072209,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2076633,
+          "byteEnd": 2076885,
+          "sha256": "bdea4ba088cd18b8ed46e450a40432153ca11fe51dc9147bdbb4ca0209c10ff8",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-66-69-6c-74-65-72.js"
+        },
+        {
+          "name": "registration.SW.reduce",
+          "at": 2072210,
+          "end": 2072477,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2076886,
+          "byteEnd": 2077153,
+          "sha256": "89fcc97d78d2214faf82d18238376b5f32ec9df1a1bbc35a83ff1635833108c1",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-53-57-2e-72-65-64-75-63-65.js"
+        },
+        {
+          "name": "registration.AW.isEmpty",
+          "at": 2072478,
+          "end": 2072729,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2077154,
+          "byteEnd": 2077405,
+          "sha256": "1cd6168dc015ef9971bf0ed7973aec6284ae03f918bf4e8a7928bec03581eb91",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-41-57-2e-69-73-45-6d-70-74-79.js"
+        },
+        {
+          "name": "registration.AW.keys",
+          "at": 2072730,
+          "end": 2072978,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2077406,
+          "byteEnd": 2077654,
+          "sha256": "0cf843ce4ed98fb91c11e8f9ef10f1db979bdfa2c8290c902b682109fd41b999",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-41-57-2e-6b-65-79-73.js"
+        },
+        {
+          "name": "registration.AW.values",
+          "at": 2072979,
+          "end": 2073236,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2077655,
+          "byteEnd": 2077912,
+          "sha256": "8b24a42f7d1d68aa3ac7d1c202968d5d711852291781578e6cd04eaf901b183e",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-41-57-2e-76-61-6c-75-65-73.js"
+        },
+        {
+          "name": "registration.AW.map",
+          "at": 2073237,
+          "end": 2073505,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2077913,
+          "byteEnd": 2078181,
+          "sha256": "ad6f6f0174b834843ff2d8848561b6d14129509b9ed7ed13aac30de807e673ff",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-41-57-2e-6d-61-70.js"
+        },
+        {
+          "name": "registration.AW.filter",
+          "at": 2073506,
+          "end": 2073760,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2078182,
+          "byteEnd": 2078436,
+          "sha256": "d91ca91db4d5dcc59a21a3d3ba3b7de5c38465aeb68575cb07b0bd9fc2fb8c83",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-41-57-2e-66-69-6c-74-65-72.js"
+        },
+        {
+          "name": "registration.PW.matches",
+          "at": 2073761,
+          "end": 2074039,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2078437,
+          "byteEnd": 2078715,
+          "sha256": "5685f83466c308db4d3d72ec0d4052dc6f802576bee92921b3e29ac65e2ebee0",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-50-57-2e-6d-61-74-63-68-65-73.js"
+        },
+        {
+          "name": "registration.LW.format",
+          "at": 2074040,
+          "end": 2074336,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2078716,
+          "byteEnd": 2079012,
+          "sha256": "8dbdaafd197af819e105505b1894efe781468219e2feb53a1b65b628c476ab5a",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-4c-57-2e-66-6f-72-6d-61-74.js"
+        },
+        {
+          "name": "registration.LW.date",
+          "at": 2074337,
+          "end": 2074588,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2079013,
+          "byteEnd": 2079264,
+          "sha256": "baab8f6cf71b7cf04b12577e5cf2dec7286a9970c4a3fb1a010e1665565bee0d",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-4c-57-2e-64-61-74-65.js"
+        },
+        {
+          "name": "registration.LW.time",
+          "at": 2074589,
+          "end": 2074840,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2079265,
+          "byteEnd": 2079516,
+          "sha256": "314858d3ec5c4c971000e7024a5439dd65bbd20c40443efe46fc0b8c699604b8",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-4c-57-2e-74-69-6d-65.js"
+        },
+        {
+          "name": "registration.LW.relative",
+          "at": 2074841,
+          "end": 2075100,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2079517,
+          "byteEnd": 2079776,
+          "sha256": "2a63b80f627a82e90533b30c7b38dab9d0354afb7f9378d1affc5d78c75d6730",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-4c-57-2e-72-65-6c-61-74-69-76-65.js"
+        },
+        {
+          "name": "registration.LW.isEmpty",
+          "at": 2075101,
+          "end": 2075340,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2079777,
+          "byteEnd": 2080016,
+          "sha256": "884391f22921823cc165a9128c9707f057af79ac0838063f84e485e64f0c0fb5",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-4c-57-2e-69-73-45-6d-70-74-79.js"
+        },
+        {
+          "name": "registration.NW.asLink",
+          "at": 2075341,
+          "end": 2075631,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2080017,
+          "byteEnd": 2080307,
+          "sha256": "5beb1f9198e2422f7ed50d3330e0f50719b59a056dc09581890610cadbdd3f6f",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-4e-57-2e-61-73-4c-69-6e-6b.js"
+        },
+        {
+          "name": "registration.NW.hasLink",
+          "at": 2075632,
+          "end": 2076236,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2080308,
+          "byteEnd": 2080912,
+          "sha256": "74a493652c5d6f5a7cf23bcb6de25afc29e07b7d5c6eb1eac02b7a8390a91c06",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-4e-57-2e-68-61-73-4c-69-6e-6b.js"
+        },
+        {
+          "name": "registration.NW.inFolder",
+          "at": 2076237,
+          "end": 2076558,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2080913,
+          "byteEnd": 2081234,
+          "sha256": "3afb2c9afbaa416378bd5190eb8f8875f32ede5d4aa6f8fd901e73172df10fea",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-4e-57-2e-69-6e-46-6f-6c-64-65-72.js"
+        },
+        {
+          "name": "registration.NW.hasTag",
+          "at": 2076559,
+          "end": 2077183,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2081235,
+          "byteEnd": 2081859,
+          "sha256": "17343d7cceb5201f5abdf941538af7a272f00347f62e0543cc8b9a7db0baa068",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-4e-57-2e-68-61-73-54-61-67.js"
+        },
+        {
+          "name": "registration.NW.hasProperty",
+          "at": 2077184,
+          "end": 2077508,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2081860,
+          "byteEnd": 2082184,
+          "sha256": "82d3993f52edd2c89c70c16334d1990699af2f13bc34c5c6478c8974edc1cfda",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-4e-57-2e-68-61-73-50-72-6f-70-65-72-74-79.js"
+        },
+        {
+          "name": "registration.BW.linksTo",
+          "at": 2077509,
+          "end": 2077830,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2082185,
+          "byteEnd": 2082506,
+          "sha256": "56f50fb0572a8d88554b5e6d5b2869ba28f2f76d858f4d3bc7f10e9aac3134fa",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-42-57-2e-6c-69-6e-6b-73-54-6f.js"
+        },
+        {
+          "name": "registration.BW.asFile",
+          "at": 2077831,
+          "end": 2078120,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2082507,
+          "byteEnd": 2082796,
+          "sha256": "b9312d52eb085f230023300c4f9d0678bf2e383474531729ab80edf6b060d30d",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-42-57-2e-61-73-46-69-6c-65.js"
+        },
+        {
+          "name": "registration.TW.matches",
+          "at": 2078121,
+          "end": 2078388,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2082797,
+          "byteEnd": 2083064,
+          "sha256": "8df95f4580537ea772f576a3dffacf04a0cc33f2ceae0149648a31cf84679986",
+          "file": "reference/72-65-67-69-73-74-72-61-74-69-6f-6e-2e-54-57-2e-6d-61-74-63-68-65-73.js"
+        },
+        {
+          "name": "variable.uY",
+          "at": 2180436,
+          "end": 2181283,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2185140,
+          "byteEnd": 2185987,
+          "sha256": "e1dfc4e45ebd0101482c8cc41ba48e0e3ee61dde8711c693eefa1490a0e65f7f",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-75-59.js"
+        },
+        {
+          "name": "variable.hY",
+          "at": 2181287,
+          "end": 2181565,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2185991,
+          "byteEnd": 2186269,
+          "sha256": "ba7db6db41d98f32fc3dffd38160cf4f1b718d7e2b0d43968ca904f2397eb568",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-68-59.js"
+        },
+        {
+          "name": "variable.pY",
+          "at": 2181569,
+          "end": 2181963,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2186273,
+          "byteEnd": 2186667,
+          "sha256": "7be98c1286cd4246694b17dfa73b28e5f92b5f2321287a2fcd4bbd1d59365e97",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-70-59.js"
+        },
+        {
+          "name": "variable.dY",
+          "at": 2181967,
+          "end": 2182366,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2186671,
+          "byteEnd": 2187070,
+          "sha256": "b613e7b1479da2f84ff60c02b9525b6cd6fe88d6c34de9a83eff722dc2017cc6",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-64-59.js"
+        },
+        {
+          "name": "variable.fY",
+          "at": 2182370,
+          "end": 2182767,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2187074,
+          "byteEnd": 2187471,
+          "sha256": "827483d45f1a820d79c09eba3df61c1920f70f53431157793f5ae066d00c7dc7",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-66-59.js"
+        },
+        {
+          "name": "variable.mY",
+          "at": 2182771,
+          "end": 2183200,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2187475,
+          "byteEnd": 2187904,
+          "sha256": "5e480802e809ceb450638a378927d799b55ff337547d7fcaf8d3b20835b05b08",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-6d-59.js"
+        },
+        {
+          "name": "variable.aY",
+          "at": 2179279,
+          "end": 2179655,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2183983,
+          "byteEnd": 2184359,
+          "sha256": "a5a435b7bc9aec8eac45618f8fab161c5fccad6bfbc1e9b789a6ba957834d39d",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-61-59.js"
+        },
+        {
+          "name": "variable.lY",
+          "at": 2179908,
+          "end": 2180412,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2184612,
+          "byteEnd": 2185116,
+          "sha256": "f43a6837f0bc3a8ee651b1882eeb992f1cef3b849f983f3374a73b645936b308",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-6c-59.js"
+        },
+        {
+          "name": "variable.sY",
+          "at": 2179659,
+          "end": 2179904,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2184363,
+          "byteEnd": 2184608,
+          "sha256": "f91f6f6b34251018cffc8770bc053043a43e5aa99e0335b949f5765f0e053ce4",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-73-59.js"
+        },
+        {
+          "name": "variable.DY",
+          "at": 2196148,
+          "end": 2197293,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2200852,
+          "byteEnd": 2201997,
+          "sha256": "e2ff757477a15db8c2ffab38f73313018582b3c360e1a608265ef863b729d7e0",
+          "file": "reference/76-61-72-69-61-62-6c-65-2e-44-59.js"
+        },
+        {
+          "name": "function.tY",
+          "at": 2177164,
+          "end": 2177348,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2181868,
+          "byteEnd": 2182052,
+          "sha256": "2b1897186b392f81fe042ea8f3c0c880eb9568414f55ed3f1d32bd0eb6b75cbc",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-74-59.js"
+        },
+        {
+          "name": "function.NY",
+          "at": 2199533,
+          "end": 2200284,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2204237,
+          "byteEnd": 2204988,
+          "sha256": "9b396e6d90192c2b934c6d1dc2c44151f84dfd5b979a031e8ad4ca0eae6e9549",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-4e-59.js"
+        },
+        {
+          "name": "function.RY",
+          "at": 2200284,
+          "end": 2200534,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2204988,
+          "byteEnd": 2205238,
+          "sha256": "d2628b64fcc065a72031edbdb7ff6729bcc7c4d9b7a4b05a7091af182f41da7b",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-52-59.js"
+        },
+        {
+          "name": "function.BY",
+          "at": 2200534,
+          "end": 2201148,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2205238,
+          "byteEnd": 2205852,
+          "sha256": "568a0e03b58ea49c5e6f309f410b1b3d5c0c998cefde6bfc26716e0e0f2d3f13",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-42-59.js"
+        },
+        {
+          "name": "function.FY",
+          "at": 2198147,
+          "end": 2199533,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2202851,
+          "byteEnd": 2204237,
+          "sha256": "015b8cfdafbd90bf74fd5642932e2c8bce8872568a49ab08deb550e2f6638047",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-46-59.js"
+        },
+        {
+          "name": "function.AY",
+          "at": 2197294,
+          "end": 2197612,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "byteAt": 2201998,
+          "byteEnd": 2202316,
+          "sha256": "0377140f14214960c0ac2ae425d890b63694d581bab1d4aca49033e754c9cfd0",
+          "file": "reference/66-75-6e-63-74-69-6f-6e-2e-41-59.js"
+        }
+      ],
+      "kind": "Bounded original compiled grammar/PK/FK/AST/value/registered functions, filter enumeration and FY/NY/RY/BY/AY/DY bodies. Installed @lezer/lr runtime and Moment host adapters. Explicit finite metadata/type/catalog/identifier frames; no original whole-app, editor, storage, Electron or OS UI bootstrap.",
+      "reusedCampaigns": [
+        [
+          "bases-expression-grammar-2026-12-29",
+          "corpus-candidate-3.json"
+        ],
+        [
+          "bases-filter-inference-2026-12-29",
+          "native-inference.json"
+        ]
+      ],
+      "clock": 1798630496000,
+      "metadataLimit": "Identifier frames box raw primitive/collection inputs; original frontmatter auto-link/date/tag detection and full oY context are outside this adapter.",
+      "added": [
+        {
+          "name": "FW",
+          "at": 2045240,
+          "end": 2045469,
+          "sha256": "2d030996d30429d784cde220e38100f1beff0d56a056cedd67cd37a5c8dbb1c2",
+          "byteAt": 2049916,
+          "byteEnd": 2050145
+        },
+        {
+          "name": "VW",
+          "at": 2049762,
+          "end": 2050358,
+          "sha256": "89a545e4e530fa84ba70452bddd93cc50db203f1cc39ceed5d722c3bc1e4190e",
+          "byteAt": 2054438,
+          "byteEnd": 2055034
+        },
+        {
+          "name": "HW",
+          "at": 2050362,
+          "end": 2050864,
+          "sha256": "48c75b84866da600750799fff29e5a2ac26bf057c5d8f874aeb44f804168444f",
+          "byteAt": 2055038,
+          "byteEnd": 2055540
+        },
+        {
+          "name": "Ql",
+          "at": 548346,
+          "end": 548354,
+          "sha256": "2cbdffdc42e3c69a6922f2e71c6e31dab060fbeca044780e697509cf57022d41",
+          "byteAt": 552733,
+          "byteEnd": 552741
+        },
+        {
+          "name": "Xl",
+          "at": 548358,
+          "end": 548367,
+          "sha256": "acb18af07ee25f4f4252cef00b26165513591a4cc60f3da98dea49dc75215694",
+          "byteAt": 552745,
+          "byteEnd": 552754
+        },
+        {
+          "name": "$l",
+          "at": 548371,
+          "end": 548419,
+          "sha256": "70dc074b561fa8b7da0501485de5a0c9fe932744d7dc26a61b40f03ee832ae78",
+          "byteAt": 552758,
+          "byteEnd": 552806
+        },
+        {
+          "name": "YC",
+          "at": 1207907,
+          "end": 1207994,
+          "sha256": "0400320b8c57c62ae88aba4ebb27bf83bb51e7695b6489236f87ce0e2b5a915a",
+          "byteAt": 1212514,
+          "byteEnd": 1212601
+        },
+        {
+          "name": "Zl",
+          "at": 548420,
+          "end": 548448,
+          "sha256": "734351c8219b67f7d40abd63e2fe7a6834dc6c0e747c474a8c594311feefc483",
+          "byteAt": 552807,
+          "byteEnd": 552835
+        },
+        {
+          "name": "Yc",
+          "at": 560237,
+          "end": 560309,
+          "sha256": "fbd711c0b6ebe851d44c3025c332f0d6ab841bf21835f25a85a013f7098632dd",
+          "byteAt": 564626,
+          "byteEnd": 564698
+        },
+        {
+          "name": "Qc",
+          "at": 560309,
+          "end": 560354,
+          "sha256": "c27e09d47e8f64589c90ac60f2a9890fc8a15e232824fd8d6b45ba3feac2eeb1",
+          "byteAt": 564698,
+          "byteEnd": 564743
+        },
+        {
+          "name": "oY",
+          "at": 2177825,
+          "end": 2179275,
+          "sha256": "6357a2a7490306121681014b8158279a7abddf2d5c522523e639b8ba86baed83",
+          "byteAt": 2182529,
+          "byteEnd": 2183979
+        }
+      ],
+      "scope": "Exact retained original80core registrations now have all declared C6supporting constructors/URL helpers. NativeFY inference bodies unchanged. Synthetic finite app/file/type/cache frames; no originalbootstrap/storage/UI."
+    },
+    "scope": "Unmodified original shared New.open/Vault.getAvailablePath/path helpers and FY/RY/BY/AY/DY/original oY metadata frame. Synthetic finite vault/cache/widget/configuration ports; phone post-create branch is selected only to avoid original desktop popover bootstrap. Original creates an empty file then applies frontmatter; current review atomically creates final exact bytes. No original UI/bootstrap/storage/window/OS claim."
+  },
+  "before": {
+    "path": "configured-folder-before/bases-creation-settings.ts",
+    "sha256": "d17e468c8982939b5c821ce612865a67de6437f762b616c7e7b59c7f39f9418c"
+  },
+  "matchesCorpus": [
+    {
+      "folder": "Rows",
+      "canonical": "Rows",
+      "mode": "normal",
+      "spec": {
+        "folder": "Rows",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards"
+      },
+      "expected": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "result": {
+          "path": "Rows/Untitled.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        }
+      },
+      "current": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Untitled.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "Rows",
+      "canonical": "Rows",
+      "mode": "collisions",
+      "spec": {
+        "folder": "Rows",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "paths": [
+          "Rows/UNTITLED.MD",
+          "Rows/Untitled 1.md"
+        ]
+      },
+      "expected": {
+        "path": "Rows/Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "result": {
+          "path": "Rows/Untitled 2.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        }
+      },
+      "current": {
+        "path": "Rows/Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Untitled 2.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Untitled 2.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Untitled 2.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "Rows",
+      "canonical": "Rows",
+      "mode": "root-template",
+      "spec": {
+        "folder": "Rows",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "RootSeed.md"
+      },
+      "expected": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "result": {
+          "path": "Rows/Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        }
+      },
+      "current": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "Rows",
+      "canonical": "Rows",
+      "mode": "nested-template",
+      "spec": {
+        "folder": "Rows",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "Templates/Seed.md"
+      },
+      "expected": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "result": {
+          "path": "Rows/Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        }
+      },
+      "current": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "Rows/",
+      "canonical": "Rows",
+      "mode": "normal",
+      "spec": {
+        "folder": "Rows/",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards"
+      },
+      "expected": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Untitled.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "Rows/",
+      "canonical": "Rows",
+      "mode": "collisions",
+      "spec": {
+        "folder": "Rows/",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "paths": [
+          "Rows/UNTITLED.MD",
+          "Rows/Untitled 1.md"
+        ]
+      },
+      "expected": {
+        "path": "Rows/Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Rows/Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Untitled 2.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Untitled 2.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Untitled 2.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "Rows/",
+      "canonical": "Rows",
+      "mode": "root-template",
+      "spec": {
+        "folder": "Rows/",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "RootSeed.md"
+      },
+      "expected": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "Rows/",
+      "canonical": "Rows",
+      "mode": "nested-template",
+      "spec": {
+        "folder": "Rows/",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "Templates/Seed.md"
+      },
+      "expected": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "/Rows",
+      "canonical": "Rows",
+      "mode": "normal",
+      "spec": {
+        "folder": "/Rows",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards"
+      },
+      "expected": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Untitled.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "/Rows",
+      "canonical": "Rows",
+      "mode": "collisions",
+      "spec": {
+        "folder": "/Rows",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "paths": [
+          "Rows/UNTITLED.MD",
+          "Rows/Untitled 1.md"
+        ]
+      },
+      "expected": {
+        "path": "Rows/Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Rows/Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Untitled 2.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Untitled 2.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Untitled 2.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "/Rows",
+      "canonical": "Rows",
+      "mode": "root-template",
+      "spec": {
+        "folder": "/Rows",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "RootSeed.md"
+      },
+      "expected": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "/Rows",
+      "canonical": "Rows",
+      "mode": "nested-template",
+      "spec": {
+        "folder": "/Rows",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "Templates/Seed.md"
+      },
+      "expected": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "//Rows//",
+      "canonical": "Rows",
+      "mode": "normal",
+      "spec": {
+        "folder": "//Rows//",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards"
+      },
+      "expected": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Untitled.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "//Rows//",
+      "canonical": "Rows",
+      "mode": "collisions",
+      "spec": {
+        "folder": "//Rows//",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "paths": [
+          "Rows/UNTITLED.MD",
+          "Rows/Untitled 1.md"
+        ]
+      },
+      "expected": {
+        "path": "Rows/Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Rows/Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Untitled 2.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Untitled 2.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Untitled 2.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "//Rows//",
+      "canonical": "Rows",
+      "mode": "root-template",
+      "spec": {
+        "folder": "//Rows//",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "RootSeed.md"
+      },
+      "expected": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "//Rows//",
+      "canonical": "Rows",
+      "mode": "nested-template",
+      "spec": {
+        "folder": "//Rows//",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "Templates/Seed.md"
+      },
+      "expected": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Rows/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "Rows///Child//",
+      "canonical": "Rows/Child",
+      "mode": "normal",
+      "spec": {
+        "folder": "Rows///Child//",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards"
+      },
+      "expected": {
+        "path": "Rows/Child/Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Rows/Child/Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Child/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Child/Untitled.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Child/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "Rows///Child//",
+      "canonical": "Rows/Child",
+      "mode": "collisions",
+      "spec": {
+        "folder": "Rows///Child//",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "paths": [
+          "Rows/Child/UNTITLED.MD",
+          "Rows/Child/Untitled 1.md"
+        ]
+      },
+      "expected": {
+        "path": "Rows/Child/Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Rows/Child/Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Child/Untitled 2.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Child/Untitled 2.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Child/Untitled 2.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "Rows///Child//",
+      "canonical": "Rows/Child",
+      "mode": "root-template",
+      "spec": {
+        "folder": "Rows///Child//",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "RootSeed.md"
+      },
+      "expected": {
+        "path": "Rows/Child/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Rows/Child/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Child/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Child/Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Child/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "Rows///Child//",
+      "canonical": "Rows/Child",
+      "mode": "nested-template",
+      "spec": {
+        "folder": "Rows///Child//",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "Templates/Seed.md"
+      },
+      "expected": {
+        "path": "Rows/Child/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Rows/Child/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Rows/Child/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Rows/Child/Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Rows/Child/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "/",
+      "canonical": "",
+      "mode": "normal",
+      "spec": {
+        "folder": "/",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards"
+      },
+      "expected": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "result": {
+          "path": "Untitled.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        }
+      },
+      "current": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Untitled.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "/",
+      "canonical": "",
+      "mode": "collisions",
+      "spec": {
+        "folder": "/",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "paths": [
+          "UNTITLED.MD",
+          "Untitled 1.md"
+        ]
+      },
+      "expected": {
+        "path": "Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "result": {
+          "path": "Untitled 2.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        }
+      },
+      "current": {
+        "path": "Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Untitled 2.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Untitled 2.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Untitled 2.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "/",
+      "canonical": "",
+      "mode": "root-template",
+      "spec": {
+        "folder": "/",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "RootSeed.md"
+      },
+      "expected": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "result": {
+          "path": "Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        }
+      },
+      "current": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "/",
+      "canonical": "",
+      "mode": "nested-template",
+      "spec": {
+        "folder": "/",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "Templates/Seed.md"
+      },
+      "expected": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "result": {
+          "path": "Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        }
+      },
+      "current": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "//",
+      "canonical": "",
+      "mode": "normal",
+      "spec": {
+        "folder": "//",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards"
+      },
+      "expected": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Untitled.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "//",
+      "canonical": "",
+      "mode": "collisions",
+      "spec": {
+        "folder": "//",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "paths": [
+          "UNTITLED.MD",
+          "Untitled 1.md"
+        ]
+      },
+      "expected": {
+        "path": "Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Untitled 2.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Untitled 2.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Untitled 2.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "//",
+      "canonical": "",
+      "mode": "root-template",
+      "spec": {
+        "folder": "//",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "RootSeed.md"
+      },
+      "expected": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "//",
+      "canonical": "",
+      "mode": "nested-template",
+      "spec": {
+        "folder": "//",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "Templates/Seed.md"
+      },
+      "expected": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "////",
+      "canonical": "",
+      "mode": "normal",
+      "spec": {
+        "folder": "////",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards"
+      },
+      "expected": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Untitled.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "////",
+      "canonical": "",
+      "mode": "collisions",
+      "spec": {
+        "folder": "////",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "paths": [
+          "UNTITLED.MD",
+          "Untitled 1.md"
+        ]
+      },
+      "expected": {
+        "path": "Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Untitled 2.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Untitled 2.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Untitled 2.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "////",
+      "canonical": "",
+      "mode": "root-template",
+      "spec": {
+        "folder": "////",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "RootSeed.md"
+      },
+      "expected": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "////",
+      "canonical": "",
+      "mode": "nested-template",
+      "spec": {
+        "folder": "////",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "Templates/Seed.md"
+      },
+      "expected": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "é/",
+      "canonical": "é",
+      "mode": "normal",
+      "spec": {
+        "folder": "é/",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards"
+      },
+      "expected": {
+        "path": "é/Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "é/Untitled.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "é/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "é/Untitled.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "é/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "é/",
+      "canonical": "é",
+      "mode": "collisions",
+      "spec": {
+        "folder": "é/",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "paths": [
+          "é/UNTITLED.MD",
+          "é/Untitled 1.md"
+        ]
+      },
+      "expected": {
+        "path": "é/Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "é/Untitled 2.md",
+        "properties": {
+          "status": "open",
+          "enabled": false,
+          "amount": 0
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "é/Untitled 2.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "é/Untitled 2.md",
+          "properties": {
+            "status": "open",
+            "enabled": false,
+            "amount": 0
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "é/Untitled 2.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "é/",
+      "canonical": "é",
+      "mode": "root-template",
+      "spec": {
+        "folder": "é/",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "RootSeed.md"
+      },
+      "expected": {
+        "path": "é/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "é/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "é/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "é/Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "é/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "folder": "é/",
+      "canonical": "é",
+      "mode": "nested-template",
+      "spec": {
+        "folder": "é/",
+        "filters": "status == \"open\" && enabled == false && amount == -0",
+        "types": {
+          "status": "text",
+          "enabled": "checkbox",
+          "amount": "number"
+        },
+        "normalFolder": "Dashboards",
+        "template": "Templates/Seed.md"
+      },
+      "expected": {
+        "path": "é/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "before": {
+        "error": "Use exact vault-relative paths; choose / for an explicit root folder and a .md file for the template."
+      },
+      "current": {
+        "path": "é/Untitled.md",
+        "properties": {
+          "status": "template"
+        }
+      },
+      "originalRecords": [
+        {
+          "op": "create",
+          "path": "é/Untitled.md",
+          "body": ""
+        },
+        {
+          "op": "frontmatter",
+          "path": "é/Untitled.md",
+          "properties": {
+            "status": "template"
+          }
+        },
+        {
+          "op": "open",
+          "kind": "tab",
+          "path": "é/Untitled.md",
+          "state": {
+            "active": true,
+            "eState": {
+              "rename": "all"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "retainedSafeguards": "Backslashes, dot/traversal/hidden/reserved/invalid/overlong path components and exact Markdown template paths remain explicit existing safety guards. Runtime path normalization does not rewrite saved YAML. Original empty-create then frontmatter and current reviewed atomic create remain distinct implementations.",
+  "scope": "Unmodified original shared New.open/FY/RY/BY/AY/DY/cu/uu/available-path bodies via existing source-bound finite vault/type/cache/placement ports. Current actual parser/context/planner. No original full-app/UI/storage claim."
+}

@@ -1,0 +1,237 @@
+{
+  "status": "verified documentation preparation; root publisher/separate verifier owns immutable seal",
+  "sourceFingerprint": "a30d390eaed979d75d9599660e994cc8cee4634777cc9a158e7ae3461f3d852a",
+  "coreInputs": 1335,
+  "beforeSourceFingerprint": "10bfe97f990e470f09f2556becc66a7164c6c11a24e99b7be33e403e084ebddc",
+  "historicalC4Fingerprint": "66ef07d2f247ce0b549b05b247ba7613cb279da0c686f79ad6fad5de83a91f92",
+  "referenceVersion": "Obsidian1.12.7 supplied local artifact",
+  "tests": {
+    "default": 7293,
+    "github": 50,
+    "distinct": 7343,
+    "focusedOverlap": 1469
+  },
+  "stages": {
+    "checks": [
+      {
+        "label": "typecheck",
+        "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ],
+        "exitCode": 0
+      },
+      {
+        "label": "debug-build",
+        "exe": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\dotnet\\dotnet.exe",
+        "args": [
+          "build",
+          "src/RonSijm.Slopsidian/RonSijm.Slopsidian.csproj",
+          "--configuration",
+          "Debug",
+          "--nologo"
+        ],
+        "exitCode": 0
+      },
+      {
+        "label": "focused-tests",
+        "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+        "args": [
+          "--test",
+          "tests/bases-cards.test.mjs",
+          "tests/bases-code-blocks.test.mjs",
+          "tests/bases-controls.test.mjs",
+          "tests/bases-creation-settings.test.mjs",
+          "tests/bases-duration.test.mjs",
+          "tests/bases-embed-authoring.test.mjs",
+          "tests/bases-embeds.test.mjs",
+          "tests/bases-export.test.mjs",
+          "tests/bases-expression-grammar.test.mjs",
+          "tests/bases-filters.test.mjs",
+          "tests/bases-formulas-labels.test.mjs",
+          "tests/bases-group-order.test.mjs",
+          "tests/bases-group-state.test.mjs",
+          "tests/bases-inferred-defaults.test.mjs",
+          "tests/bases-inline-authoring.test.mjs",
+          "tests/bases-inline-export.test.mjs",
+          "tests/bases-inline-filter-plan.test.mjs",
+          "tests/bases-inline-filters.test.mjs",
+          "tests/bases-inline-formula-plan.test.mjs",
+          "tests/bases-inline-group.test.mjs",
+          "tests/bases-inline-plan.test.mjs",
+          "tests/bases-inline-popover.test.mjs",
+          "tests/bases-inline-properties.test.mjs",
+          "tests/bases-inline-results.test.mjs",
+          "tests/bases-inline-sort.test.mjs",
+          "tests/bases-inline-views.test.mjs",
+          "tests/bases-list.test.mjs",
+          "tests/bases-metadata-wrapping.test.mjs",
+          "tests/bases-note-creation.test.mjs",
+          "tests/bases-note-defaults.test.mjs",
+          "tests/bases-note-template.test.mjs",
+          "tests/bases-summary-authoring.test.mjs",
+          "tests/bases-table-presentation.test.mjs",
+          "tests/bases-url-tags.test.mjs",
+          "tests/bases-value-semantics.test.mjs",
+          "tests/bases-view-configuration.test.mjs",
+          "tests/bases-view-management.test.mjs",
+          "tests/bases.test.mjs",
+          "tests/bookmark-clipboard.test.mjs",
+          "tests/bookmarks.test.mjs",
+          "tests/bookmark-context-menu.test.mjs",
+          "tests/deletion-policy.test.mjs",
+          "tests/deletion-previews.test.mjs",
+          "tests/browser-configuration-snapshot.test.mjs",
+          "tests/browser-vault.test.mjs",
+          "tests/file-location-preferences.test.mjs",
+          "tests/menu-ux.test.mjs",
+          "tests/file-removal.test.mjs",
+          "tests/file-move.test.mjs"
+        ],
+        "exitCode": 0
+      },
+      {
+        "label": "github-tests",
+        "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+        "args": [
+          "--test",
+          "tests/github-vault.test.mjs"
+        ],
+        "exitCode": 0
+      },
+      {
+        "label": "default-tests",
+        "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+        "args": [
+          "tools/test.mjs"
+        ],
+        "exitCode": 0
+      }
+    ],
+    "builds": [
+      {
+        "label": "package",
+        "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+        "args": [
+          "tools/package-desktop.mjs",
+          "--isolated-work",
+          "--no-installer"
+        ],
+        "exitCode": 0
+      },
+      {
+        "label": "publish-web",
+        "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+        "args": [
+          "tools/publish-web.mjs",
+          "--out",
+          "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\settings-deletion-2026-12-30\\candidate-5\\published-web"
+        ],
+        "exitCode": 0
+      },
+      {
+        "label": "verify-web",
+        "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+        "args": [
+          "tools/verify-web.mjs",
+          "--out=D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\settings-deletion-2026-12-30\\candidate-5\\published-web"
+        ],
+        "exitCode": 0
+      }
+    ]
+  },
+  "runtime": {
+    "beforeAndFinalGroups": 110,
+    "beforeAndFinalWindows": 48,
+    "finalControlGroups": 22,
+    "finalControlWindows": 6,
+    "finalDeletionCases": 37,
+    "finalDeletionGroups": 74,
+    "finalDeletionWindows": 37,
+    "finalGroups": 96,
+    "finalWindows": 43,
+    "normalHiddenShutdowns": true,
+    "fullErrorAuditsVerifiedByRoot": true
+  },
+  "nativePackage": {
+    "portableSha256": "8adca96fa9c0ba6e9e690c8ed4bcb5fec78adcb9a5664a4e26c712cafe44087f",
+    "entries": 1134,
+    "sourceUnchangedDuringBuild": true
+  },
+  "images": 20,
+  "filesInventory": {
+    "original": 18,
+    "exposed": 14,
+    "unexposed": 4,
+    "broaderRename": "partial"
+  },
+  "evidence": [
+    {
+      "path": ".runtime/settings-deletion-2026-12-30/candidate-5/source.json",
+      "bytes": 195366,
+      "sha256": "d1a959588d56568c65922355159d3b9f7458cf0a3acf3d05ea13420076ce5d89"
+    },
+    {
+      "path": ".runtime/settings-deletion-2026-12-30/candidate-5/checks-commands.json",
+      "bytes": 3159,
+      "sha256": "9fa1d1849d5c632908b009803bb3fc13dba91debae9363b88bd6626b88646571"
+    },
+    {
+      "path": ".runtime/settings-deletion-2026-12-30/candidate-5/builds-commands.json",
+      "bytes": 860,
+      "sha256": "0917eb9d7155f0699b5723286c6a9b6cb068cbc32c50930156b7f8c4d3770ffe"
+    },
+    {
+      "path": ".runtime/settings-deletion-2026-12-30/runtime-preflight.json",
+      "bytes": 14446,
+      "sha256": "2e35180a37500d99be2531a9e73c48f63cba584c08de11139e5f2c04be64281c"
+    },
+    {
+      "path": ".runtime/settings-deletion-2026-12-30/reference-cases-6/report.json",
+      "bytes": 172894,
+      "sha256": "606140f6a442c1cda081785b9affe3d4fc9776ab2eed49c1f8cecab653518227"
+    },
+    {
+      "path": ".runtime/settings-deletion-2026-12-30/before-apps-1/report.json",
+      "bytes": 39457,
+      "sha256": "f7c30735be39efe75b2523a0cb13082b7e1b030d09cc85d1c94f0b6bee5a32cf"
+    },
+    {
+      "path": ".runtime/settings-deletion-2026-12-30/before-deletions-2/report.json",
+      "bytes": 60043,
+      "sha256": "6c53e855fd829e778c5fb9cc98258bee807396c9c63ec198c8d12d0657a18d7f"
+    },
+    {
+      "path": ".runtime/settings-deletion-2026-12-30/actual-apps-5/report.json",
+      "bytes": 114410,
+      "sha256": "1a97206c1708d5ee4fff952ea96b3b5e5dff1f9c812896e6376e1d342c8da63a"
+    },
+    {
+      "path": ".runtime/settings-deletion-2026-12-30/deletion-apps-5/report.json",
+      "bytes": 1217950,
+      "sha256": "f9686404a1fe3eee949b73ff9b6066b409e260fb36047de0ce975e1e3fa04be9"
+    },
+    {
+      "path": ".runtime/settings-deletion-2026-12-30/original-deletion-definitions.json",
+      "bytes": 44000,
+      "sha256": "8bd876ddb5dda6d9d0230a1f90b347804a9d5e9d0298e1f6b125264f4a08be37"
+    },
+    {
+      "path": ".runtime/settings-deletion-2026-12-30/original-deletion-english.json",
+      "bytes": 2920,
+      "sha256": "0897d73372886059b075227b85bde9c8a472e7bb7013c22e97da8071557c8e64"
+    },
+    {
+      "path": ".runtime/settings-deletion-2026-12-30/original-deletion-css.json",
+      "bytes": 290949,
+      "sha256": "ca4c9922247620440339be58403b4677ded53f4a7b29e02102adc32a61aace87"
+    },
+    {
+      "path": ".runtime/settings-deletion-2026-12-30/reference/full-page-inventory.json",
+      "bytes": 2811,
+      "sha256": "15ce383aaf46479190bcb2f0edf7d31aef7899ec61c02b3c1e0be4e16eb03916"
+    }
+  ],
+  "remaining": "Full original Settings, menus, visual defaults, cross-format reference/SDK/plugin/provider coverage, latest full app, mobile/localization and release acceptance remain open. No tracker mutation by this documentation worker."
+}

@@ -1,0 +1,40 @@
+{
+  "status": "counterexample-confirmed",
+  "case": "Focused-child paste adopts a same-version replacement parent group that retains the exact child object.",
+  "expectedWrites": 0,
+  "actualWrites": 1,
+  "offeredParentTitle": "Group",
+  "currentParentTitle": "Different destination",
+  "offeredParentUnchanged": true,
+  "adoptedReplacementItems": [
+    {
+      "type": "file",
+      "path": "Missing.md",
+      "ctime": 3
+    },
+    {
+      "type": "file",
+      "path": "Notes/One.md",
+      "ctime": 1798626237878
+    }
+  ],
+  "errors": []
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: A queued paste must retain its actual destination parent identity
+
+1 !== 0
+
+    at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30/bookmarks-worktree/.runtime/bookmark-clipboard-integration-2026-12-30/probe-parent-replacement.mjs:5:586 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.2

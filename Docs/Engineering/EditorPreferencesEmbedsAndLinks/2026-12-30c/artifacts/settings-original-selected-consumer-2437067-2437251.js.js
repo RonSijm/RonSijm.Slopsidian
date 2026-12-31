@@ -1,0 +1,1 @@
+function(t){e.prototype.onConfigChanged.call(this,t),"showLineNumber"!==t&&"showIndentGuide"!==t&&"foldHeading"!==t&&"foldIndent"!==t&&"propertiesInDocument"!==t||this.updateOptions()}

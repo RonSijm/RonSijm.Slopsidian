@@ -1,5 +1,11 @@
 # Desktop Web viewer
 
+**2026-12-28 — Graph and Web bookmark controls:** captured Graph snapshots, native Web Bookmark/Edit and saved-URL header indicators now retain exact main/popup owners. Current-view commands edit existing file/URL items and review URL removal. Five build/check steps, 5732 default +49 GitHub tests, 90 hidden UI checks, 21 reviewed before/current originals and six actual saved JSON outputs support this bounded delivery; broader parity remains in Beads. [Behavior, captures and validation](../Engineering/CONTEXT-MENU-INVENTORY.md#graph-and-web-bookmark-controls-2026-12-28).
+
+**2026-12-28 — Web history pane menus:** the shared header and captured Clear history action now use the existing all-history confirmation and real Undo/Redo. Native main/popup Cancel/Escape, pin-retired confirmation and exact persistence preserve independent drafts and history. Five build/check steps, 5719 default +49 GitHub tests, 199 UI checks and 22 reviewed before/current images support this bounded delivery. Broader upstream/private/platform work stays in Beads. [Behavior, captures and validation](../Engineering/CONTEXT-MENU-INVENTORY.md#web-history-pane-menus-2026-12-28).
+
+**2026-12-28 — Web viewer pane menus:** the visible header/ellipsis and six captured page actions now work in main and popup, preserving independent drafts and exact source ownership. Native Find/zoom and article review/save/readback pass in hidden/offscreen guests. Shared popup stylesheets stay loaded during inline-style updates. Five build/check steps, 5711 default tests, 49 GitHub tests, 64 native checks and 19 individually reviewed before/current captures support this bounded delivery. Broader native/private/upstream UI work remains in Beads. [Behavior, captures and validation](../Engineering/CONTEXT-MENU-INVENTORY.md#web-viewer-pane-menus-2026-12-28).
+
 [Feature-parity index](../FEATURE-PARITY.md)
 
 **Ownership:** Codex (Web viewer), claimed 2026-10-21; desktop browsing subset

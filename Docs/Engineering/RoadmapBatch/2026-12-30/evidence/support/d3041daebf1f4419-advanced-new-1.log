@@ -1,0 +1,253 @@
+✔ callback query append retains native separators, duplicate keys, fragments and URI encoding (690.3345ms)
+✔ URI callbacks native: disabled is inert; enabled emits exact file fields and the active address (6.778ms)
+✔ URI callbacks browser: disabled is inert; enabled emits exact file fields and the active address (0.7627ms)
+✖ the hook returns a native-shaped NotFound error only while the preference is enabled (1.1462ms)
+✖ an accepted callback refuses a changed disable before reaching the external host (0.2886ms)
+✖ an accepted callback refuses a changed epoch before reaching the external host (0.2451ms)
+✖ an accepted callback refuses a changed root before reaching the external host (0.1387ms)
+✖ an accepted callback refuses a changed file before reaching the external host (0.3175ms)
+✖ an accepted callback refuses a changed workspace before reaching the external host (0.2917ms)
+✖ callback refuses a renderer/local-file destination: file:///C:/Windows/ignored.txt (0.3022ms)
+✖ callback refuses a renderer/local-file destination: javascript:ignored() (0.2574ms)
+✖ callback refuses a renderer/local-file destination: data:text/plain,ignored (0.1346ms)
+✖ callback refuses a renderer/local-file destination: about:blank (0.1068ms)
+✖ callback refuses a renderer/local-file destination: blob:https://example.invalid/fixture (0.1226ms)
+✖ callback refuses a renderer/local-file destination: not an absolute URI (0.0653ms)
+✖ protocol callbacks await the actual external acknowledgement and retained ingress refuses a same-root reset (0.2231ms)
+✖ a failed save prevents cache reads, cache changes and native relaunch (0.1211ms)
+✖ a held pre-rebuild save refuses changed epoch without reading metadata (0.1181ms)
+✖ a held pre-rebuild save refuses changed root without reading metadata (0.0487ms)
+✖ a held pre-rebuild save refuses changed workspace without reading metadata (0.2486ms)
+✖ a held pre-rebuild save refuses changed dirty without reading metadata (0.1007ms)
+✖ a held pre-rebuild save refuses changed owner without reading metadata (0.0585ms)
+✖ cache rebuild reparses unchanged versions, retains old caches until success and preserves live document identity (0.3231ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 3
+ℹ fail 20
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 950.4585
+
+✖ failing tests:
+
+test at tests\files-advanced-preferences.test.mjs:37:1
+✖ the hook returns a native-shaped NotFound error only while the preference is enabled (1.1462ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:38:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:41:66
+✖ an accepted callback refuses a changed disable before reaching the external host (0.2886ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:42:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:41:66
+✖ an accepted callback refuses a changed epoch before reaching the external host (0.2451ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:42:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:41:66
+✖ an accepted callback refuses a changed root before reaching the external host (0.1387ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:42:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:41:66
+✖ an accepted callback refuses a changed file before reaching the external host (0.3175ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:42:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:41:66
+✖ an accepted callback refuses a changed workspace before reaching the external host (0.2917ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:42:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:46:176
+✖ callback refuses a renderer/local-file destination: file:///C:/Windows/ignored.txt (0.3022ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:47:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:46:176
+✖ callback refuses a renderer/local-file destination: javascript:ignored() (0.2574ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:47:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:46:176
+✖ callback refuses a renderer/local-file destination: data:text/plain,ignored (0.1346ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:47:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:46:176
+✖ callback refuses a renderer/local-file destination: about:blank (0.1068ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:47:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:46:176
+✖ callback refuses a renderer/local-file destination: blob:https://example.invalid/fixture (0.1226ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:47:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:46:176
+✖ callback refuses a renderer/local-file destination: not an absolute URI (0.0653ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:47:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:49:1
+✖ protocol callbacks await the actual external acknowledgement and retained ingress refuses a same-root reset (0.2231ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:50:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:55:1
+✖ a failed save prevents cache reads, cache changes and native relaunch (0.1211ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:56:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:58:65
+✖ a held pre-rebuild save refuses changed epoch without reading metadata (0.1181ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:59:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:58:65
+✖ a held pre-rebuild save refuses changed root without reading metadata (0.0487ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:59:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:58:65
+✖ a held pre-rebuild save refuses changed workspace without reading metadata (0.2486ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:59:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:58:65
+✖ a held pre-rebuild save refuses changed dirty without reading metadata (0.1007ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:59:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:58:65
+✖ a held pre-rebuild save refuses changed owner without reading metadata (0.0585ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:59:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\files-advanced-preferences.test.mjs:64:1
+✖ cache rebuild reparses unchanged versions, retains old caches until success and preserves live document identity (0.3231ms)
+  Error: The browser vault host is already configured.
+      at Module.configureBrowserHost (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/files-advanced-tests-U4zHW8/feature.mjs:24:11)
+      at fixture (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:17:7)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:65:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

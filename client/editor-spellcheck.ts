@@ -8,6 +8,7 @@ import { SettingTab, type SettingDefinitionItem } from "./settings";
 import type { MarkdownView } from "./workspace";
 import { editorPreference, isEditorPreference, validateEditorPreference } from "./editor-preferences";
 import { editorDefaultPreference, isEditorDefaultPreference, validateEditorDefaultPreference } from "./editor-defaults";
+import { editorOption, isEditorOption, validateEditorOption, type EditorOptions } from "./editor-options";
 import { SpellcheckManagementModal } from "./spellcheck-settings";
 import { reportError } from "./dom";
 
@@ -179,6 +180,7 @@ export class EditorSpellcheckSettings extends SettingTab {
   private writes: Promise<void> = Promise.resolve();
   private saving = 0;
   private unwatch: (() => void) | null = null;
+  private unwatchCore: (() => void) | null = null;
   private generation = 0;
   private nativeDialog: SpellcheckManagementModal | null = null;
   private closingPage: Promise<void> = Promise.resolve();
@@ -200,6 +202,12 @@ export class EditorSpellcheckSettings extends SettingTab {
         || accepted.root !== this.app.vault.rootPath || accepted.root !== this.document?.root) { return; }
       this.document = accepted; this.update();
     }, error => console.error(error));
+    const core = this.app.core, reference = core.on("changed", () => {
+      if (generation !== this.generation || !this.unwatch || !this.containerEl.isConnected || this.app.core !== core) { return; }
+      if (!this.saving && !core.busy && !this.containerEl.contains(this.containerEl.ownerDocument.activeElement)) { this.update(); }
+      else { this.refreshDomState(); }
+    });
+    this.unwatchCore = () => core.offref(reference);
     await this.showSettings();
   }
   override async closeSettings(): Promise<void> {
@@ -209,6 +217,7 @@ export class EditorSpellcheckSettings extends SettingTab {
   private closeOwnedPage(): Promise<void> {
     const dialog = this.nativeDialog, writes = this.writes; this.nativeDialog = null; dialog?.close();
     this.unwatch?.(); this.unwatch = null;
+    this.unwatchCore?.(); this.unwatchCore = null;
     this.document = null;
     const operation = (this.closingPage ?? Promise.resolve()).then(async () => {
       await dialog?.whenIdle(); await Promise.allSettled([writes]); await super.closeSettings();
@@ -229,26 +238,36 @@ export class EditorSpellcheckSettings extends SettingTab {
     this.nativeDialog = dialog; dialog.open();
   }
   override getControlValue(key: string): unknown {
+    if (key === "editor-status") { return this.app.core.isEnabled(key); }
     if (key === "spellcheck") { return spellcheckPreference(this.document?.data.spellcheck).enabled; }
+    if (isEditorOption(key)) { return editorOption(key, this.document?.data[key]).value; }
     if (isEditorDefaultPreference(key)) { return editorDefaultPreference(key, this.document?.data[key]).value; }
     if (!isEditorPreference(key)) { throw new Error("This editor preference is not supported."); }
     return editorPreference(key, this.document?.data[key]).value;
   }
   override async setControlValue(key: string, value: unknown): Promise<void> {
-    if (key === "spellcheck") {
-      if (typeof value !== "boolean") { throw new Error("Spellcheck must be Boolean."); }
-    } else if (isEditorDefaultPreference(key)) { validateEditorDefaultPreference(key, value); }
+    if (key === "spellcheck" || key === "editor-status") {
+      if (typeof value !== "boolean") { throw new Error((key === "editor-status" ? "Editor status" : "Spellcheck") + " must be Boolean."); }
+    } else if (isEditorOption(key)) { validateEditorOption(key, value); }
+    else if (isEditorDefaultPreference(key)) { validateEditorDefaultPreference(key, value); }
     else { validateEditorPreference(key, value); }
     const root = this.app.vault.rootPath, generation = this.generation;
+    const core = this.app.core, vault = this.app.vault, configuration = this.app.configuration, realm = this.containerEl.ownerDocument;
+    const source = key === "editor-status" ? { node: vault.getRoot(), adapter: vault.adapter, adapterOwner: vault.getAdapterOwner(), configDir: vault.configDir, owner: configuration.getOwner() } : null;
+    const current = (): boolean => generation === this.generation && Boolean(this.unwatch && this.document && this.containerEl.isConnected
+      && this.containerEl.ownerDocument === realm && root === this.document.root && root === this.app.vault.rootPath && !this.app.changingVault
+      && (!source || this.app.core === core && this.app.vault === vault && vault.getRoot() === source.node && vault.adapter === source.adapter
+        && vault.getAdapterOwner() === source.adapterOwner && vault.configDir === source.configDir && this.app.configuration === configuration && configuration.getOwner() === source.owner));
     const save = async (): Promise<void> => {
       const previous = this.document;
-      if (!previous || !this.unwatch || generation !== this.generation || previous.root !== root || root !== this.app.vault.rootPath || this.app.changingVault || !this.containerEl.isConnected) {
+      if (!previous || !current()) {
         throw new Error("These Editor settings belong to an inactive vault or page.");
       }
       this.saving++;
       try {
+        if (key === "editor-status") { await core.setEnabled(key, value as boolean); return; }
         const accepted = await this.app.configuration.write(previous, { ...previous.data, [key]: value });
-        if (generation === this.generation && this.unwatch !== null && root === this.app.vault.rootPath && !this.app.changingVault && this.containerEl.isConnected) {
+        if (current()) {
           this.document = accepted;
           if (key === "livePreview" && this.app.vault.getConfig(key) === value) { this.app.workspace.applyDefaultEditingMode(value as boolean); }
         }
@@ -263,7 +282,10 @@ export class EditorSpellcheckSettings extends SettingTab {
       (editorPreference(key, this.document?.data[key]).valid ? "" : "The saved value is invalid; the default is used until you choose a valid value. ") + text;
     const defaultDesc = (key: "defaultViewMode" | "livePreview" | "autoConvertHtml", text: string): string =>
       (editorDefaultPreference(key, this.document?.data[key]).valid ? "" : "The saved value is invalid; the default is used until you choose a valid value. ") + text;
-    return [
+    const optionDesc = (key: keyof EditorOptions, text: string): string =>
+      (editorOption(key, this.document?.data[key]).valid ? "" : "The saved value is unsupported; the default is used until you choose a valid value. ") + text;
+    const rows: SettingDefinitionItem[] = [
+      { name: "Always focus new tabs", desc: optionDesc("focusNewTab", "When you open a link in a new tab, switch to it immediately."), control: { type: "toggle", key: "focusNewTab", defaultValue: true } },
       { name: "Default view for new tabs", desc: defaultDesc("defaultViewMode", "The default view that a new Markdown tab gets opened in."),
         control: { type: "dropdown", key: "defaultViewMode", options: { source: "Editing view", preview: "Reading view" } } },
       { name: "Default editing mode", desc: defaultDesc("livePreview", "The default editing mode a new tab will start with."), aliases: ["live-preview", "source"], render: setting => {
@@ -286,10 +308,13 @@ export class EditorSpellcheckSettings extends SettingTab {
           }));
         return () => { retired = true; };
       } },
+      { name: "Show editing mode in status bar", desc: "Show the editing mode toggle in the status bar.",
+        disabled: () => this.app.core.busy || !this.app.core.state("editor-status").implemented,
+        control: { type: "toggle", key: "editor-status" } },
       { name: "Spellcheck", desc: (valid ? "" : "The saved value is invalid; spellcheck is disabled until you choose a Boolean value. ")
-        + "Check spelling in Source and Live Preview using the host's available dictionaries. On desktop, right-click a marked word and open Spelling. In a browser, Alt+right-click opens its spelling menu. Dictionary availability and languages are controlled by your host.", control: { type: "toggle", key: "spellcheck", defaultValue: true } },
-      { name: "Spellcheck languages and dictionary", disabled: !nativeSpellingInDocument(this.containerEl.ownerDocument), desc: nativeSpellingInDocument(this.containerEl.ownerDocument)
-        ? "Manage spelling languages for this app profile and review custom words. On Windows, adding or removing words also changes the operating system dictionary."
+        + "Turn on the spellchecker.", control: { type: "toggle", key: "spellcheck", defaultValue: true } },
+      { name: "Spellcheck languages", aliases: ["Spellcheck languages and dictionary"], disabled: !nativeSpellingInDocument(this.containerEl.ownerDocument), desc: nativeSpellingInDocument(this.containerEl.ownerDocument)
+        ? "Choose the languages for the spellchecker to use. Manage spelling languages for this app profile and review custom words. On Windows, adding or removing words also changes the operating system dictionary."
         : "Spelling languages and custom words are managed by your browser. Use its spelling settings and menu.",
         render: setting => {
           setting.settingEl.dataset.spellingManagementEntry = "true";
@@ -298,16 +323,20 @@ export class EditorSpellcheckSettings extends SettingTab {
             button.buttonEl.dataset.spellingManagementOpen = "true";
           });
         } },
-      { name: "Show line numbers", desc: desc("showLineNumber", "Display source line numbers in Source and Live Preview."), control: { type: "toggle", key: "showLineNumber", defaultValue: false } },
+      { name: "Line numbers", aliases: ["Show line numbers"], desc: desc("showLineNumber", "Show line numbers in the gutter."), control: { type: "toggle", key: "showLineNumber", defaultValue: false } },
       { name: "Wrap long lines", desc: desc("lineWrap", "Wrap long source lines to fit the editor width. Turning this off allows horizontal scrolling."), control: { type: "toggle", key: "lineWrap", defaultValue: true } },
-      { name: "Readable line length", desc: desc("readableLineLength", "Limit the source editor's text width using the theme's file line width. Applies to Source and Live Preview."), control: { type: "toggle", key: "readableLineLength", defaultValue: true } },
-      { name: "Automatic bracket pairs", desc: desc("autoPairBrackets", "Insert matching brackets and quotes as you type in Source and Live Preview. Backspace can remove an empty pair, and typing its generated closing character moves past it. Turning this off retains existing note text."), control: { type: "toggle", key: "autoPairBrackets", defaultValue: true } },
-      { name: "Automatic Markdown pairs", desc: desc("autoPairMarkdown", "Pair asterisks and underscores for emphasis. In inline prose, type two tildes or equals signs for strikethrough or highlight pairs. Wrap a supported single-line selection one marker at a time, or skip generated closing markers. Brackets and quotes follow Automatic bracket pairs."), control: { type: "toggle", key: "autoPairMarkdown", defaultValue: true } },
-      { name: "Continue lists and quotes", desc: desc("smartIndentList", "Continue supported Markdown list and quote markers on Enter in Source and Live Preview. Turning this off uses an ordinary newline with indentation; manual indentation keeps its existing behavior."), control: { type: "toggle", key: "smartIndentList", defaultValue: true } },
-      { name: "Fold headings", desc: desc("foldHeading", "Allow heading sections to collapse in Source, Live Preview and Reading. Turning this off expands heading folds immediately; other folds and note text are retained."), control: { type: "toggle", key: "foldHeading", defaultValue: true } },
-      { name: "Fold lists", desc: desc("foldIndent", "Allow Markdown list items to collapse in Source, Live Preview and Reading. Reading folds hide nested child lists. Turning this off expands list folds immediately; code and other section folds are retained."), control: { type: "toggle", key: "foldIndent", defaultValue: true } },
-      { name: "Indent using tabs", desc: desc("useTab", "Indent commands and automatic indentation use a tab character when enabled, or spaces matching Tab size when disabled. Existing indentation is retained."), control: { type: "toggle", key: "useTab", defaultValue: false } },
-      { name: "Tab size", desc: desc("tabSize", "Display tabs at this width and use this many spaces for new indentation when tabs are disabled. Choose an integer from 2 to 8."), control: { type: "number", key: "tabSize", min: 2, max: 8, step: 1, defaultValue: 4,
+      { name: "Readable line length", desc: desc("readableLineLength", "Limit maximum line length. Less content fits onscreen, but long blocks of text are more readable."), control: { type: "toggle", key: "readableLineLength", defaultValue: true } },
+      { name: "Strict line breaks", desc: optionDesc("strictLineBreaks", "Markdown specs ignore single line breaks in reading view. Turn this off to make single line breaks visible."), control: { type: "toggle", key: "strictLineBreaks", defaultValue: false } },
+      { name: "Properties in document", desc: optionDesc("propertiesInDocument", "Choose how properties are displayed at the top of notes. Select “source” to show properties as raw YAML."), control: { type: "dropdown", key: "propertiesInDocument", options: { visible: "Visible", hidden: "Hidden", source: "Source" } } },
+      { name: "Indentation guides", desc: optionDesc("showIndentGuide", "Show vertical relationship lines between list items."), control: { type: "toggle", key: "showIndentGuide", defaultValue: true } },
+      { name: "Right-to-left (RTL)", desc: optionDesc("rightToLeft", "Sets the default text direction of notes to right-to-left."), control: { type: "toggle", key: "rightToLeft", defaultValue: false } },
+      { name: "Auto-pair brackets", aliases: ["Automatic bracket pairs"], desc: desc("autoPairBrackets", "Pair brackets and quotes automatically."), control: { type: "toggle", key: "autoPairBrackets", defaultValue: true } },
+      { name: "Auto-pair Markdown syntax", aliases: ["Automatic Markdown pairs"], desc: desc("autoPairMarkdown", "Pair symbols automatically for bold, italic, code, and more."), control: { type: "toggle", key: "autoPairMarkdown", defaultValue: true } },
+      { name: "Smart lists", aliases: ["Continue lists and quotes"], desc: desc("smartIndentList", "Automatically set indentation and place list items correctly."), control: { type: "toggle", key: "smartIndentList", defaultValue: true } },
+      { name: "Fold heading", aliases: ["Fold headings"], desc: desc("foldHeading", "Lets you fold all content under a heading."), control: { type: "toggle", key: "foldHeading", defaultValue: true } },
+      { name: "Fold indent", aliases: ["Fold lists"], desc: desc("foldIndent", "Lets you fold part of an indentation, such as lists."), control: { type: "toggle", key: "foldIndent", defaultValue: true } },
+      { name: "Indent using tabs", desc: desc("useTab", "Use tabs to indent by pressing the “Tab” key. Turn this off to indent using 4 spaces."), control: { type: "toggle", key: "useTab", defaultValue: true } },
+      { name: "Indent visual width", aliases: ["Tab size"], desc: desc("tabSize", "Number of spaces a tab character will render as."), control: { type: "slider", key: "tabSize", min: 2, max: 8, step: 1, defaultValue: 4, resetValue: 4,
         validate: value => Number.isInteger(value) ? undefined : "Tab size must be an integer from 2 to 8." } },
       { name: "Convert pasted HTML to Markdown", desc: defaultDesc("autoConvertHtml", "Automatically convert HTML to Markdown when pasting and drag-and-drop from web pages. Use Ctrl/Cmd+Shift+V to paste HTML without converting."),
         control: { type: "toggle", key: "autoConvertHtml", defaultValue: true } },
@@ -318,6 +347,17 @@ export class EditorSpellcheckSettings extends SettingTab {
         if (generation !== this.generation || !this.unwatch || !this.containerEl.isConnected || root !== this.app.vault.rootPath || accepted.root !== root) { return; }
         this.document = accepted; this.update();
       } },
+    ];
+    const take = (...keys: string[]): SettingDefinitionItem[] => keys.map(key => {
+      const row = rows.find(row => "control" in row && row.control?.key === key || "name" in row && row.name === key);
+      if (!row) { throw new Error("Missing Editor setting: " + key); } return row;
+    });
+    return [
+      ...take("focusNewTab", "defaultViewMode", "Default editing mode", "editor-status"),
+      { type: "group", heading: "Display", items: take("readableLineLength", "strictLineBreaks", "propertiesInDocument", "foldHeading", "foldIndent", "showLineNumber", "showIndentGuide", "rightToLeft") },
+      { type: "group", heading: "Behavior", items: take("spellcheck", "Spellcheck languages", "autoPairBrackets", "autoPairMarkdown", "smartIndentList", "useTab", "tabSize") },
+      { type: "group", heading: "Advanced", items: take("autoConvertHtml") },
+      { type: "group", heading: "Additional editor options", items: take("lineWrap", "Reload Editor settings") },
     ];
   }
 }

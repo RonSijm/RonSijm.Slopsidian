@@ -14,7 +14,7 @@ const stubs = {name: 'graph-export-boundaries', setup(builder) {
     './vault': 'export class TFile{};',
     './dom': 'export function element(){throw Error("Unexpected host DOM lookup")} export function reportError(error){throw error}',
     './icons': 'export function iconButton(_icon,title,action){const node=document.createElement("button");node.textContent=title;node.addEventListener("click",action);return node}',
-    './ui': 'export class Modal{constructor(app){this.app=app;this.containerEl=document.createElement("div");this.modalEl=document.createElement("div");this.contentEl=document.createElement("div");this.modalEl.append(this.contentEl);this.containerEl.append(this.modalEl);this.isOpen=false}setTitle(title){this.title=title;return this}open(){this.isOpen=true;this.containerEl.root=true;this.onOpen?.()}close(){if(!this.isOpen)return;this.isOpen=false;this.onClose?.();this.containerEl.root=false}}',
+    './ui': 'export class Notice{} export class Modal{constructor(app){this.app=app;this.containerEl=document.createElement("div");this.modalEl=document.createElement("div");this.contentEl=document.createElement("div");this.modalEl.append(this.contentEl);this.containerEl.append(this.modalEl);this.isOpen=false}setTitle(title){this.title=title;return this}open(){this.isOpen=true;this.containerEl.root=true;this.onOpen?.()}close(){if(!this.isOpen)return;this.isOpen=false;this.onClose?.();this.containerEl.root=false}}',
   };
   builder.onResolve({filter: /^\.\/(?:views|vault|dom|icons|ui)$/}, args => {
     if (/(?:graph|graph-export-modal)\.ts$/.test(args.importer)) return {path: args.path, namespace: 'graph-test'};
@@ -138,20 +138,56 @@ class Element {
 }
 function dom(t) {
   const original = {document: globalThis.document, ResizeObserver: globalThis.ResizeObserver, Worker: globalThis.Worker, setTimeout: globalThis.setTimeout, clearTimeout: globalThis.clearTimeout};
-  const document = {baseURI: 'https://graph-fixture.invalid/', createElement: tag => new Element(tag, document), createElementNS: (_ns, tag) => new Element(tag, document)};
+  const document = {baseURI: 'https://graph-fixture.invalid/', defaultView: resizeRealm(), createElement: tag => new Element(tag, document), createElementNS: (_ns, tag) => new Element(tag, document)};
   const callbacks = [], workers = [];
   globalThis.document = document; globalThis.ResizeObserver = class {observe() {} disconnect() {}};
   globalThis.setTimeout = (callback, delay) => {const item = {callback, delay, cancelled: false}; callbacks.push(item); return item;}; globalThis.clearTimeout = handle => {handle.cancelled = true;};
   globalThis.Worker = class {constructor() {workers.push(this);} postMessage(request) {this.request = request;} terminate() {this.terminated = true;}};
   t.after(() => Object.assign(globalThis, original)); return {document, callbacks, workers};
 }
+function resizeRealm() {
+  const observers = [], frames = new Map(), cancelled = [], win = {closed: false, observers, frames, cancelled}; let next = 0;
+  win.ResizeObserver = class {constructor(callback) {this.callback = callback; observers.push(this);} observe(node) {this.node = node;} disconnect() {this.disconnected = true;} deliver() {this.callback([{target: this.node}], this);}};
+  win.requestAnimationFrame = callback => {const id = ++next; frames.set(id, callback); return id;};
+  win.cancelAnimationFrame = id => {cancelled.push(id); frames.delete(id);};
+  win.flush = () => {const work = [...frames.values()]; frames.clear(); for (const callback of work) callback();}; return win;
+}
 function pane(t, extra = {}) {
   const d = dom(t), file = {path: 'A.md', extension: 'md', stat: {size: 1, mtime: 1}}, indexed = {document: {file, version: 'one'}, text: 'A', dirty: false, cache: {}}, cleanups = [], events = new Map();
   const app = {vault: {rootPath: '/graph-fixture', readOnly: false, getFiles: () => [file], getFileByPath: path => path === file.path ? file : null, on: (name, handler) => {events.set('vault:' + name, handler); return {}; }}, metadataCache: {getDocuments: () => [indexed], getDocument: path => path === file.path ? indexed : null, getIssues: () => [], on: (name, handler) => {events.set('cache:' + name, handler); return {}; }}, core: {busy: false, isEnabled: () => true, on: (name, handler) => {events.set('core:' + name, handler); return {}; }}, workspace: {sessions: new Map(), isChangingFiles: false, isChangingLayout: false, requestSaveLayout: () => Promise.resolve()}, changingVault: false};
+  app.metadataCache.getUserIgnoreKey = () => 'null'; app.metadataCache.isUserIgnored = () => false;
   const view = {app, contentEl: d.document.createElement('div'), leaf: {id: 'graph-test'}, register: cleanup => cleanups.push(cleanup), registerEvent() {}, registerDomEvent: (element, type, listener) => element.addEventListener(type, listener)}; view.leaf.view = view; view.contentEl.root = true;
   const graphs = {app, id: 'graph', generation: 1, options: {}, saveOptions: async () => {throw Error('No graph preference writes were authorized in this fixture');}, ...extra};
   const current = new GraphPane(view, graphs); return {...d, current, view, app, graphs, indexed, file, events, cleanups, start() {d.callbacks.find(call => call.delay === 25 && !call.cancelled).callback(); return d.workers.at(-1);}};
 }
+
+test('real GraphPane coalesces observer deliveries into its own frame without changing layout during delivery', t => {
+  const f = pane(t), win = f.document.defaultView, observer = win.observers[0]; let layouts = 0;
+  const resize = f.current.panel.resize.bind(f.current.panel); f.current.panel.resize = () => {layouts++; resize();};
+  assert.equal(observer.node, f.view.contentEl); observer.deliver(); observer.deliver();
+  assert.equal(layouts, 0); assert.equal(win.frames.size, 1); win.flush(); assert.equal(layouts, 1); assert.equal(win.frames.size, 0);
+});
+
+test('moving an actual GraphPane rebinds its observer and retires queued work from the previous document', t => {
+  const f = pane(t), old = f.document.defaultView, observer = old.observers[0], popup = resizeRealm(); let layouts = 0;
+  f.current.panel.resize = () => {layouts++;}; observer.deliver(); const retired = [...old.frames.values()][0];
+  f.view.contentEl.ownerDocument = {defaultView: popup}; f.current.resize(); assert.equal(layouts, 1);
+  assert.equal(observer.disconnected, true); assert.equal(old.frames.size, 0); assert.equal(old.cancelled.length, 1); assert.equal(popup.observers.length, 1);
+  popup.observers[0].deliver(); observer.deliver(); retired(); assert.equal(layouts, 1); assert.equal(popup.frames.size, 1);
+  popup.flush(); assert.equal(layouts, 2);
+  f.view.contentEl.ownerDocument = f.document; f.current.resize(); assert.equal(popup.observers[0].disconnected, true); assert.equal(old.observers.length, 2);
+});
+
+for (const condition of ['disposed', 'detached', 'closed', 'discarded', 'adopted']) test('Graph resize frames refuse a ' + condition + ' owner and cannot mutate a replacement', t => {
+  const f = pane(t), win = f.document.defaultView, observer = win.observers[0]; let layouts = 0;
+  f.current.panel.resize = () => {layouts++;}; observer.deliver(); const frame = [...win.frames.values()][0];
+  if (condition === 'disposed') {for (const cleanup of [...f.cleanups].reverse()) cleanup(); assert.equal(observer.disconnected, true); assert.equal(win.frames.size, 0);}
+  if (condition === 'detached') f.view.contentEl.root = false;
+  if (condition === 'closed') win.closed = true;
+  if (condition === 'discarded') f.document.defaultView = null;
+  if (condition === 'adopted') f.view.contentEl.ownerDocument = {defaultView: resizeRealm()};
+  frame(); observer.deliver(); assert.equal(layouts, 0);
+});
 test('real GraphPane ignores both error and deadline callbacks from retired workers while a new scene owns the pane', t => {
   const f = pane(t), old = f.start(), oldDeadline = f.callbacks.find(call => call.delay === 3000); f.current.refresh();
   const newest = f.start(); const before = f.current.status.textContent; let prevented = false;

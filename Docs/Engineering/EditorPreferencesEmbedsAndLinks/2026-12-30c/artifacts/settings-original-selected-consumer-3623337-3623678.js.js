@@ -1,0 +1,1 @@
+function(t){return t.addOption("visible",gm.setting.editor.optionPropertiesVisible()).addOption("hidden",gm.setting.editor.optionPropertiesHidden()).addOption("source",gm.setting.editor.optionPropertiesSource()).setValue(e.app.vault.getConfig("propertiesInDocument")).onChange((function(t){e.app.vault.setConfig("propertiesInDocument",t)}))}

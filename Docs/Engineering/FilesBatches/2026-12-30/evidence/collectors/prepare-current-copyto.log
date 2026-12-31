@@ -1,0 +1,51 @@
+{
+  "scope": "Current C2 mixed-copyto compatibility workflow. No production/source edits. Original strict assertions and complete host/error teardown remain. Observer changes address the proved sidebar capture-phase propagation boundary.",
+  "files": [
+    {
+      "path": "mixed-copyto-scenarios-c2.mjs",
+      "originalSha256": "34a394f9fa18f361b909d4a4d497798b79491310c2bba3eb60814b38d7a02022",
+      "sha256": "18f61ef90315abeda37973c503041a1f87a3b4b7a081e7b5a5d59c77e5746fc2",
+      "changes": [
+        "Retain existing complete compatibility workflow and all assertions.",
+        "Observe real dragstart in document capture before the sidebar intentionally stops propagation.",
+        "Attach exact owned CDP source for native Input.dragIntercepted payloads; close only the added inspector sessions."
+      ]
+    },
+    {
+      "path": "mixed-copyto-product-c2.mjs",
+      "originalSha256": "34cbac58ffffa66d8367244e534c32f3e054560b2bebf5e2eb35a4047b7e944e",
+      "sha256": "74e366015c2416a6fefa31f54957c0fd4d59f55e04a5d6535de6b23541bf03ce",
+      "changes": [
+        "All product interactions/assertions/fault boundaries unchanged.",
+        "Read payload from the real owned CDP drag interception after source handlers populate DataTransfer, rather than from an earlier capture listener."
+      ]
+    },
+    {
+      "path": "copyto-native-c2-current.mjs",
+      "originalSha256": "a55b32edbb0f4e5dc9dc0e90f3f5d7033d1f3271afafd52bf189c42312b8845a",
+      "sha256": "9d03e8ff1b36bb6d76a13c1e0993a6171e2313943b9f052e6d25c661f3f6b782",
+      "changes": [
+        "Use frozen C2 published/package assets and the declared current compatibility observer.",
+        "Use a fresh unique output for native; browser output comes from explicit CLI argument."
+      ]
+    },
+    {
+      "path": "copyto-opfs-c2-current.mjs",
+      "originalSha256": "814b870df2659d4fc3d3ca67fce0479af3c2dac8494d39415d5b34ca19197873",
+      "sha256": "b2ea4e230dfaf47a273e3aa586fc7f8a1be4c6a5bbb603440cc59242f2e6f68a",
+      "changes": [
+        "Use frozen C2 published/package assets and the declared current compatibility observer.",
+        "Use a fresh unique output for native; browser output comes from explicit CLI argument."
+      ]
+    },
+    {
+      "path": "copyto-readonly-c2-current.mjs",
+      "originalSha256": "9414e60231a9ff5c2ab987a099f3153090c58be118098cbc4ede6f346555fa96",
+      "sha256": "7871a4d75e526304c97e3b25d1964b437474e8317ce543eedcf51543bf85f5c2",
+      "changes": [
+        "Use frozen C2 published/package assets and the declared current compatibility observer.",
+        "Use a fresh unique output for native; browser output comes from explicit CLI argument."
+      ]
+    }
+  ]
+}

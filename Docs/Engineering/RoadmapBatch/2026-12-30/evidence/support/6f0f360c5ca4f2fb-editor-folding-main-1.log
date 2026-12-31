@@ -1,0 +1,22 @@
+✔ Markdown classification separates ATX/setext headings, nested list items, code text and opaque frontmatter (241.1778ms)
+✔ default heading/list/code ranges remain available and independent (1.8581ms)
+✔ embedded Markdown folds remain code folds when note heading and list folding are disabled (2.806ms)
+✔ disabling headings expands only heading folds and hides their available ranges (4.661ms)
+✔ disabling lists retains heading and code folds; restoring the setting does not silently recollapse (2.2722ms)
+✔ foldAll and direct fold effects refuse disabled kinds while code folding still works (3.5292ms)
+✔ filtered fold effects retain arbitrary plugin annotations, selection and document changes (3.3783ms)
+✔ actual Editor snapshot restore obeys current settings without source or history changes (2.0698ms)
+✔ a stream-language plugin retains Markdown fold classification and preference guards (1.5191ms)
+✔ oversized Markdown declines classification with disabled preferences instead of misclassifying partial syntax (380.1703ms)
+✔ changing fold settings preserves prior dirty CRLF Undo/Redo and retained plugin state (4.3263ms)
+✔ a plugin's ordinary prose fold remains available when heading/list controls are disabled (2.4973ms)
+✔ the filtered fold-code command preserves CodeMirror's localized public announcement effect (1.2128ms)
+✔ restored secondary selections reveal their folds while preserving independent code, source and Undo (1.856ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 815.654

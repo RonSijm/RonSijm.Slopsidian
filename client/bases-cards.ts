@@ -1,4 +1,4 @@
-import { isBaseLink } from "./bases-expression";
+import { baseStringData, isBaseLink, isBaseUrl, isBaseTag, isBaseRichValue } from "./bases-expression";
 import { sniffMime } from "./media-policy";
 import { decodeBinary } from "./binary";
 
@@ -14,7 +14,7 @@ export function baseCardCover(value: unknown): BaseCardCover | null {
     value = value[0];
   }
   if (value == null || value === "") { return null; }
-  if (isBaseLink(value)) { value = value.path; }
+  if (isBaseLink(value) || isBaseUrl(value) || isBaseTag(value) || isBaseRichValue(value)) { value = baseStringData(value); }
   else if (typeof value === "object" && Object.hasOwn(value, "kind") && Reflect.get(value, "kind") === "base-file") {
     const file = Reflect.get(value, "file"); value = file && typeof file === "object" ? Reflect.get(file, "path") : null;
   }

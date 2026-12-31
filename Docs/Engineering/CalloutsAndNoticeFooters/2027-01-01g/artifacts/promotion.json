@@ -1,0 +1,39 @@
+{
+  "status": "integrated-awaiting-final-batch-validation",
+  "beforeFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9",
+  "sourceFingerprint": "0d81441fb8bedc12765dd9834f0c6a73e8f3bbd3efcc0b140d339b3025746a5c",
+  "sourceInputs": 1423,
+  "paths": [
+    "client/callout-source.ts",
+    "client/fold-state-storage.ts",
+    "client/live-callout-fold-state.ts",
+    "client/live-preview.ts",
+    "client/markdown.ts",
+    "client/notice-layout.ts",
+    "client/reading-callout-folding.ts",
+    "client/reading.ts",
+    "src/RonSijm.Slopsidian/wwwroot/app.css",
+    "tests/callout-source.test.mjs",
+    "tests/live-callout-fold-state.test.mjs",
+    "tests/live-preview-search.test.mjs",
+    "tests/markdown.test.mjs",
+    "tests/notice-layout.test.mjs",
+    "tests/reading-callout-folding.test.mjs",
+    "tools/default-test-files.mjs"
+  ],
+  "components": {
+    "notice": "notice-promotion.json",
+    "intent": "intent-promotion.json",
+    "presentation": "presentation-promotion.json",
+    "defaultTests": "default-test-registration.json"
+  },
+  "preserved": {
+    "priorReceipts": 35,
+    "compilerInputs": 5,
+    "unchangedHead": true,
+    "emptyIndex": true,
+    "allUndeclaredCoreInputsRawUnchanged": true
+  },
+  "scope": "Notice footer, list-contained callout rendering/source selection and persistent LP intent. Full suite/builds and actual combined native/OPFS UI remain required. Broader parent and old shutdown causes remain open.",
+  "collectorCorrection": "First promotion completed exactly nine payload writes; its metadata finalizer used receipts instead of preservedReceipts and stopped. This metadata-only finalizer rehashes all actual output/preexisting raw inputs without repeating edits."
+}

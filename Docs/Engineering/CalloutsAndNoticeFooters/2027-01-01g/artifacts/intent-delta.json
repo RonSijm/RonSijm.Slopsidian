@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "kind": "compact-callout-intent-delta",
+  "createdAt": "2027-01-01T12:48:50.267Z",
+  "componentBaseline": {
+    "root": "D:/Source/RonSijm/RonSijm.Slopsidian/Code",
+    "scope": "Exact component preimages only. Root changed Notice and default test registrations while this private work proceeded; no claim that the private tree represents the current whole Main fingerprint.",
+    "existingStorage": {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/preimages/fold-state-storage.ts",
+      "bytes": 7718,
+      "sha256": "79d4ac57702b70c3699e481d79bf0f01c4b9f5fe93e9bac9a129ef6f4bb7755b",
+      "normalizedSha256": "79d4ac57702b70c3699e481d79bf0f01c4b9f5fe93e9bac9a129ef6f4bb7755b"
+    },
+    "newPathsVerifiedAbsent": [
+      "client/live-callout-fold-state.ts",
+      "tests/live-callout-fold-state.test.mjs"
+    ]
+  },
+  "entries": [
+    {
+      "path": "client/live-callout-fold-state.ts",
+      "before": {
+        "exists": false
+      },
+      "after": {
+        "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/frozen-delta-1/payload/client/live-callout-fold-state.ts",
+        "bytes": 10920,
+        "sha256": "1c5b2388b931dc3522fe4f10503acad8d064d0f0a93c73e8707e2f75301195f8",
+        "normalizedSha256": "1c5b2388b931dc3522fe4f10503acad8d064d0f0a93c73e8707e2f75301195f8"
+      }
+    },
+    {
+      "path": "client/fold-state-storage.ts",
+      "before": {
+        "exists": true,
+        "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/preimages/fold-state-storage.ts",
+        "bytes": 7718,
+        "sha256": "79d4ac57702b70c3699e481d79bf0f01c4b9f5fe93e9bac9a129ef6f4bb7755b",
+        "normalizedSha256": "79d4ac57702b70c3699e481d79bf0f01c4b9f5fe93e9bac9a129ef6f4bb7755b"
+      },
+      "after": {
+        "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/frozen-delta-1/payload/client/fold-state-storage.ts",
+        "bytes": 7757,
+        "sha256": "f7aa12b8e69520714fa5b8afe78aada0a8b1e1bd9adc9d05e801857d5c328d10",
+        "normalizedSha256": "f7aa12b8e69520714fa5b8afe78aada0a8b1e1bd9adc9d05e801857d5c328d10"
+      }
+    },
+    {
+      "path": "tests/live-callout-fold-state.test.mjs",
+      "before": {
+        "exists": false
+      },
+      "after": {
+        "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/frozen-delta-1/payload/tests/live-callout-fold-state.test.mjs",
+        "bytes": 18158,
+        "sha256": "c246a625c7c37dfc3f9e3b1cfe28e09d1203fe3ae4e057d9527c4e527ae17fca",
+        "normalizedSha256": "c246a625c7c37dfc3f9e3b1cfe28e09d1203fe3ae4e057d9527c4e527ae17fca"
+      }
+    }
+  ],
+  "implementation": {
+    "newChannel": "editor-callouts",
+    "storageChange": "Only the channel union and known-channel set gain editor-callouts; prior generic and Reading channels remain unchanged.",
+    "api": [
+      "new LiveCalloutFoldState(port|null, currentOwner, persistenceCurrent?)",
+      "bind(path, coordinateSource, entries, restore=true, persistentSource=coordinateSource)",
+      "update(beforeCoordinateSource, afterCoordinateSource, changes, entries, persistentSource=afterCoordinateSource)",
+      "offer(entry)",
+      "flush(path, persistentSource)",
+      "synchronize(path, persistentSource)",
+      "detach()"
+    ],
+    "boundaries": "No grammar parse, DOM, source transaction, EditorView dispatch, selection/history operation or app launch. Pure mapping before widget creation; exact raw-source guarded preference flushing after session catch-up. UI ownership remains independent of optional persistence availability.",
+    "mapping": "Retain exact unchanged headers through real ChangeDesc mapping; retire rewritten/deleted headers, same-text full rewrites, parser owner changes, mismatched update-before and stale owner offers. Bounds: source 1MiB, 512 callouts, 4096 changed ranges."
+  },
+  "checks": [
+    {
+      "kind": "targeted-module-tests",
+      "result": "passed",
+      "cases": 22,
+      "failed": 0,
+      "command": {
+        "exe": "C:/Users/Ron/AppData/Local/Programs/GitNexus/node.exe",
+        "args": [
+          "--test",
+          "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/tests/live-callout-fold-state.test.mjs"
+        ],
+        "cwd": "D:/Source/RonSijm/RonSijm.Slopsidian"
+      },
+      "log": {
+        "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/focused-3.log",
+        "bytes": 2389,
+        "sha256": "56720e20a3b54ec453e07c583a0190eb81bd20ecc07b5d354962bc233d864608"
+      },
+      "binding": "The exact final test/module/storage bytes remained unchanged after this retained execution; this manifest records their hashes. A separate command record was not captured at launch."
+    },
+    {
+      "kind": "catalog-channel-counterfactual",
+      "result": "expected-failure",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "commandRecord": {
+        "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/channel-counterfactual-red-1-command.json",
+        "bytes": 573,
+        "sha256": "e82a7c3fdebad807caaaaca737dbb7a2ebfa58a31f125733c995c3c55b534e23"
+      },
+      "log": {
+        "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/channel-counterfactual-red-1.log",
+        "bytes": 1337,
+        "sha256": "600eb012954a90c28d66270c434fe5fd9e57cce3b5a8c261463ed876e64b0163"
+      },
+      "inputs": [
+        {
+          "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/red-channel-source/client/live-callout-fold-state.ts",
+          "bytes": 10920,
+          "sha256": "1c5b2388b931dc3522fe4f10503acad8d064d0f0a93c73e8707e2f75301195f8"
+        },
+        {
+          "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/red-channel-source/client/fold-state-storage.ts",
+          "bytes": 7718,
+          "sha256": "79d4ac57702b70c3699e481d79bf0f01c4b9f5fe93e9bac9a129ef6f4bb7755b"
+        },
+        {
+          "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/red-channel-source/client/persistent-draft-model.ts",
+          "bytes": 31663,
+          "sha256": "644c5dae0f944fbd4b4f002463cdc227d50100124ef1f87af769e5748f1c8229"
+        },
+        {
+          "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/red-channel-source/tests/live-callout-fold-state.test.mjs",
+          "bytes": 18158,
+          "sha256": "c246a625c7c37dfc3f9e3b1cfe28e09d1203fe3ae4e057d9527c4e527ae17fca"
+        }
+      ],
+      "scope": "Same final state/test bytes and old immutable storage catalog: unknown editor-callouts channel returns null. This proves the catalog addition, not a baseline LP widget execution."
+    },
+    {
+      "kind": "targeted-typecheck",
+      "result": "passed",
+      "exitCode": 0,
+      "commandRecord": {
+        "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/typecheck-2-command.json",
+        "bytes": 550,
+        "sha256": "944aadfa83ca196f01a2794196494288ae1f04dfe06ea4bd71828748abc005cb"
+      },
+      "log": {
+        "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/typecheck-2.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "project": {
+        "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/tsconfig.intent.json",
+        "bytes": 166,
+        "sha256": "ff2381be98e55625c1e1dd57f0c7d069c23065c94ddd0aa78f40ad0513597177"
+      },
+      "extendedProject": {
+        "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/tsconfig.json",
+        "bytes": 426,
+        "sha256": "fa74149ad36561d2c32f895e9c11b5829db998abf48152586971956a4400276f"
+      }
+    }
+  ],
+  "unchangedPrivateTestDependency": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/client/persistent-draft-model.ts",
+    "bytes": 31663,
+    "sha256": "644c5dae0f944fbd4b4f002463cdc227d50100124ef1f87af769e5748f1c8229",
+    "delivered": false,
+    "mainBytesVerifiedEqual": true
+  },
+  "priorAttempts": [
+    {
+      "records": [
+        {
+          "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/focused-1.log",
+          "bytes": 3068,
+          "sha256": "0efeb724b0e9fcefe966a3cd1f7e2a9937551dbdd6b15d70172c30ac31094d1a"
+        }
+      ],
+      "disposition": "Initial test dispatch fixture used an unbound receiver; retained 17/18 result is not a product failure. Final test closure corrected the fixture."
+    },
+    {
+      "records": [
+        {
+          "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/typecheck-1-command.json",
+          "bytes": 669,
+          "sha256": "7415c0ba7e480b5ca51be23244692c95c4d43034d5dadaabbb0cd2bf674b7e5c"
+        },
+        {
+          "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/typecheck-1.log",
+          "bytes": 142,
+          "sha256": "5b766b55df5bc15c215149742c8fe88d72a584cb45f5422c7edca1594b6d0cb5"
+        }
+      ],
+      "disposition": "Initial direct-file TypeScript command failed TS5112 before checking. Corrected invocation uses a private project extending the real root config; no source/assertion changed for that command repair."
+    },
+    {
+      "records": [
+        {
+          "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-intent/focused-2.log",
+          "bytes": 2296,
+          "sha256": "6e3041eb85147304e5e2fb3ef615e748faddd3f2a93f3835f4bd7b4b772c6bd1"
+        }
+      ],
+      "disposition": "21-case intermediate green retained; final bounded-inventory control adds the 22nd case."
+    }
+  ],
+  "scopeLimits": [
+    "Targeted pure-state/data controls with actual installed CM state/change/history primitives and explicit descriptor/storage ports; no parser, rendering, application or original reference runtime claim.",
+    "Base owns LP lifecycle wiring and genuine widget persistence/no-storage controls. Full .0iw.24 also requires Source/LP/Reading/embedded, selection and theme geometry, breadcrumbs and source-highlight/quote-gutter comparison; this packet does not close that contract.",
+    "Root owns the shared default-test registration and Main integration. No Main, Docs, tracker, shared CSS, SDK/dependency or application edits were made by this freeze."
+  ]
+}

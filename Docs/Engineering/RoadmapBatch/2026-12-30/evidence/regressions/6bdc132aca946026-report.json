@@ -1,0 +1,113 @@
+{
+  "status": "implementation-frozen",
+  "issue": "Slopsidian-0iw.39",
+  "root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+  "contract": ".runtime/roadmap-next-2026-12-30/beads-folding-contract.json",
+  "contractRevision": "8224562356870949200",
+  "delta": [
+    {
+      "path": "client/editor-folding.ts",
+      "baseline": {
+        "path": "client/editor-folding.ts",
+        "bytes": 9617,
+        "raw": "bd3f92ea4f5e2e4504a7d76cec0c11f7621bc67f5f6676e9f592761fee156df9",
+        "normalized": "bd3f92ea4f5e2e4504a7d76cec0c11f7621bc67f5f6676e9f592761fee156df9"
+      },
+      "final": {
+        "bytes": 11657,
+        "raw": "0cca62fc396c9f739f7c7d08fbc59917101e39afa20200b6fc515086a7a4c406",
+        "normalized": "0cca62fc396c9f739f7c7d08fbc59917101e39afa20200b6fc515086a7a4c406"
+      }
+    },
+    {
+      "path": "tests/editor-folding.test.mjs",
+      "baseline": {
+        "path": "tests/editor-folding.test.mjs",
+        "bytes": 13348,
+        "raw": "760c6d66a6bdf8150d8402b1197ab1a8786affb74da23b26991a6589c715b87b",
+        "normalized": "760c6d66a6bdf8150d8402b1197ab1a8786affb74da23b26991a6589c715b87b"
+      },
+      "final": {
+        "bytes": 13975,
+        "raw": "81a35022d09b35e3168b94b351ce826da8c1a18c21662c82c81a2f7258a7a45e",
+        "normalized": "81a35022d09b35e3168b94b351ce826da8c1a18c21662c82c81a2f7258a7a45e"
+      }
+    },
+    {
+      "path": "tests/editor-folding-readiness.test.mjs",
+      "baseline": null,
+      "final": {
+        "bytes": 10746,
+        "raw": "423222546f21e7c6f7fdc7bf65e2f2a3576b00d2e8201dc8ae68b884699da436",
+        "normalized": "423222546f21e7c6f7fdc7bf65e2f2a3576b00d2e8201dc8ae68b884699da436"
+      }
+    }
+  ],
+  "semanticTestBodiesUnchanged": 14,
+  "newReadinessTests": 6,
+  "bounds": {
+    "maxDocument": 1048576,
+    "ensureSyntaxTreeBudgetMs": 50,
+    "negativeResult": "conservative unknown",
+    "pendingAttempts": "one per immutable EditorState update, with canonical parser completion reusable immediately"
+  },
+  "redBefore": {
+    "path": "red-before-final-tests.log",
+    "sha256": "e8f249999b0e5639b720345609c1538fce3bdedacbb3e82a3eeac6ee9d4426d9",
+    "tests": 6,
+    "pass": 2,
+    "fail": 4,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "focusedAfter": {
+    "path": "focused-final-2.log",
+    "sha256": "ea371de04444e880fbed8b2a98b74ee3dfad1599f6442d5d9ac7441534d521e3",
+    "tests": 114,
+    "pass": 114,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "typecheck": {
+    "exitCode": 0,
+    "path": "typecheck-final.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "whitespace": {
+    "exitCode": 0,
+    "paths": [
+      "client/editor-folding.ts",
+      "tests/editor-folding.test.mjs",
+      "tests/editor-folding-readiness.test.mjs"
+    ]
+  },
+  "priorObservations": [
+    {
+      "scope": "sealed private Bookmarks full gate",
+      "result": "7292/7293; classification unknown vs heading",
+      "sourceFingerprint": "a5d3ba91cc762ba9ad726b8bc463170397f2b991b867050ab10c634642962e25",
+      "sourceHash": "bd3f92ea4f5e2e4504a7d76cec0c11f7621bc67f5f6676e9f592761fee156df9"
+    },
+    {
+      "scope": "sealed private isolated folding file",
+      "result": "13/14; default range null, classification passed"
+    },
+    {
+      "scope": "parent's prior MAIN isolated run",
+      "result": "passed, as recorded in unchanged task contract; parent retains raw log"
+    }
+  ],
+  "actualAppCasesForParent": [
+    "In a default Markdown view with paused autosave, ATX/setext/list/frontmatter and fenced Markdown, force a bounded classification deadline in one synchronous owned clock-port operation, restore the clock, then complete the actual parser and refresh state without a source edit. Check recovered gutter kinds, heading/list preference guards, unchanged source/selection/Undo and retained plugin fields.",
+    "Repeat with a highest-priority stream-language plugin. Selection/state progress must refresh a pending independent parse even when the stream syntax tree stays unchanged; many rows in the same update share one attempt. Recovered code folds remain code and no caller plugin fold-service or state is borrowed.",
+    "A document above1MiB remains unknown under disabled-kind guards and starts no fallback parse. Keep existing large-document limits and source exact."
+  ],
+  "sourceFrozen": true,
+  "defaultTestRegistrationOwnedByParent": "tests/editor-folding-readiness.test.mjs",
+  "fullBuildAndDefaultGateOwnedByParent": true,
+  "noAppOrFullSuiteStarted": true
+}

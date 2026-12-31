@@ -3,9 +3,10 @@ export function attachmentPath(value: string): string {
   return value;
 }
 export function recordingFolder(value: unknown, source: string | null): string {
-  if (value === undefined || value === "" || value === "." || value === "/") { return ""; }
+  if (value === undefined || value === "" || value === "/") { return ""; }
   if (typeof value !== "string") { throw new Error("The attachment folder setting must be text."); }
-  if (value.startsWith("./")) {
+  if (value === "." && !source) { return ""; }
+  if (value === "." || value.startsWith("./")) {
     if (!source) { throw new Error("Open a file before recording into a relative attachment folder."); }
     const folder = source.includes("/") ? source.slice(0, source.lastIndexOf("/") + 1) : "";
     const suffix = value.slice(2).replace(/\/+$/, "");

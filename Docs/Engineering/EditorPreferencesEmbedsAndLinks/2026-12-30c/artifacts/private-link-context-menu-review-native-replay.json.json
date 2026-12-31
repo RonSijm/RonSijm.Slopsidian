@@ -1,0 +1,470 @@
+{
+  "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+  "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+  "i18nSha256": "d21c841f151b6b3696b8e940c6afebe605d328f8c1ad8d60359574c7afb6ace9",
+  "reference": [
+    {
+      "name": "Workspace.handleLinkContextMenu",
+      "at": 2732948,
+      "end": 2734230,
+      "byteAt": 2737719,
+      "byteEnd": 2739001,
+      "sha256": "86164e3f356245b9f740c5d26d13eb326caf683054eb91820412bca4728fdf86",
+      "body": "function(e,t,n,i){var r=this;if(!t)return!1;var o=MT(t).path,a=this.app.metadataCache.getFirstLinkpathDest(o,n);return Yl.isPhone&&e.addItem((function(e){return e.setSection(\"title\").setTitle(a?a.getShortName():o).setIsLabel(!0)})),a?(Yl.isPhone&&e.addItem((function(e){return e.setSection(\"open\").setTitle(gm.interface.menu.openLink()).setIcon(\"lucide-file\").onClick((function(e){return r.openLinkText(t,n,Bg.isModEvent(e))}))})),e.addItem((function(e){return e.setSection(\"open\").setTitle(gm.interface.menu.openInNewTab()).setIcon(\"lucide-file-plus\").onClick((function(){r.app.workspace.openLinkText(t,n,\"tab\")}))})),Yl.canSplit&&e.addItem((function(e){return e.setSection(\"open\").setTitle(gm.interface.menu.openToTheRight()).setIcon(\"lucide-separator-vertical\").onClick((function(){r.app.workspace.openLinkText(t,n,\"split\")}))})),e.addItem((function(e){return e.setSection(\"action\").setTitle(gm.plugins.fileExplorer.menuOptRename()).setIcon(\"lucide-edit-3\").onClick((function(){return r.app.fileManager.promptForFileRename(a)}))})),this.trigger(\"file-menu\",e,a,\"link-context-menu\",i),!0):(e.addItem((function(e){return e.setSection(\"open\").setTitle(gm.interface.menu.createFile()).setIcon(\"lucide-file\").onClick((function(e){return r.openLinkText(t,n,Bg.isModEvent(e))}))})),!0)}"
+    },
+    {
+      "name": "Workspace.handleExternalLinkContextMenu",
+      "at": 2734273,
+      "end": 2734710,
+      "byteAt": 2739044,
+      "byteEnd": 2739481,
+      "sha256": "2e90d451075a30134dac75bda41a9573dc9597d9c5adfbc95f267bd281596829",
+      "body": "function(e,t){return!!t&&(e.addItem((function(e){return e.setTitle(gm.interface.menu.copyUrl()).setSection(\"info\").setIcon(\"lucide-link\").onClick((function(){Ec(t),new fb(gm.interface.copied({item:\"URL\"}))}))})),e.addItem((function(e){return e.setTitle(gm.plugins.webViewer.actionOpenLinkDefaultBrowser()).setIcon(\"lucide-globe-2\").setSection(\"open\").onClick((function(){window.open(t,\"_external\")}))})),this.trigger(\"url-menu\",e,t),!0)}"
+    },
+    {
+      "name": "MarkdownEditor.onContextMenu",
+      "at": 2423666,
+      "end": 2432779,
+      "byteAt": 2428383,
+      "byteEnd": 2437496,
+      "sha256": "3554c275d882d04d4efdf31e369b5e60d8954bea63348630ced748ede82155e6",
+      "body": "function(e){return y(this,arguments,void 0,(function(e,t){var n,i,r,o,a,s,l,c,u,h,p,d,f,m,v,g,w,k,C,E,M,S,x,T,D,A,P,L,I=this;return void 0===t&&(t=!1),b(this,(function(O){switch(O.label){case 0:if(e.defaultPrevented)return[2];if(Yl.isMobile){if(e.instanceOf(PointerEvent)&&\"mouse\"===e.pointerType&&-1===e.button)return[2];if(!t&&Yl.mobileSoftKeyboardVisible&&(!e.isTrusted||e.instanceOf(TouchEvent)))return[2]}return i=(n=this).app,r=n.editor,!(o=r.posAtMouse(e))||e.target&&!r.cm.contentDOM.contains(e.target)?[2]:(a=(new Ug).addSections([\"title\",\"correction\",\"spellcheck\",\"open\",\"selection-link\",\"selection\",\"selection.format\",\"selection.paragraph\",\"selection.paragraph.list\",\"selection.paragraph.heading\",\"selection.paragraph.block\",\"selection.insert.basic\",\"selection.insert.advanced\",\"insert\",\"clipboard\",\"info\",\"info.copy\",\"action\",\"view\",\"\",\"danger\"]),s=!0,l=!0,c=!0,h=Yl.isDesktopApp&&e.win.electron,p=!1,h&&e.isTrusted?[4,Gf(e)]:[3,2]);case 1:if(!(d=O.sent())||e.defaultPrevented)return[2];if(u=h.remote.webContents.fromId(d.webContentsId),P=d.editFlags||{},s=P.canCut,l=P.canCopy,c=P.canPaste,u&&d.misspelledWord){if(0===(f=d.dictionarySuggestions||[]).length)a.addItem((function(e){return e.setSection(\"correction\").setDisabled(!0).setTitle(gm.editor.spellcheck.noSuggestion())}));else for(f.length>6&&(f=f.slice(0,6)),m=function(e){a.addItem((function(t){return t.setSection(\"correction\").setTitle(e).setIcon(\"lucide-repeat\").onClick((function(){a.hide(),u.replaceMisspelling(e)}))}))},v=0,g=f;v<g.length;v++)w=g[v],m(w);a.addItem((function(e){return e.setSection(\"spellcheck\").setTitle(gm.editor.spellcheck.addToDictionary()).setIcon(\"lucide-folder-tree\").onClick((function(){u.session.addWordToSpellCheckerDictionary(d.misspelledWord),u.replaceMisspelling(d.misspelledWord)}))}))}return[3,3];case 2:p=!0,O.label=3;case 3:if(k=r.getClickableTokenAt(o),!t&&function(e){var t=e.targetNode;return!(!t||!t.instanceOf(Element))&&t.hasClass(\"cm-line\")}(e)&&(p=!0,k=null),k)\"internal-link\"!==k.type&&\"external-link\"!==k.type||a.addItem((function(e){return e.setSection(\"selection\").setTitle(gm.editor.menu.editLink()).setIcon(\"lucide-text-cursor-input\").onClick((function(){r.focus(),r.setSelection(k.start,k.end)}))})),\"internal-link\"===k.type?i.workspace.handleLinkContextMenu(a,k.text,this.path):\"external-link\"===k.type||\"external-ref-link\"===k.type?(C=this.getClickableTokenHref(k))&&i.workspace.handleExternalLinkContextMenu(a,C):\"tag\"===k.type?a.addItem((function(e){return e.setSection(\"selection\").setTitle(gm.editor.menu.editTag()).setIcon(\"lucide-text-cursor-input\").onClick((function(){r.focus(),r.setSelection(rP(k.start,1),k.end)}))})):\"footref\"===k.type&&this.file&&(E=i.metadataCache.getFileCache(this.file),(M=null===(L=null==E?void 0:E.footnotes)||void 0===L?void 0:L.find((function(e){return e.id===k.text})))&&a.addItem((function(e){return e.setSection(\"action\").setTitle(gm.editor.menu.labelDeleteFootrefAndNote()).setIcon(\"lucide-file-signature\").onClick((function(){I.cm.dispatch({changes:[{from:r.posToOffset(k.start),to:r.posToOffset(k.end),insert:\"\"},{from:M.position.start.offset-1,to:M.position.end.offset,insert:\"\"}]})}))})));else if(Yl.isMobile&&!t)return[2];if(S=r.getSelection().trim(),Yl.isDesktopApp&&Yl.isMacOS&&S.length>0&&a.addItem((function(e){return e.setSection(\"title\").setTitle(gm.interface.menu.lookupSelection({selection:gc(S,25)})).setIcon(\"lucide-library\").onClick((function(){h.remote.getCurrentWebContents().showDefinitionForSelection()}))})),!Yl.isMobile){for(a.addItem((function(e){return e.setSection(\"clipboard\").setTitle(gm.interface.menu.cut()).setIcon(\"lucide-scissors\").setDisabled(!s).onClick((function(){return y(I,void 0,void 0,(function(){var e;return b(this,(function(t){switch(t.label){case 0:return h&&u?(u.cut(),[3,3]):[3,1];case 1:return e=r.getSelection(),r.replaceSelection(\"\"),[4,navigator.clipboard.writeText(e)];case 2:t.sent(),t.label=3;case 3:return[2]}}))}))}))})),a.addItem((function(e){return e.setSection(\"clipboard\").setTitle(gm.interface.menu.copy()).setIcon(\"lucide-copy\").setDisabled(!l).onClick((function(){return y(I,void 0,void 0,(function(){var e;return b(this,(function(t){switch(t.label){case 0:return h&&u?(u.copy(),[3,3]):[3,1];case 1:return e=r.getSelection(),[4,navigator.clipboard.writeText(e)];case 2:t.sent(),t.label=3;case 3:return[2]}}))}))}))})),a.addItem((function(e){return e.setSection(\"clipboard\").setTitle(gm.interface.menu.paste()).setIcon(\"lucide-clipboard-check\").setDisabled(!c).onClick((function(){return y(I,void 0,void 0,(function(){var e;return b(this,(function(t){switch(t.label){case 0:return h&&u?(u.paste(),[3,3]):[3,1];case 1:return[4,navigator.clipboard.readText()];case 2:e=t.sent(),r.replaceSelection(e),t.label=3;case 3:return[2]}}))}))}))})),a.addItem((function(e){return e.setSection(\"clipboard\").setTitle(gm.interface.menu.pasteAsPlainText()).setIcon(\"lucide-clipboard-type\").setDisabled(!c).onClick((function(){return y(I,void 0,void 0,(function(){var e;return b(this,(function(t){switch(t.label){case 0:return h&&u?(u.pasteAndMatchStyle(),[3,3]):[3,1];case 1:return[4,navigator.clipboard.readText()];case 2:e=t.sent(),r.replaceSelection(e),t.label=3;case 3:return[2]}}))}))}))})),a.addItem((function(e){return e.setSection(\"clipboard\").setTitle(gm.interface.menu.selectAll()).setIcon(\"lucide-box-select\").onClick((function(){var e=r.lineCount()-1;r.setSelection({line:0,ch:0},{line:e,ch:r.getLine(e).length})}))})),a.addItem((function(e){return e.setSection(\"selection-link\").setTitle(gm.interface.formatting.insertLink()).setIcon(\"lucide-link\").setDisabled(/\\n/.test(S)).onClick((function(){I.editor.triggerWikilink(!1)}))})),a.addItem((function(e){return e.setSection(\"selection-link\").setTitle(gm.interface.formatting.insertExternalLink()).setIcon(\"lucide-external-link\").setDisabled(/\\n/.test(S)).onClick((function(){I.editor.insertMarkdownLink()}))})),x=df(r.cm.state,r.cm.state.selection.main),k||BV(a,r,x,\"selection.format\"),a.setSectionSubmenu(\"selection.paragraph\",{title:gm.interface.formatting.labelParagraph(),disabled:r.inTableCell,icon:\"lucide-pilcrow\"}).setSectionSubmenu(\"info.copy\",{title:gm.interface.menu.copyPath(),icon:\"lucide-clipboard\"}).addItem((function(e){return e.setSection(\"selection.paragraph.list\").setTitle(gm.interface.formatting.toggleBulletList()).setIcon(\"lucide-list\").onClick((function(){return I.editor.toggleBulletList()}))})).addItem((function(e){return e.setSection(\"selection.paragraph.list\").setTitle(gm.interface.formatting.toggleNumberedList()).setIcon(\"lucide-list-ordered\").onClick((function(){return I.editor.toggleNumberList()}))})).addItem((function(e){return e.setSection(\"selection.paragraph.list\").setTitle(gm.interface.formatting.toggleChecklist()).setIcon(\"lucide-check-square\").onClick((function(){return I.editor.toggleCheckList()}))})),T=function(e){a.addItem((function(t){return t.setSection(\"selection.paragraph.heading\").setTitle(gm.interface.formatting.setHeading({level:e})).setIcon(\"lucide-heading-\"+e).setChecked(x.uniformHeading&&x.headingLevel===e).onClick((function(){return I.editor.setHeading(e)}))}))},D=0,A=[1,2,3,4,5,6];D<A.length;D++)T(A[D]);a.addItem((function(e){return e.setSection(\"selection.paragraph.heading\").setTitle(gm.interface.formatting.noHeading()).setIcon(\"lucide-text\").setChecked(x.uniformHeading&&0===x.headingLevel).onClick((function(){return I.editor.setHeading(0)}))})).addItem((function(e){return e.setSection(\"selection.paragraph.block\").setTitle(gm.interface.formatting.toggleQuote()).setIcon(\"lucide-quote\").onClick((function(){return I.editor.toggleBlockquote()}))})),a.setSectionSubmenu(\"selection.insert\",{title:gm.interface.formatting.labelInsert(),disabled:r.inTableCell,icon:\"lucide-list-plus\"}).addItem((function(e){return e.setSection(\"selection.insert.basic\").setTitle(gm.interface.formatting.insertFootnote()).setIcon(\"lucide-file-signature\").onClick((function(){return I.editor.insertFootnote()}))})).addItem((function(e){return e.setSection(\"selection.insert.basic\").setTitle(gm.interface.formatting.insertTable()).setIcon(\"lucide-table\").onClick((function(){return I.editor.insertTable()}))})).addItem((function(e){return e.setSection(\"selection.insert.basic\").setTitle(gm.interface.formatting.insertCallout()).setIcon(\"lucide-quote\").onClick((function(){return I.editor.insertCallout()}))})).addItem((function(e){return e.setSection(\"selection.insert.basic\").setTitle(gm.interface.formatting.insertHorizontalRule()).setIcon(\"lucide-minus\").onClick((function(){return I.editor.insertHorizontalRule()}))})).addItem((function(e){return e.setSection(\"selection.insert.advanced\").setTitle(gm.interface.formatting.insertCodeBlock()).setIcon(\"lucide-code\").onClick((function(){return I.editor.insertCodeblock()}))})).addItem((function(e){return e.setSection(\"selection.insert.advanced\").setTitle(gm.interface.formatting.insertMathBlock()).setIcon(\"lucide-sigma-square\").onClick((function(){return I.editor.insertMathBlock()}))}))}return!t&&Yl.isMobile&&k||(i.workspace.trigger(\"editor-menu\",a,r,this.owner),this.onMenu(a)),a.showAtMouseEvent(e),p&&e.preventDefault(),[2]}}))}))}"
+    },
+    {
+      "name": "y",
+      "at": 257249,
+      "end": 257542,
+      "byteAt": 261600,
+      "byteEnd": 261893,
+      "sha256": "90e9def6107b0c58217c26e168d44602bb462c03785721bc1bc035bbc2ce6f21"
+    },
+    {
+      "name": "b",
+      "at": 257542,
+      "end": 258625,
+      "byteAt": 261893,
+      "byteEnd": 262976,
+      "sha256": "290e79d8ad70a3ba2e8ed9e02d515ba39aca141332c0d436c6da4263acda9254"
+    }
+  ],
+  "scenarios": [
+    {
+      "spec": {
+        "id": "existing-passive",
+        "reference": "Target"
+      },
+      "expected": {
+        "result": true,
+        "rows": [
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Open in new tab",
+            "icon": "lucide-file-plus"
+          },
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Open to the right",
+            "icon": "lucide-separator-vertical"
+          },
+          {
+            "disabled": false,
+            "section": "action",
+            "title": "Rename...",
+            "icon": "lucide-edit-3"
+          }
+        ],
+        "composed": [
+          {
+            "kind": "event",
+            "name": "file-menu",
+            "target": "Notes/Target.md",
+            "source": "link-context-menu"
+          }
+        ],
+        "calls": [
+          {
+            "kind": "event",
+            "name": "file-menu",
+            "target": "Notes/Target.md",
+            "source": "link-context-menu"
+          }
+        ]
+      }
+    },
+    {
+      "spec": {
+        "id": "missing-passive",
+        "reference": "Missing",
+        "missing": true
+      },
+      "expected": {
+        "result": true,
+        "rows": [
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Create this file",
+            "icon": "lucide-file"
+          }
+        ],
+        "composed": [],
+        "calls": []
+      }
+    },
+    {
+      "spec": {
+        "id": "tab",
+        "reference": "Target",
+        "action": "Open in new tab"
+      },
+      "expected": {
+        "result": true,
+        "rows": [
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Open in new tab",
+            "icon": "lucide-file-plus"
+          },
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Open to the right",
+            "icon": "lucide-separator-vertical"
+          },
+          {
+            "disabled": false,
+            "section": "action",
+            "title": "Rename...",
+            "icon": "lucide-edit-3"
+          }
+        ],
+        "composed": [
+          {
+            "kind": "event",
+            "name": "file-menu",
+            "target": "Notes/Target.md",
+            "source": "link-context-menu"
+          }
+        ],
+        "calls": [
+          {
+            "kind": "event",
+            "name": "file-menu",
+            "target": "Notes/Target.md",
+            "source": "link-context-menu"
+          },
+          {
+            "kind": "open",
+            "value": "Target",
+            "source": "Notes/Source.md",
+            "mode": "tab"
+          }
+        ]
+      }
+    },
+    {
+      "spec": {
+        "id": "split",
+        "reference": "Target",
+        "action": "Open to the right"
+      },
+      "expected": {
+        "result": true,
+        "rows": [
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Open in new tab",
+            "icon": "lucide-file-plus"
+          },
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Open to the right",
+            "icon": "lucide-separator-vertical"
+          },
+          {
+            "disabled": false,
+            "section": "action",
+            "title": "Rename...",
+            "icon": "lucide-edit-3"
+          }
+        ],
+        "composed": [
+          {
+            "kind": "event",
+            "name": "file-menu",
+            "target": "Notes/Target.md",
+            "source": "link-context-menu"
+          }
+        ],
+        "calls": [
+          {
+            "kind": "event",
+            "name": "file-menu",
+            "target": "Notes/Target.md",
+            "source": "link-context-menu"
+          },
+          {
+            "kind": "open",
+            "value": "Target",
+            "source": "Notes/Source.md",
+            "mode": "split"
+          }
+        ]
+      }
+    },
+    {
+      "spec": {
+        "id": "rename",
+        "reference": "Target",
+        "action": "Rename..."
+      },
+      "expected": {
+        "result": true,
+        "rows": [
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Open in new tab",
+            "icon": "lucide-file-plus"
+          },
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Open to the right",
+            "icon": "lucide-separator-vertical"
+          },
+          {
+            "disabled": false,
+            "section": "action",
+            "title": "Rename...",
+            "icon": "lucide-edit-3"
+          }
+        ],
+        "composed": [
+          {
+            "kind": "event",
+            "name": "file-menu",
+            "target": "Notes/Target.md",
+            "source": "link-context-menu"
+          }
+        ],
+        "calls": [
+          {
+            "kind": "event",
+            "name": "file-menu",
+            "target": "Notes/Target.md",
+            "source": "link-context-menu"
+          },
+          {
+            "kind": "rename",
+            "path": "Notes/Target.md"
+          }
+        ]
+      }
+    },
+    {
+      "spec": {
+        "id": "create-tab",
+        "reference": "Missing",
+        "missing": true,
+        "action": "Create this file",
+        "mode": "tab"
+      },
+      "expected": {
+        "result": true,
+        "rows": [
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Create this file",
+            "icon": "lucide-file"
+          }
+        ],
+        "composed": [],
+        "calls": [
+          {
+            "kind": "open",
+            "value": "Missing",
+            "source": "Notes/Source.md",
+            "mode": "tab"
+          }
+        ]
+      }
+    },
+    {
+      "spec": {
+        "id": "copy-url",
+        "external": true,
+        "reference": "https://example.test/a?x=1#h",
+        "action": "Copy URL"
+      },
+      "expected": {
+        "result": true,
+        "rows": [
+          {
+            "disabled": false,
+            "title": "Copy URL",
+            "section": "info",
+            "icon": "lucide-link"
+          },
+          {
+            "disabled": false,
+            "title": "Open link in default browser",
+            "icon": "lucide-globe-2",
+            "section": "open"
+          }
+        ],
+        "composed": [
+          {
+            "kind": "event",
+            "name": "url-menu",
+            "target": "https://example.test/a?x=1#h"
+          }
+        ],
+        "calls": [
+          {
+            "kind": "event",
+            "name": "url-menu",
+            "target": "https://example.test/a?x=1#h"
+          },
+          {
+            "kind": "copy",
+            "value": "https://example.test/a?x=1#h"
+          }
+        ]
+      }
+    },
+    {
+      "spec": {
+        "id": "open-url",
+        "external": true,
+        "reference": "https://example.test/a?x=1#h",
+        "action": "Open link in default browser"
+      },
+      "expected": {
+        "result": true,
+        "rows": [
+          {
+            "disabled": false,
+            "title": "Copy URL",
+            "section": "info",
+            "icon": "lucide-link"
+          },
+          {
+            "disabled": false,
+            "title": "Open link in default browser",
+            "icon": "lucide-globe-2",
+            "section": "open"
+          }
+        ],
+        "composed": [
+          {
+            "kind": "event",
+            "name": "url-menu",
+            "target": "https://example.test/a?x=1#h"
+          }
+        ],
+        "calls": [
+          {
+            "kind": "event",
+            "name": "url-menu",
+            "target": "https://example.test/a?x=1#h"
+          },
+          {
+            "kind": "external",
+            "value": "https://example.test/a?x=1#h",
+            "mode": "_external"
+          }
+        ]
+      }
+    },
+    {
+      "spec": {
+        "id": "empty-internal",
+        "reference": ""
+      },
+      "expected": {
+        "result": false,
+        "rows": [],
+        "composed": [],
+        "calls": []
+      }
+    },
+    {
+      "spec": {
+        "id": "empty-external",
+        "external": true,
+        "reference": ""
+      },
+      "expected": {
+        "result": false,
+        "rows": [],
+        "composed": [],
+        "calls": []
+      }
+    }
+  ],
+  "editorCallbacks": {
+    "tag": {
+      "rows": [
+        {
+          "disabled": false,
+          "section": "selection",
+          "title": "Edit tag",
+          "icon": "lucide-text-cursor-input"
+        }
+      ],
+      "events": [
+        {
+          "kind": "focus"
+        },
+        {
+          "kind": "select",
+          "anchor": {
+            "line": 0,
+            "ch": 6
+          },
+          "head": {
+            "line": 0,
+            "ch": 15
+          }
+        }
+      ],
+      "text": "Keep #project/λ."
+    },
+    "footnote": {
+      "rows": [
+        {
+          "disabled": false,
+          "section": "action",
+          "title": "Delete footnote and reference",
+          "icon": "lucide-file-signature"
+        }
+      ],
+      "events": [
+        {
+          "kind": "dispatch",
+          "changes": [
+            {
+              "from": 6,
+              "to": 12,
+              "insert": ""
+            },
+            {
+              "from": 26,
+              "to": 56,
+              "insert": ""
+            }
+          ]
+        }
+      ],
+      "text": "Start  keep [^one].\n\n\nTail.\n"
+    }
+  },
+  "scope": "Unmodified original shared internal/external menu and onContextMenu bodies with exact y/b helpers and actual static English dictionary. Finite target/MT/plain-link/modifier/translation/Menu/cache/select/copy/external ports only; actual LF CM applies original footnote two-span callback. onContextMenu mobile-presentation flag skips unrelated desktop spellcheck/formatting setup; no original app/runtime/host/OS delivery or full original token-finder claim. Current CRLF/mixed behavior and stronger owner/read-only guards are integration contracts."
+}

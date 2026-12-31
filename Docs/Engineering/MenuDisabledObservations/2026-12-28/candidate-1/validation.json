@@ -1,0 +1,2803 @@
+{
+  "status": "passed",
+  "issue": "Slopsidian-v16.14.14",
+  "parentRemainsOpen": "Slopsidian-v16.14",
+  "sourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+  "sourceInputs": 1181,
+  "productSourcesUnchanged": true,
+  "changedSourceInputs": [
+    "tools/entry-copy-scenarios.mjs",
+    "tools/view-image-menu-scenarios.mjs",
+    "tools/web-pane-menu-scenarios.mjs"
+  ],
+  "defaultModules": 293,
+  "defaultTests": {
+    "tests": 5719,
+    "pass": 5719,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "githubTests": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "focusedTests": {
+    "tests": 134,
+    "pass": 134,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "focusedModules": 7,
+  "buildSteps": [
+    {
+      "name": "typecheck",
+      "exitCode": 0
+    },
+    {
+      "name": "ui",
+      "exitCode": 0
+    },
+    {
+      "name": "native",
+      "exitCode": 0
+    },
+    {
+      "name": "wasm",
+      "exitCode": 0
+    },
+    {
+      "name": "verify-web",
+      "exitCode": 0
+    }
+  ],
+  "totalUiChecks": 298,
+  "ui": {
+    "webpane": {
+      "status": "passed",
+      "checks": 65,
+      "errorAudit": {
+        "status": "passed",
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\evidence\\navigation-controls-smoke-errors.jsonl",
+        "nativePaths": [
+          "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\smoke-profile-navigation-controls-1798430474433\\logs\\errors-smoke-da132293-7394-4a50-a083-48984ecaa85a.jsonl"
+        ],
+        "records": 0,
+        "expected": 0,
+        "unexpected": [],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "includesFinalTeardown": true
+      },
+      "windowAudit": {
+        "mode": "background",
+        "offscreenRendering": true,
+        "nativeWindowFocusTested": false,
+        "rendererFocusEmulation": true,
+        "suppressedActivations": 242,
+        "states": [
+          {
+            "id": 1,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-28T04:01:15.351Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 2,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-28T04:01:36.940Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 2,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-28T04:01:39.701Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 1,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-28T04:01:40.027Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          }
+        ]
+      },
+      "shutdown": {
+        "exitCode": 0,
+        "signal": null
+      }
+    },
+    "entry": {
+      "status": "passed",
+      "checks": 61,
+      "errorAudit": {
+        "status": "passed",
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\evidence\\navigation-controls-smoke-errors.jsonl",
+        "nativePaths": [
+          "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\smoke-profile-navigation-controls-1798430724298\\logs\\errors-smoke-caaee464-600b-4c59-9717-3d51b553b3e4.jsonl"
+        ],
+        "records": 0,
+        "expected": 0,
+        "unexpected": [],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "includesFinalTeardown": true
+      },
+      "windowAudit": {
+        "mode": "background",
+        "offscreenRendering": true,
+        "nativeWindowFocusTested": false,
+        "rendererFocusEmulation": true,
+        "suppressedActivations": 263,
+        "states": [
+          {
+            "id": 1,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-28T04:05:25.918Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 2,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-28T04:06:01.704Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 2,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-28T04:06:04.141Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 1,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-28T04:06:05.212Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          }
+        ]
+      },
+      "shutdown": {
+        "exitCode": 0,
+        "signal": null
+      }
+    },
+    "image": {
+      "status": "passed",
+      "checks": 91,
+      "errorAudit": {
+        "status": "passed",
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\evidence\\navigation-controls-smoke-errors.jsonl",
+        "nativePaths": [
+          "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\smoke-profile-navigation-controls-1798430832109\\logs\\errors-smoke-aca53256-b6b6-45fc-a240-e1a69e46c232.jsonl"
+        ],
+        "records": 0,
+        "expected": 0,
+        "unexpected": [],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "includesFinalTeardown": true
+      },
+      "windowAudit": {
+        "mode": "background",
+        "offscreenRendering": true,
+        "nativeWindowFocusTested": false,
+        "rendererFocusEmulation": true,
+        "suppressedActivations": 346,
+        "states": [
+          {
+            "id": 1,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-28T04:07:13.110Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 2,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-28T04:07:39.782Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 3,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-28T04:07:52.029Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 3,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-28T04:07:52.442Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 2,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-28T04:07:52.810Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 1,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-28T04:07:52.997Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          }
+        ]
+      },
+      "shutdown": {
+        "exitCode": 0,
+        "signal": null
+      }
+    },
+    "opfs-image": {
+      "status": "passed",
+      "checks": 37,
+      "errorAudit": {
+        "status": "passed",
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-menu-disabled-observations-2026-12-28\\candidate-0-opfs-image\\view-image-opfs-web-smoke-errors.jsonl",
+        "nativePaths": [
+          "C:\\Users\\Ron\\AppData\\Local\\Temp\\document-actions-web-NkwGvX\\profile\\logs\\errors-web-host.jsonl"
+        ],
+        "records": 0,
+        "expected": 0,
+        "unexpected": [],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "includesFinalTeardown": true
+      },
+      "windowAudit": {
+        "status": "passed",
+        "records": 6,
+        "windows": 3,
+        "show": 0,
+        "focus": 0
+      },
+      "shutdown": {
+        "exitCode": 0,
+        "signal": null,
+        "forced": false,
+        "quit": {
+          "drain": {
+            "app": true,
+            "lifecycle": [
+              {
+                "name": "workspace",
+                "idle": true
+              },
+              {
+                "name": "configuration",
+                "idle": true
+              }
+            ],
+            "polls": 0,
+            "drained": true,
+            "opfsCleanup": {
+              "installed": true,
+              "preparedClose": true,
+              "watchersCleared": true,
+              "sameEntry": true,
+              "directoryRemoved": true,
+              "storedHandleRemoved": true,
+              "chooserRestored": true
+            }
+          },
+          "committed": true,
+          "acknowledged": true,
+          "exited": true,
+          "forced": false,
+          "early": false,
+          "deadlineHit": false,
+          "requestError": null
+        },
+        "rejected": null
+      },
+      "storagePreservation": {
+        "kind": "real OPFS",
+        "sentinel": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\document-actions-web-fixture-sCfWIV\\opfs-vault-sentinel",
+        "opfsName": "Document-actions-48807b25-5a4b-4d4f-9373-c111d8003bda",
+        "inputs": [
+          {
+            "path": "Welcome.md",
+            "bytes": 44,
+            "sha256": "2c314efbe1d3cffdc3f33057b51c19dd874970992884b72270bf5369627421e3",
+            "base64": "77u/IyBXZWxjb21lDQoNClJlYWwgd3JpdGFibGUgT1BGUyBzb3VyY2UuDQo="
+          },
+          {
+            "path": "CRLF.md",
+            "bytes": 53,
+            "sha256": "be604abdaf12ab225ed1e278a2be6355ee7c27f987c161ea8b318f1177c3ba3b",
+            "base64": "77u/IyBDUkxGIG5vdGUgzrvwn5iADQoNCktlZXAgZXhhY3Qgb3JpZ2luYWwgYnl0ZXMuDQo="
+          },
+          {
+            "path": "Attachment.bin",
+            "bytes": 4,
+            "sha256": "d7c309cb895033e0b0ecab1093e0769f48ae8f59552dc1161f41910e04080cd7",
+            "base64": "/wCACQ=="
+          },
+          {
+            "path": ".obsidian/app.json",
+            "bytes": 134,
+            "sha256": "313b16826c526340dbbed39b92669e9ad059be1ede8a3b4ac4ce30ac65fdcbf4",
+            "base64": "eyJzZXR0aW5nc1BvcG91dFdpbmRvdyI6ZmFsc2UsImxpdmVQcmV2aWV3Ijp0cnVlLCJhdXRvQ29udmVydEh0bWwiOnRydWUsIm9wZnNVbmtub3duIjp7ImtlZXAiOltmYWxzZSwizrsiXX0sIm1hcmtkb3duQXV0b3NhdmUiOmZhbHNlfQo="
+          },
+          {
+            "path": ".obsidian/appearance.json",
+            "bytes": 49,
+            "sha256": "fc5eb9e2702896beeea1ff066ef4bca34319358f343098b0d73c3d008eadf814",
+            "base64": "eyJ0aGVtZSI6Im9ic2lkaWFuIiwib3Bmc1Vua25vd24iOnsia2VlcCI6dHJ1ZX19Cg=="
+          },
+          {
+            "path": ".obsidian/community-plugins.json",
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "base64": "W10K"
+          },
+          {
+            "path": ".obsidian/core-plugins.json",
+            "bytes": 163,
+            "sha256": "d535bf0d525cf0d99798172786bb8ed955427d0aaacbb1bfd37aae30b497fe02",
+            "base64": "WyJmaWxlLWV4cGxvcmVyIiwiZ2xvYmFsLXNlYXJjaCIsInN3aXRjaGVyIiwiY29tbWFuZC1wYWxldHRlIiwiZ3JhcGgiLCJiYWNrbGluayIsIm91dGdvaW5nLWxpbmsiLCJvdXRsaW5lIiwiYm9va21hcmtzIiwid29yZC1jb3VudCIsInByb3BlcnRpZXMiLCJiYXNlcyIsInNsaWRlcyJdCg=="
+          },
+          {
+            "path": "Slides menus main.md",
+            "bytes": 525,
+            "sha256": "c7a576ea07f1d475670663f3651cce00a14b8453307dee433949931cdb77bd23",
+            "base64": "77u/LS0tDQp0aXRsZTogU3ludGhldGljIGxvY2FsIGRlY2sNCi0tLQ0KDQojIFNsaWRlcyBtYWluIM6pDQoNCkEgKipyZWFsKiogcHJlc2VudGF0aW9uIGFuZCBbZG9jdW1lbnQgcmVmZXJlbmNlXVtkZXN0aW5hdGlvbl0uDQoNCi0gTmVzdGVkIGxpc3QNCiAgLSBDaGlsZCB3aXRoIGFuIGlubmVyIHJ1bGUNCg0KICAgIC0tLQ0KDQpgYGB0ZXh0DQotLS0NCkxpdGVyYWwgZmVuY2VkIHNlcGFyYXRvcg0KYGBgDQoNCi0tLQ0KDQojIExvY2FsIGltYWdlIGFuZCB0YWJsZQ0KDQohW1tTbGlkZXMgbWVudXMgcGljdHVyZS5zdmddXQ0KDQp8IFBhcnQgfCBTdGF0ZSB8DQp8IC0tLSB8IC0tLSB8DQp8IFNvdXJjZSB8IFByZXNlcnZlZCDOqSB8DQoNCj4gWyFub3RlXSBQcmVzZW50ZXIgbm90ZQ0KPiBSZXByZXNlbnRhdGl2ZSBuZXN0ZWQgTWFya2Rvd24uDQoNCi0tLQ0KDQojIEZpbmFsIHNsaWRlDQoNClNhdmVkIGZpbmFsIGNvbnRlbnQuDQoNCltkZXN0aW5hdGlvbl06IC4vU2xpZGVzJTIwbWVudXMlMjBkZXN0aW5hdGlvbi5tZA0K"
+          },
+          {
+            "path": "Slides menus popup.md",
+            "bytes": 526,
+            "sha256": "bf15cceba23ed01516a4036abf4804bd57fccd6cca5804955cd968afa5d29624",
+            "base64": "77u/LS0tDQp0aXRsZTogU3ludGhldGljIGxvY2FsIGRlY2sNCi0tLQ0KDQojIFNsaWRlcyBwb3B1cCDOqQ0KDQpBICoqcmVhbCoqIHByZXNlbnRhdGlvbiBhbmQgW2RvY3VtZW50IHJlZmVyZW5jZV1bZGVzdGluYXRpb25dLg0KDQotIE5lc3RlZCBsaXN0DQogIC0gQ2hpbGQgd2l0aCBhbiBpbm5lciBydWxlDQoNCiAgICAtLS0NCg0KYGBgdGV4dA0KLS0tDQpMaXRlcmFsIGZlbmNlZCBzZXBhcmF0b3INCmBgYA0KDQotLS0NCg0KIyBMb2NhbCBpbWFnZSBhbmQgdGFibGUNCg0KIVtbU2xpZGVzIG1lbnVzIHBpY3R1cmUuc3ZnXV0NCg0KfCBQYXJ0IHwgU3RhdGUgfA0KfCAtLS0gfCAtLS0gfA0KfCBTb3VyY2UgfCBQcmVzZXJ2ZWQgzqkgfA0KDQo+IFshbm90ZV0gUHJlc2VudGVyIG5vdGUNCj4gUmVwcmVzZW50YXRpdmUgbmVzdGVkIE1hcmtkb3duLg0KDQotLS0NCg0KIyBGaW5hbCBzbGlkZQ0KDQpTYXZlZCBmaW5hbCBjb250ZW50Lg0KDQpbZGVzdGluYXRpb25dOiAuL1NsaWRlcyUyMG1lbnVzJTIwZGVzdGluYXRpb24ubWQNCg=="
+          },
+          {
+            "path": "Slides menus selected.md",
+            "bytes": 119,
+            "sha256": "ca7a7492de1732147f6be3e38aa697df73c7375baff4e6991e68beddd197f4cc",
+            "base64": "IyBGaWxlcyB0YXJnZXQgzqkKCltPcGVuIHRoZSBhY3R1YWwgZGVzdGluYXRpb25dKC4vU2xpZGVzJTIwbWVudXMlMjBkZXN0aW5hdGlvbi5tZCkuCgotLS0KCiMgU2F2ZWQgdGFyZ2V0IHNlY29uZCBzbGlkZQo="
+          },
+          {
+            "path": "Slides menus destination.md",
+            "bytes": 59,
+            "sha256": "22a876241a15b8de7a5cc6ae632c62f53eb90f13e95bb42596373af0366ed020",
+            "base64": "IyBTbGlkZXMgZGVzdGluYXRpb24gzqkKClN5bnRoZXRpYyBsb2NhbCBsaW5rIGRlc3RpbmF0aW9uLgo="
+          },
+          {
+            "path": "Slides menus picture.svg",
+            "bytes": 259,
+            "sha256": "40e10b85d8b405f99171757a41d6307bc35b17643e83253d7b8055182fd68194",
+            "base64": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMjQwIDEwMCI+PHJlY3Qgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMiIgZmlsbD0iIzY3NTRhZSIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iNTAiIHI9IjI0IiBmaWxsPSIjY2ZjNWZmIi8+PHRleHQgeD0iODgiIHk9IjU4IiBmb250LXNpemU9IjIyIiBmaWxsPSJ3aGl0ZSI+TG9jYWwgzqk8L3RleHQ+PC9zdmc+Cg=="
+          },
+          {
+            "path": "SVG embed acceptance.md",
+            "bytes": 210,
+            "sha256": "e1c07db4645b80cc88737f0c83783f58c13a2b6e0f276fcba338e338194369fd",
+            "base64": "IyBMb2NhbCBTVkcgZW1iZWRzIM6pCgpPcmRpbmFyeSBsb2NhbCBTVkcsIHJlbW92ZWQgYWN0aXZlL2V4dGVybmFsIGNvbnRlbnQsIHRoZW4gbWFsZm9ybWVkIFhNTC4gU3ludGhldGljIGxvY2FsIGZpeHR1cmVzLgoKIVtbU2xpZGVzIG1lbnVzIHBpY3R1cmUuc3ZnXV0KCiFbW1NWRyBlbWJlZCB1bnNhZmUuc3ZnXV0KCiFbW1NWRyBlbWJlZCBtYWxmb3JtZWQuc3ZnXV0K"
+          },
+          {
+            "path": "SVG embed unsafe.svg",
+            "bytes": 498,
+            "sha256": "b3ca86007f948ab0214278b0853950abcd1e031fc5649698a3ae2cc5970ad127",
+            "base64": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMTAwIiBvbmxvYWQ9Imdsb2JhbFRoaXMuX19zbG9wc2lkaWFuU3ZnRXhlY3V0ZWQ9dHJ1ZSI+PHNjcmlwdD5nbG9iYWxUaGlzLl9fc2xvcHNpZGlhblN2Z0V4ZWN1dGVkPXRydWU8L3NjcmlwdD48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMjQwIiBoZWlnaHQ9IjEwMCI+PHAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiPkFjdGl2ZSBmb3JlaWduIG1hcmt1cDwvcD48L2ZvcmVpZ25PYmplY3Q+PGltYWdlIGhyZWY9Imh0dHBzOi8vc2xvcHNpZGlhbi1zdmcuaW52YWxpZC9sZWFrLnBuZyIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxMDAiLz48cmVjdCB3aWR0aD0iMjQwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzM1NjM0YyIvPjx0ZXh0IHg9IjE0IiB5PSI1OCIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMjAiPlNhbml0aXplZCBsb2NhbCDOqTwvdGV4dD48L3N2Zz4K"
+          },
+          {
+            "path": "SVG embed malformed.svg",
+            "bytes": 53,
+            "sha256": "5554cf5cbaa47a909856a0907e276849c65066838026b878329877ad26da100a",
+            "base64": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0Pjwvc3ZnPgo="
+          },
+          {
+            "path": "Image menus center.md",
+            "bytes": 64,
+            "sha256": "0f41bc573315fd5816e404ddc3f719533cb34d8eff4d6b7a1711e05ff7e10d9b",
+            "base64": "IyBJbWFnZSBtZW51cyBjZW50ZXIKCltbSW1hZ2UgbWVudXMgcGVlcl1dIFtbSW1hZ2UgbWVudXMgJiDOu11dCg=="
+          },
+          {
+            "path": "Image menus peer.md",
+            "bytes": 30,
+            "sha256": "9ed11187b59ae94f59cf46d72d8d19070c31a426cda2e40a8790c5eb78572f4a",
+            "base64": "IyBJbmRlcGVuZGVudCBpbWFnZS1tZW51IHBlZXIK"
+          },
+          {
+            "path": "Image menus isolated.md",
+            "bytes": 22,
+            "sha256": "73f28edd22b0e26da9ec696104f3e53ac2797be213f6fc7d00337dab6a462330",
+            "base64": "IyBJc29sYXRlZCBncmFwaCBub2RlCg=="
+          },
+          {
+            "path": "Image menus & λ.md",
+            "bytes": 27,
+            "sha256": "c0ef39ee159b06f43a6b3f265ad0150f78f4a9ef333ce5f9c98f2533bea9a35a",
+            "base64": "IyBMaXRlcmFsIGdyYXBoIGxhYmVsICYgzrsK"
+          },
+          {
+            "path": "Image menus board.canvas",
+            "bytes": 1450,
+            "sha256": "0eec3b7265fa86fcc72ed3cb26ebc9e9b5f1531baeeb6f330322d2f2cf8b98f0",
+            "base64": "ewogICJub2RlcyI6IFsKICAgIHsKICAgICAgImlkIjogImEiLAogICAgICAidHlwZSI6ICJ0ZXh0IiwKICAgICAgInRleHQiOiAiIyBJbWFnZSBtZW51IHNuYXBzaG90XG5cblN5bnRoZXRpYyBsb2NhbCBDYW52YXMuIiwKICAgICAgIngiOiAwLAogICAgICAieSI6IDAsCiAgICAgICJ3aWR0aCI6IDMwMCwKICAgICAgImhlaWdodCI6IDE4MCwKICAgICAgImNvbG9yIjogIjQiCiAgICB9LAogICAgewogICAgICAiaWQiOiAiYiIsCiAgICAgICJ0eXBlIjogInRleHQiLAogICAgICAidGV4dCI6ICJTZWNvbmQgY2FyZCIsCiAgICAgICJ4IjogNDEwLAogICAgICAieSI6IDEwMCwKICAgICAgIndpZHRoIjogMjYwLAogICAgICAiaGVpZ2h0IjogMTUwCiAgICB9LAogICAgewogICAgICAiaWQiOiAic291cmNlIiwKICAgICAgInR5cGUiOiAiZmlsZSIsCiAgICAgICJmaWxlIjogIkltYWdlIG1lbnVzIGNlbnRlci5tZCIsCiAgICAgICJ4IjogMCwKICAgICAgInkiOiAzMDAsCiAgICAgICJ3aWR0aCI6IDMwMCwKICAgICAgImhlaWdodCI6IDE4MAogICAgfSwKICAgIHsKICAgICAgImlkIjogIm1pc3NpbmciLAogICAgICAidHlwZSI6ICJmaWxlIiwKICAgICAgImZpbGUiOiAiSW1hZ2UgbWVudXMgbWlzc2luZy5tZCIsCiAgICAgICJ4IjogNDEwLAogICAgICAieSI6IDMwMCwKICAgICAgIndpZHRoIjogMjYwLAogICAgICAiaGVpZ2h0IjogMTgwCiAgICB9LAogICAgewogICAgICAiaWQiOiAiY29tbWFuZC1ncm91cC1maXJzdCIsCiAgICAgICJ0eXBlIjogImdyb3VwIiwKICAgICAgImxhYmVsIjogIlBsYW5uaW5nIM6pIiwKICAgICAgIngiOiAtNDAsCiAgICAgICJ5IjogLTQwLAogICAgICAid2lkdGgiOiA3NjAsCiAgICAgICJoZWlnaHQiOiA1ODAsCiAgICAgICJjb2xvciI6ICIyIgogICAgfSwKICAgIHsKICAgICAgImlkIjogImNvbW1hbmQtZ3JvdXAtc2Vjb25kIiwKICAgICAgInR5cGUiOiAiZ3JvdXAiLAogICAgICAibGFiZWwiOiAiUGxhbm5pbmcgzqkiLAogICAgICAieCI6IDkwMCwKICAgICAgInkiOiAwLAogICAgICAid2lkdGgiOiA2MDAsCiAgICAgICJoZWlnaHQiOiA0ODAsCiAgICAgICJjb2xvciI6ICIzIgogICAgfSwKICAgIHsKICAgICAgImlkIjogImNvbW1hbmQtZ3JvdXAtdW50aXRsZWQiLAogICAgICAidHlwZSI6ICJncm91cCIsCiAgICAgICJsYWJlbCI6ICIiLAogICAgICAieCI6IDE2MDAsCiAgICAgICJ5IjogLTgwLAogICAgICAid2lkdGgiOiA2MDAsCiAgICAgICJoZWlnaHQiOiA0ODAsCiAgICAgICJjb2xvciI6ICI1IgogICAgfQogIF0sCiAgImVkZ2VzIjogWwogICAgewogICAgICAiaWQiOiAiYWIiLAogICAgICAiZnJvbU5vZGUiOiAiYSIsCiAgICAgICJ0b05vZGUiOiAiYiIsCiAgICAgICJsYWJlbCI6ICJMb2NhbCBleHBvcnQiCiAgICB9CiAgXSwKICAiZml4dHVyZSI6IHsKICAgICJzeW50aGV0aWMiOiB0cnVlCiAgfQp9Cg=="
+          },
+          {
+            "path": "Image menus popup.canvas",
+            "bytes": 1469,
+            "sha256": "38be9a751dac2d37662f9cbe6d4cecdc484d3b6f369bb75ac652bc6dbd8faa81",
+            "base64": "ewogICJub2RlcyI6IFsKICAgIHsKICAgICAgImlkIjogImEiLAogICAgICAidHlwZSI6ICJ0ZXh0IiwKICAgICAgInRleHQiOiAiIyBJbWFnZSBtZW51IHNuYXBzaG90XG5cblN5bnRoZXRpYyBsb2NhbCBDYW52YXMuIiwKICAgICAgIngiOiAwLAogICAgICAieSI6IDAsCiAgICAgICJ3aWR0aCI6IDMwMCwKICAgICAgImhlaWdodCI6IDE4MCwKICAgICAgImNvbG9yIjogIjQiCiAgICB9LAogICAgewogICAgICAiaWQiOiAiYiIsCiAgICAgICJ0eXBlIjogInRleHQiLAogICAgICAidGV4dCI6ICJTZWNvbmQgY2FyZCIsCiAgICAgICJ4IjogNDEwLAogICAgICAieSI6IDEwMCwKICAgICAgIndpZHRoIjogMjYwLAogICAgICAiaGVpZ2h0IjogMTUwCiAgICB9LAogICAgewogICAgICAiaWQiOiAic291cmNlIiwKICAgICAgInR5cGUiOiAiZmlsZSIsCiAgICAgICJmaWxlIjogIkltYWdlIG1lbnVzIGNlbnRlci5tZCIsCiAgICAgICJ4IjogMCwKICAgICAgInkiOiAzMDAsCiAgICAgICJ3aWR0aCI6IDMwMCwKICAgICAgImhlaWdodCI6IDE4MAogICAgfSwKICAgIHsKICAgICAgImlkIjogIm1pc3NpbmciLAogICAgICAidHlwZSI6ICJmaWxlIiwKICAgICAgImZpbGUiOiAiSW1hZ2UgbWVudXMgbWlzc2luZy5tZCIsCiAgICAgICJ4IjogNDEwLAogICAgICAieSI6IDMwMCwKICAgICAgIndpZHRoIjogMjYwLAogICAgICAiaGVpZ2h0IjogMTgwCiAgICB9LAogICAgewogICAgICAiaWQiOiAiY29tbWFuZC1ncm91cC1maXJzdCIsCiAgICAgICJ0eXBlIjogImdyb3VwIiwKICAgICAgImxhYmVsIjogIlBsYW5uaW5nIM6pIiwKICAgICAgIngiOiAtNDAsCiAgICAgICJ5IjogLTQwLAogICAgICAid2lkdGgiOiA3NjAsCiAgICAgICJoZWlnaHQiOiA1ODAsCiAgICAgICJjb2xvciI6ICIyIgogICAgfSwKICAgIHsKICAgICAgImlkIjogImNvbW1hbmQtZ3JvdXAtc2Vjb25kIiwKICAgICAgInR5cGUiOiAiZ3JvdXAiLAogICAgICAibGFiZWwiOiAiUGxhbm5pbmcgzqkiLAogICAgICAieCI6IDkwMCwKICAgICAgInkiOiAwLAogICAgICAid2lkdGgiOiA2MDAsCiAgICAgICJoZWlnaHQiOiA0ODAsCiAgICAgICJjb2xvciI6ICIzIgogICAgfSwKICAgIHsKICAgICAgImlkIjogImNvbW1hbmQtZ3JvdXAtdW50aXRsZWQiLAogICAgICAidHlwZSI6ICJncm91cCIsCiAgICAgICJsYWJlbCI6ICIiLAogICAgICAieCI6IDE2MDAsCiAgICAgICJ5IjogLTgwLAogICAgICAid2lkdGgiOiA2MDAsCiAgICAgICJoZWlnaHQiOiA0ODAsCiAgICAgICJjb2xvciI6ICI1IgogICAgfQogIF0sCiAgImVkZ2VzIjogWwogICAgewogICAgICAiaWQiOiAiYWIiLAogICAgICAiZnJvbU5vZGUiOiAiYSIsCiAgICAgICJ0b05vZGUiOiAiYiIsCiAgICAgICJsYWJlbCI6ICJMb2NhbCBleHBvcnQiCiAgICB9CiAgXSwKICAiZml4dHVyZSI6IHsKICAgICJzeW50aGV0aWMiOiB0cnVlLAogICAgInBvcHVwIjogdHJ1ZQogIH0KfQo="
+          },
+          {
+            "path": "Image menus empty.canvas",
+            "bytes": 66,
+            "sha256": "ad516b320b4737403d5ac531a3a23ce600cc7455af1dcbce12368b11b647503e",
+            "base64": "eyJub2RlcyI6W10sImVkZ2VzIjpbXSwiZml4dHVyZSI6eyJzeW50aGV0aWMiOnRydWUsImVtcHR5Ijp0cnVlfX0K"
+          }
+        ],
+        "before": {
+          "files": [
+            {
+              "path": ".obsidian/app.json",
+              "bytes": 134,
+              "sha256": "313b16826c526340dbbed39b92669e9ad059be1ede8a3b4ac4ce30ac65fdcbf4"
+            },
+            {
+              "path": ".obsidian/appearance.json",
+              "bytes": 49,
+              "sha256": "fc5eb9e2702896beeea1ff066ef4bca34319358f343098b0d73c3d008eadf814"
+            },
+            {
+              "path": ".obsidian/community-plugins.json",
+              "bytes": 3,
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": ".obsidian/core-plugins.json",
+              "bytes": 163,
+              "sha256": "d535bf0d525cf0d99798172786bb8ed955427d0aaacbb1bfd37aae30b497fe02"
+            },
+            {
+              "path": ".obsidian/vault-dotnet-workspace.json",
+              "bytes": 2189,
+              "sha256": "a89d5087287e4f25dbdc70f532c2ef44384e3435deb40ed5e3d69c4151851870"
+            },
+            {
+              "path": "Attachment.bin",
+              "bytes": 4,
+              "sha256": "d7c309cb895033e0b0ecab1093e0769f48ae8f59552dc1161f41910e04080cd7"
+            },
+            {
+              "path": "CRLF.md",
+              "bytes": 53,
+              "sha256": "be604abdaf12ab225ed1e278a2be6355ee7c27f987c161ea8b318f1177c3ba3b"
+            },
+            {
+              "path": "Image menus & λ.md",
+              "bytes": 27,
+              "sha256": "c0ef39ee159b06f43a6b3f265ad0150f78f4a9ef333ce5f9c98f2533bea9a35a"
+            },
+            {
+              "path": "Image menus board.canvas",
+              "bytes": 1450,
+              "sha256": "0eec3b7265fa86fcc72ed3cb26ebc9e9b5f1531baeeb6f330322d2f2cf8b98f0"
+            },
+            {
+              "path": "Image menus center.md",
+              "bytes": 64,
+              "sha256": "0f41bc573315fd5816e404ddc3f719533cb34d8eff4d6b7a1711e05ff7e10d9b"
+            },
+            {
+              "path": "Image menus empty.canvas",
+              "bytes": 66,
+              "sha256": "ad516b320b4737403d5ac531a3a23ce600cc7455af1dcbce12368b11b647503e"
+            },
+            {
+              "path": "Image menus isolated.md",
+              "bytes": 22,
+              "sha256": "73f28edd22b0e26da9ec696104f3e53ac2797be213f6fc7d00337dab6a462330"
+            },
+            {
+              "path": "Image menus peer.md",
+              "bytes": 30,
+              "sha256": "9ed11187b59ae94f59cf46d72d8d19070c31a426cda2e40a8790c5eb78572f4a"
+            },
+            {
+              "path": "Image menus popup.canvas",
+              "bytes": 1469,
+              "sha256": "38be9a751dac2d37662f9cbe6d4cecdc484d3b6f369bb75ac652bc6dbd8faa81"
+            },
+            {
+              "path": "Slides menus destination.md",
+              "bytes": 59,
+              "sha256": "22a876241a15b8de7a5cc6ae632c62f53eb90f13e95bb42596373af0366ed020"
+            },
+            {
+              "path": "Slides menus main.md",
+              "bytes": 525,
+              "sha256": "c7a576ea07f1d475670663f3651cce00a14b8453307dee433949931cdb77bd23"
+            },
+            {
+              "path": "Slides menus picture.svg",
+              "bytes": 259,
+              "sha256": "40e10b85d8b405f99171757a41d6307bc35b17643e83253d7b8055182fd68194"
+            },
+            {
+              "path": "Slides menus popup.md",
+              "bytes": 526,
+              "sha256": "bf15cceba23ed01516a4036abf4804bd57fccd6cca5804955cd968afa5d29624"
+            },
+            {
+              "path": "Slides menus selected.md",
+              "bytes": 119,
+              "sha256": "ca7a7492de1732147f6be3e38aa697df73c7375baff4e6991e68beddd197f4cc"
+            },
+            {
+              "path": "SVG embed acceptance.md",
+              "bytes": 210,
+              "sha256": "e1c07db4645b80cc88737f0c83783f58c13a2b6e0f276fcba338e338194369fd"
+            },
+            {
+              "path": "SVG embed malformed.svg",
+              "bytes": 53,
+              "sha256": "5554cf5cbaa47a909856a0907e276849c65066838026b878329877ad26da100a"
+            },
+            {
+              "path": "SVG embed unsafe.svg",
+              "bytes": 498,
+              "sha256": "b3ca86007f948ab0214278b0853950abcd1e031fc5649698a3ae2cc5970ad127"
+            },
+            {
+              "path": "Welcome.md",
+              "bytes": 44,
+              "sha256": "2c314efbe1d3cffdc3f33057b51c19dd874970992884b72270bf5369627421e3"
+            }
+          ],
+          "folders": [
+            ".obsidian"
+          ]
+        },
+        "layout": "{\"version\":1,\"main\":{\"id\":\"ceafabe7-01e5-4c3d-9bc1-c3e569147ac2\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"874fad2c-6382-48f1-bce0-91b84a0e3f36\",\"type\":\"tabs\",\"children\":[{\"id\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-navigation\":{\"lastMainLeaf\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"lastFile\":\"Welcome.md\"}}}",
+        "originalOwnerProofBefore": {
+          "current": true,
+          "tree": true,
+          "active": true,
+          "leaves": true,
+          "sessions": true
+        },
+        "workspaceSerialization": {
+          "path": ".obsidian/vault-dotnet-workspace.json",
+          "excludedFromExactByteComparison": ".obsidian/vault-dotnet-workspace.json",
+          "before": {
+            "path": ".obsidian/vault-dotnet-workspace.json",
+            "bytes": 2189,
+            "sha256": "a89d5087287e4f25dbdc70f532c2ef44384e3435deb40ed5e3d69c4151851870",
+            "base64": "ewogICJ2ZXJzaW9uIjogMSwKICAibWFpbiI6IHsKICAgICJpZCI6ICJjZWFmYWJlNy0wMWU1LTRjM2QtOWJjMS1jM2U1NjkxNDdhYzIiLAogICAgInR5cGUiOiAic3BsaXQiLAogICAgImRpcmVjdGlvbiI6ICJ2ZXJ0aWNhbCIsCiAgICAiY2hpbGRyZW4iOiBbCiAgICAgIHsKICAgICAgICAiaWQiOiAiODc0ZmFkMmMtNjM4Mi00OGYxLWJjZTAtOTFiODRhMGUzZjM2IiwKICAgICAgICAidHlwZSI6ICJ0YWJzIiwKICAgICAgICAiY2hpbGRyZW4iOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJpZCI6ICIyYzdjNjFiNS0xMWU3LTRjYjctOTg1ZS0yOGYxNDRjZjkwYzQiLAogICAgICAgICAgICAidHlwZSI6ICJsZWFmIiwKICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICJ0eXBlIjogIm1hcmtkb3duIiwKICAgICAgICAgICAgICAic3RhdGUiOiB7CiAgICAgICAgICAgICAgICAiZmlsZSI6ICJXZWxjb21lLm1kIiwKICAgICAgICAgICAgICAgICJtb2RlIjogInNvdXJjZSIsCiAgICAgICAgICAgICAgICAic291cmNlIjogZmFsc2UKICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICJwaW5uZWQiOiBmYWxzZQogICAgICAgICAgICB9CiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiY3VycmVudFRhYiI6IDAKICAgICAgfQogICAgXQogIH0sCiAgImFjdGl2ZSI6ICIyYzdjNjFiNS0xMWU3LTRjYjctOTg1ZS0yOGYxNDRjZjkwYzQiLAogICJsZWZ0IjogewogICAgIndpZHRoIjogMzAwLAogICAgImNvbGxhcHNlZCI6IGZhbHNlCiAgfSwKICAicmlnaHQiOiB7CiAgICAid2lkdGgiOiAzMDAsCiAgICAiY29sbGFwc2VkIjogdHJ1ZQogIH0sCiAgInZpZXdzIjogewogICAgIndvcmtzcGFjZS1oaXN0b3J5IjogewogICAgICAidmVyc2lvbiI6IDEsCiAgICAgICJsZWF2ZXMiOiB7CiAgICAgICAgIjJjN2M2MWI1LTExZTctNGNiNy05ODVlLTI4ZjE0NGNmOTBjNCI6IHsKICAgICAgICAgICJpbmRleCI6IDAsCiAgICAgICAgICAiZW50cmllcyI6IFsKICAgICAgICAgICAgewogICAgICAgICAgICAgICJ0aXRsZSI6ICJXZWxjb21lIiwKICAgICAgICAgICAgICAiaWNvbiI6ICJmaWxlIiwKICAgICAgICAgICAgICAidHlwZSI6ICJtYXJrZG93biIsCiAgICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICAgImZpbGUiOiAiV2VsY29tZS5tZCIsCiAgICAgICAgICAgICAgICAibW9kZSI6ICJzb3VyY2UiLAogICAgICAgICAgICAgICAgInNvdXJjZSI6IGZhbHNlCiAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAiZVN0YXRlIjogewogICAgICAgICAgICAgICAgImN1cnNvciI6IHsKICAgICAgICAgICAgICAgICAgImZyb20iOiB7CiAgICAgICAgICAgICAgICAgICAgImxpbmUiOiAwLAogICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgInRvIjogewogICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgICAic2VsZWN0aW9ucyI6IFsKICAgICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgICJhbmNob3IiOiB7CiAgICAgICAgICAgICAgICAgICAgICAibGluZSI6IDAsCiAgICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgICAiaGVhZCI6IHsKICAgICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIF0sCiAgICAgICAgICAgICAgICAibWFpbiI6IDAsCiAgICAgICAgICAgICAgICAic2Nyb2xsIjogMAogICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgICAgXQogICAgICAgIH0KICAgICAgfQogICAgfSwKICAgICJ3b3Jrc3BhY2UtbmF2aWdhdGlvbiI6IHsKICAgICAgImxhc3RNYWluTGVhZiI6ICIyYzdjNjFiNS0xMWU3LTRjYjctOTg1ZS0yOGYxNDRjZjkwYzQiLAogICAgICAibGFzdEZpbGUiOiAiV2VsY29tZS5tZCIKICAgIH0sCiAgICAid29ya3NwYWNlLXJlY2VudC1maWxlcyI6IHsKICAgICAgInBhdGhzIjogW10KICAgIH0KICB9Cn0="
+          },
+          "liveSerializedLayoutBefore": "{\"version\":1,\"main\":{\"id\":\"ceafabe7-01e5-4c3d-9bc1-c3e569147ac2\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"874fad2c-6382-48f1-bce0-91b84a0e3f36\",\"type\":\"tabs\",\"children\":[{\"id\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-history\":{\"version\":1,\"leaves\":{\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\":{\"index\":0,\"entries\":[{\"title\":\"Welcome\",\"icon\":\"file\",\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"eState\":{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"selections\":[{\"anchor\":{\"line\":0,\"ch\":0},\"head\":{\"line\":0,\"ch\":0}}],\"main\":0,\"scroll\":0}}]}}},\"workspace-navigation\":{\"lastMainLeaf\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"lastFile\":\"Welcome.md\"}}}",
+          "reason": "The actual managed WorkspaceLayout is saved with a freshly captured current-entry location. Full public layout, recents, history indices/types/states and opaque data remain exact; only known current cursor/selections/main/scroll captures may differ, with every difference retained.",
+          "after": {
+            "path": ".obsidian/vault-dotnet-workspace.json",
+            "bytes": 2189,
+            "sha256": "a89d5087287e4f25dbdc70f532c2ef44384e3435deb40ed5e3d69c4151851870",
+            "base64": "ewogICJ2ZXJzaW9uIjogMSwKICAibWFpbiI6IHsKICAgICJpZCI6ICJjZWFmYWJlNy0wMWU1LTRjM2QtOWJjMS1jM2U1NjkxNDdhYzIiLAogICAgInR5cGUiOiAic3BsaXQiLAogICAgImRpcmVjdGlvbiI6ICJ2ZXJ0aWNhbCIsCiAgICAiY2hpbGRyZW4iOiBbCiAgICAgIHsKICAgICAgICAiaWQiOiAiODc0ZmFkMmMtNjM4Mi00OGYxLWJjZTAtOTFiODRhMGUzZjM2IiwKICAgICAgICAidHlwZSI6ICJ0YWJzIiwKICAgICAgICAiY2hpbGRyZW4iOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJpZCI6ICIyYzdjNjFiNS0xMWU3LTRjYjctOTg1ZS0yOGYxNDRjZjkwYzQiLAogICAgICAgICAgICAidHlwZSI6ICJsZWFmIiwKICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICJ0eXBlIjogIm1hcmtkb3duIiwKICAgICAgICAgICAgICAic3RhdGUiOiB7CiAgICAgICAgICAgICAgICAiZmlsZSI6ICJXZWxjb21lLm1kIiwKICAgICAgICAgICAgICAgICJtb2RlIjogInNvdXJjZSIsCiAgICAgICAgICAgICAgICAic291cmNlIjogZmFsc2UKICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICJwaW5uZWQiOiBmYWxzZQogICAgICAgICAgICB9CiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiY3VycmVudFRhYiI6IDAKICAgICAgfQogICAgXQogIH0sCiAgImFjdGl2ZSI6ICIyYzdjNjFiNS0xMWU3LTRjYjctOTg1ZS0yOGYxNDRjZjkwYzQiLAogICJsZWZ0IjogewogICAgIndpZHRoIjogMzAwLAogICAgImNvbGxhcHNlZCI6IGZhbHNlCiAgfSwKICAicmlnaHQiOiB7CiAgICAid2lkdGgiOiAzMDAsCiAgICAiY29sbGFwc2VkIjogdHJ1ZQogIH0sCiAgInZpZXdzIjogewogICAgIndvcmtzcGFjZS1oaXN0b3J5IjogewogICAgICAidmVyc2lvbiI6IDEsCiAgICAgICJsZWF2ZXMiOiB7CiAgICAgICAgIjJjN2M2MWI1LTExZTctNGNiNy05ODVlLTI4ZjE0NGNmOTBjNCI6IHsKICAgICAgICAgICJpbmRleCI6IDAsCiAgICAgICAgICAiZW50cmllcyI6IFsKICAgICAgICAgICAgewogICAgICAgICAgICAgICJ0aXRsZSI6ICJXZWxjb21lIiwKICAgICAgICAgICAgICAiaWNvbiI6ICJmaWxlIiwKICAgICAgICAgICAgICAidHlwZSI6ICJtYXJrZG93biIsCiAgICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICAgImZpbGUiOiAiV2VsY29tZS5tZCIsCiAgICAgICAgICAgICAgICAibW9kZSI6ICJzb3VyY2UiLAogICAgICAgICAgICAgICAgInNvdXJjZSI6IGZhbHNlCiAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAiZVN0YXRlIjogewogICAgICAgICAgICAgICAgImN1cnNvciI6IHsKICAgICAgICAgICAgICAgICAgImZyb20iOiB7CiAgICAgICAgICAgICAgICAgICAgImxpbmUiOiAwLAogICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgInRvIjogewogICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgICAic2VsZWN0aW9ucyI6IFsKICAgICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgICJhbmNob3IiOiB7CiAgICAgICAgICAgICAgICAgICAgICAibGluZSI6IDAsCiAgICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgICAiaGVhZCI6IHsKICAgICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIF0sCiAgICAgICAgICAgICAgICAibWFpbiI6IDAsCiAgICAgICAgICAgICAgICAic2Nyb2xsIjogMAogICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgICAgXQogICAgICAgIH0KICAgICAgfQogICAgfSwKICAgICJ3b3Jrc3BhY2UtbmF2aWdhdGlvbiI6IHsKICAgICAgImxhc3RNYWluTGVhZiI6ICIyYzdjNjFiNS0xMWU3LTRjYjctOTg1ZS0yOGYxNDRjZjkwYzQiLAogICAgICAibGFzdEZpbGUiOiAiV2VsY29tZS5tZCIKICAgIH0sCiAgICAid29ya3NwYWNlLXJlY2VudC1maWxlcyI6IHsKICAgICAgInBhdGhzIjogW10KICAgIH0KICB9Cn0="
+          },
+          "liveSerializedLayoutAfter": "{\"version\":1,\"main\":{\"id\":\"ceafabe7-01e5-4c3d-9bc1-c3e569147ac2\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"874fad2c-6382-48f1-bce0-91b84a0e3f36\",\"type\":\"tabs\",\"children\":[{\"id\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-history\":{\"version\":1,\"leaves\":{\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\":{\"index\":0,\"entries\":[{\"title\":\"Welcome\",\"icon\":\"file\",\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"eState\":{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"selections\":[{\"anchor\":{\"line\":0,\"ch\":0},\"head\":{\"line\":0,\"ch\":0}}],\"main\":0,\"scroll\":0}}]}}},\"workspace-navigation\":{\"lastMainLeaf\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"lastFile\":\"Welcome.md\"}}}",
+          "semanticLayoutExact": true,
+          "recentsExact": true,
+          "opaqueFieldsExact": true,
+          "savedHistoryMatchesLiveSerializerCapture": true,
+          "originalHistoriesExactExceptCurrentLocationCapture": true,
+          "permittedCurrentLocationChanges": []
+        },
+        "exclusiveCreate": "serialized absence check and actual OPFS create; not an external-folder atomicity claim",
+        "preferenceCleanup": {
+          "status": "passed",
+          "before": {
+            "entries": [
+              {
+                "id": "file-explorer-sidebar",
+                "present": false
+              },
+              {
+                "id": "sidebars",
+                "present": false
+              }
+            ],
+            "folders": [],
+            "capturedBeforeScenarioFixtures": true
+          },
+          "beforeRestore": {
+            "stableFrames": 3,
+            "folders": [],
+            "events": [],
+            "layout": "{\"version\":1,\"main\":{\"id\":\"ceafabe7-01e5-4c3d-9bc1-c3e569147ac2\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"874fad2c-6382-48f1-bce0-91b84a0e3f36\",\"type\":\"tabs\",\"children\":[{\"id\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-navigation\":{\"lastMainLeaf\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"lastFile\":\"Welcome.md\"}}}",
+            "entries": [
+              {
+                "id": "file-explorer-sidebar",
+                "present": false
+              },
+              {
+                "id": "sidebars",
+                "present": false
+              }
+            ],
+            "owner": {
+              "current": true,
+              "tree": true,
+              "active": true,
+              "leaves": true,
+              "sessions": true
+            }
+          },
+          "inventoryBeforeRestore": {
+            "files": [
+              {
+                "path": ".obsidian/app.json",
+                "bytes": 134,
+                "sha256": "313b16826c526340dbbed39b92669e9ad059be1ede8a3b4ac4ce30ac65fdcbf4"
+              },
+              {
+                "path": ".obsidian/appearance.json",
+                "bytes": 49,
+                "sha256": "fc5eb9e2702896beeea1ff066ef4bca34319358f343098b0d73c3d008eadf814"
+              },
+              {
+                "path": ".obsidian/community-plugins.json",
+                "bytes": 3,
+                "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+              },
+              {
+                "path": ".obsidian/core-plugins.json",
+                "bytes": 163,
+                "sha256": "d535bf0d525cf0d99798172786bb8ed955427d0aaacbb1bfd37aae30b497fe02"
+              },
+              {
+                "path": ".obsidian/vault-dotnet-workspace.json",
+                "bytes": 2189,
+                "sha256": "a89d5087287e4f25dbdc70f532c2ef44384e3435deb40ed5e3d69c4151851870"
+              },
+              {
+                "path": "Attachment.bin",
+                "bytes": 4,
+                "sha256": "d7c309cb895033e0b0ecab1093e0769f48ae8f59552dc1161f41910e04080cd7"
+              },
+              {
+                "path": "CRLF.md",
+                "bytes": 53,
+                "sha256": "be604abdaf12ab225ed1e278a2be6355ee7c27f987c161ea8b318f1177c3ba3b"
+              },
+              {
+                "path": "Image menus & λ.md",
+                "bytes": 27,
+                "sha256": "c0ef39ee159b06f43a6b3f265ad0150f78f4a9ef333ce5f9c98f2533bea9a35a"
+              },
+              {
+                "path": "Image menus board.canvas",
+                "bytes": 1450,
+                "sha256": "0eec3b7265fa86fcc72ed3cb26ebc9e9b5f1531baeeb6f330322d2f2cf8b98f0"
+              },
+              {
+                "path": "Image menus center.md",
+                "bytes": 64,
+                "sha256": "0f41bc573315fd5816e404ddc3f719533cb34d8eff4d6b7a1711e05ff7e10d9b"
+              },
+              {
+                "path": "Image menus empty.canvas",
+                "bytes": 66,
+                "sha256": "ad516b320b4737403d5ac531a3a23ce600cc7455af1dcbce12368b11b647503e"
+              },
+              {
+                "path": "Image menus isolated.md",
+                "bytes": 22,
+                "sha256": "73f28edd22b0e26da9ec696104f3e53ac2797be213f6fc7d00337dab6a462330"
+              },
+              {
+                "path": "Image menus peer.md",
+                "bytes": 30,
+                "sha256": "9ed11187b59ae94f59cf46d72d8d19070c31a426cda2e40a8790c5eb78572f4a"
+              },
+              {
+                "path": "Image menus popup.canvas",
+                "bytes": 1469,
+                "sha256": "38be9a751dac2d37662f9cbe6d4cecdc484d3b6f369bb75ac652bc6dbd8faa81"
+              },
+              {
+                "path": "Slides menus destination.md",
+                "bytes": 59,
+                "sha256": "22a876241a15b8de7a5cc6ae632c62f53eb90f13e95bb42596373af0366ed020"
+              },
+              {
+                "path": "Slides menus main.md",
+                "bytes": 525,
+                "sha256": "c7a576ea07f1d475670663f3651cce00a14b8453307dee433949931cdb77bd23"
+              },
+              {
+                "path": "Slides menus picture.svg",
+                "bytes": 259,
+                "sha256": "40e10b85d8b405f99171757a41d6307bc35b17643e83253d7b8055182fd68194"
+              },
+              {
+                "path": "Slides menus popup.md",
+                "bytes": 526,
+                "sha256": "bf15cceba23ed01516a4036abf4804bd57fccd6cca5804955cd968afa5d29624"
+              },
+              {
+                "path": "Slides menus selected.md",
+                "bytes": 119,
+                "sha256": "ca7a7492de1732147f6be3e38aa697df73c7375baff4e6991e68beddd197f4cc"
+              },
+              {
+                "path": "SVG embed acceptance.md",
+                "bytes": 210,
+                "sha256": "e1c07db4645b80cc88737f0c83783f58c13a2b6e0f276fcba338e338194369fd"
+              },
+              {
+                "path": "SVG embed malformed.svg",
+                "bytes": 53,
+                "sha256": "5554cf5cbaa47a909856a0907e276849c65066838026b878329877ad26da100a"
+              },
+              {
+                "path": "SVG embed unsafe.svg",
+                "bytes": 498,
+                "sha256": "b3ca86007f948ab0214278b0853950abcd1e031fc5649698a3ae2cc5970ad127"
+              },
+              {
+                "path": "Welcome.md",
+                "bytes": 44,
+                "sha256": "2c314efbe1d3cffdc3f33057b51c19dd874970992884b72270bf5369627421e3"
+              }
+            ],
+            "folders": [
+              ".obsidian"
+            ]
+          },
+          "managedWorkspaceBeforeRestore": {
+            "path": ".obsidian/vault-dotnet-workspace.json",
+            "bytes": 2189,
+            "sha256": "a89d5087287e4f25dbdc70f532c2ef44384e3435deb40ed5e3d69c4151851870",
+            "base64": "ewogICJ2ZXJzaW9uIjogMSwKICAibWFpbiI6IHsKICAgICJpZCI6ICJjZWFmYWJlNy0wMWU1LTRjM2QtOWJjMS1jM2U1NjkxNDdhYzIiLAogICAgInR5cGUiOiAic3BsaXQiLAogICAgImRpcmVjdGlvbiI6ICJ2ZXJ0aWNhbCIsCiAgICAiY2hpbGRyZW4iOiBbCiAgICAgIHsKICAgICAgICAiaWQiOiAiODc0ZmFkMmMtNjM4Mi00OGYxLWJjZTAtOTFiODRhMGUzZjM2IiwKICAgICAgICAidHlwZSI6ICJ0YWJzIiwKICAgICAgICAiY2hpbGRyZW4iOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJpZCI6ICIyYzdjNjFiNS0xMWU3LTRjYjctOTg1ZS0yOGYxNDRjZjkwYzQiLAogICAgICAgICAgICAidHlwZSI6ICJsZWFmIiwKICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICJ0eXBlIjogIm1hcmtkb3duIiwKICAgICAgICAgICAgICAic3RhdGUiOiB7CiAgICAgICAgICAgICAgICAiZmlsZSI6ICJXZWxjb21lLm1kIiwKICAgICAgICAgICAgICAgICJtb2RlIjogInNvdXJjZSIsCiAgICAgICAgICAgICAgICAic291cmNlIjogZmFsc2UKICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICJwaW5uZWQiOiBmYWxzZQogICAgICAgICAgICB9CiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiY3VycmVudFRhYiI6IDAKICAgICAgfQogICAgXQogIH0sCiAgImFjdGl2ZSI6ICIyYzdjNjFiNS0xMWU3LTRjYjctOTg1ZS0yOGYxNDRjZjkwYzQiLAogICJsZWZ0IjogewogICAgIndpZHRoIjogMzAwLAogICAgImNvbGxhcHNlZCI6IGZhbHNlCiAgfSwKICAicmlnaHQiOiB7CiAgICAid2lkdGgiOiAzMDAsCiAgICAiY29sbGFwc2VkIjogdHJ1ZQogIH0sCiAgInZpZXdzIjogewogICAgIndvcmtzcGFjZS1oaXN0b3J5IjogewogICAgICAidmVyc2lvbiI6IDEsCiAgICAgICJsZWF2ZXMiOiB7CiAgICAgICAgIjJjN2M2MWI1LTExZTctNGNiNy05ODVlLTI4ZjE0NGNmOTBjNCI6IHsKICAgICAgICAgICJpbmRleCI6IDAsCiAgICAgICAgICAiZW50cmllcyI6IFsKICAgICAgICAgICAgewogICAgICAgICAgICAgICJ0aXRsZSI6ICJXZWxjb21lIiwKICAgICAgICAgICAgICAiaWNvbiI6ICJmaWxlIiwKICAgICAgICAgICAgICAidHlwZSI6ICJtYXJrZG93biIsCiAgICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICAgImZpbGUiOiAiV2VsY29tZS5tZCIsCiAgICAgICAgICAgICAgICAibW9kZSI6ICJzb3VyY2UiLAogICAgICAgICAgICAgICAgInNvdXJjZSI6IGZhbHNlCiAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAiZVN0YXRlIjogewogICAgICAgICAgICAgICAgImN1cnNvciI6IHsKICAgICAgICAgICAgICAgICAgImZyb20iOiB7CiAgICAgICAgICAgICAgICAgICAgImxpbmUiOiAwLAogICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgInRvIjogewogICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgICAic2VsZWN0aW9ucyI6IFsKICAgICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgICJhbmNob3IiOiB7CiAgICAgICAgICAgICAgICAgICAgICAibGluZSI6IDAsCiAgICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgICAiaGVhZCI6IHsKICAgICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIF0sCiAgICAgICAgICAgICAgICAibWFpbiI6IDAsCiAgICAgICAgICAgICAgICAic2Nyb2xsIjogMAogICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgICAgXQogICAgICAgIH0KICAgICAgfQogICAgfSwKICAgICJ3b3Jrc3BhY2UtbmF2aWdhdGlvbiI6IHsKICAgICAgImxhc3RNYWluTGVhZiI6ICIyYzdjNjFiNS0xMWU3LTRjYjctOTg1ZS0yOGYxNDRjZjkwYzQiLAogICAgICAibGFzdEZpbGUiOiAiV2VsY29tZS5tZCIKICAgIH0sCiAgICAid29ya3NwYWNlLXJlY2VudC1maWxlcyI6IHsKICAgICAgInBhdGhzIjogW10KICAgIH0KICB9Cn0="
+          },
+          "projectedLayoutExact": true,
+          "declaredKeys": [
+            "file-explorer-sidebar",
+            "sidebars"
+          ],
+          "changes": [],
+          "restore": {
+            "restored": true,
+            "entries": [
+              {
+                "id": "file-explorer-sidebar",
+                "present": false
+              },
+              {
+                "id": "sidebars",
+                "present": false
+              }
+            ]
+          },
+          "afterRestore": {
+            "stableFrames": 3,
+            "folders": [],
+            "events": [],
+            "layout": "{\"version\":1,\"main\":{\"id\":\"ceafabe7-01e5-4c3d-9bc1-c3e569147ac2\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"874fad2c-6382-48f1-bce0-91b84a0e3f36\",\"type\":\"tabs\",\"children\":[{\"id\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-navigation\":{\"lastMainLeaf\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"lastFile\":\"Welcome.md\"}}}",
+            "entries": [
+              {
+                "id": "file-explorer-sidebar",
+                "present": false
+              },
+              {
+                "id": "sidebars",
+                "present": false
+              }
+            ],
+            "owner": {
+              "current": true,
+              "tree": true,
+              "active": true,
+              "leaves": true,
+              "sessions": true
+            }
+          }
+        },
+        "recentsCleanup": {
+          "status": "passed",
+          "before": {
+            "paths": [],
+            "state": {},
+            "root": "browser-vault:ef36a52b-87f8-4c12-9dec-a4c222a17af9",
+            "capturedBeforeScenarioFixtures": true
+          },
+          "beforeRestore": {
+            "paths": [],
+            "state": {},
+            "root": "browser-vault:ef36a52b-87f8-4c12-9dec-a4c222a17af9",
+            "modelCurrent": true,
+            "owner": {
+              "current": true,
+              "tree": true,
+              "active": true,
+              "leaves": true,
+              "sessions": true
+            }
+          },
+          "exclusiveCreates": [],
+          "ownedFixturePaths": [],
+          "ownershipExact": true,
+          "removedFixturePaths": [],
+          "restore": {
+            "restored": true,
+            "paths": [],
+            "modelCurrent": true
+          },
+          "afterRestore": {
+            "paths": [],
+            "state": {},
+            "root": "browser-vault:ef36a52b-87f8-4c12-9dec-a4c222a17af9",
+            "modelCurrent": true,
+            "owner": {
+              "current": true,
+              "tree": true,
+              "active": true,
+              "leaves": true,
+              "sessions": true
+            }
+          },
+          "persistedWrapperExact": true
+        },
+        "after": {
+          "files": [
+            {
+              "path": ".obsidian/app.json",
+              "bytes": 134,
+              "sha256": "313b16826c526340dbbed39b92669e9ad059be1ede8a3b4ac4ce30ac65fdcbf4"
+            },
+            {
+              "path": ".obsidian/appearance.json",
+              "bytes": 49,
+              "sha256": "fc5eb9e2702896beeea1ff066ef4bca34319358f343098b0d73c3d008eadf814"
+            },
+            {
+              "path": ".obsidian/community-plugins.json",
+              "bytes": 3,
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": ".obsidian/core-plugins.json",
+              "bytes": 163,
+              "sha256": "d535bf0d525cf0d99798172786bb8ed955427d0aaacbb1bfd37aae30b497fe02"
+            },
+            {
+              "path": ".obsidian/vault-dotnet-workspace.json",
+              "bytes": 2189,
+              "sha256": "a89d5087287e4f25dbdc70f532c2ef44384e3435deb40ed5e3d69c4151851870"
+            },
+            {
+              "path": "Attachment.bin",
+              "bytes": 4,
+              "sha256": "d7c309cb895033e0b0ecab1093e0769f48ae8f59552dc1161f41910e04080cd7"
+            },
+            {
+              "path": "CRLF.md",
+              "bytes": 53,
+              "sha256": "be604abdaf12ab225ed1e278a2be6355ee7c27f987c161ea8b318f1177c3ba3b"
+            },
+            {
+              "path": "Image menus & λ.md",
+              "bytes": 27,
+              "sha256": "c0ef39ee159b06f43a6b3f265ad0150f78f4a9ef333ce5f9c98f2533bea9a35a"
+            },
+            {
+              "path": "Image menus board.canvas",
+              "bytes": 1450,
+              "sha256": "0eec3b7265fa86fcc72ed3cb26ebc9e9b5f1531baeeb6f330322d2f2cf8b98f0"
+            },
+            {
+              "path": "Image menus center.md",
+              "bytes": 64,
+              "sha256": "0f41bc573315fd5816e404ddc3f719533cb34d8eff4d6b7a1711e05ff7e10d9b"
+            },
+            {
+              "path": "Image menus empty.canvas",
+              "bytes": 66,
+              "sha256": "ad516b320b4737403d5ac531a3a23ce600cc7455af1dcbce12368b11b647503e"
+            },
+            {
+              "path": "Image menus isolated.md",
+              "bytes": 22,
+              "sha256": "73f28edd22b0e26da9ec696104f3e53ac2797be213f6fc7d00337dab6a462330"
+            },
+            {
+              "path": "Image menus peer.md",
+              "bytes": 30,
+              "sha256": "9ed11187b59ae94f59cf46d72d8d19070c31a426cda2e40a8790c5eb78572f4a"
+            },
+            {
+              "path": "Image menus popup.canvas",
+              "bytes": 1469,
+              "sha256": "38be9a751dac2d37662f9cbe6d4cecdc484d3b6f369bb75ac652bc6dbd8faa81"
+            },
+            {
+              "path": "Slides menus destination.md",
+              "bytes": 59,
+              "sha256": "22a876241a15b8de7a5cc6ae632c62f53eb90f13e95bb42596373af0366ed020"
+            },
+            {
+              "path": "Slides menus main.md",
+              "bytes": 525,
+              "sha256": "c7a576ea07f1d475670663f3651cce00a14b8453307dee433949931cdb77bd23"
+            },
+            {
+              "path": "Slides menus picture.svg",
+              "bytes": 259,
+              "sha256": "40e10b85d8b405f99171757a41d6307bc35b17643e83253d7b8055182fd68194"
+            },
+            {
+              "path": "Slides menus popup.md",
+              "bytes": 526,
+              "sha256": "bf15cceba23ed01516a4036abf4804bd57fccd6cca5804955cd968afa5d29624"
+            },
+            {
+              "path": "Slides menus selected.md",
+              "bytes": 119,
+              "sha256": "ca7a7492de1732147f6be3e38aa697df73c7375baff4e6991e68beddd197f4cc"
+            },
+            {
+              "path": "SVG embed acceptance.md",
+              "bytes": 210,
+              "sha256": "e1c07db4645b80cc88737f0c83783f58c13a2b6e0f276fcba338e338194369fd"
+            },
+            {
+              "path": "SVG embed malformed.svg",
+              "bytes": 53,
+              "sha256": "5554cf5cbaa47a909856a0907e276849c65066838026b878329877ad26da100a"
+            },
+            {
+              "path": "SVG embed unsafe.svg",
+              "bytes": 498,
+              "sha256": "b3ca86007f948ab0214278b0853950abcd1e031fc5649698a3ae2cc5970ad127"
+            },
+            {
+              "path": "Welcome.md",
+              "bytes": 44,
+              "sha256": "2c314efbe1d3cffdc3f33057b51c19dd874970992884b72270bf5369627421e3"
+            }
+          ],
+          "folders": [
+            ".obsidian"
+          ]
+        },
+        "portCalls": [
+          {
+            "operation": "readFile",
+            "path": "Welcome.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "CRLF.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "Attachment.bin"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/app.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/appearance.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/community-plugins.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/core-plugins.json"
+          },
+          {
+            "operation": "readFile",
+            "path": "Slides menus main.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "Slides menus popup.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "Slides menus selected.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "Slides menus destination.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "Slides menus picture.svg"
+          },
+          {
+            "operation": "readFile",
+            "path": "SVG embed acceptance.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "SVG embed unsafe.svg"
+          },
+          {
+            "operation": "readFile",
+            "path": "SVG embed malformed.svg"
+          },
+          {
+            "operation": "readFile",
+            "path": "Image menus center.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "Image menus peer.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "Image menus isolated.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "Image menus & λ.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "Image menus board.canvas"
+          },
+          {
+            "operation": "readFile",
+            "path": "Image menus popup.canvas"
+          },
+          {
+            "operation": "readFile",
+            "path": "Image menus empty.canvas"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/vault-dotnet-workspace.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/vault-dotnet-workspace.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/vault-dotnet-workspace.json"
+          }
+        ],
+        "layoutAfter": "{\"version\":1,\"main\":{\"id\":\"ceafabe7-01e5-4c3d-9bc1-c3e569147ac2\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"874fad2c-6382-48f1-bce0-91b84a0e3f36\",\"type\":\"tabs\",\"children\":[{\"id\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-navigation\":{\"lastMainLeaf\":\"2c7c61b5-11e7-4cb7-985e-28f144cf90c4\",\"lastFile\":\"Welcome.md\"}}}",
+        "originalOwnerProofAfter": {
+          "current": true,
+          "tree": true,
+          "active": true,
+          "leaves": true,
+          "sessions": true
+        },
+        "protectedBytesUnchanged": true,
+        "layoutUnchanged": true,
+        "inventoryUnchanged": true,
+        "originalOwnersUnchanged": true
+      },
+      "opfsCleanup": {
+        "installed": true,
+        "preparedClose": true,
+        "watchersCleared": true,
+        "sameEntry": true,
+        "directoryRemoved": true,
+        "storedHandleRemoved": true,
+        "chooserRestored": true
+      },
+      "identities": {
+        "sourceBefore": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+        "artifactsBefore": {
+          "files": 990,
+          "sha256": "e40df74624130a3f2bf3e6c1a00c1a6dadcd9c6d1d1dd074661cabe8e8e4170c",
+          "embeddedSourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+          "offlineVersion": "3c41b46f630897c1efe99b36dfc72209",
+          "basePath": "/",
+          "manifestSha256": "486ad2d18d3ee27b5f4a741c689c04a522b08934f6661b5e5bd4eba174569501"
+        },
+        "sourceAfter": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+        "artifactsAfter": {
+          "files": 990,
+          "sha256": "e40df74624130a3f2bf3e6c1a00c1a6dadcd9c6d1d1dd074661cabe8e8e4170c",
+          "embeddedSourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+          "offlineVersion": "3c41b46f630897c1efe99b36dfc72209",
+          "basePath": "/",
+          "manifestSha256": "486ad2d18d3ee27b5f4a741c689c04a522b08934f6661b5e5bd4eba174569501"
+        },
+        "unchanged": true
+      }
+    },
+    "readonly-image": {
+      "status": "passed",
+      "checks": 35,
+      "errorAudit": {
+        "status": "passed",
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-menu-disabled-observations-2026-12-28\\candidate-0-readonly-image\\view-image-readonly-web-smoke-errors.jsonl",
+        "nativePaths": [
+          "C:\\Users\\Ron\\AppData\\Local\\Temp\\settings-web-UXMFMe\\profile\\logs\\errors-web-host.jsonl"
+        ],
+        "records": 0,
+        "expected": 0,
+        "unexpected": [],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "includesFinalTeardown": true
+      },
+      "windowAudit": {
+        "status": "passed",
+        "records": 6,
+        "windows": 3,
+        "show": 0,
+        "focus": 0
+      },
+      "shutdown": {
+        "exitCode": 0,
+        "signal": null,
+        "forced": false,
+        "quit": {
+          "drain": {
+            "app": true,
+            "lifecycle": [
+              {
+                "name": "workspace",
+                "idle": true
+              },
+              {
+                "name": "configuration",
+                "idle": true
+              }
+            ],
+            "polls": 0,
+            "drained": true
+          },
+          "committed": true,
+          "acknowledged": true,
+          "exited": true,
+          "forced": false,
+          "early": false,
+          "deadlineHit": false,
+          "requestError": null
+        },
+        "rejected": null
+      },
+      "storagePreservation": {
+        "mount": {
+          "repository": "slopsidian-fixtures/navigation-controls-1798430477284",
+          "ref": "main",
+          "folder": "",
+          "commit": "cccccccccccccccccccccccccccccccccccccccc",
+          "savedAt": 1798430477284,
+          "files": [
+            {
+              "path": "Welcome.md",
+              "repositoryPath": "Welcome.md",
+              "sha": "f9adefbcb76c03117100f45cd5f91defd0f03339",
+              "size": 43
+            },
+            {
+              "path": "CRLF.md",
+              "repositoryPath": "CRLF.md",
+              "sha": "fa58800678a146ac7e372eeed1b0551c1b53afd9",
+              "size": 44
+            },
+            {
+              "path": "Attachment.bin",
+              "repositoryPath": "Attachment.bin",
+              "sha": "2ccd4691ea456903839e7e29f5b5fa2830d3f851",
+              "size": 4
+            },
+            {
+              "path": "Navigation 2.md",
+              "repositoryPath": "Navigation 2.md",
+              "sha": "2ef7ae0ba281f41b5555f93438a3f55bcce4ce81",
+              "size": 6
+            },
+            {
+              "path": "Navigation 10.md",
+              "repositoryPath": "Navigation 10.md",
+              "sha": "a7617e850358ad4f4ec3b34312e62a4283ce3199",
+              "size": 6
+            },
+            {
+              "path": "Łódź.md",
+              "repositoryPath": "Łódź.md",
+              "sha": "7648747f0d05889b8a659ff8c2515d112adbce94",
+              "size": 10
+            },
+            {
+              "path": "Folder/Nested.md",
+              "repositoryPath": "Folder/Nested.md",
+              "sha": "165d45ab7eed11ba3734e0201c437ed5f38bf160",
+              "size": 40
+            },
+            {
+              "path": "Syntax.md",
+              "repositoryPath": "Syntax.md",
+              "sha": "13d623768c319456081fb6b730791dab2a8e4b1f",
+              "size": 1456
+            },
+            {
+              "path": "Code controls.md",
+              "repositoryPath": "Code controls.md",
+              "sha": "a07c75da052de93976e2f489fe4f9069b808b694",
+              "size": 156
+            },
+            {
+              "path": "Docs/Document controls.md",
+              "repositoryPath": "Docs/Document controls.md",
+              "sha": "0b0b95edf7ad9ab1e3f6e8b27ab9b25b79ef5e36",
+              "size": 881
+            },
+            {
+              "path": "Slides menus main.md",
+              "repositoryPath": "Slides menus main.md",
+              "sha": "0c28426fa8d216ab1602461515514b3761c5c6d6",
+              "size": 525
+            },
+            {
+              "path": "Slides menus popup.md",
+              "repositoryPath": "Slides menus popup.md",
+              "sha": "c4f6f58adba7ff86a443740b7dd4b7eb5531553a",
+              "size": 526
+            },
+            {
+              "path": "Slides menus selected.md",
+              "repositoryPath": "Slides menus selected.md",
+              "sha": "99c10e142878e06ce2532e14420d74d2be06f04a",
+              "size": 119
+            },
+            {
+              "path": "Slides menus destination.md",
+              "repositoryPath": "Slides menus destination.md",
+              "sha": "8f4300a5938bcdff0120c3d2aa3be76b458c252a",
+              "size": 59
+            },
+            {
+              "path": "Slides menus picture.svg",
+              "repositoryPath": "Slides menus picture.svg",
+              "sha": "ead7ac63dda10c3e9bdc2c8530c710b3db7ab7ea",
+              "size": 259
+            },
+            {
+              "path": "SVG embed acceptance.md",
+              "repositoryPath": "SVG embed acceptance.md",
+              "sha": "9d95afe555465189fedc0f803f9017555a6be80b",
+              "size": 210
+            },
+            {
+              "path": "SVG embed unsafe.svg",
+              "repositoryPath": "SVG embed unsafe.svg",
+              "sha": "2b936c18c43efd3a3b692ae95e571e0e57943e08",
+              "size": 498
+            },
+            {
+              "path": "SVG embed malformed.svg",
+              "repositoryPath": "SVG embed malformed.svg",
+              "sha": "522bc3cebeedbd83b9c9fe3a0df31bdc1c00f2c8",
+              "size": 53
+            },
+            {
+              "path": "Image menus center.md",
+              "repositoryPath": "Image menus center.md",
+              "sha": "755f824eda87f258c23e3f08c8c03aaefef52d6c",
+              "size": 64
+            },
+            {
+              "path": "Image menus peer.md",
+              "repositoryPath": "Image menus peer.md",
+              "sha": "62957961dbba600c89aa387a0e15d57af59f80eb",
+              "size": 30
+            },
+            {
+              "path": "Image menus isolated.md",
+              "repositoryPath": "Image menus isolated.md",
+              "sha": "6e5153cefd2e0932e668a4054aae2ac44f09b8af",
+              "size": 22
+            },
+            {
+              "path": "Image menus & λ.md",
+              "repositoryPath": "Image menus & λ.md",
+              "sha": "c2dbd1fab550482135b4281a613ce9fbcef6a173",
+              "size": 27
+            },
+            {
+              "path": "Image menus board.canvas",
+              "repositoryPath": "Image menus board.canvas",
+              "sha": "3f94f38efa0f51767a2ae0dcfbe3de3f2575f4ed",
+              "size": 1450
+            },
+            {
+              "path": "Image menus popup.canvas",
+              "repositoryPath": "Image menus popup.canvas",
+              "sha": "873e9a1a8e77c2886e69772829572b00372b939b",
+              "size": 1469
+            },
+            {
+              "path": "Image menus empty.canvas",
+              "repositoryPath": "Image menus empty.canvas",
+              "sha": "dedcc597343d015dc4d712b2fa58b7530826f118",
+              "size": 66
+            },
+            {
+              "path": "Readonly inline controls.base",
+              "repositoryPath": "Readonly inline controls.base",
+              "sha": "35e2617dcf145719eab261cf8c932d07153c5933",
+              "size": 313
+            }
+          ],
+          "configurationFiles": [
+            {
+              "path": ".obsidian/app.json",
+              "repositoryPath": ".obsidian/app.json",
+              "sha": "a9ad3099feec3ba8e5679573912a5b28be1743d0",
+              "size": 56
+            },
+            {
+              "path": ".obsidian/community-plugins.json",
+              "repositoryPath": ".obsidian/community-plugins.json",
+              "sha": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+              "size": 3
+            },
+            {
+              "path": ".obsidian/core-plugins.json",
+              "repositoryPath": ".obsidian/core-plugins.json",
+              "sha": "5ce207b2f23b6a68f2993953aa2e4a31f1504a1e",
+              "size": 117
+            }
+          ],
+          "id": "github-vault:%5B%22slopsidian-fixtures%2Fnavigation-controls-1798430477284%22%2C%22main%22%2C%22%22%5D"
+        },
+        "inputs": [
+          {
+            "path": "Welcome.md",
+            "bytes": 43,
+            "sha256": "342f02f91ec51aa45827fad4ce89def1cb4a606db5010c4df1710be5c76ad8a0",
+            "base64": "IyBXZWxjb21lCgpBIHZhdWx0IG9uIHRoZSByZWFsIGZpbGVzeXN0ZW0uCg=="
+          },
+          {
+            "path": "CRLF.md",
+            "bytes": 44,
+            "sha256": "ee4877e7d960e113ea1f10afc4749ddd0f5da856ae012c74a21965099eef7f0b",
+            "base64": "77u/IyBDUkxGIG5vdGUNCg0KS2VlcCB0aGUgb3JpZ2luYWwgYnl0ZXMuDQo="
+          },
+          {
+            "path": "Attachment.bin",
+            "bytes": 4,
+            "sha256": "d7c309cb895033e0b0ecab1093e0769f48ae8f59552dc1161f41910e04080cd7",
+            "base64": "/wCACQ=="
+          },
+          {
+            "path": ".obsidian/app.json",
+            "bytes": 56,
+            "sha256": "c859a143e43c9c2fc0814e85a6f178af2d2f6621a9761a75d5167c13f0259e08",
+            "base64": "eyJzZXR0aW5nc1BvcG91dFdpbmRvdyI6ZmFsc2UsIm1hcmtkb3duQXV0b3NhdmUiOmZhbHNlfQo="
+          },
+          {
+            "path": ".obsidian/community-plugins.json",
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "base64": "W10K"
+          },
+          {
+            "path": ".obsidian/core-plugins.json",
+            "bytes": 117,
+            "sha256": "c8c6adbd41715622a8fe8dab1d06a013b00bbc98c43c81d279f85b6ee1584a3d",
+            "base64": "WyJmaWxlLWV4cGxvcmVyIiwic3dpdGNoZXIiLCJjb21tYW5kLXBhbGV0dGUiLCJvdXRsaW5lIiwid29yZC1jb3VudCIsImNhbnZhcyIsImJhc2VzIiwicHJvcGVydGllcyIsImdyYXBoIiwic2xpZGVzIl0K"
+          },
+          {
+            "path": "Navigation 2.md",
+            "bytes": 6,
+            "sha256": "9bddb161f35580d46abd4d4391535309621452d89daf8d9ed939ec642d1ee9df",
+            "base64": "IyBUd28K"
+          },
+          {
+            "path": "Navigation 10.md",
+            "bytes": 6,
+            "sha256": "60e1bf39f9d22a31aa536616c59c9fe44540b83c63250028e87a7e4486630b6c",
+            "base64": "IyBUZW4K"
+          },
+          {
+            "path": "Łódź.md",
+            "bytes": 10,
+            "sha256": "a22d3226d79118c29a750a2e36ca9069b1390bb20bcaa25381af7fd0689df9d6",
+            "base64": "IyDFgcOzZMW6Cg=="
+          },
+          {
+            "path": "Folder/Nested.md",
+            "bytes": 40,
+            "sha256": "f479f3f341b2ba79ac4561a6e863bfcd4d906c93abcbc7784158ae4473a50dce",
+            "base64": "IyBSb290CgojIyBDYWbDqQoKIyMjIFN0cmHDn2UKCiMjIE90aGVyCg=="
+          },
+          {
+            "path": "Syntax.md",
+            "bytes": 1456,
+            "sha256": "0956e00860238e24f95ec6c3e3589bf6ff08581cd8f37fcfe23d389b3cc82aaf",
+            "base64": "77u/LS0tDQp0aXRsZTogJyMgTGl0ZXJhbCBZQU1MJw0KY291bnQ6IDQyDQplbmFibGVkOiB0cnVlDQojIFlBTUwgY29tbWVudA0KLS0tDQoNCiMgSGVhZGluZyBvbmUgKipzdHJvbmcqKiAqZW1waGFzaXMqIH5+ZGVsZXRlZH5+IFt0YXJnZXQgbGFiZWxdKFRhcmdldC5tZCkgYGNvZGVgDQoNCiMjIEhlYWRpbmcgdHdvDQoNCiMjIyBIZWFkaW5nIHRocmVlDQoNCiMjIyMgSGVhZGluZyBmb3VyDQoNCiMjIyMjIEhlYWRpbmcgZml2ZQ0KDQojIyMjIyMgSGVhZGluZyBzaXgNCg0KU2V0ZXh0IG9uZQ0KPT09DQoNClNldGV4dCB0d28NCi0tLQ0KDQpCb2R5ICoqYm9keSBzdHJvbmcqKiBhbmQgKmJvZHkgZW1waGFzaXMqIHdpdGggI3Byb2plY3QvbmVzdGVkLg0KDQpgYGBtZA0KIyBMaXRlcmFsIGZlbmNlZA0KYGBgDQoNCiAgICAjIExpdGVyYWwgaW5kZW50ZWQNCg0KYGBgSlMgZXh0cmENCmNvbnN0IGNvdW50ID0gNDI7IC8vIGNvZGUgY29tbWVudA0KZnVuY3Rpb24gZGVtbygpIHsgcmV0dXJuIGNvdW50OyB9DQpjb25zdCByZXN1bHQgPSBvYmplY3QuYW5zd2VyICsgZGVtbyhjb3VudCk7DQpjb25zdCBwYXR0ZXJuID0gL2FiKy87DQovLyBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgDQpgYGANCg0KYGBganNvbg0KeyJjb3VudCI6IDQyLCAicmVhZHkiOiB0cnVlfQ0KYGBgDQoNCmBgYHltbA0KbmFtZTogImZlbmNlIFlBTUwiDQpgYGANCg0KYGBgcHl0aG9uMw0KZGVmIGRlbW8oKToNCiAgICByZXR1cm4gInZhbHVlIiAjIHB5dGhvbiBjb21tZW50DQpgYGANCg0KYGBgbWFkZS11cA0KY29uc3QgdW5rbm93biA9IDc7DQpgYGANCg0KYGBgaHRtbA0KPGEgdGl0bGU9InRleHQiPkxpbms8L2E+DQpgYGANCg0KPiBgYGBqcw0KPiBjb25zdCBxdW90ZWQgPSA0MjsNCj4gYGBgDQoNCi0gYGBganMNCiAgY29uc3QgbGlzdGVkID0gNDI7DQogIGBgYA0KDQpFbmQgzrsg8J+YgC4gSW5saW5lIGB0ZXh0YC4NCg=="
+          },
+          {
+            "path": "Code controls.md",
+            "bytes": 156,
+            "sha256": "763f9010f40cbda7e7f1bc7eacf2d04f7588a20bf5d932541013fc37ae064210",
+            "base64": "77u/IyBDb2RlIGNvbnRyb2xzDQoNCmBgYGpzIGV4dHJhDQpjb25zdCBjYWbDqSA9ICI8dGFnPiAqKmxpdGVyYWwqKiI7DQpjb25zb2xlLmxvZyhjYWbDqSk7DQoNCmBgYA0KDQpBZnRlciB0aGUgYmxvY2suDQoNCn5+fg0KVW5jbG9zZWQgc291cmNlIHN0YXlzIGxpdGVyYWwu"
+          },
+          {
+            "path": "Docs/Document controls.md",
+            "bytes": 881,
+            "sha256": "e131e3aaa3c74104bde4d555d3a04cd33f675da1a7a6a2034e19e308a84a48d0",
+            "base64": "77u/LS0tDQp6MTA6IDB4MUYgIyByZXRhaW4gbnVtZXJpYyB0b2tlbg0KejI6IDEuNTANCnRpdGxlOiBCcm93c2VyIGRvY3VtZW50IGNvbnRyb2xzDQpuYXRpdmVfY291bnQ6IDcNCmRvbmU6IGZhbHNlDQp3aGVuOiAiMjAyOC0wMi0yOSINCmF0OiAiMjAyOC0wMi0yOVQxMjozNCINCmFsaWFzZXM6IFtGaXJzdCwgU2Vjb25kXQ0KdGFnczogW3JlYWRvbmx5XQ0KY3NzY2xhc3NlczogW2N1c3RvbV0NCi0tLQ0KIyBCcm93c2VyIGRvY3VtZW50IGNvbnRyb2xzDQoNCkFscGhhDQphbHBoYSBhbHBoYQ0KDQpMaXRlcmFsIHBhdGggXG4gc3RheXMgbGl0ZXJhbC4NCg0KPiBbISAgQnJvd3NlciBDdXN0b20gfCAgd2VifG1ldGEgXSsgKipSaWNoKiogYHRpdGxlYA0KPiBSaWNoICoqYm9keSoqIHdpdGggW1tXZWxjb21lfFJlbmRlcmVkIGFsaWFzXV0gYW5kIGBpbmxpbmVgLg0KPiAtIFsgXSBPcmlnaW5hbCByZWFkLW9ubHkgdGFzaw0KPg0KPiA+IFshVElQXS0gTmVzdGVkIGNvbnRlbnQNCj4gPiBOZXN0ZWQgKipjb250ZW50KiouDQoNCj4gWyFDVVNUT00tTE9ORy1UWVBFXQ0KPiBEZWZhdWx0IG5vcm1hbGl6ZWQgdGl0bGUgYm9keS4NCg0KPiBbIW5vdGVdLSAqKlRpdGxlIHdpdGhvdXQgYSBib2R5KioNCg0KPiBbIXF1b3RlXSBRdW90YXRpb24NCj4gUXVvdGUgZ2x5cGggYm9keS4NCg0KPiBbIW5vdGVdKyBBIGRlbGliZXJhdGVseSBsb25nIGNhbGxvdXQgdGl0bGUgd3JhcHMgYWNyb3NzIHNldmVyYWwgbGluZXMgaW4gYSBuYXJyb3cgc2VjdGlvbiB3aGlsZSBpdHMgb3JpZ2luYWwgaWNvbiBhbmQgY2hldnJvbiByZW1haW4gYWxpZ25lZA0KPiBOYXJyb3cgYm9keSByZW1haW5zIGF2YWlsYWJsZS4NCg0KVGFpbCBjYXJldCBzdGF5cyBoZXJlIM67IPCfmIAuDQo="
+          },
+          {
+            "path": "Slides menus main.md",
+            "bytes": 525,
+            "sha256": "c7a576ea07f1d475670663f3651cce00a14b8453307dee433949931cdb77bd23",
+            "base64": "77u/LS0tDQp0aXRsZTogU3ludGhldGljIGxvY2FsIGRlY2sNCi0tLQ0KDQojIFNsaWRlcyBtYWluIM6pDQoNCkEgKipyZWFsKiogcHJlc2VudGF0aW9uIGFuZCBbZG9jdW1lbnQgcmVmZXJlbmNlXVtkZXN0aW5hdGlvbl0uDQoNCi0gTmVzdGVkIGxpc3QNCiAgLSBDaGlsZCB3aXRoIGFuIGlubmVyIHJ1bGUNCg0KICAgIC0tLQ0KDQpgYGB0ZXh0DQotLS0NCkxpdGVyYWwgZmVuY2VkIHNlcGFyYXRvcg0KYGBgDQoNCi0tLQ0KDQojIExvY2FsIGltYWdlIGFuZCB0YWJsZQ0KDQohW1tTbGlkZXMgbWVudXMgcGljdHVyZS5zdmddXQ0KDQp8IFBhcnQgfCBTdGF0ZSB8DQp8IC0tLSB8IC0tLSB8DQp8IFNvdXJjZSB8IFByZXNlcnZlZCDOqSB8DQoNCj4gWyFub3RlXSBQcmVzZW50ZXIgbm90ZQ0KPiBSZXByZXNlbnRhdGl2ZSBuZXN0ZWQgTWFya2Rvd24uDQoNCi0tLQ0KDQojIEZpbmFsIHNsaWRlDQoNClNhdmVkIGZpbmFsIGNvbnRlbnQuDQoNCltkZXN0aW5hdGlvbl06IC4vU2xpZGVzJTIwbWVudXMlMjBkZXN0aW5hdGlvbi5tZA0K"
+          },
+          {
+            "path": "Slides menus popup.md",
+            "bytes": 526,
+            "sha256": "bf15cceba23ed01516a4036abf4804bd57fccd6cca5804955cd968afa5d29624",
+            "base64": "77u/LS0tDQp0aXRsZTogU3ludGhldGljIGxvY2FsIGRlY2sNCi0tLQ0KDQojIFNsaWRlcyBwb3B1cCDOqQ0KDQpBICoqcmVhbCoqIHByZXNlbnRhdGlvbiBhbmQgW2RvY3VtZW50IHJlZmVyZW5jZV1bZGVzdGluYXRpb25dLg0KDQotIE5lc3RlZCBsaXN0DQogIC0gQ2hpbGQgd2l0aCBhbiBpbm5lciBydWxlDQoNCiAgICAtLS0NCg0KYGBgdGV4dA0KLS0tDQpMaXRlcmFsIGZlbmNlZCBzZXBhcmF0b3INCmBgYA0KDQotLS0NCg0KIyBMb2NhbCBpbWFnZSBhbmQgdGFibGUNCg0KIVtbU2xpZGVzIG1lbnVzIHBpY3R1cmUuc3ZnXV0NCg0KfCBQYXJ0IHwgU3RhdGUgfA0KfCAtLS0gfCAtLS0gfA0KfCBTb3VyY2UgfCBQcmVzZXJ2ZWQgzqkgfA0KDQo+IFshbm90ZV0gUHJlc2VudGVyIG5vdGUNCj4gUmVwcmVzZW50YXRpdmUgbmVzdGVkIE1hcmtkb3duLg0KDQotLS0NCg0KIyBGaW5hbCBzbGlkZQ0KDQpTYXZlZCBmaW5hbCBjb250ZW50Lg0KDQpbZGVzdGluYXRpb25dOiAuL1NsaWRlcyUyMG1lbnVzJTIwZGVzdGluYXRpb24ubWQNCg=="
+          },
+          {
+            "path": "Slides menus selected.md",
+            "bytes": 119,
+            "sha256": "ca7a7492de1732147f6be3e38aa697df73c7375baff4e6991e68beddd197f4cc",
+            "base64": "IyBGaWxlcyB0YXJnZXQgzqkKCltPcGVuIHRoZSBhY3R1YWwgZGVzdGluYXRpb25dKC4vU2xpZGVzJTIwbWVudXMlMjBkZXN0aW5hdGlvbi5tZCkuCgotLS0KCiMgU2F2ZWQgdGFyZ2V0IHNlY29uZCBzbGlkZQo="
+          },
+          {
+            "path": "Slides menus destination.md",
+            "bytes": 59,
+            "sha256": "22a876241a15b8de7a5cc6ae632c62f53eb90f13e95bb42596373af0366ed020",
+            "base64": "IyBTbGlkZXMgZGVzdGluYXRpb24gzqkKClN5bnRoZXRpYyBsb2NhbCBsaW5rIGRlc3RpbmF0aW9uLgo="
+          },
+          {
+            "path": "Slides menus picture.svg",
+            "bytes": 259,
+            "sha256": "40e10b85d8b405f99171757a41d6307bc35b17643e83253d7b8055182fd68194",
+            "base64": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMjQwIDEwMCI+PHJlY3Qgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMiIgZmlsbD0iIzY3NTRhZSIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iNTAiIHI9IjI0IiBmaWxsPSIjY2ZjNWZmIi8+PHRleHQgeD0iODgiIHk9IjU4IiBmb250LXNpemU9IjIyIiBmaWxsPSJ3aGl0ZSI+TG9jYWwgzqk8L3RleHQ+PC9zdmc+Cg=="
+          },
+          {
+            "path": "SVG embed acceptance.md",
+            "bytes": 210,
+            "sha256": "e1c07db4645b80cc88737f0c83783f58c13a2b6e0f276fcba338e338194369fd",
+            "base64": "IyBMb2NhbCBTVkcgZW1iZWRzIM6pCgpPcmRpbmFyeSBsb2NhbCBTVkcsIHJlbW92ZWQgYWN0aXZlL2V4dGVybmFsIGNvbnRlbnQsIHRoZW4gbWFsZm9ybWVkIFhNTC4gU3ludGhldGljIGxvY2FsIGZpeHR1cmVzLgoKIVtbU2xpZGVzIG1lbnVzIHBpY3R1cmUuc3ZnXV0KCiFbW1NWRyBlbWJlZCB1bnNhZmUuc3ZnXV0KCiFbW1NWRyBlbWJlZCBtYWxmb3JtZWQuc3ZnXV0K"
+          },
+          {
+            "path": "SVG embed unsafe.svg",
+            "bytes": 498,
+            "sha256": "b3ca86007f948ab0214278b0853950abcd1e031fc5649698a3ae2cc5970ad127",
+            "base64": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMTAwIiBvbmxvYWQ9Imdsb2JhbFRoaXMuX19zbG9wc2lkaWFuU3ZnRXhlY3V0ZWQ9dHJ1ZSI+PHNjcmlwdD5nbG9iYWxUaGlzLl9fc2xvcHNpZGlhblN2Z0V4ZWN1dGVkPXRydWU8L3NjcmlwdD48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMjQwIiBoZWlnaHQ9IjEwMCI+PHAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiPkFjdGl2ZSBmb3JlaWduIG1hcmt1cDwvcD48L2ZvcmVpZ25PYmplY3Q+PGltYWdlIGhyZWY9Imh0dHBzOi8vc2xvcHNpZGlhbi1zdmcuaW52YWxpZC9sZWFrLnBuZyIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxMDAiLz48cmVjdCB3aWR0aD0iMjQwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzM1NjM0YyIvPjx0ZXh0IHg9IjE0IiB5PSI1OCIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMjAiPlNhbml0aXplZCBsb2NhbCDOqTwvdGV4dD48L3N2Zz4K"
+          },
+          {
+            "path": "SVG embed malformed.svg",
+            "bytes": 53,
+            "sha256": "5554cf5cbaa47a909856a0907e276849c65066838026b878329877ad26da100a",
+            "base64": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0Pjwvc3ZnPgo="
+          },
+          {
+            "path": "Image menus center.md",
+            "bytes": 64,
+            "sha256": "0f41bc573315fd5816e404ddc3f719533cb34d8eff4d6b7a1711e05ff7e10d9b",
+            "base64": "IyBJbWFnZSBtZW51cyBjZW50ZXIKCltbSW1hZ2UgbWVudXMgcGVlcl1dIFtbSW1hZ2UgbWVudXMgJiDOu11dCg=="
+          },
+          {
+            "path": "Image menus peer.md",
+            "bytes": 30,
+            "sha256": "9ed11187b59ae94f59cf46d72d8d19070c31a426cda2e40a8790c5eb78572f4a",
+            "base64": "IyBJbmRlcGVuZGVudCBpbWFnZS1tZW51IHBlZXIK"
+          },
+          {
+            "path": "Image menus isolated.md",
+            "bytes": 22,
+            "sha256": "73f28edd22b0e26da9ec696104f3e53ac2797be213f6fc7d00337dab6a462330",
+            "base64": "IyBJc29sYXRlZCBncmFwaCBub2RlCg=="
+          },
+          {
+            "path": "Image menus & λ.md",
+            "bytes": 27,
+            "sha256": "c0ef39ee159b06f43a6b3f265ad0150f78f4a9ef333ce5f9c98f2533bea9a35a",
+            "base64": "IyBMaXRlcmFsIGdyYXBoIGxhYmVsICYgzrsK"
+          },
+          {
+            "path": "Image menus board.canvas",
+            "bytes": 1450,
+            "sha256": "0eec3b7265fa86fcc72ed3cb26ebc9e9b5f1531baeeb6f330322d2f2cf8b98f0",
+            "base64": "ewogICJub2RlcyI6IFsKICAgIHsKICAgICAgImlkIjogImEiLAogICAgICAidHlwZSI6ICJ0ZXh0IiwKICAgICAgInRleHQiOiAiIyBJbWFnZSBtZW51IHNuYXBzaG90XG5cblN5bnRoZXRpYyBsb2NhbCBDYW52YXMuIiwKICAgICAgIngiOiAwLAogICAgICAieSI6IDAsCiAgICAgICJ3aWR0aCI6IDMwMCwKICAgICAgImhlaWdodCI6IDE4MCwKICAgICAgImNvbG9yIjogIjQiCiAgICB9LAogICAgewogICAgICAiaWQiOiAiYiIsCiAgICAgICJ0eXBlIjogInRleHQiLAogICAgICAidGV4dCI6ICJTZWNvbmQgY2FyZCIsCiAgICAgICJ4IjogNDEwLAogICAgICAieSI6IDEwMCwKICAgICAgIndpZHRoIjogMjYwLAogICAgICAiaGVpZ2h0IjogMTUwCiAgICB9LAogICAgewogICAgICAiaWQiOiAic291cmNlIiwKICAgICAgInR5cGUiOiAiZmlsZSIsCiAgICAgICJmaWxlIjogIkltYWdlIG1lbnVzIGNlbnRlci5tZCIsCiAgICAgICJ4IjogMCwKICAgICAgInkiOiAzMDAsCiAgICAgICJ3aWR0aCI6IDMwMCwKICAgICAgImhlaWdodCI6IDE4MAogICAgfSwKICAgIHsKICAgICAgImlkIjogIm1pc3NpbmciLAogICAgICAidHlwZSI6ICJmaWxlIiwKICAgICAgImZpbGUiOiAiSW1hZ2UgbWVudXMgbWlzc2luZy5tZCIsCiAgICAgICJ4IjogNDEwLAogICAgICAieSI6IDMwMCwKICAgICAgIndpZHRoIjogMjYwLAogICAgICAiaGVpZ2h0IjogMTgwCiAgICB9LAogICAgewogICAgICAiaWQiOiAiY29tbWFuZC1ncm91cC1maXJzdCIsCiAgICAgICJ0eXBlIjogImdyb3VwIiwKICAgICAgImxhYmVsIjogIlBsYW5uaW5nIM6pIiwKICAgICAgIngiOiAtNDAsCiAgICAgICJ5IjogLTQwLAogICAgICAid2lkdGgiOiA3NjAsCiAgICAgICJoZWlnaHQiOiA1ODAsCiAgICAgICJjb2xvciI6ICIyIgogICAgfSwKICAgIHsKICAgICAgImlkIjogImNvbW1hbmQtZ3JvdXAtc2Vjb25kIiwKICAgICAgInR5cGUiOiAiZ3JvdXAiLAogICAgICAibGFiZWwiOiAiUGxhbm5pbmcgzqkiLAogICAgICAieCI6IDkwMCwKICAgICAgInkiOiAwLAogICAgICAid2lkdGgiOiA2MDAsCiAgICAgICJoZWlnaHQiOiA0ODAsCiAgICAgICJjb2xvciI6ICIzIgogICAgfSwKICAgIHsKICAgICAgImlkIjogImNvbW1hbmQtZ3JvdXAtdW50aXRsZWQiLAogICAgICAidHlwZSI6ICJncm91cCIsCiAgICAgICJsYWJlbCI6ICIiLAogICAgICAieCI6IDE2MDAsCiAgICAgICJ5IjogLTgwLAogICAgICAid2lkdGgiOiA2MDAsCiAgICAgICJoZWlnaHQiOiA0ODAsCiAgICAgICJjb2xvciI6ICI1IgogICAgfQogIF0sCiAgImVkZ2VzIjogWwogICAgewogICAgICAiaWQiOiAiYWIiLAogICAgICAiZnJvbU5vZGUiOiAiYSIsCiAgICAgICJ0b05vZGUiOiAiYiIsCiAgICAgICJsYWJlbCI6ICJMb2NhbCBleHBvcnQiCiAgICB9CiAgXSwKICAiZml4dHVyZSI6IHsKICAgICJzeW50aGV0aWMiOiB0cnVlCiAgfQp9Cg=="
+          },
+          {
+            "path": "Image menus popup.canvas",
+            "bytes": 1469,
+            "sha256": "38be9a751dac2d37662f9cbe6d4cecdc484d3b6f369bb75ac652bc6dbd8faa81",
+            "base64": "ewogICJub2RlcyI6IFsKICAgIHsKICAgICAgImlkIjogImEiLAogICAgICAidHlwZSI6ICJ0ZXh0IiwKICAgICAgInRleHQiOiAiIyBJbWFnZSBtZW51IHNuYXBzaG90XG5cblN5bnRoZXRpYyBsb2NhbCBDYW52YXMuIiwKICAgICAgIngiOiAwLAogICAgICAieSI6IDAsCiAgICAgICJ3aWR0aCI6IDMwMCwKICAgICAgImhlaWdodCI6IDE4MCwKICAgICAgImNvbG9yIjogIjQiCiAgICB9LAogICAgewogICAgICAiaWQiOiAiYiIsCiAgICAgICJ0eXBlIjogInRleHQiLAogICAgICAidGV4dCI6ICJTZWNvbmQgY2FyZCIsCiAgICAgICJ4IjogNDEwLAogICAgICAieSI6IDEwMCwKICAgICAgIndpZHRoIjogMjYwLAogICAgICAiaGVpZ2h0IjogMTUwCiAgICB9LAogICAgewogICAgICAiaWQiOiAic291cmNlIiwKICAgICAgInR5cGUiOiAiZmlsZSIsCiAgICAgICJmaWxlIjogIkltYWdlIG1lbnVzIGNlbnRlci5tZCIsCiAgICAgICJ4IjogMCwKICAgICAgInkiOiAzMDAsCiAgICAgICJ3aWR0aCI6IDMwMCwKICAgICAgImhlaWdodCI6IDE4MAogICAgfSwKICAgIHsKICAgICAgImlkIjogIm1pc3NpbmciLAogICAgICAidHlwZSI6ICJmaWxlIiwKICAgICAgImZpbGUiOiAiSW1hZ2UgbWVudXMgbWlzc2luZy5tZCIsCiAgICAgICJ4IjogNDEwLAogICAgICAieSI6IDMwMCwKICAgICAgIndpZHRoIjogMjYwLAogICAgICAiaGVpZ2h0IjogMTgwCiAgICB9LAogICAgewogICAgICAiaWQiOiAiY29tbWFuZC1ncm91cC1maXJzdCIsCiAgICAgICJ0eXBlIjogImdyb3VwIiwKICAgICAgImxhYmVsIjogIlBsYW5uaW5nIM6pIiwKICAgICAgIngiOiAtNDAsCiAgICAgICJ5IjogLTQwLAogICAgICAid2lkdGgiOiA3NjAsCiAgICAgICJoZWlnaHQiOiA1ODAsCiAgICAgICJjb2xvciI6ICIyIgogICAgfSwKICAgIHsKICAgICAgImlkIjogImNvbW1hbmQtZ3JvdXAtc2Vjb25kIiwKICAgICAgInR5cGUiOiAiZ3JvdXAiLAogICAgICAibGFiZWwiOiAiUGxhbm5pbmcgzqkiLAogICAgICAieCI6IDkwMCwKICAgICAgInkiOiAwLAogICAgICAid2lkdGgiOiA2MDAsCiAgICAgICJoZWlnaHQiOiA0ODAsCiAgICAgICJjb2xvciI6ICIzIgogICAgfSwKICAgIHsKICAgICAgImlkIjogImNvbW1hbmQtZ3JvdXAtdW50aXRsZWQiLAogICAgICAidHlwZSI6ICJncm91cCIsCiAgICAgICJsYWJlbCI6ICIiLAogICAgICAieCI6IDE2MDAsCiAgICAgICJ5IjogLTgwLAogICAgICAid2lkdGgiOiA2MDAsCiAgICAgICJoZWlnaHQiOiA0ODAsCiAgICAgICJjb2xvciI6ICI1IgogICAgfQogIF0sCiAgImVkZ2VzIjogWwogICAgewogICAgICAiaWQiOiAiYWIiLAogICAgICAiZnJvbU5vZGUiOiAiYSIsCiAgICAgICJ0b05vZGUiOiAiYiIsCiAgICAgICJsYWJlbCI6ICJMb2NhbCBleHBvcnQiCiAgICB9CiAgXSwKICAiZml4dHVyZSI6IHsKICAgICJzeW50aGV0aWMiOiB0cnVlLAogICAgInBvcHVwIjogdHJ1ZQogIH0KfQo="
+          },
+          {
+            "path": "Image menus empty.canvas",
+            "bytes": 66,
+            "sha256": "ad516b320b4737403d5ac531a3a23ce600cc7455af1dcbce12368b11b647503e",
+            "base64": "eyJub2RlcyI6W10sImVkZ2VzIjpbXSwiZml4dHVyZSI6eyJzeW50aGV0aWMiOnRydWUsImVtcHR5Ijp0cnVlfX0K"
+          },
+          {
+            "path": "Readonly inline controls.base",
+            "bytes": 313,
+            "sha256": "3bee44e9b44092b54d209dd1c58cbbe38203805c01f475f0fba4250daa988a71",
+            "base64": "77u/IyBDYWNoZWQgcmVhZC1vbmx5IGlubGluZSBjb250cm9sczsgcmV0YWluIHRoaXMgY29tbWVudCBhbmQgbnVtZXJpYyBzcGVsbGluZy4NCm9wYXF1ZTogMHgxRg0KZmlsdGVyczogJ2ZpbGUuZXh0ID09ICJtZCInDQp2aWV3czoNCiAgLSB0eXBlOiB0YWJsZQ0KICAgIG5hbWU6IFJlYWRvbmx5IHRhYmxlIM67DQogICAgb3JkZXI6DQogICAgICAtIGZpbGUubmFtZQ0KICAgIGxpbWl0OiAxDQogIC0gdHlwZTogbGlzdA0KICAgIG5hbWU6IFJlYWRvbmx5IGxpc3QgzqkNCiAgICBvcmRlcjoNCiAgICAgIC0gZmlsZS5uYW1lDQogICAgbGltaXQ6IDENCg=="
+          }
+        ],
+        "cachedBlobsUnchanged": true
+      },
+      "identities": {
+        "sourceBefore": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+        "artifactsBefore": {
+          "files": 990,
+          "sha256": "e40df74624130a3f2bf3e6c1a00c1a6dadcd9c6d1d1dd074661cabe8e8e4170c",
+          "embeddedSourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+          "offlineVersion": "3c41b46f630897c1efe99b36dfc72209",
+          "basePath": "/",
+          "manifestSha256": "486ad2d18d3ee27b5f4a741c689c04a522b08934f6661b5e5bd4eba174569501"
+        },
+        "sourceAfter": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+        "artifactsAfter": {
+          "files": 990,
+          "sha256": "e40df74624130a3f2bf3e6c1a00c1a6dadcd9c6d1d1dd074661cabe8e8e4170c",
+          "embeddedSourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+          "offlineVersion": "3c41b46f630897c1efe99b36dfc72209",
+          "basePath": "/",
+          "manifestSha256": "486ad2d18d3ee27b5f4a741c689c04a522b08934f6661b5e5bd4eba174569501"
+        },
+        "unchanged": true
+      }
+    },
+    "opfs-entry": {
+      "status": "passed",
+      "checks": 7,
+      "errorAudit": {
+        "status": "passed",
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-menu-disabled-observations-2026-12-28\\candidate-1-opfs-entry\\entry-copy-opfs-web-smoke-errors.jsonl",
+        "nativePaths": [
+          "C:\\Users\\Ron\\AppData\\Local\\Temp\\document-actions-web-195VGl\\profile\\logs\\errors-web-host.jsonl"
+        ],
+        "records": 0,
+        "expected": 0,
+        "unexpected": [],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "includesFinalTeardown": true
+      },
+      "windowAudit": {
+        "status": "passed",
+        "records": 4,
+        "windows": 2,
+        "show": 0,
+        "focus": 0
+      },
+      "shutdown": {
+        "exitCode": 0,
+        "signal": null,
+        "forced": false,
+        "quit": {
+          "drain": {
+            "app": true,
+            "lifecycle": [
+              {
+                "name": "workspace",
+                "idle": true
+              },
+              {
+                "name": "configuration",
+                "idle": true
+              }
+            ],
+            "polls": 0,
+            "drained": true,
+            "opfsCleanup": {
+              "installed": true,
+              "preparedClose": true,
+              "watchersCleared": true,
+              "sameEntry": true,
+              "directoryRemoved": true,
+              "storedHandleRemoved": true,
+              "chooserRestored": true
+            }
+          },
+          "committed": true,
+          "acknowledged": true,
+          "exited": true,
+          "forced": false,
+          "early": false,
+          "deadlineHit": false,
+          "requestError": null
+        },
+        "rejected": null
+      },
+      "storagePreservation": {
+        "kind": "real OPFS",
+        "sentinel": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\document-actions-web-fixture-R99e0J\\opfs-vault-sentinel",
+        "opfsName": "Document-actions-d8c82e25-e77f-4552-969e-ac3f1bcab35b",
+        "inputs": [
+          {
+            "path": "Welcome.md",
+            "bytes": 44,
+            "sha256": "2c314efbe1d3cffdc3f33057b51c19dd874970992884b72270bf5369627421e3",
+            "base64": "77u/IyBXZWxjb21lDQoNClJlYWwgd3JpdGFibGUgT1BGUyBzb3VyY2UuDQo="
+          },
+          {
+            "path": "CRLF.md",
+            "bytes": 53,
+            "sha256": "be604abdaf12ab225ed1e278a2be6355ee7c27f987c161ea8b318f1177c3ba3b",
+            "base64": "77u/IyBDUkxGIG5vdGUgzrvwn5iADQoNCktlZXAgZXhhY3Qgb3JpZ2luYWwgYnl0ZXMuDQo="
+          },
+          {
+            "path": "Attachment.bin",
+            "bytes": 4,
+            "sha256": "d7c309cb895033e0b0ecab1093e0769f48ae8f59552dc1161f41910e04080cd7",
+            "base64": "/wCACQ=="
+          },
+          {
+            "path": ".obsidian/app.json",
+            "bytes": 134,
+            "sha256": "313b16826c526340dbbed39b92669e9ad059be1ede8a3b4ac4ce30ac65fdcbf4",
+            "base64": "eyJzZXR0aW5nc1BvcG91dFdpbmRvdyI6ZmFsc2UsImxpdmVQcmV2aWV3Ijp0cnVlLCJhdXRvQ29udmVydEh0bWwiOnRydWUsIm9wZnNVbmtub3duIjp7ImtlZXAiOltmYWxzZSwizrsiXX0sIm1hcmtkb3duQXV0b3NhdmUiOmZhbHNlfQo="
+          },
+          {
+            "path": ".obsidian/appearance.json",
+            "bytes": 49,
+            "sha256": "fc5eb9e2702896beeea1ff066ef4bca34319358f343098b0d73c3d008eadf814",
+            "base64": "eyJ0aGVtZSI6Im9ic2lkaWFuIiwib3Bmc1Vua25vd24iOnsia2VlcCI6dHJ1ZX19Cg=="
+          },
+          {
+            "path": ".obsidian/community-plugins.json",
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "base64": "W10K"
+          },
+          {
+            "path": ".obsidian/core-plugins.json",
+            "bytes": 154,
+            "sha256": "57f808b0000e7fcaac9c368980619a35631312dc4755d12add071e067c37b62b",
+            "base64": "WyJmaWxlLWV4cGxvcmVyIiwiZ2xvYmFsLXNlYXJjaCIsInN3aXRjaGVyIiwiY29tbWFuZC1wYWxldHRlIiwiZ3JhcGgiLCJiYWNrbGluayIsIm91dGdvaW5nLWxpbmsiLCJvdXRsaW5lIiwiYm9va21hcmtzIiwid29yZC1jb3VudCIsInByb3BlcnRpZXMiLCJiYXNlcyJdCg=="
+          },
+          {
+            "path": "Copy source.md",
+            "bytes": 42,
+            "sha256": "d04ebcdb7d7a8cff7bfa014cd5d7c5052e08051268237bab9ddfa3259b11db0e",
+            "base64": "77u/IyBDb3B5IHNvdXJjZQ0KDQpTdG9yZWQgc291cmNlIGJ5dGVzLg0K"
+          },
+          {
+            "path": "Copy source 1.md",
+            "bytes": 25,
+            "sha256": "9d35a09d7926e0abd9537ae589fe5003a75055a34a6a5a1cd3f10a38ab9a65e1",
+            "base64": "IyBQcmUtZXhpc3RpbmcgY29sbGlzaW9uCg=="
+          },
+          {
+            "path": "Copy peer.md",
+            "bytes": 19,
+            "sha256": "3ef3150ed76ea425ef97df05e56940a84b3fbf6150da57e7bbfb8c13f2bbbc42",
+            "base64": "IyBJbmRlcGVuZGVudCBwZWVyCg=="
+          },
+          {
+            "path": "Copy foreign.md",
+            "bytes": 20,
+            "sha256": "71c4424c79b98cbee03d437bbd1c6a7e09215c483ce73604ebc9c5fffa95decb",
+            "base64": "IyBJbmRlcGVuZGVudCBwb3B1cAo="
+          },
+          {
+            "path": "Copy data.bin",
+            "bytes": 8,
+            "sha256": "ef7599427575c12d74a02c29d770363b67b7b4ab158aa04464938118c8f13003",
+            "base64": "AP+ADQrvu78="
+          },
+          {
+            "path": "Copy folder/a.md",
+            "bytes": 18,
+            "sha256": "5597906d8ef877fea78f439c0c08144bd6041d9c0962a48810fa413ce15b2902",
+            "base64": "77u/IyBGb2xkZXIgbm90ZQ0K"
+          },
+          {
+            "path": "Copy folder/Nested/data.bin",
+            "bytes": 5,
+            "sha256": "d483ff825234440e73c788f4642002c197624fb3384ad86901bdec3228321dc3",
+            "base64": "/wD+DQo="
+          },
+          {
+            "path": "Copy folder 1/Keep.md",
+            "bytes": 32,
+            "sha256": "32f0c184ac893e025599b38830fa45e234cc471c7739c25a74b25d4a332a79c6",
+            "base64": "IyBQcmUtZXhpc3RpbmcgZm9sZGVyIGNvbGxpc2lvbgo="
+          }
+        ],
+        "before": {
+          "files": [
+            {
+              "path": ".obsidian/app.json",
+              "bytes": 134,
+              "sha256": "313b16826c526340dbbed39b92669e9ad059be1ede8a3b4ac4ce30ac65fdcbf4"
+            },
+            {
+              "path": ".obsidian/appearance.json",
+              "bytes": 49,
+              "sha256": "fc5eb9e2702896beeea1ff066ef4bca34319358f343098b0d73c3d008eadf814"
+            },
+            {
+              "path": ".obsidian/community-plugins.json",
+              "bytes": 3,
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": ".obsidian/core-plugins.json",
+              "bytes": 154,
+              "sha256": "57f808b0000e7fcaac9c368980619a35631312dc4755d12add071e067c37b62b"
+            },
+            {
+              "path": ".obsidian/vault-dotnet-workspace.json",
+              "bytes": 2189,
+              "sha256": "3ae88558972e3820646353518c5f4f5bd10b6f10f37ab49ea99cc33c685e3d97"
+            },
+            {
+              "path": "Attachment.bin",
+              "bytes": 4,
+              "sha256": "d7c309cb895033e0b0ecab1093e0769f48ae8f59552dc1161f41910e04080cd7"
+            },
+            {
+              "path": "Copy data.bin",
+              "bytes": 8,
+              "sha256": "ef7599427575c12d74a02c29d770363b67b7b4ab158aa04464938118c8f13003"
+            },
+            {
+              "path": "Copy folder 1/Keep.md",
+              "bytes": 32,
+              "sha256": "32f0c184ac893e025599b38830fa45e234cc471c7739c25a74b25d4a332a79c6"
+            },
+            {
+              "path": "Copy folder/a.md",
+              "bytes": 18,
+              "sha256": "5597906d8ef877fea78f439c0c08144bd6041d9c0962a48810fa413ce15b2902"
+            },
+            {
+              "path": "Copy folder/Nested/data.bin",
+              "bytes": 5,
+              "sha256": "d483ff825234440e73c788f4642002c197624fb3384ad86901bdec3228321dc3"
+            },
+            {
+              "path": "Copy foreign.md",
+              "bytes": 20,
+              "sha256": "71c4424c79b98cbee03d437bbd1c6a7e09215c483ce73604ebc9c5fffa95decb"
+            },
+            {
+              "path": "Copy peer.md",
+              "bytes": 19,
+              "sha256": "3ef3150ed76ea425ef97df05e56940a84b3fbf6150da57e7bbfb8c13f2bbbc42"
+            },
+            {
+              "path": "Copy source 1.md",
+              "bytes": 25,
+              "sha256": "9d35a09d7926e0abd9537ae589fe5003a75055a34a6a5a1cd3f10a38ab9a65e1"
+            },
+            {
+              "path": "Copy source.md",
+              "bytes": 42,
+              "sha256": "d04ebcdb7d7a8cff7bfa014cd5d7c5052e08051268237bab9ddfa3259b11db0e"
+            },
+            {
+              "path": "CRLF.md",
+              "bytes": 53,
+              "sha256": "be604abdaf12ab225ed1e278a2be6355ee7c27f987c161ea8b318f1177c3ba3b"
+            },
+            {
+              "path": "Welcome.md",
+              "bytes": 44,
+              "sha256": "2c314efbe1d3cffdc3f33057b51c19dd874970992884b72270bf5369627421e3"
+            }
+          ],
+          "folders": [
+            ".obsidian",
+            "Copy folder",
+            "Copy folder 1",
+            "Copy folder/Empty",
+            "Copy folder/Nested"
+          ]
+        },
+        "layout": "{\"version\":1,\"main\":{\"id\":\"a2c61842-0d1c-4f23-987f-af396dba8917\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"2505a1db-7bec-4ffd-8baa-6100be2247b8\",\"type\":\"tabs\",\"children\":[{\"id\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-navigation\":{\"lastMainLeaf\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"lastFile\":\"Welcome.md\"}}}",
+        "originalOwnerProofBefore": {
+          "current": true,
+          "tree": true,
+          "active": true,
+          "leaves": true,
+          "sessions": true
+        },
+        "workspaceSerialization": {
+          "path": ".obsidian/vault-dotnet-workspace.json",
+          "excludedFromExactByteComparison": ".obsidian/vault-dotnet-workspace.json",
+          "before": {
+            "path": ".obsidian/vault-dotnet-workspace.json",
+            "bytes": 2189,
+            "sha256": "3ae88558972e3820646353518c5f4f5bd10b6f10f37ab49ea99cc33c685e3d97",
+            "base64": "ewogICJ2ZXJzaW9uIjogMSwKICAibWFpbiI6IHsKICAgICJpZCI6ICJhMmM2MTg0Mi0wZDFjLTRmMjMtOTg3Zi1hZjM5NmRiYTg5MTciLAogICAgInR5cGUiOiAic3BsaXQiLAogICAgImRpcmVjdGlvbiI6ICJ2ZXJ0aWNhbCIsCiAgICAiY2hpbGRyZW4iOiBbCiAgICAgIHsKICAgICAgICAiaWQiOiAiMjUwNWExZGItN2JlYy00ZmZkLThiYWEtNjEwMGJlMjI0N2I4IiwKICAgICAgICAidHlwZSI6ICJ0YWJzIiwKICAgICAgICAiY2hpbGRyZW4iOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJpZCI6ICJlZmM4YzZiZS02ZDZhLTQ1ZjYtOTBhYi1kZTA4MWVlOWNiMTMiLAogICAgICAgICAgICAidHlwZSI6ICJsZWFmIiwKICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICJ0eXBlIjogIm1hcmtkb3duIiwKICAgICAgICAgICAgICAic3RhdGUiOiB7CiAgICAgICAgICAgICAgICAiZmlsZSI6ICJXZWxjb21lLm1kIiwKICAgICAgICAgICAgICAgICJtb2RlIjogInNvdXJjZSIsCiAgICAgICAgICAgICAgICAic291cmNlIjogZmFsc2UKICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICJwaW5uZWQiOiBmYWxzZQogICAgICAgICAgICB9CiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiY3VycmVudFRhYiI6IDAKICAgICAgfQogICAgXQogIH0sCiAgImFjdGl2ZSI6ICJlZmM4YzZiZS02ZDZhLTQ1ZjYtOTBhYi1kZTA4MWVlOWNiMTMiLAogICJsZWZ0IjogewogICAgIndpZHRoIjogMzAwLAogICAgImNvbGxhcHNlZCI6IGZhbHNlCiAgfSwKICAicmlnaHQiOiB7CiAgICAid2lkdGgiOiAzMDAsCiAgICAiY29sbGFwc2VkIjogdHJ1ZQogIH0sCiAgInZpZXdzIjogewogICAgIndvcmtzcGFjZS1oaXN0b3J5IjogewogICAgICAidmVyc2lvbiI6IDEsCiAgICAgICJsZWF2ZXMiOiB7CiAgICAgICAgImVmYzhjNmJlLTZkNmEtNDVmNi05MGFiLWRlMDgxZWU5Y2IxMyI6IHsKICAgICAgICAgICJpbmRleCI6IDAsCiAgICAgICAgICAiZW50cmllcyI6IFsKICAgICAgICAgICAgewogICAgICAgICAgICAgICJ0aXRsZSI6ICJXZWxjb21lIiwKICAgICAgICAgICAgICAiaWNvbiI6ICJmaWxlIiwKICAgICAgICAgICAgICAidHlwZSI6ICJtYXJrZG93biIsCiAgICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICAgImZpbGUiOiAiV2VsY29tZS5tZCIsCiAgICAgICAgICAgICAgICAibW9kZSI6ICJzb3VyY2UiLAogICAgICAgICAgICAgICAgInNvdXJjZSI6IGZhbHNlCiAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAiZVN0YXRlIjogewogICAgICAgICAgICAgICAgImN1cnNvciI6IHsKICAgICAgICAgICAgICAgICAgImZyb20iOiB7CiAgICAgICAgICAgICAgICAgICAgImxpbmUiOiAwLAogICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgInRvIjogewogICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgICAic2VsZWN0aW9ucyI6IFsKICAgICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgICJhbmNob3IiOiB7CiAgICAgICAgICAgICAgICAgICAgICAibGluZSI6IDAsCiAgICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgICAiaGVhZCI6IHsKICAgICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIF0sCiAgICAgICAgICAgICAgICAibWFpbiI6IDAsCiAgICAgICAgICAgICAgICAic2Nyb2xsIjogMAogICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgICAgXQogICAgICAgIH0KICAgICAgfQogICAgfSwKICAgICJ3b3Jrc3BhY2UtbmF2aWdhdGlvbiI6IHsKICAgICAgImxhc3RNYWluTGVhZiI6ICJlZmM4YzZiZS02ZDZhLTQ1ZjYtOTBhYi1kZTA4MWVlOWNiMTMiLAogICAgICAibGFzdEZpbGUiOiAiV2VsY29tZS5tZCIKICAgIH0sCiAgICAid29ya3NwYWNlLXJlY2VudC1maWxlcyI6IHsKICAgICAgInBhdGhzIjogW10KICAgIH0KICB9Cn0="
+          },
+          "liveSerializedLayoutBefore": "{\"version\":1,\"main\":{\"id\":\"a2c61842-0d1c-4f23-987f-af396dba8917\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"2505a1db-7bec-4ffd-8baa-6100be2247b8\",\"type\":\"tabs\",\"children\":[{\"id\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-history\":{\"version\":1,\"leaves\":{\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\":{\"index\":0,\"entries\":[{\"title\":\"Welcome\",\"icon\":\"file\",\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"eState\":{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"selections\":[{\"anchor\":{\"line\":0,\"ch\":0},\"head\":{\"line\":0,\"ch\":0}}],\"main\":0,\"scroll\":0}}]}}},\"workspace-navigation\":{\"lastMainLeaf\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"lastFile\":\"Welcome.md\"}}}",
+          "reason": "The actual managed WorkspaceLayout is saved with a freshly captured current-entry location. Full public layout, recents, history indices/types/states and opaque data remain exact; only known current cursor/selections/main/scroll captures may differ, with every difference retained.",
+          "after": {
+            "path": ".obsidian/vault-dotnet-workspace.json",
+            "bytes": 2189,
+            "sha256": "3ae88558972e3820646353518c5f4f5bd10b6f10f37ab49ea99cc33c685e3d97",
+            "base64": "ewogICJ2ZXJzaW9uIjogMSwKICAibWFpbiI6IHsKICAgICJpZCI6ICJhMmM2MTg0Mi0wZDFjLTRmMjMtOTg3Zi1hZjM5NmRiYTg5MTciLAogICAgInR5cGUiOiAic3BsaXQiLAogICAgImRpcmVjdGlvbiI6ICJ2ZXJ0aWNhbCIsCiAgICAiY2hpbGRyZW4iOiBbCiAgICAgIHsKICAgICAgICAiaWQiOiAiMjUwNWExZGItN2JlYy00ZmZkLThiYWEtNjEwMGJlMjI0N2I4IiwKICAgICAgICAidHlwZSI6ICJ0YWJzIiwKICAgICAgICAiY2hpbGRyZW4iOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJpZCI6ICJlZmM4YzZiZS02ZDZhLTQ1ZjYtOTBhYi1kZTA4MWVlOWNiMTMiLAogICAgICAgICAgICAidHlwZSI6ICJsZWFmIiwKICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICJ0eXBlIjogIm1hcmtkb3duIiwKICAgICAgICAgICAgICAic3RhdGUiOiB7CiAgICAgICAgICAgICAgICAiZmlsZSI6ICJXZWxjb21lLm1kIiwKICAgICAgICAgICAgICAgICJtb2RlIjogInNvdXJjZSIsCiAgICAgICAgICAgICAgICAic291cmNlIjogZmFsc2UKICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICJwaW5uZWQiOiBmYWxzZQogICAgICAgICAgICB9CiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiY3VycmVudFRhYiI6IDAKICAgICAgfQogICAgXQogIH0sCiAgImFjdGl2ZSI6ICJlZmM4YzZiZS02ZDZhLTQ1ZjYtOTBhYi1kZTA4MWVlOWNiMTMiLAogICJsZWZ0IjogewogICAgIndpZHRoIjogMzAwLAogICAgImNvbGxhcHNlZCI6IGZhbHNlCiAgfSwKICAicmlnaHQiOiB7CiAgICAid2lkdGgiOiAzMDAsCiAgICAiY29sbGFwc2VkIjogdHJ1ZQogIH0sCiAgInZpZXdzIjogewogICAgIndvcmtzcGFjZS1oaXN0b3J5IjogewogICAgICAidmVyc2lvbiI6IDEsCiAgICAgICJsZWF2ZXMiOiB7CiAgICAgICAgImVmYzhjNmJlLTZkNmEtNDVmNi05MGFiLWRlMDgxZWU5Y2IxMyI6IHsKICAgICAgICAgICJpbmRleCI6IDAsCiAgICAgICAgICAiZW50cmllcyI6IFsKICAgICAgICAgICAgewogICAgICAgICAgICAgICJ0aXRsZSI6ICJXZWxjb21lIiwKICAgICAgICAgICAgICAiaWNvbiI6ICJmaWxlIiwKICAgICAgICAgICAgICAidHlwZSI6ICJtYXJrZG93biIsCiAgICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICAgImZpbGUiOiAiV2VsY29tZS5tZCIsCiAgICAgICAgICAgICAgICAibW9kZSI6ICJzb3VyY2UiLAogICAgICAgICAgICAgICAgInNvdXJjZSI6IGZhbHNlCiAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAiZVN0YXRlIjogewogICAgICAgICAgICAgICAgImN1cnNvciI6IHsKICAgICAgICAgICAgICAgICAgImZyb20iOiB7CiAgICAgICAgICAgICAgICAgICAgImxpbmUiOiAwLAogICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgInRvIjogewogICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgICAic2VsZWN0aW9ucyI6IFsKICAgICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgICJhbmNob3IiOiB7CiAgICAgICAgICAgICAgICAgICAgICAibGluZSI6IDAsCiAgICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgICAiaGVhZCI6IHsKICAgICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIF0sCiAgICAgICAgICAgICAgICAibWFpbiI6IDAsCiAgICAgICAgICAgICAgICAic2Nyb2xsIjogMAogICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgICAgXQogICAgICAgIH0KICAgICAgfQogICAgfSwKICAgICJ3b3Jrc3BhY2UtbmF2aWdhdGlvbiI6IHsKICAgICAgImxhc3RNYWluTGVhZiI6ICJlZmM4YzZiZS02ZDZhLTQ1ZjYtOTBhYi1kZTA4MWVlOWNiMTMiLAogICAgICAibGFzdEZpbGUiOiAiV2VsY29tZS5tZCIKICAgIH0sCiAgICAid29ya3NwYWNlLXJlY2VudC1maWxlcyI6IHsKICAgICAgInBhdGhzIjogW10KICAgIH0KICB9Cn0="
+          },
+          "liveSerializedLayoutAfter": "{\"version\":1,\"main\":{\"id\":\"a2c61842-0d1c-4f23-987f-af396dba8917\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"2505a1db-7bec-4ffd-8baa-6100be2247b8\",\"type\":\"tabs\",\"children\":[{\"id\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-history\":{\"version\":1,\"leaves\":{\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\":{\"index\":0,\"entries\":[{\"title\":\"Welcome\",\"icon\":\"file\",\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"eState\":{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"selections\":[{\"anchor\":{\"line\":0,\"ch\":0},\"head\":{\"line\":0,\"ch\":0}}],\"main\":0,\"scroll\":0}}]}}},\"workspace-navigation\":{\"lastMainLeaf\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"lastFile\":\"Welcome.md\"}}}",
+          "semanticLayoutExact": true,
+          "recentsExact": true,
+          "opaqueFieldsExact": true,
+          "savedHistoryMatchesLiveSerializerCapture": true,
+          "originalHistoriesExactExceptCurrentLocationCapture": true,
+          "permittedCurrentLocationChanges": []
+        },
+        "exclusiveCreate": "serialized absence check and actual OPFS create; not an external-folder atomicity claim",
+        "preferenceCleanup": {
+          "status": "passed",
+          "before": {
+            "entries": [
+              {
+                "id": "file-explorer-sidebar",
+                "present": false
+              },
+              {
+                "id": "sidebars",
+                "present": false
+              }
+            ],
+            "folders": [
+              "Copy folder",
+              "Copy folder 1",
+              "Copy folder/Empty",
+              "Copy folder/Nested"
+            ],
+            "capturedBeforeScenarioFixtures": true
+          },
+          "beforeRestore": {
+            "stableFrames": 3,
+            "folders": [
+              "Copy folder",
+              "Copy folder 1",
+              "Copy folder/Empty",
+              "Copy folder/Nested"
+            ],
+            "events": [],
+            "layout": "{\"version\":1,\"main\":{\"id\":\"a2c61842-0d1c-4f23-987f-af396dba8917\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"2505a1db-7bec-4ffd-8baa-6100be2247b8\",\"type\":\"tabs\",\"children\":[{\"id\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-navigation\":{\"lastMainLeaf\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"lastFile\":\"Welcome.md\"}}}",
+            "entries": [
+              {
+                "id": "file-explorer-sidebar",
+                "present": false
+              },
+              {
+                "id": "sidebars",
+                "present": false
+              }
+            ],
+            "owner": {
+              "current": true,
+              "tree": true,
+              "active": true,
+              "leaves": true,
+              "sessions": true
+            }
+          },
+          "inventoryBeforeRestore": {
+            "files": [
+              {
+                "path": ".obsidian/app.json",
+                "bytes": 134,
+                "sha256": "313b16826c526340dbbed39b92669e9ad059be1ede8a3b4ac4ce30ac65fdcbf4"
+              },
+              {
+                "path": ".obsidian/appearance.json",
+                "bytes": 49,
+                "sha256": "fc5eb9e2702896beeea1ff066ef4bca34319358f343098b0d73c3d008eadf814"
+              },
+              {
+                "path": ".obsidian/community-plugins.json",
+                "bytes": 3,
+                "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+              },
+              {
+                "path": ".obsidian/core-plugins.json",
+                "bytes": 154,
+                "sha256": "57f808b0000e7fcaac9c368980619a35631312dc4755d12add071e067c37b62b"
+              },
+              {
+                "path": ".obsidian/vault-dotnet-workspace.json",
+                "bytes": 2189,
+                "sha256": "3ae88558972e3820646353518c5f4f5bd10b6f10f37ab49ea99cc33c685e3d97"
+              },
+              {
+                "path": "Attachment.bin",
+                "bytes": 4,
+                "sha256": "d7c309cb895033e0b0ecab1093e0769f48ae8f59552dc1161f41910e04080cd7"
+              },
+              {
+                "path": "Copy data.bin",
+                "bytes": 8,
+                "sha256": "ef7599427575c12d74a02c29d770363b67b7b4ab158aa04464938118c8f13003"
+              },
+              {
+                "path": "Copy folder 1/Keep.md",
+                "bytes": 32,
+                "sha256": "32f0c184ac893e025599b38830fa45e234cc471c7739c25a74b25d4a332a79c6"
+              },
+              {
+                "path": "Copy folder/a.md",
+                "bytes": 18,
+                "sha256": "5597906d8ef877fea78f439c0c08144bd6041d9c0962a48810fa413ce15b2902"
+              },
+              {
+                "path": "Copy folder/Nested/data.bin",
+                "bytes": 5,
+                "sha256": "d483ff825234440e73c788f4642002c197624fb3384ad86901bdec3228321dc3"
+              },
+              {
+                "path": "Copy foreign.md",
+                "bytes": 20,
+                "sha256": "71c4424c79b98cbee03d437bbd1c6a7e09215c483ce73604ebc9c5fffa95decb"
+              },
+              {
+                "path": "Copy peer.md",
+                "bytes": 19,
+                "sha256": "3ef3150ed76ea425ef97df05e56940a84b3fbf6150da57e7bbfb8c13f2bbbc42"
+              },
+              {
+                "path": "Copy source 1.md",
+                "bytes": 25,
+                "sha256": "9d35a09d7926e0abd9537ae589fe5003a75055a34a6a5a1cd3f10a38ab9a65e1"
+              },
+              {
+                "path": "Copy source.md",
+                "bytes": 42,
+                "sha256": "d04ebcdb7d7a8cff7bfa014cd5d7c5052e08051268237bab9ddfa3259b11db0e"
+              },
+              {
+                "path": "CRLF.md",
+                "bytes": 53,
+                "sha256": "be604abdaf12ab225ed1e278a2be6355ee7c27f987c161ea8b318f1177c3ba3b"
+              },
+              {
+                "path": "Welcome.md",
+                "bytes": 44,
+                "sha256": "2c314efbe1d3cffdc3f33057b51c19dd874970992884b72270bf5369627421e3"
+              }
+            ],
+            "folders": [
+              ".obsidian",
+              "Copy folder",
+              "Copy folder 1",
+              "Copy folder/Empty",
+              "Copy folder/Nested"
+            ]
+          },
+          "managedWorkspaceBeforeRestore": {
+            "path": ".obsidian/vault-dotnet-workspace.json",
+            "bytes": 2189,
+            "sha256": "3ae88558972e3820646353518c5f4f5bd10b6f10f37ab49ea99cc33c685e3d97",
+            "base64": "ewogICJ2ZXJzaW9uIjogMSwKICAibWFpbiI6IHsKICAgICJpZCI6ICJhMmM2MTg0Mi0wZDFjLTRmMjMtOTg3Zi1hZjM5NmRiYTg5MTciLAogICAgInR5cGUiOiAic3BsaXQiLAogICAgImRpcmVjdGlvbiI6ICJ2ZXJ0aWNhbCIsCiAgICAiY2hpbGRyZW4iOiBbCiAgICAgIHsKICAgICAgICAiaWQiOiAiMjUwNWExZGItN2JlYy00ZmZkLThiYWEtNjEwMGJlMjI0N2I4IiwKICAgICAgICAidHlwZSI6ICJ0YWJzIiwKICAgICAgICAiY2hpbGRyZW4iOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJpZCI6ICJlZmM4YzZiZS02ZDZhLTQ1ZjYtOTBhYi1kZTA4MWVlOWNiMTMiLAogICAgICAgICAgICAidHlwZSI6ICJsZWFmIiwKICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICJ0eXBlIjogIm1hcmtkb3duIiwKICAgICAgICAgICAgICAic3RhdGUiOiB7CiAgICAgICAgICAgICAgICAiZmlsZSI6ICJXZWxjb21lLm1kIiwKICAgICAgICAgICAgICAgICJtb2RlIjogInNvdXJjZSIsCiAgICAgICAgICAgICAgICAic291cmNlIjogZmFsc2UKICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICJwaW5uZWQiOiBmYWxzZQogICAgICAgICAgICB9CiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiY3VycmVudFRhYiI6IDAKICAgICAgfQogICAgXQogIH0sCiAgImFjdGl2ZSI6ICJlZmM4YzZiZS02ZDZhLTQ1ZjYtOTBhYi1kZTA4MWVlOWNiMTMiLAogICJsZWZ0IjogewogICAgIndpZHRoIjogMzAwLAogICAgImNvbGxhcHNlZCI6IGZhbHNlCiAgfSwKICAicmlnaHQiOiB7CiAgICAid2lkdGgiOiAzMDAsCiAgICAiY29sbGFwc2VkIjogdHJ1ZQogIH0sCiAgInZpZXdzIjogewogICAgIndvcmtzcGFjZS1oaXN0b3J5IjogewogICAgICAidmVyc2lvbiI6IDEsCiAgICAgICJsZWF2ZXMiOiB7CiAgICAgICAgImVmYzhjNmJlLTZkNmEtNDVmNi05MGFiLWRlMDgxZWU5Y2IxMyI6IHsKICAgICAgICAgICJpbmRleCI6IDAsCiAgICAgICAgICAiZW50cmllcyI6IFsKICAgICAgICAgICAgewogICAgICAgICAgICAgICJ0aXRsZSI6ICJXZWxjb21lIiwKICAgICAgICAgICAgICAiaWNvbiI6ICJmaWxlIiwKICAgICAgICAgICAgICAidHlwZSI6ICJtYXJrZG93biIsCiAgICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICAgImZpbGUiOiAiV2VsY29tZS5tZCIsCiAgICAgICAgICAgICAgICAibW9kZSI6ICJzb3VyY2UiLAogICAgICAgICAgICAgICAgInNvdXJjZSI6IGZhbHNlCiAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAiZVN0YXRlIjogewogICAgICAgICAgICAgICAgImN1cnNvciI6IHsKICAgICAgICAgICAgICAgICAgImZyb20iOiB7CiAgICAgICAgICAgICAgICAgICAgImxpbmUiOiAwLAogICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgInRvIjogewogICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgICAic2VsZWN0aW9ucyI6IFsKICAgICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgICJhbmNob3IiOiB7CiAgICAgICAgICAgICAgICAgICAgICAibGluZSI6IDAsCiAgICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgICAiaGVhZCI6IHsKICAgICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIF0sCiAgICAgICAgICAgICAgICAibWFpbiI6IDAsCiAgICAgICAgICAgICAgICAic2Nyb2xsIjogMAogICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgICAgXQogICAgICAgIH0KICAgICAgfQogICAgfSwKICAgICJ3b3Jrc3BhY2UtbmF2aWdhdGlvbiI6IHsKICAgICAgImxhc3RNYWluTGVhZiI6ICJlZmM4YzZiZS02ZDZhLTQ1ZjYtOTBhYi1kZTA4MWVlOWNiMTMiLAogICAgICAibGFzdEZpbGUiOiAiV2VsY29tZS5tZCIKICAgIH0sCiAgICAid29ya3NwYWNlLXJlY2VudC1maWxlcyI6IHsKICAgICAgInBhdGhzIjogW10KICAgIH0KICB9Cn0="
+          },
+          "projectedLayoutExact": true,
+          "declaredKeys": [
+            "file-explorer-sidebar",
+            "sidebars"
+          ],
+          "changes": [],
+          "restore": {
+            "restored": true,
+            "entries": [
+              {
+                "id": "file-explorer-sidebar",
+                "present": false
+              },
+              {
+                "id": "sidebars",
+                "present": false
+              }
+            ]
+          },
+          "afterRestore": {
+            "stableFrames": 3,
+            "folders": [
+              "Copy folder",
+              "Copy folder 1",
+              "Copy folder/Empty",
+              "Copy folder/Nested"
+            ],
+            "events": [],
+            "layout": "{\"version\":1,\"main\":{\"id\":\"a2c61842-0d1c-4f23-987f-af396dba8917\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"2505a1db-7bec-4ffd-8baa-6100be2247b8\",\"type\":\"tabs\",\"children\":[{\"id\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-navigation\":{\"lastMainLeaf\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"lastFile\":\"Welcome.md\"}}}",
+            "entries": [
+              {
+                "id": "file-explorer-sidebar",
+                "present": false
+              },
+              {
+                "id": "sidebars",
+                "present": false
+              }
+            ],
+            "owner": {
+              "current": true,
+              "tree": true,
+              "active": true,
+              "leaves": true,
+              "sessions": true
+            }
+          }
+        },
+        "recentsCleanup": {
+          "status": "passed",
+          "before": {
+            "paths": [],
+            "state": {},
+            "root": "browser-vault:0cbaa16b-e8ae-42a5-8cf1-607b1f14eca3",
+            "capturedBeforeScenarioFixtures": true
+          },
+          "beforeRestore": {
+            "paths": [],
+            "state": {},
+            "root": "browser-vault:0cbaa16b-e8ae-42a5-8cf1-607b1f14eca3",
+            "modelCurrent": true,
+            "owner": {
+              "current": true,
+              "tree": true,
+              "active": true,
+              "leaves": true,
+              "sessions": true
+            }
+          },
+          "exclusiveCreates": [],
+          "ownedFixturePaths": [],
+          "ownershipExact": true,
+          "removedFixturePaths": [],
+          "restore": {
+            "restored": true,
+            "paths": [],
+            "modelCurrent": true
+          },
+          "afterRestore": {
+            "paths": [],
+            "state": {},
+            "root": "browser-vault:0cbaa16b-e8ae-42a5-8cf1-607b1f14eca3",
+            "modelCurrent": true,
+            "owner": {
+              "current": true,
+              "tree": true,
+              "active": true,
+              "leaves": true,
+              "sessions": true
+            }
+          },
+          "persistedWrapperExact": true
+        },
+        "after": {
+          "files": [
+            {
+              "path": ".obsidian/app.json",
+              "bytes": 134,
+              "sha256": "313b16826c526340dbbed39b92669e9ad059be1ede8a3b4ac4ce30ac65fdcbf4"
+            },
+            {
+              "path": ".obsidian/appearance.json",
+              "bytes": 49,
+              "sha256": "fc5eb9e2702896beeea1ff066ef4bca34319358f343098b0d73c3d008eadf814"
+            },
+            {
+              "path": ".obsidian/community-plugins.json",
+              "bytes": 3,
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": ".obsidian/core-plugins.json",
+              "bytes": 154,
+              "sha256": "57f808b0000e7fcaac9c368980619a35631312dc4755d12add071e067c37b62b"
+            },
+            {
+              "path": ".obsidian/vault-dotnet-workspace.json",
+              "bytes": 2189,
+              "sha256": "3ae88558972e3820646353518c5f4f5bd10b6f10f37ab49ea99cc33c685e3d97"
+            },
+            {
+              "path": "Attachment.bin",
+              "bytes": 4,
+              "sha256": "d7c309cb895033e0b0ecab1093e0769f48ae8f59552dc1161f41910e04080cd7"
+            },
+            {
+              "path": "Copy data.bin",
+              "bytes": 8,
+              "sha256": "ef7599427575c12d74a02c29d770363b67b7b4ab158aa04464938118c8f13003"
+            },
+            {
+              "path": "Copy folder 1/Keep.md",
+              "bytes": 32,
+              "sha256": "32f0c184ac893e025599b38830fa45e234cc471c7739c25a74b25d4a332a79c6"
+            },
+            {
+              "path": "Copy folder/a.md",
+              "bytes": 18,
+              "sha256": "5597906d8ef877fea78f439c0c08144bd6041d9c0962a48810fa413ce15b2902"
+            },
+            {
+              "path": "Copy folder/Nested/data.bin",
+              "bytes": 5,
+              "sha256": "d483ff825234440e73c788f4642002c197624fb3384ad86901bdec3228321dc3"
+            },
+            {
+              "path": "Copy foreign.md",
+              "bytes": 20,
+              "sha256": "71c4424c79b98cbee03d437bbd1c6a7e09215c483ce73604ebc9c5fffa95decb"
+            },
+            {
+              "path": "Copy peer.md",
+              "bytes": 19,
+              "sha256": "3ef3150ed76ea425ef97df05e56940a84b3fbf6150da57e7bbfb8c13f2bbbc42"
+            },
+            {
+              "path": "Copy source 1.md",
+              "bytes": 25,
+              "sha256": "9d35a09d7926e0abd9537ae589fe5003a75055a34a6a5a1cd3f10a38ab9a65e1"
+            },
+            {
+              "path": "Copy source.md",
+              "bytes": 42,
+              "sha256": "d04ebcdb7d7a8cff7bfa014cd5d7c5052e08051268237bab9ddfa3259b11db0e"
+            },
+            {
+              "path": "CRLF.md",
+              "bytes": 53,
+              "sha256": "be604abdaf12ab225ed1e278a2be6355ee7c27f987c161ea8b318f1177c3ba3b"
+            },
+            {
+              "path": "Welcome.md",
+              "bytes": 44,
+              "sha256": "2c314efbe1d3cffdc3f33057b51c19dd874970992884b72270bf5369627421e3"
+            }
+          ],
+          "folders": [
+            ".obsidian",
+            "Copy folder",
+            "Copy folder 1",
+            "Copy folder/Empty",
+            "Copy folder/Nested"
+          ]
+        },
+        "portCalls": [
+          {
+            "operation": "readFile",
+            "path": "Welcome.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "CRLF.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "Attachment.bin"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/app.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/appearance.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/community-plugins.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/core-plugins.json"
+          },
+          {
+            "operation": "readFile",
+            "path": "Copy source.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "Copy source 1.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "Copy peer.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "Copy foreign.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "Copy data.bin"
+          },
+          {
+            "operation": "readFile",
+            "path": "Copy folder/a.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "Copy folder/Nested/data.bin"
+          },
+          {
+            "operation": "readFile",
+            "path": "Copy folder 1/Keep.md"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/vault-dotnet-workspace.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/vault-dotnet-workspace.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/vault-dotnet-workspace.json"
+          }
+        ],
+        "layoutAfter": "{\"version\":1,\"main\":{\"id\":\"a2c61842-0d1c-4f23-987f-af396dba8917\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"2505a1db-7bec-4ffd-8baa-6100be2247b8\",\"type\":\"tabs\",\"children\":[{\"id\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-navigation\":{\"lastMainLeaf\":\"efc8c6be-6d6a-45f6-90ab-de081ee9cb13\",\"lastFile\":\"Welcome.md\"}}}",
+        "originalOwnerProofAfter": {
+          "current": true,
+          "tree": true,
+          "active": true,
+          "leaves": true,
+          "sessions": true
+        },
+        "protectedBytesUnchanged": true,
+        "layoutUnchanged": true,
+        "inventoryUnchanged": true,
+        "originalOwnersUnchanged": true
+      },
+      "opfsCleanup": {
+        "installed": true,
+        "preparedClose": true,
+        "watchersCleared": true,
+        "sameEntry": true,
+        "directoryRemoved": true,
+        "storedHandleRemoved": true,
+        "chooserRestored": true
+      },
+      "identities": {
+        "sourceBefore": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+        "artifactsBefore": {
+          "files": 990,
+          "sha256": "e40df74624130a3f2bf3e6c1a00c1a6dadcd9c6d1d1dd074661cabe8e8e4170c",
+          "embeddedSourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+          "offlineVersion": "3c41b46f630897c1efe99b36dfc72209",
+          "basePath": "/",
+          "manifestSha256": "486ad2d18d3ee27b5f4a741c689c04a522b08934f6661b5e5bd4eba174569501"
+        },
+        "sourceAfter": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+        "artifactsAfter": {
+          "files": 990,
+          "sha256": "e40df74624130a3f2bf3e6c1a00c1a6dadcd9c6d1d1dd074661cabe8e8e4170c",
+          "embeddedSourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+          "offlineVersion": "3c41b46f630897c1efe99b36dfc72209",
+          "basePath": "/",
+          "manifestSha256": "486ad2d18d3ee27b5f4a741c689c04a522b08934f6661b5e5bd4eba174569501"
+        },
+        "unchanged": true
+      }
+    },
+    "readonly-entry": {
+      "status": "passed",
+      "checks": 2,
+      "errorAudit": {
+        "status": "passed",
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-menu-disabled-observations-2026-12-28\\candidate-1-readonly-entry\\entry-copy-readonly-web-smoke-errors.jsonl",
+        "nativePaths": [
+          "C:\\Users\\Ron\\AppData\\Local\\Temp\\settings-web-yjgLxU\\profile\\logs\\errors-web-host.jsonl"
+        ],
+        "records": 0,
+        "expected": 0,
+        "unexpected": [],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "includesFinalTeardown": true
+      },
+      "windowAudit": {
+        "status": "passed",
+        "records": 4,
+        "windows": 2,
+        "show": 0,
+        "focus": 0
+      },
+      "shutdown": {
+        "exitCode": 0,
+        "signal": null,
+        "forced": false,
+        "quit": {
+          "drain": {
+            "app": true,
+            "lifecycle": [
+              {
+                "name": "workspace",
+                "idle": true
+              },
+              {
+                "name": "configuration",
+                "idle": true
+              }
+            ],
+            "polls": 0,
+            "drained": true
+          },
+          "committed": true,
+          "acknowledged": true,
+          "exited": true,
+          "forced": false,
+          "early": false,
+          "deadlineHit": false,
+          "requestError": null
+        },
+        "rejected": null
+      },
+      "storagePreservation": {
+        "mount": {
+          "repository": "slopsidian-fixtures/navigation-controls-1798430726728",
+          "ref": "main",
+          "folder": "",
+          "commit": "cccccccccccccccccccccccccccccccccccccccc",
+          "savedAt": 1798430726728,
+          "files": [
+            {
+              "path": "Welcome.md",
+              "repositoryPath": "Welcome.md",
+              "sha": "f9adefbcb76c03117100f45cd5f91defd0f03339",
+              "size": 43
+            },
+            {
+              "path": "CRLF.md",
+              "repositoryPath": "CRLF.md",
+              "sha": "fa58800678a146ac7e372eeed1b0551c1b53afd9",
+              "size": 44
+            },
+            {
+              "path": "Attachment.bin",
+              "repositoryPath": "Attachment.bin",
+              "sha": "2ccd4691ea456903839e7e29f5b5fa2830d3f851",
+              "size": 4
+            },
+            {
+              "path": "Navigation 2.md",
+              "repositoryPath": "Navigation 2.md",
+              "sha": "2ef7ae0ba281f41b5555f93438a3f55bcce4ce81",
+              "size": 6
+            },
+            {
+              "path": "Navigation 10.md",
+              "repositoryPath": "Navigation 10.md",
+              "sha": "a7617e850358ad4f4ec3b34312e62a4283ce3199",
+              "size": 6
+            },
+            {
+              "path": "Łódź.md",
+              "repositoryPath": "Łódź.md",
+              "sha": "7648747f0d05889b8a659ff8c2515d112adbce94",
+              "size": 10
+            },
+            {
+              "path": "Folder/Nested.md",
+              "repositoryPath": "Folder/Nested.md",
+              "sha": "165d45ab7eed11ba3734e0201c437ed5f38bf160",
+              "size": 40
+            },
+            {
+              "path": "Syntax.md",
+              "repositoryPath": "Syntax.md",
+              "sha": "13d623768c319456081fb6b730791dab2a8e4b1f",
+              "size": 1456
+            },
+            {
+              "path": "Code controls.md",
+              "repositoryPath": "Code controls.md",
+              "sha": "a07c75da052de93976e2f489fe4f9069b808b694",
+              "size": 156
+            },
+            {
+              "path": "Docs/Document controls.md",
+              "repositoryPath": "Docs/Document controls.md",
+              "sha": "0b0b95edf7ad9ab1e3f6e8b27ab9b25b79ef5e36",
+              "size": 881
+            },
+            {
+              "path": "Copy source.md",
+              "repositoryPath": "Copy source.md",
+              "sha": "88653f34bd9a470a70ba692ee814787d4af9678e",
+              "size": 42
+            },
+            {
+              "path": "Copy source 1.md",
+              "repositoryPath": "Copy source 1.md",
+              "sha": "c57a129bfc1720418ecb2999049438d394d98928",
+              "size": 25
+            },
+            {
+              "path": "Copy peer.md",
+              "repositoryPath": "Copy peer.md",
+              "sha": "8503f349b5a9140574ad350cc87993b860214dd2",
+              "size": 19
+            },
+            {
+              "path": "Copy foreign.md",
+              "repositoryPath": "Copy foreign.md",
+              "sha": "7e8bacee4186b22ec95e3b5eff06ae723119bf44",
+              "size": 20
+            },
+            {
+              "path": "Copy data.bin",
+              "repositoryPath": "Copy data.bin",
+              "sha": "1d44ff029295d62798a41bc9afc4fbeb5e8a303e",
+              "size": 8
+            },
+            {
+              "path": "Copy folder/a.md",
+              "repositoryPath": "Copy folder/a.md",
+              "sha": "3911f5d8fd59146a77ffab2f0eecf4675542b320",
+              "size": 18
+            },
+            {
+              "path": "Copy folder/Nested/data.bin",
+              "repositoryPath": "Copy folder/Nested/data.bin",
+              "sha": "92bcde99bcfd728409be927add0eefd9fa15d58c",
+              "size": 5
+            },
+            {
+              "path": "Copy folder 1/Keep.md",
+              "repositoryPath": "Copy folder 1/Keep.md",
+              "sha": "e447b73e95305967ad69917ac71818a32b6ba4bd",
+              "size": 32
+            },
+            {
+              "path": "Readonly inline controls.base",
+              "repositoryPath": "Readonly inline controls.base",
+              "sha": "35e2617dcf145719eab261cf8c932d07153c5933",
+              "size": 313
+            }
+          ],
+          "configurationFiles": [
+            {
+              "path": ".obsidian/app.json",
+              "repositoryPath": ".obsidian/app.json",
+              "sha": "a9ad3099feec3ba8e5679573912a5b28be1743d0",
+              "size": 56
+            },
+            {
+              "path": ".obsidian/community-plugins.json",
+              "repositoryPath": ".obsidian/community-plugins.json",
+              "sha": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+              "size": 3
+            },
+            {
+              "path": ".obsidian/core-plugins.json",
+              "repositoryPath": ".obsidian/core-plugins.json",
+              "sha": "8ba85b58a2bed180be4e1859265563a1436c3de9",
+              "size": 100
+            }
+          ],
+          "id": "github-vault:%5B%22slopsidian-fixtures%2Fnavigation-controls-1798430726728%22%2C%22main%22%2C%22%22%5D"
+        },
+        "inputs": [
+          {
+            "path": "Welcome.md",
+            "bytes": 43,
+            "sha256": "342f02f91ec51aa45827fad4ce89def1cb4a606db5010c4df1710be5c76ad8a0",
+            "base64": "IyBXZWxjb21lCgpBIHZhdWx0IG9uIHRoZSByZWFsIGZpbGVzeXN0ZW0uCg=="
+          },
+          {
+            "path": "CRLF.md",
+            "bytes": 44,
+            "sha256": "ee4877e7d960e113ea1f10afc4749ddd0f5da856ae012c74a21965099eef7f0b",
+            "base64": "77u/IyBDUkxGIG5vdGUNCg0KS2VlcCB0aGUgb3JpZ2luYWwgYnl0ZXMuDQo="
+          },
+          {
+            "path": "Attachment.bin",
+            "bytes": 4,
+            "sha256": "d7c309cb895033e0b0ecab1093e0769f48ae8f59552dc1161f41910e04080cd7",
+            "base64": "/wCACQ=="
+          },
+          {
+            "path": ".obsidian/app.json",
+            "bytes": 56,
+            "sha256": "c859a143e43c9c2fc0814e85a6f178af2d2f6621a9761a75d5167c13f0259e08",
+            "base64": "eyJzZXR0aW5nc1BvcG91dFdpbmRvdyI6ZmFsc2UsIm1hcmtkb3duQXV0b3NhdmUiOmZhbHNlfQo="
+          },
+          {
+            "path": ".obsidian/community-plugins.json",
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "base64": "W10K"
+          },
+          {
+            "path": ".obsidian/core-plugins.json",
+            "bytes": 100,
+            "sha256": "69d5f9853c3c7d38133794538d09f45c415b64a323f2ad77f951a0f2129bf3bd",
+            "base64": "WyJmaWxlLWV4cGxvcmVyIiwic3dpdGNoZXIiLCJjb21tYW5kLXBhbGV0dGUiLCJvdXRsaW5lIiwid29yZC1jb3VudCIsImNhbnZhcyIsImJhc2VzIiwicHJvcGVydGllcyJdCg=="
+          },
+          {
+            "path": "Navigation 2.md",
+            "bytes": 6,
+            "sha256": "9bddb161f35580d46abd4d4391535309621452d89daf8d9ed939ec642d1ee9df",
+            "base64": "IyBUd28K"
+          },
+          {
+            "path": "Navigation 10.md",
+            "bytes": 6,
+            "sha256": "60e1bf39f9d22a31aa536616c59c9fe44540b83c63250028e87a7e4486630b6c",
+            "base64": "IyBUZW4K"
+          },
+          {
+            "path": "Łódź.md",
+            "bytes": 10,
+            "sha256": "a22d3226d79118c29a750a2e36ca9069b1390bb20bcaa25381af7fd0689df9d6",
+            "base64": "IyDFgcOzZMW6Cg=="
+          },
+          {
+            "path": "Folder/Nested.md",
+            "bytes": 40,
+            "sha256": "f479f3f341b2ba79ac4561a6e863bfcd4d906c93abcbc7784158ae4473a50dce",
+            "base64": "IyBSb290CgojIyBDYWbDqQoKIyMjIFN0cmHDn2UKCiMjIE90aGVyCg=="
+          },
+          {
+            "path": "Syntax.md",
+            "bytes": 1456,
+            "sha256": "0956e00860238e24f95ec6c3e3589bf6ff08581cd8f37fcfe23d389b3cc82aaf",
+            "base64": "77u/LS0tDQp0aXRsZTogJyMgTGl0ZXJhbCBZQU1MJw0KY291bnQ6IDQyDQplbmFibGVkOiB0cnVlDQojIFlBTUwgY29tbWVudA0KLS0tDQoNCiMgSGVhZGluZyBvbmUgKipzdHJvbmcqKiAqZW1waGFzaXMqIH5+ZGVsZXRlZH5+IFt0YXJnZXQgbGFiZWxdKFRhcmdldC5tZCkgYGNvZGVgDQoNCiMjIEhlYWRpbmcgdHdvDQoNCiMjIyBIZWFkaW5nIHRocmVlDQoNCiMjIyMgSGVhZGluZyBmb3VyDQoNCiMjIyMjIEhlYWRpbmcgZml2ZQ0KDQojIyMjIyMgSGVhZGluZyBzaXgNCg0KU2V0ZXh0IG9uZQ0KPT09DQoNClNldGV4dCB0d28NCi0tLQ0KDQpCb2R5ICoqYm9keSBzdHJvbmcqKiBhbmQgKmJvZHkgZW1waGFzaXMqIHdpdGggI3Byb2plY3QvbmVzdGVkLg0KDQpgYGBtZA0KIyBMaXRlcmFsIGZlbmNlZA0KYGBgDQoNCiAgICAjIExpdGVyYWwgaW5kZW50ZWQNCg0KYGBgSlMgZXh0cmENCmNvbnN0IGNvdW50ID0gNDI7IC8vIGNvZGUgY29tbWVudA0KZnVuY3Rpb24gZGVtbygpIHsgcmV0dXJuIGNvdW50OyB9DQpjb25zdCByZXN1bHQgPSBvYmplY3QuYW5zd2VyICsgZGVtbyhjb3VudCk7DQpjb25zdCBwYXR0ZXJuID0gL2FiKy87DQovLyBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgDQpgYGANCg0KYGBganNvbg0KeyJjb3VudCI6IDQyLCAicmVhZHkiOiB0cnVlfQ0KYGBgDQoNCmBgYHltbA0KbmFtZTogImZlbmNlIFlBTUwiDQpgYGANCg0KYGBgcHl0aG9uMw0KZGVmIGRlbW8oKToNCiAgICByZXR1cm4gInZhbHVlIiAjIHB5dGhvbiBjb21tZW50DQpgYGANCg0KYGBgbWFkZS11cA0KY29uc3QgdW5rbm93biA9IDc7DQpgYGANCg0KYGBgaHRtbA0KPGEgdGl0bGU9InRleHQiPkxpbms8L2E+DQpgYGANCg0KPiBgYGBqcw0KPiBjb25zdCBxdW90ZWQgPSA0MjsNCj4gYGBgDQoNCi0gYGBganMNCiAgY29uc3QgbGlzdGVkID0gNDI7DQogIGBgYA0KDQpFbmQgzrsg8J+YgC4gSW5saW5lIGB0ZXh0YC4NCg=="
+          },
+          {
+            "path": "Code controls.md",
+            "bytes": 156,
+            "sha256": "763f9010f40cbda7e7f1bc7eacf2d04f7588a20bf5d932541013fc37ae064210",
+            "base64": "77u/IyBDb2RlIGNvbnRyb2xzDQoNCmBgYGpzIGV4dHJhDQpjb25zdCBjYWbDqSA9ICI8dGFnPiAqKmxpdGVyYWwqKiI7DQpjb25zb2xlLmxvZyhjYWbDqSk7DQoNCmBgYA0KDQpBZnRlciB0aGUgYmxvY2suDQoNCn5+fg0KVW5jbG9zZWQgc291cmNlIHN0YXlzIGxpdGVyYWwu"
+          },
+          {
+            "path": "Docs/Document controls.md",
+            "bytes": 881,
+            "sha256": "e131e3aaa3c74104bde4d555d3a04cd33f675da1a7a6a2034e19e308a84a48d0",
+            "base64": "77u/LS0tDQp6MTA6IDB4MUYgIyByZXRhaW4gbnVtZXJpYyB0b2tlbg0KejI6IDEuNTANCnRpdGxlOiBCcm93c2VyIGRvY3VtZW50IGNvbnRyb2xzDQpuYXRpdmVfY291bnQ6IDcNCmRvbmU6IGZhbHNlDQp3aGVuOiAiMjAyOC0wMi0yOSINCmF0OiAiMjAyOC0wMi0yOVQxMjozNCINCmFsaWFzZXM6IFtGaXJzdCwgU2Vjb25kXQ0KdGFnczogW3JlYWRvbmx5XQ0KY3NzY2xhc3NlczogW2N1c3RvbV0NCi0tLQ0KIyBCcm93c2VyIGRvY3VtZW50IGNvbnRyb2xzDQoNCkFscGhhDQphbHBoYSBhbHBoYQ0KDQpMaXRlcmFsIHBhdGggXG4gc3RheXMgbGl0ZXJhbC4NCg0KPiBbISAgQnJvd3NlciBDdXN0b20gfCAgd2VifG1ldGEgXSsgKipSaWNoKiogYHRpdGxlYA0KPiBSaWNoICoqYm9keSoqIHdpdGggW1tXZWxjb21lfFJlbmRlcmVkIGFsaWFzXV0gYW5kIGBpbmxpbmVgLg0KPiAtIFsgXSBPcmlnaW5hbCByZWFkLW9ubHkgdGFzaw0KPg0KPiA+IFshVElQXS0gTmVzdGVkIGNvbnRlbnQNCj4gPiBOZXN0ZWQgKipjb250ZW50KiouDQoNCj4gWyFDVVNUT00tTE9ORy1UWVBFXQ0KPiBEZWZhdWx0IG5vcm1hbGl6ZWQgdGl0bGUgYm9keS4NCg0KPiBbIW5vdGVdLSAqKlRpdGxlIHdpdGhvdXQgYSBib2R5KioNCg0KPiBbIXF1b3RlXSBRdW90YXRpb24NCj4gUXVvdGUgZ2x5cGggYm9keS4NCg0KPiBbIW5vdGVdKyBBIGRlbGliZXJhdGVseSBsb25nIGNhbGxvdXQgdGl0bGUgd3JhcHMgYWNyb3NzIHNldmVyYWwgbGluZXMgaW4gYSBuYXJyb3cgc2VjdGlvbiB3aGlsZSBpdHMgb3JpZ2luYWwgaWNvbiBhbmQgY2hldnJvbiByZW1haW4gYWxpZ25lZA0KPiBOYXJyb3cgYm9keSByZW1haW5zIGF2YWlsYWJsZS4NCg0KVGFpbCBjYXJldCBzdGF5cyBoZXJlIM67IPCfmIAuDQo="
+          },
+          {
+            "path": "Copy source.md",
+            "bytes": 42,
+            "sha256": "d04ebcdb7d7a8cff7bfa014cd5d7c5052e08051268237bab9ddfa3259b11db0e",
+            "base64": "77u/IyBDb3B5IHNvdXJjZQ0KDQpTdG9yZWQgc291cmNlIGJ5dGVzLg0K"
+          },
+          {
+            "path": "Copy source 1.md",
+            "bytes": 25,
+            "sha256": "9d35a09d7926e0abd9537ae589fe5003a75055a34a6a5a1cd3f10a38ab9a65e1",
+            "base64": "IyBQcmUtZXhpc3RpbmcgY29sbGlzaW9uCg=="
+          },
+          {
+            "path": "Copy peer.md",
+            "bytes": 19,
+            "sha256": "3ef3150ed76ea425ef97df05e56940a84b3fbf6150da57e7bbfb8c13f2bbbc42",
+            "base64": "IyBJbmRlcGVuZGVudCBwZWVyCg=="
+          },
+          {
+            "path": "Copy foreign.md",
+            "bytes": 20,
+            "sha256": "71c4424c79b98cbee03d437bbd1c6a7e09215c483ce73604ebc9c5fffa95decb",
+            "base64": "IyBJbmRlcGVuZGVudCBwb3B1cAo="
+          },
+          {
+            "path": "Copy data.bin",
+            "bytes": 8,
+            "sha256": "ef7599427575c12d74a02c29d770363b67b7b4ab158aa04464938118c8f13003",
+            "base64": "AP+ADQrvu78="
+          },
+          {
+            "path": "Copy folder/a.md",
+            "bytes": 18,
+            "sha256": "5597906d8ef877fea78f439c0c08144bd6041d9c0962a48810fa413ce15b2902",
+            "base64": "77u/IyBGb2xkZXIgbm90ZQ0K"
+          },
+          {
+            "path": "Copy folder/Nested/data.bin",
+            "bytes": 5,
+            "sha256": "d483ff825234440e73c788f4642002c197624fb3384ad86901bdec3228321dc3",
+            "base64": "/wD+DQo="
+          },
+          {
+            "path": "Copy folder 1/Keep.md",
+            "bytes": 32,
+            "sha256": "32f0c184ac893e025599b38830fa45e234cc471c7739c25a74b25d4a332a79c6",
+            "base64": "IyBQcmUtZXhpc3RpbmcgZm9sZGVyIGNvbGxpc2lvbgo="
+          },
+          {
+            "path": "Readonly inline controls.base",
+            "bytes": 313,
+            "sha256": "3bee44e9b44092b54d209dd1c58cbbe38203805c01f475f0fba4250daa988a71",
+            "base64": "77u/IyBDYWNoZWQgcmVhZC1vbmx5IGlubGluZSBjb250cm9sczsgcmV0YWluIHRoaXMgY29tbWVudCBhbmQgbnVtZXJpYyBzcGVsbGluZy4NCm9wYXF1ZTogMHgxRg0KZmlsdGVyczogJ2ZpbGUuZXh0ID09ICJtZCInDQp2aWV3czoNCiAgLSB0eXBlOiB0YWJsZQ0KICAgIG5hbWU6IFJlYWRvbmx5IHRhYmxlIM67DQogICAgb3JkZXI6DQogICAgICAtIGZpbGUubmFtZQ0KICAgIGxpbWl0OiAxDQogIC0gdHlwZTogbGlzdA0KICAgIG5hbWU6IFJlYWRvbmx5IGxpc3QgzqkNCiAgICBvcmRlcjoNCiAgICAgIC0gZmlsZS5uYW1lDQogICAgbGltaXQ6IDENCg=="
+          }
+        ],
+        "cachedBlobsUnchanged": true
+      },
+      "identities": {
+        "sourceBefore": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+        "artifactsBefore": {
+          "files": 990,
+          "sha256": "e40df74624130a3f2bf3e6c1a00c1a6dadcd9c6d1d1dd074661cabe8e8e4170c",
+          "embeddedSourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+          "offlineVersion": "3c41b46f630897c1efe99b36dfc72209",
+          "basePath": "/",
+          "manifestSha256": "486ad2d18d3ee27b5f4a741c689c04a522b08934f6661b5e5bd4eba174569501"
+        },
+        "sourceAfter": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+        "artifactsAfter": {
+          "files": 990,
+          "sha256": "e40df74624130a3f2bf3e6c1a00c1a6dadcd9c6d1d1dd074661cabe8e8e4170c",
+          "embeddedSourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+          "offlineVersion": "3c41b46f630897c1efe99b36dfc72209",
+          "basePath": "/",
+          "manifestSha256": "486ad2d18d3ee27b5f4a741c689c04a522b08934f6661b5e5bd4eba174569501"
+        },
+        "unchanged": true
+      }
+    }
+  },
+  "windowCount": 17,
+  "windowShow": 0,
+  "windowFocus": 0,
+  "beforeImages": 1,
+  "currentImages": 8,
+  "individuallyReviewedImages": 9,
+  "processesAudited": 25,
+  "acceptedRunSelection": {
+    "build": "candidate-0",
+    "tests": "candidate-0",
+    "webpane": "candidate-0",
+    "image": "candidate-1",
+    "entry": "candidate-1",
+    "opfs-image": "candidate-0",
+    "readonly-image": "candidate-0",
+    "opfs-entry": "candidate-1",
+    "readonly-entry": "candidate-1"
+  },
+  "limits": [
+    "This is a test-observation correction. All client, desktop and backend product inputs are byte-identical to the preceding accepted source; no product UI change or fresh upstream runtime comparison is claimed.",
+    "Entry-copy and image collectors already had is-disabled CSS fallbacks. Their historic read-only/availability checks were not proven false; the old Web collector alone demonstrably reported Reset zoom disabled:false at 100%. Previous immutable receipts are unchanged.",
+    "The unavailable Graph clipboard case temporarily removes write only from the existing owned navigator.clipboard recording port, then restores its exact function. This is a declared final boundary, not OS clipboard permission or physical delivery evidence.",
+    "The browser runs use actual published WASM with genuine writable OPFS or cached read-only blobs. Cached read-only does not establish genuine native filesystem read-only integration or fresh remote GitHub access.",
+    "Images are unmodified local synthetic captures. They establish the inspected menu bounds/readability, not complete narrow Graph-toolbar, physical mobile, native gesture or upstream pixel parity.",
+    "Application windows remain hidden/offscreen/unfocused with zero show/focus events. The process audit checks only recorded driver/host PIDs; no global foreground/process inventory or process termination is used."
+  ]
+}

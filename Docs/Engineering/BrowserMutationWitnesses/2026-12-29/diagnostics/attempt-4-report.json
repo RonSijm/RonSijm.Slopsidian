@@ -1,0 +1,401 @@
+{
+  "status": "failed",
+  "sourceFingerprint": "62d07f7898a791ab58f473ad8a74e1ca6f0929662ef6b25706348bfeef0f5960",
+  "kind": "Actual hidden unsigned native Release and standalone WASM; synthetic local fixtures and genuine OPFS. Browser-only controlled real-filesystem interleavings. Not deployment, native-ID equivalence or upstream UI parity evidence.",
+  "hosts": {
+    "native": {
+      "status": "passed",
+      "checks": [
+        "public FileManager rename retains exact BOM/CRLF bytes and the loaded file object",
+        "public vault copy retains exact binary bytes without changing its source",
+        "ordinary edit batch acknowledges both writes with exact stored text",
+        "reviewed theme create and update acknowledge their actual assets",
+        "community package create and update retain inert scripts and do not enable the plugin",
+        "configuration create and guarded update preserve unknown fields",
+        "trash inspection and checked binary download retain their source",
+        "native same-root reopen preserves valid identity-bound tickets and permits fresh previews"
+      ],
+      "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\smw-2wwMva",
+      "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\browser-mutation-witnesses-2026-12-29\\candidate-1\\actual-apps-4\\native\\fixture",
+      "results": [
+        {
+          "name": "public FileManager rename retains exact BOM/CRLF bytes and the loaded file object",
+          "result": true
+        },
+        {
+          "name": "public vault copy retains exact binary bytes without changing its source",
+          "result": true
+        },
+        {
+          "name": "ordinary edit batch acknowledges both writes with exact stored text",
+          "result": {
+            "passed": true,
+            "status": 200
+          }
+        },
+        {
+          "name": "reviewed theme create and update acknowledge their actual assets",
+          "result": {
+            "passed": true,
+            "status": 200
+          }
+        },
+        {
+          "name": "community package create and update retain inert scripts and do not enable the plugin",
+          "result": {
+            "passed": true,
+            "status": 200
+          }
+        },
+        {
+          "name": "configuration create and guarded update preserve unknown fields",
+          "result": {
+            "passed": true,
+            "status": 200
+          }
+        },
+        {
+          "name": "trash inspection and checked binary download retain their source",
+          "result": {
+            "passed": true,
+            "status": 200,
+            "canRestore": true
+          }
+        },
+        {
+          "name": "native same-root reopen preserves valid identity-bound tickets and permits fresh previews",
+          "result": {
+            "passed": true,
+            "old": 200,
+            "oldMixed": 200,
+            "fresh": 200
+          }
+        }
+      ],
+      "originals": {
+        "files": 3,
+        "originalBytesExact": true
+      },
+      "session": {
+        "host": "native",
+        "status": "passed",
+        "startedAt": "2026-12-29T06:51:59.257Z",
+        "mode": "background",
+        "exceptions": [],
+        "consoleErrors": [],
+        "dialogs": [],
+        "pid": 9816,
+        "shellMs": 1417.1697,
+        "exit": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "shutdown": {
+          "exited": true,
+          "forced": false,
+          "elapsedMs": 351.42340000000013,
+          "deadlineMs": 10000
+        },
+        "windows": {
+          "count": 1,
+          "show": 0,
+          "focus": 0,
+          "states": [
+            {
+              "id": 1,
+              "title": "Slopsidian",
+              "reason": "created",
+              "background": true,
+              "at": "2026-12-29T06:51:59.994Z",
+              "destroyed": false,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              }
+            },
+            {
+              "id": 1,
+              "title": "Slopsidian",
+              "reason": "closed",
+              "background": true,
+              "at": "2026-12-29T06:52:02.672Z",
+              "destroyed": true,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              }
+            }
+          ]
+        },
+        "errorLogAudit": {
+          "status": "passed",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\browser-mutation-witnesses-2026-12-29\\candidate-1\\actual-apps-4\\native\\session\\native-performance-errors.jsonl",
+          "nativePaths": [
+            "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\browser-mutation-witnesses-2026-12-29\\candidate-1\\actual-apps-4\\native\\data\\smoke-profile-budget\\logs\\errors-2026-12-29.jsonl"
+          ],
+          "records": 0,
+          "expected": 0,
+          "unexpected": [],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "includesFinalTeardown": true
+        }
+      }
+    },
+    "browser": {
+      "status": "running",
+      "checks": [
+        "public FileManager rename retains exact BOM/CRLF bytes and the loaded file object",
+        "public vault copy retains exact binary bytes without changing its source",
+        "ordinary edit batch acknowledges both writes with exact stored text",
+        "reviewed theme create and update acknowledge their actual assets",
+        "community package create and update retain inert scripts and do not enable the plugin",
+        "configuration create and guarded update preserve unknown fields",
+        "trash inspection and checked binary download retain their source",
+        "actual OPFS public FileManager rename refuses a recreated same-byte source and cleans only its own destination",
+        "actual OPFS edit rollback retains an acknowledged output recreated with matching bytes",
+        "actual OPFS folder copy cleanup retains a recreated same-byte copy and untouched sources",
+        "actual OPFS folder move reports a verified destination and retains its recreated source",
+        "actual OPFS theme rollback retains a recreated same-byte stylesheet and original manifest",
+        "actual OPFS community rollback retains a recreated same-byte inert script and recovery stage",
+        "actual OPFS configuration save refuses a same-byte replacement after its baseline read",
+        "actual OPFS trash preview refuses a same-byte replacement during its final read",
+        "actual OPFS trash copy refuses a same-byte replacement during its final read",
+        "actual OPFS unacknowledged committed configuration is retained with an explicit incomplete rollback",
+        "actual OPFS plugin uninstall retains a recreated same-byte data file before deleting package assets"
+      ],
+      "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\smw-w1u6We",
+      "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\browser-mutation-witnesses-2026-12-29\\candidate-1\\actual-apps-4\\browser\\fixture",
+      "results": [
+        {
+          "name": "public FileManager rename retains exact BOM/CRLF bytes and the loaded file object",
+          "result": true
+        },
+        {
+          "name": "public vault copy retains exact binary bytes without changing its source",
+          "result": true
+        },
+        {
+          "name": "ordinary edit batch acknowledges both writes with exact stored text",
+          "result": {
+            "passed": true,
+            "status": 200
+          }
+        },
+        {
+          "name": "reviewed theme create and update acknowledge their actual assets",
+          "result": {
+            "passed": true,
+            "status": 200
+          }
+        },
+        {
+          "name": "community package create and update retain inert scripts and do not enable the plugin",
+          "result": {
+            "passed": true,
+            "status": 200
+          }
+        },
+        {
+          "name": "configuration create and guarded update preserve unknown fields",
+          "result": {
+            "passed": true,
+            "status": 200
+          }
+        },
+        {
+          "name": "trash inspection and checked binary download retain their source",
+          "result": {
+            "passed": true,
+            "status": 200,
+            "canRestore": false
+          }
+        },
+        {
+          "name": "actual OPFS public FileManager rename refuses a recreated same-byte source and cleans only its own destination",
+          "result": {
+            "passed": true,
+            "error": {
+              "status": 409,
+              "message": "Host 409: File metadata changed before removal; newer data was retained: Mutation Proof/Race.md"
+            }
+          }
+        },
+        {
+          "name": "actual OPFS edit rollback retains an acknowledged output recreated with matching bytes",
+          "result": {
+            "passed": true,
+            "status": 500,
+            "error": "The browser edit batch failed (Controlled local publication failure) and could not completely roll back. Newer external bytes were retained. Inspect these files before retrying: Mutation Proof/First.md: The acknowledged edit output changed or was not confirmed; newer data was retained."
+          }
+        },
+        {
+          "name": "actual OPFS folder copy cleanup retains a recreated same-byte copy and untouched sources",
+          "result": {
+            "passed": true,
+            "status": 500,
+            "first": "Copy Target/B.bin",
+            "second": "Copy Target/A.bin",
+            "error": "Copying failed (QuotaExceededError: Controlled local publication failure). The source was not changed; changed or unremovable copies were retained. Inspect 'Copy Target': Copy Target/B.bin: Error: File metadata changed before removal; newer data was retained: Copy Target/B.bin; Copy Target: Error: The folder is no longer empty."
+          }
+        },
+        {
+          "name": "actual OPFS folder move reports a verified destination and retains its recreated source",
+          "result": {
+            "passed": true,
+            "status": 500,
+            "error": "The folder was copied to 'Move Target' and verified, but the source could not be fully removed (File metadata changed before removal; newer data was retained: Move Source/Child.bin). Removed from source: none. Remaining in source: Move Source/Child.bin. Both locations are retained; inspect them before retrying."
+          }
+        },
+        {
+          "name": "actual OPFS theme rollback retains a recreated same-byte stylesheet and original manifest",
+          "result": {
+            "passed": true,
+            "status": 500,
+            "error": "Installing the theme failed (Controlled local publication failure). Rollback is incomplete; newer or unverifiable files were retained and may need inspection: .obsidian/themes/Witness/theme.css (The adapter file metadata changed before saving; newer bytes were retained.)"
+          }
+        },
+        {
+          "name": "actual OPFS community rollback retains a recreated same-byte inert script and recovery stage",
+          "result": {
+            "passed": true,
+            "status": 500,
+            "error": "Plugin installation failed (QuotaExceededError: Controlled local publication failure) and rollback/cleanup is incomplete. Newer external bytes were retained. Inspect .obsidian/vault-dotnet-transactions/c-49caac723446 before retrying: .obsidian/plugins/witness-plugin/main.js: Error: The adapter file metadata changed before saving; newer bytes were retained."
+          }
+        },
+        {
+          "name": "actual OPFS configuration save refuses a same-byte replacement after its baseline read",
+          "result": {
+            "passed": true,
+            "status": 409,
+            "error": "Browser filesystem NoModificationAllowedError: Failed to execute 'removeEntry' on 'FileSystemDirectoryHandle': An attempt was made to modify an object where modifications are not allowed.. Reconnect the folder if access was revoked."
+          }
+        },
+        {
+          "name": "actual OPFS trash preview refuses a same-byte replacement during its final read",
+          "result": {
+            "passed": true,
+            "status": 409,
+            "error": "The trash note changed while reading. Refresh vault trash and review again."
+          }
+        },
+        {
+          "name": "actual OPFS trash copy refuses a same-byte replacement during its final read",
+          "result": {
+            "passed": true,
+            "status": 409,
+            "error": "The copy source metadata changed while downloading. Refresh vault trash and inspect it again."
+          }
+        },
+        {
+          "name": "actual OPFS unacknowledged committed configuration is retained with an explicit incomplete rollback",
+          "result": {
+            "passed": true,
+            "status": 500,
+            "error": "Saving community plugin enablement failed (Error: File bytes were saved, but their final path, metadata or content could not be acknowledged. The file was retained; inspect before retrying: .obsidian/community-plugins.json. NotReadableError: Controlled acknowledgement failure) and rollback is incomplete. Newer external bytes were retained: Error: The output was not acknowledged; unconfirmed data was retained: .obsidian/community-plugins.json"
+          }
+        },
+        {
+          "name": "actual OPFS plugin uninstall retains a recreated same-byte data file before deleting package assets",
+          "result": {
+            "passed": true,
+            "status": 409,
+            "error": "Plugin data changed while preparing removal: data.bin"
+          }
+        }
+      ],
+      "replacements": [
+        {
+          "label": "FileManager source",
+          "path": "Mutation Proof/Race.md",
+          "sameEntry": true,
+          "beforeModified": 1798527126812,
+          "afterModified": 1798527127065,
+          "size": 15,
+          "bytesExact": true
+        },
+        {
+          "label": "edit rollback",
+          "path": "Mutation Proof/First.md",
+          "sameEntry": true,
+          "beforeModified": 1798527127754,
+          "afterModified": 1798527127889,
+          "size": 11,
+          "bytesExact": true
+        },
+        {
+          "label": "copy rollback",
+          "path": "Copy Target/B.bin",
+          "sameEntry": true,
+          "beforeModified": 1798527128816,
+          "afterModified": 1798527128880,
+          "size": 2,
+          "bytesExact": true
+        },
+        {
+          "label": "folder move source",
+          "path": "Move Source/Child.bin",
+          "sameEntry": true,
+          "beforeModified": 1798527129118,
+          "afterModified": 1798527129547,
+          "size": 3,
+          "bytesExact": true
+        },
+        {
+          "label": "theme rollback",
+          "path": ".obsidian/themes/Witness/theme.css",
+          "sameEntry": true,
+          "beforeModified": 1798527129693,
+          "afterModified": 1798527129772,
+          "size": 21,
+          "bytesExact": true
+        },
+        {
+          "label": "community rollback",
+          "path": ".obsidian/plugins/witness-plugin/main.js",
+          "sameEntry": true,
+          "beforeModified": 1798527130248,
+          "afterModified": 1798527130363,
+          "size": 32,
+          "bytesExact": true
+        },
+        {
+          "label": "trash preview",
+          "path": ".trash/Review.md",
+          "sameEntry": true,
+          "beforeModified": 1798527126420,
+          "afterModified": 1798527130522,
+          "size": 18,
+          "bytesExact": true
+        },
+        {
+          "label": "trash copy",
+          "path": ".trash/Review.md",
+          "sameEntry": true,
+          "beforeModified": 1798527130522,
+          "afterModified": 1798527130597,
+          "size": 18,
+          "bytesExact": true
+        },
+        {
+          "label": "community uninstall",
+          "path": ".obsidian/plugins/witness-plugin/data.bin",
+          "sameEntry": true,
+          "beforeModified": 1798527130745,
+          "afterModified": 1798527131033,
+          "size": 3,
+          "bytesExact": true
+        }
+      ]
+    }
+  },
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n9 !== 10\n\n    at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-mutation-witnesses-2026-12-29/check-apps.mjs:74:77",
+  "completedAt": "2026-12-29T06:52:11.504Z"
+}

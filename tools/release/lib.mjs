@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { listFiles } from "./zip.mjs";
+import { packageProcessMarker, packageRunMarker, packageRunOwnership } from "./package-retention.mjs";
 
 const run = promisify(execFile);
 
@@ -106,6 +107,25 @@ export async function isRepositoryPath(path, root = repositoryRoot) {
 }
 
 export const packageWork = join(repositoryRoot, ".runtime", "package");
+// Repeated performance measurements must not replace the ordinary packaging
+// stage/host or the user's last package evidence. Only this fresh owned run is used.
+export async function createIsolatedPackageWork(parent = packageWork) {
+  const { dirname, resolve, relative, isAbsolute } = await import("node:path");
+  const { lstat, mkdir, mkdtemp, writeFile } = await import("node:fs/promises");
+  const root = resolve(parent);
+  for (const path of [dirname(root), root]) {
+    let entry; try { entry = await lstat(path); } catch (error) { if (error.code !== "ENOENT") throw error; }
+    if (entry && (!entry.isDirectory() || entry.isSymbolicLink())) throw new Error("An isolated package parent must be an ordinary directory.");
+  }
+  await mkdir(root, { recursive: true });
+  const directory = await mkdtemp(join(root, "run-")), difference = relative(root, directory);
+  if (!difference || difference.startsWith("..") || isAbsolute(difference)) throw new Error("Invalid isolated package output.");
+  // Publish the process identity before ownership, so cleanup cannot mistake a
+  // newly created builder for abandoned work. Crashed builders are collectible.
+  await writeFile(join(directory, packageProcessMarker), JSON.stringify({ pid: process.pid }) + "\n", { flag: "wx" });
+  await writeFile(join(directory, packageRunMarker), packageRunOwnership, { flag: "wx" });
+  return directory;
+}
 export const outputMarker = ".slopsidian-owned-output";
 const reservedOutputNames = new Set(["stage", "host", "evidence", "web-measure", "installer", "measure", "benchmark", "install-test"]);
 

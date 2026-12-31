@@ -1,0 +1,120 @@
+✖ native loadData exposes presence and Boolean result with exact nested and opaque data (598.2771ms)
+✖ native cache rebuild publishes last depth-first file/folder and URL targets without heading/block or opaque coercion (4.222ms)
+✖ native cache mutability is explicitly isolated: host lookup dictionaries cannot replace authoritative item identity (2.5645ms)
+✔ owned cache detects same-JSON item, root-array and child-array replacements and live edits without an IO or a write (3.5125ms)
+✖ successful native loadData invalidates held indexes and read-only cache rebuild never obtains a writer (5.6143ms)
+✖ native loadData waits for its real read and propagates the exact error while retaining last good document, presence and indexes (2.068ms)
+✖ native missing reload retention differs explicitly from an authoritative host missing document (2.6172ms)
+✖ malformed native loadData keeps the host last-good presence, bytes and cache while native permissive shape handling is recorded (1.7889ms)
+✖ native loadData refuses overlap with an owned acknowledgement and rebuilt indexes retain the saved clones (11.1013ms)
+✔ actual file row ordinary click uses the offered pane and native destination (7.9948ms)
+✔ actual file row Mod click uses the offered pane and native destination (5.6002ms)
+✔ actual file row Mod+Alt click uses the offered pane and native destination (11.2853ms)
+✔ actual file row Mod+Alt+Shift click uses the offered pane and native destination (3.0627ms)
+✔ middle mouse opens a file once in a new tab; right and mismatched click buttons do nothing (3.3859ms)
+✔ platform Mod follows the shared keymap while Alt/Shift retain native selection and middle mouse never folds a group (6.7718ms)
+✔ keyboard activation routes tab through the same actual owned target planner (5.0396ms)
+✔ keyboard activation routes split through the same actual owned target planner (4.1207ms)
+✔ keyboard activation routes window through the same actual owned target planner (2.629ms)
+✔ prevented, composing, unavailable-window and unmodified Alt gestures cannot acquire a destination (3.3237ms)
+✔ a stale rendered row cannot open a replacement bookmark and a queued gesture cannot outlive its exact source owner (3.2962ms)
+✔ file hover publishes the actual heading/block target and owning row without reading files or writing (2.6446ms)
+✔ missing, foreign, malformed and replaced file rows never publish a hover capability (11.6994ms)
+✔ render retirement owns and drains the shared hover component cleanup (3.1473ms)
+✔ native path and URL lookup uses last depth-first record, excludes subpaths and safely retains opaque keys (1.2173ms)
+✔ read-only view lookup handles real FileView and a declared Web target port without navigation or guest access (1.0563ms)
+✔ known target labels use their own schema while mismatched unknown fields remain untouched (0.9154ms)
+✔ every supported stored schema and opaque record survives an exact acknowledged edit and reload (1.6705ms)
+✔ invalid stored subpaths never downgrade to a whole file, and invalid targets allocate no pane and make no configuration write (2.577ms)
+✔ unsupported, invalid URL and malformed search targets refuse without coercing opaque data or contacting an opener (1.1875ms)
+✔ cache-only read-only navigation supports file/subpath, folder, search and graph while all metadata stays identical (2.659ms)
+✔ closing a view drains a live shared preview even when no render retired it (7.9194ms)
+✔ native-shaped add/edit/move/remove controller calls acknowledge exact writes and retain unknown root/group/item fields (3.1713ms)
+✔ controller moves use native same-list insertion adjustment and refuse descendant, stale, malformed and ambiguous targets (2.0195ms)
+✔ queued native controller calls cannot inherit same-JSON data/root/parent/child-array/item replacements (6.3089ms)
+✔ read-only controller calls never write; refused acknowledgements retain the offered data and are not retried (4.0395ms)
+✔ controller acknowledgements survive later caller changes but never publish into a replacement document (2.7683ms)
+✔ all queued controllers refuse a real same-root beginSelection even when the identical snapshot retains every other identity (2.4098ms)
+✔ same-object configuration clear, replaced configuration provider and changed config directory retire queued controller writes (0.9462ms)
+✔ acknowledged writes retain their receipt but cannot adopt into a same-root replacement selection or configuration owner (2.138ms)
+✔ an earlier same-root configuration read cannot republish into a new vault or configuration selection (0.8458ms)
+✔ a loaded provider cannot acquire a later same-root scope for a new controller call or navigation (1.0661ms)
+✔ queued actual row navigation retires the captured adapter/configuration owner before allocating a destination (3.5808ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 34
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1393.7025
+
+✖ failing tests:
+
+test at tests\bookmark-targets.test.mjs:119:1
+✖ native loadData exposes presence and Boolean result with exact nested and opaque data (598.2771ms)
+  AssertionError [ERR_ASSERTION]: A manually seeded, not-yet-loaded controller has no acknowledged presence observation
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/bookmark-targets.test.mjs:123:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bookmark-targets.test.mjs:130:1
+✖ native cache rebuild publishes last depth-first file/folder and URL targets without heading/block or opaque coercion (4.222ms)
+  TypeError [Error]: f.host.rebuildBookmarkCache is not a function
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/bookmark-targets.test.mjs:133:23)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\bookmark-targets.test.mjs:141:1
+✖ native cache mutability is explicitly isolated: host lookup dictionaries cannot replace authoritative item identity (2.5645ms)
+  TypeError [Error]: f.host.rebuildBookmarkCache is not a function
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/bookmark-targets.test.mjs:143:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\bookmark-targets.test.mjs:159:1
+✖ successful native loadData invalidates held indexes and read-only cache rebuild never obtains a writer (5.6143ms)
+  TypeError [Error]: f.host.loadData is not a function
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/bookmark-targets.test.mjs:163:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\bookmark-targets.test.mjs:168:1
+✖ native loadData waits for its real read and propagates the exact error while retaining last good document, presence and indexes (2.068ms)
+  TypeError [Error]: f.host.loadData is not a function
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/bookmark-targets.test.mjs:169:116)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\bookmark-targets.test.mjs:177:1
+✖ native missing reload retention differs explicitly from an authoritative host missing document (2.6172ms)
+  TypeError [Error]: f.host.loadData is not a function
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/bookmark-targets.test.mjs:180:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\bookmark-targets.test.mjs:183:1
+✖ malformed native loadData keeps the host last-good presence, bytes and cache while native permissive shape handling is recorded (1.7889ms)
+  TypeError [Error]: f.host.loadData is not a function
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/bookmark-targets.test.mjs:184:116)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\bookmark-targets.test.mjs:192:1
+✖ native loadData refuses overlap with an owned acknowledgement and rebuilt indexes retain the saved clones (11.1013ms)
+  TypeError [Error]: f.host.loadData is not a function
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/bookmark-targets.test.mjs:196:31)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

@@ -1,0 +1,161 @@
+{
+  "status": "focused-passed-main-integration-gates-pending",
+  "issue": "Slopsidian-tyv.21",
+  "scope": "Finite loadData/rebuildBookmarkCache/hasValidData API continuation only",
+  "before": {
+    "scope": "Finite Bookmarks loadData/rebuildBookmarkCache/hasValidData continuation before edits; combined MAIN gates pending",
+    "sourceModel": "Promoted private a5d3ba91cc762ba9ad726b8bc463170397f2b991b867050ab10c634642962e25 matches these owned paths",
+    "files": [
+      {
+        "path": "client/bookmarks.ts",
+        "bytes": 84799,
+        "raw": "bdc43ec0bc4d6bda2d64f259372e639e232999d4b0be9a9ed7ec5d2025acc014",
+        "normalized": "bdc43ec0bc4d6bda2d64f259372e639e232999d4b0be9a9ed7ec5d2025acc014"
+      },
+      {
+        "path": "tests/bookmark-targets.test.mjs",
+        "bytes": 33668,
+        "raw": "3e1a9075f001dc1b4f6f3d631534671be015ac5ee9d6f3f3d70308eebde49915",
+        "normalized": "3e1a9075f001dc1b4f6f3d631534671be015ac5ee9d6f3f3d70308eebde49915"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "client/bookmarks.ts",
+      "bytes": 87845,
+      "raw": "5743773b87e0e721dc3f30593434dd71d66c8a1cc5a8cf2fed6223d9d2d15169",
+      "normalized": "5743773b87e0e721dc3f30593434dd71d66c8a1cc5a8cf2fed6223d9d2d15169"
+    },
+    {
+      "path": "tests/bookmark-targets.test.mjs",
+      "bytes": 47033,
+      "raw": "538c588b2a436e3897ce2514a757f25a926b17aaa18103fcf1eec21860d712e5",
+      "normalized": "538c588b2a436e3897ce2514a757f25a926b17aaa18103fcf1eec21860d712e5"
+    }
+  ],
+  "changes": [
+    "Callable loadData returns native Boolean-items result after guarded physical read and real cache construction",
+    "hasValidData records successfully adopted physical configuration presence; read/validation/owner failures preserve last good state",
+    "Real owned depth-first path/URL caches are invalidated on acknowledgement/reload and detect path, JSON, data/root/child-array and equal-JSON item replacement",
+    "Held reads additionally bind exact source document and data revision",
+    "Existing defensive null-prototype lookup dictionaries and all previous item/acknowledgement/source-epoch protections retained"
+  ],
+  "newRegressions": 11,
+  "focused": {
+    "tests": 191,
+    "passed": 191,
+    "failed": 0,
+    "files": [
+      "tests/bookmark-targets.test.mjs",
+      "tests/bookmarks.test.mjs",
+      "tests/bookmark-tree.test.mjs",
+      "tests/bookmark-renames.test.mjs",
+      "tests/bookmark-context-menu.test.mjs",
+      "tests/bookmark-file-actions.test.mjs",
+      "tests/bookmark-clipboard.test.mjs"
+    ]
+  },
+  "logs": [
+    {
+      "path": ".runtime/roadmap-next-2026-12-30/bookmarks-api-red-before-1.log",
+      "bytes": 9429,
+      "sha256": "8656ff12efb4903f02728efb9ac4675e22a689ae60ff5c58be321f0d7c345555",
+      "summary": [
+        "ℹ tests 42",
+        "ℹ pass 34",
+        "ℹ fail 8",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 1393.7025"
+      ]
+    },
+    {
+      "path": ".runtime/roadmap-next-2026-12-30/bookmarks-api-green-1.log",
+      "bytes": 5067,
+      "sha256": "adb58508e1880a8c99d5f4809acce6d8dae91b5467c42a54dd102c8936ba1bd3",
+      "summary": [
+        "ℹ tests 42",
+        "ℹ pass 42",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 1555.0455"
+      ]
+    },
+    {
+      "path": ".runtime/roadmap-next-2026-12-30/bookmarks-api-focused-final-1.log",
+      "bytes": 21254,
+      "sha256": "59416c07ca2b5e3240bec1465f152aab1e5ef4f6db0accd291148a15e185d876",
+      "summary": [
+        "ℹ tests 191",
+        "ℹ pass 191",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 2989.5939"
+      ]
+    }
+  ],
+  "native": {
+    "version": "1.12.7",
+    "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+    "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+    "report": "Docs/Engineering/BookmarkTargetContract/2026-12-30/reference/report.json",
+    "exactExecutedBodies": [
+      {
+        "name": "loadData",
+        "at": 3028024,
+        "end": 3028464,
+        "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+        "sha256": "83a913cb69299e2f722815fe48f5b77d1874033967728c7eb6dc9589e94b487d",
+        "file": "loadData.js"
+      },
+      {
+        "name": "rebuildBookmarkCache",
+        "at": 3031028,
+        "end": 3031250,
+        "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+        "sha256": "8f59b7aefd06dbb48957d52293dc55e566f0e5b8a5e57a1e9b709fb35138c5c6",
+        "file": "rebuildBookmarkCache.js"
+      },
+      {
+        "name": "y",
+        "at": 257249,
+        "end": 257542,
+        "sha256": "90e9def6107b0c58217c26e168d44602bb462c03785721bc1bc035bbc2ce6f21",
+        "file": "y.js"
+      },
+      {
+        "name": "b",
+        "at": 257542,
+        "end": 258625,
+        "sha256": "290e79d8ad70a3ba2e8ed9e02d515ba39aca141332c0d436c6da4263acda9254",
+        "file": "b.js"
+      },
+      {
+        "name": "H2",
+        "at": 2810710,
+        "end": 2810860,
+        "sha256": "34b0d5dbc7659e23fc87068b7e34f8cf13520c203a30761e9f9d7a94c682c807",
+        "file": "H2.js"
+      }
+    ],
+    "ports": "Isolated VM with declared storage read/Promise/private-parent symbol; retained original compiler helpers and traversal executed unchanged. No full application or physical input."
+  },
+  "intentionalDifferences": [
+    "Returned host lookup dictionaries are defensive null-prototype copies, not mutable native cached dictionaries; actual internal owned indexes are used and refreshed",
+    "Host authoritative missing configuration clears prior items; native repeated undefined load can retain old in-memory items while hasValidData becomes false",
+    "Host malformed configurations reject and retain the complete last-good state; native permissive shape handling can ignore a non-array items field",
+    "Existing host controller mutations remain acknowledgement-returning asynchronous guarded operations instead of synchronous/debounced native writes",
+    "The host keeps guarded address/item identity instead of adding mutable original private-parent symbol metadata to authoritative JSON objects"
+  ],
+  "limits": [
+    "No full/default/GitHub test or TypeScript/native/WASM build was run by this worker for this continuation; parent owns combined final gates",
+    "No host/browser/native runtime was launched for the finite API continuation; prior private runtime evidence is not final-source acceptance",
+    "No source/Docs/tracker outside the two owned source/tests and ignored bookmarks-api evidence paths was changed"
+  ]
+}

@@ -1,0 +1,1 @@
+function(t,n){if(e.prototype.set.call(this,t,n),this.loadFrontmatter(t),n){var i=this.app;this.previewMode.renderer.previewEl.toggleClass("show-properties","hidden"!==i.vault.getConfig("propertiesInDocument"))}}

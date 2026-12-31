@@ -1,0 +1,23 @@
+{
+  "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+  "methods": {
+    "getClickableTokenAt": "function(e){if(!e)return null;var t=this.cm,n=t.state.doc,i=[],r=n.line(e.line+1),o=tp(t.state),a=r.from;o.iterate({from:r.from,to:r.to,enter:function(e){var t=e.type,n=e.from,r=e.to,o=t.prop($d);o&&(a<n&&i.push({type:\"\",from:a,to:n}),i.push({type:o,from:n,to:r}),a=r)}}),a<r.to&&i.push({type:\"\",from:a,to:r.to});for(var s=IA(n,e),l=-1,c=0;c<i.length;c++){var u=i[c];if(u.from<=s&&u.to>=s){l=c;break}}if(!(l<0)){var h=function(e){return n.sliceString(e.from,e.to)},p=i[l],d=p.type,f=d.split(\" \"),m=h(p),v=\"hmd-internal-link\",g=f.contains(v),y=f.contains(\"formatting-link\")&&[\"[[\",\"![[\",\"]]\"].contains(m);if(g||y){for(var b=l-1;b>=0;){var w=i[b].type;if(!w||!w.contains(v))break;b--}for(var k=l+1;k<i.length;){var C=i[k].type;if(!C||!C.contains(v))break;k++}var E=\"\",M=r.to,S=r.from;for(c=b+1;c<k;c++){var x=i[c];x.type.contains(v)&&(E+=h(x),x.from<M&&(M=x.from),x.to>S&&(S=x.to))}var T=function(e){var t=e,n=\"\",i=e.indexOf(\"|\");-1!==i&&(n=e.slice(i+1),\"\\\\\"===e.charAt(i-1)&&i--,t=e.slice(0,i));var r=MT(t=t.trim());return{path:r.path,subpath:r.subpath,displayText:n}}(E),D=T.path,A=T.subpath,P=T.displayText;if(Vy.contains(su(D)))zx(P)&&(P=\"\");return{type:\"internal-link\",text:D+A,displayText:P,start:OA(n,M),end:OA(n,S)}}if(f.contains(\"link\")){for(var L=l+1;L<i.length;){var I=i[L];if(!I||!I.type.split(\" \").contains(\"link\")){if(I){var O=I.type.split(\" \");if(O.contains(\"string\")&&O.contains(\"url\"))break}L=-1;break}L++}L>-1&&L<i.length&&(l=L,f=(d=(p=i[L]).type).split(\" \"))}if(f.contains(\"url\")){var F=h(p);if(\"(\"===F||\"[\"===F?F=h(p=i[l+1]):\")\"!==F&&\"]\"!==F||(F=h(p=i[l-1])),!p)return null;var N=\"external-link\";if(f.contains(\"hmd-footref2\"))N=\"external-ref-link\";else if(f.contains(\"string\")){if(YC(F=XC(F))){N=\"internal-link\";try{F=decodeURI(F)}catch(e){return null}F=tu(F).trim()}}else Zc(F)?F=\"mailto:\"+F:/^([a-z0-9+.-]+):/.test(F)||(F=\"https://\"+F);return\"external-link\"===N&&(F=QC(F)),{type:N,text:F,start:OA(n,p.from),end:OA(n,p.to)}}if(f.contains(\"hashtag\")){var R=\"\";for(M=r.to,S=r.from,c=0;c<i.length;c++){var B=i[c];if(B.type&&B.type.split(\" \").contains(\"hashtag\"))R+=h(B),B.from<M&&(M=B.from),B.to>S&&(S=B.to);else{if(!(c<l))break;R=\"\",M=s,S=s}}if(R)return{type:\"tag\",text:R,start:OA(n,M),end:OA(n,S)}}return f.contains(\"blockid\")?{type:\"blockid\",text:h(p),start:OA(n,p.from),end:OA(n,p.to)}:f.contains(\"footref\")&&!f.contains(\"inline-footnote\")?(f.contains(\"formatting-link-start\")?p=i[l+1]:f.contains(\"formatting-link-end\")&&(p=i[l-1]),{type:\"footref\",text:h(p).toLowerCase(),start:OA(n,p.from-2),end:OA(n,p.to+1)}):null}}",
+    "getClickableTokenHref": "function(e){var t;if(\"external-link\"===e.type)return e.text;if(\"external-ref-link\"===e.type){if(!this.file)return null;var n=this.app.metadataCache.getFileCache(this.file),i=null===(t=null==n?void 0:n.referenceLinks)||void 0===t?void 0:t.find((function(t){return t.id===e.text}));return i&&QC(i.link)?i.link:null}return null}"
+  },
+  "helpers": {
+    "YC": "function YC(e){return!(!e.startsWith(\"./\")&&!e.startsWith(\"../\"))||-1===e.indexOf(\":\")}",
+    "QC": "function QC(e){try{return new URL(e).toString()}catch(e){console.log(e)}try{return encodeURI(decodeURI(e))}catch(e){}return\"\"}",
+    "XC": "function XC(e){if((e=e.trim()).startsWith(\"<\")){var t=e.indexOf(\">\");if(-1!==t)return e.substring(1,t)}var n=/\\s/.exec(e);return n?e.substring(0,n.index):e}var $C=/\\u00A0/g;function ZC(e){try{return decodeURI(e)}catch(t){return e}}",
+    "MT": "function MT(e){var t=e.indexOf(\"#\");return{path:-1===t?e:e.substring(0,t),subpath:-1===t?\"\":e.substring(t)}}",
+    "tu": "function tu(e){return e.replace(eu,\" \")}",
+    "su": "function su(e){var t=e.lastIndexOf(\".\");return-1===t||t===e.length-1||0===t?\"\":e.substr(t+1).toLowerCase()}"
+  },
+  "helpersSha256": {
+    "YC": "0400320b8c57c62ae88aba4ebb27bf83bb51e7695b6489236f87ce0e2b5a915a",
+    "QC": "13912c68ef0ae352c04a48b6e471d0087caab74498f52543940cf84908f49a45",
+    "XC": "2bb226527a5a61f34318a0a362de94963b68aabfbd4a727db3e5d7d04698f5b6",
+    "MT": "f609df319575c4079b6327670b2b560a7b20568cfc231e6b48e22c798b4b4714",
+    "tu": "c8bfa3c83c4c7235cd383ece171d6260db4c2cfa01cd2f7fcd398d5f7c543987",
+    "su": "69e879a51e7e079b21009eccdf7974d052c92d0fb0894d712dca622f4ebdb89c"
+  }
+}

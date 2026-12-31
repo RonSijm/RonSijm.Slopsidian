@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile,appendFile,lstat} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {spawn} from 'node:child_process';
+
+const directory=import.meta.dirname,sha=b=>createHash('sha256').update(b).digest('hex'),args=Object.fromEntries(process.argv.slice(2).map(value=>{const m=/^--(config|host|out|run)=(.+)$/.exec(value);assert.ok(m,value);return[m[1],m[2]]}));
+assert.equal(args.run,'D2-GO');assert.ok(['native','opfs'].includes(args.host));assert.ok(args.config);assert.equal(args.host,'opfs');assert.equal(args.out,'bases-creation-opfs-observed-final-1');
+const configPath=resolve(args.config),config=JSON.parse(await readFile(configPath,'utf8')),source=JSON.parse(await readFile(config.sourceManifest,'utf8'));
+assert.equal(config.runtimeReady,true);assert.equal(config.fingerprint,'df29818860c3ac7605e39927785969b1549d9136b118160c2c05f3d358a3ec4f');assert.equal(sha(await readFile(join(directory,'exercise-unavailable-ui-guard-v3.mjs'))),'5ca0d563fd4348c6ee7e92664bbeebc5a2ae0581c53df3f2b673859a6dccc8b5');assert.equal(sha(await readFile(join(directory,'observe-base-ui-actions-v3.mjs'))),'f94b80802270e048514501db8daaf981603a58758931335a17cbb9f2dad76aef');assert.equal(config.fingerprint,source.sourceFingerprint);assert.equal(config.sourceInputs,source.sources.length);assert.notEqual(config.fingerprint,'d650f8c912d3e13bd6387367cfbf449789f85e28fb91d342f270fe78e2fc97d3');
+assert.equal(resolve(process.execPath).toLowerCase(),resolve('C:/Users/Ron/AppData/Local/Programs/GitNexus/node.exe').toLowerCase());
+const driver=join(directory,'validate-inferred-root-creation-v9.mjs'),pin='03e144b2f1ecbc09d8f5e31c201b51e14fb8f3417627f3bf52458b640c39c06a';assert.equal(sha(await readFile(driver)),pin);
+const output=join(directory,args.out),launchPath=output+'-launch.json',eventsPath=output+'-launch-events.jsonl',logPath=output+'.log';
+for(const path of[output,launchPath,eventsPath,logPath])await assert.rejects(lstat(path),{code:'ENOENT'});
+const record={schemaVersion:1,status:'prepared-not-launched',sourceFingerprint:source.sourceFingerprint,sourceInputs:source.sources.length,provider:args.host,config:configPath,driver,driverSha256:pin,executable:process.execPath,launcherPid:process.pid,arguments:[driver,'--config='+configPath,'--host='+args.host,'--out='+args.out,'--run'],output,eventsPath,logPath,startedAt:null,pid:null,observations:[],scope:'Owned frozen collector launched without a console window; all child exit/close/error observations are persisted before final success/failure assertions. Application actors use the frozen hidden/unfocused session helper. No OS input or profile/fixture deletion.'};
+await writeFile(launchPath,JSON.stringify(record,null,2)+'\n',{flag:'wx'});await writeFile(eventsPath,'',{flag:'wx'});await writeFile(logPath,'',{flag:'wx'});
+let writes=Promise.resolve(),spawnError=null,exitRecord=null,closeRecord=null;
+const event=value=>{const observation={at:new Date().toISOString(),...value};record.observations.push(observation);writes=writes.then(()=>appendFile(eventsPath,JSON.stringify(observation)+'\n')).then(()=>writeFile(launchPath,JSON.stringify(record,null,2)+'\n'));};
+const child=spawn(process.execPath,record.arguments,{cwd:resolve(directory,'../../../..'),windowsHide:true,stdio:['ignore','pipe','pipe']});record.pid=child.pid??null;record.startedAt=new Date().toISOString();record.status='running';event({type:'spawn-requested',pid:record.pid,windowsHide:true});
+for(const[channel,stream]of[['stdout',child.stdout],['stderr',child.stderr]])stream.on('data',bytes=>{writes=writes.then(()=>appendFile(logPath,bytes));});
+child.once('spawn',()=>event({type:'spawned',pid:child.pid}));child.once('error',error=>{spawnError=error;event({type:'error',pid:record.pid,error:error.stack??String(error)});});
+child.once('exit',(exitCode,signal)=>{exitRecord={exitCode,signal};event({type:'exit',pid:record.pid,...exitRecord});});
+await new Promise(resolveClosed=>child.once('close',(exitCode,signal)=>{closeRecord={exitCode,signal};event({type:'close',pid:record.pid,...closeRecord});resolveClosed();}));
+await writes;record.status='process-observations-persisted';record.exit=exitRecord;record.close=closeRecord;record.spawnError=spawnError?.stack??null;record.finishedAt=new Date().toISOString();await writeFile(launchPath,JSON.stringify(record,null,2)+'\n');
+assert.equal(spawnError,null);assert.deepEqual(exitRecord,{exitCode:0,signal:null});assert.deepEqual(closeRecord,{exitCode:0,signal:null});
+const report=JSON.parse(await readFile(join(output,'report.json'),'utf8'));assert.equal(report.status,'passed');assert.equal(report.sourceFingerprint,source.sourceFingerprint);assert.equal(report.collectorSha256,pin);
+record.status='passed';record.hostPid=report.session?.pid??null;record.report=join(output,'report.json');await writeFile(launchPath,JSON.stringify(record,null,2)+'\n');
+console.log(JSON.stringify({status:record.status,provider:args.host,sourceFingerprint:source.sourceFingerprint,collectorPid:record.pid,hostPid:record.hostPid,groups:report.checks.length,creates:report.created.length,launch:launchPath,output}));

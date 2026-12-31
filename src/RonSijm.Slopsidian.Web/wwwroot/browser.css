@@ -9,3 +9,10 @@ html, body, #app { height: 100%; }
 .offline-shell progress { width: 100%; }
 .offline-shell-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .offline-shell[data-offline-state="error"] [data-offline-status], .offline-shell[data-offline-state="corrupt"] [data-offline-status] { color: var(--text-error, #e5484d); }
+
+/* The offline controls keep their own row; they never cover notes or live Notices. */
+body { display: flex; flex-direction: column; min-height: 0; }
+body > #app { flex: 1 1 0%; min-height: 0; height: auto; overflow: hidden; }
+body > #app > .shell { height: 100%; min-height: 0; }
+body > #offline-shell { position: relative; inset: auto; z-index: auto; flex: 0 0 auto; align-self: stretch; min-inline-size: 0; max-width: none; max-inline-size: none; max-block-size: min(40vh, 360px); max-height: min(40vh, 360px); margin: 0; border-radius: 0; overflow: auto; overflow-wrap: anywhere; }
+body > #offline-shell summary { width: fit-content; max-inline-size: 100%; margin-inline-start: auto; }

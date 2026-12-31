@@ -12,6 +12,7 @@ public sealed partial class VaultService
         await gate.WaitAsync(cancellationToken);
         try
         {
+            RequireConfigurationRequestOwner();
             return await CoreSnapshotAsync(cancellationToken);
         }
         finally
@@ -40,6 +41,7 @@ public sealed partial class VaultService
             var configuration = await ReadCoreEnablementAsync(cancellationToken);
             configuration[id] = request.Enabled.Value;
             await WriteCoreObjectAsync("core-plugins", configuration, cancellationToken);
+            RequireConfigurationRequestOwner();
             return await CoreSnapshotAsync(cancellationToken);
         }
         finally
@@ -96,6 +98,7 @@ public sealed partial class VaultService
             }
 
             await WriteCoreObjectAsync(id, values, document.Bytes, cancellationToken);
+            RequireConfigurationRequestOwner();
             return await CoreSnapshotAsync(cancellationToken);
         }
         finally
@@ -112,18 +115,18 @@ public sealed partial class VaultService
         }
     }
 
-    private string CorePath(string id)
+    private string CorePath(string id, string? selectedDirectory = null)
     {
-        var configuration = Path.Combine(RequireRoot(), ".obsidian");
+        var configuration = ConfigurationDirectoryPath(selected: selectedDirectory);
         var path = Path.Combine(configuration, id + ".json");
         EnsureNotLinked(configuration);
         EnsureNotLinked(path);
         return path;
     }
 
-    private async Task<(byte[]? Bytes, string? Version, JsonObject Values)> ReadCoreDocumentAsync(string id, CancellationToken cancellationToken)
+    private async Task<(byte[]? Bytes, string? Version, JsonObject Values)> ReadCoreDocumentAsync(string id, CancellationToken cancellationToken, string? selectedDirectory = null)
     {
-        var path = CorePath(id);
+        var path = CorePath(id, selectedDirectory);
         if (Directory.Exists(path))
         {
             throw new VaultException("The core settings path is a folder, not a file: " + id, StatusCodes.Status409Conflict);
@@ -168,9 +171,9 @@ public sealed partial class VaultService
         await WriteCoreObjectAsync(id, value, await ReadSharedAsync(CorePath(id), cancellationToken), cancellationToken);
     }
 
-    private async Task<JsonObject> ReadCoreObjectAsync(string id, CancellationToken cancellationToken)
+    private async Task<JsonObject> ReadCoreObjectAsync(string id, CancellationToken cancellationToken, string? selectedDirectory = null)
     {
-        var path = CorePath(id);
+        var path = CorePath(id, selectedDirectory);
         if (!File.Exists(path))
         {
             return new JsonObject();
@@ -185,9 +188,9 @@ public sealed partial class VaultService
         return values;
     }
 
-    private async Task<JsonObject> ReadCoreEnablementAsync(CancellationToken cancellationToken)
+    private async Task<JsonObject> ReadCoreEnablementAsync(CancellationToken cancellationToken, string? selectedDirectory = null)
     {
-        var path = CorePath("core-plugins");
+        var path = CorePath("core-plugins", selectedDirectory);
         if (!File.Exists(path))
         {
             return new JsonObject();
@@ -204,7 +207,7 @@ public sealed partial class VaultService
             throw new VaultException("Core plugin enablement must be an object or a legacy array of identifiers.", StatusCodes.Status422UnprocessableEntity);
         }
 
-        var result = await ReadCoreObjectAsync("core-plugins-migration", cancellationToken);
+        var result = await ReadCoreObjectAsync("core-plugins-migration", cancellationToken, selectedDirectory);
         var enabled = legacy.Select(item => item!.GetValue<string>()).ToHashSet(StringComparer.Ordinal);
         foreach (var id in CorePlugins.LegacyIds.Concat(enabled).Distinct(StringComparer.Ordinal))
         {
@@ -214,15 +217,20 @@ public sealed partial class VaultService
         return result;
     }
 
-    private async Task<CorePluginSnapshot> CoreSnapshotAsync(CancellationToken cancellationToken)
+    private async Task<CorePluginSnapshot> CoreSnapshotAsync(CancellationToken cancellationToken, string? selectedDirectory = null)
     {
-        var configuration = root is null ? new JsonObject() : await ReadCoreEnablementAsync(cancellationToken);
-        var appSettings = root is null ? new JsonObject() : await ReadCoreObjectAsync("app", cancellationToken);
-        var showUnsupportedFiles = false;
-        if (appSettings.TryGetPropertyValue("showUnsupportedFiles", out var unsupported))
+        var configuration = root is null ? new JsonObject() : await ReadCoreEnablementAsync(cancellationToken, selectedDirectory);
+        var appSettings = root is null ? new JsonObject() : await ReadCoreObjectAsync("app", cancellationToken, selectedDirectory);
+        // Reading an imported value follows JavaScript truthiness without changing
+        // its stored representation. Explicit preference edits still require bool.
+        var unsupported = JsonSerializer.SerializeToElement(appSettings["showUnsupportedFiles"]);
+        var showUnsupportedFiles = unsupported.ValueKind switch
         {
-            showUnsupportedFiles = ValidateCoreSetting(new CoreSettingField("showUnsupportedFiles", "Show unsupported files", "checkbox"), JsonSerializer.SerializeToElement(unsupported))!.GetValue<bool>();
-        }
+            JsonValueKind.Null or JsonValueKind.Undefined or JsonValueKind.False => false,
+            JsonValueKind.String => unsupported.GetString()!.Length != 0,
+            JsonValueKind.Number => unsupported.GetDouble() != 0,
+            _ => true
+        };
 
         var states = new List<CorePluginState>();
         foreach (var definition in CorePlugins.Definitions)
@@ -240,7 +248,7 @@ public sealed partial class VaultService
             string? settingsVersion = null;
             if (root is not null && CorePlugins.SettingsSupport(definition.Id) == "implemented")
             {
-                var stored = await ReadCoreDocumentAsync(definition.Id, cancellationToken);
+                var stored = await ReadCoreDocumentAsync(definition.Id, cancellationToken, selectedDirectory);
                 settingsVersion = stored.Version;
                 foreach (var property in stored.Values)
                 {

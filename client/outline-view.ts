@@ -6,6 +6,7 @@ import { Menu } from "./menu";
 import { parseMarkdown, type HeadingCache } from "./markdown";
 import { outlineNodes, outlineState, type OutlineNode } from "./outline-model";
 import { outlineLabel } from "./outline-labels";
+import { DISCOVERY_TREE_ROWS, treeDataPage, treePage, treeSiblingPositions, unfoldedTreeRows } from "./discovery-tree";
 import { beginPropertyNoteDrag, capturePropertyNoteDragOwner } from "./property-note-drag";
 import { bindLinkedViewFollowing, hasLinkedGroup, linkedNavigationCurrent } from "./linked-view-menu";
 import { outlineMovable, outlineSibling, planOutlineMove, type OutlinePlacement } from "./outline-reorder";
@@ -24,9 +25,12 @@ export class OutlineView extends ItemView {
   private readonly caption = document.createElement("p");
   private readonly status = document.createElement("p");
   private readonly tree = document.createElement("div");
+  private readonly pager = document.createElement("div");
   private readonly buttons = new Map<string, HTMLButtonElement>();
   private readonly filteredFolds = new Set<string>();
   private nodes: OutlineNode[] = [];
+  private visibleNodes: OutlineNode[] = [];
+  private pageStart = 0;
   private snapshot: OutlineSnapshot | null = null;
   private linkDrag: (() => void) | null = null;
   private noteView: MarkdownView | null = null;
@@ -62,8 +66,16 @@ export class OutlineView extends ItemView {
     this.caption.className = "outline-pane-caption"; this.caption.dataset.outlineFile = "true";
     this.status.className = "outline-pane-status"; this.status.setAttribute("role", "status"); this.status.dataset.outlineStatus = "true";
     this.tree.className = "outline-pane-tree"; this.tree.setAttribute("role", "tree"); this.tree.setAttribute("aria-label", "Note headings"); this.tree.tabIndex = 0;
-    this.contentEl.append(this.controls, this.filter, this.caption, this.tree, this.status);
-    this.registerDomEvent(this.filter, "input", () => this.run(() => { this.options.searchQuery = this.filter.value; this.filteredFolds.clear(); this.save(); this.renderTree(); }));
+    this.pager.className = "discovery-pane-controls"; this.pager.hidden = true;
+    for (const [direction, label] of [["previous", "Previous headings"], ["next", "Next headings"]]) {
+      const button = document.createElement("button"); button.type = "button"; button.dataset.outlinePage = direction; button.textContent = label; this.pager.append(button);
+    }
+    this.contentEl.append(this.controls, this.filter, this.caption, this.tree, this.pager, this.status);
+    this.registerDomEvent(this.filter, "input", () => this.run(() => this.setFilter(this.filter.value)));
+    this.registerDomEvent(this.pager, "click", event => {
+      const button = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-outline-page]") : null;
+      if (button) { this.run(() => this.page(button.dataset.outlinePage === "next" ? 1 : -1)); }
+    });
     this.registerDomEvent(this.tree, "focusin", event => { const row = this.row(event.target); if (row) { this.focusKey = row.dataset.outlineNode!; this.roving(); } });
     this.registerDomEvent(this.tree, "click", event => {
       const row = this.row(event.target); if (!row || !(event instanceof MouseEvent) || !(event.target instanceof Element)) { return; }
@@ -121,11 +133,39 @@ export class OutlineView extends ItemView {
     this.registerEvent(this.app.core.on("changed", () => { this.updateControls(); this.schedule(); }));
     this.registerEvent(this.app.workspace.on("layout-ready", () => { this.syncTarget(); this.schedule(); }));
     this.registerEvent(this.app.workspace.on("layout-change", () => { if (this.cursor.disabled === this.interactive()) { this.updateControls(); this.schedule(); } }));
-    this.register(() => { this.request++; this.snapshot = null; this.nodes = []; this.noteView = null; });
+    this.register(() => { this.request++; this.snapshot = null; this.nodes = []; this.visibleNodes = []; this.pageStart = 0; this.noteView = null; });
   }
 
   getViewType(): string { return "outline"; }
   getDisplayText(): string { return "Outline"; }
+  getHeadings(): HeadingCache[] {
+    if (!this.owned()) { throw new Error("Read headings from a current Outline pane."); }
+    const file = this.file, cached = file && this.app.metadataCache.getDocument(file.path);
+    const headings = cached && !cached.missing ? cached.cache.headings : this.snapshot?.file === file ? this.snapshot?.headings ?? [] : [];
+    return headings.map(heading => ({ ...heading, position: { start: { ...heading.position.start }, end: { ...heading.position.end } } }));
+  }
+  getFilter(): string { return this.options.searchQuery; }
+  setFilter(query: string): void {
+    if (!this.interactive()) { throw new Error("Set filters on a current Outline pane."); }
+    const validated = outlineState({ ...this.options, searchQuery: query });
+    this.options.searchQuery = validated.searchQuery; if (query.trim()) { this.options.showSearch = true; }
+    this.filteredFolds.clear(); this.pageStart = 0; this.focusKey = ""; this.save(); this.renderTree();
+  }
+  getTree(offset = 0, limit = DISCOVERY_TREE_ROWS): { generation: number; file: string; total: number; items: { key: string; label: string; line: number; level: number; parent: string | null; children: string[]; collapsed: boolean; matched: boolean }[] } {
+    if (!this.owned()) { throw new Error("Read a current Outline tree."); }
+    return { generation: this.snapshot?.id ?? 0, file: this.options.file, total: this.nodes.length, items: treeDataPage(this.nodes, offset, limit).map(node => ({ key: node.key,
+      label: outlineLabel(node.heading.heading), line: node.heading.position.start.line, level: node.heading.level, parent: node.parent?.key ?? null,
+      children: node.children.map(child => child.key), collapsed: this.folded(node.key), matched: node.visible })) };
+  }
+  setCollapsed(key: string, collapsed: boolean): boolean {
+    if (!this.interactive() || typeof key !== "string" || typeof collapsed !== "boolean") { return false; }
+    const node = this.nodes.find(node => node.key === key); if (!node?.children.length) { return false; }
+    if (this.folded(key) !== collapsed) { this.toggle(key); } return this.folded(key) === collapsed;
+  }
+  focusHeading(line: number, generation = this.snapshot?.id): boolean {
+    if (!this.interactive() || generation !== this.snapshot?.id || !Number.isSafeInteger(line) || line < 0) { return false; }
+    const node = this.visibleNodes.find(node => node.heading.position.start.line === line); return node ? this.focusNode(node.key) : false;
+  }
   override onPaneMenu(menu: Menu, source: string): void {
     super.onPaneMenu(menu, source);
     for (const [action, label, glyph, checked] of [
@@ -209,6 +249,7 @@ export class OutlineView extends ItemView {
     setToolbarToggleState(this.buttons.get("filter")!, this.options.showSearch);
     setFoldButtonState(this.buttons.get("collapse")!, this.allCollapsed(), "headings");
     this.tree.setAttribute("aria-disabled", String(!enabled)); this.tree.querySelectorAll<HTMLButtonElement>("button").forEach(button => { button.disabled = !enabled; });
+    for (const button of this.pager.querySelectorAll<HTMLButtonElement>("button")) { button.disabled = !enabled || (button.dataset.outlinePage === "previous" ? this.pageStart === 0 : this.pageStart + DISCOVERY_TREE_ROWS >= this.visibleNodes.length); }
     this.caption.textContent = this.options.file ? this.options.file + (hasLinkedGroup(this) ? " (linked)" : "") : "No note selected";
   }
   private async refresh(currentNavigation: () => boolean = () => true): Promise<void> {
@@ -216,7 +257,7 @@ export class OutlineView extends ItemView {
     this.syncTarget(); const token = ++this.request; this.updateControls(); if (!this.interactive()) { return; }
     const path = this.options.file, file = this.file;
     if (!file || file.extension.toLowerCase() !== "md") {
-      this.snapshot = null; this.nodes = []; this.tree.replaceChildren(); this.status.textContent = path ? "This Markdown note is missing or unavailable: " + path : "Open a Markdown note to see its outline."; this.roving(); return;
+      this.snapshot = null; this.nodes = []; this.visibleNodes = []; this.pageStart = 0; this.pager.hidden = true; this.tree.replaceChildren(); this.status.textContent = path ? "This Markdown note is missing or unavailable: " + path : "Open a Markdown note to see its outline."; this.roving(); return;
     }
     const entry = this.app.metadataCache.getDocument(path);
     const text = entry && !entry.missing ? entry.text : await this.app.vault.read(file);
@@ -225,11 +266,21 @@ export class OutlineView extends ItemView {
     if (this.snapshot?.file === file && this.snapshot.path === path && this.snapshot.text === text) { this.highlight(); return; }
     this.snapshot = { id: ++this.revision, path, file, text, headings }; this.renderTree();
   }
-  private row(target: EventTarget | null): HTMLElement | null { return target instanceof Element ? target.closest<HTMLElement>("[data-outline-node]") : null; }
+  private row(target: EventTarget | null): HTMLElement | null { const row = target instanceof Element ? target.closest<HTMLElement>("[data-outline-node]") : null; return row && row.isConnected && this.tree.contains(row) ? row : null; }
   private rows(): HTMLElement[] { return Array.from(this.tree.querySelectorAll<HTMLElement>("[data-outline-node]")); }
   private roving(): void { const rows = this.rows(), selected = rows.find(row => row.dataset.outlineNode === this.focusKey) ?? rows[0]; this.tree.tabIndex = rows.length ? -1 : 0; rows.forEach(row => { row.tabIndex = row === selected ? 0 : -1; }); }
   private filtered(): boolean { return this.options.showSearch && Boolean(this.options.searchQuery.trim()); }
   private folded(key: string): boolean { return this.filtered() ? this.filteredFolds.has(key) : this.options.foldedHeadings.includes(key); }
+  private focusNode(key: string): boolean {
+    const index = this.visibleNodes.findIndex(node => node.key === key); if (index < 0) { return false; }
+    this.focusKey = key;
+    if (!this.rows().some(row => row.dataset.outlineNode === key)) { this.pageStart = Math.floor(index / DISCOVERY_TREE_ROWS) * DISCOVERY_TREE_ROWS; this.renderTree(); }
+    this.roving(); this.rows().find(row => row.dataset.outlineNode === key)?.focus(); return true;
+  }
+  private page(direction: number): void {
+    const target = this.visibleNodes[Math.max(0, Math.min(this.visibleNodes.length - 1, this.pageStart + direction * DISCOVERY_TREE_ROWS))];
+    if (target) { this.focusNode(target.key); }
+  }
   private allCollapsed(): boolean {
     const branches = this.nodes.filter(node => node.children.some(child => child.visible));
     return branches.length > 0 && branches.every(node => this.folded(node.key));
@@ -320,21 +371,22 @@ export class OutlineView extends ItemView {
   private renderTree(): void {
     const snapshot = this.snapshot; if (!snapshot) { return; }
     const hadFocus = this.tree.contains(document.activeElement); this.nodes = outlineNodes(snapshot.headings, this.filtered() ? this.options.searchQuery : "");
-    const fragment = document.createDocumentFragment(), hidden = new Set<string>(); let count = 0;
-    for (const node of this.nodes) {
-      if (!node.visible) { continue; }
-      if (node.parent && (hidden.has(node.parent.key) || this.folded(node.parent.key))) { hidden.add(node.key); continue; }
-      if (count++ >= 3000) { break; }
+    this.visibleNodes = unfoldedTreeRows(this.nodes, key => this.folded(key));
+    const page = treePage(this.visibleNodes, this.focusKey, this.pageStart), positions = treeSiblingPositions(this.visibleNodes), fragment = document.createDocumentFragment(); this.pageStart = page.start;
+    for (const node of page.items) {
       const row = document.createElement("div"); row.className = "outline-pane-row"; row.dataset.outlineNode = node.key; row.dataset.outlineGeneration = String(snapshot.id); row.setAttribute("role", "treeitem"); row.setAttribute("aria-level", String(node.depth)); row.style.setProperty("--outline-depth", String(node.depth - 1));
+      const position = positions.get(node.key)!; row.setAttribute("aria-posinset", String(position.position)); row.setAttribute("aria-setsize", String(position.size));
       row.setAttribute("role", "treeitem"); if (!this.app.vault.readOnly && outlineMovable(snapshot.text, node.heading)) { row.draggable = true; row.dataset.propertyNoteDragSource = "heading"; }
       const label = outlineLabel(node.heading.heading), children = node.children.some(child => child.visible), fold = document.createElement("button"); fold.type = "button"; fold.tabIndex = -1; fold.className = "clickable-icon"; fold.dataset.outlineFold = node.key; fold.setAttribute("aria-label", "Toggle child headings: " + label); fold.append(icon(this.folded(node.key) ? "chevron-right" : "chevron-down")); if (!children) { fold.style.visibility = "hidden"; } else { row.setAttribute("aria-expanded", String(!this.folded(node.key))); }
       const title = document.createElement("button"); title.type = "button"; title.tabIndex = -1; title.className = "outline-heading"; title.dataset.outlineLine = String(node.heading.position.start.line); title.textContent = label || "(Untitled heading)";
       row.append(fold, title); fragment.append(row);
     }
-    this.tree.replaceChildren(fragment); this.status.textContent = this.message || (this.nodes.length ? `${this.nodes.filter(node => node.visible).length} headings` + (count > 3000 ? ". Showing the first 3,000 visible headings; filter to narrow the list." : ".") : "No headings found.");
+    this.tree.replaceChildren(fragment); this.pager.hidden = page.total <= DISCOVERY_TREE_ROWS;
+    this.status.textContent = this.message || (this.nodes.length ? `${this.nodes.filter(node => node.visible).length} headings` + (page.total > DISCOVERY_TREE_ROWS ? `. Showing ${page.start + 1}–${page.start + page.items.length} of ${page.total}; use Previous/Next or tree keys.` : ".") : "No headings found.");
     this.updateControls(); this.roving(); this.highlight(); if (hadFocus) { this.focus(); }
   }
   private key(event: KeyboardEvent): void {
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229) { return; }
     if (this.interactive() && event.altKey && !event.ctrlKey && !event.metaKey && (event.key === "ArrowUp" || event.key === "ArrowDown")) {
       const row = this.row(event.target); if (!row) { return; }
       event.preventDefault(); this.run(() => this.step(row.dataset.outlineNode!, Number(row.dataset.outlineGeneration), event.key === "ArrowUp" ? -1 : 1)); return;
@@ -342,16 +394,16 @@ export class OutlineView extends ItemView {
     if (this.interactive() && (event.key === "ContextMenu" || event.shiftKey && event.key === "F10")) {
       const row = this.row(event.target); if (row) { event.preventDefault(); const bounds = row.getBoundingClientRect(); this.moveMenu(row, new Menu(), { x: bounds.left, y: bounds.bottom }); } return;
     }
-    if (!this.interactive() || event.altKey || event.metaKey) { return; }
-    const row = this.row(event.target), rows = this.rows(), index = row ? rows.indexOf(row) : -1, node = this.nodes.find(node => node.key === row?.dataset.outlineNode); let target: HTMLElement | undefined;
+    if (!this.interactive() || event.altKey || (event.ctrlKey || event.metaKey) && event.key !== "Enter") { return; }
+    const row = this.row(event.target), index = this.visibleNodes.findIndex(node => node.key === row?.dataset.outlineNode), node = this.nodes.find(node => node.key === row?.dataset.outlineNode); let target: string | undefined;
+    if (!row && event.target !== this.tree) { return; }
     if (row && Number(row.dataset.outlineGeneration) !== this.snapshot?.id) { return; }
-    if (event.ctrlKey && event.key !== "Enter") { return; }
-    if (event.key === "ArrowDown") { target = rows[Math.min(index + 1, rows.length - 1)]; } else if (event.key === "ArrowUp") { target = rows[Math.max(0, index - 1)]; }
-    else if (event.key === "Home") { target = rows[0]; } else if (event.key === "End") { target = rows.at(-1); }
-    else if (node && event.key === "ArrowRight") { if (node.children.some(child => child.visible) && this.folded(node.key)) { this.toggle(node.key); } else if (Number(rows[index + 1]?.getAttribute("aria-level")) > node.depth) { target = rows[index + 1]; } }
-    else if (node && event.key === "ArrowLeft") { if (node.children.some(child => child.visible) && !this.folded(node.key)) { this.toggle(node.key); } else { target = rows.find(row => row.dataset.outlineNode === node.parent?.key); } }
-    else if (node && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); this.run(() => this.navigate(node.key, Number(row!.dataset.outlineGeneration), event.ctrlKey)); return; }
+    if (event.key === "ArrowDown") { target = this.visibleNodes[Math.min(index + 1, this.visibleNodes.length - 1)]?.key; } else if (event.key === "ArrowUp") { target = this.visibleNodes[Math.max(0, index - 1)]?.key; }
+    else if (event.key === "Home") { target = this.visibleNodes[0]?.key; } else if (event.key === "End") { target = this.visibleNodes.at(-1)?.key; }
+    else if (node && event.key === "ArrowRight") { if (node.children.some(child => child.visible) && this.folded(node.key)) { this.toggle(node.key); } else { target = node.children.find(child => child.visible)?.key; } }
+    else if (node && event.key === "ArrowLeft") { if (node.children.some(child => child.visible) && !this.folded(node.key)) { this.toggle(node.key); } else { target = node.parent?.key; } }
+    else if (node && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); this.run(() => this.navigate(node.key, Number(row!.dataset.outlineGeneration), event.ctrlKey || event.metaKey)); return; }
     else { return; }
-    event.preventDefault(); target?.focus();
+    event.preventDefault(); if (target) { this.focusNode(target); }
   }
 }

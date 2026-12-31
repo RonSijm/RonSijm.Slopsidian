@@ -1,0 +1,149 @@
+{
+  "version": "Retained Obsidian 1.15.1 selected count/case/ancestor method and actual validator; no app/runtime equivalence",
+  "source": {
+    "relativePath": ".runtime/ui-reading-outline-2026-11-28/reference-1.15.1/app.js",
+    "sha256": "31c39502ad7ca49b003ea3fb2fef5889b00160c0290e548e3cc5c6506b8c4d31",
+    "from": 1555337,
+    "to": 1555839,
+    "methodSha256": "477c87ba9bd76ff9c5923b49fd1dabf3e21ee9128bddbe6f1eadf5a3ffc47a34",
+    "validatorAnchors": [
+      {
+        "from": 534737,
+        "to": 534808,
+        "sha256": "9931ceb5881d099f11652fdf0691f7cf91d869ae7dcbcc6e7e542dfdeaff8999"
+      },
+      {
+        "from": 1533153,
+        "to": 1533248,
+        "sha256": "6ad3f69f326b9a83def04b38be7370c63a731a02f6aa6e3bceea768b0cfd42f5"
+      }
+    ]
+  },
+  "ports": [
+    "dc supplies the explicit frontmatter-first/inline-second sequence",
+    "iterateFileCache visits only the supplied synthetic cached documents",
+    "Array.last uses standard last-element semantics"
+  ],
+  "excluded": [
+    "Native metadata parser",
+    "Private Search/tree filtering",
+    "Actual native UI"
+  ],
+  "cases": [
+    {
+      "name": "frontmatter before inline tie",
+      "documents": [
+        [
+          "#Work",
+          "#work"
+        ]
+      ],
+      "counts": {
+        "#Work": 2
+      }
+    },
+    {
+      "name": "strongest authored case then first tie",
+      "documents": [
+        [
+          "#mixed",
+          "#MIXED",
+          "#MIXED",
+          "#MIXED",
+          "#MIXED",
+          "#Mixed",
+          "#Mixed",
+          "#Mixed",
+          "#Mixed"
+        ]
+      ],
+      "counts": {
+        "#MIXED": 9
+      }
+    },
+    {
+      "name": "repeated nested occurrences count every ancestor",
+      "documents": [
+        [
+          "#Work/Child",
+          "#work",
+          "#work/child",
+          "#WORK/Child",
+          "#work/child",
+          "#work"
+        ]
+      ],
+      "counts": {
+        "#work/child": 4,
+        "#work": 6
+      }
+    },
+    {
+      "name": "Unicode authored case and literal separators",
+      "documents": [
+        [
+          "#Équipe/λ",
+          "#équipe/Λ",
+          "#Work_2027",
+          "#a-b"
+        ]
+      ],
+      "counts": {
+        "#Équipe/λ": 2,
+        "#Équipe": 2,
+        "#Work_2027": 1,
+        "#a-b": 1
+      }
+    },
+    {
+      "name": "one terminal slash trims before ancestor counting",
+      "documents": [
+        [
+          "#Parent/Child/",
+          "#parent/",
+          "#Parent/Child"
+        ]
+      ],
+      "counts": {
+        "#Parent/Child": 2,
+        "#Parent": 3
+      }
+    },
+    {
+      "name": "several cached documents and explicit empty metadata",
+      "documents": [
+        [],
+        [
+          "#One",
+          "#One/Two"
+        ],
+        [
+          "#one/two",
+          "#Separate"
+        ],
+        []
+      ],
+      "counts": {
+        "#One": 3,
+        "#One/Two": 2,
+        "#Separate": 1
+      }
+    }
+  ],
+  "remainingReferenceCases": [
+    {
+      "name": "unimplemented broader tag token grammar",
+      "documents": [
+        [
+          "#équipe/λ",
+          "#😀"
+        ]
+      ],
+      "counts": {
+        "#équipe/λ": 1,
+        "#équipe": 1,
+        "#😀": 1
+      }
+    }
+  ]
+}

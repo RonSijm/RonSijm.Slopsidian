@@ -1,0 +1,1 @@
+function(n){e.passedVimTest||!0!==n?Yl.isMobile?(n?localStorage.setItem("vim","true"):localStorage.removeItem("vim"),e.app.workspace.updateOptions()):e.app.vault.setConfig("vimMode",n):(t.setValue(!1),e.startVimTest(t))}

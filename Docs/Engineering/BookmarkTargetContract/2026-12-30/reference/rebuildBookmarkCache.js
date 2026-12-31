@@ -1,0 +1,1 @@
+function(){var e=this;this.bookmarkLookup={},this.urlBookmarkLookup={},H2(this.items,(function(t){"folder"===t.type||"file"===t.type&&!t.subpath?e.bookmarkLookup[t.path]=t:"url"===t.type&&(e.urlBookmarkLookup[t.url]=t)}))}

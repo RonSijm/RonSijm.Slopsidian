@@ -1,0 +1,1 @@
+function(){var e=this.app.vault.getConfig("showIndentGuide");this.renderer.previewEl.toggleClass("show-indentation-guide",e)}

@@ -1,0 +1,31 @@
+✖ Cancel during single-note planning remains cancellation and stops after that attempted note (18.7289ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 395.8118
+
+✖ failing tests:
+
+test at .runtime\roadmap-continuation-2027-01-01h\commands-converter\.runtime\typecheck\tests\format-converter-workflow.test.mjs:142:1
+✖ Cancel during single-note planning remains cancellation and stops after that attempted note (18.7289ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'apply-error'
+  - 'apply-cancelled'
+           ^
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/commands-converter/.runtime/typecheck/tests/format-converter-workflow.test.mjs:146:51)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'apply-error',
+    expected: 'apply-cancelled',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

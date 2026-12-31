@@ -1,0 +1,13 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '# Exact reference source Ω\r\n' +
+- '﻿# Exact reference source Ω\r\n' +
+    'opaque: {integer: 9007199254740993, spelling: 0012}\r\n' +
+    'filters: file.inFolder("Rows")\r\n' +
+    'formulas:\r\n' +
+    '  New name: "amount * 2" # definition kept\r\n' +
+    `  Derived: 'formula["New name"] + formula[[selector].map(if(value.isType("String") && value.lower() == "old", "New name", value))[0]]' # dependent kept\r\n` +
+
+    at renameFormula (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/bases-validation.mjs:46:406)
+    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/bases-validation.mjs:57:62

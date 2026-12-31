@@ -1,9 +1,16 @@
-import { copyViewData, jsonNumberIdentity, validateViewType, ViewStateError, type BrowserVaultState, type CommunityPluginConfiguration, type CorePluginState, type CorePluginSnapshot, type CoreSettingField, type FileEntry, type HostResponse, type InstalledCommunityPlugin, type MetadataDocuments, type PluginManifest, type VaultConfigurationDocument, type VaultDocument, type VaultSnapshot } from "./contracts";
+import { copyViewData, jsonNumberIdentity, validateViewType, ViewStateError, type BrowserVaultState, type CommunityPluginConfiguration, type CorePluginState, type CorePluginSnapshot, type CoreSettingField, type FileEntry, type HostResponse, type HostRequestOptions, type InstalledCommunityPlugin, type MetadataDocuments, type PluginManifest, type VaultConfigurationDocument, type VaultDocument, type VaultSnapshot } from "./contracts";
 import { decodeBinary, encodeBinary, MAX_BINARY_BYTES } from "./binary";
+import { captureWriteOptions, WriteOptionsError } from "./write-options";
 import { isPluginId, PLUGIN_ID_GUIDANCE } from "./plugin-id";
 import { APPEARANCE_CSS_BYTES, AppearanceError, appearanceThemeFilePath, appearanceName } from "./appearance-model";
 import { verifyThemeFiles } from "./appearance-catalog";
 import { BrowserTrashRecovery } from "./explorer-trash-recovery-browser";
+import { BrowserTrashItems } from "./trash-recovery-browser";
+import { BrowserAdapterOperations } from "./adapter-operations-browser";
+import { observeBrowserFile, matchesBrowserFile, type BrowserFileMetadata, type BrowserWriteReceipt } from "./browser-file-metadata";
+import type { AdapterOperationRequest } from "./adapter-operations";
+import { DEFAULT_CONFIG_DIRECTORY } from "./config-directory";
+import { browserConfigurationDirectory, inspectBrowserConfigurationDirectory, assertBrowserConfigurationDirectory, browserConfigurationAppearancePath, type BrowserConfigurationTree } from "./browser-vault-config-directory";
 import { APPEARANCE_ASSET_BYTES, appearanceAssetPath, resolveAppearanceResource, verifyAppearanceAsset } from "./appearance-assets";
 
 declare global {
@@ -25,11 +32,15 @@ export interface SavedVaultHandle {
   name: string;
   handle: FileSystemDirectoryHandle;
   openedAt: number;
+  configDir?: string;
+  configurationOwner?: string;
 }
 
 export interface VaultHandleStore {
   list(): Promise<SavedVaultHandle[]>;
   put(value: SavedVaultHandle): Promise<void>;
+  /** Atomic IndexedDB transaction: compare the previous owner before publishing. */
+  compareAndPut?(value: SavedVaultHandle, expectedOwner: string | null): Promise<boolean>;
 }
 
 export class BrowserVaultError extends Error {
@@ -38,22 +49,23 @@ export class BrowserVaultError extends Error {
 
 type JsonObject = Record<string, unknown>;
 type Bytes = Uint8Array<ArrayBuffer>;
-interface BrowserEdit { path: string; original: VaultDocument | null; before: Bytes; after: Bytes; afterVersion: string; created?: FileSystemFileHandle }
+interface BrowserEdit { path: string; original: VaultDocument | null; before: Bytes; after: Bytes; afterVersion: string; created?: FileSystemFileHandle; source?: FileSystemFileHandle; written?: BrowserWriteReceipt }
+interface BrowserMetadataRead { document: VaultDocument|null; error: {path:string;message:string}|null }
 interface CreatedFolder { path: string; parent: FileSystemDirectoryHandle; handle: FileSystemDirectoryHandle }
 interface FolderManifestEntry { path: string; version: string }
-interface FolderTree { files: { path: string; handle: FileSystemFileHandle; size: number }[]; folders: string[]; bytes: number }
+interface FolderTree { files: { path: string; handle: FileSystemFileHandle; size: number; metadata: BrowserFileMetadata }[]; folders: string[]; bytes: number }
 const FOLDER_FILE_LIMIT = 4096;
 const FOLDER_ENTRY_LIMIT = 16384;
 const FOLDER_BYTE_LIMIT = 128 * 1024 * 1024;
 const summarize = (paths: readonly string[]): string => paths.length === 0 ? "none" : paths.slice(0, 10).join(", ") + (paths.length > 10 ? ` and ${paths.length - 10} more` : "");
 type CommunityAssetName = "manifest.json" | "main.js" | "styles.css";
-interface CommunityAsset { bytes: Bytes; version: string; handle: FileSystemFileHandle }
+interface CommunityAsset { bytes: Bytes; version: string; handle: FileSystemFileHandle; metadata: BrowserFileMetadata }
 type CommunityAssets = Record<CommunityAssetName, CommunityAsset | null>;
 interface CommunityPackage { folder: FileSystemDirectoryHandle; assets: CommunityAssets; installed: InstalledCommunityPlugin }
-interface CommunityChange { name: CommunityAssetName; before: CommunityAsset | null; bytes: Bytes | null; version: string | null; written?: FileSystemFileHandle }
-interface CommunityStage { path: string; files: { path: string; handle: FileSystemFileHandle; version: string; size: number }[]; folders: CreatedFolder[] }
-interface CommunityTreeFile { path: string; handle: FileSystemFileHandle; bytes: Bytes; version: string }
-interface CommunityConfigurationState { configuration: CommunityPluginConfiguration; handle: FileSystemFileHandle | null; bytes: Bytes }
+interface CommunityChange { name: CommunityAssetName; before: CommunityAsset | null; bytes: Bytes | null; version: string | null; written?: BrowserWriteReceipt }
+interface CommunityStage { path: string; files: { path: string; receipt: BrowserWriteReceipt; size: number }[]; folders: CreatedFolder[] }
+interface CommunityTreeFile { path: string; handle: FileSystemFileHandle; bytes: Bytes; version: string; metadata: BrowserFileMetadata }
+interface CommunityConfigurationState { configuration: CommunityPluginConfiguration; handle: FileSystemFileHandle | null; bytes: Bytes; metadata: BrowserFileMetadata|null }
 const COMMUNITY_ASSETS: CommunityAssetName[] = ["manifest.json", "main.js", "styles.css"];
 const COMMUNITY_LIMITS: Record<CommunityAssetName, number> = { "manifest.json": 64 * 1024, "main.js": 16 * 1024 * 1024, "styles.css": 4 * 1024 * 1024 };
 const COMMUNITY_CONFIGURATION_LIMIT = 1024 * 1024;
@@ -68,10 +80,34 @@ function object(value: unknown, message: string, status = 400): JsonObject {
 }
 
 function missing(error: unknown): boolean { return error instanceof DOMException && error.name === "NotFoundError"; }
+interface ConfigurationPreparation { token: string; root: SavedVaultHandle; target: SavedVaultHandle; tree: BrowserConfigurationTree }
+interface RevisionPoll { cancelled: boolean }
+class CancelledRevisionPoll extends Error {}
+function checkPoll(poll?: RevisionPoll): void { if (poll?.cancelled) throw new CancelledRevisionPoll(); }
+
+/** Read-only I/O may overlap, but preserve order and drain before leaving the request queue. */
+async function mapVaultReads<T, R>(values: readonly T[], read: (value: T) => Promise<R>, poll?: RevisionPoll): Promise<R[]> {
+  const results = new Array<R>(values.length);
+  let next = 0, failed = false;
+  let failure: unknown;
+  await Promise.all(Array.from({ length: Math.min(32, values.length) }, async () => {
+    while (!failed && !poll?.cancelled) {
+      const index = next++;
+      if (index >= values.length) { return; }
+      try { results[index] = await read(values[index]); }
+      catch (error) {
+        if (!failed) { failed = true; failure = error; }
+      }
+    }
+  }));
+  if (failed) { throw failure; }
+  checkPoll(poll);
+  return results;
+}
 
 export function browserVaultPath(value: unknown, allowHidden = false, allowRoot = false): string {
   if (allowRoot && (value === "" || value === "/")) { return "/"; }
-  if (typeof value !== "string" || !value.trim()) {
+  if (typeof value !== "string" || !value.trim() || /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/u.test(value)) {
     throw new BrowserVaultError(400, "A relative vault path is required.");
   }
   const path = value.replaceAll("\\", "/");
@@ -88,8 +124,9 @@ export function validateBrowserWorkspace(value: unknown): void {
   }
   const identifiers = new Set<string>();
   const leaves = new Set<string>();
-  const visit = (value: unknown, depth: number): void => {
+  const visit = (value: unknown, depth: number, allowStacked = true): void => {
     const node = object(value, "Invalid workspace item.", 422);
+    if (node.stacked !== undefined && typeof node.stacked !== "boolean" || node.stacked === true && (node.type !== "tabs" || !allowStacked)) { throw new BrowserVaultError(422, "Only main or popup tab groups may have a Boolean stacked preference."); }
     if (depth > 64 || identifiers.size >= 4096 || typeof node.id !== "string" || !/^[a-zA-Z0-9_-]{1,64}$/.test(node.id) || identifiers.has(node.id)) {
       throw new BrowserVaultError(422, "Workspace items need unique valid identifiers within a supported layout size.");
     }
@@ -142,7 +179,7 @@ export function validateBrowserWorkspace(value: unknown): void {
     } else if (node.type !== "split" || !["horizontal", "vertical"].includes(String(node.direction)) || node.children.some(child => !["tabs", "split"].includes(String(object(child, "Invalid split.", 422).type)))) {
       throw new BrowserVaultError(422, "A split needs a valid direction and tab-group or split children.");
     }
-    node.children.forEach(child => visit(child, depth + 1));
+    node.children.forEach(child => visit(child, depth + 1, allowStacked));
   };
   if (object(layout.main, "A root split is required.", 422).type !== "split") {
     throw new BrowserVaultError(422, "A root split is required.");
@@ -158,7 +195,7 @@ export function validateBrowserWorkspace(value: unknown): void {
         if (object(side.root, "A sidedock requires a root split.", 422).type !== "split") {
           throw new BrowserVaultError(422, "A sidedock requires a root split.");
         }
-        visit(side.root, 0);
+        visit(side.root, 0, false);
       }
     }
   }
@@ -193,6 +230,11 @@ function textBytes(value: unknown): Bytes {
   return new TextEncoder().encode(value);
 }
 
+function browserWriteOptions(value: unknown): void {
+  try { captureWriteOptions(value, false); }
+  catch (error) { if (error instanceof WriteOptionsError) { throw new BrowserVaultError(error.status, error.message); } throw error; }
+}
+
 async function version(bytes: Bytes): Promise<string> {
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
   return [...digest].map(byte => byte.toString(16).padStart(2, "0")).join("");
@@ -205,6 +247,28 @@ async function directory(root: FileSystemDirectoryHandle, parts: string[], creat
   }
   return result;
 }
+
+interface AdapterParent { parts: string[]; handle: FileSystemDirectoryHandle }
+async function adapterParents(root: FileSystemDirectoryHandle, path: string): Promise<AdapterParent[]> {
+  const result: AdapterParent[] = [{ parts: [], handle: root }];
+  const parts = path.split("/").slice(0, -1);
+  let handle = root;
+  for (let index = 0; index < parts.length; index++) {
+    handle = await handle.getDirectoryHandle(parts[index]);
+    result.push({ parts: parts.slice(0, index + 1), handle });
+  }
+  return result;
+}
+async function verifyAdapterParents(root: FileSystemDirectoryHandle, parents: readonly AdapterParent[]): Promise<void> {
+  for (const parent of parents) {
+    let current: FileSystemDirectoryHandle;
+    try { current = await directory(root, parent.parts); }
+    catch (error) { if (missing(error) || error instanceof DOMException && error.name === "TypeMismatchError") { throw new BrowserVaultError(409, "An adapter parent folder was replaced; the newer location was retained."); } throw error; }
+    if (!await current.isSameEntry(parent.handle)) { throw new BrowserVaultError(409, "An adapter parent folder was replaced; the newer location was retained."); }
+  }
+}
+
+interface AdapterFileTicket { root: string; path: string; handle: FileSystemFileHandle; parents: AdapterParent[]; size: number; modified: number }
 
 async function optionalFile(root: FileSystemDirectoryHandle, path: string): Promise<FileSystemFileHandle | null> {
   const parts = path.split("/");
@@ -238,20 +302,28 @@ function describe(path: string, file: File): FileEntry {
 }
 
 async function documentFrom(handle: FileSystemFileHandle, path: string): Promise<VaultDocument> {
-  const file = await handle.getFile();
+  return documentFromFile(await handle.getFile(),path);
+}
+
+async function documentFromFile(file:File,path:string):Promise<VaultDocument> {
   const bytes = new Uint8Array(await file.arrayBuffer());
   return { file: describe(path, file), content: decode(bytes, path), version: await version(bytes), hasBom: bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf };
 }
 
 export class BrowserVault {
+  private readonly adapterOperations = new BrowserAdapterOperations({ write: async (root, path, bytes, committed) => { await this.writeRaw(root, path, bytes, true, null, false, committed, undefined, true); } });
+  private readonly adapterTickets = new Map<string, AdapterFileTicket>();
   private readonly trashRecovery = new BrowserTrashRecovery();
+  private readonly trashItems = new BrowserTrashItems();
   private readonly selections = new Map<string, FileSystemDirectoryHandle>();
   private recent: SavedVaultHandle[] = [];
   private current: SavedVaultHandle | null = null;
   private pending: Promise<unknown> = Promise.resolve();
+  private revisionPoll: RevisionPoll | null = null;
   private revision = 0;
   private fingerprint = "";
   private lastPoll = 0;
+  private configurationPreparation: ConfigurationPreparation | null = null;
 
   constructor(private readonly definitions: readonly BrowserCoreDefinition[], private readonly legacyIds: readonly string[], private readonly store: VaultHandleStore) {
     this.definitions = definitions.map(definition => definition.id === "webviewer" ? { ...definition, implemented: false } : definition);
@@ -264,6 +336,7 @@ export class BrowserVault {
   }
 
   async select(handle: FileSystemDirectoryHandle): Promise<string> {
+    this.recent = await this.store.list();
     for (const record of this.recent) {
       if (await handle.isSameEntry(record.handle)) {
         this.selections.set(record.id, handle);
@@ -287,20 +360,28 @@ export class BrowserVault {
     return id;
   }
 
-  request(path: string, method = "GET", body?: unknown): Promise<HostResponse> {
-    const selected = this.current?.id;
+  request(path: string, method = "GET", body?: unknown, options?: HostRequestOptions): Promise<HostResponse> {
+    const selected = this.current;
+    const expectedOwner = options?.configurationOwner;
+    let poll: RevisionPoll | undefined;
     const run = async (): Promise<HostResponse> => {
       try {
         const url = new URL(path, "https://vault.invalid");
         if (url.origin !== "https://vault.invalid" || !url.pathname.startsWith("/api/")) {
           throw new BrowserVaultError(400, "Invalid browser vault request.");
         }
-        if (!["/api/vault/open", "/api/vault/create"].includes(url.pathname) && selected !== this.current?.id) {
+        if (!["/api/vault/open", "/api/vault/create"].includes(url.pathname) && selected !== this.current) {
           throw new BrowserVaultError(409, "The selected vault changed before this request could run.");
         }
-        const operation = () => this.dispatch(url, method, body);
+        const operation = async (): Promise<HostResponse> => {
+          if (!["/api/vault/open", "/api/vault/create"].includes(url.pathname)) {
+            if (selected !== this.current || expectedOwner !== undefined && expectedOwner !== this.current?.configurationOwner) { throw new BrowserVaultError(409, "The selected configuration owner changed before this request could run."); }
+            if (selected && (expectedOwner !== undefined || method !== "GET" || /^\/api\/(?:configuration|core|community-plugins|plugins|workspace|appearance|vault\/config-directory)(?:\/|$)/.test(url.pathname))) { await this.assertPersistedConfigurationOwner(selected); }
+          }
+          return this.dispatch(url, method, body, poll);
+        };
         if (method !== "GET" && selected && typeof navigator !== "undefined" && navigator.locks) {
-          return await navigator.locks.request("vault-dotnet:" + selected, operation);
+          return await navigator.locks.request("vault-dotnet:" + selected.id, operation);
         }
         return await operation();
       } catch (error) {
@@ -314,7 +395,18 @@ export class BrowserVault {
         throw error;
       }
     };
-    const result = this.pending.then(run, run);
+    let requestPath: string | undefined;
+    try { const url = new URL(path, "https://vault.invalid"); if (url.origin === "https://vault.invalid") requestPath = url.pathname; } catch { /* The ordinary request validation reports malformed URLs. */ }
+    // Polling is speculative. Yield at the next bounded read batch when real
+    // work queues, retaining the original serial ordering of every API request.
+    if (this.revisionPoll) this.revisionPoll.cancelled = true;
+    poll = method === "GET" && requestPath === "/api/vault/revision" ? { cancelled: false } : undefined;
+    this.revisionPoll = poll ?? null;
+    const queued = async (): Promise<HostResponse> => {
+      try { return await run(); }
+      finally { if (this.revisionPoll === poll) this.revisionPoll = null; }
+    };
+    const result = this.pending.then(queued, queued);
     this.pending = result;
     return result;
   }
@@ -329,12 +421,107 @@ export class BrowserVault {
     return this.current;
   }
 
-  private async dispatch(url: URL, method: string, body: unknown): Promise<HostResponse> {
+  private configurationDir(root: SavedVaultHandle): string { return browserConfigurationDirectory(root.configDir ?? DEFAULT_CONFIG_DIRECTORY); }
+
+  private requireConfigurationOwner(root: SavedVaultHandle, owner: unknown): void {
+    if (this.current !== root || typeof owner !== "string" || owner !== root.configurationOwner) {
+      throw new BrowserVaultError(409, "The selected configuration owner changed. Reload Settings before switching its folder.");
+    }
+  }
+
+  private async assertPersistedConfigurationOwner(root: SavedVaultHandle): Promise<void> {
+    // Older declared stores have no transactional ownership capability. Real
+    // IndexedDB stores always expose it; overrides refuse a weaker writer.
+    if (!this.store.compareAndPut) { return; }
+    const stored = (await this.store.list()).find(record => record.id === root.id);
+    this.requireConfigurationOwner(root, root.configurationOwner);
+    if (!stored || stored.configurationOwner !== root.configurationOwner || this.configurationDir(stored) !== this.configurationDir(root)) {
+      throw new BrowserVaultError(409, "Another tab changed this vault's configuration selection. Reopen the vault before saving Settings.");
+    }
+  }
+
+  private async persistConfigurationRecord(record: SavedVaultHandle, expectedOwner: string | null, requireAtomic: boolean): Promise<void> {
+    if (this.store.compareAndPut) {
+      if (!await this.store.compareAndPut(record, expectedOwner)) { throw new BrowserVaultError(409, "The saved vault configuration owner changed. Its newer selection was retained."); }
+    } else {
+      if (requireAtomic) { throw new BrowserVaultError(501, "Switching configuration folders requires guarded persistent vault storage. This host has no transactional selection writer."); }
+      await this.store.put(record);
+    }
+  }
+
+  private async validateConfigurationTarget(root: SavedVaultHandle): Promise<void> {
+    await this.configurationDocument(root, "app");
+    await this.configurationDocument(root, "appearance");
+    await this.enablement(root);
+    await this.communityConfiguration(root);
+    const workspace = await this.readJson(root.handle, this.configurationDir(root) + "/vault-dotnet-workspace.json");
+    if (workspace !== undefined) { validateBrowserWorkspace(workspace); }
+  }
+
+  private async configurationDirectoryRequest(root: SavedVaultHandle, path: string, body: unknown): Promise<HostResponse> {
+    const data = object(body, "A configuration folder selection is required.");
+    this.requireRoot(data.root ?? null); this.requireConfigurationOwner(root, data.configurationOwner);
+    const current = (): void => this.requireConfigurationOwner(root, data.configurationOwner);
+    if (path.endsWith("/prepare")) {
+      this.configurationPreparation = null;
+      const configDir = browserConfigurationDirectory(data.configDir);
+      const tree = await inspectBrowserConfigurationDirectory(root.handle, configDir, current);
+      const target = { ...root, configDir, configurationOwner: crypto.randomUUID() };
+      await this.validateConfigurationTarget(target); current();
+      // Validate the actual target plugin inventory before offering Relaunch.
+      await this.snapshot(target); current();
+      await assertBrowserConfigurationDirectory(tree, await inspectBrowserConfigurationDirectory(root.handle, configDir, current)); current();
+      const token = crypto.randomUUID(); this.configurationPreparation = { token, root, target, tree };
+      return { status: 200, value: { root: root.id, configDir, configurationOwner: root.configurationOwner, token, exists: tree.directory !== null } };
+    }
+    const prepared = this.configurationPreparation;
+    if (!prepared || prepared.root !== root || typeof data.token !== "string" || data.token !== prepared.token) {
+      throw new BrowserVaultError(409, "This configuration folder preparation expired or was already used. Review it again.");
+    }
+    this.configurationPreparation = null;
+    if (path.endsWith("/cancel")) { return { status: 200, value: { cancelled: true } }; }
+    if (!path.endsWith("/commit")) { throw new BrowserVaultError(404, "Unknown configuration folder operation."); }
+    if (!this.store.compareAndPut) { throw new BrowserVaultError(501, "Switching configuration folders requires guarded persistent vault storage. This host has no transactional selection writer."); }
+    const configDir = this.configurationDir(prepared.target);
+    await assertBrowserConfigurationDirectory(prepared.tree, await inspectBrowserConfigurationDirectory(root.handle, configDir, current)); current();
+    await this.validateConfigurationTarget(prepared.target); current();
+    const snapshot = await this.snapshot(prepared.target); current();
+    let reviewed = await inspectBrowserConfigurationDirectory(root.handle, configDir, current);
+    await assertBrowserConfigurationDirectory(prepared.tree, reviewed); current();
+    if (!reviewed.directory) {
+      const created = await root.handle.getDirectoryHandle(configDir, { create: true }); current();
+      reviewed = await inspectBrowserConfigurationDirectory(root.handle, configDir, current);
+      if (!reviewed.directory || !await reviewed.directory.isSameEntry(created) || reviewed.entries.length !== 0) {
+        throw new BrowserVaultError(409, "The new configuration folder was occupied externally. Its contents were retained; no selection was adopted.");
+      }
+    }
+    await this.assertPersistedConfigurationOwner(root); current();
+    await this.persistConfigurationRecord(prepared.target, root.configurationOwner ?? null, true);
+    try {
+      current();
+      await assertBrowserConfigurationDirectory(reviewed, await inspectBrowserConfigurationDirectory(root.handle, configDir, current)); current();
+    } catch (error) {
+      try { await this.persistConfigurationRecord(root, prepared.target.configurationOwner ?? null, true); }
+      catch (restore) { throw new BrowserVaultError(500, "The configuration selection could not be acknowledged and its saved selection changed again. The active prior configuration and all folders were retained; reopen before retrying. " + String(error) + "; " + String(restore)); }
+      throw error;
+    }
+    this.current = prepared.target;
+    this.recent = [prepared.target, ...this.recent.filter(record => record.id !== root.id)];
+    this.adapterOperations.clear(); this.adapterTickets.clear(); this.trashRecovery.clear(); this.trashItems.clear();
+    this.fingerprint = ""; this.lastPoll = 0; this.revision++;
+    return { status: 200, value: snapshot };
+  }
+
+  private async dispatch(url: URL, method: string, body: unknown, poll?: RevisionPoll): Promise<HostResponse> {
     const path = url.pathname;
     const ok = (value: unknown): HostResponse => ({ status: 200, value });
     if (url.pathname.startsWith("/api/files/trash/")) {
       const data = method === "GET" ? Object.fromEntries(url.searchParams) : object(body, "A trash recovery request is required.");
       const selected = this.requireRoot(data.root ?? null);
+      if (path === "/api/files/trash/items/list" && method === "GET") return ok(await this.trashItems.list(selected));
+      if (path === "/api/files/trash/items/inspect" && method === "GET") return ok(await this.trashItems.inspect(selected, data.path, data.token));
+      if (path === "/api/files/trash/items/copy" && method === "GET") return ok(await this.trashItems.copy(selected, data.path, data.token, data.version));
+      if ((path === "/api/files/trash/items/review" || path === "/api/files/trash/items/restore") && method === "POST") return this.trashItems.refuseRestore();
       if (path === "/api/files/trash/list" && method === "GET") return ok(await this.trashRecovery.list(selected));
       if (path === "/api/files/trash/preview" && method === "GET") return ok(await this.trashRecovery.preview(selected, data.path, data.token));
       if (path === "/api/files/trash/review" && method === "POST") return ok(await this.trashRecovery.review(selected, data.entries, data.folder));
@@ -370,11 +557,17 @@ export class BrowserVault {
         handle = await selected.getDirectoryHandle(name, { create: true });
       }
       const rootId = handle === selected ? String(id) : await this.select(handle);
-      const record = { id: rootId, name: handle.name, handle, openedAt: Date.now() };
+      const remembered = (await this.store.list()).find(record => record.id === rootId);
+      const record: SavedVaultHandle = { ...remembered, id: rootId, name: handle.name, handle, openedAt: Date.now(), configDir: browserConfigurationDirectory(remembered?.configDir ?? DEFAULT_CONFIG_DIRECTORY), configurationOwner: crypto.randomUUID() };
       const snapshot = await this.snapshot(record);
-      await this.store.put(record);
+      await this.persistConfigurationRecord(record, remembered?.configurationOwner ?? null, false);
       this.recent = [record, ...this.recent.filter(item => item.id !== record.id)];
       this.current = record;
+      this.configurationPreparation = null;
+      this.adapterOperations.clear();
+      this.adapterTickets.clear();
+      this.trashRecovery.clear();
+      this.trashItems.clear();
       this.fingerprint = "";
       this.lastPoll = 0;
       this.revision++;
@@ -386,6 +579,20 @@ export class BrowserVault {
       }
     }
     const root = this.requireRoot();
+    if (/^\/api\/vault\/config-directory\/(?:prepare|commit|cancel)$/.test(path) && method === "POST") {
+      return this.configurationDirectoryRequest(root, path, body);
+    }
+    if (path === "/api/adapter/operations/prepare" && method === "POST") {
+      return ok(await this.adapterOperations.prepare(root, object(body, "An adapter operation is required.") as unknown as AdapterOperationRequest & { root?: unknown }));
+    }
+    if (path === "/api/adapter/operations/commit" && method === "POST") {
+      const data = object(body, "An adapter operation review is required."); this.requireRoot(data.root ?? null);
+      try {
+        const result = await this.adapterOperations.commit(root, data.token);
+        try { return ok({ ...result, snapshot: await this.snapshot(root) }); }
+        catch (error) { throw new BrowserVaultError(500, "The adapter operation completed, but its final inventory could not be acknowledged. Inspect source and destination before retrying: " + String(error)); }
+      } finally { this.revision++; this.lastPoll = 0; }
+    }
     if (path === "/api/community-plugins" && (method === "GET" || method === "PUT")) {
       const data = method === "PUT" ? object(body, "A community plugin configuration update is required.") : null;
       this.requireRoot(data ? data.root ?? null : url.searchParams.get("root"));
@@ -407,6 +614,71 @@ export class BrowserVault {
       if (method === "GET") { return ok((await this.communityPackage(root, id)).installed); }
       if (method === "POST") { return ok(await this.installCommunityPlugin(root, id, data!)); }
       return ok(await this.deleteCommunityPlugin(root, id, data!));
+    }
+    if (path === "/api/adapter/text") {
+      const data = method === "POST" || method === "PUT" ? object(body, "An adapter text write is required.") : null;
+      this.requireRoot(data ? data.root : url.searchParams.get("root"));
+      const relative = browserVaultPath(data ? data.path : url.searchParams.get("path"), true);
+      if (method === "GET") {
+        if (url.searchParams.has("inspect") && !["true","false"].includes(url.searchParams.get("inspect")!)) { throw new BrowserVaultError(400,"The inspect option must be Boolean."); }
+        return ok(await this.adapterText(root,relative,url.searchParams.get("inspect")==="true"));
+      }
+      if (!data) { throw new BrowserVaultError(405,"Adapter text supports GET, POST and PUT."); }
+      browserWriteOptions(data.options);
+      const bytes = textBytes(data.content);
+      const bounded = relative.split("/").some(part=>part.startsWith("."));
+      let original: FileSystemFileHandle|undefined,witness: AdapterFileTicket|undefined;
+      if (method === "POST") {
+        if(data.version!=null||data.identity!=null)throw new BrowserVaultError(400,"A new adapter file must not carry an existing version or identity.");
+        if(await entryExists(root.handle,relative))throw new BrowserVaultError(409,"A file or folder already exists at that path.");
+      } else {
+        if(typeof data.version!=="string"||!/^[a-f0-9]{64}$/.test(data.version)||typeof data.identity!=="string"||!data.identity)throw new BrowserVaultError(428,"Saving adapter text requires its last-read version and identity.");
+        const ticket=this.adapterTickets.get(data.identity);
+        if(!ticket||ticket.root!==root.id||ticket.path!==relative)throw new BrowserVaultError(409,"The adapter file identity is missing or expired. Reload it before saving.");
+        await verifyAdapterParents(root.handle,ticket.parents);original=ticket.handle;witness=ticket;
+        const current=await optionalFile(root.handle,relative);
+        if(!current||!await current.isSameEntry(original))throw new BrowserVaultError(409,"The adapter file was replaced before saving; newer bytes were retained.");
+        const observed=await current.getFile();
+        if(observed.size!==ticket.size||observed.lastModified!==ticket.modified)throw new BrowserVaultError(409,"The adapter file metadata changed before saving; newer bytes were retained.");
+      }
+      if(bounded&&bytes.length>MAX_BINARY_BYTES)throw new BrowserVaultError(413,"Hidden adapter text supports at most 16 MiB including its BOM.");
+      let committed=false;
+      try {
+        await this.writeRaw(root.handle,relative,bytes,method==="POST",data.version,false,()=>{committed=true;this.revision++;this.lastPoll=0;},original,true,bounded?MAX_BINARY_BYTES:null,witness);
+        return ok(await this.adapterText(root,relative,false));
+      }catch(error){if(committed)throw new BrowserVaultError(500,"Adapter text was saved, but its final identity or metadata could not be confirmed. Inspect the file before retrying: "+relative);throw error;}
+    }
+    if (path === "/api/adapter/file") {
+      const data = method === "POST" || method === "PUT" ? object(body, "An adapter file write is required.") : null;
+      this.requireRoot(data ? data.root : url.searchParams.get("root"));
+      const relative = browserVaultPath(data ? data.path : url.searchParams.get("path"), true);
+      if (method === "GET") { return ok(await this.adapterFile(root, relative)); }
+      if (!data) { throw new BrowserVaultError(405, "Adapter files support GET, POST and PUT."); }
+      browserWriteOptions(data.options);
+      let bytes: Bytes;
+      try { bytes = decodeBinary(data.base64); }
+      catch (error) { throw new BrowserVaultError(400, error instanceof Error ? error.message : String(error)); }
+      let original: FileSystemFileHandle | undefined, witness: AdapterFileTicket | undefined;
+      if (method === "POST") {
+        if (data.version != null || data.identity != null) { throw new BrowserVaultError(400, "A new adapter file must not carry an existing version or identity."); }
+        if (await entryExists(root.handle, relative)) { throw new BrowserVaultError(409, "A file or folder already exists at that path."); }
+      } else {
+        if (typeof data.version !== "string" || !data.version || typeof data.identity !== "string" || !data.identity) { throw new BrowserVaultError(428, "Saving an adapter file requires its last-read version and identity."); }
+        const ticket = this.adapterTickets.get(data.identity);
+        if (!ticket || ticket.root !== root.id || ticket.path !== relative) { throw new BrowserVaultError(409, "The adapter file identity is missing or expired. Reload it before saving."); }
+        await verifyAdapterParents(root.handle, ticket.parents);
+        original = ticket.handle;
+        witness = ticket;
+      }
+      let committed = false;
+      try {
+        await this.writeRaw(root.handle, relative, bytes, method === "POST", data.version, false,
+          () => { committed = true; this.revision++; this.lastPoll = 0; }, original, true, MAX_BINARY_BYTES, witness);
+        return ok(await this.adapterFile(root, relative));
+      } catch (error) {
+        if (committed) { throw new BrowserVaultError(500, "Adapter file bytes were saved, but their final identity or metadata could not be confirmed. Inspect the file before retrying: " + relative); }
+        throw error;
+      }
     }
     if (path === "/api/adapter/stat" && method === "GET") {
       this.requireRoot(url.searchParams.get("root"));
@@ -450,7 +722,7 @@ export class BrowserVault {
       }
       const data = method === "PUT" ? object(body, "A configuration update is required.") : null;
       this.requireRoot(data ? data.root ?? null : url.searchParams.get("root"));
-      const stored = await this.configurationDocument(root, id);
+      const state = await this.configurationState(root,id), stored = state.document;
       if (data) {
         const values = object(data.data, "Vault configuration must be a JSON object.");
         try {
@@ -467,10 +739,10 @@ export class BrowserVault {
         if (stored.version !== (data.version ?? null)) {
           throw new BrowserVaultError(409, "The configuration changed on disk. Reload it before saving; the existing file was retained.");
         }
-        const relative = `.obsidian/${id}.json`;
+        const relative = `${this.configurationDir(root)}/${id}.json`;
         const json = JSON.stringify(values, null, 2);
         this.parseJson(json, relative, true);
-        const saved = await this.write(root.handle, relative, new TextEncoder().encode(json), stored.version === null, stored.version);
+        const saved = await this.write(root.handle, relative, new TextEncoder().encode(json), stored.version === null, stored.version,state.handle,state.metadata);
         return ok({ root: root.id, id, data: values, version: saved.version });
       }
       return ok(stored);
@@ -478,7 +750,7 @@ export class BrowserVault {
     if (path === "/api/appearance/css" && method === "GET") {
       this.requireRoot(url.searchParams.get("root"));
       let relative: string;
-      try { relative = appearanceThemeFilePath(url.searchParams.get("path")); }
+      try { relative = browserConfigurationAppearancePath(this.configurationDir(root), url.searchParams.get("path"), appearanceThemeFilePath); }
       catch (error) { if (!(error instanceof AppearanceError)) { throw error; } throw new BrowserVaultError(400, error.message); }
       const handle = await optionalFile(root.handle, browserVaultPath(relative, true));
       if (!handle) { throw new BrowserVaultError(404, "This appearance stylesheet is missing: " + relative); }
@@ -497,7 +769,7 @@ export class BrowserVault {
     if (path === "/api/appearance/asset" && method === "GET") {
       this.requireRoot(url.searchParams.get("root"));
       let relative: string;
-      try { relative = appearanceAssetPath(url.searchParams.get("path")); }
+      try { relative = browserConfigurationAppearancePath(this.configurationDir(root), url.searchParams.get("path"), appearanceAssetPath); }
       catch (error) { if (!(error instanceof AppearanceError)) { throw error; } throw new BrowserVaultError(400, error.message); }
       const handle = await optionalFile(root.handle, browserVaultPath(relative, true));
       if (!handle) { throw new BrowserVaultError(404, "This appearance asset is missing: " + relative); }
@@ -532,16 +804,17 @@ export class BrowserVault {
       } catch (error) { if (!(error instanceof Error)) { throw error; } if (error instanceof BrowserVaultError) { throw error; } throw new BrowserVaultError(error instanceof AppearanceError ? 415 : 400, error.message); }
       if (data.expectedVersion !== null && typeof data.expectedVersion !== "string") { throw new BrowserVaultError(400, "The reviewed theme version must be text or null."); }
       if (data.expectedManifestVersion !== undefined && data.expectedManifestVersion !== null && typeof data.expectedManifestVersion !== "string") { throw new BrowserVaultError(400, "The reviewed manifest version must be text or null."); }
-      const themeFolder = `.obsidian/themes/${name}/`;
+      const themeFolder = `${this.configurationDir(root)}/themes/${name}/`;
       const cssPath = themeFolder + "theme.css", manifestPath = themeFolder + "manifest.json";
-      const bytesOf = async (relative: string, limit: number): Promise<Uint8Array<ArrayBuffer> | null> => {
+      const bytesOf = async (relative: string, limit: number): Promise<CommunityAsset | null> => {
         const handle = await optionalFile(root.handle, relative);
         if (!handle) { return null; }
         const file = await handle.getFile();
         if (file.size > limit) { throw new BrowserVaultError(413, "An installed theme file exceeds the supported size; it was retained."); }
-        return new Uint8Array(await file.arrayBuffer());
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        return {bytes,handle,metadata:observeBrowserFile(file),version:await version(bytes)};
       };
-      const plan: { path: string; bytes: Uint8Array<ArrayBuffer>; before: Uint8Array<ArrayBuffer> | null; beforeVersion: string | null }[] = [];
+      const plan: { path: string; bytes: Uint8Array<ArrayBuffer>; before: CommunityAsset | null; beforeVersion: string | null }[] = [];
       const items: { path: string; bytes: Uint8Array<ArrayBuffer>; expected: string | null | undefined; limit: number }[] = [
         ...[...bundle].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([relative, value]) => ({ path: themeFolder + relative, bytes: value.bytes, expected: value.expected, limit: APPEARANCE_ASSET_BYTES })),
         { path: cssPath, bytes: css, expected: data.expectedVersion as string | null, limit: APPEARANCE_CSS_BYTES },
@@ -550,21 +823,21 @@ export class BrowserVault {
       for (const item of items) {
         try { await optionalFile(root.handle, item.path); }
         catch (error) { if (!(error instanceof DOMException && error.name === "TypeMismatchError")) { throw error; } throw new BrowserVaultError(409, "A folder already exists where a theme file would be written."); }
-        const before = await bytesOf(item.path, item.limit), beforeVersion = before ? await version(before) : null;
+        const before = await bytesOf(item.path, item.limit), beforeVersion = before?.version ?? null;
         if (item.expected !== undefined && beforeVersion !== item.expected) { throw new BrowserVaultError(409, "The installed theme changed after it was reviewed. Review it again; the existing files were retained."); }
         plan.push({ path: item.path, bytes: item.bytes, before, beforeVersion });
       }
       const created: CreatedFolder[] = [];
-      const done: { path: string; before: Uint8Array<ArrayBuffer> | null; version: string; handle?: FileSystemFileHandle }[] = [];
+      const done: { path: string; before: Bytes | null; version: string; receipt?: BrowserWriteReceipt }[] = [];
       let cssVersion = "";
       try {
         for (const step of plan) {
-          if (step.before && step.before.byteLength === step.bytes.byteLength && step.before.every((byte, index) => byte === step.bytes[index])) { if (step.path === cssPath) { cssVersion = step.beforeVersion!; } continue; }
+          if (step.before && step.before.bytes.byteLength === step.bytes.byteLength && step.before.bytes.every((byte, index) => byte === step.bytes[index])) { if (step.path === cssPath) { cssVersion = step.beforeVersion!; } continue; }
           await this.makeDirectories(root.handle, step.path.split("/").slice(0, -1), created);
           const newVersion = await version(step.bytes);
           // Record the write as soon as it commits so a late failure still rolls it back.
-          const entry: { path: string; before: Uint8Array<ArrayBuffer> | null; version: string; handle?: FileSystemFileHandle } = { path: step.path, before: step.before, version: newVersion };
-          const written = await this.writeRaw(root.handle, step.path, step.bytes, !step.before, step.beforeVersion, false, handle => { entry.handle = handle; done.push(entry); });
+          const entry: { path: string; before: Bytes | null; version: string; receipt?: BrowserWriteReceipt } = { path: step.path, before: step.before?.bytes ?? null, version: newVersion };
+          const written = await this.writeRaw(root.handle, step.path, step.bytes, !step.before, step.beforeVersion, false, (_handle,receipt) => { entry.receipt = receipt; done.push(entry); }, step.before?.handle, true, APPEARANCE_ASSET_BYTES, step.before?.metadata);
           if (!done.includes(entry)) { done.push(entry); }
           entry.version = written.version;
           if (step.path === cssPath) { cssVersion = written.version; }
@@ -573,8 +846,7 @@ export class BrowserVault {
         const restoreFailures: string[] = [];
         for (const entry of [...done].reverse()) {
           try {
-            if (entry.before) { await this.writeRaw(root.handle, entry.path, entry.before, false, entry.version); }
-            else { await this.removeFile(root.handle, entry.path, entry.version, entry.handle); }
+            await this.restoreWritten(root.handle,entry.path,entry.before,entry.receipt);
           } catch (restore) { restoreFailures.push(entry.path + " (" + (restore instanceof Error ? restore.message : String(restore)) + ")"); }
         }
         const failures = await this.removeFolders(created);
@@ -588,6 +860,7 @@ export class BrowserVault {
     }
     if (path === "/api/binary") {
       const data = method === "POST" || method === "PUT" ? object(body, "A binary write request is required.") : null;
+      if (data) { browserWriteOptions(data.options); }
       this.requireRoot(data ? data.root : url.searchParams.get("root"));
       const relative = browserVaultPath(data ? data.path : url.searchParams.get("path"));
       if (data && method === "PUT") {
@@ -623,15 +896,17 @@ export class BrowserVault {
       if (!file) {
         throw new BrowserVaultError(404, "The requested image does not exist.");
       }
-      const types: Record<string, string> = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", avif: "image/avif", m4a: "audio/mp4", mp4: "audio/mp4", webm: "audio/webm", ogg: "audio/ogg", mp3: "audio/mpeg", wav: "audio/wav" };
+      const types: Record<string, string> = { svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", avif: "image/avif", m4a: "audio/mp4", mp4: "audio/mp4", webm: "audio/webm", ogg: "audio/ogg", mp3: "audio/mpeg", wav: "audio/wav" };
       const extension = relative.split(".").at(-1)!.toLowerCase();
       if (!Object.hasOwn(types, extension)) {
-        throw new BrowserVaultError(415, "Reading view supports local raster images and M4A, WebM, Ogg, MP3 and WAV audio.");
+        throw new BrowserVaultError(415, "Reading view supports local raster/SVG images and M4A, WebM, Ogg, MP3 and WAV audio.");
       }
       const contentType = types[extension];
       if (contentType.startsWith("audio/") && (await file.getFile()).size > MAX_BINARY_BYTES) { throw new BrowserVaultError(413, "Audio resources support files up to 16 MiB."); }
+      if (extension === "svg" && (await file.getFile()).size > MAX_BINARY_BYTES) { throw new BrowserVaultError(413, "SVG resources support files up to 16 MiB."); }
       const bytes = new Uint8Array(await (await file.getFile()).arrayBuffer());
       if (contentType.startsWith("audio/") && bytes.length > MAX_BINARY_BYTES) { throw new BrowserVaultError(413, "Audio resources support files up to 16 MiB."); }
+      if (extension === "svg" && bytes.length > MAX_BINARY_BYTES) { throw new BrowserVaultError(413, "SVG resources support files up to 16 MiB."); }
       const chunks: string[] = [];
       for (let offset = 0; offset < bytes.length; offset += 32768) {
         chunks.push(String.fromCharCode(...bytes.subarray(offset, offset + 32768)));
@@ -652,6 +927,7 @@ export class BrowserVault {
       }
       if (method === "PUT" || method === "POST") {
         const data = object(body, "A file write is required.");
+        browserWriteOptions(data.options);
         if (data.root !== undefined) {
           this.requireRoot(data.root);
         }
@@ -669,14 +945,15 @@ export class BrowserVault {
           return ok(await this.metadata(root));
         }
         if (Date.now() - this.lastPoll >= 1500) {
-          await this.metadata(root);
+          try { await this.metadata(root, poll); }
+          catch (error) { if (!(error instanceof CancelledRevisionPoll)) throw error; }
         }
         return ok({ root: root.id, revision: this.revision });
       }
     }
     if (path === "/api/workspace/original" && method === "GET") {
       this.requireRoot(url.searchParams.get("root"));
-      const handle = await optionalFile(root.handle, ".obsidian/workspace.json");
+      const handle = await optionalFile(root.handle, this.configurationDir(root) + "/workspace.json");
       if (handle && (await handle.getFile()).size > 1024 * 1024) { throw new BrowserVaultError(413, "The original workspace exceeds the supported 1 MiB size."); }
       return ok(await this.configurationDocument(root, "workspace"));
     }
@@ -688,7 +965,7 @@ export class BrowserVault {
     if (path === "/api/workspace") {
       if (url.searchParams.has("root")) { this.requireRoot(url.searchParams.get("root")); }
       if (method === "GET") {
-        const value = await this.readJson(root.handle, ".obsidian/vault-dotnet-workspace.json");
+        const value = await this.readJson(root.handle, this.configurationDir(root) + "/vault-dotnet-workspace.json");
         if (value !== undefined) {
           validateBrowserWorkspace(value);
         }
@@ -696,7 +973,7 @@ export class BrowserVault {
       }
       if (method === "PUT") {
         validateBrowserWorkspace(body);
-        await this.writeJson(root, ".obsidian/vault-dotnet-workspace.json", body);
+        await this.writeJson(root, this.configurationDir(root) + "/vault-dotnet-workspace.json", body);
         return { status: 204 };
       }
     }
@@ -715,7 +992,7 @@ export class BrowserVault {
           throw new BrowserVaultError(501, "This core plugin has no implemented settings page.");
         }
         const values = object(data.values, "Core settings must be a JSON object.");
-        const { values: stored, version: currentVersion } = await this.coreDocument(root, id);
+        const state = await this.coreDocument(root,id), { values: stored, version: currentVersion } = state;
         if (currentVersion !== null && (data.version === undefined || data.version === null)) {
           throw new BrowserVaultError(428, "Saving existing core settings requires their last-read version.");
         }
@@ -730,7 +1007,7 @@ export class BrowserVault {
           }
           Object.defineProperty(stored, key, { value: this.setting(field, value), enumerable: true, configurable: true, writable: true });
         }
-        await this.writeJson(root, `.obsidian/${id}.json`, stored, currentVersion);
+        await this.writeJson(root, `${this.configurationDir(root)}/${id}.json`, stored, currentVersion,state);
       } else {
         if (!definition.implemented) {
           throw new BrowserVaultError(501, "This core plugin is not implemented yet: " + id);
@@ -738,9 +1015,10 @@ export class BrowserVault {
         if (typeof data.enabled !== "boolean") {
           throw new BrowserVaultError(400, "An explicit enabled state is required.");
         }
+        const baseline = await this.configurationState(root,"core-plugins",false);
         const stored = await this.enablement(root);
         stored[id] = data.enabled;
-        await this.writeJson(root, ".obsidian/core-plugins.json", stored);
+        await this.writeJson(root, this.configurationDir(root) + "/core-plugins.json", stored,baseline.document.version,baseline);
       }
       return ok(await this.coreSnapshot());
     }
@@ -748,8 +1026,8 @@ export class BrowserVault {
     if (plugin) {
       const id = decodeURIComponent(plugin[1]);
       this.pluginId(id);
-      const base = `.obsidian/plugins/${id}`;
-      const manifest = await this.manifest(root.handle, id);
+      const base = `${this.configurationDir(root)}/plugins/${id}`;
+      const manifest = await this.manifest(root, id);
       if (plugin[2]) {
         if (method === "GET") {
           return ok(await this.readJson(root.handle, base + "/data.json") ?? null);
@@ -772,6 +1050,9 @@ export class BrowserVault {
     }
     if (path === "/api/files/edit" && method === "POST") {
       return ok(await this.editFiles(root, object(body, "A Markdown edit batch is required.")));
+    }
+    if (path === "/api/files/copy" && method === "POST") {
+      return ok(await this.copyEntry(root, object(body, "A file or folder copy is required.")));
     }
     if (path === "/api/files/info" && method === "GET") {
       this.requireRoot(url.searchParams.get("root"));
@@ -808,6 +1089,9 @@ export class BrowserVault {
     if (path === "/api/files/folders/delete" && method === "POST") {
       return ok(await this.deleteFolder(root, object(body, "A folder deletion manifest is required.")));
     }
+    if (path === "/api/files/folders/trash" && method === "POST") {
+      return ok(await this.trashFolder(root, object(body, "A reviewed folder trash manifest is required.")));
+    }
     if ((path === "/api/files/rename" || path === "/api/files/trash") && method === "POST") {
       const data = object(body, "A file operation is required.");
       this.requireRoot(data.root ?? null);
@@ -831,7 +1115,8 @@ export class BrowserVault {
       if (typeof data.version !== "string" || !data.version) { throw new BrowserVaultError(428, "The file's last-read version is required."); }
       const handle = await optionalFile(root.handle, relative);
       if (!handle) { throw new BrowserVaultError(404, "The requested file does not exist."); }
-      if (await version(new Uint8Array(await (await handle.getFile()).arrayBuffer())) !== data.version) {
+      const observed = await handle.getFile(), metadata = observeBrowserFile(observed);
+      if (await version(new Uint8Array(await observed.arrayBuffer())) !== data.version) {
         throw new BrowserVaultError(409, "The file changed on disk. No file was deleted.");
       }
       try {
@@ -839,7 +1124,7 @@ export class BrowserVault {
         const matches = snapshot.files.filter(file => file.path.toLowerCase() === relative.toLowerCase());
         const entry = matches.find(file => file.path === relative) ?? (matches.length === 1 ? matches[0] : undefined);
         if (!entry) { throw new BrowserVaultError(409, "The file is missing or ambiguous in the vault inventory. Reload before permanently deleting it."); }
-        await this.removeFile(root.handle, relative, data.version, handle);
+        await this.removeFile(root.handle, relative, data.version, handle, metadata.size, metadata);
         return ok({ snapshot: { ...snapshot, files: snapshot.files.filter(file => file !== entry) }, path: relative });
       } finally {
         this.revision++;
@@ -880,23 +1165,23 @@ export class BrowserVault {
   }
 
   private async communityConfiguration(root: SavedVaultHandle): Promise<CommunityConfigurationState> {
-    const path = ".obsidian/community-plugins.json", handle = await optionalFile(root.handle, path);
-    if (!handle) { return { configuration: { root: root.id, version: null, enabled: [] }, handle: null, bytes: new Uint8Array() }; }
+    const path = this.configurationDir(root) + "/community-plugins.json", handle = await optionalFile(root.handle, path);
+    if (!handle) { return { configuration: { root: root.id, version: null, enabled: [] }, handle: null, bytes: new Uint8Array(), metadata:null }; }
     const file = await handle.getFile();
     if (file.size > COMMUNITY_CONFIGURATION_LIMIT) { throw new BrowserVaultError(413, "Community plugin enablement exceeds 1 MiB."); }
     const bytes = new Uint8Array(await file.arrayBuffer());
     const enabled = this.communityEnabled(this.parseJson(decode(bytes, path), path), true);
-    return { configuration: { root: root.id, version: await version(bytes), enabled }, handle, bytes };
+    return { configuration: { root: root.id, version: await version(bytes), enabled }, handle, bytes, metadata:observeBrowserFile(file) };
   }
 
   private async writeCommunityConfiguration(root: SavedVaultHandle, stored: CommunityConfigurationState, enabled: string[]): Promise<CommunityPluginConfiguration> {
-    const path = ".obsidian/community-plugins.json", content = textBytes(JSON.stringify(enabled, null, 2));
+    const path = this.configurationDir(root) + "/community-plugins.json", content = textBytes(JSON.stringify(enabled, null, 2));
     const bytes = stored.bytes[0] === 0xef && stored.bytes[1] === 0xbb && stored.bytes[2] === 0xbf ? new Uint8Array([0xef, 0xbb, 0xbf, ...content]) : content;
     if (bytes.length > COMMUNITY_CONFIGURATION_LIMIT) { throw new BrowserVaultError(413, "Community plugin enablement exceeds 1 MiB."); }
     const expected = await version(bytes);
-    let committed: FileSystemFileHandle | undefined;
+    let committed: BrowserWriteReceipt | undefined;
     try {
-      const saved = await this.writeRaw(root.handle, path, bytes, stored.handle === null, stored.configuration.version, false, handle => { committed = handle; }, stored.handle ?? undefined);
+      const saved = await this.writeRaw(root.handle, path, bytes, stored.handle === null, stored.configuration.version, false, (_handle,receipt) => { committed = receipt; }, stored.handle ?? undefined, true, COMMUNITY_CONFIGURATION_LIMIT, stored.metadata ?? undefined);
       return { root: root.id, enabled, version: saved.version };
     } catch (error) {
       try {
@@ -909,11 +1194,11 @@ export class BrowserVault {
           const actual = await version(new Uint8Array(await file.arrayBuffer()));
           if (actual !== stored.configuration.version) {
             if (actual !== expected) { throw new Error("Newer external configuration bytes were retained."); }
-            await this.writeRaw(root.handle, path, stored.bytes, false, expected, false, undefined, current);
+            await this.restoreWritten(root.handle,path,stored.bytes,committed);
           }
         } else if (current) {
           if (!committed) { throw new Error("The new configuration's ownership is uncertain; its bytes were retained."); }
-          await this.removeFile(root.handle, path, expected, committed, bytes.length);
+          await this.restoreWritten(root.handle,path,null,committed);
         }
       } catch (restoreError) {
         throw new BrowserVaultError(500, `Saving community plugin enablement failed (${String(error)}) and rollback is incomplete. Newer external bytes were retained: ${String(restoreError)}`);
@@ -960,7 +1245,7 @@ export class BrowserVault {
   }
 
   private async communityPackage(root: SavedVaultHandle, id: string): Promise<CommunityPackage> {
-    const parent = await directory(root.handle, [".obsidian", "plugins"]), folder = await parent.getDirectoryHandle(id);
+    const parent = await directory(root.handle, [this.configurationDir(root), "plugins"]), folder = await parent.getDirectoryHandle(id);
     let exactFolder = false;
     for await (const [name, entry] of parent.entries()) {
       if (name === id && entry.kind === "directory" && await entry.isSameEntry(folder)) { exactFolder = true; break; }
@@ -977,16 +1262,16 @@ export class BrowserVault {
       if (file.size > COMMUNITY_LIMITS[name]) { throw new BrowserVaultError(413, name + " exceeds its supported size."); }
       const bytes = new Uint8Array(await file.arrayBuffer());
       decode(bytes, name);
-      assets[name] = { bytes, handle, version: await version(bytes) };
+      assets[name] = { bytes, handle, version: await version(bytes), metadata:observeBrowserFile(file) };
     }
     const manifest = this.communityManifest(assets["manifest.json"]!.bytes, id);
     await this.assertCommunityAssets(root, id, folder, assets);
-    return { folder, assets, installed: { root: root.id, manifest, version: await this.communityFingerprint({ "manifest.json": assets["manifest.json"]!.bytes, "main.js": assets["main.js"]!.bytes, "styles.css": assets["styles.css"]?.bytes ?? null }) } };
+    return { folder, assets, installed: { root: root.id, manifest: { ...manifest, dir: `${this.configurationDir(root)}/plugins/${id}` }, version: await this.communityFingerprint({ "manifest.json": assets["manifest.json"]!.bytes, "main.js": assets["main.js"]!.bytes, "styles.css": assets["styles.css"]?.bytes ?? null }) } };
   }
 
   private async assertCommunityFolder(root: SavedVaultHandle, id: string, expected: FileSystemDirectoryHandle): Promise<void> {
     this.requireRoot(root.id);
-    const current = await directory(root.handle, [".obsidian", "plugins", id]);
+    const current = await directory(root.handle, [this.configurationDir(root), "plugins", id]);
     if (!await current.isSameEntry(expected)) {
       throw new BrowserVaultError(409, "The plugin directory was replaced externally; its newer contents were retained.");
     }
@@ -1001,15 +1286,15 @@ export class BrowserVault {
         throw new BrowserVaultError(409, "The plugin package changed externally; newer bytes were retained: " + name);
       }
       const file = await current.getFile();
-      if (file.size > COMMUNITY_LIMITS[name] || await version(new Uint8Array(await file.arrayBuffer())) !== expected.version) {
+      if (!matchesBrowserFile(file,expected.metadata) || file.size > COMMUNITY_LIMITS[name] || await version(new Uint8Array(await file.arrayBuffer())) !== expected.version || !matchesBrowserFile(await current.getFile(),expected.metadata)) {
         throw new BrowserVaultError(409, "The plugin package changed externally; newer bytes were retained: " + name);
       }
     }
   }
 
   private async newCommunityStage(root: SavedVaultHandle): Promise<CommunityStage> {
-    const path = `.obsidian/vault-dotnet-transactions/c-${crypto.randomUUID().replaceAll("-", "").slice(0, 12)}`;
-    await this.makeDirectories(root.handle, [".obsidian", "vault-dotnet-transactions"], []);
+    const path = `${this.configurationDir(root)}/vault-dotnet-transactions/c-${crypto.randomUUID().replaceAll("-", "").slice(0, 12)}`;
+    await this.makeDirectories(root.handle, [this.configurationDir(root), "vault-dotnet-transactions"], []);
     if (await entryExists(root.handle, path)) { throw new BrowserVaultError(409, "The private plugin staging path is occupied."); }
     const stage: CommunityStage = { path, files: [], folders: [] };
     const handle = await this.makeDirectories(root.handle, path.split("/"), stage.folders);
@@ -1019,15 +1304,15 @@ export class BrowserVault {
   }
 
   private async stageCommunityFile(root: SavedVaultHandle, stage: CommunityStage, name: string, bytes: Bytes): Promise<void> {
-    const path = stage.path + "/" + name, fingerprint = await version(bytes);
+    const path = stage.path + "/" + name;
     await this.makeDirectories(root.handle, path.split("/").slice(0, -1), stage.folders);
-    await this.writeRaw(root.handle, path, bytes, true, null, false, handle => { stage.files.push({ path, handle, version: fingerprint, size: bytes.length }); });
+    await this.writeRaw(root.handle, path, bytes, true, null, false, (_handle,receipt) => { stage.files.push({ path, receipt, size: bytes.length }); });
   }
 
   private async cleanupCommunityStage(root: SavedVaultHandle, stage: CommunityStage): Promise<string[]> {
     const failures: string[] = [];
     for (const file of stage.files.toReversed()) {
-      try { if (await optionalFile(root.handle, file.path)) { await this.removeFile(root.handle, file.path, file.version, file.handle, file.size); } }
+      try { if (await optionalFile(root.handle, file.path)) { await this.removeFile(root.handle, file.path, file.receipt.version, file.receipt.handle, file.size, file.receipt.metadata); } }
       catch (error) { failures.push(file.path + ": " + String(error)); }
     }
     failures.push(...await this.removeFolders(stage.folders));
@@ -1037,14 +1322,14 @@ export class BrowserVault {
   private async rollbackCommunityChanges(root: SavedVaultHandle, id: string, folder: FileSystemDirectoryHandle, changes: readonly CommunityChange[]): Promise<string[]> {
     const failures: string[] = [];
     for (const change of changes.toReversed()) {
-      const path = `.obsidian/plugins/${id}/${change.name}`;
+      const path = `${this.configurationDir(root)}/plugins/${id}/${change.name}`;
       try {
         await this.assertCommunityFolder(root, id, folder);
         const current = await optionalFile(folder, change.name);
         if (!change.before) {
           if (current) {
             if (!change.written) { throw new Error("The new asset has uncertain ownership and was retained."); }
-            await this.removeFile(root.handle, path, change.version!, change.written, change.bytes!.length);
+            await this.restoreWritten(root.handle,path,null,change.written);
           }
         } else if (!current) {
           if (change.bytes !== null) { throw new Error("The asset was removed externally."); }
@@ -1056,7 +1341,7 @@ export class BrowserVault {
           const actual = await version(new Uint8Array(await file.arrayBuffer()));
           if (actual === change.before.version) { continue; }
           if (actual !== change.version) { throw new Error("Newer external asset bytes were retained."); }
-          await this.writeRaw(root.handle, path, change.before.bytes, false, change.version, false, undefined, current);
+          await this.restoreWritten(root.handle,path,change.before.bytes,change.written);
         }
       } catch (error) { failures.push(path + ": " + String(error)); }
     }
@@ -1068,7 +1353,7 @@ export class BrowserVault {
     if (data.cssBase64 !== null && typeof data.cssBase64 !== "string") { throw new BrowserVaultError(400, "styles.css must be canonical Base64 or null."); }
     const bytes: Record<CommunityAssetName, Bytes | null> = { "manifest.json": this.communityDownload(data.manifestBase64, "manifest.json"), "main.js": this.communityDownload(data.codeBase64, "main.js"), "styles.css": data.cssBase64 === null ? null : this.communityDownload(data.cssBase64, "styles.css") };
     this.communityManifest(bytes["manifest.json"]!, id);
-    const path = `.obsidian/plugins/${id}`;
+    const path = `${this.configurationDir(root)}/plugins/${id}`;
     const before = data.version === null ? null : await this.communityPackage(root, id);
     if (before && before.installed.version !== data.version) { throw new BrowserVaultError(409, "The plugin package changed on disk. Reload it before updating."); }
     if (!before && await entryExists(root.handle, path)) { throw new BrowserVaultError(409, "A file or plugin directory already exists. Creation never overwrites it."); }
@@ -1083,7 +1368,7 @@ export class BrowserVault {
         if (before?.assets[name]) { await this.stageCommunityFile(root, stage, name + ".original", before.assets[name]!.bytes); }
       }
       if (!folder) {
-        await this.makeDirectories(root.handle, [".obsidian", "plugins"], []);
+        await this.makeDirectories(root.handle, [this.configurationDir(root), "plugins"], []);
         if (await entryExists(root.handle, path)) { throw new BrowserVaultError(409, "The plugin directory appeared while staging. It was not overwritten."); }
         folder = await this.makeDirectories(root.handle, path.split("/"), created);
         if (!created.some(entry => entry.path === path)) { throw new BrowserVaultError(409, "The plugin directory appeared before publication. It was not overwritten."); }
@@ -1106,12 +1391,13 @@ export class BrowserVault {
         const change: CommunityChange = { name, before: original, bytes: content, version: content === null ? null : await version(content) };
         changes.push(change);
         if (content === null) {
-          await this.removeFile(root.handle, path + "/" + name, original!.version, original!.handle, original!.bytes.length);
+          await this.removeFile(root.handle, path + "/" + name, original!.version, original!.handle, original!.bytes.length,original!.metadata);
           state[name] = null;
         } else {
-          await this.writeRaw(root.handle, path + "/" + name, content, original === null, original?.version ?? null, false, handle => {
-            change.written = handle; state[name] = { bytes: content, handle, version: change.version! };
-          }, original?.handle);
+          const saved = await this.writeRaw(root.handle, path + "/" + name, content, original === null, original?.version ?? null, false, (_handle,receipt) => {
+            change.written = receipt;
+          }, original?.handle, true, COMMUNITY_LIMITS[name],original?.metadata);
+          state[name] = { bytes:content, handle:saved.receipt.handle, version:saved.version, metadata:saved.receipt.metadata! };
         }
       }
       await this.assertCommunityAssets(root, id, folder, state);
@@ -1150,7 +1436,7 @@ export class BrowserVault {
           total += file.size;
           if (total > COMMUNITY_TREE_BYTES) { throw new BrowserVaultError(413, "Plugin removal supports at most 256 MiB of package and data files."); }
           const bytes = new Uint8Array(await file.arrayBuffer());
-          files.push({ path: relative, handle, bytes, version: await version(bytes) });
+          files.push({ path: relative, handle, bytes, version: await version(bytes), metadata:observeBrowserFile(file) });
         }
       }
     };
@@ -1160,11 +1446,11 @@ export class BrowserVault {
 
   private async deleteCommunityPlugin(root: SavedVaultHandle, id: string, data: JsonObject): Promise<VaultSnapshot> {
     this.communityVersion(data.version, false);
-    const before = await this.communityPackage(root, id), base = `.obsidian/plugins/${id}`;
+    const before = await this.communityPackage(root, id), base = `${this.configurationDir(root)}/plugins/${id}`;
     if (before.installed.version !== data.version) { throw new BrowserVaultError(409, "The plugin package changed on disk. Nothing was uninstalled."); }
     const tree = await this.communityTree(before.folder, base), stage = await this.newCommunityStage(root);
     const removed: CommunityTreeFile[] = [], removedFolders: CreatedFolder[] = [];
-    const parent = await directory(root.handle, [".obsidian", "plugins"]);
+    const parent = await directory(root.handle, [this.configurationDir(root), "plugins"]);
     const rootFolder = { path: base, parent, handle: before.folder };
     let recoveryFolder = before.folder, removedRoot = false;
     try {
@@ -1174,7 +1460,7 @@ export class BrowserVault {
       if (current.files.length !== tree.files.length || current.folders.length !== tree.folders.length) { throw new BrowserVaultError(409, "Plugin data changed while preparing removal."); }
       for (const file of current.files) {
         const original = tree.files.find(entry => entry.path === file.path);
-        if (!original || original.version !== file.version || !await original.handle.isSameEntry(file.handle)) { throw new BrowserVaultError(409, "Plugin data changed while preparing removal: " + file.path); }
+        if (!original || original.version !== file.version || original.metadata.size !== file.metadata.size || original.metadata.modified !== file.metadata.modified || !await original.handle.isSameEntry(file.handle)) { throw new BrowserVaultError(409, "Plugin data changed while preparing removal: " + file.path); }
       }
       for (const entry of current.folders) {
         const original = tree.folders.find(folder => folder.path === entry.path);
@@ -1185,7 +1471,7 @@ export class BrowserVault {
       // Manifest goes first so an interrupted uninstall cannot look like a complete package.
       for (const file of tree.files.toSorted((a, b) => Number(b.path === "manifest.json") - Number(a.path === "manifest.json"))) {
         await this.assertCommunityFolder(root, id, before.folder);
-        await this.removeFile(root.handle, base + "/" + file.path, file.version, file.handle, file.bytes.length);
+        await this.removeFile(root.handle, base + "/" + file.path, file.version, file.handle, file.bytes.length,file.metadata);
         removed.push(file);
       }
       for (const entry of tree.folders.toReversed()) {
@@ -1240,15 +1526,15 @@ export class BrowserVault {
 
   private async planEdits(root: SavedVaultHandle, edits: unknown, allowEmpty = false): Promise<BrowserEdit[]> {
     if (!Array.isArray(edits) || edits.length < (allowEmpty ? 0 : 1) || edits.length > 256) {
-      throw new BrowserVaultError(400, "Provide between 1 and 256 Markdown/Canvas edits in one file operation.");
+      throw new BrowserVaultError(400, "Provide between 1 and 256 Markdown/Canvas/Bases edits in one file operation.");
     }
     const paths = new Set<string>();
     const planned: BrowserEdit[] = [];
     for (const value of edits) {
-      const edit = object(value, "Every Markdown/Canvas edit needs a path, content and last-read version.");
+      const edit = object(value, "Every Markdown/Canvas/Bases edit needs a path, content and last-read version.");
       const path = browserVaultPath(edit.path);
-      if (!/\.(md|canvas)$/i.test(path) || paths.has(path.toLowerCase())) {
-        throw new BrowserVaultError(400, "Edit batches need distinct Markdown/Canvas file paths.");
+      if (!/\.(md|canvas|base)$/i.test(path) || paths.has(path.toLowerCase())) {
+        throw new BrowserVaultError(400, "Edit batches need distinct Markdown/Canvas/Bases file paths.");
       }
       if ([...paths].some(other => path.toLowerCase().startsWith(other + "/") || other.startsWith(path.toLowerCase() + "/"))) {
         throw new BrowserVaultError(409, "Edit paths must not overlap another edited file.");
@@ -1263,16 +1549,16 @@ export class BrowserVault {
         continue;
       }
       const file = await optionalFile(root.handle, path);
-      if (!file) { throw new BrowserVaultError(404, "The edited Markdown/Canvas file no longer exists: " + path); }
-      if (typeof edit.version !== "string") { throw new BrowserVaultError(428, "Every Markdown/Canvas edit needs its last-read version."); }
+      if (!file) { throw new BrowserVaultError(404, "The edited Markdown/Canvas/Bases file no longer exists: " + path); }
+      if (typeof edit.version !== "string") { throw new BrowserVaultError(428, "Every Markdown/Canvas/Bases edit needs its last-read version."); }
       const entry = await file.getFile();
       const bytes = new Uint8Array(await entry.arrayBuffer());
       const original = { file: describe(path, entry), content: decode(bytes, path), version: await version(bytes) };
       if (original.version !== edit.version) {
-        throw new BrowserVaultError(409, "A Markdown/Canvas file changed on disk before the edit batch: " + path);
+        throw new BrowserVaultError(409, "A Markdown/Canvas/Bases file changed on disk before the edit batch: " + path);
       }
       const after = bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf ? new Uint8Array([0xef, 0xbb, 0xbf, ...content]) : content;
-      planned.push({ path, before: bytes, after, original, afterVersion: await version(after) });
+      planned.push({ path, before: bytes, after, original, source: file, afterVersion: await version(after) });
     }
     return planned;
   }
@@ -1282,13 +1568,17 @@ export class BrowserVault {
     for (const edit of attempted.toReversed()) {
       try {
         if (!edit.original) {
-          if (edit.created) { await this.removeFile(root.handle, edit.path, edit.afterVersion, edit.created); }
+          if (edit.written) { await this.removeFile(root.handle, edit.path, edit.afterVersion, edit.written.handle, undefined, edit.written.metadata); }
           continue;
         }
         const file = await optionalFile(root.handle, edit.path);
         if (!file) { throw new Error("The file was removed externally."); }
-        const current = await version(new Uint8Array(await (await file.getFile()).arrayBuffer()));
-        if (current !== edit.original.version) { await this.writeRaw(root.handle, edit.path, edit.before, false, edit.afterVersion); }
+        const observed = await file.getFile(), current = await version(new Uint8Array(await observed.arrayBuffer()));
+        if (current !== edit.original.version) {
+          const written = edit.written;
+          if (!written?.metadata || !await file.isSameEntry(written.handle) || !matchesBrowserFile(observed,written.metadata)) { throw new Error("The acknowledged edit output changed or was not confirmed; newer data was retained."); }
+          await this.writeRaw(root.handle, edit.path, edit.before, false, edit.afterVersion, false, undefined, written.handle, true, null, written.metadata);
+        }
       } catch (error) { failures.push(`${edit.path}: ${error instanceof Error ? error.message : String(error)}`); }
     }
     return failures;
@@ -1296,9 +1586,10 @@ export class BrowserVault {
 
   private async writeEdit(root: SavedVaultHandle, edit: BrowserEdit, created: CreatedFolder[]): Promise<VaultDocument> {
     if (!edit.original) { await this.makeDirectories(root.handle, edit.path.split("/").slice(0, -1), created); }
-    const saved = await this.writeRaw(root.handle, edit.path, edit.after, edit.original === null, edit.original?.version ?? null, false, handle => {
+    const saved = await this.writeRaw(root.handle, edit.path, edit.after, edit.original === null, edit.original?.version ?? null, false, (handle,receipt) => {
       if (!edit.original) { edit.created = handle; }
-    });
+      edit.written = receipt;
+    }, edit.source, true, null, edit.original ? {size:edit.original.file.stat.size,modified:edit.original.file.stat.mtime} : undefined);
     return { file: saved.file, content: decode(edit.after, edit.path), version: saved.version };
   }
 
@@ -1356,16 +1647,41 @@ export class BrowserVault {
     return failures;
   }
 
-  private async removeFile(root: FileSystemDirectoryHandle, path: string, expected: string, original?: FileSystemFileHandle, expectedSize?: number): Promise<void> {
+  private async restoreWritten(root: FileSystemDirectoryHandle,path:string,before:Bytes|null,receipt?:BrowserWriteReceipt):Promise<void> {
+    if (!receipt?.metadata) { throw new BrowserVaultError(409,"The output was not acknowledged; unconfirmed data was retained: " + path); }
+    if (before === null) { await this.removeFile(root,path,receipt.version,receipt.handle,undefined,receipt.metadata); }
+    else { await this.writeRaw(root,path,before,false,receipt.version,false,undefined,receipt.handle,true,null,receipt.metadata); }
+  }
+
+  private async verifyWritten(root:FileSystemDirectoryHandle,path:string,receipt?:BrowserWriteReceipt):Promise<File> {
+    if (!receipt?.metadata) { throw new BrowserVaultError(409,"The output metadata was not acknowledged; the unconfirmed file was retained: " + path); }
+    const parents = await adapterParents(root,path), current = await optionalFile(root,path);
+    if (!current || !await current.isSameEntry(receipt.handle)) { throw new BrowserVaultError(409,"The acknowledged output path changed; newer data was retained: " + path); }
+    const file = await current.getFile();
+    if (!matchesBrowserFile(file,receipt.metadata) || await version(new Uint8Array(await file.arrayBuffer())) !== receipt.version) { throw new BrowserVaultError(409,"The acknowledged output changed; newer data was retained: " + path); }
+    await verifyAdapterParents(root,parents);
+    const final = await optionalFile(root,path);
+    if (!final || !await final.isSameEntry(receipt.handle) || !matchesBrowserFile(await final.getFile(),receipt.metadata)) { throw new BrowserVaultError(409,"The acknowledged output metadata changed; newer data was retained: " + path); }
+    return file;
+  }
+
+  private async removeFile(root: FileSystemDirectoryHandle, path: string, expected: string, original?: FileSystemFileHandle, expectedSize?: number, metadata?: BrowserFileMetadata|null): Promise<void> {
+    if (metadata === null) { throw new BrowserVaultError(409,"The output metadata was not acknowledged; the unconfirmed file was retained: " + path); }
+    const parents = await adapterParents(root,path);
     const file = await optionalFile(root, path);
     if (!file || original && !await file.isSameEntry(original)) {
       throw new BrowserVaultError(409, "The file changed or was replaced before it could be removed; newer external bytes were retained: " + path);
     }
     const entry = await file.getFile();
+    const observed = metadata ?? observeBrowserFile(entry);
+    if (!matchesBrowserFile(entry,observed)) { throw new BrowserVaultError(409,"File metadata changed before removal; newer data was retained: " + path); }
     if (expectedSize !== undefined && entry.size !== expectedSize || await version(new Uint8Array(await entry.arrayBuffer())) !== expected) {
       throw new BrowserVaultError(409, "The file changed or was replaced before it could be removed; newer external bytes were retained: " + path);
     }
     const parts = path.split("/");
+    await verifyAdapterParents(root,parents);
+    const current = await optionalFile(root,path);
+    if (!current || !await current.isSameEntry(file) || !matchesBrowserFile(await current.getFile(),observed)) { throw new BrowserVaultError(409,"The file or its metadata changed before removal; newer data was retained: " + path); }
     await (await directory(root, parts.slice(0, -1))).removeEntry(parts.at(-1)!);
   }
 
@@ -1374,7 +1690,8 @@ export class BrowserVault {
     if (typeof expected !== "string" || !expected) { throw new BrowserVaultError(428, "The file's last-read version is required."); }
     const handle = await optionalFile(root.handle, source);
     if (!handle) { throw new BrowserVaultError(404, "The requested file does not exist."); }
-    const bytes = new Uint8Array(await (await handle.getFile()).arrayBuffer());
+    const sourceFile = await handle.getFile(), sourceMetadata = observeBrowserFile(sourceFile);
+    const bytes = new Uint8Array(await sourceFile.arrayBuffer());
     if (await version(bytes) !== expected) { throw new BrowserVaultError(409, "The file changed on disk. No file operation was applied."); }
     const occupied = await optionalFile(root.handle, destination);
     const samePath = source.toLowerCase() === destination.toLowerCase();
@@ -1408,46 +1725,47 @@ export class BrowserVault {
     }
     const sourceEdit = planned.find(edit => edit.path.toLowerCase() === source.toLowerCase());
     if (sourceEdit && sourceEdit.original?.version !== expected) { throw new BrowserVaultError(409, "The moved file and its content edit need the same version."); }
+    if (sourceEdit?.original && (sourceEdit.original.file.stat.size !== sourceMetadata.size || sourceEdit.original.file.stat.mtime !== sourceMetadata.modified)) { throw new BrowserVaultError(409,"The moved file metadata changed during reference planning."); }
     const after = sourceEdit?.after ?? bytes;
     const afterVersion = await version(after);
-    const staging = caseOnly ? `.obsidian/vault-dotnet-transactions/browser-case-${crypto.randomUUID()}.original` : destination;
+    const staging = caseOnly ? `${this.configurationDir(root)}/vault-dotnet-transactions/browser-case-${crypto.randomUUID()}.original` : destination;
     const created: CreatedFolder[] = [];
     const attempted: BrowserEdit[] = [];
     const documents: VaultDocument[] = [];
-    let copied: FileSystemFileHandle | undefined;
-    let installed: FileSystemFileHandle | undefined;
+    let copied: BrowserWriteReceipt | undefined;
+    let installed: BrowserWriteReceipt | undefined;
     let removed = false;
     try {
       await this.makeDirectories(root.handle, destination.split("/").slice(0, -1), created);
-      await this.writeRaw(root.handle, staging, after, true, null, false, handle => { copied = handle; });
+      await this.writeRaw(root.handle, staging, after, true, null, false, (_handle,receipt) => { copied = receipt; });
       for (const edit of planned.filter(edit => edit !== sourceEdit)) {
         attempted.push(edit);
         documents.push(await this.writeEdit(root, edit, created));
       }
-      await this.removeFile(root.handle, source, expected, handle);
+      await this.removeFile(root.handle, source, expected, handle, sourceMetadata.size, sourceMetadata);
       removed = true;
-      if (caseOnly) { await this.writeRaw(root.handle, destination, after, true, null, false, handle => { installed = handle; }); }
-      if (/\.(md|canvas)$/i.test(destination)) {
+      if (caseOnly) { await this.writeRaw(root.handle, destination, after, true, null, false, (_handle,receipt) => { installed = receipt; }); }
+      const output = await this.verifyWritten(root.handle,destination,caseOnly ? installed : copied);
+      if (/\.(md|canvas|base)$/i.test(destination)) {
         try {
-          const file = await optionalFile(root.handle, destination);
-          if (!file) { throw new BrowserVaultError(409, "The moved file disappeared before its result could be returned."); }
-          documents.push({ file: describe(destination, await file.getFile()), content: decode(after, destination), version: afterVersion });
+          documents.push({ file: describe(destination, output), content: decode(after, destination), version: afterVersion });
         } catch (error) { if (!(error instanceof BrowserVaultError) || error.status !== 422) { throw error; } }
       }
       const snapshot = await this.snapshot(root);
-      if (caseOnly) { await this.removeFile(root.handle, staging, afterVersion, copied); }
+      await this.verifyWritten(root.handle,destination,caseOnly ? installed : copied);
+      if (caseOnly && copied) { await this.removeFile(root.handle, staging, afterVersion, copied.handle, undefined, copied.metadata); }
       return { snapshot, oldPath: source, newPath: destination, documents };
     } catch (error) {
       const failures: string[] = [];
       if (removed) {
         try {
-          if (caseOnly && installed) { await this.removeFile(root.handle, destination, afterVersion, installed); installed = undefined; }
+          if (caseOnly && installed) { await this.removeFile(root.handle, destination, afterVersion, installed.handle, undefined, installed.metadata); installed = undefined; }
           await this.writeRaw(root.handle, source, bytes, true, null);
         } catch (restoreError) { failures.push(source + ": " + String(restoreError)); }
       }
       failures.push(...await this.rollbackEdits(root, attempted));
       if (copied && !failures.length) {
-        try { await this.removeFile(root.handle, staging, afterVersion, copied); }
+        try { await this.removeFile(root.handle, staging, afterVersion, copied.handle, undefined, copied.metadata); }
         catch (cleanupError) { failures.push(staging + ": " + String(cleanupError)); }
       }
       failures.push(...await this.removeFolders(created));
@@ -1457,6 +1775,112 @@ export class BrowserVault {
       this.revision++;
       this.lastPoll = 0;
     }
+  }
+
+  private async copyEntry(root: SavedVaultHandle, data: JsonObject): Promise<{
+    snapshot: VaultSnapshot; sourcePath: string; path: string; folder: boolean; files: string[]; folders: string[];
+  }> {
+    this.requireRoot(data.root ?? null);
+    if (data.kind !== "file" && data.kind !== "folder") { throw new BrowserVaultError(400, "Choose a file or folder to copy."); }
+    const source = browserVaultPath(data.path), destination = browserVaultPath(data.newPath), folder = data.kind === "folder";
+    const a = source.toLowerCase(), b = destination.toLowerCase();
+    if (a === b || a.startsWith(b + "/") || b.startsWith(a + "/")) { throw new BrowserVaultError(409, "A copy must not overlap its source or a parent folder."); }
+    const destinationParts = destination.split("/"), parent = await directory(root.handle, destinationParts.slice(0, -1));
+    const available = async (): Promise<void> => {
+      this.requireRoot(root.id);
+      if (!await (await directory(root.handle, destinationParts.slice(0, -1))).isSameEntry(parent)) { throw new BrowserVaultError(409, "The copy's destination folder was replaced."); }
+      for await (const [name] of parent.entries()) {
+        if (name.toLowerCase() === destinationParts.at(-1)!.toLowerCase()) { throw new BrowserVaultError(409, "A file or folder already occupies the copy destination. Nothing was overwritten."); }
+      }
+    };
+    await available();
+    const sourceFolder = folder ? await directory(root.handle, source.split("/")) : null;
+    const sourceFile = folder ? null : await optionalFile(root.handle, source);
+    if (!folder && !sourceFile) { throw new BrowserVaultError(404, "The requested source file does not exist."); }
+    const observedSource = sourceFile ? observeBrowserFile(await sourceFile.getFile()) : null;
+    const tree: FolderTree = folder ? await this.folderTree(root.handle, source) : { files: [{ path: source, handle: sourceFile!, size: observedSource!.size, metadata:observedSource! }], folders: [], bytes: observedSource!.size };
+    const reviewedManifest = folder && (data.manifest != null || data.folders != null) ? this.folderManifest(data.manifest, source) : null;
+    const reviewedFolders = reviewedManifest ? this.removalDirectories(data.folders, source) : null;
+    if (folder && data.version != null || !folder && (data.manifest != null || data.folders != null)
+      || !folder && data.version != null && (typeof data.version !== "string" || !data.version)) {
+      throw new BrowserVaultError(428, "Supply a reviewed file version or complete folder manifest and directories for this copy.");
+    }
+    if (reviewedFolders) { this.compareRemovalDirectories(tree, reviewedFolders, "copy"); }
+    if (tree.bytes > FOLDER_BYTE_LIMIT) { throw new BrowserVaultError(413, `Browser copy operations support at most ${FOLDER_BYTE_LIMIT / 1024 / 1024} MiB.`); }
+    const names = [...tree.files.map(file => file.path), ...tree.folders];
+    if (new Set(names.map(path => path.toLowerCase())).size !== names.length) { throw new BrowserVaultError(409, "The source contains ambiguous paths that differ only by case."); }
+    const bytes = new Map<string, Bytes>(), versions = new Map<string, string>();
+    let total = 0;
+    for (const file of tree.files) {
+      const current = await file.handle.getFile();
+      if (!matchesBrowserFile(current,file.metadata) || total + current.size > FOLDER_BYTE_LIMIT) { throw new BrowserVaultError(409, "The source changed or grew beyond the supported copy byte limit."); }
+      const content = new Uint8Array(await current.arrayBuffer());
+      total += content.byteLength;
+      if (content.byteLength !== file.size || total > FOLDER_BYTE_LIMIT) { throw new BrowserVaultError(409, "The source changed while its copy was read."); }
+      bytes.set(file.path, content); versions.set(file.path, await version(content));
+    }
+    if (!folder && data.version != null && versions.get(source) !== data.version) {
+      throw new BrowserVaultError(409, "The reviewed copy source changed. Review copies again; nothing was copied.");
+    }
+    if (reviewedManifest && (versions.size !== reviewedManifest.length || reviewedManifest.some(entry => versions.get(entry.path) !== entry.version))) {
+      throw new BrowserVaultError(409, "The reviewed copy folder changed. Review copies again; nothing was copied.");
+    }
+    const verifySource = async (): Promise<void> => {
+      this.requireRoot(root.id);
+      if (sourceFolder && !await (await directory(root.handle, source.split("/"))).isSameEntry(sourceFolder)) { throw new BrowserVaultError(409, "The source folder was replaced while copying."); }
+      if (folder) {
+        const fresh = await this.folderTree(root.handle, source);
+        if (JSON.stringify(fresh.files.map(file => file.path).sort()) !== JSON.stringify(tree.files.map(file => file.path).sort()) || JSON.stringify([...fresh.folders].sort()) !== JSON.stringify([...tree.folders].sort())) {
+          throw new BrowserVaultError(409, "The source tree changed while preparing its copy.");
+        }
+      }
+      for (const file of tree.files) {
+        const handle = await optionalFile(root.handle, file.path);
+        if (!handle || !await handle.isSameEntry(file.handle)) { throw new BrowserVaultError(409, "A source file was replaced while copying."); }
+        const current = await handle.getFile();
+        if (!matchesBrowserFile(current,file.metadata) || await version(new Uint8Array(await current.arrayBuffer())) !== versions.get(file.path) || !matchesBrowserFile(await handle.getFile(),file.metadata)) { throw new BrowserVaultError(409, "A source file changed while copying."); }
+      }
+    };
+    await verifySource(); await available();
+    const created: CreatedFolder[] = [], copied: { path: string; receipt: BrowserWriteReceipt }[] = [];
+    const target = (path: string): string => folder ? destination + path.slice(source.length) : destination;
+    let copiedRoot: FileSystemDirectoryHandle | null = null, committed = false;
+    const requireDestination = async (): Promise<void> => {
+      this.requireRoot(root.id);
+      if (!await (await directory(root.handle, destinationParts.slice(0, -1))).isSameEntry(parent)
+        || copiedRoot && !await (await directory(root.handle, destination.split("/"))).isSameEntry(copiedRoot)) { throw new BrowserVaultError(409, "The copy's destination folder was replaced; newer entries were retained."); }
+    };
+    try {
+      if (folder) {
+        copiedRoot = await this.makeDirectories(root.handle, destination.split("/"), created);
+        if (!created.some(entry => entry.path === destination)) { throw new BrowserVaultError(409, "The copy folder appeared before creation; it was retained."); }
+        for await (const _entry of copiedRoot.entries()) { throw new BrowserVaultError(409, "The new copy folder was occupied externally; its entries were retained."); }
+        for (const path of [...tree.folders].sort((a, b) => a.split("/").length - b.split("/").length || a.localeCompare(b))) {
+          await requireDestination(); await this.makeDirectories(root.handle, target(path).split("/"), created);
+        }
+      }
+      for (const file of tree.files) {
+        await requireDestination();
+        await this.writeRaw(root.handle, target(file.path), bytes.get(file.path)!, true, null, false, (_handle,receipt) => { copied.push({ path: target(file.path), receipt }); });
+      }
+      await verifySource(); await requireDestination();
+      for (const copy of copied) {
+        await this.verifyWritten(root.handle,copy.path,copy.receipt);
+      }
+      committed = true;
+      try { const snapshot = await this.snapshot(root); for (const copy of copied) { await this.verifyWritten(root.handle,copy.path,copy.receipt); } return { snapshot, sourcePath: source, path: destination, folder, files: copied.map(file => file.path), folders: folder ? [destination, ...tree.folders.map(target)] : [] }; }
+      catch (error) { throw new BrowserVaultError(500, `The copy was created at '${destination}', but its inventory could not refresh. The source and copy were retained: ${String(error)}`); }
+    } catch (error) {
+      if (committed) { throw error; }
+      const failures: string[] = [];
+      for (const copy of copied.toReversed()) {
+        try { await this.restoreWritten(root.handle,copy.path,null,copy.receipt); }
+        catch (cleanup) { failures.push(copy.path + ": " + String(cleanup)); }
+      }
+      failures.push(...await this.removeFolders(created));
+      if (failures.length) { throw new BrowserVaultError(500, `Copying failed (${String(error)}). The source was not changed; changed or unremovable copies were retained. Inspect '${destination}': ${failures.join("; ")}`); }
+      throw error;
+    } finally { this.revision++; this.lastPoll = 0; }
   }
 
   private folderManifest(value: unknown, folder: string): FolderManifestEntry[] {
@@ -1494,10 +1918,10 @@ export class BrowserVault {
         }
         if (tree.files.length >= FOLDER_FILE_LIMIT) { throw new BrowserVaultError(413, `Folder operations support at most ${FOLDER_FILE_LIMIT} files.`); }
         const file = await handle.getFileHandle(name);
-        const size = (await file.getFile()).size;
+        const metadata = observeBrowserFile(await file.getFile()), size = metadata.size;
         tree.bytes += size;
         if (tree.bytes > FOLDER_BYTE_LIMIT) { throw new BrowserVaultError(413, `Browser folder operations support at most ${FOLDER_BYTE_LIMIT / 1024 / 1024} MiB of descendant files.`); }
-        tree.files.push({ path, handle: file, size });
+        tree.files.push({ path, handle: file, size, metadata });
       }
     };
     await walk(start, folder + "/");
@@ -1522,7 +1946,7 @@ export class BrowserVault {
     for (const file of tree.files) {
       const entry = await file.handle.getFile();
       const bytes = new Uint8Array(await entry.arrayBuffer());
-      if (entry.size !== file.size || await version(bytes) !== versions.get(file.path)) {
+      if (!matchesBrowserFile(entry,file.metadata) || await version(bytes) !== versions.get(file.path) || !matchesBrowserFile(await file.handle.getFile(),file.metadata)) {
         throw new BrowserVaultError(409, `'${file.path}' changed on disk. Nothing was changed; reload the folder.`);
       }
       contents.set(file.path, bytes);
@@ -1535,29 +1959,53 @@ export class BrowserVault {
     await (await directory(root, parts.slice(0, -1))).removeEntry(parts.at(-1)!);
   }
 
-  private async moveTree(root: FileSystemDirectoryHandle, source: string, destination: string, manifest: readonly FolderManifestEntry[]): Promise<void> {
+  private removalDirectories(value: unknown, source: string): string[] {
+    if (!Array.isArray(value) || value.length > FOLDER_ENTRY_LIMIT || value.some(path=>typeof path!=="string"||!path.startsWith(source+"/")||browserVaultPath(path)!==path)
+      || new Set(value.map(path=>(path as string).toLowerCase())).size!==value.length) { throw new BrowserVaultError(428,"The reviewed descendant folders, including empty folders, are required."); }
+    return value as string[];
+  }
+
+  private compareRemovalDirectories(tree: FolderTree, expected: readonly string[], operation = "removal"): void {
+    const actual=[...tree.folders].sort(),reviewed=[...expected].sort();
+    if(actual.length!==reviewed.length||actual.some((path,i)=>path!==reviewed[i])) { throw new BrowserVaultError(409,"The descendant folders, including empty folders, changed after "+operation+" was reviewed. Refresh and review again."); }
+  }
+
+  private async trashFolder(root: SavedVaultHandle, data: JsonObject): Promise<{snapshot:VaultSnapshot;path:string;trashPath:string;files:string[]}> {
+    this.requireRoot(data.root??null);
+    if(data.path===""||data.path==="/"||data.path===".") { throw new BrowserVaultError(403,"The vault root cannot be moved to trash."); }
+    const source=browserVaultPath(data.path),manifest=this.folderManifest(data.manifest,source),folders=this.removalDirectories(data.folders,source);
+    const tree=await this.folderTree(root.handle,source);this.compareRemovalDirectories(tree,folders);await this.verifyTree(tree,source,manifest);
+    const name=source.split("/").at(-1)!;let destination=".trash/"+name;
+    while(await entryExists(root.handle,destination))destination=".trash/"+name+"."+crypto.randomUUID();
+    try{
+      await this.moveTree(root.handle,source,destination,manifest,folders);
+      try{
+        const stored=await this.folderTree(root.handle,destination);this.compareRemovalDirectories(stored,folders.map(path=>destination+path.slice(source.length)));
+        await this.verifyTree(stored,destination,manifest.map(entry=>({path:destination+entry.path.slice(source.length),version:entry.version})));
+      }catch{throw new BrowserVaultError(500,"The folder moved to '"+destination+"', but its contents could not be confirmed afterwards. The trash folder was retained; inspect both locations before retrying.")}
+      return{snapshot:await this.snapshot(root),path:source,trashPath:destination,files:manifest.map(entry=>entry.path)};
+    }finally{this.revision++;this.lastPoll=0}
+  }
+
+  private async moveTree(root: FileSystemDirectoryHandle, source: string, destination: string, manifest: readonly FolderManifestEntry[], folders?: readonly string[], operation = "removal"): Promise<void> {
     const tree = await this.folderTree(root, source);
+    if (folders) { this.compareRemovalDirectories(tree,folders,operation); }
     const contents = await this.verifyTree(tree, source, manifest);
     const versions = new Map(manifest.map(entry => [entry.path, entry.version]));
     const created: CreatedFolder[] = [];
-    const copied: { path: string; handle: FileSystemFileHandle; version: string }[] = [];
+    const copied: { path: string; receipt: BrowserWriteReceipt }[] = [];
     const target = (path: string): string => destination + path.slice(source.length);
     try {
       await this.makeDirectories(root, destination.split("/"), created);
       for (const folder of tree.folders) { await this.makeDirectories(root, target(folder).split("/"), created); }
       for (const file of tree.files) {
-        await this.writeRaw(root, target(file.path), contents.get(file.path)!, true, null, false, handle => { copied.push({ path: target(file.path), handle, version: versions.get(file.path)! }); });
+        await this.writeRaw(root, target(file.path), contents.get(file.path)!, true, null, false, (_handle,receipt) => { copied.push({ path: target(file.path), receipt }); });
       }
-      for (const file of tree.files) {
-        const copy = await optionalFile(root, target(file.path));
-        if (!copy || await version(new Uint8Array(await (await copy.getFile()).arrayBuffer())) !== versions.get(file.path)) {
-          throw new BrowserVaultError(409, "The copied file could not be verified: " + target(file.path));
-        }
-      }
+      for (const copy of copied) { await this.verifyWritten(root,copy.path,copy.receipt); }
     } catch (error) {
       const failures: string[] = [];
       for (const copy of copied.toReversed()) {
-        try { await this.removeFile(root, copy.path, copy.version, copy.handle); }
+        try { await this.restoreWritten(root,copy.path,null,copy.receipt); }
         catch (cleanup) { failures.push(copy.path + ": " + (cleanup instanceof Error ? cleanup.message : String(cleanup))); }
       }
       failures.push(...await this.removeFolders(created));
@@ -1568,8 +2016,9 @@ export class BrowserVault {
     }
     const removed: string[] = [];
     try {
+      if (folders) { const current=await this.folderTree(root,source);this.compareTree(current,source,manifest);this.compareRemovalDirectories(current,folders,operation); }
       for (const file of tree.files) {
-        await this.removeFile(root, file.path, versions.get(file.path)!, file.handle, file.size);
+        await this.removeFile(root, file.path, versions.get(file.path)!, file.handle, file.size,file.metadata);
         removed.push(file.path);
       }
       for (const folder of tree.folders) { await this.removeDirectory(root, folder); }
@@ -1591,15 +2040,17 @@ export class BrowserVault {
       throw new BrowserVaultError(409, "A folder cannot be moved inside itself or over one of its parent folders.");
     }
     let manifest = this.folderManifest(data.manifest, source);
+    const folders = data.folders == null ? undefined : this.removalDirectories(data.folders, source);
     const edits = data.edits ?? [];
     if (!Array.isArray(edits)) { throw new BrowserVaultError(400, "Reference edits must be a list."); }
     for (const edit of edits) {
-      const value = object(edit, "Every Markdown/Canvas edit needs a path, content and last-read version.");
+      const value = object(edit, "Every Markdown/Canvas/Bases edit needs a path, content and last-read version.");
       if (value.create === true) {
         throw new BrowserVaultError(400, "Folder moves can only update existing notes.");
       }
     }
     const tree = await this.folderTree(root.handle, source);
+    if (folders) { this.compareRemovalDirectories(tree, folders, "rename or move"); }
     if (!caseOnly && await entryExists(root.handle, destination)) { throw new BrowserVaultError(409, "A file or folder already exists at the destination."); }
     if (caseOnly && await entryExists(root.handle, destination)) {
       let same = false;
@@ -1620,14 +2071,19 @@ export class BrowserVault {
       const updated = new Map(documents.map(document => [document.file.path, document.version]));
       manifest = manifest.map(entry => updated.has(entry.path) ? { ...entry, version: updated.get(entry.path)! } : entry);
       if (caseOnly) {
-        const staging = `.obsidian/vault-dotnet-transactions/browser-folder-${crypto.randomUUID()}`;
+        const staging = `${this.configurationDir(root)}/vault-dotnet-transactions/browser-folder-${crypto.randomUUID()}`;
         const staged = manifest.map(entry => ({ path: staging + entry.path.slice(source.length), version: entry.version }));
-        await this.moveTree(root.handle, source, staging, manifest);
-        try { await this.moveTree(root.handle, staging, destination, staged); }
+        await this.moveTree(root.handle, source, staging, manifest, folders, "rename or move");
+        try { await this.moveTree(root.handle, staging, destination, staged, folders?.map(path=>staging+path.slice(source.length)), "rename or move"); }
         catch (error) {
           throw new BrowserVaultError(500, `The case-only folder rename stopped after staging the folder at '${staging}' (${error instanceof Error ? error.message : String(error)}). Recover the verified bytes from that staging folder.`);
         }
-      } else { await this.moveTree(root.handle, source, destination, manifest); }
+      } else { await this.moveTree(root.handle, source, destination, manifest, folders, "rename or move"); }
+      if (folders) {
+        const moved = await this.folderTree(root.handle, destination);
+        this.compareRemovalDirectories(moved, folders.map(path=>destination+path.slice(source.length)), "rename or move");
+        await this.verifyTree(moved, destination, manifest.map(entry=>({path:destination+entry.path.slice(source.length),version:entry.version})));
+      }
     } catch (error) {
       const failures = await this.rollbackEdits(root, attempted);
       failures.push(...await this.removeFolders(created));
@@ -1643,6 +2099,8 @@ export class BrowserVault {
     const source = browserVaultPath(data.path);
     const manifest = this.folderManifest(data.manifest, source);
     const tree = await this.folderTree(root.handle, source);
+    const folders=data.folders===undefined?undefined:this.removalDirectories(data.folders,source);
+    if(folders)this.compareRemovalDirectories(tree,folders);
     await this.verifyTree(tree, source, manifest);
     const versions = new Map(manifest.map(entry => [entry.path, entry.version]));
     const deletedFiles: string[] = [];
@@ -1650,8 +2108,9 @@ export class BrowserVault {
     try {
       // Entries added while the contents were hashed must also cancel the operation.
       this.compareTree(await this.folderTree(root.handle, source), source, manifest);
+      if(folders)this.compareRemovalDirectories(await this.folderTree(root.handle,source),folders);
       for (const file of tree.files) {
-        await this.removeFile(root.handle, file.path, versions.get(file.path)!, file.handle, file.size);
+        await this.removeFile(root.handle, file.path, versions.get(file.path)!, file.handle, file.size,file.metadata);
         deletedFiles.push(file.path);
       }
       for (const folder of [...tree.folders, source]) {
@@ -1666,28 +2125,42 @@ export class BrowserVault {
     return { snapshot: await this.snapshot(root), path: source, deletedFiles, deletedFolders };
   }
 
-  private async snapshot(root: SavedVaultHandle): Promise<VaultSnapshot> {
-    const files: FileEntry[] = [];
+  private async snapshot(root: SavedVaultHandle, directories?: Map<string, FileSystemDirectoryHandle>, poll?: RevisionPoll, metadata?:Map<string,BrowserMetadataRead>): Promise<VaultSnapshot> {
+    checkPoll(poll);
+    const entries: { path: string; handle: FileSystemFileHandle }[] = [];
     const folders: string[] = [];
     const walk = async (handle: FileSystemDirectoryHandle, prefix: string): Promise<void> => {
+      directories?.set(prefix.slice(0, -1), handle);
       for await (const [name, entry] of handle.entries()) {
+        checkPoll(poll);
         if (name.startsWith(".")) {
           continue;
         }
         const path = prefix + name;
         if (entry.kind === "directory") {
           folders.push(path);
-          await walk(await handle.getDirectoryHandle(name), path + "/");
+          await walk(entry as FileSystemDirectoryHandle, path + "/");
         } else {
-          files.push(describe(path, await (await handle.getFileHandle(name)).getFile()));
+          entries.push({ path, handle: entry as FileSystemFileHandle });
         }
       }
     };
     await walk(root.handle, "");
+    const files = await mapVaultReads(entries, async entry => {
+      const observed = await entry.handle.getFile(), file = describe(entry.path,observed);
+      if (metadata && file.extension.toLowerCase() === "md") {
+        try { metadata.set(entry.path,{document:await documentFromFile(observed,entry.path),error:null}); }
+        catch(error) {
+          if (!(error instanceof BrowserVaultError) || error.status !== 422) { throw error; }
+          metadata.set(entry.path,{document:null,error:{path:entry.path,message:error.message}});
+        }
+      }
+      return file;
+    }, poll);
     const plugins: PluginManifest[] = [];
     let pluginFolder: FileSystemDirectoryHandle | null = null;
     try {
-      pluginFolder = await directory(root.handle, [".obsidian", "plugins"]);
+      pluginFolder = await directory(root.handle, [this.configurationDir(root), "plugins"]);
     } catch (error) {
       if (!missing(error)) {
         throw error;
@@ -1695,9 +2168,10 @@ export class BrowserVault {
     }
     if (pluginFolder) {
       for await (const [id, handle] of pluginFolder.entries()) {
+        checkPoll(poll);
         if (handle.kind === "directory") {
           try {
-            plugins.push(await this.manifest(root.handle, id));
+            plugins.push(await this.manifest(root, id));
           } catch (error) {
             if (!(error instanceof BrowserVaultError)) {
               throw error;
@@ -1707,42 +2181,85 @@ export class BrowserVault {
         }
       }
     }
-    return { root: root.id, name: root.name, files: files.sort((a, b) => a.path.localeCompare(b.path)), folders: folders.sort(), plugins: plugins.sort((a, b) => a.name.localeCompare(b.name)) };
+    return { root: root.id, name: root.name, configDir: this.configurationDir(root), configurationOwner: root.configurationOwner, files: files.sort((a, b) => a.path.localeCompare(b.path)), folders: folders.sort(), plugins: plugins.sort((a, b) => a.name.localeCompare(b.name)) };
   }
 
-  private async metadata(root: SavedVaultHandle): Promise<MetadataDocuments> {
-    const snapshot = await this.snapshot(root);
-    const documents: VaultDocument[] = [];
-    const errors: { path: string; message: string }[] = [];
-    for (const file of snapshot.files.filter(file => file.extension.toLowerCase() === "md")) {
-      try {
-        const handle = await optionalFile(root.handle, file.path);
-        if (!handle) {
-          throw new BrowserVaultError(409, `The vault changed while indexing ${file.path}. Refresh its files.`);
-        }
-        documents.push(await documentFrom(handle, file.path));
-      } catch (error) {
-        if (!(error instanceof BrowserVaultError) || error.status !== 422) {
-          throw error;
-        }
-        errors.push({ path: file.path, message: error.message });
+  private async metadata(root: SavedVaultHandle, poll?: RevisionPoll): Promise<MetadataDocuments> {
+    // Reuse directory handles from this one inventory. Resolving every ancestor
+    // for every note adds tens of thousands of browser filesystem IPC calls.
+    // Read each note's bytes and stats through one fresh File from this inventory.
+    // Nothing is cached across requests: unchanged size/mtime still requires a hash.
+    const directories = new Map<string, FileSystemDirectoryHandle>(), metadata = new Map<string,BrowserMetadataRead>();
+    const snapshot = await this.snapshot(root, directories, poll,metadata);
+    const indexed = snapshot.files.filter(file=>file.extension.toLowerCase()==="md").map(file=>{
+      const read = metadata.get(file.path);
+      if (!read) { throw new BrowserVaultError(409,`The vault changed while indexing ${file.path}. Refresh its files.`); }
+      return read;
+    });
+    // Cached parents must still occupy their original paths. A moved or
+    // replaced directory invalidates the entire result rather than publishing
+    // document bytes under stale paths. Reads have drained before this check.
+    await mapVaultReads([...directories], async ([path, handle]) => {
+      let current: FileSystemDirectoryHandle;
+      try { current = await directory(root.handle, path ? path.split("/") : []); }
+      catch (error) {
+        if (!missing(error)) { throw error; }
+        throw new BrowserVaultError(409, `The vault folder changed while indexing ${path}. Refresh its files.`);
       }
-    }
+      if (!await current.isSameEntry(handle)) { throw new BrowserVaultError(409, `The vault folder changed while indexing ${path}. Refresh its files.`); }
+    }, poll);
+    const documents = indexed.flatMap(entry => entry.document ? [entry.document] : []);
+    const errors = indexed.flatMap(entry => entry.error ? [entry.error] : []);
     const fingerprint = JSON.stringify([snapshot.folders, snapshot.files.map(file => [file.path, file.stat.mtime, file.stat.size]), documents.map(document => [document.file.path, document.version]), errors]);
+    checkPoll(poll);
     if (fingerprint !== this.fingerprint) {
       this.fingerprint = fingerprint;
       this.revision++;
     }
     this.lastPoll = Date.now();
-    return { root: root.id, revision: this.revision, documents, errors };
+    return { root: root.id, revision: this.revision, documents, errors, snapshot };
   }
 
-  private async write(root: FileSystemDirectoryHandle, path: string, content: Bytes, create: boolean, expected: unknown): Promise<VaultDocument> {
-    const result = await this.writeRaw(root, path, content, create, expected, true);
+  private async adapterText(root: SavedVaultHandle,path: string,inspect: boolean): Promise<import("./adapter-text").AdapterTextDocument> {
+    const parents=await adapterParents(root.handle,path),handle=await optionalFile(root.handle,path);
+    if(!handle)throw new BrowserVaultError(404,"The requested adapter file does not exist.");
+    const file=await handle.getFile(),bounded=path.split("/").some(part=>part.startsWith("."));
+    if(bounded&&file.size>MAX_BINARY_BYTES)throw new BrowserVaultError(413,"Hidden adapter text supports at most 16 MiB including its BOM.");
+    const bytes=new Uint8Array(await file.arrayBuffer());
+    if(bounded&&bytes.length>MAX_BINARY_BYTES)throw new BrowserVaultError(413,"Hidden adapter text supports at most 16 MiB including its BOM.");
+    await verifyAdapterParents(root.handle,parents);const current=await optionalFile(root.handle,path);
+    if(!current||!await current.isSameEntry(handle))throw new BrowserVaultError(409,"The adapter file was replaced while reading.");
+    const observed=await current.getFile();if(observed.size!==file.size||observed.lastModified!==file.lastModified||bytes.length!==file.size)throw new BrowserVaultError(409,"The adapter file metadata changed while reading.");
+    const content=inspect?null:decode(bytes,path),identity=crypto.randomUUID();
+    while(this.adapterTickets.size>=256)this.adapterTickets.delete(this.adapterTickets.keys().next().value!);
+    this.adapterTickets.set(identity,{root:root.id,path,handle,parents,size:file.size,modified:file.lastModified});
+    return {root:root.id,file:describe(path,file),content,hasBom:bytes[0]===0xef&&bytes[1]===0xbb&&bytes[2]===0xbf,version:await version(bytes),identity};
+  }
+
+  private async adapterFile(root: SavedVaultHandle, path: string): Promise<{ root: string; file: FileEntry; base64: string; version: string; identity: string }> {
+    const parents = await adapterParents(root.handle, path), handle = await optionalFile(root.handle, path);
+    if (!handle) { throw new BrowserVaultError(404, "The requested adapter file does not exist."); }
+    const file = await handle.getFile();
+    if (file.size > MAX_BINARY_BYTES) { throw new BrowserVaultError(413, "Adapter file transport supports at most 16 MiB."); }
+    const bytes = await file.arrayBuffer();
+    if (bytes.byteLength > MAX_BINARY_BYTES) { throw new BrowserVaultError(413, "Adapter file transport supports at most 16 MiB."); }
+    await verifyAdapterParents(root.handle, parents);
+    const current = await optionalFile(root.handle, path);
+    if (!current || !await current.isSameEntry(handle)) { throw new BrowserVaultError(409, "The adapter file was replaced while reading."); }
+    const observed = await current.getFile();
+    if (observed.size !== file.size || observed.lastModified !== file.lastModified || bytes.byteLength !== file.size) { throw new BrowserVaultError(409,"The adapter file metadata changed while reading."); }
+    const identity = crypto.randomUUID();
+    while (this.adapterTickets.size >= 256) { this.adapterTickets.delete(this.adapterTickets.keys().next().value!); }
+    this.adapterTickets.set(identity, { root: root.id, path, handle, parents, size: file.size, modified: file.lastModified });
+    return { root: root.id, file: describe(path, file), base64: encodeBinary(bytes), version: await version(new Uint8Array(bytes)), identity };
+  }
+
+  private async write(root: FileSystemDirectoryHandle, path: string, content: Bytes, create: boolean, expected: unknown, original?:FileSystemFileHandle,metadata?:BrowserFileMetadata): Promise<VaultDocument> {
+    const result = await this.writeRaw(root, path, content, create, expected, true,undefined,original,true,null,metadata);
     return { file: result.file, content: decode(result.bytes, path), version: result.version, hasBom: result.bytes[0] === 0xef && result.bytes[1] === 0xbb && result.bytes[2] === 0xbf };
   }
 
-  private async writeRaw(root: FileSystemDirectoryHandle, path: string, content: Bytes, create: boolean, expected: unknown, preserveBom = false, committed?: (handle: FileSystemFileHandle) => void, original?: FileSystemFileHandle): Promise<{ file: FileEntry; bytes: Bytes; version: string }> {
+  private async writeRaw(root: FileSystemDirectoryHandle, path: string, content: Bytes, create: boolean, expected: unknown, preserveBom = false, committed?: (handle: FileSystemFileHandle, receipt: BrowserWriteReceipt) => void, original?: FileSystemFileHandle, guardParents = true, maximumOriginalBytes: number|null = MAX_BINARY_BYTES, metadata?: BrowserFileMetadata): Promise<{ file: FileEntry; bytes: Bytes; version: string; receipt: BrowserWriteReceipt }> {
     const existing = await optionalFile(root, path);
     if (original && (!existing || !await existing.isSameEntry(original))) {
       throw new BrowserVaultError(409, "The file was replaced before saving; its newer bytes were retained: " + path);
@@ -1754,12 +2271,15 @@ export class BrowserVault {
       throw new BrowserVaultError(404, "The file was removed. Create a new note instead.");
     }
     let before: Bytes | null = null;
+    let observed = metadata;
     if (existing) {
       if (typeof expected !== "string") {
         throw new BrowserVaultError(428, "Saving an existing file requires its last-read version.");
       }
       const file = await existing.getFile();
-      if (original && file.size > MAX_BINARY_BYTES) { throw new BrowserVaultError(409, "The guarded file grew beyond its supported size; newer bytes were retained."); }
+      observed ??= observeBrowserFile(file);
+      if (metadata && (file.size !== metadata.size || file.lastModified !== metadata.modified)) { throw new BrowserVaultError(409,"The adapter file metadata changed before saving; newer bytes were retained."); }
+      if (original && maximumOriginalBytes!==null && file.size > maximumOriginalBytes) { throw new BrowserVaultError(409, "The guarded file grew beyond its supported size; newer bytes were retained."); }
       before = new Uint8Array(await file.arrayBuffer());
       if (await version(before) !== expected) {
         throw new BrowserVaultError(409, "This file changed on disk. Your unsaved text is retained; resolve the conflict before saving.");
@@ -1769,8 +2289,10 @@ export class BrowserVault {
     if (preserveBom && before?.[0] === 0xef && before[1] === 0xbb && before[2] === 0xbf) {
       bytes = new Uint8Array([0xef, 0xbb, 0xbf, ...content]);
     }
+    const writtenVersion = await version(bytes);
     const parts = path.split("/");
     const parent = await directory(root, parts.slice(0, -1), create);
+    const parents = guardParents ? await adapterParents(root, path) : null;
     const file = existing ?? await parent.getFileHandle(parts.at(-1)!, { create: true });
     const created = existing ? null : await file.getFile();
     if (created && created.size !== 0) { throw new BrowserVaultError(409, "The new file path was occupied externally. Its bytes were retained."); }
@@ -1778,13 +2300,14 @@ export class BrowserVault {
     try {
       stream = await file.createWritable();
       await stream.write(bytes);
-      if (original || created) {
+      if (existing || created) {
         const current = await optionalFile(root, path);
         if (!current || !await current.isSameEntry(file)) { throw new BrowserVaultError(409, "The file path was replaced while saving; newer external bytes were retained: " + path); }
       }
       if (existing) {
         const current = await file.getFile();
-        if (original && current.size > MAX_BINARY_BYTES || await version(new Uint8Array(await current.arrayBuffer())) !== expected) {
+        if (observed && !matchesBrowserFile(current,observed)) { throw new BrowserVaultError(409,"The file metadata changed while saving; newer bytes were retained."); }
+        if (original && maximumOriginalBytes!==null && current.size > maximumOriginalBytes || await version(new Uint8Array(await current.arrayBuffer())) !== expected) {
           throw new BrowserVaultError(409, "The file changed while saving. Your unsaved text is retained.");
         }
       }
@@ -1792,6 +2315,9 @@ export class BrowserVault {
         const current = await file.getFile();
         if (current.size !== 0 || current.lastModified !== created.lastModified) { throw new BrowserVaultError(409, "The new file was modified externally before saving. Its bytes were retained."); }
       }
+      if (parents) { await verifyAdapterParents(root, parents); }
+      const final = await optionalFile(root,path), finalFile = final && await final.getFile();
+      if (!final || !finalFile || !await final.isSameEntry(file) || existing && observed && !matchesBrowserFile(finalFile,observed) || created && (finalFile.size !== created.size || finalFile.lastModified !== created.lastModified)) { throw new BrowserVaultError(409,"The file or its metadata changed before committing; newer data was retained: " + path); }
       await stream.close();
     } catch (error) {
       try {
@@ -1802,7 +2328,8 @@ export class BrowserVault {
             throw new Error(`The uncommitted file ${path} was modified externally and was retained.`);
           }
           const occupant = await optionalFile(root, path);
-          if (!occupant || !await occupant.isSameEntry(file)) { throw new Error(`The uncommitted file path ${path} was replaced externally and was retained.`); }
+          if (parents) { await verifyAdapterParents(root,parents); }
+          if (!occupant || !await occupant.isSameEntry(file) || !matchesBrowserFile(await occupant.getFile(),observeBrowserFile(created))) { throw new Error(`The uncommitted file path ${path} was replaced externally and was retained.`); }
           await parent.removeEntry(parts.at(-1)!);
         }
       } catch (cleanup) {
@@ -1810,8 +2337,19 @@ export class BrowserVault {
       }
       throw error;
     }
-    committed?.(file);
-    return { file: describe(path, await file.getFile()), bytes, version: await version(bytes) };
+    const receipt: BrowserWriteReceipt = { handle: file, version: writtenVersion, metadata: null };
+    try {
+      committed?.(file,receipt);
+      const saved = await file.getFile(), actual = new Uint8Array(await saved.arrayBuffer());
+      if (actual.length !== bytes.length || await version(actual) !== writtenVersion) { throw new Error("Committed bytes changed before acknowledgement."); }
+      if (parents) { await verifyAdapterParents(root,parents); }
+      const current = await optionalFile(root,path);
+      if (!current || !await current.isSameEntry(file) || !matchesBrowserFile(await current.getFile(),observeBrowserFile(saved))) { throw new Error("Committed path or metadata changed before acknowledgement."); }
+      receipt.metadata = observeBrowserFile(saved);
+      return { file: describe(path,saved), bytes: actual, version: writtenVersion, receipt };
+    } catch (error) {
+      throw new BrowserVaultError(500,"File bytes were saved, but their final path, metadata or content could not be acknowledged. The file was retained; inspect before retrying: " + path + ". " + String(error));
+    }
   }
 
   private async readJson(root: FileSystemDirectoryHandle, path: string, exactNumbers = false): Promise<unknown> {
@@ -1849,44 +2387,61 @@ export class BrowserVault {
   }
 
   private async configurationDocument(root: SavedVaultHandle, id: string): Promise<VaultConfigurationDocument> {
-    const path = `.obsidian/${id}.json`;
-    const handle = await optionalFile(root.handle, path);
-    if (!handle) {
-      return { root: root.id, id, data: {}, version: null };
-    }
-    const document = await documentFrom(handle, path);
-    const data = object(this.parseJson(document.content, path, true), "Vault configuration must contain a JSON object: " + id, 422);
-    return { root: root.id, id, data, version: document.version };
+    return (await this.configurationState(root,id)).document;
   }
 
-  private async writeJson(root: SavedVaultHandle, path: string, value: unknown, expectedVersion?: string | null): Promise<void> {
+  private async configurationState(root:SavedVaultHandle,id:string,requireObject=true):Promise<{document:VaultConfigurationDocument;handle?:FileSystemFileHandle;metadata?:BrowserFileMetadata}> {
+    const path = `${this.configurationDir(root)}/${id}.json`;
+    let handle = await optionalFile(root.handle, path);
+    if (!handle) {
+      return { document:{ root: root.id, id, data: {}, version: null } };
+    }
+    let document: VaultDocument;
+    try { document = await documentFrom(handle, path); }
+    catch (error) {
+      // An external atomic replacement can invalidate a previously obtained
+      // handle or File snapshot. Reacquire once; a file already observed here
+      // must not turn into an absent/default configuration during recovery.
+      if (!(error instanceof DOMException) || !["NotFoundError", "NotReadableError"].includes(error.name)) { throw error; }
+      const current = await optionalFile(root.handle, path);
+      if (!current) { throw error; }
+      handle = current;
+      document = await documentFrom(handle, path);
+    }
+    const parsed = this.parseJson(document.content,path,true);
+    const data = requireObject ? object(parsed, "Vault configuration must contain a JSON object: " + id, 422) : {};
+    return {document:{ root: root.id, id, data, version: document.version },handle,metadata:{size:document.file.stat.size,modified:document.file.stat.mtime}};
+  }
+
+  private async writeJson(root: SavedVaultHandle, path: string, value: unknown, expectedVersion?: string | null,baseline?:{handle?:FileSystemFileHandle;metadata?:BrowserFileMetadata}): Promise<void> {
     // An explicit expected version (null = the file was absent) is the caller's original baseline and is never re-acquired here.
     const guarded = expectedVersion !== undefined;
     const file = await optionalFile(root.handle, path);
-    const expected = guarded ? expectedVersion : file ? await version(new Uint8Array(await (await file.getFile()).arrayBuffer())) : null;
+    const observed = file ? await file.getFile() : null;
+    const expected = guarded ? expectedVersion : observed ? await version(new Uint8Array(await observed.arrayBuffer())) : null;
     const json = JSON.stringify(value, null, 2);
     if (json === undefined) {
       throw new BrowserVaultError(400, "A JSON value is required.");
     }
-    await this.write(root.handle, path, new TextEncoder().encode(json), guarded ? expectedVersion === null : !file, expected);
+    await this.write(root.handle, path, new TextEncoder().encode(json), guarded ? expectedVersion === null : !file, expected,baseline?.handle ?? file ?? undefined,baseline?.metadata ?? (observed ? observeBrowserFile(observed) : undefined));
   }
 
   private async readObject(root: SavedVaultHandle, id: string): Promise<JsonObject> {
-    const value = await this.readJson(root.handle, `.obsidian/${id}.json`, true);
+    const value = await this.readJson(root.handle, `${this.configurationDir(root)}/${id}.json`, true);
     return value === undefined ? {} : object(value, "Core settings must contain an object: " + id, 422);
   }
 
-  private async coreDocument(root: SavedVaultHandle, id: string): Promise<{ values: JsonObject; version: string | null }> {
-    const path = `.obsidian/${id}.json`, handle = await optionalFile(root.handle, path);
+  private async coreDocument(root: SavedVaultHandle, id: string): Promise<{ values: JsonObject; version: string | null; handle?:FileSystemFileHandle; metadata?:BrowserFileMetadata }> {
+    const path = `${this.configurationDir(root)}/${id}.json`, handle = await optionalFile(root.handle, path);
     if (!handle) {
       return { values: {}, version: null };
     }
     const document = await documentFrom(handle, path);
-    return { values: object(this.parseJson(document.content, path, true), "Core settings must contain an object: " + id, 422), version: document.version };
+    return { values: object(this.parseJson(document.content, path, true), "Core settings must contain an object: " + id, 422), version: document.version, handle, metadata:{size:document.file.stat.size,modified:document.file.stat.mtime} };
   }
 
   private async enablement(root: SavedVaultHandle): Promise<JsonObject> {
-    const value = await this.readJson(root.handle, ".obsidian/core-plugins.json", true);
+    const value = await this.readJson(root.handle, this.configurationDir(root) + "/core-plugins.json", true);
     if (value === undefined) {
       return {};
     }
@@ -1908,8 +2463,9 @@ export class BrowserVault {
     const root = this.current;
     const enabled = root ? await this.enablement(root) : {};
     const appSettings = root ? await this.readObject(root, "app") : {};
-    const showUnsupportedFiles = Object.hasOwn(appSettings, "showUnsupportedFiles")
-      && this.setting({ key: "showUnsupportedFiles", label: "Show unsupported files", type: "checkbox" }, appSettings.showUnsupportedFiles) === true;
+    // Imported values retain the original app's truthiness without being rewritten.
+    // Explicit preference edits still validate a Boolean at the owned control.
+    const showUnsupportedFiles = Boolean(appSettings.showUnsupportedFiles);
     const plugins: CorePluginState[] = [];
     for (const definition of this.definitions) {
       const wanted = Object.hasOwn(enabled, definition.id) ? enabled[definition.id] : definition.defaultOn === true;
@@ -1971,12 +2527,12 @@ export class BrowserVault {
     if (!isPluginId(id)) { throw new BrowserVaultError(status, PLUGIN_ID_GUIDANCE); }
   }
 
-  private async manifest(root: FileSystemDirectoryHandle, id: string): Promise<PluginManifest> {
+  private async manifest(root: SavedVaultHandle, id: string): Promise<PluginManifest> {
     this.pluginId(id);
-    const handle = await optionalFile(root, `.obsidian/plugins/${id}/manifest.json`);
+    const handle = await optionalFile(root.handle, `${this.configurationDir(root)}/plugins/${id}/manifest.json`);
     if (!handle) { throw new BrowserVaultError(422, "The plugin manifest must be an object."); }
     const bytes = new Uint8Array(await (await handle.getFile()).arrayBuffer());
-    return this.communityManifest(bytes, id, false);
+    return { ...this.communityManifest(bytes, id, false), dir: `${this.configurationDir(root)}/plugins/${id}` };
   }
 }
 
@@ -2012,6 +2568,21 @@ export class IndexedDbVaultStore implements VaultHandleStore {
       transaction.oncomplete = () => resolve();
       transaction.onerror = () => reject(new BrowserVaultError(503, "Cannot remember the selected vault: " + transaction.error?.message));
       transaction.onabort = () => reject(new BrowserVaultError(503, "Remembering the selected vault was interrupted."));
+    });
+  }
+
+  async compareAndPut(record: SavedVaultHandle, expectedOwner: string | null): Promise<boolean> {
+    const database = await this.open();
+    return new Promise((resolve, reject) => {
+      const transaction = database.transaction("vaults", "readwrite"), store = transaction.objectStore("vaults"), request = store.get(record.id);
+      let written = false;
+      request.onsuccess = () => {
+        const previous = request.result as SavedVaultHandle | undefined;
+        if ((previous?.configurationOwner ?? null) === expectedOwner) { store.put(record); written = true; }
+      };
+      transaction.oncomplete = () => resolve(written);
+      transaction.onabort = transaction.onerror = () => reject(new BrowserVaultError(503, "Cannot save this vault's configuration selection. Check browser storage; the prior selection remains active."
+        + (transaction.error?.message ? " " + transaction.error.message : "")));
     });
   }
 }

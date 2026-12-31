@@ -11,7 +11,7 @@ before(async () => {
   await mkdir(join(repo, ".runtime"), { recursive: true });
   directory = await mkdtemp(join(repo, ".runtime", "callout-folding-tests-"));
   const outfile = join(directory, "folding.mjs");
-  await build({ entryPoints: [join(repo, "client/reading-callout-folding.ts")], outfile, bundle: true, platform: "node", format: "esm", logLevel: "silent" });
+  await build({ entryPoints: [join(repo, "client/reading-callout-folding.ts")], outfile, bundle: true, platform: "node", format: "esm", packages: "external", logLevel: "silent" });
   model = await import(pathToFileURL(outfile).href);
 });
 after(async () => {
@@ -82,6 +82,23 @@ test("original mapped nested callouts retain +/- defaults and only summaries acq
   const controller = f.mount(); assert.equal(controller.isDisposed, false); assert.deepEqual(controller.snapshot(), [5, 8]);
   assert.equal(f.a.expanded, true); assert.equal(f.nested.expanded, false); assert.equal(f.b.expanded, false);
   assert.equal(f.a.summary.dataset.readingCalloutToggle, "2"); assert.equal(f.target.dataset.readingCalloutToggle, undefined);
+});
+
+test("parser-owned list callouts retain raw mapped nested lines and refuse code lookalikes", () => {
+  for (const [prefix, continuation] of [["- ", "  "], ["12. ", "    "], ["+ ", "  "]]) {
+    const f = fixture(), lines = f.source.split("\r\n");
+    for (let line = 2; line <= 6; line++) lines[line] = (line === 2 ? prefix : continuation) + lines[line];
+    const list = f.element(prefix.includes("12") ? "ol" : "ul"), item = f.element("li", "", 2);
+    f.section.append(list); list.append(item); item.append(f.a.node);
+    const source = lines.join("\r\n"), value = model.captureReadingCallouts(f.section, source);
+    assert.equal(value.message, null, prefix + " is a genuine Markdown list container");
+    assert.deepEqual(value.entries.map(entry => entry.line).sort((a, b) => a - b), [2, 5, 8]);
+    const controller = f.mount({}, value); f.a.summary.emit("click");
+    assert.deepEqual(controller.snapshot(), [2, 5, 8]);
+    assert.equal(source, lines.join("\r\n"));
+  }
+  const f = fixture(), source = f.source.split("\r\n").map((line, index) => index >= 2 && index <= 6 ? "    " + line : line).join("\r\n");
+  assert.ok(model.captureReadingCallouts(f.section, source).message, "indented-code HTML cannot acquire quote authority");
 });
 
 test("a full closed-line snapshot restores explicit expansion of Markdown-minus defaults", () => {

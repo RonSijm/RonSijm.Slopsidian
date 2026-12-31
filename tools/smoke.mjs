@@ -107,8 +107,40 @@ const documentActionsOnly = process.argv.includes("--document-actions");
 const basesInlineAuthoringOnly = process.argv.includes("--bases-inline-authoring");
 const tableFileControlsOnly = process.argv.includes("--table-file-controls") || basesInlineAuthoringOnly;
 const editorChromeOnly = process.argv.includes("--editor-chrome") || documentActionsOnly || tableFileControlsOnly;
-const navigationControlsOnly = process.argv.includes("--navigation-controls");
+const tabCloseMenusOnly = process.argv.includes("--tab-close-menus");
+const entryCopiesOnly = process.argv.includes("--entry-copy");
+const viewImageMenusOnly = process.argv.includes("--view-image-menus");
+const webPaneMenusOnly = process.argv.includes("--web-pane-menus");
+const webHistoryPaneMenusOnly = process.argv.includes("--web-history-pane-menus");
+if(webHistoryPaneMenusOnly&&process.argv.slice(2).length!==1)throw Error("Choose the focused background Web history pane-menu workflow once.");
+if (webPaneMenusOnly && process.argv.slice(2).length !== 1) { throw new Error("Choose the focused background Web pane-menu workflow once."); }
+if(viewImageMenusOnly&&(process.argv.slice(2).length!==1||process.env.SLOPSIDIAN_SMOKE_FRESH_INTERFACE==="1"))throw Error("Choose the focused image-menu workflow once");
+if(entryCopiesOnly&&(process.argv.filter(arg=>arg==="--entry-copy").length!==1||process.argv.some(arg=>["--window-menus","--history-menus","--tab-close-menus","--bookmark-file-actions","--navigation-controls","--table-file-controls","--bases-inline-authoring"].includes(arg))||process.env.SLOPSIDIAN_SMOKE_FRESH_INTERFACE==="1"))throw Error("Choose one focused navigation workflow");
+const windowMenusOnly = process.argv.includes("--window-menus");
+if(tabCloseMenusOnly&&(windowMenusOnly||process.argv.includes("--bookmark-file-actions")||process.env.SLOPSIDIAN_SMOKE_FRESH_INTERFACE==="1"))throw Error("Choose one focused navigation workflow");
+const noticeLayoutOnly = process.argv.includes("--notice-layout");
+const mixedFilesOnly = process.argv.includes("--mixed-files");
+const mixedTransfersOnly = process.argv.includes("--mixed-transfers");
+const mixedRemovalOnly = process.argv.includes("--mixed-removal");
+const mixedRenameOnly = process.argv.includes("--mixed-rename");
+const mixedCopyToOnly = process.argv.includes("--mixed-copyto");
+const filesRootMenusOnly = process.argv.includes("--files-root-menus");
+const mixedTrashRecoveryOnly = process.argv.includes("--mixed-trash-recovery");
+const filesKeyboardOnly = mixedTrashRecoveryOnly || filesRootMenusOnly || process.argv.includes("--files-keyboard");
+const fileMoveOnly = filesKeyboardOnly || mixedCopyToOnly || mixedRenameOnly || mixedRemovalOnly || mixedTransfersOnly || mixedFilesOnly || noticeLayoutOnly || process.argv.includes("--file-move");
+if(fileMoveOnly&&process.argv.slice(2).length!==1)throw Error("Choose the focused file move workflow once");
+const nativeFileActionsOnly = process.argv.includes("--native-file-actions");
+if(nativeFileActionsOnly&&process.argv.slice(2).length!==1)throw Error("Choose the focused native file-action workflow once");
+const tabGroupMenuOnly = process.argv.includes("--tab-group-menu");
+if(tabGroupMenuOnly&&process.argv.slice(2).length!==1)throw Error("Choose the focused background tab-group workflow once");
+const searchResultsMenuOnly = process.argv.includes("--search-results-menu");
+if(searchResultsMenuOnly&&process.argv.slice(2).length!==1)throw Error("Choose the focused background Search results workflow once");
+const bookmarkViewActionsOnly = process.argv.includes("--bookmark-view-actions");
+if(bookmarkViewActionsOnly&&process.argv.slice(2).length!==1)throw Error("Choose the focused background bookmark-view workflow once");
+const navigationControlsOnly = fileMoveOnly || nativeFileActionsOnly || tabGroupMenuOnly || searchResultsMenuOnly || bookmarkViewActionsOnly || process.argv.includes("--navigation-controls") || windowMenusOnly || tabCloseMenusOnly || entryCopiesOnly || viewImageMenusOnly || webPaneMenusOnly || webHistoryPaneMenusOnly;
+const bookmarkFileActionsOnly = fileMoveOnly || nativeFileActionsOnly || tabGroupMenuOnly || searchResultsMenuOnly || bookmarkViewActionsOnly || process.argv.includes("--bookmark-file-actions");
 const freshInterfaceOnly = process.env.SLOPSIDIAN_SMOKE_FRESH_INTERFACE === "1";
+if (bookmarkFileActionsOnly && (!navigationControlsOnly || freshInterfaceOnly)) { throw new Error("Bookmark file actions require the background navigation fixture."); }
 if (freshInterfaceOnly && !navigationControlsOnly) { throw new Error("Fresh Interface startup requires the isolated navigation fixture."); }
 const settingsWorkflowOnly = process.argv.includes("--settings-workflow");
 const settingsWorkflowProfile = settingsWorkflowOnly ? "shell-settings-" + randomUUID() : null;
@@ -189,6 +221,24 @@ if (originalFloatingOnly || navigationControlsOnly) { await rm(join(vault, ".obs
 else { await writeFile(join(vault, ".obsidian", "workspace.json"), originalWorkspace); }
 const crlfContent = "# CRLF preservation\r\n\r\nTODO: Keep the existing encoding.\r\n";
 await writeFile(join(vault, "CRLF note.md"), Buffer.from([0xef, 0xbb, 0xbf, ...Buffer.from(crlfContent)]));
+if (navigationControlsOnly && !freshInterfaceOnly) { await writeFile(join(vault, "History destination.md"), "# History destination\n\nSynthetic navigation fixture.\n"); }
+if(windowMenusOnly){const{WINDOW_MENU_PATH,WINDOW_MENU_SOURCE}=await import("./window-menu-scenarios.mjs");await writeFile(join(vault,WINDOW_MENU_PATH),WINDOW_MENU_SOURCE);const path=join(vault,".obsidian/app.json"),config=JSON.parse((await readFile(path,"utf8")).replace(/^\uFEFF/,""));await writeFile(path,JSON.stringify({...config,markdownAutosave:false})+"\n");}
+if(tabCloseMenusOnly){const{TAB_CLOSE_INPUTS}=await import("./tab-close-scenarios.mjs");for(const[path,text]of Object.entries(TAB_CLOSE_INPUTS))await writeFile(join(vault,path),text);const path=join(vault,".obsidian/app.json"),config=JSON.parse((await readFile(path,"utf8")).replace(/^\uFEFF/,""));await writeFile(path,JSON.stringify({...config,markdownAutosave:false})+"\n");}
+if(entryCopiesOnly){const{ENTRY_COPY_INPUTS,ENTRY_COPY_EMPTY}=await import("./entry-copy-scenarios.mjs");for(const[path,bytes]of Object.entries(ENTRY_COPY_INPUTS)){await mkdir(dirname(join(vault,path)),{recursive:true});await writeFile(join(vault,path),bytes);}await mkdir(join(vault,ENTRY_COPY_EMPTY));const path=join(vault,".obsidian/app.json"),config=JSON.parse((await readFile(path,"utf8")).replace(/^\uFEFF/,""));await writeFile(path,JSON.stringify({...config,markdownAutosave:false})+"\n");}
+if(viewImageMenusOnly){const{VIEW_IMAGE_INPUTS}=await import("./view-image-menu-scenarios.mjs");for(const[path,text]of Object.entries(VIEW_IMAGE_INPUTS))await writeFile(join(vault,path),text);}
+if(webHistoryPaneMenusOnly){const{WEB_HISTORY_MENU_INPUTS}=await import("./web-history-pane-menu-scenarios.mjs");for(const[path,text]of Object.entries(WEB_HISTORY_MENU_INPUTS))await writeFile(join(vault,path),text);}
+if(webPaneMenusOnly){await writeFile(join(vault,"Web menu peer.md"),"# Independent Web menu peer Ω\r\n\r\nOriginal stored text.\r\n");}
+if(fileMoveOnly){const{FILE_MOVE_INPUTS}=await import("./file-move-scenarios.mjs");for(const[path,bytes]of Object.entries(FILE_MOVE_INPUTS)){await mkdir(dirname(join(vault,path)),{recursive:true});await writeFile(join(vault,path),bytes);}const path=join(vault,".obsidian/app.json"),config=JSON.parse(await readFile(path,"utf8"));await writeFile(path,JSON.stringify({...config,markdownAutosave:false})+"\n");}
+if(nativeFileActionsOnly){const{NATIVE_FILE_INPUTS}=await import("./native-file-actions-scenarios.mjs");for(const[path,bytes]of Object.entries(NATIVE_FILE_INPUTS)){await mkdir(dirname(join(vault,path)),{recursive:true});await writeFile(join(vault,path),bytes);}const path=join(vault,".obsidian/app.json"),config=JSON.parse(await readFile(path,"utf8"));await writeFile(path,JSON.stringify({...config,markdownAutosave:false})+"\n");}
+if(tabGroupMenuOnly){const{TAB_GROUP_INPUTS}=await import("./tab-group-menu-scenarios.mjs");for(const[path,text]of Object.entries(TAB_GROUP_INPUTS)){await mkdir(dirname(join(vault,path)),{recursive:true});await writeFile(join(vault,path),text);}const path=join(vault,".obsidian/app.json"),config=JSON.parse(await readFile(path,"utf8"));await writeFile(path,JSON.stringify({...config,markdownAutosave:false})+"\n");}
+if(searchResultsMenuOnly){const{SEARCH_MENU_INPUTS}=await import("./search-results-menu-scenarios.mjs");for(const[path,text]of Object.entries(SEARCH_MENU_INPUTS)){await mkdir(dirname(join(vault,path)),{recursive:true});await writeFile(join(vault,path),text);}const path=join(vault,".obsidian/app.json"),config=JSON.parse(await readFile(path,"utf8"));await writeFile(path,JSON.stringify({...config,markdownAutosave:false})+"\n");}
+if(bookmarkViewActionsOnly){const path=join(vault,".obsidian/app.json"),config=JSON.parse(await readFile(path,"utf8"));await writeFile(path,JSON.stringify({...config,markdownAutosave:false})+"\n");await writeFile(join(vault,"Bookmark view peer.md"),"# Independent bookmark peer Ω\n\nOriginal stored peer text.\n");}
+if (bookmarkFileActionsOnly) {
+  const { BOOKMARK_FILE_ACTIONS_SOURCE } = await import("./bookmark-file-actions-scenarios.mjs");
+  await writeFile(join(vault, ".obsidian", "bookmarks.json"), BOOKMARK_FILE_ACTIONS_SOURCE);
+  await mkdir(join(vault, "Bookmark folder"), { recursive: true });
+  await writeFile(join(vault, "Bookmark folder", "Child.md"), "# Synthetic folder note\n");
+}
 const originalUiBaseline = documentActionsOnly || tableFileControlsOnly ? { workspace: (await readFile(join(vault, ".obsidian", "workspace.json"))).toString("base64"), source: (await readFile(join(vault, "CRLF note.md"))).toString("base64"), originalFilePath: "CRLF note.md", scope: "Actual prelaunch original Markdown owner; BOM/CRLF bytes captured before any app window exists" } : null;
 const communityConfiguration = community ? '["sample-plugin"]\n' : "[]\n";
 await writeFile(join(vault, ".obsidian", "community-plugins.json"), communityConfiguration);
@@ -200,7 +250,7 @@ if (community) {
   await writeFile(join(failureDirectory, "main.js"), `const {Plugin}=require("obsidian"); module.exports=class extends Plugin { onload(){this.addCommand({id:"leaked-command",name:"Must be removed",callback(){}});this.addStatusBarItem().textContent="Must be removed";throw new Error("Expected fixture load failure");} };`);
 } else {
   await rm(join(vault, ".obsidian", "plugins"), { recursive: true, force: true });
-  await writeFile(join(vault, ".obsidian", "core-plugins.json"), JSON.stringify({ "zk-prefixer": false, "random-note": false, "future-core": { preserve: ["exact"] } }));
+  await writeFile(join(vault, ".obsidian", "core-plugins.json"), JSON.stringify({ "zk-prefixer": false, "random-note": false, "future-core": { preserve: ["exact"] }, ...(viewImageMenusOnly ? { slides: true } : {}) }));
   for (const id of ["daily-notes", "templates", "zk-prefixer", "command-palette", "backlink", "webviewer"]) {
     await writeFile(join(vault, ".obsidian", id + ".json"), JSON.stringify({
       futureSetting: { preserve: id },
@@ -368,6 +418,11 @@ const artifactPaths = [
   ...(appearanceThemesOnly ? appearanceThemeVerificationPaths : appearanceResourcesOnly ? appearanceResourceVerificationPaths : appearanceOnly ? appearanceVerificationPaths : []),
   join("tools", "file-scenarios.mjs"),
   join("tools", "graph-scenarios.mjs"),
+  join("tools", "bookmark-view-actions-scenarios.mjs"),
+  join("tools", "search-results-menu-scenarios.mjs"),
+  join("tools", "tab-group-menu-scenarios.mjs"),
+  join("tools", "native-file-actions-scenarios.mjs"),
+  join("tools", "file-move-scenarios.mjs"),
   join("tools", "canvas-scenarios.mjs"),
   join("tools", "preview-scenarios.mjs"),
   join("tools", "editing-tools-scenarios.mjs"),
@@ -464,10 +519,11 @@ if (freshInterfaceOnly) {
   await assert.rejects(stat(configuration), { code: "ENOENT" });
   freshInterfaceFixture = { ownedVault, configuration, absentBeforeLaunch: true, freshOwnedProfile: true };
 }
-const nativeSmokeDeadlineMs = editorChromeOnly ? 300000 : 90000;
+const nativeSmokeDeadlineMs = editorChromeOnly || searchResultsMenuOnly || tabGroupMenuOnly || nativeFileActionsOnly || fileMoveOnly ? 300000 : 90000;
 const nativeSmokeEnvironment = { ...process.env };
-if (editorChromeOnly) { nativeSmokeEnvironment.SLOPSIDIAN_SMOKE_DEADLINE_MS = String(nativeSmokeDeadlineMs); }
+if (editorChromeOnly || searchResultsMenuOnly || tabGroupMenuOnly || nativeFileActionsOnly || fileMoveOnly) { nativeSmokeEnvironment.SLOPSIDIAN_SMOKE_DEADLINE_MS = String(nativeSmokeDeadlineMs); }
 else { delete nativeSmokeEnvironment.SLOPSIDIAN_SMOKE_DEADLINE_MS; }
+if(nativeFileActionsOnly||fileMoveOnly)nativeSmokeEnvironment.SLOPSIDIAN_NATIVE_FILE_SHELL_RECORD="1";
 let child = spawn(executable, arguments_, { cwd: root, env: nativeSmokeEnvironment, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
 let exited = once(child, "exit");
 let log = "";
@@ -511,7 +567,7 @@ if (tableFileControlsOnly) { report.scope = "table-file-controls-runtime"; }
 if (basesInlineAuthoringOnly) { report.scope = "bases-inline-authoring-runtime"; }
 if (originalUiBaseline) { report.originalUiBaseline = originalUiBaseline; }
 report.inputEnvironment = "Windows occlusion and renderer/timer background throttling disabled in disposable UI processes, including restarts; production launch is unchanged.";
-report.nativeSmokeDeadline = { configuredMilliseconds: nativeSmokeDeadlineMs, defaultMilliseconds: 90000, editorChromeOverride: editorChromeOnly };
+report.nativeSmokeDeadline = { configuredMilliseconds: nativeSmokeDeadlineMs, defaultMilliseconds: 90000, editorChromeOverride: editorChromeOnly, searchResultsOverride: searchResultsMenuOnly, tabGroupOverride: tabGroupMenuOnly, nativeFileOverride: nativeFileActionsOnly, fileMoveOverride: fileMoveOnly };
 if (suggestionsOnly) { report.scope = "plugin-suggestions-runtime"; }
 if (editorImprovementsOnly) { report.scope = "editor-improvements-runtime"; }
 if (presentationStructureLayoutOnly) { report.scope = "presentation-structure-layout-runtime"; }
@@ -576,6 +632,11 @@ if (searchPanesOnly) { report.scope = "search-workspace-panes"; }
 if (fileExplorerOnly) { report.scope = "file-explorer-workspace-panes"; }
 if (navigationControlsOnly) {
   report.scope = freshInterfaceOnly ? "fresh-interface-startup" : "navigation-controls-and-empty-startup";
+  if(windowMenusOnly){report.scope="contextual-file-and-tab-windows";}
+  if(tabCloseMenusOnly){report.scope="pin-aware-bulk-tab-closing";}
+  if(viewImageMenusOnly){report.scope="contextual-graph-screenshot-and-canvas-images";}
+  if(webPaneMenusOnly){report.scope="contextual-native-web-viewer-pane-menus";}
+  if(webHistoryPaneMenusOnly){report.scope="contextual-native-web-history-pane-menus";}
   if (freshInterfaceOnly) { report.freshInterfaceFixture = freshInterfaceFixture; }
   else { report.navigationFixture = { existingObsidianLayoutSeeded: false, slopsidianLayoutSeeded: false, freshOwnedProfile: true }; }
 }
@@ -1863,6 +1924,71 @@ try {
         await writeFile(join(evidence, mode + "-desktop.png"), Buffer.from(screenshot.data, "base64"));
       },
     });
+    if(webHistoryPaneMenusOnly){
+      const{checkWebHistoryPaneMenus}=await import("./web-history-pane-menu-scenarios.mjs");
+      await checkWebHistoryPaneMenus({directory:vault,report,evaluate,command,press,wait:waitExpression,endpoint,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^web-history-pane-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true,captureBeyondViewport:false});const bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.webHistoryPaneCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}});
+    } else if(webPaneMenusOnly){
+      const {checkWebPaneMenus}=await import("./web-pane-menu-scenarios.mjs");
+      await checkWebPaneMenus({directory:vault,report,evaluate,command,press,wait:waitExpression,endpoint,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^web-pane-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true,captureBeyondViewport:false});const bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.webPaneCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}});
+    } else if(viewImageMenusOnly){
+      const {checkViewImageMenus}=await import("./view-image-menu-scenarios.mjs");
+      await checkViewImageMenus({host:"desktop",report,evaluate,command,press,wait:waitExpression,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^view-image-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true});const bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.viewImageCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}});
+    } else if(entryCopiesOnly){
+      const {checkEntryCopies}=await import("./entry-copy-scenarios.mjs");
+      await checkEntryCopies({host:"desktop",report,evaluate,command,press,wait:waitExpression,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^entry-copy-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true});const bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.entryCopyCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}});
+    } else if(tabCloseMenusOnly){
+      const {checkTabClosing}=await import("./tab-close-scenarios.mjs");
+      await checkTabClosing({host:"desktop",report,evaluate,command,press,wait:waitExpression,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^tab-close-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true});const bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.tabCloseCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}});
+    } else if(windowMenusOnly){
+      const {checkWindowMenus}=await import("./window-menu-scenarios.mjs");
+      await checkWindowMenus({host:"desktop",report,evaluate,command,press,wait:waitExpression,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^window-menu-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true});const bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.windowMenuCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}});
+    } else if(filesKeyboardOnly){const{checkFilesKeyboard}=await import("./files-keyboard-scenarios.mjs");await checkFilesKeyboard({mixedTrashRecovery:mixedTrashRecoveryOnly,rootMenus:filesRootMenusOnly,host:"desktop",directory:vault,report,evaluate,command,press,wait:waitExpression,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^files-keyboard-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true}),bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.filesKeyboardCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}});
+    } else if(mixedCopyToOnly){const{checkMixedCopyTo}=await import("./mixed-copyto-scenarios.mjs");await checkMixedCopyTo({host:"desktop",directory:vault,report,evaluate,command,press,wait:waitExpression,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^mixed-copyto-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true}),bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.mixedCopyToCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}});
+    } else if(mixedRenameOnly){const{checkMixedRename}=await import("./mixed-rename-scenarios.mjs");await checkMixedRename({host:"desktop",directory:vault,report,evaluate,command,press,wait:waitExpression,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^mixed-rename-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true}),bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.mixedRenameCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}});
+    } else if(mixedRemovalOnly){const{checkMixedRemoval}=await import("./mixed-removal-scenarios.mjs");await checkMixedRemoval({host:"desktop",directory:vault,report,evaluate,command,press,wait:waitExpression,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^mixed-removal-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true}),bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.mixedRemovalCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}});
+    } else if(mixedTransfersOnly){const{checkMixedTransfers}=await import("./mixed-transfers-scenarios.mjs");await checkMixedTransfers({host:"desktop",directory:vault,report,evaluate,command,press,wait:waitExpression,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^mixed-transfers-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true}),bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.mixedTransfersCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}});
+    } else if(mixedFilesOnly){const{checkMixedFiles}=await import("./mixed-files-scenarios.mjs");await checkMixedFiles({host:"desktop",directory:vault,report,evaluate,command,press,wait:waitExpression,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^mixed-files-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true}),bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.mixedFilesCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}});
+    } else if(noticeLayoutOnly){const{checkNoticeLayout}=await import("./notice-layout-scenarios.mjs");await checkNoticeLayout({host:"desktop",directory:vault,report,evaluate,command,press,wait:waitExpression,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^notice-layout-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true}),bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.noticeLayoutCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}});
+    } else if(fileMoveOnly){const{checkFileMove}=await import("./file-move-scenarios.mjs");await checkFileMove({host:"desktop",directory:vault,report,evaluate,command,press,wait:waitExpression,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^file-move-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true}),bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.fileMoveCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}});
+    } else if(nativeFileActionsOnly){const{checkNativeFileActions}=await import("./native-file-actions-scenarios.mjs");await checkNativeFileActions({host:"desktop",directory:vault,report,evaluate,command,press,wait:waitExpression,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^native-file-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true}),bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.nativeFileCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}});
+    } else if(tabGroupMenuOnly){
+      const{checkTabGroupMenu,checkTabGroupReload}=await import("./tab-group-menu-scenarios.mjs");
+      const tabGroupTools={host:"desktop",directory:vault,targetPath:"CRLF note.md",report,evaluate,command,press,wait:waitExpression,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^tab-group-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true}),bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.tabGroupCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}};
+      await checkTabGroupMenu(tabGroupTools);
+      if(process.env.SLOPSIDIAN_TAB_GROUP_BASELINE!=="1")await checkTabGroupReload({...tabGroupTools,reload:async()=>{await restartDesktop();await waitForDesktopReady("actual tab-group native restart");}});
+    } else if(searchResultsMenuOnly){const{checkSearchResultsMenu}=await import("./search-results-menu-scenarios.mjs");await checkSearchResultsMenu({host:"desktop",directory:vault,targetPath:"CRLF note.md",report,evaluate,command,press,wait:waitExpression,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^search-results-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true}),bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.searchResultsCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}});
+    } else if (bookmarkFileActionsOnly) {
+      const { checkBookmarkFileActions } = await import("./bookmark-file-actions-scenarios.mjs");
+      await checkBookmarkFileActions({ host: "desktop", directory: vault, targetPath: "CRLF note.md", evaluate, command, click, press, wait: waitExpression, report,
+        capture: async label => {
+          assert.match(label, /^bookmark-file-[a-z-]+$/);
+          const screenshot = await command("Page.captureScreenshot", { format: "png", fromSurface: true });
+          const bytes = Buffer.from(screenshot.data, "base64"), path = join(evidence, label + "-desktop.png");
+          await writeFile(path, bytes);
+          (report.bookmarkFileCaptures ??= []).push({ label, path, bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex") });
+        },
+      });
+      if(bookmarkViewActionsOnly){const{checkBookmarkViewActions}=await import("./bookmark-view-actions-scenarios.mjs");await checkBookmarkViewActions({host:"desktop",directory:vault,targetPath:"CRLF note.md",report,evaluate,command,press,wait:waitExpression,connectWindow:async name=>{const{connectSettingsTarget}=await import("./settings-target.mjs");return connectSettingsTarget(endpoint,{background:!foregroundSmoke,targetWindowName:name})},capture:async(label,options={})=>{assert.match(label,/^bookmark-view-[a-z-]+$/);const screenshot=await(options.command??command)("Page.captureScreenshot",{format:"png",fromSurface:true}),bytes=Buffer.from(screenshot.data,"base64"),path=join(evidence,label+"-desktop.png");await writeFile(path,bytes);(report.bookmarkViewCaptures??=[]).push({label,path,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}});}
+    } else if (!freshInterfaceOnly) {
+      const { checkHistoryMenus } = await import("./history-menu-scenarios.mjs");
+      await checkHistoryMenus({ host: "desktop", evaluate, command, click, press, wait: waitExpression, report,
+        capture: async label => {
+          assert.match(label, /^history-[a-z-]+$/);
+          const screenshot = await command("Page.captureScreenshot", { format: "png", fromSurface: true });
+          await writeFile(join(evidence, label + "-desktop.png"), Buffer.from(screenshot.data, "base64"));
+        },
+      });
+      const { checkHistoryBranches } = await import("./history-branch-scenarios.mjs");
+      await checkHistoryBranches({ host: "desktop", evaluate, command, click, press, wait: waitExpression, report,
+        connectHistoryWindow: async () => { const { connectSettingsTarget } = await import("./settings-target.mjs"); return connectSettingsTarget(endpoint, { background: !foregroundSmoke, targetTitle: "Slopsidian" }); },
+        capture: async (label, options = {}) => {
+          assert.match(label, /^history-branch-[a-z-]+$/);
+          const screenshot = await (options.command ?? command)("Page.captureScreenshot", { format: "png", fromSurface: true });
+          const bytes = Buffer.from(screenshot.data, "base64"), path = join(evidence, label + "-desktop.png"); await writeFile(path, bytes);
+          (report.historyBranchCaptures ??= []).push({ label, path, bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex") });
+        },
+      });
+    }
   } else if (menusOnly) {    const { checkMenuApi } = await import("./menu-scenarios.mjs");
     await checkMenuApi({
       directory: vault, evaluate, command, click, press, wait: waitExpression, report, restart: restartDesktop,

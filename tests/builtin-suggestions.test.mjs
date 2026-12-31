@@ -169,6 +169,7 @@ test("ordinary YAML key and same-key scalar matching stays literal when note and
 function fuzzyPropertyFixture() {
   const files = new Map(), documents = new Map(), config = new Map(), sessions = new Map();
   const app = { vault: { rootPath: "fuzzy-properties", readOnly: false, getFileByPath: path => files.get(path) ?? null, getFiles: () => [...files.values()], getConfig: key => config.get(key) }, workspace: { sessions, isChangingFiles: false }, core: { isEnabled: () => true }, metadataCache: { getDocument: path => documents.get(path), getDocuments: () => [...documents.values()], fileToLinktext: (target, source, omit) => model.fileLinktext([...files.values()], target.path, source, omit, config.get("newLinkFormat")), resolveReference: (link, source) => model.resolveLink([...files.values()], link.link, source) } };
+  app.metadataCache.isUserIgnored = () => false;
   const add = (path, text) => { const file = { path, extension: "md", vault: app.vault }; files.set(path, file); documents.set(path, { document: { file: { path } }, text, cache: model.parseMarkdown(text), missing: false }); return file; };
   const file = add("Source.md", "\ufeff---\r\nstatus: Open\r\n---\r\nSource.\r\n");
   const target = add("Project Notes.md", "---\naliases: [Planning journal]\nstatus: Project Notes\n---\n# Design overview\n\nRelease paragraph ^release-id\n");
@@ -297,7 +298,7 @@ function fixture(text = "[[Al", options = {}) {
   const setTarget = value => documents.set(target.path, { text: value, cache: model.parseMarkdown(value), missing: false });
   setTarget("---\naliases: [Alpine]\n---\n# Heading λ\n\nTarget paragraph ^known-id\n");
   documents.set(source.path, { text, cache: model.parseMarkdown(text), missing: false });
-  const app = { changingVault: false, vault, workspace: { isChangingFiles: false, activeEditor: view, sessions: new Map() }, metadataCache: { getFileCache(file) { return documents.get(file.path)?.cache ?? null; }, getDocument(path) { return documents.get(path) ?? null; }, resolveReference(reference, path) { return model.resolveLink(files, reference.link, path); }, getDocuments() { return [{ cache: { frontmatter: { status: "open", title: "Fixture" } } }]; }, fileToLinktext() { return "Folder/Alpha"; } } };
+  const app = { changingVault: false, vault, workspace: { isChangingFiles: false, activeEditor: view, sessions: new Map() }, metadataCache: { isUserIgnored: () => false, getFileCache(file) { return documents.get(file.path)?.cache ?? null; }, getDocument(path) { return documents.get(path) ?? null; }, resolveReference(reference, path) { return model.resolveLink(files, reference.link, path); }, getDocuments() { return [{ document: { file: { path: "Inventory.md" } }, cache: { frontmatter: { status: "open", title: "Fixture" } } }]; }, fileToLinktext() { return "Folder/Alpha"; } } };
   const suggest = Object.create(BuiltinEditorSuggestions.prototype);
   Object.assign(suggest, { app, context: { editor, file: source, query: "Al", start: { line: 0, ch: 0 }, end: { line: 0, ch: 4 } }, origin: view, root: vault.rootPath, path: source.path, document: state.doc, cursor: state.selection.main.head });
   suggest.close = () => { suggest.context = null; };

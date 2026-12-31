@@ -1,8 +1,10 @@
 # Named Workspaces and Obsidian profile exchange
 
+**2026-12-28 — Tab-group menus, live stacking and group bookmarks:** source-owned dropdowns, sticky horizontal live stacks, pin/veto-aware Close all and captured Bookmark N tabs are implemented on supported main/popup/sidebar/read-only states. Saved main/popup stacks restore and reveal the selected pane after native restart or OPFS reload/Recent Reconnect. Five build/check steps, 5775 default +49 GitHub tests, 82 hidden UI checks, 18 reviewed originals and actual saved JSON support this bounded delivery. Broader parity remains tracked in Beads. [Behavior, captures and validation](../Engineering/CONTEXT-MENU-INVENTORY.md#tab-group-menus-stacking-and-captured-group-bookmarks-2026-12-28).
+
 [Feature-parity index](../FEATURE-PARITY.md)
 
-**Last reviewed:** 2026-11-02
+**Last reviewed:** 2026-12-27 for bulk tab closing, popup view binding, contextual window actions and history menus; older scopes retain their dated evidence.
 
 Imported `file-explorer` leaves now restore as real [Files workspace panes](FILE-EXPLORER.md) when enabled, including selected sidedock leaves and independent sort/filter/folder state. Imported `search` leaves also restore real [Search workspace panes](DISCOVERY.md#search-workspace-panes), with independent queries and owned workers. Imported `outline` leaves also restore real [Outline workspace panes](OUTLINE.md) with independent note/filter/fold state and Source/Reading navigation. Imported `backlink` leaves restore real [Backlinks workspace panes](BACKLINKS.md) with independent targets, filters, context, sorts and folds. [Tags and Footnotes](DISCOVERY.md#tags-workspace-panes) retain their separate pane scopes. Other missing providers retain their migration gaps.
 
@@ -112,6 +114,11 @@ captured before any navigation, then the target is applied with its stored
 location. Media positions (PDF page/zoom, video time/rate/volume) are
 restored through view state; scroll inside PDF pages is not.
 
+New history records also retain the actual view display title and icon. A Graph
+entry therefore shows **Graph view** with its graph icon. Showing a menu does
+not instantiate historical views. Older records without presentation use the
+saved file identity or view-type fallback until that view is visited/captured.
+
 Controls: header Back/Forward buttons, `workspace:go-back`/`go-forward`
 (Alt+Left/Right), `app:go-back`/`app:go-forward` aliases, mouse buttons 4/5,
 and `leaf.goBack()/goForward()/canGoBack/canGoForward`.
@@ -121,6 +128,42 @@ ephemeral state. Per-file CodeMirror state, including undo history, is kept
 Rename/trash remap or prune entries; a missing target is skipped and pruned
 rather than navigated into. Navigation is refused during a vault change or
 after a root switch.
+
+Right-click, Shift+F10, Context Menu, ArrowDown or a renderer hold on Back/Forward
+opens that button's nearest-first history menu. Select a row to jump directly,
+retaining the Forward branch. Escape restores the opener's focus. Opening the
+menu on an inactive pinned pane keeps the actual owner without activating it.
+
+The shared platform modifier (**Mod** is Ctrl on Windows/Linux and Command on
+Mac) applies to both a history button's nearest destination and a selected row:
+
+| Input | Destination |
+| --- | --- |
+| Mod-click or middle-click | Independent tab beside the source tab. |
+| Mod+Alt-click | Independent split beside the source pane. |
+| Mod+Alt+Shift-click | Genuine application window, subject to host popup support. |
+| Mod combinations with Enter/Space | The same route from a focused history button or selected menu row. |
+
+A destination receives detached copies of the complete backward/forward branch
+and selected ephemeral location. It starts unpinned and unlinked; the source's
+pin, linked group, navigation entries and editor are retained. The source uses
+the normal save check first; a failed save refuses opening. A requested window
+is reserved before the first asynchronous wait to preserve browser user
+activation. Popup refusal stays an error and does not silently choose another
+destination.
+
+Retained actions recheck source/history/file/provider/vault ownership across the
+queue and loading. A failed operation closes only its unchanged clean owned
+destination. Newer state requests, changed pins/groups, user edits and replaced
+adapters prevent that cleanup from claiming a user's later pane. These checks
+do not establish atomic cancellation of a filesystem write already in flight.
+Read-only cached notes still support navigation without changing remote blobs.
+
+[Current modifier/presentation validation and captures](../Engineering/CONTEXT-MENU-INVENTORY.md#history-presentation-and-modified-navigation-2026-12-27)
+cover native, actual writable OPFS and cached read-only fixtures, including real
+hidden popouts. Mac mapping is covered by source regressions; physical Mac,
+foreground window input, native hold timing and complete platform/private-view
+parity remain separate.
 
 Persistence uses `views["workspace-history"]` in the independent automatic
 layout, written only by the guarded layout save (not named workspaces; unknown
@@ -206,6 +249,25 @@ missing leaves dropped on save). Original-Obsidian leaf `group` ids import into
 it and export back by leaf id. The older collection descriptions below retain
 their recorded source epochs and do not establish all private group/window
 semantics.
+
+*Closing several tabs.* Tab menus offer **Close others**, **Close tabs after**
+and **Close all** when their same-group unpinned targets exist. All three skip
+pinned tabs; sidebar groups omit them. **Close this tab group** and **Close
+others in tab group** use that group; **Close all other tabs** spans splits in
+the active window and excludes other popups. Selected saves/close hooks are
+prepared before removal, stale retained actions refuse, and a later partial
+failure reports its completed count. New popup views bind their actual document
+before use. [Conditions, shared-session behavior, acceptance and captures](../Engineering/CONTEXT-MENU-INVENTORY.md#bulk-tab-closing-2026-12-27).
+
+*Contextual window actions.* Supported saved-file menus offer **Open in new
+window**, including visible file panes/tabs and actual popup file menus. Tab
+menus offer **Move to new window** for eligible ItemViews, including inactive
+hidden tabs. Opening creates another editor and shares an existing file session;
+moving retains the exact live leaf/view/editor, draft, caret, Undo and history.
+The actions do not explicitly save the source note; ordinary autosave policy
+still applies. Cached read-only files retain window navigation. Moving the last
+tab out of a popup retires the empty source through acknowledged close; a window
+with remaining tabs stays open. [Behavior, current validation and captures](../Engineering/CONTEXT-MENU-INVENTORY.md#contextual-window-actions-2026-12-27).
 
 *Popouts.* **Move tab to new window**, **Return window to main area** and
 **Close window** (or `workspace.popoutLeaf/returnWindow/closeWindow`) move the live

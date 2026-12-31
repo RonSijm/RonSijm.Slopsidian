@@ -1,0 +1,832 @@
+{
+  "schemaVersion": 1,
+  "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+  "syntheticLocalFixtures": true,
+  "unmodifiedImages": true,
+  "individuallyOpenedImages": 41,
+  "currentApplicationScreenshots": 36,
+  "beforeScreenshots": 2,
+  "actualPngOutputs": 3,
+  "files": [
+    {
+      "host": "baseline-opfs",
+      "kind": "retained-before",
+      "state": "command-absent",
+      "sourceFingerprint": "9c551b39e1147f644948f5f75d917eaaa64a89c57c0ca1c92db5c1334eee6a73",
+      "caption": "Actual accepted pre-change local OPFS runtime: the four-card Canvas is active and pane-export eligible, but searching Export as image returns No results found and its command id is absent.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/baseline-opfs-4/view-image-opfs-web-smoke-view-image-command-baseline-absent.png",
+      "sha256": "8dd7faeae1a6f18b3c01a7e284e394c1e1e105787fba9ee42bc29dcea7284015",
+      "bytes": 74168,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/baseline-opfs-command-absent.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 0
+      }
+    },
+    {
+      "host": "baseline-opfs",
+      "kind": "retained-before",
+      "state": "popup-palette-misdirected",
+      "sourceFingerprint": "9c551b39e1147f644948f5f75d917eaaa64a89c57c0ca1c92db5c1334eee6a73",
+      "caption": "Actual accepted pre-change popup after Ctrl+P: its Canvas remains visible while the shared palette incorrectly opens in the separate main document. The paired runtime observation records main=true, popup=false. This image is not a blank/failed current palette.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/baseline-opfs-4/view-image-opfs-web-smoke-view-image-command-baseline-popup-misdirected.png",
+      "sha256": "64f58a60f5eb676783605da5c4f58a191124dc3384c41b35133c3396871371c8",
+      "bytes": 35698,
+      "width": 900,
+      "height": 700,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/baseline-opfs-popup-palette-misdirected.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 1
+      }
+    },
+    {
+      "host": "native",
+      "kind": "application-screenshot",
+      "state": "inactive",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "An independent Markdown pane is active. Actual Ctrl+P search omits the Canvas-only image command and leaves the inactive dirty Canvas and notes intact.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-native/native-artifacts/view-image-canvas-command-inactive-desktop.png",
+      "sha256": "30085d450bd9fae20e3f3f7930e4fbc9053d90099cdcd131e2fd83ffe45565a0",
+      "bytes": 63262,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/native-inactive.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 2
+      }
+    },
+    {
+      "host": "native",
+      "kind": "application-screenshot",
+      "state": "hidden",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "An ordinary blank tab hides the pinned Canvas. The real palette shows no Canvas image result; closing this temporary tab preserves the original Canvas owner.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-native/native-artifacts/view-image-canvas-command-hidden-desktop.png",
+      "sha256": "aa3622a05cd024f2ce0e1795ad3b9819e9e8f010ae225064d6ec1d3ff1a92c08",
+      "bytes": 52914,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/native-hidden.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 3
+      }
+    },
+    {
+      "host": "native",
+      "kind": "application-screenshot",
+      "state": "empty",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "The actual synthetic empty Canvas has no exportable cards, so the real palette omits Export as image without preparing or saving anything.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-native/native-artifacts/view-image-canvas-command-empty-desktop.png",
+      "sha256": "bec83cd58880c31e0ea6fce6e488a8ad58fa9828c0633517796c209445e0fe89",
+      "bytes": 53275,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/native-empty.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 4
+      }
+    },
+    {
+      "host": "native",
+      "kind": "application-screenshot",
+      "state": "main-palette",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "The dark 1400×900 main-window palette shows the exact Export as image command for the active four-card Canvas. The command carries lucide-image metadata; the shared palette retains its ordinary text-row presentation.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-native/native-artifacts/view-image-canvas-command-main-palette-desktop.png",
+      "sha256": "95cac636aa64a2fccfb1db76eb4c468bb05bd44e00470159cf8e8b8acb5c3279",
+      "bytes": 63038,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/native-main-palette.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 5
+      }
+    },
+    {
+      "host": "native",
+      "kind": "application-screenshot",
+      "state": "main-review",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "Enter on the real main-window palette opens the existing PNG-first review with an exact prepared preview, concise choices and visible status/actions. Writable fixtures retain independent unsaved notes and both genuine Canvas Undo/Redo branches.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-native/native-artifacts/view-image-canvas-command-main-review-desktop.png",
+      "sha256": "decc69929257b6c08e16aa219a43bab631bca71ce4859a90ba08c3bcce87af22",
+      "bytes": 84554,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/native-main-review.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 6
+      }
+    },
+    {
+      "host": "native",
+      "kind": "application-screenshot",
+      "state": "light-palette",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "The same command is searchable in transient light Appearance; pointer selection invokes the actual command without saving preferences.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-native/native-artifacts/view-image-canvas-command-light-palette-desktop.png",
+      "sha256": "2f52081ce40d8be807d448f627b170dea65a63f01ac58dbfb98e2447c2d33cfd",
+      "bytes": 72598,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/native-light-palette.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 7
+      }
+    },
+    {
+      "host": "native",
+      "kind": "application-screenshot",
+      "state": "light-review",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "The light command-owned review shows the actual prepared PNG and reachable primary choices/status/actions.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-native/native-artifacts/view-image-canvas-command-light-review-desktop.png",
+      "sha256": "1abb27f8de164cf18a3860bd9383553f43d6c3f0117e8397a44798d36f229e01",
+      "bytes": 84579,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/native-light-review.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 8
+      }
+    },
+    {
+      "host": "native",
+      "kind": "application-screenshot",
+      "state": "narrow-palette",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "At an actual 420×900 renderer viewport the command palette and its result stay contained and keyboard-accessible.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-native/native-artifacts/view-image-canvas-command-narrow-palette-desktop.png",
+      "sha256": "a2a282cc853c57b062e4ab84023e3062f42695d42bebf7aa31e25deac79249f6",
+      "bytes": 45413,
+      "width": 420,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/native-narrow-palette.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 9
+      }
+    },
+    {
+      "host": "native",
+      "kind": "application-screenshot",
+      "state": "narrow-review",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "At 420×900 the command opens the actual PNG review with its prepared preview and fixed status/download/cancel visible.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-native/native-artifacts/view-image-canvas-command-narrow-review-desktop.png",
+      "sha256": "a6e752c1efe62f2f28ad53ac25fa33c6cdd225158bb8ff8bdee06fa9739fcfd8",
+      "bytes": 45217,
+      "width": 420,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/native-narrow-review.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 10
+      }
+    },
+    {
+      "host": "native",
+      "kind": "application-screenshot",
+      "state": "popup-palette",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "Ctrl+P in a genuine 900×700 application popup now places the shared command palette in that popup document. Pointer selection invokes the Canvas command there.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-native/native-artifacts/view-image-canvas-command-popup-palette-desktop.png",
+      "sha256": "0d09f012ca3845a6da36d0e1021e31c8dac6f55c168a396dcda861780a933c17",
+      "bytes": 44074,
+      "width": 900,
+      "height": 700,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/native-popup-palette.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 11
+      }
+    },
+    {
+      "host": "native",
+      "kind": "application-screenshot",
+      "state": "popup-review",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "The actual popup owns the PNG review and preview; independent main-window drafts remain exact. The popup was hidden/offscreen and never shown or focused at the OS level.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-native/native-artifacts/view-image-canvas-command-popup-review-desktop.png",
+      "sha256": "81c15c8c9a15cf030f47f8cbbac8b91418360335ee3bc47aa24f20cfeb25da82",
+      "bytes": 43675,
+      "width": 900,
+      "height": 700,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/native-popup-review.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 12
+      }
+    },
+    {
+      "host": "native",
+      "kind": "application-screenshot",
+      "state": "return-main",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "After actual popup command/export use, Ctrl+P in the main window moves the same shared palette back to the main document without a duplicate or stranded popup dialog.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-native/native-artifacts/view-image-canvas-command-return-main-desktop.png",
+      "sha256": "57ad17b0771599776e2f7c4938b00099b765610be068bfcbce800923269053fc",
+      "bytes": 63038,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/native-return-main.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 13
+      }
+    },
+    {
+      "host": "native",
+      "kind": "actual-png-output",
+      "state": "command-output",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "Unmodified actual PNG downloaded from the command-opened review. The current four-card local fixture includes a source note and missing file; optional referenced content remains off. Writable fixtures use the known unsaved board and a declared model-API seed with one real Undo and one Redo branch; cached read-only uses its saved board. Existing file-card placeholder typography remains separate rich-export work.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-native/view-image-downloads-W9B29a/Image menus board.png",
+      "sha256": "bed816e5be3f1edf99c640bc26262591f01aeee98f6caf59e6c01b4706b5175c",
+      "bytes": 44974,
+      "width": 1000,
+      "height": 700,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/native-command-output.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 14
+      }
+    },
+    {
+      "host": "opfs",
+      "kind": "application-screenshot",
+      "state": "inactive",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "An independent Markdown pane is active. Actual Ctrl+P search omits the Canvas-only image command and leaves the inactive dirty Canvas and notes intact.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-opfs/view-image-opfs-web-smoke-view-image-canvas-command-inactive.png",
+      "sha256": "e6b3100d1cde8a6a50f86c1cd70bb60e3cedca6e42136add9cd6585067069795",
+      "bytes": 66549,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/opfs-inactive.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 15
+      }
+    },
+    {
+      "host": "opfs",
+      "kind": "application-screenshot",
+      "state": "hidden",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "An ordinary blank tab hides the pinned Canvas. The real palette shows no Canvas image result; closing this temporary tab preserves the original Canvas owner.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-opfs/view-image-opfs-web-smoke-view-image-canvas-command-hidden.png",
+      "sha256": "511bfb443fa6a8c84509a0368c359d3a3fd16efa18065397d0a06e3705399d5a",
+      "bytes": 55225,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/opfs-hidden.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 16
+      }
+    },
+    {
+      "host": "opfs",
+      "kind": "application-screenshot",
+      "state": "empty",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "The actual synthetic empty Canvas has no exportable cards, so the real palette omits Export as image without preparing or saving anything.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-opfs/view-image-opfs-web-smoke-view-image-canvas-command-empty.png",
+      "sha256": "f66a5882b57053f1e7b499d9efdb03d9b5adccb8e8b17d746550b6b240f7c271",
+      "bytes": 55209,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/opfs-empty.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 17
+      }
+    },
+    {
+      "host": "opfs",
+      "kind": "application-screenshot",
+      "state": "main-palette",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "The dark 1400×900 main-window palette shows the exact Export as image command for the active four-card Canvas. The command carries lucide-image metadata; the shared palette retains its ordinary text-row presentation.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-opfs/view-image-opfs-web-smoke-view-image-canvas-command-main-palette.png",
+      "sha256": "ff3b5c1fcd5797030686a16565b647db016cfea0e0f2a3f93dd423ec37012af1",
+      "bytes": 66320,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/opfs-main-palette.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 18
+      }
+    },
+    {
+      "host": "opfs",
+      "kind": "application-screenshot",
+      "state": "main-review",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "Enter on the real main-window palette opens the existing PNG-first review with an exact prepared preview, concise choices and visible status/actions. Writable fixtures retain independent unsaved notes and both genuine Canvas Undo/Redo branches.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-opfs/view-image-opfs-web-smoke-view-image-canvas-command-main-review.png",
+      "sha256": "f0e67e1f83bbc2465ec29f9d0172609b69a9f0f6015c063d8c73cf6f223e2111",
+      "bytes": 89836,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/opfs-main-review.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 19
+      }
+    },
+    {
+      "host": "opfs",
+      "kind": "application-screenshot",
+      "state": "light-palette",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "The same command is searchable in transient light Appearance; pointer selection invokes the actual command without saving preferences.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-opfs/view-image-opfs-web-smoke-view-image-canvas-command-light-palette.png",
+      "sha256": "85cd3917e2f0d4eb7b41c8a268c7ccfde7d07401a1c6bc9bd943ff78aebb2509",
+      "bytes": 73538,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/opfs-light-palette.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 20
+      }
+    },
+    {
+      "host": "opfs",
+      "kind": "application-screenshot",
+      "state": "light-review",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "The light command-owned review shows the actual prepared PNG and reachable primary choices/status/actions.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-opfs/view-image-opfs-web-smoke-view-image-canvas-command-light-review.png",
+      "sha256": "edd99f0f8c814b1c20d1ab798b7bba0686b961c3e38d590e63b316fff5f95426",
+      "bytes": 89065,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/opfs-light-review.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 21
+      }
+    },
+    {
+      "host": "opfs",
+      "kind": "application-screenshot",
+      "state": "narrow-palette",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "At an actual 420×900 renderer viewport the command palette and its result stay contained and keyboard-accessible.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-opfs/view-image-opfs-web-smoke-view-image-canvas-command-narrow-palette.png",
+      "sha256": "623a313437785003dbb40a8f7fb7e211c58928ebc6b2af517a75fe2ed802caf2",
+      "bytes": 45708,
+      "width": 420,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/opfs-narrow-palette.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 22
+      }
+    },
+    {
+      "host": "opfs",
+      "kind": "application-screenshot",
+      "state": "narrow-review",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "At 420×900 the command opens the actual PNG review with its prepared preview and fixed status/download/cancel visible.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-opfs/view-image-opfs-web-smoke-view-image-canvas-command-narrow-review.png",
+      "sha256": "af7aef26287684ae5b5a27adc62d3e814cdb75c941ec1c7766586cb3697cc6c8",
+      "bytes": 48059,
+      "width": 420,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/opfs-narrow-review.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 23
+      }
+    },
+    {
+      "host": "opfs",
+      "kind": "application-screenshot",
+      "state": "popup-palette",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "Ctrl+P in a genuine 900×700 application popup now places the shared command palette in that popup document. Pointer selection invokes the Canvas command there.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-opfs/view-image-opfs-web-smoke-view-image-canvas-command-popup-palette.png",
+      "sha256": "538a168861c3db406c3480b59c4314996627b86ca3100640f74f113e5ef13983",
+      "bytes": 44077,
+      "width": 900,
+      "height": 700,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/opfs-popup-palette.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 24
+      }
+    },
+    {
+      "host": "opfs",
+      "kind": "application-screenshot",
+      "state": "popup-review",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "The actual popup owns the PNG review and preview; independent main-window drafts remain exact. The popup was hidden/offscreen and never shown or focused at the OS level.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-opfs/view-image-opfs-web-smoke-view-image-canvas-command-popup-review.png",
+      "sha256": "81c15c8c9a15cf030f47f8cbbac8b91418360335ee3bc47aa24f20cfeb25da82",
+      "bytes": 43675,
+      "width": 900,
+      "height": 700,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/opfs-popup-review.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 25
+      }
+    },
+    {
+      "host": "opfs",
+      "kind": "application-screenshot",
+      "state": "return-main",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "After actual popup command/export use, Ctrl+P in the main window moves the same shared palette back to the main document without a duplicate or stranded popup dialog.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-opfs/view-image-opfs-web-smoke-view-image-canvas-command-return-main.png",
+      "sha256": "29e6f99370a6506fc36ec5d673f4811cf97158740a9fcc9c4390dcac2e15d9b6",
+      "bytes": 66320,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/opfs-return-main.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 26
+      }
+    },
+    {
+      "host": "opfs",
+      "kind": "actual-png-output",
+      "state": "command-output",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "Unmodified actual PNG downloaded from the command-opened review. The current four-card local fixture includes a source note and missing file; optional referenced content remains off. Writable fixtures use the known unsaved board and a declared model-API seed with one real Undo and one Redo branch; cached read-only uses its saved board. Existing file-card placeholder typography remains separate rich-export work.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-opfs/view-image-downloads-D5SjXL/Image menus board.png",
+      "sha256": "bed816e5be3f1edf99c640bc26262591f01aeee98f6caf59e6c01b4706b5175c",
+      "bytes": 44974,
+      "width": 1000,
+      "height": 700,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/opfs-command-output.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 27
+      }
+    },
+    {
+      "host": "readonly",
+      "kind": "application-screenshot",
+      "state": "inactive",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "An independent Markdown pane is active. Actual Ctrl+P search omits the Canvas-only image command and leaves the inactive dirty Canvas and notes intact.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-readonly/view-image-readonly-web-smoke-view-image-canvas-command-inactive.png",
+      "sha256": "93271f77fe4738848d57334f044eb97831db7bf4ad95143e48b5ea8c56dd58f7",
+      "bytes": 65448,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/readonly-inactive.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 28
+      }
+    },
+    {
+      "host": "readonly",
+      "kind": "application-screenshot",
+      "state": "hidden",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "An ordinary blank tab hides the pinned Canvas. The real palette shows no Canvas image result; closing this temporary tab preserves the original Canvas owner.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-readonly/view-image-readonly-web-smoke-view-image-canvas-command-hidden.png",
+      "sha256": "8723926cb35f89dd012869c52b982879ac09af7e7e82643cddf126170ba5ae8d",
+      "bytes": 55114,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/readonly-hidden.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 29
+      }
+    },
+    {
+      "host": "readonly",
+      "kind": "application-screenshot",
+      "state": "empty",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "The actual synthetic empty Canvas has no exportable cards, so the real palette omits Export as image without preparing or saving anything.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-readonly/view-image-readonly-web-smoke-view-image-canvas-command-empty.png",
+      "sha256": "878d3d57fbdf09d8c60306f1fda2c97dac0671cb38757e5e33ba449a5f1568c1",
+      "bytes": 55964,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/readonly-empty.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 30
+      }
+    },
+    {
+      "host": "readonly",
+      "kind": "application-screenshot",
+      "state": "main-palette",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "The dark 1400×900 main-window palette shows the exact Export as image command for the active four-card Canvas. The command carries lucide-image metadata; the shared palette retains its ordinary text-row presentation.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-readonly/view-image-readonly-web-smoke-view-image-canvas-command-main-palette.png",
+      "sha256": "5a563ced64b5d2854f09d22bd560f212fcc66f5a5fee10fd6db378f4b3a3c53e",
+      "bytes": 65402,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/readonly-main-palette.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 31
+      }
+    },
+    {
+      "host": "readonly",
+      "kind": "application-screenshot",
+      "state": "main-review",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "Enter on the real main-window palette opens the existing PNG-first review with an exact prepared preview, concise choices and visible status/actions. Writable fixtures retain independent unsaved notes and both genuine Canvas Undo/Redo branches.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-readonly/view-image-readonly-web-smoke-view-image-canvas-command-main-review.png",
+      "sha256": "9bbbbe10a0a86899c72989b0ac110bf361ee9c3d32ea920b5d4162a5c367d614",
+      "bytes": 88181,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/readonly-main-review.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 32
+      }
+    },
+    {
+      "host": "readonly",
+      "kind": "application-screenshot",
+      "state": "light-palette",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "The same command is searchable in transient light Appearance; pointer selection invokes the actual command without saving preferences.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-readonly/view-image-readonly-web-smoke-view-image-canvas-command-light-palette.png",
+      "sha256": "90d7cb45a7b4ed5a4a844a37abd8c48e0c76671eaccb6035cfb150ec3636f954",
+      "bytes": 72681,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/readonly-light-palette.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 33
+      }
+    },
+    {
+      "host": "readonly",
+      "kind": "application-screenshot",
+      "state": "light-review",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "The light command-owned review shows the actual prepared PNG and reachable primary choices/status/actions.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-readonly/view-image-readonly-web-smoke-view-image-canvas-command-light-review.png",
+      "sha256": "ffcbd000a9e6de19eae7d1b34d16411a263cd04ed181c57dbfcdb6bfde681a38",
+      "bytes": 87658,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/readonly-light-review.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 34
+      }
+    },
+    {
+      "host": "readonly",
+      "kind": "application-screenshot",
+      "state": "narrow-palette",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "At an actual 420×900 renderer viewport the command palette and its result stay contained and keyboard-accessible.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-readonly/view-image-readonly-web-smoke-view-image-canvas-command-narrow-palette.png",
+      "sha256": "18e352e0cba4c34e918bd8e6345c475e848dac68f27cafbac2eba8432acce84b",
+      "bytes": 43716,
+      "width": 420,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/readonly-narrow-palette.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 35
+      }
+    },
+    {
+      "host": "readonly",
+      "kind": "application-screenshot",
+      "state": "narrow-review",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "At 420×900 the command opens the actual PNG review with its prepared preview and fixed status/download/cancel visible.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-readonly/view-image-readonly-web-smoke-view-image-canvas-command-narrow-review.png",
+      "sha256": "c1a0f1de14e41511e4ecf9877af78cdf9d31c59c8941f4c8a5141992c093045f",
+      "bytes": 50418,
+      "width": 420,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/readonly-narrow-review.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 36
+      }
+    },
+    {
+      "host": "readonly",
+      "kind": "application-screenshot",
+      "state": "popup-palette",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "Ctrl+P in a genuine 900×700 application popup now places the shared command palette in that popup document. Pointer selection invokes the Canvas command there.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-readonly/view-image-readonly-web-smoke-view-image-canvas-command-popup-palette.png",
+      "sha256": "673f7b18b2f9ec24355a0d6ea561a1cafad0ef46f7ec621f5e26cea05c8078cd",
+      "bytes": 40651,
+      "width": 900,
+      "height": 700,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/readonly-popup-palette.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 37
+      }
+    },
+    {
+      "host": "readonly",
+      "kind": "application-screenshot",
+      "state": "popup-review",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "The actual popup owns the PNG review and preview; independent main-window drafts remain exact. The popup was hidden/offscreen and never shown or focused at the OS level.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-readonly/view-image-readonly-web-smoke-view-image-canvas-command-popup-review.png",
+      "sha256": "e7a863a8e03da7d9731767a63783061d483378b8ec6cd2b1e63920d46ba3f199",
+      "bytes": 42716,
+      "width": 900,
+      "height": 700,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/readonly-popup-review.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 38
+      }
+    },
+    {
+      "host": "readonly",
+      "kind": "application-screenshot",
+      "state": "return-main",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "After actual popup command/export use, Ctrl+P in the main window moves the same shared palette back to the main document without a duplicate or stranded popup dialog.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-readonly/view-image-readonly-web-smoke-view-image-canvas-command-return-main.png",
+      "sha256": "740b3874bfc3d9aee76f88096e942861c8b76dbdd1ef61c81aa6dbd321e7db70",
+      "bytes": 65400,
+      "width": 1400,
+      "height": 900,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/readonly-return-main.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 39
+      }
+    },
+    {
+      "host": "readonly",
+      "kind": "actual-png-output",
+      "state": "command-output",
+      "sourceFingerprint": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+      "caption": "Unmodified actual PNG downloaded from the command-opened review. The current four-card local fixture includes a source note and missing file; optional referenced content remains off. Writable fixtures use the known unsaved board and a declared model-API seed with one real Undo and one Redo branch; cached read-only uses its saved board. Existing file-card placeholder typography remains separate rich-export work.",
+      "source": ".runtime/ui-canvas-command-2026-12-28/candidate-2-readonly/view-image-downloads-gi3ikm/Image menus board.png",
+      "sha256": "ff4906016220a436bf7e18099f02eec45d0e1dd944b7290557d099204786d9f8",
+      "bytes": 42397,
+      "width": 1000,
+      "height": 700,
+      "reviewed": true,
+      "blockers": [],
+      "path": "Docs/Engineering/CanvasExportCommand/2026-12-28/candidate-2/readonly-command-output.png",
+      "visualReview": {
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T00:11:28.719Z",
+        "index": 40
+      }
+    }
+  ]
+}

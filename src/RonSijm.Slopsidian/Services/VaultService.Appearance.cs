@@ -17,8 +17,8 @@ public sealed partial class VaultService
     public async Task<AppearanceAsset> ReadAppearanceAssetAsync(string expectedRoot, string path, CancellationToken cancellationToken = default)
     {
         var parts = path.Split('/');
-        var themeAsset = parts.Length >= 4 && parts.Length <= 10 && parts[0] == ".obsidian" && parts[1] == "themes";
-        var snippetAsset = parts.Length >= 3 && parts.Length <= 9 && parts[0] == ".obsidian" && parts[1] == "snippets";
+        var themeAsset = parts.Length >= 4 && parts.Length <= 10 && parts[0] == configDir && parts[1] == "themes";
+        var snippetAsset = parts.Length >= 3 && parts.Length <= 9 && parts[0] == configDir && parts[1] == "snippets";
         if (!(themeAsset || snippetAsset) || parts.Skip(2).Any(part => part.StartsWith('.') || InvalidPathSegment(part)))
         {
             throw new VaultException("Appearance assets must be non-hidden files inside an installed theme folder or the snippets folder.");
@@ -81,8 +81,8 @@ public sealed partial class VaultService
     public async Task<AppearanceStylesheet> ReadAppearanceCssAsync(string expectedRoot, string path, CancellationToken cancellationToken = default)
     {
         var parts = path.Split('/');
-        if (!(parts.Length == 4 && parts[0] == ".obsidian" &&         parts[1] == "themes" && (parts[3] == "theme.css" || parts[3] == "manifest.json")
-            || parts.Length == 3 && parts[0] == ".obsidian" && parts[1] == "snippets" && parts[2].EndsWith(".css", StringComparison.OrdinalIgnoreCase)))
+        if (!(parts.Length == 4 && parts[0] == configDir &&         parts[1] == "themes" && (parts[3] == "theme.css" || parts[3] == "manifest.json")
+            || parts.Length == 3 && parts[0] == configDir && parts[1] == "snippets" && parts[2].EndsWith(".css", StringComparison.OrdinalIgnoreCase)))
         {
             throw new VaultException("Only installed theme.css and top-level CSS snippet files can be loaded.");
         }

@@ -1,0 +1,89 @@
+{
+  "status": "observed",
+  "scope": "Actual Editor.state, Editor.syncValue and source decorations with actual installed CM fields/transactions; rendering/physical CR display remain separate actual-host evidence.",
+  "productSource": {
+    "path": "client/editor.ts",
+    "sha256": "3e48b79c339b5f0e2f24cd499f9e688a78333e364189c4a68d273c46cc0eb473"
+  },
+  "fixtureSha256": "331a59788703fd740ecf7620070b2bf798e9098d0116c2dee0141d23750f7c9b",
+  "cases": [
+    {
+      "id": "exact-failed-driver7-fixture",
+      "source": "---\ntags: [visible-configuration]\nstatus: visible-configuration\n---\n# Default configuration\r\n\nSynthetic local default workspace.\nconfiguration-advanced-sentinel [[Archive/Hidden]]\n",
+      "sourceSha256": "331a59788703fd740ecf7620070b2bf798e9098d0116c2dee0141d23750f7c9b",
+      "lines": 9,
+      "separator": "\n",
+      "rawRoundTrip": true,
+      "edited": "-OWNED Ω --\ntags: [visible-configuration]\nstatus: visible-configuration\n---\n# Default configuration\r\n\nSynthetic local default workspace.\nconfiguration-advanced-sentinel [[Archive/Hidden]]\n",
+      "status": "passed"
+    },
+    {
+      "id": "mixed-lf-then-crlf",
+      "source": "---\ntags: [fixture]\n---\n# Heading\r\n\nTail Ω\n",
+      "sourceSha256": "dc07e881cab0e20e3e8835d0111f86e8f41d9ef7bfaf93745eff375efbc357e2",
+      "lines": 7,
+      "separator": "\n",
+      "rawRoundTrip": true,
+      "edited": "-OWNED Ω --\ntags: [fixture]\n---\n# Heading\r\n\nTail Ω\n",
+      "status": "passed"
+    },
+    {
+      "id": "mixed-crlf-then-lf",
+      "source": "# First\r\n\n## Second\nTail\r\n",
+      "sourceSha256": "e46bb458b6cc57cf844b56a489a2c340de1556857b0d9b59f15acf7972b4b450",
+      "lines": 5,
+      "separator": "\n",
+      "rawRoundTrip": true,
+      "edited": "#OWNED Ω  First\r\n\n## Second\nTail\r\n",
+      "status": "passed"
+    },
+    {
+      "id": "uniform-lf",
+      "source": "# First\n\n## Second\nTail\n",
+      "sourceSha256": "e73360177576e77cf04da8eeb7f9a5952b6d5c77d77873cf51f8c92d3f079ff8",
+      "lines": 5,
+      "separator": "\n",
+      "rawRoundTrip": true,
+      "edited": "#OWNED Ω  First\n\n## Second\nTail\n",
+      "status": "passed"
+    },
+    {
+      "id": "uniform-crlf",
+      "source": "# First\r\n\r\n## Second\r\nTail\r\n",
+      "sourceSha256": "585077cb3f81307187e7aebbf298792d4bf001f3a0d11711487ba7ab3f91b91c",
+      "lines": 5,
+      "separator": "\r\n",
+      "rawRoundTrip": true,
+      "edited": "#OWNED Ω  First\r\n\r\n## Second\r\nTail\r\n",
+      "status": "passed"
+    },
+    {
+      "id": "standalone-cr-existing-policy",
+      "source": "# CR only\rTail Ω\r",
+      "sourceSha256": "f124512fbdd1b4a13d56bf461598a4074c3f4d01f83ad63aa059f38ad7f5b261",
+      "lines": 1,
+      "separator": "\n",
+      "rawRoundTrip": true,
+      "edited": "#OWNED Ω  CR only\rTail Ω\r",
+      "status": "passed"
+    },
+    {
+      "id": "sync-uniform-crlf-to-mixed",
+      "before": "# Old\r\nTail\r\n",
+      "after": "---\ntags: [visible-configuration]\nstatus: visible-configuration\n---\n# Default configuration\r\n\nSynthetic local default workspace.\nconfiguration-advanced-sentinel [[Archive/Hidden]]\n",
+      "lines": 9,
+      "separator": "\n",
+      "status": "passed"
+    },
+    {
+      "id": "sync-uniform-lf-to-mixed",
+      "before": "# Old\nTail\n",
+      "after": "---\ntags: [visible-configuration]\nstatus: visible-configuration\n---\n# Default configuration\r\n\nSynthetic local default workspace.\nconfiguration-advanced-sentinel [[Archive/Hidden]]\n",
+      "lines": 9,
+      "separator": "\n",
+      "status": "passed"
+    }
+  ],
+  "passed": 8,
+  "failed": 0
+}

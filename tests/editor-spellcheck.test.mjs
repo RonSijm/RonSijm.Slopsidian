@@ -1,3 +1,4 @@
+const flattenSettings = items => items.flatMap(item => item.items ? flattenSettings(item.items) : [item]);
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { EventEmitter } from "node:events";
@@ -96,9 +97,10 @@ test("native word targeting requires the entire exact clicked Unicode word with 
 
 function settingsFixture(value) {
   const calls = [], tab = Object.create(feature.EditorSpellcheckSettings.prototype);
-  const app = { vault: { rootPath: "vault-A" }, changingVault: false, configuration: { async write(previous, data) { calls.push({ previous, data }); return { ...previous, version: "v2", data }; } } };
+  const core = { busy: false, isEnabled: () => true, state: id => ({ id, implemented: true }), on: () => ({}), offref() {} };
+  const app = { core, vault: { rootPath: "vault-A" }, changingVault: false, configuration: { async write(previous, data) { calls.push({ previous, data }); return { ...previous, version: "v2", data }; } } };
   Object.assign(tab, { app, document: { root: "vault-A", id: "app", version: "v1", data: { opaque: { kept: "中文" }, ...(value === undefined ? {} : { spellcheck: value }) } }, writes: Promise.resolve(), saving: 0, unwatch: () => {}, generation: 1,
-    containerEl: { isConnected: true, remove() { this.isConnected = false; } }, pending: new Set(), pages: [], cleanups: [], domState: [], displayed: false, epoch: 0 });
+    containerEl: { isConnected: true, remove() { this.isConnected = false; } }, pending: new Set(), queries: new Map(), queryRoutes: null, pages: [], cleanups: [], domState: [], displayed: false, epoch: 0 });
   return { tab, app, calls };
 }
 test("Editor settings use the opened version, preserve unknown data, and reject invalid or inactive writes", async () => {
@@ -113,7 +115,7 @@ test("Editor settings use the opened version, preserve unknown data, and reject 
   f.app.vault.rootPath = "vault-A"; f.tab.containerEl.isConnected = false; await assert.rejects(f.tab.setControlValue("spellcheck", false), /inactive vault/);
   assert.equal(f.calls.length, 2);
   const invalid = settingsFixture("false"); assert.equal(invalid.tab.getControlValue("spellcheck"), false);
-  assert.match(invalid.tab.getSettingDefinitions().find(row => row.control?.key === "spellcheck").desc, /saved value is invalid/);
+  assert.match(flattenSettings(invalid.tab.getSettingDefinitions()).find(row => row.control?.key === "spellcheck").desc, /saved value is invalid/);
 });
 
 test("a refused versioned settings write keeps its baseline and a queued write cannot follow a vault change", async () => {
@@ -145,7 +147,7 @@ test("closed and still-connected hidden Editor controls cannot save or adopt hel
   const reloading = settingsFixture(true); let finishRead, updated = 0;
   reloading.app.configuration.read = () => new Promise(resolve => { finishRead = resolve; });
   reloading.tab.update = () => { updated++; };
-  const pendingReload = reloading.tab.getSettingDefinitions().at(-1).action();
+  const pendingReload = flattenSettings(reloading.tab.getSettingDefinitions()).at(-1).action();
   for (let i = 0; i < 20 && !finishRead; i++) await Promise.resolve();
   assert.equal(typeof finishRead, "function");
   await reloading.tab.closeSettings(); reloading.tab.containerEl.isConnected = true;
@@ -439,7 +441,7 @@ function fakeDom() {
 test("the actual declarative settings render and later state refresh keep browser spelling management disabled with its host boundary visible", async () => {
   const prior = globalThis.document, dom = fakeDom(); globalThis.document = dom.document;
   try {
-    const f = settingsFixture(true), definition = f.tab.getSettingDefinitions().find(item => item.name === "Spellcheck languages and dictionary");
+    const f = settingsFixture(true), definition = flattenSettings(f.tab.getSettingDefinitions()).find(item => item.aliases?.includes("Spellcheck languages and dictionary"));
     f.tab.containerEl = new dom.Element(); f.tab.containerEl.connected = true; f.tab.getSettingDefinitions = () => [definition];
     await f.tab.showSettings();
     const button = f.tab.containerEl.querySelectorAll("[data-spelling-management-open]")[0], row = f.tab.containerEl.querySelectorAll("[data-spelling-management-entry]")[0];

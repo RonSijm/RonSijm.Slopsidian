@@ -1,0 +1,823 @@
+{
+  "status": "passed",
+  "sourceFingerprint": "91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583",
+  "sourceInputs": 1389,
+  "runtime": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\runtime-hosts-3.json",
+  "driverSha256": "a009fdc83ad0691e098d0644575e0ee3bc6f10e131c79a0139f8eb0d03b600f3",
+  "helper": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\hidden-session.mjs",
+    "sha256": "d45d784da9a0a062a560727649dd591aaf1c6d43af032d7fc9ec2f616eea7959"
+  },
+  "fixture": "Synthetic local native/genuine OPFS/verified cached Git blobs; original1.12.7 static component evidence is separate. No original full-app or deployment claim.",
+  "seed": [
+    {
+      "path": "Home.md",
+      "bytes": 76,
+      "sha256": "ec982ee31ee5cfc1186327855851b084496bffbf0eb30e9eab404cfc46c9760b"
+    },
+    {
+      "path": "Raw.md",
+      "bytes": 63,
+      "sha256": "2d680ad9fa03d8b08a9dfacc2a4ed99dfc5a3bcd909727303c2847bc690fc0e0"
+    },
+    {
+      "path": "VaultLogical.md",
+      "bytes": 23,
+      "sha256": "ad0ca29753f47fb454bc63d9141d64aa14071b8b359e916b07e66cb8ddf75f1f"
+    },
+    {
+      "path": ".obsidian/app.json",
+      "bytes": 223,
+      "sha256": "02da062e26896ae00da83929e9ce33c04b31095823fa5b960c74809e3eb62492"
+    },
+    {
+      "path": ".obsidian/core-plugins.json",
+      "bytes": 26,
+      "sha256": "db9cb5e99c408b53721c9766d9aa03c8d1868cf04c845449684349756f9092dd"
+    },
+    {
+      "path": ".obsidian/appearance.json",
+      "bytes": 30,
+      "sha256": "a80770e1e159d4e9074b88d3a1123e301e1ded4540184ef96ff81cd90906e12e"
+    },
+    {
+      "path": ".obsidian/workspace.json",
+      "bytes": 504,
+      "sha256": "0f9bd47638ac5bb980ee0e35b0be59c4d9629b5f855564190ba6dc003f1582a5"
+    },
+    {
+      "path": ".obsidian/adapter-raw/Hidden.txt",
+      "bytes": 63,
+      "sha256": "2d680ad9fa03d8b08a9dfacc2a4ed99dfc5a3bcd909727303c2847bc690fc0e0"
+    },
+    {
+      "path": ".alternate/app.json",
+      "bytes": 224,
+      "sha256": "c8d3cd693eaee0d20be9896c11dcdf736c9f398bd203e16d7c8c5c1f29379608"
+    },
+    {
+      "path": ".alternate/core-plugins.json",
+      "bytes": 26,
+      "sha256": "db9cb5e99c408b53721c9766d9aa03c8d1868cf04c845449684349756f9092dd"
+    },
+    {
+      "path": ".alternate/appearance.json",
+      "bytes": 30,
+      "sha256": "a80770e1e159d4e9074b88d3a1123e301e1ded4540184ef96ff81cd90906e12e"
+    },
+    {
+      "path": ".alternate/workspace.json",
+      "bytes": 504,
+      "sha256": "0f9bd47638ac5bb980ee0e35b0be59c4d9629b5f855564190ba6dc003f1582a5"
+    },
+    {
+      "path": ".alternate/adapter-raw/Hidden.txt",
+      "bytes": 63,
+      "sha256": "2d680ad9fa03d8b08a9dfacc2a4ed99dfc5a3bcd909727303c2847bc690fc0e0"
+    }
+  ],
+  "hosts": {
+    "native": {
+      "status": "passed",
+      "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\fixture",
+      "profile": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\profile",
+      "name": "Budget-610c5c29-dd22-4171-9b19-80c4797fb5da",
+      "localId": "browser-vault:f19a00ba-9245-4895-be28-a728fd7dad9e",
+      "cache": null,
+      "processes": {
+        "current": {
+          "status": "passed",
+          "sourceFingerprint": "91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583",
+          "externalRequests": [],
+          "probe": {
+            "root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\fixture",
+            "configurationOwner": "b4c66457853244fb9d7c2466c19b1fa0",
+            "configDir": ".alternate",
+            "readOnly": false,
+            "phase": "current",
+            "checks": [
+              "Actual public adapter text/binary reads retain both leading markers and embedded Unicode while ordinary Vault stays logical.",
+              "Actual public process sees raw BOMs; exact writes add/remove them, and text/process/binary append share byte-exact FIFO.",
+              "Ordinary Vault writes remain logical/BOM-preserving; complete opaque configuration adopts the exact public adapter bytes."
+            ],
+            "expected": {
+              "Raw.md": "# Exact caller text Ω\r\nBOM removal is explicit.\r\nCompleted raw adapter operations without changing the note through its editor.\r\n",
+              ".alternate/adapter-raw/Hidden.txt": "# Exact caller text Ω\r\nBOM removal is explicit.\r\nCompleted raw adapter operations without changing the note through its editor.\r\n",
+              "VaultLogical.md": "﻿# Logical edit preserves its existing marker\r\n",
+              ".alternate/app.json": "{\"settingsPopoutWindow\":false,\"markdownAutosave\":false,\"livePreview\":false,\"marker\":\".alternate\",\"future\":{\"keep\":[null,\"Ω\",{\"exact\":\"Café\"}]},\"adapterRaw\":\"acknowledged\",\"opaqueAdapter\":{\"keep\":[null,\"Ω\",\"Café\"]}}\r\n"
+            },
+            "ordinaryLogicalText": "# Exact caller text Ω\r\nBOM removal is explicit.\r\nCompleted raw adapter operations without changing the note through its editor.\r\n",
+            "hiddenHasTFile": false,
+            "boundary": {
+              "externalFetches": [],
+              "pickerCalls": 0,
+              "clipboardCalls": [],
+              "externalOpens": [],
+              "internalSettingsPopupRefusals": []
+            }
+          },
+          "stored": [
+            {
+              "path": "Home.md",
+              "bytes": 76,
+              "sha256": "ec982ee31ee5cfc1186327855851b084496bffbf0eb30e9eab404cfc46c9760b"
+            },
+            {
+              "path": ".obsidian/app.json",
+              "bytes": 223,
+              "sha256": "02da062e26896ae00da83929e9ce33c04b31095823fa5b960c74809e3eb62492"
+            },
+            {
+              "path": ".obsidian/core-plugins.json",
+              "bytes": 26,
+              "sha256": "db9cb5e99c408b53721c9766d9aa03c8d1868cf04c845449684349756f9092dd"
+            },
+            {
+              "path": ".obsidian/appearance.json",
+              "bytes": 30,
+              "sha256": "a80770e1e159d4e9074b88d3a1123e301e1ded4540184ef96ff81cd90906e12e"
+            },
+            {
+              "path": ".obsidian/workspace.json",
+              "bytes": 504,
+              "sha256": "0f9bd47638ac5bb980ee0e35b0be59c4d9629b5f855564190ba6dc003f1582a5"
+            },
+            {
+              "path": ".obsidian/adapter-raw/Hidden.txt",
+              "bytes": 63,
+              "sha256": "2d680ad9fa03d8b08a9dfacc2a4ed99dfc5a3bcd909727303c2847bc690fc0e0"
+            },
+            {
+              "path": ".alternate/core-plugins.json",
+              "bytes": 26,
+              "sha256": "db9cb5e99c408b53721c9766d9aa03c8d1868cf04c845449684349756f9092dd"
+            },
+            {
+              "path": ".alternate/appearance.json",
+              "bytes": 30,
+              "sha256": "a80770e1e159d4e9074b88d3a1123e301e1ded4540184ef96ff81cd90906e12e"
+            },
+            {
+              "path": ".alternate/workspace.json",
+              "bytes": 504,
+              "sha256": "0f9bd47638ac5bb980ee0e35b0be59c4d9629b5f855564190ba6dc003f1582a5"
+            },
+            {
+              "path": "Raw.md",
+              "bytes": 130,
+              "sha256": "3e672f1f0c0616b54050cfd73c47ceaed1464b38fa71e54b9c9367a00c4e2084"
+            },
+            {
+              "path": ".alternate/adapter-raw/Hidden.txt",
+              "bytes": 130,
+              "sha256": "3e672f1f0c0616b54050cfd73c47ceaed1464b38fa71e54b9c9367a00c4e2084"
+            },
+            {
+              "path": "VaultLogical.md",
+              "bytes": 49,
+              "sha256": "c498c624a3d496fe3d3ee208d1a2a5b7f5b3260c197a9d284e260b2c6a9fe179"
+            },
+            {
+              "path": ".alternate/app.json",
+              "bytes": 222,
+              "sha256": "76c83b3f227a684a1fc911b8da10445218c1881702af4d1421b9f7ae99645b56"
+            }
+          ],
+          "nativeFileUrl": "file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-adapters-2026-12-30b/.runtime/native-exit-diagnostic-2/native/fixture/Raw.md",
+          "capture": {
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\current\\raw-adapter-source.png",
+            "sha256": "cb0b6df8eeb9f94126883a507f78cdd7b66f68c17af5ad59a36a4a58f51e4790",
+            "bytes": 32962,
+            "geometry": {
+              "x": 345,
+              "y": 156.00625610351562,
+              "width": 935,
+              "height": 135.0625,
+              "viewport": {
+                "width": 1280,
+                "height": 900
+              },
+              "text": "⌄\n⌄\n# Exact caller text Ω\nBOM removal is explicit.\nCompleted raw adapter operations without changing the note through its editor.\n\n"
+            },
+            "reviewed": false,
+            "caption": "Synthetic local native current: actual Source editor after public adapter raw-byte checks. Full BOM/byte, configuration and readonly results are in the bound probe/report; image alone does not establish backend parity or deployment."
+          },
+          "nativeExitTrace": {
+            "sourceFingerprint": "91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583",
+            "observerPid": 66252,
+            "ready": {
+              "status": "observing",
+              "sourceFingerprint": "91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583",
+              "actors": [
+                {
+                  "pid": 39960,
+                  "roles": [
+                    "launcher",
+                    "cdp-browser"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:39.3070187Z"
+                },
+                {
+                  "pid": 15712,
+                  "roles": [
+                    "backend"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:39.4920156Z"
+                },
+                {
+                  "pid": 50156,
+                  "roles": [
+                    "cdp-renderer"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:40.0977553Z"
+                },
+                {
+                  "pid": 74852,
+                  "roles": [
+                    "cdp-GPU"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:39.4820578Z"
+                },
+                {
+                  "pid": 58852,
+                  "roles": [
+                    "cdp-network.mojom.NetworkService"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:39.5099484Z"
+                }
+              ]
+            },
+            "helpers": [
+              {
+                "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-trace.mjs",
+                "sha256": "593f5820f5d173251e559ec47987eeddac3c9a28a22779f5fd356d61287e57d7"
+              },
+              {
+                "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-observer\\bin\\Release\\net10.0\\NativeExitObserver.dll",
+                "sha256": "987c767e11c816dc00eff0a0b817ed6a482726b25d235b266b1a28827286e6a8"
+              },
+              {
+                "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-observer\\Program.cs",
+                "sha256": "43cfbfd0fba335587ceee797a5af626ae53d1c157c7563dcd4169f75337a6298"
+              },
+              {
+                "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-observer\\NativeExitObserver.csproj",
+                "sha256": "cdd6f0b4e4b9c72196431282fc7f42508e52e0f6a10b88a948a157bbdabd220b"
+              }
+            ],
+            "clock": "Node performance.now milliseconds; Windows observer has its own stopwatch and UTC",
+            "events": [
+              {
+                "kind": "normal-close-request",
+                "atMs": 3679.2362,
+                "utc": "2026-12-30T20:45:42.700Z"
+              },
+              {
+                "kind": "owned-host-log",
+                "line": "SMOKE_WINDOW_STATE {\"id\":1,\"title\":\"Slopsidian\",\"reason\":\"closed\",\"background\":true,\"at\":\"2026-12-30T20:45:42.731Z\",\"destroyed\":true,\"isVisible\":false,\"isFocused\":false,\"events\":{\"show\":0,\"hide\":0,\"focus\":0,\"blur\":0}}",
+                "atMs": 3715.6487,
+                "utc": "2026-12-30T20:45:42.736Z"
+              },
+              {
+                "kind": "owned-host-log",
+                "line": "      Application is shutting down...",
+                "atMs": 3736.4521,
+                "utc": "2026-12-30T20:45:42.757Z"
+              },
+              {
+                "kind": "launcher-node-exit",
+                "atMs": 4081.0997,
+                "utc": "2026-12-30T20:45:43.101Z",
+                "code": 0,
+                "signal": null
+              },
+              {
+                "kind": "close-helper-returned",
+                "atMs": 4085.933,
+                "utc": "2026-12-30T20:45:43.106Z",
+                "result": {
+                  "sessionStatus": "passed",
+                  "error": null
+                }
+              }
+            ],
+            "observerExit": {
+              "code": 0,
+              "signal": null
+            },
+            "observerSpawnError": null,
+            "summary": {
+              "status": "all-owned-kernel-handles-exited",
+              "elapsedMs": 465.9393,
+              "actors": [
+                {
+                  "pid": 39960,
+                  "roles": [
+                    "launcher",
+                    "cdp-browser"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:39.3070187Z",
+                  "exited": true
+                },
+                {
+                  "pid": 15712,
+                  "roles": [
+                    "backend"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:39.4920156Z",
+                  "exited": true
+                },
+                {
+                  "pid": 50156,
+                  "roles": [
+                    "cdp-renderer"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:40.0977553Z",
+                  "exited": true
+                },
+                {
+                  "pid": 74852,
+                  "roles": [
+                    "cdp-GPU"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:39.4820578Z",
+                  "exited": true
+                },
+                {
+                  "pid": 58852,
+                  "roles": [
+                    "cdp-network.mojom.NetworkService"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:39.5099484Z",
+                  "exited": true
+                }
+              ]
+            }
+          },
+          "session": {
+            "host": "native",
+            "status": "passed",
+            "startedAt": "2026-12-30T20:45:39.299Z",
+            "mode": "background",
+            "exceptions": [],
+            "consoleErrors": [],
+            "dialogs": [],
+            "pid": 39960,
+            "shellMs": 1514.8569000000002,
+            "exit": {
+              "exitCode": 0,
+              "signal": null
+            },
+            "shutdown": {
+              "exited": true,
+              "forced": false,
+              "elapsedMs": 394.3463999999999,
+              "deadlineMs": 10000
+            },
+            "windows": {
+              "count": 1,
+              "show": 0,
+              "focus": 0,
+              "states": [
+                {
+                  "id": 1,
+                  "title": "Slopsidian",
+                  "reason": "created",
+                  "background": true,
+                  "at": "2026-12-30T20:45:40.079Z",
+                  "destroyed": false,
+                  "isVisible": false,
+                  "isFocused": false,
+                  "events": {
+                    "show": 0,
+                    "hide": 0,
+                    "focus": 0,
+                    "blur": 0
+                  }
+                },
+                {
+                  "id": 1,
+                  "title": "Slopsidian",
+                  "reason": "closed",
+                  "background": true,
+                  "at": "2026-12-30T20:45:42.731Z",
+                  "destroyed": true,
+                  "isVisible": false,
+                  "isFocused": false,
+                  "events": {
+                    "show": 0,
+                    "hide": 0,
+                    "focus": 0,
+                    "blur": 0
+                  }
+                }
+              ]
+            },
+            "errorLogAudit": {
+              "status": "passed",
+              "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\current\\session\\native-performance-errors.jsonl",
+              "nativePaths": [
+                "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\owned-data\\smoke-profile-budget\\logs\\errors-2026-12-30.jsonl"
+              ],
+              "records": 0,
+              "expected": 0,
+              "unexpected": [],
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "includesFinalTeardown": true
+            }
+          },
+          "teardown": {
+            "windows": 1,
+            "finalTeardown": true,
+            "normalUnforcedShutdown": true,
+            "errorRecords": 0
+          }
+        },
+        "restart": {
+          "status": "passed",
+          "sourceFingerprint": "91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583",
+          "externalRequests": [],
+          "probe": {
+            "root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\fixture",
+            "configurationOwner": "e264528e4f404bc5b506aa0ad058eaf9",
+            "configDir": ".alternate",
+            "readOnly": false,
+            "phase": "restart",
+            "checks": [
+              "A fresh process reads every acknowledged raw file byte exactly without reseeding."
+            ],
+            "expected": {
+              "Raw.md": "# Exact caller text Ω\r\nBOM removal is explicit.\r\nCompleted raw adapter operations without changing the note through its editor.\r\n",
+              ".alternate/adapter-raw/Hidden.txt": "# Exact caller text Ω\r\nBOM removal is explicit.\r\nCompleted raw adapter operations without changing the note through its editor.\r\n",
+              "VaultLogical.md": "﻿# Logical edit preserves its existing marker\r\n",
+              ".alternate/app.json": "{\"settingsPopoutWindow\":false,\"markdownAutosave\":false,\"livePreview\":false,\"marker\":\".alternate\",\"future\":{\"keep\":[null,\"Ω\",{\"exact\":\"Café\"}]},\"adapterRaw\":\"acknowledged\",\"opaqueAdapter\":{\"keep\":[null,\"Ω\",\"Café\"]}}\r\n"
+            },
+            "ordinaryLogicalText": "# Exact caller text Ω\r\nBOM removal is explicit.\r\nCompleted raw adapter operations without changing the note through its editor.\r\n",
+            "hiddenHasTFile": false,
+            "boundary": {
+              "externalFetches": [],
+              "pickerCalls": 0,
+              "clipboardCalls": [],
+              "externalOpens": [],
+              "internalSettingsPopupRefusals": []
+            }
+          },
+          "stored": [
+            {
+              "path": "Home.md",
+              "bytes": 76,
+              "sha256": "ec982ee31ee5cfc1186327855851b084496bffbf0eb30e9eab404cfc46c9760b"
+            },
+            {
+              "path": ".obsidian/app.json",
+              "bytes": 223,
+              "sha256": "02da062e26896ae00da83929e9ce33c04b31095823fa5b960c74809e3eb62492"
+            },
+            {
+              "path": ".obsidian/core-plugins.json",
+              "bytes": 26,
+              "sha256": "db9cb5e99c408b53721c9766d9aa03c8d1868cf04c845449684349756f9092dd"
+            },
+            {
+              "path": ".obsidian/appearance.json",
+              "bytes": 30,
+              "sha256": "a80770e1e159d4e9074b88d3a1123e301e1ded4540184ef96ff81cd90906e12e"
+            },
+            {
+              "path": ".obsidian/workspace.json",
+              "bytes": 504,
+              "sha256": "0f9bd47638ac5bb980ee0e35b0be59c4d9629b5f855564190ba6dc003f1582a5"
+            },
+            {
+              "path": ".obsidian/adapter-raw/Hidden.txt",
+              "bytes": 63,
+              "sha256": "2d680ad9fa03d8b08a9dfacc2a4ed99dfc5a3bcd909727303c2847bc690fc0e0"
+            },
+            {
+              "path": ".alternate/core-plugins.json",
+              "bytes": 26,
+              "sha256": "db9cb5e99c408b53721c9766d9aa03c8d1868cf04c845449684349756f9092dd"
+            },
+            {
+              "path": ".alternate/appearance.json",
+              "bytes": 30,
+              "sha256": "a80770e1e159d4e9074b88d3a1123e301e1ded4540184ef96ff81cd90906e12e"
+            },
+            {
+              "path": ".alternate/workspace.json",
+              "bytes": 504,
+              "sha256": "0f9bd47638ac5bb980ee0e35b0be59c4d9629b5f855564190ba6dc003f1582a5"
+            },
+            {
+              "path": "Raw.md",
+              "bytes": 130,
+              "sha256": "3e672f1f0c0616b54050cfd73c47ceaed1464b38fa71e54b9c9367a00c4e2084"
+            },
+            {
+              "path": ".alternate/adapter-raw/Hidden.txt",
+              "bytes": 130,
+              "sha256": "3e672f1f0c0616b54050cfd73c47ceaed1464b38fa71e54b9c9367a00c4e2084"
+            },
+            {
+              "path": "VaultLogical.md",
+              "bytes": 49,
+              "sha256": "c498c624a3d496fe3d3ee208d1a2a5b7f5b3260c197a9d284e260b2c6a9fe179"
+            },
+            {
+              "path": ".alternate/app.json",
+              "bytes": 222,
+              "sha256": "76c83b3f227a684a1fc911b8da10445218c1881702af4d1421b9f7ae99645b56"
+            }
+          ],
+          "nativeFileUrl": "file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-adapters-2026-12-30b/.runtime/native-exit-diagnostic-2/native/fixture/Raw.md",
+          "capture": {
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\restart\\raw-adapter-source.png",
+            "sha256": "2d04bfe90078b91a5e7370d9016d077f984324de0459582e351fd0b87802a02b",
+            "bytes": 28940,
+            "geometry": {
+              "x": 345,
+              "y": 156.00625610351562,
+              "width": 935,
+              "height": 135.0625,
+              "viewport": {
+                "width": 1280,
+                "height": 900
+              },
+              "text": "⌄\n⌄\n# Exact caller text Ω\nBOM removal is explicit.\nCompleted raw adapter operations without changing the note through its editor.\n\n"
+            },
+            "reviewed": false,
+            "caption": "Synthetic local native restart: actual Source editor after public adapter raw-byte checks. Full BOM/byte, configuration and readonly results are in the bound probe/report; image alone does not establish backend parity or deployment."
+          },
+          "nativeExitTrace": {
+            "sourceFingerprint": "91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583",
+            "observerPid": 41856,
+            "ready": {
+              "status": "observing",
+              "sourceFingerprint": "91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583",
+              "actors": [
+                {
+                  "pid": 664,
+                  "roles": [
+                    "launcher",
+                    "cdp-browser"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:44.0894232Z"
+                },
+                {
+                  "pid": 67780,
+                  "roles": [
+                    "backend"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:44.2519671Z"
+                },
+                {
+                  "pid": 73356,
+                  "roles": [
+                    "cdp-renderer"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:44.8458505Z"
+                },
+                {
+                  "pid": 70644,
+                  "roles": [
+                    "cdp-GPU"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:44.2308997Z"
+                },
+                {
+                  "pid": 70884,
+                  "roles": [
+                    "cdp-network.mojom.NetworkService"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:44.2660046Z"
+                }
+              ]
+            },
+            "helpers": [
+              {
+                "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-trace.mjs",
+                "sha256": "593f5820f5d173251e559ec47987eeddac3c9a28a22779f5fd356d61287e57d7"
+              },
+              {
+                "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-observer\\bin\\Release\\net10.0\\NativeExitObserver.dll",
+                "sha256": "987c767e11c816dc00eff0a0b817ed6a482726b25d235b266b1a28827286e6a8"
+              },
+              {
+                "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-observer\\Program.cs",
+                "sha256": "43cfbfd0fba335587ceee797a5af626ae53d1c157c7563dcd4169f75337a6298"
+              },
+              {
+                "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-observer\\NativeExitObserver.csproj",
+                "sha256": "cdd6f0b4e4b9c72196431282fc7f42508e52e0f6a10b88a948a157bbdabd220b"
+              }
+            ],
+            "clock": "Node performance.now milliseconds; Windows observer has its own stopwatch and UTC",
+            "events": [
+              {
+                "kind": "normal-close-request",
+                "atMs": 7476.9007,
+                "utc": "2026-12-30T20:45:46.497Z"
+              },
+              {
+                "kind": "owned-host-log",
+                "line": "SMOKE_WINDOW_STATE {\"id\":1,\"title\":\"Slopsidian\",\"reason\":\"closed\",\"background\":true,\"at\":\"2026-12-30T20:45:46.519Z\",\"destroyed\":true,\"isVisible\":false,\"isFocused\":false,\"events\":{\"show\":0,\"hide\":0,\"focus\":0,\"blur\":0}}",
+                "atMs": 7499.1724,
+                "utc": "2026-12-30T20:45:46.519Z"
+              },
+              {
+                "kind": "owned-host-log",
+                "line": "      Application is shutting down...",
+                "atMs": 7509.658,
+                "utc": "2026-12-30T20:45:46.530Z"
+              },
+              {
+                "kind": "launcher-node-exit",
+                "atMs": 7722.5347,
+                "utc": "2026-12-30T20:45:46.743Z",
+                "code": 0,
+                "signal": null
+              },
+              {
+                "kind": "close-helper-returned",
+                "atMs": 7725.3827,
+                "utc": "2026-12-30T20:45:46.746Z",
+                "result": {
+                  "sessionStatus": "passed",
+                  "error": null
+                }
+              }
+            ],
+            "observerExit": {
+              "code": 0,
+              "signal": null
+            },
+            "observerSpawnError": null,
+            "summary": {
+              "status": "all-owned-kernel-handles-exited",
+              "elapsedMs": 370.9283,
+              "actors": [
+                {
+                  "pid": 664,
+                  "roles": [
+                    "launcher",
+                    "cdp-browser"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:44.0894232Z",
+                  "exited": true
+                },
+                {
+                  "pid": 67780,
+                  "roles": [
+                    "backend"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:44.2519671Z",
+                  "exited": true
+                },
+                {
+                  "pid": 73356,
+                  "roles": [
+                    "cdp-renderer"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:44.8458505Z",
+                  "exited": true
+                },
+                {
+                  "pid": 70644,
+                  "roles": [
+                    "cdp-GPU"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:44.2308997Z",
+                  "exited": true
+                },
+                {
+                  "pid": 70884,
+                  "roles": [
+                    "cdp-network.mojom.NetworkService"
+                  ],
+                  "createdUtc": "2026-12-30T20:45:44.2660046Z",
+                  "exited": true
+                }
+              ]
+            }
+          },
+          "session": {
+            "host": "native",
+            "status": "passed",
+            "startedAt": "2026-12-30T20:45:44.080Z",
+            "mode": "background",
+            "exceptions": [],
+            "consoleErrors": [],
+            "dialogs": [],
+            "pid": 664,
+            "shellMs": 1531.0299000000005,
+            "exit": {
+              "exitCode": 0,
+              "signal": null
+            },
+            "shutdown": {
+              "exited": true,
+              "forced": false,
+              "elapsedMs": 238.79680000000008,
+              "deadlineMs": 10000
+            },
+            "windows": {
+              "count": 1,
+              "show": 0,
+              "focus": 0,
+              "states": [
+                {
+                  "id": 1,
+                  "title": "Slopsidian",
+                  "reason": "created",
+                  "background": true,
+                  "at": "2026-12-30T20:45:44.832Z",
+                  "destroyed": false,
+                  "isVisible": false,
+                  "isFocused": false,
+                  "events": {
+                    "show": 0,
+                    "hide": 0,
+                    "focus": 0,
+                    "blur": 0
+                  }
+                },
+                {
+                  "id": 1,
+                  "title": "Slopsidian",
+                  "reason": "closed",
+                  "background": true,
+                  "at": "2026-12-30T20:45:46.519Z",
+                  "destroyed": true,
+                  "isVisible": false,
+                  "isFocused": false,
+                  "events": {
+                    "show": 0,
+                    "hide": 0,
+                    "focus": 0,
+                    "blur": 0
+                  }
+                }
+              ]
+            },
+            "errorLogAudit": {
+              "status": "passed",
+              "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\restart\\session\\native-performance-errors.jsonl",
+              "nativePaths": [
+                "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\owned-data\\smoke-profile-budget\\logs\\errors-2026-12-30.jsonl"
+              ],
+              "records": 0,
+              "expected": 0,
+              "unexpected": [],
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "includesFinalTeardown": true
+            }
+          },
+          "teardown": {
+            "windows": 1,
+            "finalTeardown": true,
+            "normalUnforcedShutdown": true,
+            "errorRecords": 0
+          }
+        }
+      },
+      "captures": [
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\current\\raw-adapter-source.png",
+          "sha256": "cb0b6df8eeb9f94126883a507f78cdd7b66f68c17af5ad59a36a4a58f51e4790",
+          "bytes": 32962,
+          "geometry": {
+            "x": 345,
+            "y": 156.00625610351562,
+            "width": 935,
+            "height": 135.0625,
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "text": "⌄\n⌄\n# Exact caller text Ω\nBOM removal is explicit.\nCompleted raw adapter operations without changing the note through its editor.\n\n"
+          },
+          "reviewed": false,
+          "caption": "Synthetic local native current: actual Source editor after public adapter raw-byte checks. Full BOM/byte, configuration and readonly results are in the bound probe/report; image alone does not establish backend parity or deployment."
+        },
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\native\\restart\\raw-adapter-source.png",
+          "sha256": "2d04bfe90078b91a5e7370d9016d077f984324de0459582e351fd0b87802a02b",
+          "bytes": 28940,
+          "geometry": {
+            "x": 345,
+            "y": 156.00625610351562,
+            "width": 935,
+            "height": 135.0625,
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "text": "⌄\n⌄\n# Exact caller text Ω\nBOM removal is explicit.\nCompleted raw adapter operations without changing the note through its editor.\n\n"
+          },
+          "reviewed": false,
+          "caption": "Synthetic local native restart: actual Source editor after public adapter raw-byte checks. Full BOM/byte, configuration and readonly results are in the bound probe/report; image alone does not establish backend parity or deployment."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,643 @@
+{
+  "status": "passed",
+  "sourceBinding": {
+    "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+    "methods": [
+      {
+        "name": "getClickableTokenAt",
+        "offset": 2405334,
+        "sha256": "09327c78ca8947a894cb5e38e8e5bb7767b9bb0a9ee8a813aa02ff916798f34c",
+        "length": 2538
+      },
+      {
+        "name": "getClickableTokenHref",
+        "offset": 2418685,
+        "sha256": "0478f0029646c8af941d300a86e2389cecd790d7f5bb64eb7da32426f53a86da",
+        "length": 325
+      }
+    ],
+    "modelRawSha256": "195828f7617c6b1e3976f700c5c703d399603b902187b0be1b5c857e8a516daf",
+    "helperRawSha256": "42b115d3608281bf89ef2bf88414210a1290480461ed340425cf6de606cd0d75"
+  },
+  "cases": 17,
+  "results": [
+    {
+      "id": "wiki-0",
+      "native": {
+        "type": "internal-link",
+        "text": "Note#Heading",
+        "from": 9,
+        "to": 29,
+        "href": null
+      },
+      "actual": {
+        "type": "internal-link",
+        "text": "Note#Heading",
+        "from": 7,
+        "to": 31,
+        "editFrom": 9,
+        "editTo": 29,
+        "wiki": true,
+        "target": {
+          "path": "Note",
+          "subpath": "#Heading"
+        }
+      },
+      "declaredTokens": [
+        {
+          "from": 7,
+          "to": 9,
+          "style": "formatting-link"
+        },
+        {
+          "from": 9,
+          "to": 29,
+          "style": "hmd-internal-link"
+        },
+        {
+          "from": 29,
+          "to": 31,
+          "style": "formatting-link"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "wiki-1",
+      "native": {
+        "type": "internal-link",
+        "text": "Embed.md",
+        "from": 3,
+        "to": 17,
+        "href": null
+      },
+      "actual": {
+        "type": "internal-link",
+        "text": "Embed.md",
+        "from": 0,
+        "to": 19,
+        "editFrom": 3,
+        "editTo": 17,
+        "wiki": true,
+        "target": {
+          "path": "Embed.md",
+          "subpath": ""
+        }
+      },
+      "declaredTokens": [
+        {
+          "from": 0,
+          "to": 3,
+          "style": "formatting-link"
+        },
+        {
+          "from": 3,
+          "to": 17,
+          "style": "hmd-internal-link"
+        },
+        {
+          "from": 17,
+          "to": 19,
+          "style": "formatting-link"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "wiki-2",
+      "native": {
+        "type": "internal-link",
+        "text": "Note",
+        "from": 2,
+        "to": 21,
+        "href": null
+      },
+      "actual": {
+        "type": "internal-link",
+        "text": "Note",
+        "from": 0,
+        "to": 23,
+        "editFrom": 2,
+        "editTo": 21,
+        "wiki": true,
+        "target": {
+          "path": "Note",
+          "subpath": ""
+        }
+      },
+      "declaredTokens": [
+        {
+          "from": 0,
+          "to": 2,
+          "style": "formatting-link"
+        },
+        {
+          "from": 2,
+          "to": 21,
+          "style": "hmd-internal-link"
+        },
+        {
+          "from": 21,
+          "to": 23,
+          "style": "formatting-link"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "wiki-3",
+      "native": {
+        "type": "internal-link",
+        "text": "A%23B.md#Heading",
+        "from": 2,
+        "to": 18,
+        "href": null
+      },
+      "actual": {
+        "type": "internal-link",
+        "text": "A%23B.md#Heading",
+        "from": 0,
+        "to": 20,
+        "editFrom": 2,
+        "editTo": 18,
+        "wiki": true,
+        "target": {
+          "path": "A%23B.md",
+          "subpath": "#Heading"
+        }
+      },
+      "declaredTokens": [
+        {
+          "from": 0,
+          "to": 2,
+          "style": "formatting-link"
+        },
+        {
+          "from": 2,
+          "to": 18,
+          "style": "hmd-internal-link"
+        },
+        {
+          "from": 18,
+          "to": 20,
+          "style": "formatting-link"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "markdown-4",
+      "native": {
+        "type": "internal-link",
+        "text": "A B.md#Heading",
+        "from": 10,
+        "to": 26,
+        "href": null
+      },
+      "actual": {
+        "from": 0,
+        "to": 27,
+        "editFrom": 10,
+        "editTo": 26,
+        "type": "internal-link",
+        "text": "A B.md#Heading",
+        "wiki": false,
+        "target": {
+          "path": "A B.md",
+          "subpath": "#Heading"
+        }
+      },
+      "declaredTokens": [
+        {
+          "from": 0,
+          "to": 10,
+          "style": "link"
+        },
+        {
+          "from": 10,
+          "to": 26,
+          "style": "string url"
+        },
+        {
+          "from": 26,
+          "to": 27,
+          "style": "formatting-link"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "markdown-5",
+      "native": {
+        "type": "internal-link",
+        "text": "A%20.md",
+        "from": 10,
+        "to": 19,
+        "href": null
+      },
+      "actual": {
+        "from": 0,
+        "to": 20,
+        "editFrom": 10,
+        "editTo": 19,
+        "type": "internal-link",
+        "text": "A%20.md",
+        "wiki": false,
+        "target": {
+          "path": "A%20.md",
+          "subpath": ""
+        }
+      },
+      "declaredTokens": [
+        {
+          "from": 0,
+          "to": 10,
+          "style": "link"
+        },
+        {
+          "from": 10,
+          "to": 19,
+          "style": "string url"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "style": "formatting-link"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "markdown-6",
+      "native": {
+        "type": "internal-link",
+        "text": "A%23B.md",
+        "from": 10,
+        "to": 18,
+        "href": null
+      },
+      "actual": {
+        "from": 0,
+        "to": 19,
+        "editFrom": 10,
+        "editTo": 18,
+        "type": "internal-link",
+        "text": "A%23B.md",
+        "wiki": false,
+        "target": {
+          "path": "A#B.md",
+          "subpath": ""
+        }
+      },
+      "declaredTokens": [
+        {
+          "from": 0,
+          "to": 10,
+          "style": "link"
+        },
+        {
+          "from": 10,
+          "to": 18,
+          "style": "string url"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "style": "formatting-link"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "markdown-7",
+      "native": {
+        "type": "external-link",
+        "text": "https://example.com/%CE%A9",
+        "from": 10,
+        "to": 31,
+        "href": "https://example.com/%CE%A9"
+      },
+      "actual": {
+        "from": 0,
+        "to": 32,
+        "editFrom": 10,
+        "editTo": 31,
+        "type": "external-link",
+        "text": "https://example.com/%CE%A9",
+        "href": "https://example.com/%CE%A9"
+      },
+      "declaredTokens": [
+        {
+          "from": 0,
+          "to": 10,
+          "style": "link"
+        },
+        {
+          "from": 10,
+          "to": 31,
+          "style": "string url"
+        },
+        {
+          "from": 31,
+          "to": 32,
+          "style": "formatting-link"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "markdown-8",
+      "native": {
+        "type": "external-link",
+        "text": "mailto:person@example.com",
+        "from": 10,
+        "to": 35,
+        "href": "mailto:person@example.com"
+      },
+      "actual": {
+        "from": 0,
+        "to": 36,
+        "editFrom": 10,
+        "editTo": 35,
+        "type": "external-link",
+        "text": "mailto:person@example.com",
+        "href": "mailto:person@example.com"
+      },
+      "declaredTokens": [
+        {
+          "from": 0,
+          "to": 10,
+          "style": "link"
+        },
+        {
+          "from": 10,
+          "to": 35,
+          "style": "string url"
+        },
+        {
+          "from": 35,
+          "to": 36,
+          "style": "formatting-link"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "autolink-9",
+      "native": {
+        "type": "external-link",
+        "text": "https://example.com/path",
+        "from": 0,
+        "to": 24,
+        "href": "https://example.com/path"
+      },
+      "actual": {
+        "from": 0,
+        "to": 24,
+        "editFrom": 0,
+        "editTo": 24,
+        "type": "external-link",
+        "text": "https://example.com/path",
+        "href": "https://example.com/path"
+      },
+      "declaredTokens": [
+        {
+          "from": 0,
+          "to": 24,
+          "style": "url"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "autolink-10",
+      "native": {
+        "type": "external-link",
+        "text": "https://www.example.com/",
+        "from": 0,
+        "to": 15,
+        "href": "https://www.example.com/"
+      },
+      "actual": {
+        "from": 0,
+        "to": 15,
+        "editFrom": 0,
+        "editTo": 15,
+        "type": "external-link",
+        "text": "https://www.example.com/",
+        "href": "https://www.example.com/"
+      },
+      "declaredTokens": [
+        {
+          "from": 0,
+          "to": 15,
+          "style": "url"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "autolink-11",
+      "native": {
+        "type": "external-link",
+        "text": "mailto:person@example.com",
+        "from": 0,
+        "to": 18,
+        "href": "mailto:person@example.com"
+      },
+      "actual": {
+        "from": 0,
+        "to": 18,
+        "editFrom": 0,
+        "editTo": 18,
+        "type": "external-link",
+        "text": "mailto:person@example.com",
+        "href": "mailto:person@example.com"
+      },
+      "declaredTokens": [
+        {
+          "from": 0,
+          "to": 18,
+          "style": "url"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "tag",
+      "native": {
+        "type": "tag",
+        "text": "#Nested/Ωmega",
+        "from": 0,
+        "to": 13,
+        "href": null
+      },
+      "actual": {
+        "type": "tag",
+        "text": "#Nested/Ωmega",
+        "from": 0,
+        "to": 13,
+        "editFrom": 1,
+        "editTo": 13
+      },
+      "declaredTokens": [
+        {
+          "from": 0,
+          "to": 13,
+          "style": "hashtag"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "footref",
+      "native": {
+        "type": "footref",
+        "text": "note",
+        "from": 0,
+        "to": 7,
+        "href": null
+      },
+      "actual": {
+        "type": "footref",
+        "text": "note",
+        "from": 0,
+        "to": 7,
+        "editFrom": 0,
+        "editTo": 7
+      },
+      "declaredTokens": [
+        {
+          "from": 0,
+          "to": 2,
+          "style": "footref formatting-link-start"
+        },
+        {
+          "from": 2,
+          "to": 6,
+          "style": "footref"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "style": "footref formatting-link-end"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "blockid",
+      "native": {
+        "type": "blockid",
+        "text": "^same",
+        "from": 0,
+        "to": 5,
+        "href": null
+      },
+      "actual": {
+        "type": "blockid",
+        "text": "^same",
+        "from": 0,
+        "to": 5,
+        "editFrom": 0,
+        "editTo": 5
+      },
+      "declaredTokens": [
+        {
+          "from": 0,
+          "to": 5,
+          "style": "blockid"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "reference-15",
+      "native": {
+        "type": "external-ref-link",
+        "text": "MiXeD",
+        "from": 10,
+        "to": 15,
+        "href": "https://EXAMPLE.com/first"
+      },
+      "actual": {
+        "type": "external-ref-link",
+        "text": "MiXeD",
+        "href": "https://example.com/first",
+        "from": 0,
+        "to": 16,
+        "editFrom": 0,
+        "editTo": 16
+      },
+      "declaredTokens": [
+        {
+          "from": 0,
+          "to": 10,
+          "style": "link"
+        },
+        {
+          "from": 10,
+          "to": 15,
+          "style": "string url hmd-footref2"
+        },
+        {
+          "from": 15,
+          "to": 16,
+          "style": "formatting-link"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "reference-16",
+      "native": {
+        "type": "external-ref-link",
+        "text": "Relative",
+        "from": 10,
+        "to": 18,
+        "href": "Other%20note.md#Part"
+      },
+      "actual": {
+        "type": "external-ref-link",
+        "text": "Relative",
+        "href": "Other%20note.md#Part",
+        "from": 0,
+        "to": 19,
+        "editFrom": 0,
+        "editTo": 19
+      },
+      "declaredTokens": [
+        {
+          "from": 0,
+          "to": 10,
+          "style": "link"
+        },
+        {
+          "from": 10,
+          "to": 18,
+          "style": "string url hmd-footref2"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "style": "formatting-link"
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "normalizationLogs": [
+    "TypeError: Invalid URL",
+    "TypeError: Invalid URL"
+  ],
+  "scope": "Exact selected native getClickableTokenAt/getClickableTokenHref and six source-extracted native helpers executed with explicitly declared grammar-class and metadata ports. Compares type/text/native edit span and QC-normalized href; the local model separately owns full clicked source spans and structured destinations. No original full-app/native lexer, user input, OS delivery or runtime parity claim.",
+  "declaredPorts": [
+    "tp iterates the listed style spans; these are not claimed to be original native lexer output",
+    "IA/OA/doc implement raw UTF-16 line/offset access for these LF fixtures",
+    "$d identifies declared style props",
+    "Array/String contains aliases are local to the isolated VM",
+    "Zc is a finite email predicate port for the one basic accepted email case",
+    "Vy empty and zx false omit native media-alias presentation, which is not asserted",
+    "referenceLinks contains the listed already-associated original label and definition URI; first-definition grammar resolution is separately tested by actual Lezer fixtures"
+  ]
+}

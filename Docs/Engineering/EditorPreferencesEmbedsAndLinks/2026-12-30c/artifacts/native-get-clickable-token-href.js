@@ -1,0 +1,1 @@
+function(e){var t;if("external-link"===e.type)return e.text;if("external-ref-link"===e.type){if(!this.file)return null;var n=this.app.metadataCache.getFileCache(this.file),i=null===(t=null==n?void 0:n.referenceLinks)||void 0===t?void 0:t.find((function(t){return t.id===e.text}));return i&&QC(i.link)?i.link:null}return null}

@@ -1,0 +1,147 @@
+✔ bold is a real reversible, separately undoable editor transaction (202.1869ms)
+✔ italic is a real reversible, separately undoable editor transaction (1.2063ms)
+✔ strikethrough is a real reversible, separately undoable editor transaction (0.7205ms)
+✔ highlight is a real reversible, separately undoable editor transaction (0.8017ms)
+✔ code is a real reversible, separately undoable editor transaction (0.6944ms)
+✔ math is a real reversible, separately undoable editor transaction (1.5032ms)
+✔ comment is a real reversible, separately undoable editor transaction (0.417ms)
+✔ inline edits preserve backwards selections and independent multiple selections (1.44ms)
+✔ caret formatting expands the local word and unwraps a containing parsed span (1.3606ms)
+✔ literal escaped punctuation is not treated as an enclosing formatting span (0.6373ms)
+✔ code spans choose a fence that can contain literal backticks (0.3402ms)
+✖ inline code padding preserves literal edge backticks and spaces through a full toggle roundtrip (1.0083ms)
+✖ an empty inline formatting placeholder toggles off without accumulating delimiters (0.4004ms)
+✔ checked formatting follows parsed nesting and real complete code fences (0.7904ms)
+✔ overlapping word expansion refuses atomically without changing any selection or history (0.5386ms)
+✔ all heading levels preserve quote/indent prefixes and transform endpoint lines once (3.2846ms)
+✔ line formatting includes a selected endpoint at column zero and deduplicates overlapping lines (0.6792ms)
+✔ bullet and numbered list conversion retains nested quotes and uses the original all-one numbering (0.7927ms)
+✔ task lists retain their bullet style and cycle unchecked, checked and unchecked again (1.0483ms)
+✔ quote applies missing markers and removes existing quote prefixes in a second action (0.4628ms)
+✔ nested quotes lose one native quote layer and column-zero heading carets follow the native prefix delta (0.5002ms)
+✔ link insertions retain selected labels and place the caret in the actual editable destination (0.4403ms)
+✔ code-block changes the local complete lines and supports ordinary undo (0.7189ms)
+✔ math-block changes the local complete lines and supports ordinary undo (0.3002ms)
+✔ callout changes the local complete lines and supports ordinary undo (0.4087ms)
+✔ horizontal-rule changes the local complete lines and supports ordinary undo (0.2713ms)
+✔ fenced blocks containing triple backticks remain valid and independent multiple blocks stay separate (0.4189ms)
+✔ callout selects its actual NOTE type and empty-line defaults match the supplied native shape (0.5684ms)
+✔ unknown actions and unsupported multi-selection callouts cannot write (0.2138ms)
+✔ uniform CRLF serialization and existing mixed literal CR bytes survive edits and undo (0.5538ms)
+✔ readonly facets, temporary locks, composing input and single-line-only actions refuse without a transaction (0.7417ms)
+✔ editor action queries and menu leases remain passive for a visible inactive pane (0.6632ms)
+✖ the actual context menu composes icon/checked/disabled Formatting, Paragraph and Insert actions passively (0.842ms)
+✔ readonly and changed owners disable or retire every formatting menu writer (2.1297ms)
+✔ menu leases retire changed/restored document, selection, pane intent, file, root, provider and realm owners (1.2018ms)
+✔ temporary input locks and configuration changes retire a held menu even after restoration (0.3064ms)
+✔ held clipboard paste and cut cannot cross a mutation lock, new selection, adapter or retired owner (1.0971ms)
+✔ accepted clipboard text mutations use the captured editor and readonly Copy remains local-only (0.8713ms)
+✖ accepted inactive clipboard edits preserve peer focus after a held acknowledgement (0.4073ms)
+✖ formatting command completion cannot steal focus after a synchronous editor listener changes the active pane (0.4795ms)
+✔ all actual palette registrations guard the live active editor and preserve readonly/Reading/queued owners (0.2897ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 36
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 364.5877
+
+✖ failing tests:
+
+test at tests\editor-formatting.test.mjs:52:1
+✖ inline code padding preserves literal edge backticks and spaces through a full toggle roundtrip (1.0083ms)
+  AssertionError [ERR_ASSERTION]: "`alpha"
+  + actual - expected
+  
+  + ' `alpha '
+  - '`alpha'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/editor-formatting.test.mjs:54:109)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: ' `alpha ',
+    expected: '`alpha',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\editor-formatting.test.mjs:58:1
+✖ an empty inline formatting placeholder toggles off without accumulating delimiters (0.4004ms)
+  AssertionError [ERR_ASSERTION]: bold
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/editor-formatting.test.mjs:60:63)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\editor-formatting.test.mjs:158:1
+✖ the actual context menu composes icon/checked/disabled Formatting, Paragraph and Insert actions passively (0.842ms)
+  AssertionError [ERR_ASSERTION]: formatting the offered inactive editor retains active peer DOM focus
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/editor-formatting.test.mjs:165:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\editor-formatting.test.mjs:208:1
+✖ accepted inactive clipboard edits preserve peer focus after a held acknowledgement (0.4073ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/editor-formatting.test.mjs:214:96)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\editor-formatting.test.mjs:219:1
+✖ formatting command completion cannot steal focus after a synchronous editor listener changes the active pane (0.4795ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/editor-formatting.test.mjs:222:163)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

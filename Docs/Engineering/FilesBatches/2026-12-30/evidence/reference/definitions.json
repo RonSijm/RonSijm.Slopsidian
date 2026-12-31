@@ -1,0 +1,108 @@
+{
+  "version": "1.12.7",
+  "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+  "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+  "scope": "Exact selected static methods; no full original bootstrap or OS gesture execution.",
+  "definitions": [
+    {
+      "name": "Tree.handleItemSelection",
+      "at": 2772489,
+      "end": 2773324,
+      "text": "function(e,t){var n=this,i=n.selectedDoms,r=n.activeDom,o=n.view;if(!Bg.isModEvent(e)){if(e.altKey&&!e.shiftKey)return this.app.workspace.setActiveLeaf(o.leaf,{focus:!0}),i.has(t)?this.deselectItem(t):(this.activeDom&&this.selectItem(this.activeDom),this.selectItem(t),this.setFocusedItem(t,!1),this.activeDom=t),!0;if(e.shiftKey){this.app.workspace.setActiveLeaf(o.leaf,{focus:!0});for(var a=0,s=r?KH(r,t):[t];a<s.length;a++){var l=s[a];this.selectItem(l)}return!0}if(t.selfEl.hasClass(\"is-being-renamed\"))return!0;if(t.selfEl.hasClass(\"is-active\"))if(!(e.instanceOf(MouseEvent)&&Uc(e)||e.instanceOf(PointerEvent)&&\"touch\"===e.pointerType))return this.app.workspace.setActiveLeaf(o.leaf,{focus:!0}),this.setFocusedItem(t,!1),!0}return e.instanceOf(MouseEvent)&&(this.clearSelectedDoms(),this.setFocusedItem(null)),this.activeDom=t,!1}",
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "byteAt": 2777260,
+      "byteEnd": 2778095,
+      "sha256": "5d159bb24dccde4fb03d4babd9ee6ebf418b9a6854986d4bc695c8ea0116fc84"
+    },
+    {
+      "name": "Tree.getSelectedItems",
+      "at": 2773354,
+      "end": 2773463,
+      "text": "function(){var e=this.focusedItem,t=this.selectedDoms;return t.size>0?Array.from(t):e&&this.isItem(e)?[e]:[]}",
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "byteAt": 2778125,
+      "byteEnd": 2778234,
+      "sha256": "d01eb1d8f83dc2044fd8fa907e7d54ef1e6068f793963cca7751eeac55e60c17"
+    },
+    {
+      "name": "FileExplorerItem.onRender",
+      "at": 3213635,
+      "end": 3213995,
+      "text": "function(){var e=this;if(!this.rendered){this.rendered=!0,this.updateTitle();var t=this.selfEl,n=this.view,i=n.app.dragManager;i.handleDrag(t,(function(r){if(n.fileBeingRenamed)return null;var o=n.dragFiles(r,e);if(o)return o;i.updateSource([t],\"is-being-dragged\");var a=e.file;return a instanceof $T?i.dragFile(r,a):a instanceof ZT?i.dragFolder(r,a):null}))}}",
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "byteAt": 3218476,
+      "byteEnd": 3218836,
+      "sha256": "b14321790f8394798abe91dc53c7588cfb05afd699c138a864a60ef1bac69181"
+    },
+    {
+      "name": "FileExplorerFile.onSelfClick",
+      "at": 3215423,
+      "end": 3215772,
+      "text": "function(e){if(!this.view.tree.handleItemSelection(e,this)){var t=this.view.app.workspace;!e.instanceOf(KeyboardEvent)||\"ArrowUp\"!==e.key&&\"ArrowDown\"!==e.key?(t.getLeaf(Bg.isModEvent(e)).openFile(this.file),t.setActiveLeaf(t.getMostRecentLeaf(),{focus:!0})):(t.getUnpinnedLeaf(!1).openFile(this.file,{active:!1}),t.trigger(\"file-open\",this.file))}}",
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "byteAt": 3220264,
+      "byteEnd": 3220613,
+      "sha256": "9942cfa758e0944e5780b95534f8c38f6a820901b92c441ec5847f31017b2304"
+    },
+    {
+      "name": "FileExplorerFolder.onSelfClick",
+      "at": 3216339,
+      "end": 3216502,
+      "text": "function(e){e.instanceOf(MouseEvent)&&0!==e.button||this.view.fileBeingRenamed!==this.file&&(this.view.tree.handleItemSelection(e,this)||this.toggleCollapsed(!0))}",
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "byteAt": 3221180,
+      "byteEnd": 3221343,
+      "sha256": "11a94f2f387e18661acfc5c378a39b2cc05022be7e8ba7d554d9aece90868d00"
+    },
+    {
+      "name": "FileExplorer.getSortedFolderItems",
+      "at": 3234889,
+      "end": 3235161,
+      "text": "function(e){var t=jH(this.sortOrder),n=e.children.slice();n.sort((function(e,n){var i=e instanceof ZT,r=n instanceof ZT;return i||r?i&&!r?-1:r&&!i?1:ub(e.name,n.name):t(e,n)}));for(var i=[],r=0,o=n;r<o.length;r++){var a=o[r],s=this.fileItems[a.path];s&&i.push(s)}return i}",
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "byteAt": 3239730,
+      "byteEnd": 3240002,
+      "sha256": "3b32565fc560819dc47dc0b8275faa76654ca0f512b5293ad74f3caaf22aec1f"
+    },
+    {
+      "name": "FileExplorer.dragFiles",
+      "at": 3235184,
+      "end": 3235480,
+      "text": "function(e,t){var n=this.tree.selectedDoms,i=n.entries().next().value;if(0===n.size||1===n.size&&i===t)return null;if(!n.has(t))return null;var r=[],o=[];n.forEach((function(e){o.push(e.file),r.push(e.el)}));var a=this.app.dragManager;return a.updateSource(r,\"is-being-dragged\"),a.dragFiles(e,o)}",
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "byteAt": 3240025,
+      "byteEnd": 3240321,
+      "sha256": "ff70ef79e59c4c493a66b4396d648cdf4bcdabc068836989c24df11fe1009de3"
+    },
+    {
+      "name": "FileSort.factory",
+      "at": 1803391,
+      "end": 1803460,
+      "text": "function jH(e){return qH.hasOwnProperty(e)||(e=\"alphabetical\"),qH[e]}",
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "byteAt": 1808051,
+      "byteEnd": 1808120,
+      "sha256": "5f7425426db86c92a64efcf55848540c863df39496368daf2b381134cf38c1d1"
+    },
+    {
+      "name": "FileSort.comparators",
+      "at": 1803008,
+      "end": 1803390,
+      "text": "{alphabetical:function(e,t){return ub(e.basename,t.basename)},alphabeticalReverse:function(e,t){return-qH.alphabetical(e,t)},byModifiedTime:function(e,t){return t.stat.mtime-e.stat.mtime},byModifiedTimeReverse:function(e,t){return-qH.byModifiedTime(e,t)},byCreatedTime:function(e,t){return t.stat.ctime-e.stat.ctime},byCreatedTimeReverse:function(e,t){return-qH.byCreatedTime(e,t)}}",
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "byteAt": 1807668,
+      "byteEnd": 1808050,
+      "sha256": "a2d88705ce7a58b8d57c28a6c74d034e26ae395a3f7307478dd1752dbf1e14c4"
+    },
+    {
+      "name": "FileSort.naturalCompare",
+      "at": 1089380,
+      "end": 1089458,
+      "text": "new Intl.Collator(void 0,{usage:\"sort\",sensitivity:\"base\",numeric:!0}).compare",
+      "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+      "byteAt": 1093981,
+      "byteEnd": 1094059,
+      "sha256": "e8d1d1f190d47bf6cbb1b06d7d86bb70dc086df9ae638df8ea7bd1c74e770d96"
+    }
+  ]
+}

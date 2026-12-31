@@ -1,0 +1,200 @@
+✖ ordinary workspace Files browsing retains Ctrl and Meta hover candidates (468.2602ms)
+✖ ordinary default sidebar browsing retains Ctrl and Meta hover candidates (3.7368ms)
+✖ an owned workspace multi-selection refuses preview candidates without opening or reading a note (0.7605ms)
+✖ an owned sidebar multi-selection refuses preview candidates without opening or reading a note (0.5307ms)
+✖ a pressed Files pointer cannot start a hover preview during the native drag threshold (0.7265ms)
+✖ a current owned mixed drag suppresses Files hover while retiring it restores ordinary previews (0.9159ms)
+✖ a preview captured before selection starts is rechecked before it can allocate a preview owner (0.4673ms)
+✖ a pending Files hover cannot be resurrected by Control while an owned drag is current (0.5833ms)
+✖ a real document pointer-down in Files dismisses retained previews before the selection click runs (0.5996ms)
+✖ pointer-down outside Files retains an unrelated hover owner (0.7183ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 0
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 903.9851
+
+✖ failing tests:
+
+test at tests\files-hover-selection.test.mjs:51:34
+✖ ordinary workspace Files browsing retains Ctrl and Meta hover candidates (468.2602ms)
+  Error: Build failed with 1 error:
+  client/plugin.ts:4:9: ERROR: No matching export in "hover-ports:./dom" for import "element"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'No matching export in "hover-ports:./dom" for import "element"' } ],
+    warnings: []
+  }
+
+test at tests\files-hover-selection.test.mjs:51:34
+✖ ordinary default sidebar browsing retains Ctrl and Meta hover candidates (3.7368ms)
+  Error: Build failed with 1 error:
+  client/plugin.ts:4:9: ERROR: No matching export in "hover-ports:./dom" for import "element"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'No matching export in "hover-ports:./dom" for import "element"' } ],
+    warnings: []
+  }
+
+test at tests\files-hover-selection.test.mjs:54:34
+✖ an owned workspace multi-selection refuses preview candidates without opening or reading a note (0.7605ms)
+  Error: Build failed with 1 error:
+  client/plugin.ts:4:9: ERROR: No matching export in "hover-ports:./dom" for import "element"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'No matching export in "hover-ports:./dom" for import "element"' } ],
+    warnings: []
+  }
+
+test at tests\files-hover-selection.test.mjs:54:34
+✖ an owned sidebar multi-selection refuses preview candidates without opening or reading a note (0.5307ms)
+  Error: Build failed with 1 error:
+  client/plugin.ts:4:9: ERROR: No matching export in "hover-ports:./dom" for import "element"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'No matching export in "hover-ports:./dom" for import "element"' } ],
+    warnings: []
+  }
+
+test at tests\files-hover-selection.test.mjs:57:1
+✖ a pressed Files pointer cannot start a hover preview during the native drag threshold (0.7265ms)
+  Error: Build failed with 1 error:
+  client/plugin.ts:4:9: ERROR: No matching export in "hover-ports:./dom" for import "element"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'No matching export in "hover-ports:./dom" for import "element"' } ],
+    warnings: []
+  }
+
+test at tests\files-hover-selection.test.mjs:58:1
+✖ a current owned mixed drag suppresses Files hover while retiring it restores ordinary previews (0.9159ms)
+  Error: Build failed with 1 error:
+  client/plugin.ts:4:9: ERROR: No matching export in "hover-ports:./dom" for import "element"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'No matching export in "hover-ports:./dom" for import "element"' } ],
+    warnings: []
+  }
+
+test at tests\files-hover-selection.test.mjs:61:1
+✖ a preview captured before selection starts is rechecked before it can allocate a preview owner (0.4673ms)
+  Error: Build failed with 1 error:
+  client/plugin.ts:4:9: ERROR: No matching export in "hover-ports:./dom" for import "element"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'No matching export in "hover-ports:./dom" for import "element"' } ],
+    warnings: []
+  }
+
+test at tests\files-hover-selection.test.mjs:64:1
+✖ a pending Files hover cannot be resurrected by Control while an owned drag is current (0.5833ms)
+  Error: Build failed with 1 error:
+  client/plugin.ts:4:9: ERROR: No matching export in "hover-ports:./dom" for import "element"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'No matching export in "hover-ports:./dom" for import "element"' } ],
+    warnings: []
+  }
+
+test at tests\files-hover-selection.test.mjs:67:1
+✖ a real document pointer-down in Files dismisses retained previews before the selection click runs (0.5996ms)
+  Error: Build failed with 1 error:
+  client/plugin.ts:4:9: ERROR: No matching export in "hover-ports:./dom" for import "element"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'No matching export in "hover-ports:./dom" for import "element"' } ],
+    warnings: []
+  }
+
+test at tests\files-hover-selection.test.mjs:71:1
+✖ pointer-down outside Files retains an unrelated hover owner (0.7183ms)
+  Error: Build failed with 1 error:
+  client/plugin.ts:4:9: ERROR: No matching export in "hover-ports:./dom" for import "element"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'No matching export in "hover-ports:./dom" for import "element"' } ],
+    warnings: []
+  }

@@ -1,0 +1,113 @@
+{
+  "status": "verified",
+  "sourceFingerprint": "c1f5a62ca847f479c9b9b653ea5a5b6725fa731c0ce2c26eb48118f9e7a65e94",
+  "sourceInputs": 1389,
+  "scope": "Bounded independent source review and actual current TypeScript/CodeMirror state/menu/clipboard declared-port tests. No new native/browser application host, no whole-original/bootstrap/native-parity/latest/deployment claim.",
+  "reviewed": [
+    {
+      "path": "client/editor-formatting.ts",
+      "rawSha256": "cb8c361c751b0e1f5011754b2cf6cd0a678f85a8d3695bad68002890f2e57473",
+      "bytes": 14676
+    },
+    {
+      "path": "client/editor-formatting-menu.ts",
+      "rawSha256": "356508994c46de206a5dccfe3d387efc30ce4fb1f604c7794abb4f232d1774ce",
+      "bytes": 7703
+    },
+    {
+      "path": "client/editor-formatting-commands.ts",
+      "rawSha256": "a9e849bb7c8b9aee590f62d5565cbd69bff50f210ab3335b5e89614c07b7d182",
+      "bytes": 1259
+    },
+    {
+      "path": "client/workspace.ts",
+      "rawSha256": "c7b1d245af463e4ff4222a51ec2e1ba3f6eee1e52cc69ab3b5a1eb2de088954a",
+      "bytes": 205567
+    },
+    {
+      "path": "client/editor.ts",
+      "rawSha256": "3e48b79c339b5f0e2f24cd499f9e688a78333e364189c4a68d273c46cc0eb473",
+      "bytes": 30107
+    },
+    {
+      "path": "client/leaf-menu-intent.ts",
+      "rawSha256": "4d94885023e95c4faaf2e09a91ba72399a2e36eccfdfd41f044c44822ce8331d",
+      "bytes": 354
+    },
+    {
+      "path": "tests/editor-formatting.test.mjs",
+      "rawSha256": "a481640161e558c1ff66542f66c6e88b3ce05abb29ec618150ad4ff478dbbd9c",
+      "bytes": 23308
+    }
+  ],
+  "findings": [
+    {
+      "id": "inactive-final-focus",
+      "before": "Offered inactive Formatting/Select-all and async cut/paste unconditionally focused their editor while Workspace activeLeaf could remain a dirty peer. Editor.focus only calls cm.focus and WorkspaceLeaf activates on pointerdown, not source focusin.",
+      "beforeNative": {
+        "path": ".runtime/roadmap-continuation-2026-12-30b/editor-diagnostic-native-1/report.json",
+        "sha256": "16abc19986473c4148864e657db7ded8655207571b6a45633cd976cb83c6aa0d",
+        "status": "diagnostic-known-focus-defect",
+        "sourceFingerprint": "9b024a32b3adcab679befa8f82eada35ae29bc77087fe4b5744c75f91ff9a297",
+        "classification": "Root-owned superseded C1 diagnostic; excluded from final acceptance"
+      },
+      "correction": "Final focus is conditional on the captured leaf still being active; formatting and commands also recheck writable owner availability. Clipboard keeps post-await owner/input guards; Select all only focuses its still-owned active leaf.",
+      "recheck": "Current tests assert inactive menu focus remains zero, active focus remains available, held cut/paste accepts into its captured original owner without stealing new peer focus, and synchronous command editor listeners cannot cause stale final focus."
+    },
+    {
+      "id": "inline-code-padding",
+      "before": "Exact current-matching C1 engine replay: `alpha -> `` `alpha `` -> <space>`alpha<space>; analogous trailing/lone backtick cases gained two spaces after toggle twice.",
+      "beforePure": {
+        "bundle": ".runtime/roadmap-continuation-2026-12-30b/native-formatting-c1/subject.mjs",
+        "bundleSha256": "45633eb316e2b595b4d2e376c42c18f425d53b1eae4add3843caf5eb3f2c6dee",
+        "sourceRecord": ".runtime/roadmap-continuation-2026-12-30b/native-formatting-c1/report.json",
+        "formattingInput": {
+          "path": "client/editor-formatting.ts",
+          "sha256": "8a87e3dce34a36461d6b3b2cab1bf5a2b792321cdb18851b587173e78a68e0fe"
+        },
+        "inputs": [
+          "`alpha",
+          "alpha`",
+          "`"
+        ],
+        "outputs": [
+          " `alpha ",
+          " alpha` ",
+          " ` "
+        ]
+      },
+      "correction": "Code unwrap removes exactly one CommonMark padding space on both sides when non-space content exists; wrapping adds a protective layer for user-authored edge spaces, so original spaces survive toggle cycles. Empty inline placeholders also toggle off.",
+      "recheck": "Current exact interpreter/state cases cover leading/trailing/lone literal backticks, authored edge spaces, forward/backwards selections, empty placeholders, and ordinary Undo."
+    }
+  ],
+  "remainingReview": "No further material issue found in the bounded data/selection/readonly/owner/Undo/line-end inspection. Root owns final integrated gates and actual native/OPFS acceptance; this evidence does not substitute for them.",
+  "command": [
+    "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+    "--test",
+    "tests/editor-formatting.test.mjs"
+  ],
+  "execution": {
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "summary": {
+      "tests": 41,
+      "pass": 41,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "stdout": "✔ bold is a real reversible, separately undoable editor transaction (406.5334ms)\n✔ italic is a real reversible, separately undoable editor transaction (2.0695ms)\n✔ strikethrough is a real reversible, separately undoable editor transaction (1.2426ms)\n✔ highlight is a real reversible, separately undoable editor transaction (1.0402ms)\n✔ code is a real reversible, separately undoable editor transaction (1.1158ms)\n✔ math is a real reversible, separately undoable editor transaction (1.9435ms)\n✔ comment is a real reversible, separately undoable editor transaction (0.6095ms)\n✔ inline edits preserve backwards selections and independent multiple selections (2.2714ms)\n✔ caret formatting expands the local word and unwraps a containing parsed span (2.1484ms)\n✔ literal escaped punctuation is not treated as an enclosing formatting span (0.9384ms)\n✔ code spans choose a fence that can contain literal backticks (0.5627ms)\n✔ inline code padding preserves literal edge backticks and spaces through a full toggle roundtrip (3.275ms)\n✔ an empty inline formatting placeholder toggles off without accumulating delimiters (2.4414ms)\n✔ checked formatting follows parsed nesting and real complete code fences (1.2327ms)\n✔ overlapping word expansion refuses atomically without changing any selection or history (0.9399ms)\n✔ all heading levels preserve quote/indent prefixes and transform endpoint lines once (4.664ms)\n✔ line formatting includes a selected endpoint at column zero and deduplicates overlapping lines (1.0128ms)\n✔ bullet and numbered list conversion retains nested quotes and uses the original all-one numbering (1.0748ms)\n✔ task lists retain their bullet style and cycle unchecked, checked and unchecked again (1.5892ms)\n✔ quote applies missing markers and removes existing quote prefixes in a second action (0.6511ms)\n✔ nested quotes lose one native quote layer and column-zero heading carets follow the native prefix delta (0.6534ms)\n✔ link insertions retain selected labels and place the caret in the actual editable destination (0.6459ms)\n✔ code-block changes the local complete lines and supports ordinary undo (1.0604ms)\n✔ math-block changes the local complete lines and supports ordinary undo (0.3622ms)\n✔ callout changes the local complete lines and supports ordinary undo (0.4147ms)\n✔ horizontal-rule changes the local complete lines and supports ordinary undo (0.3462ms)\n✔ fenced blocks containing triple backticks remain valid and independent multiple blocks stay separate (2.1912ms)\n✔ callout selects its actual NOTE type and empty-line defaults match the supplied native shape (0.824ms)\n✔ unknown actions and unsupported multi-selection callouts cannot write (0.3198ms)\n✔ uniform CRLF serialization and existing mixed literal CR bytes survive edits and undo (0.6908ms)\n✔ readonly facets, temporary locks, composing input and single-line-only actions refuse without a transaction (1.127ms)\n✔ editor action queries and menu leases remain passive for a visible inactive pane (0.7886ms)\n✔ the actual context menu composes icon/checked/disabled Formatting, Paragraph and Insert actions passively (1.2056ms)\n✔ readonly and changed owners disable or retire every formatting menu writer (1.2837ms)\n✔ menu leases retire changed/restored document, selection, pane intent, file, root, provider and realm owners (1.4725ms)\n✔ temporary input locks and configuration changes retire a held menu even after restoration (0.3393ms)\n✔ held clipboard paste and cut cannot cross a mutation lock, new selection, adapter or retired owner (1.803ms)\n✔ accepted clipboard text mutations use the captured editor and readonly Copy remains local-only (1.2546ms)\n✔ accepted inactive clipboard edits preserve peer focus after a held acknowledgement (0.9424ms)\n✔ formatting command completion cannot steal focus after a synchronous editor listener changes the active pane (0.6313ms)\n✔ all actual palette registrations guard the live active editor and preserve readonly/Reading/queued owners (0.4049ms)\nℹ tests 41\nℹ suites 0\nℹ pass 41\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 935.6944\n",
+    "stderr": ""
+  },
+  "correctionSourceUnchanged": true,
+  "evidenceRevision": {
+    "retainedPrevious": {
+      "path": ".runtime/roadmap-continuation-2026-12-30b/independent-formatting-review-c2.json",
+      "sha256": "6ff105ce01242d9135adb64ab0f11be02fafee0d8b415d4b67890a83cb14d25e",
+      "status": "failed"
+    },
+    "correction": "First wrapper expected TAP # summary lines, but Node24 selected its default spec reporter (ℹ). The actual test process exited0 and all41 passed. This revision parses the retained exact stdout; no test rerun, source mutation, assertion change or runtime retry."
+  }
+}

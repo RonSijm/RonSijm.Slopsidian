@@ -1,0 +1,1 @@
+function(){return Yl.isMobile?!!localStorage.getItem("vim"):this.vault.getConfig("vimMode")}

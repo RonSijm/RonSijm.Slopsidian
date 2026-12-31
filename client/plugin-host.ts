@@ -472,7 +472,7 @@ export class PluginHost {
       await loadBuiltinIcons();
       const { CodeMirror } = await import("./legacy-editor");
       this.modules.codemirror = CodeMirror;
-      const manifest = { ...source.manifest, dir: `.obsidian/plugins/${id}` };
+      const manifest = { ...source.manifest, dir: `${this.app.vault.configDir ?? ".obsidian"}/plugins/${id}` };
       const module: { exports: unknown } = { exports: {} };
       const factory = new Function("require", "module", "exports", `${source.code}\n//# sourceURL=vault-plugin:${encodeURIComponent(id)}`);
       const selection = this.selection;

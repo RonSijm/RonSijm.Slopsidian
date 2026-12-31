@@ -42,6 +42,12 @@ app.Use(async (context, next) =>
     context.Response.Headers.ContentSecurityPolicy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' ws://127.0.0.1:* https://raw.githubusercontent.com https://api.github.com https://release-assets.githubusercontent.com https://objects.githubusercontent.com; font-src 'self' data:; object-src 'none'; frame-ancestors " + frameAncestors;
     try
     {
+        var path = context.Request.Path;
+        var sensitive = new[] { "/api/configuration", "/api/core", "/api/workspace", "/api/plugins", "/api/community-plugins", "/api/appearance", "/api/adapter", "/api/vault/config-directory" }
+            .Any(prefix => path.StartsWithSegments(prefix));
+        using var configurationRequest = sensitive
+            ? context.RequestServices.GetRequiredService<VaultService>().BeginConfigurationRequest(context.Request.Headers["X-Vault-Configuration-Owner"].ToString())
+            : null;
         await next(context);
     }
     catch (VaultException exception)
@@ -63,6 +69,9 @@ app.MapGet("/api/health", () => new { application = "Slopsidian", runtime = Runt
 app.MapGet("/api/vault", (VaultService vault, CancellationToken cancellationToken) => vault.GetSnapshotAsync(cancellationToken));
 app.MapPost("/api/vault/open", (OpenVaultRequest request, VaultService vault, CancellationToken cancellationToken) => vault.OpenAsync(request.Path, cancellationToken));
 app.MapPost("/api/vault/create", (CreateVaultRequest request, VaultService vault, CancellationToken cancellationToken) => vault.CreateAsync(request, cancellationToken));
+app.MapPost("/api/vault/config-directory/prepare", (PrepareConfigurationDirectoryRequest request, VaultService vault, CancellationToken ct) => vault.PrepareConfigurationDirectoryAsync(request, ct));
+app.MapPost("/api/vault/config-directory/commit", (ConfigurationDirectoryRequest request, VaultService vault, CancellationToken ct) => vault.CommitConfigurationDirectoryAsync(request, ct));
+app.MapPost("/api/vault/config-directory/cancel", (ConfigurationDirectoryRequest request, VaultService vault, CancellationToken ct) => vault.CancelConfigurationDirectoryAsync(request, ct));
 app.MapGet("/api/file", (string path, string? root, VaultService vault, CancellationToken cancellationToken) => vault.ReadAsync(path, cancellationToken, root));
 app.MapGet("/api/resource", (string path, string root, VaultService vault, CancellationToken cancellationToken) => vault.ReadResourceAsync(path, root, cancellationToken));
 app.MapGet("/api/adapter/stat", async (string path, string root, VaultService vault, CancellationToken cancellationToken) =>
@@ -73,6 +82,14 @@ app.MapGet("/api/adapter/stat", async (string path, string root, VaultService va
 });
 app.MapGet("/api/adapter/list", (string path, string root, VaultService vault, CancellationToken cancellationToken) => vault.ListAdapterFolderAsync(root, path, cancellationToken));
 app.MapPost("/api/adapter/folder", (CreateVaultFolderRequest request, VaultService vault, CancellationToken cancellationToken) => vault.CreateAdapterFolderAsync(request, cancellationToken));
+app.MapGet("/api/adapter/file", (string root, string path, VaultService vault, CancellationToken cancellationToken) => vault.ReadAdapterFileAsync(root, path, cancellationToken));
+app.MapGet("/api/adapter/text", (string root, string path, bool? inspect, VaultService vault, CancellationToken cancellationToken) => vault.ReadAdapterTextAsync(root, path, inspect ?? false, cancellationToken));
+app.MapPost("/api/adapter/text", (WriteAdapterTextRequest request, VaultService vault, CancellationToken cancellationToken) => vault.WriteAdapterTextAsync(request, true, cancellationToken));
+app.MapPut("/api/adapter/text", (WriteAdapterTextRequest request, VaultService vault, CancellationToken cancellationToken) => vault.WriteAdapterTextAsync(request, false, cancellationToken));
+app.MapPost("/api/adapter/operations/prepare", (PrepareAdapterOperationRequest request, VaultService vault, CancellationToken cancellationToken) => vault.PrepareAdapterOperationAsync(request, cancellationToken));
+app.MapPost("/api/adapter/operations/commit", (CommitAdapterOperationRequest request, VaultService vault, CancellationToken cancellationToken) => vault.CommitAdapterOperationAsync(request, cancellationToken));
+app.MapPost("/api/adapter/file", (WriteAdapterFileRequest request, VaultService vault, CancellationToken cancellationToken) => vault.WriteAdapterFileAsync(request, true, cancellationToken));
+app.MapPut("/api/adapter/file", (WriteAdapterFileRequest request, VaultService vault, CancellationToken cancellationToken) => vault.WriteAdapterFileAsync(request, false, cancellationToken));
 app.MapGet("/api/appearance/css", (string path, string root, VaultService vault, CancellationToken cancellationToken) => vault.ReadAppearanceCssAsync(root, path, cancellationToken));
 app.MapGet("/api/appearance/asset", (string path, string root, VaultService vault, CancellationToken cancellationToken) => vault.ReadAppearanceAssetAsync(root, path, cancellationToken));
 app.MapPut("/api/appearance/theme", (InstallAppearanceThemeRequest request, VaultService vault, CancellationToken cancellationToken) => vault.InstallAppearanceThemeAsync(request, cancellationToken));
@@ -116,6 +133,13 @@ app.MapPut("/api/plugins/{id}/data", async (string id, JsonElement data, VaultSe
     return Results.NoContent();
 });
 
+// Linked assets outside this project's web root are not resolved by the development static-asset provider.
+// Use the same copied worker in Debug and published hosts, behind the normal authenticated middleware.
+app.MapGet("/service-worker.js", (HttpContext context) =>
+{
+    context.Response.Headers.CacheControl = "no-cache";
+    return Results.File(Path.Combine(AppContext.BaseDirectory, "wwwroot", "service-worker.js"), "text/javascript; charset=utf-8");
+});
 app.MapStaticAssets();
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 

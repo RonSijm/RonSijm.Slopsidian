@@ -1,0 +1,19 @@
+{
+  "before": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v5.mjs",
+  "after": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v6-observations.mjs",
+  "edits": [
+    {
+      "kind": "import",
+      "afterLiteral": "import assert from 'node:assert/strict';",
+      "before": "",
+      "after": "\r\nimport {beginRetainedAckObservation} from 'file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/observe-retained-ack-v1.mjs';"
+    },
+    {
+      "kind": "wrap-existing-gesture-and-wait",
+      "offset": 16791,
+      "before": "await page.click(n('create'));await page.wait('__bc.review.receipt.completed===true','strict actual writer acknowledgement');",
+      "after": "const retainedAckObserver=report.phase==='Acknowledged create retained after owner closes'?await beginRetainedAckObservation({page,out,report,save}):null;let retainedAckError;try{await page.click(n('create'));await page.wait('__bc.review.receipt.completed===true','strict actual writer acknowledgement');}catch(error){retainedAckError=error;throw error}finally{await retainedAckObserver?.finish(retainedAckError)}"
+    }
+  ],
+  "byteExactReversalVerified": true
+}

@@ -1,0 +1,1 @@
+function(){this.renderer.previewEl.toggleClass("show-properties","hidden"!==this.app.vault.getConfig("propertiesInDocument"))}

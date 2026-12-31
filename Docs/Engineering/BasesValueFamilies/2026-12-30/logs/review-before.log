@@ -1,0 +1,115 @@
+✖ scalar first-value Link/URL summaries retain aliases, normalized targets and exact empty labels (513.8742ms)
+✖ standalone Table summaries retain typed links and labels through their actual consumer (18.2455ms)
+✖ folded before image queue preserves passive image completion and later presentation (12.72ms)
+✖ inactive before image queue preserves passive image completion and later presentation (8.0302ms)
+✖ hidden during held image read preserves passive image completion and later presentation (6.7244ms)
+✔ true owner loss during a held image read still refuses publication and releases all resources (8.2344ms)
+✖ embedded body and summary HTML HTTPS anchors use safe navigation for pointer and Enter without losing results (9.2653ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 1
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 802.28
+
+✖ failing tests:
+
+test at .runtime\bases-value-families-2026-12-30\review-c5-complete-before.test.mjs:44:1
+✖ scalar first-value Link/URL summaries retain aliases, normalized targets and exact empty labels (513.8742ms)
+  AssertionError [ERR_ASSERTION]: internal summary must remain an actionable typed Value
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/bases-semantics/.runtime/bases-value-families-2026-12-30/review-c5-complete-before.test.mjs:47:156)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at .runtime\bases-value-families-2026-12-30\review-c5-complete-before.test.mjs:51:1
+✖ standalone Table summaries retain typed links and labels through their actual consumer (18.2455ms)
+  AssertionError [ERR_ASSERTION]: internal
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/bases-semantics/.runtime/bases-value-families-2026-12-30/review-c5-complete-before.test.mjs:58:208)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at .runtime\bases-value-families-2026-12-30\review-c5-complete-before.test.mjs:63:112
+✖ folded before image queue preserves passive image completion and later presentation (12.72ms)
+  AssertionError [ERR_ASSERTION]: body and summaries decode while visibility or interaction is suspended
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/bases-semantics/.runtime/bases-value-families-2026-12-30/review-c5-complete-before.test.mjs:67:41)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at .runtime\bases-value-families-2026-12-30\review-c5-complete-before.test.mjs:63:112
+✖ inactive before image queue preserves passive image completion and later presentation (8.0302ms)
+  AssertionError [ERR_ASSERTION]: body and summaries decode while visibility or interaction is suspended
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/bases-semantics/.runtime/bases-value-families-2026-12-30/review-c5-complete-before.test.mjs:67:41)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at .runtime\bases-value-families-2026-12-30\review-c5-complete-before.test.mjs:63:112
+✖ hidden during held image read preserves passive image completion and later presentation (6.7244ms)
+  AssertionError [ERR_ASSERTION]: body and summaries decode while visibility or interaction is suspended
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/bases-semantics/.runtime/bases-value-families-2026-12-30/review-c5-complete-before.test.mjs:67:41)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at .runtime\bases-value-families-2026-12-30\review-c5-complete-before.test.mjs:73:1
+✖ embedded body and summary HTML HTTPS anchors use safe navigation for pointer and Enter without losing results (9.2653ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   [
+  -     'https://example.test/guide',
+  -     true
+  -   ],
+  -   [
+  -     'https://example.test/guide',
+  -     true
+  -   ]
+  - ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/bases-semantics/.runtime/bases-value-families-2026-12-30/review-c5-complete-before.test.mjs:75:157)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ [ 'https://example.test/guide', true ], [ 'https://example.test/guide', true ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,1 @@
+function(){this.renderer.previewEl.toggleClass("rtl",this.app.vault.getConfig("rightToLeft"))}

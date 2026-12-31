@@ -1,0 +1,38 @@
+{
+  "status": "verified-declared-work-bounds",
+  "scope": "Exact before and after links.ts in the same Node process with counted catalog getters; no hosts, source writes or timing threshold. Original standalone helper remains the baseline fallback; after dense case explicitly prepares one operation snapshot.",
+  "results": [
+    {
+      "version": "before",
+      "linksSha256": "42ac4de81cdfab540693f7c2d57d29969a8563f42504534047d35b78616b90ab",
+      "sparse": {
+        "plannedNotes": 5000,
+        "catalogPathReads": 1,
+        "error": "Zero-reference catalog must not be read"
+      },
+      "dense": {
+        "plannedNotes": 200,
+        "catalogFiles": 1201,
+        "catalogPathReads": 720800,
+        "allOutputsExact": true,
+        "explicitContext": false
+      }
+    },
+    {
+      "version": "after",
+      "linksSha256": "8af3e0ff242ab8190f6c75f62542d4318b2e38098bf1d71a0a419997f72e5a5f",
+      "sparse": {
+        "plannedNotes": 5000,
+        "catalogPathReads": 0,
+        "error": null
+      },
+      "dense": {
+        "plannedNotes": 200,
+        "catalogFiles": 1201,
+        "catalogPathReads": 3603,
+        "allOutputsExact": true,
+        "explicitContext": true
+      }
+    }
+  ]
+}

@@ -36,3 +36,14 @@ jobs:
         run: dotnet build RonSijm.Slopsidian.sln --configuration Debug --no-restore --nologo
       - name: Test
         run: npm test
+      - name: Install pinned Electron runtime
+        run: pwsh -NoProfile -File tools/install-electron.ps1
+      - name: Enforce startup and resource budgets
+        run: node tools/run-performance-budgets.mjs --out=.runtime/performance-ci
+      - name: Retain performance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: slopsidian-performance
+          path: .runtime/performance-ci
+          if-no-files-found: error

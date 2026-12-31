@@ -1,0 +1,1 @@
+function(t){e.app.vault.setConfig("propertiesInDocument",t)}

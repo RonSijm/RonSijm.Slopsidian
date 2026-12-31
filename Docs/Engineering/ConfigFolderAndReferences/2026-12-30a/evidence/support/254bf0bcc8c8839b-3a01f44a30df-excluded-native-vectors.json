@@ -1,0 +1,215 @@
+[
+  {
+    "filters": null,
+    "paths": [
+      "Draft/Note.md",
+      "archive.md"
+    ],
+    "results": [
+      {
+        "path": "Draft/Note.md",
+        "ignored": false
+      },
+      {
+        "path": "archive.md",
+        "ignored": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "filters": [
+      "Archive/"
+    ],
+    "paths": [
+      "Archive/Note.md",
+      "archive/Note.md",
+      "Archives/Note.md",
+      "X/Archive/Note.md"
+    ],
+    "results": [
+      {
+        "path": "Archive/Note.md",
+        "ignored": true
+      },
+      {
+        "path": "archive/Note.md",
+        "ignored": true
+      },
+      {
+        "path": "Archives/Note.md",
+        "ignored": false
+      },
+      {
+        "path": "X/Archive/Note.md",
+        "ignored": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "filters": [
+      "Note"
+    ],
+    "paths": [
+      "Note.md",
+      "notes/a.md",
+      "X/Note.md",
+      "Another Note.md"
+    ],
+    "results": [
+      {
+        "path": "Note.md",
+        "ignored": true
+      },
+      {
+        "path": "notes/a.md",
+        "ignored": true
+      },
+      {
+        "path": "X/Note.md",
+        "ignored": false
+      },
+      {
+        "path": "Another Note.md",
+        "ignored": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "filters": [
+      "a.b",
+      "a*b"
+    ],
+    "paths": [
+      "a.b.md",
+      "axb.md",
+      "a*b.md",
+      "aaab.md"
+    ],
+    "results": [
+      {
+        "path": "a.b.md",
+        "ignored": true
+      },
+      {
+        "path": "axb.md",
+        "ignored": false
+      },
+      {
+        "path": "a*b.md",
+        "ignored": true
+      },
+      {
+        "path": "aaab.md",
+        "ignored": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "filters": [
+      " /drafts?\\// ",
+      ""
+    ],
+    "paths": [
+      "Draft/One.md",
+      "x/drafts/a.md",
+      "a.md"
+    ],
+    "results": [
+      {
+        "path": "Draft/One.md",
+        "ignored": true
+      },
+      {
+        "path": "x/drafts/a.md",
+        "ignored": true
+      },
+      {
+        "path": "a.md",
+        "ignored": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "filters": [
+      "/[/",
+      "Good/"
+    ],
+    "paths": [
+      "Bad/a.md",
+      "Good/a.md"
+    ],
+    "results": [
+      {
+        "path": "Bad/a.md",
+        "ignored": false
+      },
+      {
+        "path": "Good/a.md",
+        "ignored": true
+      }
+    ],
+    "errors": [
+      [
+        "Bad regex for user ignore filter",
+        "SyntaxError: Invalid regular expression: /[/i: Unterminated character class"
+      ]
+    ]
+  },
+  {
+    "filters": [
+      "/x/i",
+      "//",
+      "  "
+    ],
+    "paths": [
+      "/x/i.md",
+      "xx.md",
+      "//a.md"
+    ],
+    "results": [
+      {
+        "path": "/x/i.md",
+        "ignored": true
+      },
+      {
+        "path": "xx.md",
+        "ignored": false
+      },
+      {
+        "path": "//a.md",
+        "ignored": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "filters": [
+      "/\\.png$/"
+    ],
+    "paths": [
+      "asset.PNG",
+      "x.png.md",
+      "x/asset.png"
+    ],
+    "results": [
+      {
+        "path": "asset.PNG",
+        "ignored": true
+      },
+      {
+        "path": "x.png.md",
+        "ignored": false
+      },
+      {
+        "path": "x/asset.png",
+        "ignored": true
+      }
+    ],
+    "errors": []
+  }
+]

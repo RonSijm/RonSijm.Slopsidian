@@ -1,5 +1,54 @@
 # All 31 core plugins
 
+## Slides menus and SVG embeds, 2026-12-28
+
+Slides now contributes Start presentation to Markdown file/pane menus and keeps its exact command, captured live/saved source, native selection and dialog in the actual main/popup document. Navigation, scoped shortcuts, Exit/Escape, links and window retirement preserve independent drafts/history. Local SVG content uses the shared sanitized renderer. Full Reveal-style rendering/animations/private APIs remain open. [Behavior, actual captures and validation](../Engineering/CONTEXT-MENU-INVENTORY.md#slides-menus-and-svg-embeds-2026-12-28).
+
+## Canvas selection commands, 2026-12-28
+
+Canvas now offers the exact **Jump to group** and **Convert to file...** core
+commands through its actual source-document palette. Group-only navigation handles
+duplicate/untitled labels, no results and cached read-only. Conversion requires one
+supported writable text card, reuses the reviewed acknowledged writer, preserves
+card geometry/connections/unknown data and restores the original Canvas on Undo
+while keeping the created note. Independent drafts/history remain exact. The
+all-card Jump and its Mod+F stay separate. Original native chooser and broader
+Canvas presentation remain open. [Behavior, captures, validation and limits](../Engineering/CONTEXT-MENU-INVENTORY.md#canvas-selection-commands-2026-12-28).
+
+## Canvas export command and palette windows, 2026-12-28
+
+An active visible nonempty Canvas now offers **Export as image** through Ctrl+P,
+using the exact core command id and the shared PNG-first review. The palette stays
+in the popup where invoked and returns to main on later main-window use. Empty,
+hidden and inactive Canvas contexts omit the row; captured invocation/provider
+guards preserve unsaved boards and independent notes. Toolbar SVG and pane PNG
+defaults remain. Browser exposure is an explicit extension to the retained
+desktop-only reference. [Behavior, images, validation and limits](../Engineering/CONTEXT-MENU-INVENTORY.md#canvas-export-command-and-palette-windows-2026-12-28).
+
+## Compact Canvas image review, 2026-12-27
+
+**Export as image** keeps primary image choices, the actual prepared preview and
+Cancel/Download visible initially in desktop and popup windows. Native **Content
+options** and **Export details** disclosures retain optional content and detailed
+review; status, errors and actions stay outside scrolling content on narrow or
+short layouts. Source omissions, clipped text and lossy compression remain visible
+warnings. PNG previews now show the exact prepared PNG rather than an intermediate
+SVG. Existing whole/selected-card, format/quality/background, explicit local-content
+and no-save defaults remain; the pane action starts at PNG and toolbar at SVG.
+[Behavior, images, validation and limits](../Engineering/CONTEXT-MENU-INVENTORY.md#canvas-image-export-review-2026-12-27).
+
+## Graph and Canvas image menus, 2026-12-27
+
+Graph and Local graph pane menus now offer **Copy screenshot**, capturing the
+current rendered transparent PNG at the pane document's pixel ratio, including
+partial read-only graphs. Canvas pane menus offer **Export as image**, opening
+the existing review on PNG in the actual board's document, including popups;
+the toolbar retains SVG as its default. Unsaved boards and independent note
+drafts are preserved. The browser Canvas entry is an explicit extension to the
+retained desktop-only reference. Existing image bounds and optional local-content
+choices remain; the compact review is described above and richer exports stay open in Beads.
+[Behavior, images, validation and limits](../Engineering/CONTEXT-MENU-INVENTORY.md#graph-and-canvas-image-menus-2026-12-27).
+
 ## Table presentation, nested restructuring and Canvas layouts, 2026-11-21
 
 Bases adds reviewed saved Table column widths and row heights, shared by standalone tables and file/inline embeds. Nested Properties adds reviewed Map/List wrapping, singleton unwrapping and entry promotion. Canvas adds reviewed grid, row, column and connected-hierarchy layouts for selected cards and group families. The offline GitHub dialog also waits for its initial cache and index status before enabling Prepare index. 20 fresh desktop/browser collections / 420 checks, 3850 complete default tests in 213 modules and 49 separate GitHub regressions pass; type checking, UI/native/WASM builds and static-web verification pass. [Delivered behavior, evidence and remaining work](../Engineering/PRESENTATION-STRUCTURE-LAYOUT-2026-11-21.md).

@@ -39,7 +39,9 @@ test("original named layouts round-trip all opaque fields, absent defaults, empt
   assert.equal(result.leaves, 3); assert.equal(result.layout.main.children[0].currentTab, 0);
   assert.equal(result.layout.main.children[0].children[0].state.pinned, true);
   assert.equal(result.layout.left.width, 160); assert.equal(result.layout.right.root.children[0].children[0].state.state.mode, "preview");
-  assert.equal(result.warnings.length, 3);
+  assert.equal(result.layout.main.children[0].stacked, true);
+  assert.equal(result.warnings.length, 2);
+  assert.ok(result.warnings.every(warning => !warning.includes("Stacked tabs open as regular tabs")));
   assert.deepEqual(result.layout.views["workspace-groups"], { links: { note: "linked" } });
   assert.equal(result.layout.main.children[0].children[0].state.state.source, false);
   assert.ok(result.warnings.every(warning => !warning.includes("Live Preview opens in Source")));
@@ -60,6 +62,18 @@ test("imported pane dimensions remain active and export resized dimensions witho
     const invalid = structuredClone(original); invalid.main.children[0].dimension = dimension;
     assert.throws(() => importObsidianWorkspace(invalid));
   }
+});
+
+test("stacked preference round-trips real Boolean changes without reviving the original true value", () => {
+  const original = fixture(), { layout } = importObsidianWorkspace(original), tabs = layout.main.children[0]; assert.equal(tabs.stacked, true);
+  tabs.stacked = false; const exported = exportObsidianWorkspace(layout, original); assert.equal(exported.main.children[0].stacked, false); assert.deepEqual(exported.futureLayout, original.futureLayout); assert.equal(importObsidianWorkspace(exported).layout.main.children[0].stacked, undefined);
+  delete tabs.stacked; assert.equal(exportObsidianWorkspace(layout, original).main.children[0].stacked, false);
+  const fresh = exportObsidianWorkspace(layout); assert.equal(Object.hasOwn(fresh.main.children[0], "stacked"), false); tabs.stacked = true; assert.equal(exportObsidianWorkspace(layout).main.children[0].stacked, true);
+});
+
+test("malformed stacking flags and unsupported sidebar stacking refuse before import", () => {
+  for (const flag of [0, 1, "true", null, [], {}]) { const original = fixture(); original.main.children[0].stacked = flag; assert.throws(() => importObsidianWorkspace(original), /Boolean/); }
+  for (const change of [original => { original.main.stacked = true; }, original => { original.main.children[0].children[0].stacked = true; }, original => { original.right.children[0].stacked = true; }]) { const original = fixture(); change(original); assert.throws(() => importObsidianWorkspace(original), /Only a tab group|Sidebar/); }
 });
 
 test("round-trip overlays edited pane mode, pins, tab order and widths while preserving original unsupported data by stable ID", () => {

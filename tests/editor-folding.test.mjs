@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { Annotation, Compartment, EditorSelection, EditorState, Prec, StateField } from "@codemirror/state";
-import { foldedRanges, foldEffect, foldService, language, StreamLanguage, unfoldAll } from "@codemirror/language";
+import { ensureSyntaxTree, foldedRanges, foldEffect, foldService, language, StreamLanguage, unfoldAll } from "@codemirror/language";
 import { history, redo, undo } from "@codemirror/commands";
 import { EditorView } from "@codemirror/view";
 import { errorLogStub } from "./error-log-stub.mjs";
@@ -32,6 +32,15 @@ function fixture(preferences = {}, text = source, extra = []) {
   const view = { state: EditorState.create({ doc: text, selection: EditorSelection.single(0), extensions: [EditorState.lineSeparator.of("\r\n"), feature.markdownSupport, feature.editorFolding, feature.markdownStreamFolding, plugin, compartment.of(feature.editorFoldingPreferences.of({ foldHeading: true, foldIndent: true, ...preferences })), ...extra] }),
     dispatch(spec) { this.lastTransaction = this.state.update(spec); this.state = this.lastTransaction.state; }, lineBlockAt(offset) { return this.state.doc.lineAt(offset); } };
   view.dispatch = view.dispatch.bind(view);
+  // This plain-state fixture has no EditorView parser worker. Establish its
+  // real syntax tree before semantic range assertions, with the same bounded
+  // native parse steps; the oversized case deliberately keeps its cap behavior.
+  if (view.state.doc.length <= feature.MAX_FOLDING_DOCUMENT) {
+    let tree = null;
+    for (let step = 0; !tree && step < 64; step++) { tree = ensureSyntaxTree(view.state, view.state.doc.length, 50); }
+    assert.ok(tree && tree.length === view.state.doc.length, "Semantic fixture needs its complete actual syntax tree");
+    view.state = view.state.update({}).state;
+  }
   const line = prefix => { for (let index = 1; index <= view.state.doc.lines; index++) { const current = view.state.doc.line(index); if (current.text === prefix) { return current; } } throw Error("Missing fixture line " + prefix); };
   const range = prefix => { const current = line(prefix); return feature.availableEditorFold(view.state, current.from, current.to); };
   const folds = () => { const result = []; foldedRanges(view.state).between(0, view.state.doc.length, (from, to) => result.push({ from, to, kind: feature.editorFoldKind(view.state, from) })); return result; };

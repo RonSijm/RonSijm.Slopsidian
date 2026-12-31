@@ -1,0 +1,152 @@
+{
+  "sourceFingerprint": "91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583",
+  "observerPid": 66252,
+  "ready": {
+    "status": "observing",
+    "sourceFingerprint": "91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583",
+    "actors": [
+      {
+        "pid": 39960,
+        "roles": [
+          "launcher",
+          "cdp-browser"
+        ],
+        "createdUtc": "2026-12-30T20:45:39.3070187Z"
+      },
+      {
+        "pid": 15712,
+        "roles": [
+          "backend"
+        ],
+        "createdUtc": "2026-12-30T20:45:39.4920156Z"
+      },
+      {
+        "pid": 50156,
+        "roles": [
+          "cdp-renderer"
+        ],
+        "createdUtc": "2026-12-30T20:45:40.0977553Z"
+      },
+      {
+        "pid": 74852,
+        "roles": [
+          "cdp-GPU"
+        ],
+        "createdUtc": "2026-12-30T20:45:39.4820578Z"
+      },
+      {
+        "pid": 58852,
+        "roles": [
+          "cdp-network.mojom.NetworkService"
+        ],
+        "createdUtc": "2026-12-30T20:45:39.5099484Z"
+      }
+    ]
+  },
+  "helpers": [
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-trace.mjs",
+      "sha256": "593f5820f5d173251e559ec47987eeddac3c9a28a22779f5fd356d61287e57d7"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-observer\\bin\\Release\\net10.0\\NativeExitObserver.dll",
+      "sha256": "987c767e11c816dc00eff0a0b817ed6a482726b25d235b266b1a28827286e6a8"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-observer\\Program.cs",
+      "sha256": "43cfbfd0fba335587ceee797a5af626ae53d1c157c7563dcd4169f75337a6298"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-observer\\NativeExitObserver.csproj",
+      "sha256": "cdd6f0b4e4b9c72196431282fc7f42508e52e0f6a10b88a948a157bbdabd220b"
+    }
+  ],
+  "clock": "Node performance.now milliseconds; Windows observer has its own stopwatch and UTC",
+  "events": [
+    {
+      "kind": "normal-close-request",
+      "atMs": 3679.2362,
+      "utc": "2026-12-30T20:45:42.700Z"
+    },
+    {
+      "kind": "owned-host-log",
+      "line": "SMOKE_WINDOW_STATE {\"id\":1,\"title\":\"Slopsidian\",\"reason\":\"closed\",\"background\":true,\"at\":\"2026-12-30T20:45:42.731Z\",\"destroyed\":true,\"isVisible\":false,\"isFocused\":false,\"events\":{\"show\":0,\"hide\":0,\"focus\":0,\"blur\":0}}",
+      "atMs": 3715.6487,
+      "utc": "2026-12-30T20:45:42.736Z"
+    },
+    {
+      "kind": "owned-host-log",
+      "line": "      Application is shutting down...",
+      "atMs": 3736.4521,
+      "utc": "2026-12-30T20:45:42.757Z"
+    },
+    {
+      "kind": "launcher-node-exit",
+      "atMs": 4081.0997,
+      "utc": "2026-12-30T20:45:43.101Z",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "close-helper-returned",
+      "atMs": 4085.933,
+      "utc": "2026-12-30T20:45:43.106Z",
+      "result": {
+        "sessionStatus": "passed",
+        "error": null
+      }
+    }
+  ],
+  "observerExit": {
+    "code": 0,
+    "signal": null
+  },
+  "observerSpawnError": null,
+  "summary": {
+    "status": "all-owned-kernel-handles-exited",
+    "elapsedMs": 465.9393,
+    "actors": [
+      {
+        "pid": 39960,
+        "roles": [
+          "launcher",
+          "cdp-browser"
+        ],
+        "createdUtc": "2026-12-30T20:45:39.3070187Z",
+        "exited": true
+      },
+      {
+        "pid": 15712,
+        "roles": [
+          "backend"
+        ],
+        "createdUtc": "2026-12-30T20:45:39.4920156Z",
+        "exited": true
+      },
+      {
+        "pid": 50156,
+        "roles": [
+          "cdp-renderer"
+        ],
+        "createdUtc": "2026-12-30T20:45:40.0977553Z",
+        "exited": true
+      },
+      {
+        "pid": 74852,
+        "roles": [
+          "cdp-GPU"
+        ],
+        "createdUtc": "2026-12-30T20:45:39.4820578Z",
+        "exited": true
+      },
+      {
+        "pid": 58852,
+        "roles": [
+          "cdp-network.mojom.NetworkService"
+        ],
+        "createdUtc": "2026-12-30T20:45:39.5099484Z",
+        "exited": true
+      }
+    ]
+  }
+}

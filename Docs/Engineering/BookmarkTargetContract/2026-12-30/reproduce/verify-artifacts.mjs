@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {readFile,writeFile} from "node:fs/promises";
+import {join} from "node:path";
+import {createHash} from "node:crypto";
+import {readZipEntries,listFiles,sha256File} from "../../tools/release/zip.mjs";
+import {coreVerificationInputs} from "../../tools/core-verification-inputs.mjs";
+const target=JSON.parse(await readFile(join(import.meta.dirname,"target-epoch.json"),"utf8")),source=await coreVerificationInputs(target.sourceRoot),sha=b=>createHash("sha256").update(b).digest("hex");assert.equal(source.sourceFingerprint,target.sourceFingerprint);assert.equal(source.sources.length,target.sourceInputs);
+const archive=join(import.meta.dirname,"source-final.zip"),entries=await readZipEntries(archive);assert.equal(entries.length,source.sources.length);assert.equal(new Set(entries.map(x=>x.name)).size,entries.length);
+const known=new Map(source.sources.map(x=>[x.path,x]));for(const entry of entries){assert.ok(known.has(entry.name));const raw=await readFile(join(target.sourceRoot,entry.name));assert.equal(sha(raw),entry.sha256);assert.equal(sha(raw.toString("utf8").replaceAll("\r\n","\n")),known.get(entry.name).sha256)}
+const release=JSON.parse(await readFile(join(target.packageWork,"out/release-manifest.json"),"utf8")),portable=join(target.packageWork,"out",release.artifacts.portableZip.file),members=await readZipEntries(portable),staged=await listFiles(join(target.packageWork,"stage/Slopsidian"));assert.equal(release.source.coreVerificationInputs,target.sourceFingerprint);assert.equal(release.sourceUnchangedDuringBuild,true);assert.equal(members.length,1134);assert.equal(members.length,release.artifacts.portableZip.entries);assert.deepEqual(members.map(x=>x.name).sort(),staged.sort());for(const entry of members){assert.equal(await sha256File(join(target.packageWork,"stage/Slopsidian",entry.name)),entry.sha256)}assert.equal(await sha256File(portable),release.artifacts.portableZip.sha256);
+const result={status:"verified",issue:"Slopsidian-tyv.21",sourceFingerprint:source.sourceFingerprint,sourceInputs:source.sources.length,sourceArchive:{path:archive,sha256:await sha256File(archive),members:entries.length,crcAndRawAndNormalized:true},portable:{path:portable,...release.artifacts.portableZip,members:members.length,crcAndStageBinding:true},broaderSource:release.source,sourceUnchangedDuringBuild:true};
+if(!process.argv.includes("--readonly"))await writeFile(join(import.meta.dirname,"artifacts.json"),JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "status": "ready-authorized-current-source-terminal-eight-gates",
+  "createdAtUtc": "2027-01-01T10:40:08.104Z",
+  "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9",
+  "sourceInputs": 1419,
+  "wrapper": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/run-final-bases-driver-v13-f.mjs",
+    "bytes": 6976,
+    "sha256": "8297f925bcc990bef1224f097e44c5e10986ca422571463e9ba9a7fd390d9068"
+  },
+  "preimage": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/run-final-bases-driver-v12-e.mjs",
+    "bytes": 6634,
+    "sha256": "dfba65203f75b65f07e4d4a07a4f2a68d282f54b43e64d0feb1ca9baf3cb80ff"
+  },
+  "edits": [
+    {
+      "before": "args.run,'E-GO'",
+      "after": "args.run,'F-GO'"
+    },
+    {
+      "before": "'bases-creation-native-e-final-1':'bases-creation-opfs-e-final-1'",
+      "after": "'bases-creation-native-f-final-1':'bases-creation-opfs-f-final-1'"
+    },
+    {
+      "before": "roadmap-continuation-2027-01-01e/runtime-hosts-1.json",
+      "after": "roadmap-continuation-2027-01-01f/runtime-hosts-1.json"
+    },
+    {
+      "before": "f4325ad867d48527d74060a62d633751d2764a041ace914f173d7a30af7e379a",
+      "after": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9"
+    },
+    {
+      "before": "roadmap-continuation-2027-01-01e/runtime-package-verification-2.json",
+      "after": "roadmap-continuation-2027-01-01f/runtime-package-verification-1.json"
+    },
+    {
+      "before": "roadmap-continuation-2027-01-01e/quality-gates.json",
+      "after": "roadmap-continuation-2027-01-01f/quality-gates.json"
+    },
+    {
+      "before": "const configPath=resolve(args.config);",
+      "after": "const bindingBytes=await readFile(join(directory,'final-driver-v13-f/current-bindings.json')),bindings=JSON.parse(bindingBytes);assert.equal(bindings.status,'bound-current-source-and-terminal-builds');assert.equal(bindings.sourceFingerprint,'854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9');assert.equal(bindings.sourceInputs,1419);for(const field of['configSha256','packageProofSha256','qualitySha256'])assert.match(bindings[field],/^[a-f0-9]{64}$/);\nconst configPath=resolve(args.config);"
+    },
+    {
+      "before": "'02ffab84ca4be313c20426707d3a1d9bb9052c296245cf29341892909945c31a'",
+      "after": "bindings.configSha256"
+    },
+    {
+      "before": "'922802318982bf130868048c96f6c3499c58d7b7a0697c4345fb7b35d2ec605f'",
+      "after": "bindings.packageProofSha256"
+    },
+    {
+      "before": "'12cba79c9e6866e5ba56d92cf480adfbebee8e395e87784af867b9bcbd7c8271'",
+      "after": "bindings.qualitySha256"
+    }
+  ],
+  "byteExactReversalVerified": true,
+  "expectedPaths": {
+    "config": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01f/runtime-hosts-1.json",
+    "packageProof": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01f/runtime-package-verification-1.json",
+    "quality": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01f/quality-gates.json"
+  },
+  "requiredBeforeLaunch": {
+    "rootGo": true,
+    "currentBindingsFile": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/final-driver-v13-f/current-bindings.json",
+    "status": "bound-current-source-and-terminal-builds",
+    "threeExactRawHashes": [
+      "configSha256",
+      "packageProofSha256",
+      "qualitySha256"
+    ]
+  },
+  "pins": [
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/validate-inferred-root-creation-v10.mjs",
+      "bytes": 52321,
+      "sha256": "5f8a3228bc237d7d355899baeb4082ebaa3b592e6d457c59789afcb7f01d5fb6"
+    },
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/observe-base-ui-actions-v4.mjs",
+      "bytes": 22792,
+      "sha256": "af60e5ff9b983998dd15841c6c517c94fc77ef34da1caf9126ef9b5d50ffa51f"
+    },
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/exercise-unavailable-ui-guard-v4.mjs",
+      "bytes": 13456,
+      "sha256": "9b6f64e79ce2590df55e3a51b4ab5c862c18b7a3d9289bc28880b2593baf429f"
+    },
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/verify-bases-runtime-v10.mjs",
+      "bytes": 19172,
+      "sha256": "e0232f3d3e68b0aa964e78bd09e7f9de0cd16b1b04aa64711ba27e1975289ad4"
+    },
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/verify-ui-action-observations-v10.mjs",
+      "bytes": 8399,
+      "sha256": "497762d29a515a5f5cbc775721300001dc7f23ebaf314178173871f7fdbe9ef4"
+    }
+  ],
+  "outputs": {
+    "native": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/bases-creation-native-f-final-1",
+    "opfs": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/bases-creation-opfs-f-final-1"
+  },
+  "expectedPerProvider": {
+    "groups": 29,
+    "originalActions": 54,
+    "liveDocumentRecords": 53,
+    "explicitNullWindowDirectMethodRefusal": 1,
+    "acknowledgedCreates": 15,
+    "rawFiles": 48,
+    "witnesses": 30,
+    "captures": 22,
+    "ackTimeoutMs": 60000,
+    "unforcedNormalShutdownDeadlineMs": 10000
+  },
+  "actorAuthorizationReceived": true,
+  "actualInvocations": 0,
+  "parentAcceptance": false,
+  "scope": "Only wrapper source/config/proof/gates metadata, fresh labels/token and future per-run exact-hash bindings change. No current-bindings file is created until terminal same-source inputs exist; wrapper refuses before output/child spawn while missing. Frozen driver10/helper4/guard4 and all gestures/guards/waits/host flags remain unchanged. Root authorizes ordinary metadata encoding corrections without an extra approval round, but actual hosts remain held until explicit fresh GO. Old f432 artifacts are unchanged and cannot satisfy this new source epoch.",
+  "binding": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/final-driver-v13-f/current-bindings.json",
+    "sha256": "964333d6dcf524bc89f9a203b39627b557db8a5a982e786f65fe20d9c1145993"
+  },
+  "terminalQualityCommands": 8
+}

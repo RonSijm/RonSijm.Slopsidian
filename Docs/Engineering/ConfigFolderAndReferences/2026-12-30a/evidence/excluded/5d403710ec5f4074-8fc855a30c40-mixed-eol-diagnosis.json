@@ -1,0 +1,22 @@
+{
+  "status": "diagnosed-readonly",
+  "sourceFingerprint": "a92125dec1d0d66868aba5342801b50331bc0dc1c89b8b59276f9efaf684df37",
+  "fixture": "opfs/fixture/Default.md",
+  "sha256": "331a59788703fd740ecf7620070b2bf798e9098d0116c2dee0141d23750f7c9b",
+  "content": "---\ntags: [visible-configuration]\nstatus: visible-configuration\n---\n# Default configuration\r\n\nSynthetic local default workspace.\nconfiguration-advanced-sentinel [[Archive/Hidden]]\n",
+  "actualProductionSelection": "Editor.state content.includes(CRLF) selects explicit CRLF-only CodeMirror lineSeparator; no lifecycle override",
+  "primitivePort": "Actual installed @codemirror/state EditorState with the exact production doc/lineSeparator options; renderer failure already captured separately",
+  "selectedSeparator": "\r\n",
+  "codeMirrorLines": 2,
+  "parserLogicalLfLines": 9,
+  "headingOneBasedLine": 5,
+  "exactOriginalRoundTrip": true,
+  "reproducedRangeError": "Invalid line number 5 in 2-line document",
+  "cacheProvenance": "live-preview.ts cacheFor parses state.doc.toString() and caches by that immutable Text in a WeakMap; this is fresh metadata for the same doc, not global MetadataCache or previous-file cache. parseMarkdown/sourcePositions counts LF logical lines, unlike the explicit CRLF-only Text splitting.",
+  "proposedScope": [
+    "client/editor.ts",
+    "tests/editor-api.test.mjs",
+    "new narrowly scoped line-separator/state regression if needed"
+  ],
+  "proposal": "Choose CRLF only for uniformly CRLF content; use LF for mixed LF+CRLF so every LF is a CodeMirror line while retained CR characters preserve exact mixed raw round-trip. Apply same choice to state and syncValue; assert real metadata/source decorators do not throw, line/offset correctness, untouched saved text and controlled edit Undo. Do not mask by clamping/dropping decorations or changing fixtures/timeouts. Evaluate bare-CR existing policy separately before expanding scope."
+}

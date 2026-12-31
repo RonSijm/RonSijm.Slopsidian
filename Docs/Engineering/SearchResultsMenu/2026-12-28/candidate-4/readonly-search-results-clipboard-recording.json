@@ -1,0 +1,37 @@
+{
+  "sourceFingerprint": "78fe0d4b23fe78d8ebea4d2eb32699d5c8e692eb6665a8120d0e770f8107a610",
+  "host": "readonly",
+  "boundary": "Declared final navigator.clipboard.writeText recorder in actual main/popup application documents. No physical OS clipboard delivery.",
+  "records": [
+    {
+      "realm": "main",
+      "calls": [
+        {
+          "realm": "main",
+          "text": "Reviewed Search results Ω\nExact editable preview text.",
+          "mode": "denied"
+        },
+        {
+          "realm": "main",
+          "text": "Reviewed Search results Ω\nExact editable preview text.",
+          "mode": "success"
+        }
+      ]
+    },
+    {
+      "realm": "popup",
+      "calls": [
+        {
+          "realm": "popup",
+          "text": "Popup-only reviewed results Ω",
+          "mode": "success"
+        },
+        {
+          "realm": "popup",
+          "text": "Note 001\nNote 002",
+          "mode": "held"
+        }
+      ]
+    }
+  ]
+}

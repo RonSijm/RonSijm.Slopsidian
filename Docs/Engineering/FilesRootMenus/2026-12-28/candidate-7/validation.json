@@ -1,0 +1,1674 @@
+{
+  "status": "passed",
+  "sourceFingerprint": "b13de0a6d8e8998658628bb44b28093cdac3f42476d4c66c67f727dab3c6dfe8",
+  "sourceInputs": 1245,
+  "head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+  "selectedRuns": {
+    "build": "candidate-7",
+    "tests": "candidate-7",
+    "focus": "candidate-7",
+    "native": "candidate-7",
+    "opfs": "candidate-7",
+    "readonly": "candidate-7"
+  },
+  "buildSteps": [
+    "typecheck",
+    "ui",
+    "native",
+    "wasm",
+    "verify-web"
+  ],
+  "defaultModules": 305,
+  "defaultTests": {
+    "tests": 6209,
+    "pass": 6209,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "githubTests": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "focusedTests": {
+    "tests": 710,
+    "pass": 710,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "uiChecks": 103,
+  "rootChecks": 25,
+  "retainedKeyboardChecks": 24,
+  "windows": 6,
+  "show": 0,
+  "focus": 0,
+  "reviewedImages": 26,
+  "createdBlankNotes": 8,
+  "renamedCreatedNotes": 2,
+  "createdEmptyFolders": 2,
+  "rootResults": {
+    "native": {
+      "status": "passed",
+      "baseline": false,
+      "checks": [
+        "Actual blank main, original-sidebar and popup trees now offer the exact vault root, painted New note/New folder actions, disabled read-only writers and extension hooks, without copy/rename/remove actions for root. Opening and dismissing menus preserves retained owners.",
+        "A real filter produces an actually empty visible Files tree. Ordinary Tab enters that tree; actual Context Menu opens root actions and Escape restores tree focus with the query intact. No focused child or selected group substitutes for the root.",
+        "Actual main root New note creates a blank uniquely named note through ordinary storage, opens a separate source-owned tab and offers existing rename while dirty editor/session/Undo owners remain exact.",
+        "An actual nested empty-folder context creates inside that exact folder, independent of global new-file placement and the active note, with an independently checked blank saved file.",
+        "Actual popup root New note allocates the occupied-name suffix and keeps the new note and rename dialog in that popup, preserving every original main/popup editor owner.",
+        "The original sidebar uses the same root creation producer and next available root name; its actual storage acknowledgement, new tab and draft-preserving rename path match the workspace/popup surfaces.",
+        "A real source pin change and restoration retires the offered root context. Actual later trusted activation cannot revive it or create a note; no single captured value is treated as renewed intent.",
+        "The actual folder-creation dialog retains its original source through confirmation. A real pin change and restoration refuses its submit without creating a folder or saving peers; reopening supplies a fresh owner.",
+        "Actual root New folder keeps its existing path dialog and ordinary writer. Confirmation creates the explicit empty folder without saving any unrelated draft; cancellation/replaced-parent/queued guards have separate exact regressions.",
+        "Actual light 420px popup root actions fit within the viewport with readable icons/disabled state. This is a desktop sizing check and does not establish physical mobile, OS input or latest-upstream equivalence."
+      ],
+      "menus": [
+        {
+          "label": "main-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Show in system explorer",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "sidebar-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Show in system explorer",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "popup-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Show in system explorer",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "main-root-keyboard",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Show in system explorer",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "main-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Show in system explorer",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "main-nested-folder",
+          "rows": [
+            {
+              "text": "Make a copy",
+              "copy": "copy",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Rename or move folder",
+              "action": "rename",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Move folder to...",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Bookmark...",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Show in system explorer",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Copy path",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Move folder to vault trash",
+              "action": "trash",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Move folder to system trash",
+              "action": "system-trash",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Delete folder permanently",
+              "action": "delete",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "popup-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Show in system explorer",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "sidebar-create",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Show in system explorer",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "main-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Show in system explorer",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "main-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Show in system explorer",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "main-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Show in system explorer",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "popup-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Show in system explorer",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        }
+      ],
+      "created": [
+        {
+          "path": "Untitled.md",
+          "blank": true,
+          "sourceWindowExact": true,
+          "newOwner": "5feeaf20-2344-4a5b-adc4-7ed77043a1ff",
+          "actualCreateAcknowledged": true,
+          "lastFile": {
+            "previous": "Move independent peer.md",
+            "current": "Untitled.md",
+            "actualCreateAndOpen": true
+          }
+        },
+        {
+          "path": "Move tree/Empty/Nested/Untitled.md",
+          "blank": true,
+          "sourceWindowExact": true,
+          "newOwner": "62d69bff-fdbc-478f-81fb-dcf797645832",
+          "actualCreateAcknowledged": true,
+          "lastFile": {
+            "previous": "Untitled.md",
+            "current": "Move tree/Empty/Nested/Untitled.md",
+            "actualCreateAndOpen": true
+          }
+        },
+        {
+          "path": "Untitled 1.md",
+          "blank": true,
+          "sourceWindowExact": true,
+          "newOwner": "2c0cc816-f04e-475c-b647-62bf8bbdd32e",
+          "actualCreateAcknowledged": true,
+          "lastFile": {
+            "previous": "Move tree/Empty/Nested/Untitled.md",
+            "current": "Untitled 1.md",
+            "actualCreateAndOpen": true
+          }
+        },
+        {
+          "path": "Untitled 2.md",
+          "blank": true,
+          "sourceWindowExact": true,
+          "newOwner": "a8e2d981-c69e-4273-9d50-637d7b5490aa",
+          "actualCreateAcknowledged": true,
+          "lastFile": {
+            "previous": "Untitled 1.md",
+            "current": "Untitled 2.md",
+            "actualCreateAndOpen": true
+          }
+        }
+      ],
+      "creationFields": [
+        {
+          "path": "Untitled.md",
+          "selected": "Untitled",
+          "renderedWidth": 72.7138671875,
+          "visibleWidth": 437,
+          "fullValueFits": true,
+          "scrollLeft": 0,
+          "withinModal": true
+        },
+        {
+          "path": "Move tree/Empty/Nested/Untitled.md",
+          "selected": "Untitled",
+          "renderedWidth": 234.9033203125,
+          "visibleWidth": 437,
+          "fullValueFits": true,
+          "scrollLeft": 0,
+          "withinModal": true
+        },
+        {
+          "path": "Untitled 1.md",
+          "selected": "Untitled 1",
+          "renderedWidth": 84.095703125,
+          "visibleWidth": 437,
+          "fullValueFits": true,
+          "scrollLeft": 0,
+          "withinModal": true
+        },
+        {
+          "path": "Untitled 2.md",
+          "selected": "Untitled 2",
+          "renderedWidth": 84.095703125,
+          "visibleWidth": 437,
+          "fullValueFits": true,
+          "scrollLeft": 0,
+          "withinModal": true
+        }
+      ],
+      "fixtureSetup": "Owned pane mode/fold/active restoration is labelled setup; all product pointer/key dispatch is trusted protocol input.",
+      "preserved": [
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Move independent peer.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Move independent peer.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Untitled.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Move tree/Empty/Nested/Untitled.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Untitled 1.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Root created renamed Ω.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Root created renamed Ω.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Root created renamed Ω.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Root created renamed Ω.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Root created renamed Ω.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        }
+      ],
+      "emptyKeyboard": {
+        "enteredByTab": true,
+        "focusRestored": true,
+        "queryRetained": true
+      },
+      "rename": {
+        "from": "Untitled 2.md",
+        "path": "Root created renamed Ω.md",
+        "sameCreatedObject": true,
+        "blank": true
+      },
+      "staleDialogRefused": true,
+      "folder": {
+        "path": "Root menu created folder",
+        "empty": true
+      },
+      "narrow": {
+        "left": 20,
+        "right": 230,
+        "top": 751.6000366210938,
+        "bottom": 892.0000457763672,
+        "width": 420,
+        "height": 900
+      },
+      "recentEvents": [
+        {
+          "kind": "create",
+          "path": "Untitled.md"
+        },
+        {
+          "kind": "departure",
+          "path": "Move independent peer.md",
+          "next": "Untitled.md",
+          "phase": "product",
+          "liveAtEvent": true
+        },
+        {
+          "kind": "create",
+          "path": "Move tree/Empty/Nested/Untitled.md"
+        },
+        {
+          "kind": "departure",
+          "path": "Untitled.md",
+          "next": "Move tree/Empty/Nested/Untitled.md",
+          "phase": "product",
+          "liveAtEvent": true
+        },
+        {
+          "kind": "create",
+          "path": "Untitled 1.md"
+        },
+        {
+          "kind": "departure",
+          "path": "Move tree/Empty/Nested/Untitled.md",
+          "next": "Untitled 1.md",
+          "phase": "product",
+          "liveAtEvent": true
+        },
+        {
+          "kind": "create",
+          "path": "Untitled 2.md"
+        },
+        {
+          "kind": "departure",
+          "path": "Untitled 1.md",
+          "next": "Untitled 2.md",
+          "phase": "product",
+          "liveAtEvent": true
+        },
+        {
+          "kind": "rename",
+          "oldPath": "Untitled 2.md",
+          "path": "Root created renamed Ω.md"
+        }
+      ],
+      "renameNotifications": [
+        {
+          "path": "Root created renamed Ω.md",
+          "sameFileIdentity": true,
+          "actualRenameAcknowledged": true
+        }
+      ],
+      "cleanup": {
+        "onlyAcknowledgedBlankNotesRemoved": true,
+        "onlyOwnedEmptyFoldersRemoved": true,
+        "createdTabsReleased": true,
+        "hookReleased": true,
+        "fileOpenObserverReleased": true,
+        "renameObserverReleased": true
+      }
+    },
+    "opfs": {
+      "status": "passed",
+      "baseline": false,
+      "checks": [
+        "Actual blank main, original-sidebar and popup trees now offer the exact vault root, painted New note/New folder actions, disabled read-only writers and extension hooks, without copy/rename/remove actions for root. Opening and dismissing menus preserves retained owners.",
+        "A real filter produces an actually empty visible Files tree. Ordinary Tab enters that tree; actual Context Menu opens root actions and Escape restores tree focus with the query intact. No focused child or selected group substitutes for the root.",
+        "Actual main root New note creates a blank uniquely named note through ordinary storage, opens a separate source-owned tab and offers existing rename while dirty editor/session/Undo owners remain exact.",
+        "An actual nested empty-folder context creates inside that exact folder, independent of global new-file placement and the active note, with an independently checked blank saved file.",
+        "Actual popup root New note allocates the occupied-name suffix and keeps the new note and rename dialog in that popup, preserving every original main/popup editor owner.",
+        "The original sidebar uses the same root creation producer and next available root name; its actual storage acknowledgement, new tab and draft-preserving rename path match the workspace/popup surfaces.",
+        "A real source pin change and restoration retires the offered root context. Actual later trusted activation cannot revive it or create a note; no single captured value is treated as renewed intent.",
+        "The actual folder-creation dialog retains its original source through confirmation. A real pin change and restoration refuses its submit without creating a folder or saving peers; reopening supplies a fresh owner.",
+        "Actual root New folder keeps its existing path dialog and ordinary writer. Confirmation creates the explicit empty folder without saving any unrelated draft; cancellation/replaced-parent/queued guards have separate exact regressions.",
+        "Actual light 420px popup root actions fit within the viewport with readable icons/disabled state. This is a desktop sizing check and does not establish physical mobile, OS input or latest-upstream equivalence."
+      ],
+      "menus": [
+        {
+          "label": "main-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "sidebar-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "popup-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "main-root-keyboard",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "main-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "main-nested-folder",
+          "rows": [
+            {
+              "text": "Make a copy",
+              "copy": "copy",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Rename or move folder",
+              "action": "rename",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Move folder to...",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Bookmark...",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Copy path",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Move folder to vault trash",
+              "action": "trash",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Delete folder permanently",
+              "action": "delete",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "popup-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "sidebar-create",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "main-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "main-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "main-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "popup-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": false,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        }
+      ],
+      "created": [
+        {
+          "path": "Untitled.md",
+          "blank": true,
+          "sourceWindowExact": true,
+          "newOwner": "9f7bc2a3-2308-45dc-ac99-7f547cb87bd7",
+          "actualCreateAcknowledged": true,
+          "lastFile": {
+            "previous": "Move independent peer.md",
+            "current": "Untitled.md",
+            "actualCreateAndOpen": true
+          }
+        },
+        {
+          "path": "Move tree/Empty/Nested/Untitled.md",
+          "blank": true,
+          "sourceWindowExact": true,
+          "newOwner": "67715415-b1c8-447f-96ee-07745f564fc3",
+          "actualCreateAcknowledged": true,
+          "lastFile": {
+            "previous": "Untitled.md",
+            "current": "Move tree/Empty/Nested/Untitled.md",
+            "actualCreateAndOpen": true
+          }
+        },
+        {
+          "path": "Untitled 1.md",
+          "blank": true,
+          "sourceWindowExact": true,
+          "newOwner": "ca33926e-b6cd-4305-a94f-779d9a326bca",
+          "actualCreateAcknowledged": true,
+          "lastFile": {
+            "previous": "Move tree/Empty/Nested/Untitled.md",
+            "current": "Untitled 1.md",
+            "actualCreateAndOpen": true
+          }
+        },
+        {
+          "path": "Untitled 2.md",
+          "blank": true,
+          "sourceWindowExact": true,
+          "newOwner": "53024b90-04ec-4e05-b5d1-2fb22b865f90",
+          "actualCreateAcknowledged": true,
+          "lastFile": {
+            "previous": "Untitled 1.md",
+            "current": "Untitled 2.md",
+            "actualCreateAndOpen": true
+          }
+        }
+      ],
+      "creationFields": [
+        {
+          "path": "Untitled.md",
+          "selected": "Untitled",
+          "renderedWidth": 72.7138671875,
+          "visibleWidth": 437,
+          "fullValueFits": true,
+          "scrollLeft": 0,
+          "withinModal": true
+        },
+        {
+          "path": "Move tree/Empty/Nested/Untitled.md",
+          "selected": "Untitled",
+          "renderedWidth": 234.9033203125,
+          "visibleWidth": 437,
+          "fullValueFits": true,
+          "scrollLeft": 0,
+          "withinModal": true
+        },
+        {
+          "path": "Untitled 1.md",
+          "selected": "Untitled 1",
+          "renderedWidth": 84.095703125,
+          "visibleWidth": 437,
+          "fullValueFits": true,
+          "scrollLeft": 0,
+          "withinModal": true
+        },
+        {
+          "path": "Untitled 2.md",
+          "selected": "Untitled 2",
+          "renderedWidth": 84.095703125,
+          "visibleWidth": 437,
+          "fullValueFits": true,
+          "scrollLeft": 0,
+          "withinModal": true
+        }
+      ],
+      "fixtureSetup": "Owned pane mode/fold/active restoration is labelled setup; all product pointer/key dispatch is trusted protocol input.",
+      "preserved": [
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Move independent peer.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Move independent peer.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Untitled.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Move tree/Empty/Nested/Untitled.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Untitled 1.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Root created renamed Ω.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Root created renamed Ω.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Root created renamed Ω.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Root created renamed Ω.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Root created renamed Ω.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        }
+      ],
+      "emptyKeyboard": {
+        "enteredByTab": true,
+        "focusRestored": true,
+        "queryRetained": true
+      },
+      "rename": {
+        "from": "Untitled 2.md",
+        "path": "Root created renamed Ω.md",
+        "sameCreatedObject": true,
+        "blank": true
+      },
+      "staleDialogRefused": true,
+      "folder": {
+        "path": "Root menu created folder",
+        "empty": true
+      },
+      "narrow": {
+        "left": 20,
+        "right": 230,
+        "top": 788.7999877929688,
+        "bottom": 891.9999923706055,
+        "width": 420,
+        "height": 900
+      },
+      "recentEvents": [
+        {
+          "kind": "create",
+          "path": "Untitled.md"
+        },
+        {
+          "kind": "departure",
+          "path": "Move independent peer.md",
+          "next": "Untitled.md",
+          "phase": "product",
+          "liveAtEvent": true
+        },
+        {
+          "kind": "create",
+          "path": "Move tree/Empty/Nested/Untitled.md"
+        },
+        {
+          "kind": "departure",
+          "path": "Untitled.md",
+          "next": "Move tree/Empty/Nested/Untitled.md",
+          "phase": "product",
+          "liveAtEvent": true
+        },
+        {
+          "kind": "create",
+          "path": "Untitled 1.md"
+        },
+        {
+          "kind": "departure",
+          "path": "Move tree/Empty/Nested/Untitled.md",
+          "next": "Untitled 1.md",
+          "phase": "product",
+          "liveAtEvent": true
+        },
+        {
+          "kind": "create",
+          "path": "Untitled 2.md"
+        },
+        {
+          "kind": "departure",
+          "path": "Untitled 1.md",
+          "next": "Untitled 2.md",
+          "phase": "product",
+          "liveAtEvent": true
+        },
+        {
+          "kind": "rename",
+          "oldPath": "Untitled 2.md",
+          "path": "Root created renamed Ω.md"
+        }
+      ],
+      "renameNotifications": [
+        {
+          "path": "Root created renamed Ω.md",
+          "sameFileIdentity": true,
+          "actualRenameAcknowledged": true
+        }
+      ],
+      "cleanup": {
+        "onlyAcknowledgedBlankNotesRemoved": true,
+        "onlyOwnedEmptyFoldersRemoved": true,
+        "createdTabsReleased": true,
+        "hookReleased": true,
+        "fileOpenObserverReleased": true,
+        "renameObserverReleased": true
+      }
+    },
+    "readonly": {
+      "status": "passed",
+      "baseline": false,
+      "checks": [
+        "Actual blank main, original-sidebar and popup trees now offer the exact vault root, painted New note/New folder actions, disabled read-only writers and extension hooks, without copy/rename/remove actions for root. Opening and dismissing menus preserves retained owners.",
+        "A real filter produces an actually empty visible Files tree. Ordinary Tab enters that tree; actual Context Menu opens root actions and Escape restores tree focus with the query intact. No focused child or selected group substitutes for the root.",
+        "Cached read-only root and folder creation is visibly disabled; trusted clicks and a labelled forced real FileManager call create nothing. No browser filesystem or remote write capability is invented.",
+        "A real source pin change and restoration retires the offered root context. Actual later trusted activation cannot revive it or create a note; no single captured value is treated as renewed intent.",
+        "Actual light 420px popup root actions fit within the viewport with readable icons/disabled state. This is a desktop sizing check and does not establish physical mobile, OS input or latest-upstream equivalence."
+      ],
+      "menus": [
+        {
+          "label": "main-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": true,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": true,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "sidebar-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": true,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": true,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "popup-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": true,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": true,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "main-root-keyboard",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": true,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": true,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "main-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": true,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": true,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "main-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": true,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": true,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        },
+        {
+          "label": "popup-root",
+          "rows": [
+            {
+              "text": "New note",
+              "create": "note",
+              "disabled": true,
+              "glyph": true
+            },
+            {
+              "text": "New folder",
+              "action": "folder",
+              "disabled": true,
+              "glyph": true
+            },
+            {
+              "text": "Reveal in file navigation",
+              "disabled": false,
+              "glyph": true
+            }
+          ]
+        }
+      ],
+      "created": [],
+      "creationFields": [],
+      "fixtureSetup": "Owned pane mode/fold/active restoration is labelled setup; all product pointer/key dispatch is trusted protocol input.",
+      "preserved": [
+        {
+          "exact": true,
+          "dirty": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Move independent peer.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Move independent peer.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Move independent peer.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Move independent peer.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        },
+        {
+          "exact": true,
+          "dirty": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "frameLoads": 1,
+          "sourceDocumentsExact": true,
+          "lastFile": "Move independent peer.md",
+          "originalRecentProducerExact": true,
+          "recentsKnownCreatesAndDepartures": true
+        }
+      ],
+      "emptyKeyboard": {
+        "enteredByTab": true,
+        "focusRestored": true,
+        "queryRetained": true
+      },
+      "narrow": {
+        "left": 20,
+        "right": 230,
+        "top": 788.7999877929688,
+        "bottom": 891.9999923706055,
+        "width": 420,
+        "height": 900
+      },
+      "recentEvents": [],
+      "renameNotifications": [],
+      "cleanup": {
+        "onlyAcknowledgedBlankNotesRemoved": true,
+        "onlyOwnedEmptyFoldersRemoved": true,
+        "createdTabsReleased": true,
+        "hookReleased": true,
+        "fileOpenObserverReleased": true,
+        "renameObserverReleased": true
+      }
+    }
+  },
+  "shutdownFollowup": "Slopsidian-b98.9.1"
+}

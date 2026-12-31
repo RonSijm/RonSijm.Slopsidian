@@ -155,9 +155,10 @@ export async function checkPaneMenus({ host, leafId, report, evaluate, click, pr
       pass("Selecting Add property activates the offered note only on invocation, opens its real Properties dialog and cancels without editing the note.");
     }
     const hiddenBefore = await evaluate("(()=>{const p=__paneMenuProbe;return{active:app.workspace.activeLeaf.id,selected:p.clone.parent.children[p.clone.parent.currentTab].id,calls:p.calls.length,files:p.files.length,leaves:p.leaves.length,tabs:p.tabCalls.length}})()");
+    const supportsWindow = await evaluate("app.workspace.popoutSupport().ok");
     await context(`[data-pane-clone-tab-smoke=${q(token)}]`);
     const hiddenMenu = detail.observations.hiddenTab = await evaluate("(()=>{const p=__paneMenuProbe;return{active:app.workspace.activeLeaf.id,selected:p.clone.parent.children[p.clone.parent.currentTab].id,calls:p.calls.length,files:p.files.length,leaves:p.leaves.length,tabs:p.tabCalls.length,visible:p.clone.isVisible(),rows:[...document.querySelectorAll('.menu [data-menu-title]')].map(e=>e.dataset.menuTitle)}})()");
-    assert.deepEqual(hiddenMenu, { ...hiddenBefore, tabs:hiddenBefore.tabs+1, visible: false, rows: ["Close", "Pin", "Move tab", "Link tab", "Copy path", "Tab menu probe"] });
+    assert.deepEqual(hiddenMenu, { ...hiddenBefore, tabs:hiddenBefore.tabs+1, visible: false, rows: ["Close", "Close others", "Close tabs after", "Close all", "Pin", "Move tab", "Link tab", ...(supportsWindow ? ["Move to new window"] : []), "Copy path", "Tab menu probe"] });
     assert.equal(await evaluate("__paneMenuProbe.tabCalls.at(-1).owner==='clone'&&!__paneMenuProbe.tabCalls.at(-1).visible&&__paneMenuProbe.tabCalls.at(-1).sameView"),true);
     await capture("tab-hidden"); await press("Escape", "Escape", 27);
     pass("A trusted right-click on an inactive Markdown tab retains Close/Pin/Move and the explicit tab-hook extension, emits no pane/file/leaf hooks, and preserves both active pane and selected tab.");

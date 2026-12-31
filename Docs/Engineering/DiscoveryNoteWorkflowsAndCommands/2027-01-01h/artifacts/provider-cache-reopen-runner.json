@@ -1,0 +1,25 @@
+{
+  "status": "prepared-not-run",
+  "before": {
+    "path": "run-ui-batch.mjs",
+    "sha256": "9ce0f9aaa9c680872be56ac7ba9948ac136517da1dd340122318a6c8e06a4278",
+    "bytes": 9730
+  },
+  "after": {
+    "path": "run-ui-batch-v2.mjs",
+    "sha256": "d0394c630aaa6e43e785cc103423629f1d8c85123aede4775cfc86b4793ae971",
+    "bytes": 9736
+  },
+  "edits": [
+    {
+      "before": "from './ui-context.mjs';",
+      "after": "from './ui-context-v2.mjs';"
+    },
+    {
+      "before": "[join(dir,'ui-context.mjs'),'executed-context.mjs']",
+      "after": "[join(dir,'ui-context-v2.mjs'),'executed-context.mjs']"
+    }
+  ],
+  "exactReverse": true,
+  "scope": "Only use the versioned context import and archive that same actually executed context. Feature assertions, module handling, source/package/error/normal10s gates and test bodies are otherwise byte-exact. No app/code/build/test execution."
+}

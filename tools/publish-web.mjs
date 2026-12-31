@@ -5,11 +5,13 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { brotliCompressSync, gzipSync } from "node:zlib";
 import { OFFLINE_MANIFEST_NAME, buildOfflineManifest, stampPublishedWorker } from "./offline-manifest.mjs";
+import { createFreshWebOutput } from "./web-output.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const arguments_ = process.argv.slice(2);
 let basePath = "/";
 let noRestore = false;
+let requestedOutput;
 for (let index = 0; index < arguments_.length; index++) {
   const argument = arguments_[index];
   if (argument === "--base") {
@@ -18,6 +20,12 @@ for (let index = 0; index < arguments_.length; index++) {
     basePath = argument.slice("--base=".length);
   } else if (argument === "--no-restore") {
     noRestore = true;
+  } else if (argument === "--out") {
+    requestedOutput = arguments_[++index];
+    if (!requestedOutput) throw new Error("--out requires a fresh path below .runtime");
+  } else if (argument.startsWith("--out=")) {
+    requestedOutput = argument.slice("--out=".length);
+    if (!requestedOutput) throw new Error("--out requires a fresh path below .runtime");
   } else {
     throw new Error("Unknown web publish argument: " + argument);
   }
@@ -26,9 +34,9 @@ if (typeof basePath !== "string" || !/^\/(?:[A-Za-z0-9._~-]+\/)*$/.test(basePath
   throw new Error("Use an absolute, trailing-slash base path, for example --base=/RonSijm.Slopsidian/.");
 }
 
-const output = join(root, ".runtime", "web");
+const output = requestedOutput ? await createFreshWebOutput(requestedOutput,root) : join(root, ".runtime", "web");
 const child = spawn("dotnet", ["publish", join(root, "src", "RonSijm.Slopsidian.Web", "RonSijm.Slopsidian.Web.csproj"), "--configuration", "Release", "--output", output, "--nologo", ...(noRestore ? ["--no-restore"] : [])], {
-  cwd: root, stdio: "inherit", env: { ...process.env, DOTNET_CLI_TELEMETRY_OPTOUT: "1" },
+  cwd: root, stdio: "inherit", windowsHide: true, env: { ...process.env, DOTNET_CLI_TELEMETRY_OPTOUT: "1" },
 });
 const [code, signal] = await once(child, "exit");
 if (code !== 0 || signal) {

@@ -1,0 +1,27 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   1,
++   2,
++   3,
++   4,
++   5
++ ]
+- []
+
+    at verifyUiActionObservations (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/verify-ui-action-observations-v10.mjs:10:127)
+    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/[eval1]:1:513 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 1, 2, 3, 4, 5 ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.2

@@ -1,0 +1,956 @@
+{
+  "schemaVersion": 1,
+  "issue": "Slopsidian-dej.22.1",
+  "parent": "Slopsidian-dej.22",
+  "sourceFingerprint": "129f4f8c1f45f25097b42058ab7334e4b53421eb34b8306b119acda37cc00f3f",
+  "coreInputs": 1289,
+  "beforeSourceFingerprint": "c04e97714089e5d2c101e38b72630fd9e793cd04e0c1c99470c02fbd95b52cda",
+  "sourceChanges": [
+    {
+      "path": "client/bases-expression.ts",
+      "sha256": "9d236500b73e46f6f9871345fb42e764cfc8983019904e386d1feae9a6a5df02"
+    },
+    {
+      "path": "client/bases-note-creation-modal.ts",
+      "sha256": "8b656b8c6dc9e4556051eacd2c542c772731fc6d0b4bcad164b97394faed80ff"
+    },
+    {
+      "path": "client/bases-note-creation.ts",
+      "sha256": "aa0d78b43c4886cc2ed4ce33b83acdef2ff32b15227402664a0f39bfc6b44ec1"
+    },
+    {
+      "path": "client/bases-note-defaults.ts",
+      "sha256": "944e251dbe632659a5474e9654233a464e61d01c0b610f1b96851db22405945b"
+    },
+    {
+      "path": "client/bases.ts",
+      "sha256": "0206c8e344338587e4426abe8b9c26410a3e6c534c1ecbff139affcef0661abc"
+    },
+    {
+      "path": "tests/bases-note-defaults.test.mjs",
+      "sha256": "d1830118d487898390cc3e639ad8c7e07d79ba61b61233712c9c306f330c9cbd"
+    },
+    {
+      "path": "tools/bases-note-creation-scenarios.mjs",
+      "sha256": "62167e06da2dd00069b4aa322a81e14b3ff7abb8ccae61fddcf04497bc7dfa7c"
+    },
+    {
+      "path": "tools/default-test-files.mjs",
+      "sha256": "23a76dc4fd15511d3ae13ed692a8c614db8bfedfa8fe045a78c8d311f85b1242"
+    }
+  ],
+  "tests": {
+    "default": {
+      "tests": 6408,
+      "pass": 6408,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "log": ".runtime/bases-note-defaults-2026-12-29/candidate-2/default-tests.log"
+    },
+    "github": {
+      "tests": 49,
+      "pass": 49,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "log": ".runtime/bases-note-defaults-2026-12-29/candidate-2/github-tests.log"
+    },
+    "focused": {
+      "tests": 40,
+      "pass": 40,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "log": ".runtime/bases-note-defaults-2026-12-29/candidate-2/targeted-tests.log"
+    }
+  },
+  "actual": {
+    "status": "passed",
+    "sourceFingerprint": "129f4f8c1f45f25097b42058ab7334e4b53421eb34b8306b119acda37cc00f3f",
+    "before": false,
+    "scope": "Actual hidden unsigned native Release and standalone WASM/genuine OPFS. Synthetic local fixtures; setup and fault injection via app APIs are labelled; product clicks/typing via trusted CDP input. No current upstream runtime comparison, deployed service, real picker or foreground use.",
+    "hosts": {
+      "native": {
+        "status": "passed",
+        "checks": [
+          "Mandatory base/view filters suggest five editable exact typed values and Rows placement instead of the configured Other folder",
+          "Preview shows the exact CRLF YAML/body and complete create-only destination before any attempt",
+          "Actual storage acknowledges one exact new Markdown file, preserving number/checkbox/list types and UTF-8 CRLF bytes",
+          "Acknowledged create cannot replay and the matching new row appears in the actual table",
+          "List creation permits edited values/destination, keeps edits through Edit draft, and retains an acknowledged file hidden by the view filters",
+          "An unrelated dirty peer retains exact view/editor/CodeMirror document/session/saved tuple and unsaved text during creation",
+          "Cards offers the same defaults and an existing destination refuses review without any overwrite or new file",
+          "Removing an inferred list removes it from the exact preview without mutating any saved note",
+          "Cancelling a complete inferred-note preview creates nothing",
+          "A retained review refuses after its source/query owner changes, with no stale file created",
+          "Conflicting base/view requirements appear as an explicit manual-value warning, never an arbitrary winning value",
+          "Controlled post-acknowledgement dialog closure retains the exact acknowledged file and completed receipt without recreating or deleting it"
+        ],
+        "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\sbd-XXH7Vl",
+        "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\actual-apps-5\\native\\fixture",
+        "screenshots": [
+          {
+            "name": "defaults-draft",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\actual-apps-5\\native\\defaults-draft.png"
+          },
+          {
+            "name": "defaults-values",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\actual-apps-5\\native\\defaults-values.png"
+          },
+          {
+            "name": "exact-review",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\actual-apps-5\\native\\exact-review.png"
+          },
+          {
+            "name": "created-receipt",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\actual-apps-5\\native\\created-receipt.png"
+          },
+          {
+            "name": "collision-refusal",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\actual-apps-5\\native\\collision-refusal.png"
+          },
+          {
+            "name": "conflicting-filters",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\actual-apps-5\\native\\conflicting-filters.png"
+          }
+        ],
+        "created": [
+          {
+            "path": "Rows/Created λ.md",
+            "bytes": 156,
+            "sha256": "bebc4e4f2728c92a5ace9e8fe700c2444de8cb8a3b7680f0f2ee77b935307ee1",
+            "content": "---\r\n\"status\": \"open\"\r\n\"amount\": -0\r\n\"enabled\": false\r\n\"Display name\": \"Typed λ\"\r\n\"labels\": [\"alpha\",\"β\"]\r\n---\r\n# Filter-driven row\r\nExact literal 😀.\r\n"
+          },
+          {
+            "path": "Other/Edited row.md",
+            "bytes": 116,
+            "sha256": "758667c4e9cd418c41da0860fb4338fdd81d18db74c875a120b15d93007b6eba",
+            "content": "---\r\n\"status\": \"closed\"\r\n\"amount\": -0\r\n\"enabled\": false\r\n\"Display name\": \"Typed λ\"\r\n\"labels\": [\"alpha\",\"β\"]\r\n---\r\n"
+          },
+          {
+            "path": "Rows/Retained.md",
+            "bytes": 114,
+            "sha256": "137d0e3a9cd08607d0c8eb2734fa3e82d5f977e4ddaf5d993a288977f951b7e2",
+            "content": "---\r\n\"status\": \"open\"\r\n\"amount\": -0\r\n\"enabled\": false\r\n\"Display name\": \"Typed λ\"\r\n\"labels\": [\"alpha\",\"β\"]\r\n---\r\n"
+          }
+        ],
+        "initial": {
+          "name": "Rows/New note",
+          "properties": [
+            {
+              "name": "status",
+              "type": "text",
+              "text": "open",
+              "checked": false
+            },
+            {
+              "name": "amount",
+              "type": "number",
+              "text": "-0",
+              "checked": false
+            },
+            {
+              "name": "enabled",
+              "type": "checkbox",
+              "text": "false",
+              "checked": false
+            },
+            {
+              "name": "Display name",
+              "type": "text",
+              "text": "Typed λ",
+              "checked": false
+            },
+            {
+              "name": "labels",
+              "type": "multitext",
+              "text": "alpha\nβ",
+              "checked": false
+            }
+          ],
+          "warnings": "5 properties suggested from the active filters."
+        },
+        "statusMeasurements": [
+          {
+            "name": "collision-refusal",
+            "top": 862.2000122070312,
+            "bottom": 883.0000133514404,
+            "height": 900,
+            "text": "That destination already exists, including a case-only path match. Choose another note name."
+          }
+        ],
+        "theme": "dark",
+        "originals": {
+          "files": 8,
+          "originalBytesExact": true
+        },
+        "session": {
+          "host": "native",
+          "status": "passed",
+          "startedAt": "2026-12-29T09:43:30.788Z",
+          "mode": "background",
+          "exceptions": [],
+          "consoleErrors": [],
+          "dialogs": [],
+          "pid": 2068,
+          "shellMs": 1810.5834,
+          "exit": {
+            "exitCode": 0,
+            "signal": null
+          },
+          "shutdown": {
+            "exited": true,
+            "forced": false,
+            "elapsedMs": 354.0110000000004,
+            "deadlineMs": 10000
+          },
+          "windows": {
+            "count": 1,
+            "show": 0,
+            "focus": 0,
+            "states": [
+              {
+                "id": 1,
+                "title": "Slopsidian",
+                "reason": "created",
+                "background": true,
+                "at": "2026-12-29T09:43:31.890Z",
+                "destroyed": false,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                }
+              },
+              {
+                "id": 1,
+                "title": "Slopsidian",
+                "reason": "closed",
+                "background": true,
+                "at": "2026-12-29T09:43:38.013Z",
+                "destroyed": true,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                }
+              }
+            ]
+          },
+          "errorLogAudit": {
+            "status": "passed",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\actual-apps-5\\native\\session\\native-performance-errors.jsonl",
+            "nativePaths": [
+              "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\actual-apps-5\\native\\data\\smoke-profile-budget\\logs\\errors-2026-12-29.jsonl"
+            ],
+            "records": 0,
+            "expected": 0,
+            "unexpected": [],
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "includesFinalTeardown": true
+          }
+        }
+      },
+      "browser": {
+        "status": "passed",
+        "checks": [
+          "Mandatory base/view filters suggest five editable exact typed values and Rows placement instead of the configured Other folder",
+          "Preview shows the exact CRLF YAML/body and complete create-only destination before any attempt",
+          "Actual storage acknowledges one exact new Markdown file, preserving number/checkbox/list types and UTF-8 CRLF bytes",
+          "Acknowledged create cannot replay and the matching new row appears in the actual table",
+          "List creation permits edited values/destination, keeps edits through Edit draft, and retains an acknowledged file hidden by the view filters",
+          "An unrelated dirty peer retains exact view/editor/CodeMirror document/session/saved tuple and unsaved text during creation",
+          "Cards offers the same defaults and an existing destination refuses review without any overwrite or new file",
+          "Removing an inferred list removes it from the exact preview without mutating any saved note",
+          "Cancelling a complete inferred-note preview creates nothing",
+          "A retained review refuses after its source/query owner changes, with no stale file created",
+          "Conflicting base/view requirements appear as an explicit manual-value warning, never an arbitrary winning value",
+          "Controlled post-acknowledgement dialog closure retains the exact acknowledged file and completed receipt without recreating or deleting it"
+        ],
+        "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\sbd-iFMS8k",
+        "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\actual-apps-5\\browser\\fixture",
+        "screenshots": [
+          {
+            "name": "defaults-draft",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\actual-apps-5\\browser\\defaults-draft.png"
+          },
+          {
+            "name": "defaults-values",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\actual-apps-5\\browser\\defaults-values.png"
+          },
+          {
+            "name": "exact-review",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\actual-apps-5\\browser\\exact-review.png"
+          },
+          {
+            "name": "created-receipt",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\actual-apps-5\\browser\\created-receipt.png"
+          },
+          {
+            "name": "collision-refusal",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\actual-apps-5\\browser\\collision-refusal.png"
+          },
+          {
+            "name": "conflicting-filters",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\actual-apps-5\\browser\\conflicting-filters.png"
+          }
+        ],
+        "created": [
+          {
+            "path": "Rows/Created λ.md",
+            "bytes": 156,
+            "sha256": "bebc4e4f2728c92a5ace9e8fe700c2444de8cb8a3b7680f0f2ee77b935307ee1",
+            "content": "---\r\n\"status\": \"open\"\r\n\"amount\": -0\r\n\"enabled\": false\r\n\"Display name\": \"Typed λ\"\r\n\"labels\": [\"alpha\",\"β\"]\r\n---\r\n# Filter-driven row\r\nExact literal 😀.\r\n"
+          },
+          {
+            "path": "Other/Edited row.md",
+            "bytes": 116,
+            "sha256": "758667c4e9cd418c41da0860fb4338fdd81d18db74c875a120b15d93007b6eba",
+            "content": "---\r\n\"status\": \"closed\"\r\n\"amount\": -0\r\n\"enabled\": false\r\n\"Display name\": \"Typed λ\"\r\n\"labels\": [\"alpha\",\"β\"]\r\n---\r\n"
+          },
+          {
+            "path": "Rows/Retained.md",
+            "bytes": 114,
+            "sha256": "137d0e3a9cd08607d0c8eb2734fa3e82d5f977e4ddaf5d993a288977f951b7e2",
+            "content": "---\r\n\"status\": \"open\"\r\n\"amount\": -0\r\n\"enabled\": false\r\n\"Display name\": \"Typed λ\"\r\n\"labels\": [\"alpha\",\"β\"]\r\n---\r\n"
+          }
+        ],
+        "initial": {
+          "name": "Rows/New note",
+          "properties": [
+            {
+              "name": "status",
+              "type": "text",
+              "text": "open",
+              "checked": false
+            },
+            {
+              "name": "amount",
+              "type": "number",
+              "text": "-0",
+              "checked": false
+            },
+            {
+              "name": "enabled",
+              "type": "checkbox",
+              "text": "false",
+              "checked": false
+            },
+            {
+              "name": "Display name",
+              "type": "text",
+              "text": "Typed λ",
+              "checked": false
+            },
+            {
+              "name": "labels",
+              "type": "multitext",
+              "text": "alpha\nβ",
+              "checked": false
+            }
+          ],
+          "warnings": "5 properties suggested from the active filters."
+        },
+        "statusMeasurements": [
+          {
+            "name": "collision-refusal",
+            "top": 862.2000122070312,
+            "bottom": 883.0000133514404,
+            "height": 900,
+            "text": "That destination already exists, including a case-only path match. Choose another note name."
+          }
+        ],
+        "theme": "light",
+        "originals": {
+          "files": 8,
+          "originalBytesExact": true,
+          "sameDirectory": true
+        },
+        "session": {
+          "host": "browser",
+          "status": "passed",
+          "startedAt": "2026-12-29T09:43:38.531Z",
+          "mode": "background",
+          "exceptions": [],
+          "consoleErrors": [],
+          "dialogs": [],
+          "pid": 41012,
+          "shellMs": 1237.5245000000004,
+          "shutdown": {
+            "drain": {
+              "app": true,
+              "lifecycle": [
+                {
+                  "name": "workspace",
+                  "idle": true
+                },
+                {
+                  "name": "configuration",
+                  "idle": true
+                }
+              ],
+              "polls": 0,
+              "drained": true,
+              "preparedClose": true
+            },
+            "committed": true,
+            "acknowledged": true,
+            "exited": true,
+            "forced": false,
+            "early": false,
+            "deadlineHit": false,
+            "requestError": null,
+            "deadlineMs": 10000,
+            "timeline": [
+              {
+                "phase": "drain-started",
+                "at": "2026-12-29T09:43:45.384Z",
+                "elapsedMs": 0.054500000000189175
+              },
+              {
+                "phase": "drain-finished",
+                "at": "2026-12-29T09:43:45.384Z",
+                "elapsedMs": 0.08960000000115542,
+                "drained": true
+              },
+              {
+                "phase": "request-dispatched",
+                "at": "2026-12-29T09:43:45.384Z",
+                "elapsedMs": 0.1290000000008149
+              },
+              {
+                "phase": "acknowledged",
+                "at": "2026-12-29T09:43:45.389Z",
+                "elapsedMs": 5.210500000001048
+              },
+              {
+                "phase": "process-exited",
+                "at": "2026-12-29T09:43:45.740Z",
+                "elapsedMs": 356.40370000000075,
+                "exitCode": 0,
+                "signal": null
+              }
+            ]
+          },
+          "windows": {
+            "count": 1,
+            "show": 0,
+            "focus": 0,
+            "states": [
+              {
+                "id": 1,
+                "title": "",
+                "reason": "created",
+                "background": true,
+                "at": "2026-12-29T09:43:38.696Z",
+                "destroyed": false,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 1
+              },
+              {
+                "id": 1,
+                "title": "",
+                "reason": "closed",
+                "background": true,
+                "at": "2026-12-29T09:43:45.391Z",
+                "destroyed": true,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 0
+              }
+            ]
+          },
+          "errorLogAudit": {
+            "status": "passed",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\actual-apps-5\\browser\\session\\browser-performance-errors.jsonl",
+            "nativePaths": [
+              "C:\\Users\\Ron\\AppData\\Local\\Temp\\sbd-iFMS8k\\logs\\errors-web-host.jsonl"
+            ],
+            "records": 0,
+            "expected": 0,
+            "unexpected": [],
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "includesFinalTeardown": true
+          }
+        }
+      }
+    },
+    "completedAt": "2026-12-29T09:43:46.061Z"
+  },
+  "previous": {
+    "status": "passed",
+    "sourceFingerprint": "c04e97714089e5d2c101e38b72630fd9e793cd04e0c1c99470c02fbd95b52cda",
+    "before": true,
+    "scope": "Actual hidden unsigned native Release and standalone WASM/genuine OPFS. Synthetic local fixtures; setup and fault injection via app APIs are labelled; product clicks/typing via trusted CDP input. No current upstream runtime comparison, deployed service, real picker or foreground use.",
+    "hosts": {
+      "native": {
+        "status": "passed",
+        "checks": [
+          "Before: no inferred destination or property values in actual creation dialog"
+        ],
+        "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\sbd-wYaUcX",
+        "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\before-apps-2\\native\\fixture",
+        "screenshots": [
+          {
+            "name": "before-explicit-draft",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\before-apps-2\\native\\before-explicit-draft.png"
+          }
+        ],
+        "created": [],
+        "initial": {
+          "name": "New note",
+          "properties": [],
+          "warnings": null
+        },
+        "originals": {
+          "files": 7,
+          "originalBytesExact": true
+        },
+        "session": {
+          "host": "native",
+          "status": "passed",
+          "startedAt": "2026-12-29T09:30:23.654Z",
+          "mode": "background",
+          "exceptions": [],
+          "consoleErrors": [],
+          "dialogs": [],
+          "pid": 43772,
+          "shellMs": 1559.3193999999999,
+          "exit": {
+            "exitCode": 0,
+            "signal": null
+          },
+          "shutdown": {
+            "exited": true,
+            "forced": false,
+            "elapsedMs": 357.5446000000002,
+            "deadlineMs": 10000
+          },
+          "windows": {
+            "count": 1,
+            "show": 0,
+            "focus": 0,
+            "states": [
+              {
+                "id": 1,
+                "title": "Slopsidian",
+                "reason": "created",
+                "background": true,
+                "at": "2026-12-29T09:30:24.455Z",
+                "destroyed": false,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                }
+              },
+              {
+                "id": 1,
+                "title": "Slopsidian",
+                "reason": "closed",
+                "background": true,
+                "at": "2026-12-29T09:30:26.418Z",
+                "destroyed": true,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                }
+              }
+            ]
+          },
+          "errorLogAudit": {
+            "status": "passed",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\before-apps-2\\native\\session\\native-performance-errors.jsonl",
+            "nativePaths": [
+              "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\before-apps-2\\native\\data\\smoke-profile-budget\\logs\\errors-2026-12-29.jsonl"
+            ],
+            "records": 0,
+            "expected": 0,
+            "unexpected": [],
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "includesFinalTeardown": true
+          }
+        }
+      },
+      "browser": {
+        "status": "passed",
+        "checks": [
+          "Before: no inferred destination or property values in actual creation dialog"
+        ],
+        "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\sbd-QmmsHQ",
+        "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\before-apps-2\\browser\\fixture",
+        "screenshots": [
+          {
+            "name": "before-explicit-draft",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\before-apps-2\\browser\\before-explicit-draft.png"
+          }
+        ],
+        "created": [],
+        "initial": {
+          "name": "New note",
+          "properties": [],
+          "warnings": null
+        },
+        "originals": {
+          "files": 7,
+          "originalBytesExact": true,
+          "sameDirectory": true
+        },
+        "session": {
+          "host": "browser",
+          "status": "passed",
+          "startedAt": "2026-12-29T09:30:26.742Z",
+          "mode": "background",
+          "exceptions": [],
+          "consoleErrors": [],
+          "dialogs": [],
+          "pid": 29740,
+          "shellMs": 1496.6798999999996,
+          "shutdown": {
+            "drain": {
+              "app": true,
+              "lifecycle": [
+                {
+                  "name": "workspace",
+                  "idle": true
+                },
+                {
+                  "name": "configuration",
+                  "idle": true
+                }
+              ],
+              "polls": 0,
+              "drained": true,
+              "preparedClose": true
+            },
+            "committed": true,
+            "acknowledged": true,
+            "exited": true,
+            "forced": false,
+            "early": false,
+            "deadlineHit": false,
+            "requestError": "Owned CDP target closed: Runtime.evaluate; owned expression: console.log(\"SLOPSIDIAN_QUIT 8f470b5d-939c-49c6-bd6d-5f811a13ebbb\")",
+            "deadlineMs": 10000,
+            "timeline": [
+              {
+                "phase": "drain-started",
+                "at": "2026-12-29T09:30:29.528Z",
+                "elapsedMs": 0.035499999999956344
+              },
+              {
+                "phase": "drain-finished",
+                "at": "2026-12-29T09:30:29.528Z",
+                "elapsedMs": 0.05609999999978754,
+                "drained": true
+              },
+              {
+                "phase": "request-dispatched",
+                "at": "2026-12-29T09:30:29.528Z",
+                "elapsedMs": 0.07909999999992579
+              },
+              {
+                "phase": "acknowledged",
+                "at": "2026-12-29T09:30:29.530Z",
+                "elapsedMs": 2.662699999999859
+              },
+              {
+                "phase": "process-exited",
+                "at": "2026-12-29T09:30:29.806Z",
+                "elapsedMs": 278.70730000000003,
+                "exitCode": 0,
+                "signal": null
+              }
+            ]
+          },
+          "windows": {
+            "count": 1,
+            "show": 0,
+            "focus": 0,
+            "states": [
+              {
+                "id": 1,
+                "title": "",
+                "reason": "created",
+                "background": true,
+                "at": "2026-12-29T09:30:27.144Z",
+                "destroyed": false,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 1
+              },
+              {
+                "id": 1,
+                "title": "",
+                "reason": "closed",
+                "background": true,
+                "at": "2026-12-29T09:30:29.532Z",
+                "destroyed": true,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 0
+              }
+            ]
+          },
+          "errorLogAudit": {
+            "status": "passed",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-note-defaults-2026-12-29\\before-apps-2\\browser\\session\\browser-performance-errors.jsonl",
+            "nativePaths": [
+              "C:\\Users\\Ron\\AppData\\Local\\Temp\\sbd-QmmsHQ\\logs\\errors-web-host.jsonl"
+            ],
+            "records": 0,
+            "expected": 0,
+            "unexpected": [],
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "includesFinalTeardown": true
+          }
+        }
+      }
+    },
+    "completedAt": "2026-12-29T09:30:29.809Z"
+  },
+  "images": [
+    {
+      "path": "Docs/Engineering/BasesNoteDefaults/2026-12-29/images/before-native-before-explicit-draft.png",
+      "sha256": "d4e598ba0768c10baf3929247233fee51779318352ea15210a994432b539b39a",
+      "host": "native",
+      "phase": "before",
+      "state": "before-explicit-draft",
+      "reviewed": true
+    },
+    {
+      "path": "Docs/Engineering/BasesNoteDefaults/2026-12-29/images/before-browser-before-explicit-draft.png",
+      "sha256": "9a8dba089e3d559c299b3de7f38d83cdc010e2853a710b452ff18fbeeccf81bf",
+      "host": "browser",
+      "phase": "before",
+      "state": "before-explicit-draft",
+      "reviewed": true
+    },
+    {
+      "path": "Docs/Engineering/BasesNoteDefaults/2026-12-29/images/native-defaults-draft.png",
+      "sha256": "1fe109918c4eab8dc07aae140d5a1746de3c48dd2281d084928bd5c7dccfafee",
+      "host": "native",
+      "phase": "current",
+      "state": "defaults-draft",
+      "reviewed": true
+    },
+    {
+      "path": "Docs/Engineering/BasesNoteDefaults/2026-12-29/images/native-defaults-values.png",
+      "sha256": "a00ee2cd21a4245d6bf7eeb8a5819336e5ce7a7af59dcc6b6a99dd37fd633173",
+      "host": "native",
+      "phase": "current",
+      "state": "defaults-values",
+      "reviewed": true
+    },
+    {
+      "path": "Docs/Engineering/BasesNoteDefaults/2026-12-29/images/native-exact-review.png",
+      "sha256": "3e6b897a35ca3f406984d7b830f4f4179fdf1d36e9d7499ef1464ffb94c36209",
+      "host": "native",
+      "phase": "current",
+      "state": "exact-review",
+      "reviewed": true
+    },
+    {
+      "path": "Docs/Engineering/BasesNoteDefaults/2026-12-29/images/native-created-receipt.png",
+      "sha256": "5deb65ea8ff868dc902a72969e68452e062d581bf463245a38e75e82dddea166",
+      "host": "native",
+      "phase": "current",
+      "state": "created-receipt",
+      "reviewed": true
+    },
+    {
+      "path": "Docs/Engineering/BasesNoteDefaults/2026-12-29/images/native-collision-refusal.png",
+      "sha256": "e869199784037f8cd6ec6f4cec35b516eb88566cd7b77e7ddae729b5465a082d",
+      "host": "native",
+      "phase": "current",
+      "state": "collision-refusal",
+      "reviewed": true
+    },
+    {
+      "path": "Docs/Engineering/BasesNoteDefaults/2026-12-29/images/native-conflicting-filters.png",
+      "sha256": "6daefaab2ea0fae2e8e99b4dcc3c03c291965b1d10d29a53748eb65c06acea2e",
+      "host": "native",
+      "phase": "current",
+      "state": "conflicting-filters",
+      "reviewed": true
+    },
+    {
+      "path": "Docs/Engineering/BasesNoteDefaults/2026-12-29/images/browser-defaults-draft.png",
+      "sha256": "2cedb66c79c72782c25696266b895aa725fd34b24bb4cc9610bbfcdbe85a6363",
+      "host": "browser",
+      "phase": "current",
+      "state": "defaults-draft",
+      "reviewed": true
+    },
+    {
+      "path": "Docs/Engineering/BasesNoteDefaults/2026-12-29/images/browser-defaults-values.png",
+      "sha256": "20320436fca84e5ba06594400eed041a10f3a3c7b03c8c0ab0cde4efdf4255ed",
+      "host": "browser",
+      "phase": "current",
+      "state": "defaults-values",
+      "reviewed": true
+    },
+    {
+      "path": "Docs/Engineering/BasesNoteDefaults/2026-12-29/images/browser-exact-review.png",
+      "sha256": "afa076f1e99af45e2344b6abe576ac071e8f6dfa8b40b860df33c8a9250bbea7",
+      "host": "browser",
+      "phase": "current",
+      "state": "exact-review",
+      "reviewed": true
+    },
+    {
+      "path": "Docs/Engineering/BasesNoteDefaults/2026-12-29/images/browser-created-receipt.png",
+      "sha256": "71b141c3f810b19a676706728fc7a6e61391eabaedb5f9babc74614f7eade6a4",
+      "host": "browser",
+      "phase": "current",
+      "state": "created-receipt",
+      "reviewed": true
+    },
+    {
+      "path": "Docs/Engineering/BasesNoteDefaults/2026-12-29/images/browser-collision-refusal.png",
+      "sha256": "e2e0282b190143b92eaf2a8243501a564d89e37c8e689f5b0e0fd9bb79fae79c",
+      "host": "browser",
+      "phase": "current",
+      "state": "collision-refusal",
+      "reviewed": true
+    },
+    {
+      "path": "Docs/Engineering/BasesNoteDefaults/2026-12-29/images/browser-conflicting-filters.png",
+      "sha256": "164b2b17f19beedecd3c64f5bbba241dceae4c066d68d6c91014e20308235462",
+      "host": "browser",
+      "phase": "current",
+      "state": "conflicting-filters",
+      "reviewed": true
+    },
+    {
+      "path": "Docs/Engineering/BasesNoteDefaults/2026-12-29/images/native-clipped-status-before.png",
+      "sha256": "12ad3e3e91ff7afaa61eed79490514b04d39f3b1c6aa06a9a7dde46dc428cf01",
+      "host": "native",
+      "phase": "before-status-fix",
+      "state": "clipped-feedback",
+      "reviewed": true
+    }
+  ],
+  "archives": [
+    {
+      "path": ".runtime/bases-note-defaults-2026-12-29/candidate-1-source.zip",
+      "sha256": "ebba36c8ae37501506a98fbebbe0ca972e03003ca8ce1392c5c48c04f9284328",
+      "entries": 1289,
+      "crcAndNormalizedMemberHashesVerified": true,
+      "sourceFingerprint": "d58fac0ad8e9f92c745639fa647b2c779abce581957dd782985003ad37df4ce7"
+    },
+    {
+      "path": ".runtime/bases-note-defaults-2026-12-29/candidate-2-source.zip",
+      "sha256": "9021247577665c2c4181d68ea2a78dde1d25bf82c4433865346636c3a7a3c996",
+      "entries": 1289,
+      "crcAndNormalizedMemberHashesVerified": true,
+      "sourceFingerprint": "129f4f8c1f45f25097b42058ab7334e4b53421eb34b8306b119acda37cc00f3f"
+    }
+  ],
+  "portable": {
+    "path": ".runtime/package/run-T2EK73/out/Slopsidian-0.1.0-win-x64-portable.zip",
+    "sha256": "1b7571eb6b4c555d53adbb8274d4666fb0b16a2a91142259cc0f1727001c4db1",
+    "entries": 1134,
+    "crcAndStagedMemberHashesVerified": true
+  },
+  "clippedFeedback": {
+    "before": {
+      "name": "collision-refusal",
+      "top": 896.2000122070312,
+      "bottom": 917.0000133514404,
+      "height": 900,
+      "text": "That destination already exists, including a case-only path match. Choose another note name."
+    },
+    "after": {
+      "native": {
+        "name": "collision-refusal",
+        "top": 862.2000122070312,
+        "bottom": 883.0000133514404,
+        "height": 900,
+        "text": "That destination already exists, including a case-only path match. Choose another note name."
+      },
+      "browser": {
+        "name": "collision-refusal",
+        "top": 862.2000122070312,
+        "bottom": 883.0000133514404,
+        "height": 900,
+        "text": "That destination already exists, including a case-only path match. Choose another note name."
+      }
+    }
+  },
+  "preservedReceipts": [
+    {
+      "path": ".runtime/evidence/browser-mutation-witnesses-2026-12-29/receipt.json",
+      "sha256": "49009bb6dbdc5e33db2e94707f6258aa1d1dfd8c716fcd6b3c17ea26b662b162"
+    },
+    {
+      "path": ".runtime/evidence/adapter-contract-matrix-2026-12-29/receipt.json",
+      "sha256": "2507109b7e640ea2e91540b8ef97f9d98a9538145e2f7d9c73cf8042d77f2b1a"
+    },
+    {
+      "path": ".runtime/evidence/adapter-mutations-2026-12-29/receipt.json",
+      "sha256": "ed07669db1c6d8080deb33c7209da35d3f985d5fea20901425331b05e7d227a5"
+    },
+    {
+      "path": ".runtime/evidence/resource-urls-2026-12-29/receipt.json",
+      "sha256": "71ca1ddf420bb151c3cbcc037443d8ff2f2baf7593128c71ca1e88a00f346e34"
+    },
+    {
+      "path": ".runtime/evidence/adapter-io-2026-12-29/receipt.json",
+      "sha256": "9c5e56c90cc6289dd4ae10c22b69a35d7e28d2227acf4f12b522751b71e72ff7"
+    },
+    {
+      "path": ".runtime/evidence/filesystem-write-contract-2026-12-29/receipt.json",
+      "sha256": "0c18d8c9b325d615a0dbc780c30c992aa345de7b8acf527c8fffa684f6572bbd"
+    },
+    {
+      "path": ".runtime/evidence/performance-budgets-2026-12-29/receipt.json",
+      "sha256": "3df3570cb597a2152a4a53719aebabb98517baa0859b506b597faf18ded07ba5"
+    },
+    {
+      "path": ".runtime/evidence/mixed-trash-recovery-2026-12-28/receipt.json",
+      "sha256": "025c5faebd08ff34f62ff5e9814e7f1337ad75eb844efe0acb76e01867054065"
+    }
+  ]
+}

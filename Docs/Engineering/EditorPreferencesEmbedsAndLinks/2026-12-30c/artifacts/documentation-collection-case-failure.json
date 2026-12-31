@@ -1,0 +1,13 @@
+{
+  "status": "excluded-documentation-artifact-id-case-adapter-failure",
+  "command": "node .runtime/roadmap-continuation-2026-12-30c/collect-evidence.mjs .runtime/roadmap-continuation-2026-12-30c/collection-input.json",
+  "toolChunk": "01b21d",
+  "exitCode": 1,
+  "error": "AssertionError: artifact id settings-private-README.md does not match lowercase-only identifier rule",
+  "cause": "A verified fragment legitimately preserves an uppercase README filename in its artifact ID. Curation preparation succeeded; the collector's overly narrow metadata rule stopped validation before creating any Docs output.",
+  "beforeScript": "collect-evidence-before-id-case-fix.mjs",
+  "correction": "Accept safe ASCII uppercase characters in artifact identifiers while enforcing case-insensitive identifier uniqueness for Windows. Preserve every original ID, report, capture, fragment and proof byte. Add this disposition and script preimage through a new collection-input-2.json, retaining the original prepared input unchanged.",
+  "productionSourceUnchanged": "b8487c4d600d116df411153efee9f30e9930a9ce89d64cc897c09d6aeeea2f7b",
+  "productFailure": false,
+  "featureAcceptanceChanged": false
+}

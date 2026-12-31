@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-verified-identical-prototype-refresh-amendment",
+  "issue": "Slopsidian-dej.22.6",
+  "root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30b",
+  "baseline": {
+    "sourceFingerprint": "bb3ae8028d68e6374730b4fe958aa941fcdd3895c8411b1f60e2ecb4914e6814",
+    "sourceInputs": 1385,
+    "frozenPacket": {
+      "path": ".runtime/creation-audit/frozen-delta/delta-manifest.json",
+      "bytes": 9081,
+      "sha256": "ac8ad9c5af9844cd271c18a90a87ed46ea056b6542c60ea7ac4e7aeb2133f546"
+    },
+    "preserved": true
+  },
+  "paths": [
+    {
+      "path": "client/bases-note-inference-binding.ts",
+      "baseline": {
+        "bytes": 4971,
+        "rawSha256": "7768dc19bd1cb7fe0c72f0c204a41f42522118a3641979030fb0b226d85c4629",
+        "normalizedSha256": "7768dc19bd1cb7fe0c72f0c204a41f42522118a3641979030fb0b226d85c4629"
+      },
+      "final": {
+        "bytes": 5073,
+        "rawSha256": "d2d6791d4c29ed9a4f16317e9ef696ec627a54270d86d57128784837976cabce",
+        "normalizedSha256": "d2d6791d4c29ed9a4f16317e9ef696ec627a54270d86d57128784837976cabce"
+      }
+    },
+    {
+      "path": "tests/bases-creation-frame.test.mjs",
+      "baseline": {
+        "bytes": 11774,
+        "rawSha256": "721d1158738f94d85488e1baa661eefe1fc685588293aaf48b1db2e4bc319566",
+        "normalizedSha256": "4895b1fa6fc7d9d141f22a58eaa06ae7e0dff100efc41bd41688f5cb01737c83"
+      },
+      "final": {
+        "bytes": 12371,
+        "rawSha256": "67304ec16bbae56e07c7b7ad8759091a96bcfc72692bbd59736d7b3bb01007ff",
+        "normalizedSha256": "f536ae93deb91e0679c7e4b816e6f7a4387e8fe6ca0009ebe7698dd9f3103b61"
+      }
+    }
+  ],
+  "source": {
+    "sourceFingerprint": "4390d1c32e2eeb64f156e3ec316e082cfef79b8a03633fd9f5274e5c6f6ad8fd",
+    "sourceInputs": 1385,
+    "path": "source.json"
+  },
+  "archive": {
+    "path": ".runtime/creation-audit/amendment-delta/delta.zip",
+    "bytes": 6011,
+    "sha256": "341d10c724ac1a3af91b162d0829b69cc49ac11774919ec7e4196adcda4f6b06",
+    "entries": 2,
+    "crcVerified": true
+  },
+  "checks": {
+    "red": {
+      "path": ".runtime/creation-audit/amendment-red-before.log",
+      "bytes": 1015,
+      "sha256": "a7ea8a89a0e318098026d0563d53688e103b35819f73f923d067baa468ff5f9b",
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "exitCode": 1
+    },
+    "focused": {
+      "path": ".runtime/creation-audit/amendment-focused.log",
+      "bytes": 21810,
+      "sha256": "71cf9a8af0c39d49ba0160f35649c7346c9ecb934038c9744abd10f31ecec306",
+      "tests": 216,
+      "pass": 216,
+      "fail": 0,
+      "exitCode": 0
+    },
+    "typecheck": {
+      "path": ".runtime/creation-audit/amendment-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    }
+  },
+  "reason": "MetadataTypeManager emits changed on ordinary metadata finished events too. Retire only when the observed full prototype name/widget signature differs. A changed-then-reverted event still retires from its observed intermediate signature; silent differences remain checked by current().",
+  "behavior": "An identical-signature metadata refresh preserves the held review and its one exact creation; widget/name/event-ABA/held-read differences still refuse before mutation.",
+  "scope": "Only these2privatepaths amend already-promoted6path bytes; original frozen packet/earlier failures preserved, noMain/Docs/tracker/host changes."
+}

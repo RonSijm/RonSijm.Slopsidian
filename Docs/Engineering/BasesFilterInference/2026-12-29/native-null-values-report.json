@@ -1,0 +1,191 @@
+{
+  "status": "passed",
+  "sourceFingerprint": "8ab0f463f5df4ec5317f9e0af713d086f25c1c146a856f28d84003f97035cf58",
+  "kind": "Unmodified original comparison/arithmetic/negation getValue methods on explicit null and same-typed primitive operands with synthetic value/AST wrappers. Not a complete native parser, type-coercion or application comparison.",
+  "reference": {
+    "version": "1.12.7",
+    "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+    "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+    "definitions": [
+      {
+        "name": "VK",
+        "kind": "variable",
+        "at": 2165630,
+        "end": 2166838,
+        "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+        "sha256": "97aac029b27e2b31a50c1f4c69f5db11016f9deb357653653a539d3804c8a879",
+        "file": "reference/canonical/variable-56-4b.js"
+      },
+      {
+        "name": "HK",
+        "kind": "variable",
+        "at": 2166842,
+        "end": 2168547,
+        "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+        "sha256": "853e19c4e59a0b6ce3e0b7f5ccc789202f08cd2b0dbb4dbe57a1b756c22f62bf",
+        "file": "reference/canonical/variable-48-4b.js"
+      },
+      {
+        "name": "zK",
+        "kind": "variable",
+        "at": 2168551,
+        "end": 2168905,
+        "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+        "sha256": "6103c3f3af7b984ab061412981edfac17566cb12f6a1499a95409abaafc544ba",
+        "file": "reference/canonical/variable-7a-4b.js"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "expression": "null < 3",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "3 < null",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "null < null",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "2 < 3",
+      "native": true,
+      "slopsidian": true,
+      "matched": true
+    },
+    {
+      "expression": "null > 3",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "3 > null",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "null > null",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "2 > 3",
+      "native": false,
+      "slopsidian": false,
+      "matched": true
+    },
+    {
+      "expression": "null <= 3",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "3 <= null",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "null <= null",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "2 <= 3",
+      "native": true,
+      "slopsidian": true,
+      "matched": true
+    },
+    {
+      "expression": "null >= 3",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "3 >= null",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "null >= null",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "2 >= 3",
+      "native": false,
+      "slopsidian": false,
+      "matched": true
+    },
+    {
+      "expression": "null + 2",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "2 - null",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "null * 2",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "2 / null",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "null % 2",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "null + null",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    },
+    {
+      "expression": "\"prefix\" + null",
+      "native": "prefix",
+      "slopsidian": "prefix",
+      "matched": true
+    },
+    {
+      "expression": "null + \"suffix\"",
+      "native": "suffix",
+      "slopsidian": "suffix",
+      "matched": true
+    },
+    {
+      "expression": "-null",
+      "native": null,
+      "slopsidian": null,
+      "matched": true
+    }
+  ]
+}

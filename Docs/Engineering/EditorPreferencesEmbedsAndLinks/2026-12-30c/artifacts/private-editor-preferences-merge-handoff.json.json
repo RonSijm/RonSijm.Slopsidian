@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "status": "complete-shared-private-editor-preferences-merge",
+  "issue": "Slopsidian-v16.15.8",
+  "root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c",
+  "mainUnchanged": true,
+  "originalPacketUnchanged": true,
+  "packet": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-settings-2026-12-30c\\.runtime\\editor-preferences\\candidate-1\\delta.json",
+    "bytes": 15367,
+    "sha256": "24632d9aaf7de5d9143c9bdc2c6caf08945bc8a95154c787b0344d1dcdff593f"
+  },
+  "changedPaths": [
+    "client/editor-indent-guides.ts",
+    "client/editor-options.ts",
+    "client/editor-preferences.ts",
+    "client/editor-spellcheck.ts",
+    "client/live-preview.ts",
+    "client/reading.ts",
+    "client/vault.ts",
+    "client/workspace.ts",
+    "src/RonSijm.Slopsidian/wwwroot/app.css",
+    "tests/code-highlighting.test.mjs",
+    "tests/editor-defaults.test.mjs",
+    "tests/editor-display-preferences.test.mjs",
+    "tests/editor-preferences.test.mjs",
+    "tests/fixtures/editor-indentation-1.12.7.json",
+    "tests/live-preview-search.test.mjs",
+    "tests/markdown.test.mjs",
+    "tests/table-authoring.test.mjs",
+    "tests/workspace-tabs.test.mjs"
+  ],
+  "fourFileEditHoldReleased": true,
+  "conflictsRemaining": [],
+  "files": {
+    "preflight.json": {
+      "bytes": 449888,
+      "sha256": "2d71cd8eb0dbdb8229b910b1f5aacffa7b915e4716e2346455feb52cf201caee"
+    },
+    "safe-files-receipt.json": {
+      "bytes": 8681,
+      "sha256": "48adfeb4b8ab50c04dfd32edbc9ccca39a6d97581c2fc694e8ab3ec8e3935f7e"
+    },
+    "merge-receipt.json": {
+      "bytes": 20227,
+      "sha256": "b5089a71eb4a56c3961719d067f14ff0828f229cf8087a6277a3ed80af1384f3"
+    },
+    "checks-1/report.json": {
+      "bytes": 1396249,
+      "sha256": "c330353018bc3a8685927e2c3c27246ae735c27b2e4f07d02c771d77ae56e55e"
+    },
+    "checks-1/commands.json": {
+      "bytes": 915273,
+      "sha256": "bc20107c60bb32ad6d608b49c95792a5b7e6d71e1659fa133cdc84120fd5ca24"
+    }
+  },
+  "typecheckExit": 0,
+  "modules": 45,
+  "tests": {
+    "tests": 1343,
+    "pass": 1343,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "checkedSourceFingerprint": "c6c218fca4cd2002041fddae5b036e33142e84fc3f4e3d4aaa40cd90dd0a9094",
+  "checkedSourceInputs": 1403,
+  "protectedUnchanged": 21,
+  "rootSourceRangesPreserved": 14,
+  "externalRevision": [
+    {
+      "path": "client/link-context-menu.ts",
+      "before": {
+        "bytes": 16151,
+        "sha256": "05e0a7ce9ba5b46e4bb17a04b36abf7cf980ec3e9734c91a35c14e5726ef71f2",
+        "normalizedSha256": "05e0a7ce9ba5b46e4bb17a04b36abf7cf980ec3e9734c91a35c14e5726ef71f2"
+      },
+      "observed": {
+        "bytes": 16163,
+        "sha256": "e116719ff2843970483e33e6401b6b02096288dc916d3047fe062a161d1e5248",
+        "normalizedSha256": "e116719ff2843970483e33e6401b6b02096288dc916d3047fe062a161d1e5248"
+      },
+      "ownership": "Root-owned concurrent revision; this merge never writes this file"
+    }
+  ],
+  "verificationAttempts": [
+    {
+      "id": 1,
+      "status": "collector-only-failure",
+      "retained": "verify-merge-before-ts-package-api.mjs and verifier-attempt-1.json",
+      "cause": "Installed TypeScript7 root exposes version metadata; old compiler API unavailable."
+    },
+    {
+      "id": 2,
+      "status": "correct-concurrent-change-detection",
+      "cause": "Root-owned link-context-menu.ts changed +12 bytes during merge verification; Root confirmed Rename current(true) handoff. This file was never overwritten."
+    },
+    {
+      "id": 3,
+      "status": "collector-only-failure",
+      "cause": "Lezer whole-file recovery did not retain all existing TypeScript class members. Final finite exact-byte checks use existing indentation boundaries and explicitly make no complete AST claim."
+    },
+    {
+      "id": 4,
+      "status": "passed",
+      "receipt": "merge-receipt.json"
+    }
+  ],
+  "limits": "Shared private integration only. No MAIN edits, tracker/Git changes, default registration, full defaults, builds or actual app hosts. The 45-module list deliberately excludes the concurrently owned link-context-menu suite. Root owns combined gates and hidden native/OPFS/cache-only acceptance."
+}

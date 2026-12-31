@@ -1,0 +1,1337 @@
+{
+  "status": "passed",
+  "beadsIssue": "Slopsidian-v16.14.10",
+  "parent": "Slopsidian-v16.14",
+  "sourceFingerprint": "03c708ecd01f71407f3876b99344c7e5fd50b21df717a2bfaea1e4a4422be4f6",
+  "sourceInputs": 1168,
+  "buildSteps": [
+    {
+      "name": "typecheck",
+      "exitCode": 0
+    },
+    {
+      "name": "ui",
+      "exitCode": 0
+    },
+    {
+      "name": "native",
+      "exitCode": 0
+    },
+    {
+      "name": "wasm",
+      "exitCode": 0
+    },
+    {
+      "name": "verify-web",
+      "exitCode": 0
+    }
+  ],
+  "defaultModules": 288,
+  "defaultTests": {
+    "tests": 5668,
+    "pass": 5668,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "githubTests": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "hosts": {
+    "native": {
+      "checks": 81,
+      "selectionCommandChecks": 7,
+      "selectionCommands": [
+        {
+          "popup": false,
+          "checks": [
+            "The exact main Jump to group command searches only real groups, retains duplicate/untitled labels, and centers the keyboard/pointer-selected group without changing the model or either Undo/Redo branch.",
+            "An actual empty Canvas still offers Jump to group and presents an honest no-groups result with disabled acceptance; its temporary tab closes cleanly.",
+            "The main conversion command requires exactly one writable text card; its source-document destination/text review cancels without a file write or a model/history change.",
+            "The actual main conversion crosses its own file transaction, creates exact UTF-8 bytes and replaces only the reviewed card; trusted Undo restores the original card while retaining its confirmed file."
+          ],
+          "palettes": [
+            {
+              "id": "canvas:jump-to-group",
+              "row": true,
+              "title": "Jump to group",
+              "empty": "",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:jump-to-group",
+              "row": true,
+              "title": "Jump to group",
+              "empty": "",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:convert-to-file",
+              "row": true,
+              "title": "Convert to file...",
+              "empty": "",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:convert-to-file",
+              "row": true,
+              "title": "Convert to file...",
+              "empty": "",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:export-as-image",
+              "row": true,
+              "title": "Export as image",
+              "empty": "",
+              "documentOwn": true
+            }
+          ],
+          "owners": [
+            {
+              "exact": true,
+              "undo": 1,
+              "redo": 1
+            },
+            {
+              "exact": true,
+              "undo": 1,
+              "redo": 1
+            },
+            {
+              "exact": true,
+              "undo": 1,
+              "redo": 1
+            }
+          ],
+          "availability": [
+            {
+              "ids": [],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "a",
+                "b"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "source"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "command-group-first"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "a"
+              ],
+              "runnable": true
+            }
+          ],
+          "noteProducts": [
+            {
+              "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-canvas-selection-commands-2026-12-28\\candidate-2-native\\view-image-products-w4luMe\\canvas-selection-main.md",
+              "bytes": 58,
+              "sha256": "86643feae7803f1fd51c3beb855a450664e2602745823a9db14d15846706590c",
+              "sourcePath": "Selection command generated main note.md",
+              "version": "86643feae7803f1fd51c3beb855a450664e2602745823a9db14d15846706590c"
+            }
+          ],
+          "initial": {
+            "id": "abb7e3fd-e71a-4663-897c-dabda337cb85",
+            "groupIds": [
+              "command-group-first",
+              "command-group-second",
+              "command-group-untitled"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "dirty": true
+          },
+          "metadata": [
+            {
+              "id": "canvas:jump-to-group",
+              "name": "Jump to group",
+              "icon": "lucide-move"
+            },
+            {
+              "id": "canvas:convert-to-file",
+              "name": "Convert to file...",
+              "icon": "lucide-file-input"
+            }
+          ],
+          "groups": {
+            "title": "Jump to group",
+            "typeVisible": false,
+            "rows": [
+              {
+                "id": "command-group-first",
+                "label": "Group · Planning Ω"
+              },
+              {
+                "id": "command-group-second",
+                "label": "Group · Planning Ω"
+              },
+              {
+                "id": "command-group-untitled",
+                "label": "Group · Untitled group"
+              }
+            ],
+            "status": "3 matching groups."
+          },
+          "navigation": {
+            "selection": [
+              "command-group-second"
+            ],
+            "centerX": 168.5,
+            "centerY": 355.5,
+            "width": 337,
+            "height": 711,
+            "scale": 0.46166666666666667
+          },
+          "cancelReview": {
+            "path": "Untitled.md",
+            "textExact": true,
+            "absent": true,
+            "documentOwn": true
+          },
+          "generated": {
+            "id": "7c0b5dd2-d78b-45a0-a337-2f52b2cf3644",
+            "path": "Selection command generated main.canvas",
+            "name": "Selection command generated main note",
+            "text": "# Conversion Ω\n\nLiteral **Markdown** & 😀.\r\nNext line.\n"
+          },
+          "createReview": {
+            "path": "Selection command generated main note.md",
+            "text": "# Conversion Ω\n\nLiteral **Markdown** & 😀.\r\nNext line.\n",
+            "absent": true,
+            "documentOwn": true
+          },
+          "outcome": {
+            "receipt": {
+              "path": "Selection command generated main note.md",
+              "attempted": true,
+              "confirmed": true,
+              "converted": true
+            },
+            "noteOutput": {
+              "path": "Selection command generated main note.md",
+              "version": "86643feae7803f1fd51c3beb855a450664e2602745823a9db14d15846706590c",
+              "bytes": 58,
+              "base64": "IyBDb252ZXJzaW9uIM6pCgpMaXRlcmFsICoqTWFya2Rvd24qKiAmIPCfmIAuDQpOZXh0IGxpbmUuCg=="
+            },
+            "createdBytesExact": true,
+            "cardExact": true,
+            "connectionsExact": true,
+            "unknownRootExact": true,
+            "modelExact": true,
+            "undo": 1,
+            "redo": 0
+          },
+          "undo": {
+            "sourceExact": true,
+            "createdFileKept": true,
+            "undo": 0,
+            "redo": 1
+          },
+          "generatedCleanup": {
+            "sourceRemoved": true,
+            "noteRemoved": true,
+            "ownedLeafClosed": true,
+            "knownBytesOnly": true
+          },
+          "downloadHandoff": {
+            "entry": "canvas:export-as-image",
+            "format": "png"
+          }
+        },
+        {
+          "popup": true,
+          "checks": [
+            "The exact popup Jump to group command searches only real groups, retains duplicate/untitled labels, and centers the keyboard/pointer-selected group without changing the model or either Undo/Redo branch.",
+            "The popup conversion command requires exactly one writable text card; its source-document destination/text review cancels without a file write or a model/history change.",
+            "The actual popup conversion crosses its own file transaction, creates exact UTF-8 bytes and replaces only the reviewed card; trusted Undo restores the original card while retaining its confirmed file."
+          ],
+          "palettes": [
+            {
+              "id": "canvas:jump-to-group",
+              "row": true,
+              "title": "Jump to group",
+              "empty": "",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:convert-to-file",
+              "row": true,
+              "title": "Convert to file...",
+              "empty": "",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:convert-to-file",
+              "row": true,
+              "title": "Convert to file...",
+              "empty": "",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:export-as-image",
+              "row": true,
+              "title": "Export as image",
+              "empty": "",
+              "documentOwn": true
+            }
+          ],
+          "owners": [
+            {
+              "exact": true,
+              "undo": 1,
+              "redo": 1
+            },
+            {
+              "exact": true,
+              "undo": 1,
+              "redo": 1
+            },
+            {
+              "exact": true,
+              "undo": 1,
+              "redo": 1
+            }
+          ],
+          "availability": [
+            {
+              "ids": [],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "a",
+                "b"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "source"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "command-group-first"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "a"
+              ],
+              "runnable": true
+            }
+          ],
+          "noteProducts": [
+            {
+              "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-canvas-selection-commands-2026-12-28\\candidate-2-native\\view-image-products-w4luMe\\canvas-selection-popup.md",
+              "bytes": 58,
+              "sha256": "86643feae7803f1fd51c3beb855a450664e2602745823a9db14d15846706590c",
+              "sourcePath": "Selection command generated popup note.md",
+              "version": "86643feae7803f1fd51c3beb855a450664e2602745823a9db14d15846706590c"
+            }
+          ],
+          "initial": {
+            "id": "bdd32cbc-b843-4cc3-82cf-ed1532a88818",
+            "groupIds": [
+              "command-group-first",
+              "command-group-second",
+              "command-group-untitled"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "dirty": true
+          },
+          "metadata": [
+            {
+              "id": "canvas:jump-to-group",
+              "name": "Jump to group",
+              "icon": "lucide-move"
+            },
+            {
+              "id": "canvas:convert-to-file",
+              "name": "Convert to file...",
+              "icon": "lucide-file-input"
+            }
+          ],
+          "groups": {
+            "title": "Jump to group",
+            "typeVisible": false,
+            "rows": [
+              {
+                "id": "command-group-first",
+                "label": "Group · Planning Ω"
+              },
+              {
+                "id": "command-group-second",
+                "label": "Group · Planning Ω"
+              },
+              {
+                "id": "command-group-untitled",
+                "label": "Group · Untitled group"
+              }
+            ],
+            "status": "3 matching groups."
+          },
+          "navigation": {
+            "selection": [
+              "command-group-second"
+            ],
+            "centerX": 330,
+            "centerY": 268,
+            "width": 660,
+            "height": 536,
+            "scale": 0.9916666666666667
+          },
+          "cancelReview": {
+            "path": "Untitled.md",
+            "textExact": true,
+            "absent": true,
+            "documentOwn": true
+          },
+          "generated": {
+            "id": "7f954e3d-3210-43e9-a644-5415e33bdc7e",
+            "path": "Selection command generated popup.canvas",
+            "name": "Selection command generated popup note",
+            "text": "# Conversion Ω\n\nLiteral **Markdown** & 😀.\r\nNext line.\n"
+          },
+          "createReview": {
+            "path": "Selection command generated popup note.md",
+            "text": "# Conversion Ω\n\nLiteral **Markdown** & 😀.\r\nNext line.\n",
+            "absent": true,
+            "documentOwn": true
+          },
+          "outcome": {
+            "receipt": {
+              "path": "Selection command generated popup note.md",
+              "attempted": true,
+              "confirmed": true,
+              "converted": true
+            },
+            "noteOutput": {
+              "path": "Selection command generated popup note.md",
+              "version": "86643feae7803f1fd51c3beb855a450664e2602745823a9db14d15846706590c",
+              "bytes": 58,
+              "base64": "IyBDb252ZXJzaW9uIM6pCgpMaXRlcmFsICoqTWFya2Rvd24qKiAmIPCfmIAuDQpOZXh0IGxpbmUuCg=="
+            },
+            "createdBytesExact": true,
+            "cardExact": true,
+            "connectionsExact": true,
+            "unknownRootExact": true,
+            "modelExact": true,
+            "undo": 1,
+            "redo": 0
+          },
+          "undo": {
+            "sourceExact": true,
+            "createdFileKept": true,
+            "undo": 0,
+            "redo": 1
+          },
+          "generatedCleanup": {
+            "sourceRemoved": true,
+            "noteRemoved": true,
+            "ownedLeafClosed": true,
+            "knownBytesOnly": true
+          },
+          "downloadHandoff": {
+            "entry": "canvas:export-as-image",
+            "format": "png"
+          }
+        }
+      ],
+      "preserved": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true
+      },
+      "ports": {
+        "clipboardDescriptorsRestored": true,
+        "systemClipboardUntouched": true,
+        "objectUrlsReleased": true,
+        "knownCanvasDraftsRestored": true
+      },
+      "windowAudit": {
+        "mode": "background",
+        "offscreenRendering": true,
+        "nativeWindowFocusTested": false,
+        "rendererFocusEmulation": true,
+        "suppressedActivations": 323,
+        "states": [
+          {
+            "id": 1,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-28T00:37:24.482Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 2,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-28T00:38:21.676Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 2,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-28T00:38:31.373Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 1,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-28T00:38:31.602Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          }
+        ]
+      }
+    },
+    "opfs": {
+      "checks": 27,
+      "selectionCommandChecks": 7,
+      "selectionCommands": [
+        {
+          "popup": false,
+          "checks": [
+            "The exact main Jump to group command searches only real groups, retains duplicate/untitled labels, and centers the keyboard/pointer-selected group without changing the model or either Undo/Redo branch.",
+            "An actual empty Canvas still offers Jump to group and presents an honest no-groups result with disabled acceptance; its temporary tab closes cleanly.",
+            "The main conversion command requires exactly one writable text card; its source-document destination/text review cancels without a file write or a model/history change.",
+            "The actual main conversion crosses its own file transaction, creates exact UTF-8 bytes and replaces only the reviewed card; trusted Undo restores the original card while retaining its confirmed file."
+          ],
+          "palettes": [
+            {
+              "id": "canvas:jump-to-group",
+              "row": true,
+              "title": "Jump to group",
+              "empty": "",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:jump-to-group",
+              "row": true,
+              "title": "Jump to group",
+              "empty": "",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:convert-to-file",
+              "row": true,
+              "title": "Convert to file...",
+              "empty": "",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:convert-to-file",
+              "row": true,
+              "title": "Convert to file...",
+              "empty": "",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:export-as-image",
+              "row": true,
+              "title": "Export as image",
+              "empty": "",
+              "documentOwn": true
+            }
+          ],
+          "owners": [
+            {
+              "exact": true,
+              "undo": 1,
+              "redo": 1
+            },
+            {
+              "exact": true,
+              "undo": 1,
+              "redo": 1
+            },
+            {
+              "exact": true,
+              "undo": 1,
+              "redo": 1
+            }
+          ],
+          "availability": [
+            {
+              "ids": [],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "a",
+                "b"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "source"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "command-group-first"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "a"
+              ],
+              "runnable": true
+            }
+          ],
+          "noteProducts": [
+            {
+              "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-canvas-selection-commands-2026-12-28\\candidate-2-opfs\\view-image-products-gdmmMd\\canvas-selection-main.md",
+              "bytes": 58,
+              "sha256": "86643feae7803f1fd51c3beb855a450664e2602745823a9db14d15846706590c",
+              "sourcePath": "Selection command generated main note.md",
+              "version": "86643feae7803f1fd51c3beb855a450664e2602745823a9db14d15846706590c"
+            }
+          ],
+          "initial": {
+            "id": "befa5b6d-aa81-41eb-8f0b-c0d9c336eaab",
+            "groupIds": [
+              "command-group-first",
+              "command-group-second",
+              "command-group-untitled"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "dirty": true
+          },
+          "metadata": [
+            {
+              "id": "canvas:jump-to-group",
+              "name": "Jump to group",
+              "icon": "lucide-move"
+            },
+            {
+              "id": "canvas:convert-to-file",
+              "name": "Convert to file...",
+              "icon": "lucide-file-input"
+            }
+          ],
+          "groups": {
+            "title": "Jump to group",
+            "typeVisible": false,
+            "rows": [
+              {
+                "id": "command-group-first",
+                "label": "Group · Planning Ω"
+              },
+              {
+                "id": "command-group-second",
+                "label": "Group · Planning Ω"
+              },
+              {
+                "id": "command-group-untitled",
+                "label": "Group · Untitled group"
+              }
+            ],
+            "status": "3 matching groups."
+          },
+          "navigation": {
+            "selection": [
+              "command-group-second"
+            ],
+            "centerX": 168.5,
+            "centerY": 355.5,
+            "width": 337,
+            "height": 711,
+            "scale": 0.46166666666666667
+          },
+          "cancelReview": {
+            "path": "Untitled.md",
+            "textExact": true,
+            "absent": true,
+            "documentOwn": true
+          },
+          "generated": {
+            "id": "b2ca3169-a298-46b1-b765-bdf6a1755f38",
+            "path": "Selection command generated main.canvas",
+            "name": "Selection command generated main note",
+            "text": "# Conversion Ω\n\nLiteral **Markdown** & 😀.\r\nNext line.\n"
+          },
+          "createReview": {
+            "path": "Selection command generated main note.md",
+            "text": "# Conversion Ω\n\nLiteral **Markdown** & 😀.\r\nNext line.\n",
+            "absent": true,
+            "documentOwn": true
+          },
+          "outcome": {
+            "receipt": {
+              "path": "Selection command generated main note.md",
+              "attempted": true,
+              "confirmed": true,
+              "converted": true
+            },
+            "noteOutput": {
+              "path": "Selection command generated main note.md",
+              "version": "86643feae7803f1fd51c3beb855a450664e2602745823a9db14d15846706590c",
+              "bytes": 58,
+              "base64": "IyBDb252ZXJzaW9uIM6pCgpMaXRlcmFsICoqTWFya2Rvd24qKiAmIPCfmIAuDQpOZXh0IGxpbmUuCg=="
+            },
+            "createdBytesExact": true,
+            "cardExact": true,
+            "connectionsExact": true,
+            "unknownRootExact": true,
+            "modelExact": true,
+            "undo": 1,
+            "redo": 0
+          },
+          "undo": {
+            "sourceExact": true,
+            "createdFileKept": true,
+            "undo": 0,
+            "redo": 1
+          },
+          "generatedCleanup": {
+            "sourceRemoved": true,
+            "noteRemoved": true,
+            "ownedLeafClosed": true,
+            "knownBytesOnly": true
+          },
+          "downloadHandoff": {
+            "entry": "canvas:export-as-image",
+            "format": "png"
+          }
+        },
+        {
+          "popup": true,
+          "checks": [
+            "The exact popup Jump to group command searches only real groups, retains duplicate/untitled labels, and centers the keyboard/pointer-selected group without changing the model or either Undo/Redo branch.",
+            "The popup conversion command requires exactly one writable text card; its source-document destination/text review cancels without a file write or a model/history change.",
+            "The actual popup conversion crosses its own file transaction, creates exact UTF-8 bytes and replaces only the reviewed card; trusted Undo restores the original card while retaining its confirmed file."
+          ],
+          "palettes": [
+            {
+              "id": "canvas:jump-to-group",
+              "row": true,
+              "title": "Jump to group",
+              "empty": "",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:convert-to-file",
+              "row": true,
+              "title": "Convert to file...",
+              "empty": "",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:convert-to-file",
+              "row": true,
+              "title": "Convert to file...",
+              "empty": "",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:export-as-image",
+              "row": true,
+              "title": "Export as image",
+              "empty": "",
+              "documentOwn": true
+            }
+          ],
+          "owners": [
+            {
+              "exact": true,
+              "undo": 1,
+              "redo": 1
+            },
+            {
+              "exact": true,
+              "undo": 1,
+              "redo": 1
+            },
+            {
+              "exact": true,
+              "undo": 1,
+              "redo": 1
+            }
+          ],
+          "availability": [
+            {
+              "ids": [],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "a",
+                "b"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "source"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "command-group-first"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "a"
+              ],
+              "runnable": true
+            }
+          ],
+          "noteProducts": [
+            {
+              "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-canvas-selection-commands-2026-12-28\\candidate-2-opfs\\view-image-products-gdmmMd\\canvas-selection-popup.md",
+              "bytes": 58,
+              "sha256": "86643feae7803f1fd51c3beb855a450664e2602745823a9db14d15846706590c",
+              "sourcePath": "Selection command generated popup note.md",
+              "version": "86643feae7803f1fd51c3beb855a450664e2602745823a9db14d15846706590c"
+            }
+          ],
+          "initial": {
+            "id": "5241d9ff-67d5-4c80-ab11-9a23aa1f3415",
+            "groupIds": [
+              "command-group-first",
+              "command-group-second",
+              "command-group-untitled"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "dirty": true
+          },
+          "metadata": [
+            {
+              "id": "canvas:jump-to-group",
+              "name": "Jump to group",
+              "icon": "lucide-move"
+            },
+            {
+              "id": "canvas:convert-to-file",
+              "name": "Convert to file...",
+              "icon": "lucide-file-input"
+            }
+          ],
+          "groups": {
+            "title": "Jump to group",
+            "typeVisible": false,
+            "rows": [
+              {
+                "id": "command-group-first",
+                "label": "Group · Planning Ω"
+              },
+              {
+                "id": "command-group-second",
+                "label": "Group · Planning Ω"
+              },
+              {
+                "id": "command-group-untitled",
+                "label": "Group · Untitled group"
+              }
+            ],
+            "status": "3 matching groups."
+          },
+          "navigation": {
+            "selection": [
+              "command-group-second"
+            ],
+            "centerX": 330,
+            "centerY": 268,
+            "width": 660,
+            "height": 536,
+            "scale": 0.9916666666666667
+          },
+          "cancelReview": {
+            "path": "Untitled.md",
+            "textExact": true,
+            "absent": true,
+            "documentOwn": true
+          },
+          "generated": {
+            "id": "c72bc1ab-f6a4-41f7-ab9f-0f7a3f5a06d2",
+            "path": "Selection command generated popup.canvas",
+            "name": "Selection command generated popup note",
+            "text": "# Conversion Ω\n\nLiteral **Markdown** & 😀.\r\nNext line.\n"
+          },
+          "createReview": {
+            "path": "Selection command generated popup note.md",
+            "text": "# Conversion Ω\n\nLiteral **Markdown** & 😀.\r\nNext line.\n",
+            "absent": true,
+            "documentOwn": true
+          },
+          "outcome": {
+            "receipt": {
+              "path": "Selection command generated popup note.md",
+              "attempted": true,
+              "confirmed": true,
+              "converted": true
+            },
+            "noteOutput": {
+              "path": "Selection command generated popup note.md",
+              "version": "86643feae7803f1fd51c3beb855a450664e2602745823a9db14d15846706590c",
+              "bytes": 58,
+              "base64": "IyBDb252ZXJzaW9uIM6pCgpMaXRlcmFsICoqTWFya2Rvd24qKiAmIPCfmIAuDQpOZXh0IGxpbmUuCg=="
+            },
+            "createdBytesExact": true,
+            "cardExact": true,
+            "connectionsExact": true,
+            "unknownRootExact": true,
+            "modelExact": true,
+            "undo": 1,
+            "redo": 0
+          },
+          "undo": {
+            "sourceExact": true,
+            "createdFileKept": true,
+            "undo": 0,
+            "redo": 1
+          },
+          "generatedCleanup": {
+            "sourceRemoved": true,
+            "noteRemoved": true,
+            "ownedLeafClosed": true,
+            "knownBytesOnly": true
+          },
+          "downloadHandoff": {
+            "entry": "canvas:export-as-image",
+            "format": "png"
+          }
+        }
+      ],
+      "preserved": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true
+      },
+      "ports": {
+        "clipboardDescriptorsRestored": true,
+        "systemClipboardUntouched": true,
+        "objectUrlsReleased": true,
+        "knownCanvasDraftsRestored": true
+      },
+      "windowAudit": {
+        "status": "passed",
+        "records": 4,
+        "windows": 2,
+        "show": 0,
+        "focus": 0
+      }
+    },
+    "readonly": {
+      "checks": 25,
+      "selectionCommandChecks": 5,
+      "selectionCommands": [
+        {
+          "popup": false,
+          "checks": [
+            "The exact main Jump to group command searches only real groups, retains duplicate/untitled labels, and centers the keyboard/pointer-selected group without changing the model or either Undo/Redo branch.",
+            "An actual empty Canvas still offers Jump to group and presents an honest no-groups result with disabled acceptance; its temporary tab closes cleanly.",
+            "The actual cached read-only main palette omits text-card conversion, while group navigation remains available and reads no remote content."
+          ],
+          "palettes": [
+            {
+              "id": "canvas:jump-to-group",
+              "row": true,
+              "title": "Jump to group",
+              "empty": "",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:jump-to-group",
+              "row": true,
+              "title": "Jump to group",
+              "empty": "",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:convert-to-file",
+              "row": false,
+              "title": "",
+              "empty": "No results found.",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:export-as-image",
+              "row": true,
+              "title": "Export as image",
+              "empty": "",
+              "documentOwn": true
+            }
+          ],
+          "owners": [
+            {
+              "exact": true,
+              "undo": 0,
+              "redo": 0
+            },
+            {
+              "exact": true,
+              "undo": 0,
+              "redo": 0
+            },
+            {
+              "exact": true,
+              "undo": 0,
+              "redo": 0
+            }
+          ],
+          "availability": [
+            {
+              "ids": [],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "a",
+                "b"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "source"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "command-group-first"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "a"
+              ],
+              "runnable": false
+            }
+          ],
+          "noteProducts": [],
+          "initial": {
+            "id": "5ff9a887-c4fa-4bdf-95bf-e0e92635d648",
+            "groupIds": [
+              "command-group-first",
+              "command-group-second",
+              "command-group-untitled"
+            ],
+            "undo": 0,
+            "redo": 0,
+            "dirty": false
+          },
+          "metadata": [
+            {
+              "id": "canvas:jump-to-group",
+              "name": "Jump to group",
+              "icon": "lucide-move"
+            },
+            {
+              "id": "canvas:convert-to-file",
+              "name": "Convert to file...",
+              "icon": "lucide-file-input"
+            }
+          ],
+          "groups": {
+            "title": "Jump to group",
+            "typeVisible": false,
+            "rows": [
+              {
+                "id": "command-group-first",
+                "label": "Group · Planning Ω"
+              },
+              {
+                "id": "command-group-second",
+                "label": "Group · Planning Ω"
+              },
+              {
+                "id": "command-group-untitled",
+                "label": "Group · Untitled group"
+              }
+            ],
+            "status": "3 matching groups."
+          },
+          "navigation": {
+            "selection": [
+              "command-group-second"
+            ],
+            "centerX": 168.5,
+            "centerY": 353.5,
+            "width": 337,
+            "height": 707,
+            "scale": 0.46166666666666667
+          },
+          "downloadHandoff": {
+            "entry": "canvas:export-as-image",
+            "format": "png"
+          }
+        },
+        {
+          "popup": true,
+          "checks": [
+            "The exact popup Jump to group command searches only real groups, retains duplicate/untitled labels, and centers the keyboard/pointer-selected group without changing the model or either Undo/Redo branch.",
+            "The actual cached read-only popup palette omits text-card conversion, while group navigation remains available and reads no remote content."
+          ],
+          "palettes": [
+            {
+              "id": "canvas:jump-to-group",
+              "row": true,
+              "title": "Jump to group",
+              "empty": "",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:convert-to-file",
+              "row": false,
+              "title": "",
+              "empty": "No results found.",
+              "documentOwn": true
+            },
+            {
+              "id": "canvas:export-as-image",
+              "row": true,
+              "title": "Export as image",
+              "empty": "",
+              "documentOwn": true
+            }
+          ],
+          "owners": [
+            {
+              "exact": true,
+              "undo": 0,
+              "redo": 0
+            },
+            {
+              "exact": true,
+              "undo": 0,
+              "redo": 0
+            },
+            {
+              "exact": true,
+              "undo": 0,
+              "redo": 0
+            }
+          ],
+          "availability": [
+            {
+              "ids": [],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "a",
+                "b"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "source"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "command-group-first"
+              ],
+              "runnable": false
+            },
+            {
+              "ids": [
+                "a"
+              ],
+              "runnable": false
+            }
+          ],
+          "noteProducts": [],
+          "initial": {
+            "id": "ce92217b-b9eb-4e8f-a96f-a21d4cb2458f",
+            "groupIds": [
+              "command-group-first",
+              "command-group-second",
+              "command-group-untitled"
+            ],
+            "undo": 0,
+            "redo": 0,
+            "dirty": false
+          },
+          "metadata": [
+            {
+              "id": "canvas:jump-to-group",
+              "name": "Jump to group",
+              "icon": "lucide-move"
+            },
+            {
+              "id": "canvas:convert-to-file",
+              "name": "Convert to file...",
+              "icon": "lucide-file-input"
+            }
+          ],
+          "groups": {
+            "title": "Jump to group",
+            "typeVisible": false,
+            "rows": [
+              {
+                "id": "command-group-first",
+                "label": "Group · Planning Ω"
+              },
+              {
+                "id": "command-group-second",
+                "label": "Group · Planning Ω"
+              },
+              {
+                "id": "command-group-untitled",
+                "label": "Group · Untitled group"
+              }
+            ],
+            "status": "3 matching groups."
+          },
+          "navigation": {
+            "selection": [
+              "command-group-second"
+            ],
+            "centerX": 330,
+            "centerY": 268,
+            "width": 660,
+            "height": 536,
+            "scale": 0.9916666666666667
+          },
+          "downloadHandoff": {
+            "entry": "canvas:export-as-image",
+            "format": "png"
+          }
+        }
+      ],
+      "preserved": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true
+      },
+      "ports": {
+        "clipboardDescriptorsRestored": true,
+        "systemClipboardUntouched": true,
+        "objectUrlsReleased": true,
+        "knownCanvasDraftsRestored": true
+      },
+      "windowAudit": {
+        "status": "passed",
+        "records": 4,
+        "windows": 2,
+        "show": 0,
+        "focus": 0
+      }
+    }
+  },
+  "baseline": "Code/.runtime/ui-canvas-selection-commands-2026-12-28/baseline-opfs/view-image-opfs-web-smoke.json",
+  "beforeSource": "18eefe082814bfcc41af141d78a35ddbe90d146733da9db99bcf452ad6f89f7b",
+  "individualImageReviews": 47,
+  "actualCreatedNotes": 4,
+  "actualTrustedUndo": 4,
+  "reference": {
+    "kind": "Retained default 1.15.1 static JS, not latest-upstream runtime",
+    "appSha256": "31c39502ad7ca49b003ea3fb2fef5889b00160c0290e548e3cc5c6506b8c4d31",
+    "englishSha256": "267cc5a48f7c5135bd77fcc408b3f2b70c6ab36490b0325d6c91dab6ac1e21c9",
+    "commands": [
+      {
+        "id": "canvas:jump-to-group",
+        "name": "Jump to group",
+        "icon": "lucide-move",
+        "offset": 2958543,
+        "labelOffset": 137884
+      },
+      {
+        "id": "canvas:convert-to-file",
+        "name": "Convert to file...",
+        "icon": "lucide-file-input",
+        "offset": 2958788,
+        "labelOffset": 140470
+      }
+    ],
+    "availability": "These two registrations are not desktop-gated; the adjacent preceding export command is desktop-gated."
+  },
+  "limits": [
+    "Retained default 1.15.1 static JS, not latest-upstream runtime or pixel equivalence.",
+    "Group navigation uses the existing bounded Slopsidian chooser; exact original native picker appearance and gestures remain open.",
+    "Conversion reuses the existing two-stage destination/text review and acknowledged writer; terminal success currently appears in both introduction and status.",
+    "Actual renderer keyboard/pointer input in hidden/offscreen windows, not physical OS focus, native picker, system clipboard or deployment evidence.",
+    "Canvas history seeds use the actual domain model in disposable fixtures without requestSave; note drafts use trusted typing and Undo.",
+    "Retained Graph clipboard writes stop at a declared recording boundary; actual rendering, encoding, decoding and Canvas files remain real.",
+    "Original native Canvas frame/zoom/logo/privacy, rich rendering/typography, complete command inventories, private providers and full mobile/platform acceptance remain open."
+  ],
+  "receipt": ".runtime/evidence/canvas-selection-commands-validated-2026-12-28/receipt.json"
+}

@@ -1,0 +1,1 @@
+function(e){if(!e.title){if("file"===e.type&&e.subpath)return hu(e.path)+e.subpath;if("file"===e.type||"folder"===e.type){var t=this.app.vault.getAbstractFileByPath(e.path);return t instanceof $T?t.getShortName():t instanceof ZT?t.name:hu(e.path)}if("search"===e.type)return e.query}return e.title}

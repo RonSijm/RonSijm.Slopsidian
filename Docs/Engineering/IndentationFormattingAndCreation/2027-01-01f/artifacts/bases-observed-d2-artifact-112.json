@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "status": "native-only-observed-evidence-verifier-adaptation",
+  "before": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\verify-bases-runtime.mjs",
+    "sha256": "ddb2552d52aa94a70219fccdd5c0b2046bf0aae48a1fef196d33b0da207dbbba",
+    "bytes": 11943
+  },
+  "after": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\verify-bases-observed-native-v1.mjs",
+    "sha256": "b49dfde833e731ff01ccb0fce29c96c82f5b8bbb6dd4818b659b37642d65e498",
+    "bytes": 14381
+  },
+  "edits": [
+    {
+      "before": "['config','native','opfs','actors','out']",
+      "after": "['config','native','actors','out']",
+      "count": 1
+    },
+    {
+      "before": "[['native',options.native],['opfs',options.opfs]]",
+      "after": "[['native',options.native]]",
+      "count": 1
+    },
+    {
+      "before": "ccf4824884d933cb15c16f481dbff49e7dd0be1678290664f65f19c3367d8bf2",
+      "after": "ff790152f6a78e07fd699c5aa144aa2f311024cc1f8e9001ca3ab31c5de25c11",
+      "count": 1
+    },
+    {
+      "before": "status:'verified-runtime-evidence'",
+      "after": "status:'verified-observed-native-evidence-only',actualFinalAcceptance:false,observedDiagnosticOnly:true",
+      "count": 1
+    },
+    {
+      "before": "groups:56,creates:30,windows:4",
+      "after": "groups:28,creates:15,windows:2",
+      "count": 2
+    },
+    {
+      "before": "rawFiles:96",
+      "after": "rawFiles:48",
+      "count": 1
+    },
+    {
+      "before": "const result={status:",
+      "after": "const observed=JSON.parse(await anchor(join(options.native,'retained-ack-observations.json')));assert.equal(observed.status,'original-operation-acknowledged-observations-retained');assert.deepEqual(observed.errors,[]);const probe=observed.renderer;assert.ok(probe?.initial&&probe?.final);assert.deepEqual(probe.probeErrors,[]);assert.equal(probe.droppedEvents,0);assert.deepEqual(probe.pendingPosttasks,[]);assert.ok(probe.geometry.length>0&&probe.geometry.length<=96);assert.equal(probe.events.length,15);assert.deepEqual(observed.transport.map(entry=>entry.params.type),['mouseMoved','mousePressed','mouseReleased']);for(const entry of observed.transport){assert.equal(entry.sameThis,true);assert.equal(entry.params.x,observed.transport[0].params.x);assert.equal(entry.params.y,observed.transport[0].params.y)}for(const type of['pointerdown','mousedown','pointerup','mouseup','click']){const events=probe.events.filter(entry=>entry.kind==='event'&&entry.type===type);assert.deepEqual(events.map(entry=>entry.phase),['capture','bubble']);for(const event of events){assert.equal(event.isTrusted,true);assert.equal(event.createContainsTarget,true);assert.equal(event.defaultPrevented,false)}const post=probe.events.find(entry=>entry.kind==='posttask'&&entry.type===type);assert.ok(post);assert.equal(post.bubbleSeen,true);assert.equal(post.defaultPrevented,false)}assert.equal(probe.initial.identity.sameModalReview,true);assert.equal(probe.initial.identity.sameWriterReview,true);assert.equal(probe.initial.review.started,false);assert.equal(probe.initial.review.receipt.attempted,false);assert.equal(probe.initial.review.receipt.completed,false);assert.equal(probe.initial.review.receipt.document,null);const click=probe.events.find(entry=>entry.kind==='event'&&entry.type==='click'&&entry.phase==='bubble');assert.equal(click.snapshot.review.started,true);assert.equal(click.snapshot.modal.busy,true);assert.equal(probe.final.identity.sameModalReview,true);assert.equal(probe.final.review.closed,true);assert.equal(probe.final.review.receipt.completed,true);assert.equal(probe.final.review.receipt.document.path,'Rows/Retained ACK Ω.md');assert.equal(probe.final.writer.callsCount,1);assert.equal(probe.final.writer.acksCount,1);\nconst result={status:",
+      "count": 1
+    },
+    {
+      "before": "limits:['Runtime proof only:",
+      "after": "limits:['Observed native diagnostic only; Native4 timeout remains unexplained. No OPFS or final acceptance is inferred. Node and renderer clock origins are never compared.','Runtime proof only:",
+      "count": 1
+    }
+  ],
+  "scope": "Original independent verification of all28native groups/15ACK/30fixtures/47exact datafiles+workspace/first-free predictions/query rows/30owner witnesses/refusals/popout/normal10s/hidden/error journals remains intact. Only host set and totals narrow to native, driver pin binds the reviewed reversible observation copy, output is explicitly diagnostic-only, and recorder completeness/delivery/receipt checks are added. No application launched or original Native4 cause inferred."
+}

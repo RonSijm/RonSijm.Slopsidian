@@ -1,17 +1,23 @@
 import type { App, Command } from "./app";
 import { clearError, element, reportError } from "./dom";
 import { icon, iconButton } from "./icons";
-import { MarkdownView, WorkspaceWindow, type Workspace, type WorkspaceLeaf } from "./workspace";
-import { Notice } from "./ui";
+import { MarkdownView, WorkspaceWindow, type Workspace, type WorkspaceLeaf, type PaneType } from "./workspace";
+import { Keymap, Notice } from "./ui";
+import { rankSwitcherItems } from "./quick-switcher-model";
+import type { NavigationMatch } from "./navigation-fuzzy";
 import { ownerDoc } from "./realm";
 import { canRunDockAction, dockActions, runDockAction } from "./workspace-dock";
+import { tabCloseCommands } from "./workspace-tab-close";
 import { FileExplorerView } from "./file-explorer-view";
+import { switcherFileType } from "./file-type-policy";
 import { OutlineView } from "./outline-view";
 import { SidebarExplorer } from "./sidebar-explorer";
 import type { ViewCreator } from "./views";
 import { Menu } from "./menu";
+import { captureFileMenuSource } from "./file-menu-source";
 import { registerLinkedViewMenu } from "./linked-view-menu";
-import { countWords, parseFrontMatterAliases, parseMarkdown, type HeadingCache } from "./markdown";
+import { parseFrontMatterAliases, parseMarkdown, type CachedMetadata, type HeadingCache } from "./markdown";
+import { WordCountController } from "./word-count-controller";
 import { outlineLabel } from "./outline-labels";
 import { outlineNodes, outlineState } from "./outline-model";
 import { outlineToolbarActions, setFoldButtonState, setToolbarToggleState } from "./navigation-controls";
@@ -22,6 +28,9 @@ import { Bookmarks } from "./bookmarks";
 import { handleDocumentSearchShortcut } from "./document-search-controls";
 import { appendPickerText, pickerMatchRanges, pickerShortcutLabels, renderPickerInstructions, type PickerKind } from "./picker-presentation";
 import { HelpController } from "./help";
+import { canUseNativeFiles, captureNativeFileAction, nativeRevealTitle, showNativeVaultMenu } from "./native-file-actions";
+import { captureFileMove } from "./file-move";
+import { commandChoiceUnchanged, commandMatches, commandPaletteOrder, rememberCommandChoice } from "./command-palette-model";
 
 interface PickerItem {
   id: string;
@@ -34,7 +43,11 @@ interface PickerItem {
   alias?: string;
   recent?: number;
   bookmark?: string;
-  action: (newTab: boolean) => Promise<void>;
+  downranked?: boolean;
+  switcherMatch?: NavigationMatch;
+  switcherNameOffset?: number;
+  commandMatches?: readonly (readonly [number, number])[];
+  action: (newTab: PaneType) => Promise<void>;
 }
 
 function switcherOptions(app: App): { showExistingOnly: boolean; showAttachments: boolean; showAllFileTypes: boolean } {
@@ -46,9 +59,7 @@ function switcherOptions(app: App): { showExistingOnly: boolean; showAttachments
 }
 
 function switcherAccepts(file: TFile, options: ReturnType<typeof switcherOptions>, workspace: Workspace): boolean {
-  const extension = file.extension.toLowerCase();
-  return extension === "md" || options.showAllFileTypes ||
-    (extension === "canvas" || extension === "base" || options.showAttachments) && Boolean(workspace.viewTypeForExtension(extension));
+  return switcherFileType(file.extension, options, extension => workspace.viewTypeForExtension(extension));
 }
 
 interface OutlineEntry {
@@ -83,6 +94,7 @@ function matchScore(text: string, query: string): number | null {
 
 export class DesktopUI {
   private readonly autosave: MarkdownAutosaveUI;
+  private wordCounter: WordCountController | null = null;
   private readonly explorer: SidebarExplorer;
   private readonly picker = document.createElement("dialog");
   private readonly input = document.createElement("input");
@@ -154,7 +166,10 @@ export class DesktopUI {
     this.registerCommands();
     this.installInterfaceMenus();
     this.installFileActions();
-    this.app.core.on("changed", () => { Menu.dismiss(); this.updateCoreVisibility(); this.refreshSwitcher(); });
+    this.app.core.on("changed", () => { Menu.dismiss(); this.updateCoreVisibility(); this.refreshSwitcher(); this.updateWordCount(); });
+    document.addEventListener("selectionchange", () => {
+      if (this.app.workspace.getActiveViewOfType(MarkdownView)?.getMode() === "preview") { this.updateWordCount(); }
+    });
     this.app.workspace.on("active-leaf-change", () => Menu.dismiss());
     this.app.workspace.on("interface-change", () => Menu.dismiss());
     this.app.workspace.on("file-open", () => Menu.dismiss());
@@ -206,6 +221,13 @@ export class DesktopUI {
   }
 
   private installInterfaceMenus(): void {
+    const vaultSwitcher = document.getElementById("vault-switcher");
+    vaultSwitcher?.addEventListener("contextmenu", event => { showNativeVaultMenu(this.app, vaultSwitcher, event); });
+    vaultSwitcher?.addEventListener("keydown", event => {
+      if (!event.isComposing && !event.ctrlKey && !event.altKey && !event.metaKey && (event.key === "ContextMenu" || event.key === "F10" && event.shiftKey)) {
+        showNativeVaultMenu(this.app, vaultSwitcher, event);
+      }
+    });
     const left = document.getElementById("left-sidebar-toggle"), ribbon = document.querySelector<HTMLElement>(".workspace-ribbon");
     if (ribbon) { this.app.ribbon.install(ribbon); }
     const show = (event: MouseEvent | KeyboardEvent, ribbonOnly: boolean): void => {
@@ -255,10 +277,46 @@ export class DesktopUI {
     add("app:open-vault", "Open or create a vault", () => desktopAction("open-vault"));
     add("app:open-settings", "Open settings", () => desktopAction("settings"), "Ctrl+,");
     add("app:open-help", "Open help", () => this.app.openHelp(), "F1");
+    for (const [id, name, action] of [["open", "Open in default app", "open"], ["show", nativeRevealTitle(), "reveal"]] as const) {
+      this.app.commands.addCommand({ id: "open-with-default-app:" + id, name, icon: id === "show" ? "lucide-files" : "lucide-arrow-up-right", checkCallback: checking => {
+        const workspace = this.app.workspace, leaf = workspace.activeLeaf, file = workspace.getActiveFile();
+        if (!file || !canUseNativeFiles(this.app)) { return false; }
+        const captured = captureNativeFileAction(this.app, file, action, leaf.view.containerEl.ownerDocument, leaf);
+        if (!captured) { return false; }
+        if (!checking) { workspace.track(captured.run()).catch(reportError); }
+        return true;
+      } });
+      this.shortcutHints.set("open-with-default-app:" + id, "");
+    }
     add("workspace:new-tab", "New tab", () => {
       this.app.workspace.setActiveLeaf(this.app.workspace.getLeaf("tab"));
     }, "Ctrl+T");
     add("workspace:close", "Close current tab", () => this.app.workspace.closeLeaf(this.app.workspace.activeLeaf), "Ctrl+W");
+    this.app.commands.addCommand({ id: "file-explorer:duplicate-file", name: /Mac/.test(globalThis.navigator?.platform ?? "") ? "Duplicate current file" : "Make a copy of the current file", checkCallback: checking => {
+      const file = this.app.workspace.getActiveFile();
+      if (!this.app.fileManager.canMakeCopy(file)) { return false; }
+      if (!checking) { this.app.workspace.track(this.app.fileManager.makeCopy(file!, true)).catch(reportError); }
+      return true;
+    } });
+    this.shortcutHints.set("file-explorer:duplicate-file", "");
+    for (const { id, name, mode } of tabCloseCommands) {
+      this.app.commands.addCommand({ id, name, checkCallback: checking => {
+        const workspace = this.app.workspace, leaf = workspace.activeLeaf, tree = leaf.getRoot();
+        if (!workspace.layoutReady || !workspace.canCloseLeaf(leaf) || leaf.isBusy || this.app.core.busy || tree === workspace.leftSplit || tree === workspace.rightSplit
+          || !workspace.canMoveLeaf(leaf, leaf.parent, leaf.parent.children.length)) { return false; }
+        const action = workspace.getTabCloseAction(leaf, mode);
+        if (mode === "window-others" && !action || mode === "others" && leaf.parent.children.length < 2) { return false; }
+        if (!checking) { action?.run().catch(reportError); }
+        return true;
+      } });
+      this.shortcutHints.set(id, "");
+    }
+    this.app.commands.addCommand({ id: "workspace:toggle-stacked-tabs", name: "Toggle stacked tabs", icon: "layers", checkCallback: checking => {
+      const workspace = this.app.workspace, group = workspace.activeLeaf?.parent;
+      if (!group || !workspace.canStackTabs?.(group)) { return false; }
+      if (!checking) { group.setStacked(!group.isStacked); } return true;
+    } });
+    this.shortcutHints.set("workspace:toggle-stacked-tabs", "");
     add("workspace:split-vertical", "Split right", () => this.app.workspace.duplicateLeaf(this.app.workspace.activeLeaf, "split", "vertical"), "Ctrl+\\");
     add("workspace:split-horizontal", "Split down", () => this.app.workspace.duplicateLeaf(this.app.workspace.activeLeaf, "split", "horizontal"));
     for (const move of [
@@ -408,18 +466,32 @@ export class DesktopUI {
       await this.app.workspace.getLeaf("tab").setViewState({ type: "file-explorer", state: {}, active: true });
     });
     add("file-explorer:new-folder", "Create new folder", () => this.app.fileManager.editDialog("folder"));
+    this.app.commands.addCommand({ id: "file-explorer:move-file", name: "Move current file to...", icon: "folder-tree", checkCallback: checking => {
+      const workspace = this.app.workspace, leaf = workspace.activeLeaf, file = workspace.getActiveFile();
+      if (!file || !this.app.core.isEnabled("file-explorer")) { return false; }
+      const captured = captureFileMove(this.app, [file], leaf.view.containerEl.ownerDocument, leaf);
+      if (!captured?.current()) { return false; }
+      if (!checking) { captured.open(); } return true;
+    } });
+    this.shortcutHints.set("file-explorer:move-file", "");
     add("file-explorer:rename-file", "Rename or move current file", () => {
       const file = this.app.workspace.getActiveFile();
       if (!file) { throw new Error("Open a file before renaming it."); }
       this.app.fileManager.editDialog("rename", file);
     });
-    add("file-explorer:trash-file", "Move current file to trash", () => {
+    add("file-explorer:trash-file", "Delete current file", () => {
       const file = this.app.workspace.getActiveFile();
       if (!file) { throw new Error("Open a file before moving it to trash."); }
-      const system = this.app.vault.getConfig("trashOption") === "system";
-      if (system && !this.app.vault.supportsSystemTrash) { throw new Error("The Deleted files setting asks for system trash, which only the Windows native host supports. Nothing was deleted; change the setting or use the file menu."); }
-      this.app.fileManager.editDialog(system ? "system-trash" : "trash", file);
+      const leaf = this.app.workspace.activeLeaf;
+      return this.app.fileManager.promptForDeletion(file, { document: leaf.containerEl.ownerDocument, leaf });
     });
+    this.app.commands.addCommand({ id: "app:delete-file", name: "Delete current file", icon: "trash-2", checkCallback: checking => {
+      const workspace = this.app.workspace, leaf = workspace.activeLeaf, file = workspace.getActiveFile();
+      if (!file || this.app.vault.readOnly || this.app.changingVault || workspace.isChangingLayout || workspace.isChangingFiles || this.app.core.busy) { return false; }
+      if (!checking) { this.app.fileManager.promptForDeletion(file, { document: leaf.containerEl.ownerDocument, leaf }).catch(reportError); }
+      return true;
+    } });
+    this.shortcutHints.set("app:delete-file", "");
     add("file-explorer:file-actions", "Show current file actions", () => {
       const file = this.app.workspace.getActiveFile();
       if (!file) { throw new Error("Open a file to show its actions, or right-click an entry in the file tree."); }
@@ -474,7 +546,7 @@ export class DesktopUI {
         };
       }, instance, views);
     }
-    this.app.core.register("word-count", () => () => element("editor-statistics").replaceChildren());
+    this.app.core.register("word-count", () => () => { this.getWordCounter().reset(); element("editor-statistics").replaceChildren(); }, this.getWordCounter());
   }
 
   private updateCoreVisibility(): void {
@@ -521,29 +593,58 @@ export class DesktopUI {
     const tree = element("file-explorer-view").querySelector<HTMLElement>(".file-tree");
     if (!tree) { throw new Error("The file explorer has no tree."); }
     const update = (): void => {
+      const native = canUseNativeFiles(this.app);
       tree.querySelectorAll<HTMLButtonElement>("[data-note-path]").forEach(button => {
         const file = this.app.vault.getFileByPath(button.dataset.notePath ?? "");
         const supported = file && this.app.workspace.viewTypeForExtension(file.extension);
-        button.disabled = button.dataset.vaultDisabled === "true" || !supported;
-        button.title = file ? file.path + (supported ? "" : " (enable a plugin that supports this file type; right-click for file actions)") : "File is no longer in this vault";
+        const external = Boolean(file && !supported && native);
+        // An unavailable preview still has useful keyboard/context actions in the tree.
+        button.disabled = button.dataset.vaultDisabled === "true" || !file;
+        const unavailable = tree.dataset.filesSelectionMode !== "true" && !supported && !external;
+        button.setAttribute("aria-disabled", String(unavailable));
+        button.classList.toggle("is-unavailable", unavailable);
+        button.dataset.nativeFileFallback = String(external);
+        button.title = file ? file.path + (supported ? "" : external ? " (open in default app)" : " (enable a plugin that supports this file type; right-click for file actions)") : "File is no longer in this vault";
       });
     };
-    new MutationObserver(update).observe(tree, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-vault-disabled"] });
+    new MutationObserver(update).observe(tree, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-vault-disabled","data-files-selection-mode"] });
     this.app.workspace.on("extensions-changed", update);
     this.app.vault.on("snapshot-changed", update);
+    tree.addEventListener("click", event => {
+      if (tree.dataset.filesSelectionMode === "true") return;
+      const button = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("button[data-note-path]") : null;
+      if (!button || !tree.contains(button)) return;
+      const file = this.app.vault.getFileByPath(button.dataset.notePath ?? "");
+      if (!file || button.dataset.vaultDisabled === "true" || !this.app.core.isEnabled("file-explorer") || this.app.changingVault || this.app.workspace.isChangingFiles
+        || !this.app.workspace.viewTypeForExtension(file.extension) && !canUseNativeFiles(this.app)) {
+        event.preventDefault(); event.stopImmediatePropagation();
+        if (file && button.dataset.vaultDisabled !== "true" && this.app.core.isEnabled("file-explorer") && !this.app.changingVault && !this.app.workspace.isChangingFiles) new Notice("Enable a compatible view plugin to open this file type.");
+      }
+    }, true);
     tree.addEventListener("contextmenu", event => {
       if (!this.app.core.isEnabled("file-explorer") || this.app.changingVault || this.app.workspace.isChangingFiles) { return; }
       const target = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-note-path], [data-folder-path]") : null;
-      if (!target) { return; }
       event.preventDefault();
-      try { this.app.fileManager.openContextMenu(target.dataset.notePath ?? target.dataset.folderPath ?? "", event); }
+      try {
+        const origin = captureFileMenuSource(this.app, tree, this.app.workspace.getMostRecentLeaf() ?? undefined);
+        if (origin.current()) this.app.fileManager.openContextMenu(target?.dataset.notePath ?? target?.dataset.folderPath ?? this.app.vault.getRoot().path, event, origin);
+      }
       catch (error) { reportError(error); }
     }, { capture: true });
+    tree.addEventListener("keydown", event => {
+      if (event.defaultPrevented || event.target !== tree || event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.keyCode === 229
+        || !(event.key === "ContextMenu" || event.key === "F10" && event.shiftKey)) return;
+      const origin = captureFileMenuSource(this.app, tree, this.app.workspace.getMostRecentLeaf() ?? undefined);
+      if (!origin.current() || this.app.workspace.isChangingFiles) return;
+      event.preventDefault(); const box = tree.getBoundingClientRect();
+      this.app.fileManager.openContextMenu(this.app.vault.getRoot().path, new MouseEvent("contextmenu", { clientX: box.left, clientY: box.top }), origin);
+    });
     update();
   }
 
   private onPickerKeyDown(event: KeyboardEvent): void {
     if (!this.picker.open || event.defaultPrevented || event.isComposing) { return; }
+    if (event.key === "Tab" && this.picker.dataset.picker === "commands") { event.preventDefault(); return; }
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       this.selection += event.key === "ArrowDown" ? 1 : -1;
@@ -551,18 +652,23 @@ export class DesktopUI {
       this.renderSelection();
     } else if (event.key === "Enter") {
       event.preventDefault();
-      if (event.shiftKey && this.picker.dataset.picker === "files") {
+      const create = event.shiftKey && !event.altKey && (!event.ctrlKey && !event.metaKey || Keymap.isModifier(event, "Mod") && !(event.ctrlKey && event.metaKey));
+      if (create && this.picker.dataset.picker === "files") {
         const query = this.input.value;
         this.picker.close();
-        this.createSwitcherNote(query, event.ctrlKey).catch(reportError);
+        this.createSwitcherNote(query, Keymap.isModEvent(event)).catch(reportError);
       } else {
-        this.choose(this.selection, event.ctrlKey).catch(reportError);
+        this.choose(this.selection, this.picker.dataset.picker === "files" ? Keymap.isModEvent(event) : event.ctrlKey).catch(reportError);
       }
     }
   }
 
   openPicker(kind: PickerKind): void {
+    const doc = ownerDoc(null);
+    if (!doc.defaultView || doc.defaultView.closed || !doc.body.isConnected) { throw new Error("The picker's source window is no longer available."); }
     this.closeDialogs();
+    if (this.picker.open) { this.picker.close(); }
+    if (this.picker.ownerDocument !== doc) { (doc.getElementById("desktop-overlays") ?? doc.body).appendChild(this.picker); }
     this.picker.dataset.picker = kind;
     this.caption.textContent = kind === "files" ? "Quick switcher" : kind === "pane" ? "Pane options" : "Command palette";
     this.input.placeholder = kind === "files" ? "Type the name of a file..." : "Type a command...";
@@ -571,21 +677,33 @@ export class DesktopUI {
     renderPickerInstructions(this.instructions, kind);
     this.selection = 0;
     if (kind === "files") { this.app.metadataCache.updateOpenDocuments(); }
-    const paneCommands = new Set(["workspace:print", "workspace:export-pdf", "workspace:split-vertical", "workspace:split-horizontal", "workspace:toggle-pin", "workspace:save-file", "workspace:reload-file", "markdown:toggle-preview", "workspace:close", "workspace:popout-tab", "workspace:return-window", "workspace:close-window", "workspace:link-pane-tabs", "workspace:unlink-tab", "file-explorer:rename-file", "file-explorer:trash-file", "workspace:move-tab-left", "workspace:move-tab-right", "workspace:move-tab-to-previous-pane", "workspace:move-tab-to-next-pane", ...dockActions.map(action => "workspace:" + action.id.replace(/^to-/, "move-tab-to-").replace(/^dock-/, "dock-tab-"))]);
+    const paneCommands = new Set(["workspace:print", "workspace:export-pdf", "workspace:split-vertical", "workspace:split-horizontal", "workspace:toggle-pin", "workspace:save-file", "workspace:reload-file", "markdown:toggle-preview", "workspace:close", "workspace:popout-tab", "workspace:return-window", "workspace:close-window", "workspace:link-pane-tabs", "workspace:unlink-tab", "file-explorer:rename-file", "file-explorer:move-file", "file-explorer:trash-file", "workspace:move-tab-left", "workspace:move-tab-right", "workspace:move-tab-to-previous-pane", "workspace:move-tab-to-next-pane", ...dockActions.map(action => "workspace:" + action.id.replace(/^to-/, "move-tab-to-").replace(/^dock-/, "dock-tab-"))]);
+    for (const { id } of tabCloseCommands) { paneCommands.add(id); }
+    paneCommands.add("workspace:toggle-stacked-tabs");
+    const vault = this.app.vault, root = vault.rootPath, owner = kind === "files" ? null : vault.getAdapterOwner(), leaf = kind === "files" ? null : this.app.workspace.activeLeaf, view = leaf?.view;
+    const sourceEditor = kind === "files" ? null : this.app.workspace.activeEditor, sourceState = sourceEditor?.editor.cm.state, sourceFile = sourceEditor?.file, sourcePath = sourceFile?.path;
     this.items = kind === "files"
       ? this.switcherItems()
-      : this.app.commands.status().filter(command => command.enabled && (kind !== "pane" || paneCommands.has(command.id))).map(command => ({
-        id: command.id, name: command.name, detail: pickerShortcutLabels(this.app.hotkeyManager, command.id).join(" / "),
-        action: async () => { await this.app.commands.execute(command.id); },
-      }));
+      : this.app.commands.status().filter(command => command.enabled && (kind !== "pane" || paneCommands.has(command.id))).flatMap(command => {
+        const registered = this.app.commands.commands[command.id], editor = sourceEditor;
+        if (!registered) { return []; }
+        const commandCurrent = commandChoiceUnchanged(registered);
+        const current = (): boolean => this.app.vault === vault && vault.rootPath === root && vault.getAdapterOwner() === owner && !this.app.changingVault && this.app.workspace.activeLeaf === leaf
+          && leaf?.view === view && commandCurrent() && this.app.commands.commands[command.id] === registered && Boolean(doc.defaultView && !doc.defaultView.closed)
+          && (kind !== "commands" || this.app.core.isEnabled("command-palette"))
+          && this.app.workspace.activeEditor === editor && (!editor || editor.file === sourceFile && sourceFile?.path === sourcePath && (!sourcePath || vault.getFileByPath(sourcePath) === sourceFile)
+            && editor.editor.cm.state.doc === sourceState?.doc && editor.editor.cm.state.selection === sourceState?.selection);
+        return [{ id: command.id, name: command.name, detail: pickerShortcutLabels(this.app.hotkeyManager, command.id).join(" / "), action: async () => {
+          if (!current()) { throw new Error("This command result belongs to a changed context. Open the palette again."); }
+          if (kind === "commands" && root) { rememberCommandChoice(this.app, command.id); }
+          if (!current()) { throw new Error("The command context changed before execution. Open the palette again."); }
+          await this.app.commands.execute(command.id, { command: registered, current });
+        } }];
+      });
     if (kind === "commands") {
       const pinned = this.app.core.state("command-palette").settings.pinned;
-      if (pinned !== null && (!Array.isArray(pinned) || !pinned.every(id => typeof id === "string"))) {
-        throw new Error("Pinned commands must be an array of command identifiers or null.");
-      }
-      const order = new Map<string, number>((pinned ?? []).map((id, index) => [id, index]));
-      this.items.forEach(item => { item.pinned = order.has(item.id); });
-      this.items.sort((left, right) => (order.get(left.id) ?? Infinity) - (order.get(right.id) ?? Infinity) || left.name.localeCompare(right.name));
+      this.items = commandPaletteOrder(this.items, pinned, root ? this.app.loadLocalStorage("recent-commands") : null);
+      this.items.forEach(item => { item.pinned = Array.isArray(pinned) && pinned.includes(item.id); });
     }
     this.renderResults();
     this.picker.showModal();
@@ -602,7 +720,7 @@ export class DesktopUI {
     const items = this.app.vault.getFiles()
       .filter(file => switcherAccepts(file, options, this.app.workspace))
       .flatMap<PickerItem>(file => {
-        const open = async (newTab: boolean, alias?: string): Promise<void> => this.app.core.run(async () => {
+        const open = async (newTab: PaneType, alias?: string): Promise<void> => this.app.core.run(async () => {
           if (root !== this.app.vault.rootPath || this.app.changingVault || !this.app.core.isEnabled("switcher") ||
             this.app.vault.getFileByPath(file.path) !== file || !switcherAccepts(file, switcherOptions(this.app), this.app.workspace)) {
             throw new Error("This Quick switcher result is no longer available. Open Quick switcher again.");
@@ -611,9 +729,9 @@ export class DesktopUI {
           if (alias !== undefined && !parseFrontMatterAliases(this.app.metadataCache.getFileCache(file)?.frontmatter)?.includes(alias)) {
             throw new Error("This alias changed. Search again to open its current note.");
           }
-          await this.app.openFile(file.path, newTab ? "tab" : false);
+          await this.app.openFile(file.path, newTab === true ? "tab" : newTab, { active: true });
         });
-        const item: PickerItem = { id: file.path, path: file.path, name: file.basename, detail: file.path, recent: recent.get(file.path), action: newTab => open(newTab) };
+        const item: PickerItem = { id: file.path, path: file.path, name: file.basename, detail: file.path, recent: recent.get(file.path), downranked: this.app.metadataCache.isUserIgnored(file.path), action: newTab => open(newTab) };
         const aliases = [...new Set(parseFrontMatterAliases(this.app.metadataCache.getFileCache(file)?.frontmatter) ?? [])];
         return [item, ...aliases.map<PickerItem>(alias => ({
           ...item, id: JSON.stringify(["alias", file.path, alias]), name: alias, alias, recent: undefined, action: newTab => open(newTab, alias),
@@ -651,7 +769,7 @@ export class DesktopUI {
       for (const source of this.app.vault.getMarkdownFiles()) {
         for (const reference of this.app.metadataCache.getDocument(source.path)?.outgoing ?? []) {
           if (reference.destination) { continue; }
-          const id = JSON.stringify([source.path, reference.link.link, reference.link.kind]);
+          const id = reference.link.link;
           if (seen.has(id)) { continue; }
           seen.add(id);
           items.push({
@@ -680,15 +798,24 @@ export class DesktopUI {
   private renderResults(selectedId?: string): void {
     const query = this.input.value.trim();
     const files = this.picker.dataset.picker === "files";
+    const commands = this.picker.dataset.picker === "commands";
     if (!files) {
       for (const item of this.items) { item.detail = pickerShortcutLabels(this.app.hotkeyManager, item.id).join(" / "); }
     }
-    const recentOnly = this.picker.dataset.picker === "files" && !query;
-    const scored = this.items.filter(item => recentOnly ? item.recent !== undefined : query.length > 0 || item.alias === undefined && item.bookmark === undefined)
-      .map((item, index) => ({ item, index, score: recentOnly ? item.recent ?? null : matchScore(item.alias === undefined && item.bookmark === undefined ? `${item.name} ${item.detail}` : item.name, this.input.value) }))
-      .filter((entry): entry is { item: PickerItem; index: number; score: number } => entry.score !== null);
-    scored.sort((a, b) => a.score - b.score || a.index - b.index);
-    this.visible = scored.slice(0, 100).map(entry => entry.item);
+    if (files) {
+      this.visible = rankSwitcherItems(this.items, this.input.value).map(({ item, match, nameOffset }) => ({ ...item, switcherMatch: match ?? undefined, switcherNameOffset: nameOffset }));
+    } else if (commands) {
+      this.visible = commandMatches(this.items, query).slice(0, 100).map(({ item, match }) => {
+        item.commandMatches = match.matches; return item;
+      });
+    } else {
+      const recentOnly = this.picker.dataset.picker === "files" && !query;
+      const scored = this.items.filter(item => recentOnly ? item.recent !== undefined && !item.downranked : query.length > 0 || item.alias === undefined && item.bookmark === undefined)
+        .map((item, index) => ({ item, index, score: recentOnly ? item.recent ?? null : matchScore(item.alias === undefined && item.bookmark === undefined ? `${item.name} ${item.detail}` : item.name, this.input.value) }))
+        .filter((entry): entry is { item: PickerItem; index: number; score: number } => entry.score !== null);
+      scored.sort((a, b) => Number(Boolean(a.item.downranked)) - Number(Boolean(b.item.downranked)) || a.score - b.score || a.index - b.index);
+      this.visible = scored.slice(0, 100).map(entry => entry.item);
+    }
     if (!this.visible.length && query && this.picker.dataset.picker === "files") {
       this.visible.push({
         id: query, name: `Create "${query}"`, detail: "New Markdown note", create: true,
@@ -711,6 +838,7 @@ export class DesktopUI {
       row.type = "button";
       row.tabIndex = -1;
       row.className = "suggestion-item";
+      row.classList.toggle("is-downranked", item.downranked === true);
       row.id = `desktop-suggestion-${index}`;
       row.setAttribute("role", "option");
       if (this.picker.dataset.picker === "files") {
@@ -734,12 +862,17 @@ export class DesktopUI {
       name.className = "suggestion-title";
       name.title = item.name;
       const ordinary = item.alias === undefined && item.bookmark === undefined;
-      const ranges = pickerMatchRanges(ordinary ? `${item.name} ${item.detail}` : item.name, query);
-      appendPickerText(name, item.name, ranges);
+      const ranges = commands ? item.commandMatches ?? [] : files ? item.switcherMatch?.matches ?? [] : pickerMatchRanges(ordinary ? `${item.name} ${item.detail}` : item.name, query);
+      const colon = commands ? item.name.indexOf(": ") : -1;
+      if (colon >= 0) {
+        const prefix = document.createElement("span"); prefix.className = "suggestion-prefix";
+        appendPickerText(prefix, item.name.slice(0, colon + 2), ranges); name.append(prefix);
+        appendPickerText(name, item.name.slice(colon + 2), ranges, colon + 2);
+      } else { appendPickerText(name, item.name, ranges, files ? item.switcherNameOffset ?? 0 : 0); }
       const detail = document.createElement("span");
       detail.className = "suggestion-note";
       detail.title = item.detail;
-      if (files) { appendPickerText(detail, item.detail, ordinary ? ranges : [], item.name.length + 1); }
+      if (files) { appendPickerText(detail, item.detail, item.path && ordinary ? ranges : []); }
       else {
         detail.classList.add("suggestion-hotkeys");
         let shortcutOffset = item.name.length + 1;
@@ -767,19 +900,21 @@ export class DesktopUI {
       if (item.pinned) {
         const pinned = document.createElement("span");
         pinned.className = "suggestion-note";
-        pinned.textContent = "Pinned";
+        if (commands) { pinned.classList.add("suggestion-flair"); pinned.setAttribute("aria-label", "Pinned"); pinned.append(icon("pin")); }
+        else { pinned.textContent = "Pinned"; }
         row.appendChild(pinned);
       }
       const owned = (): boolean => this.picker.open && row.isConnected && row.parentElement === this.results && this.visible[index] === item;
-      row.addEventListener("mousedown", event => { if (event.button === 0) { event.preventDefault(); } });
+      row.addEventListener("mousedown", event => { if (event.button === 0 || files && event.button === 1) { event.preventDefault(); } });
       row.addEventListener("pointermove", () => { if (owned()) { this.selection = index; this.renderSelection(false); } });
-      row.addEventListener("click", event => { if (owned()) { this.choose(index, event.ctrlKey).catch(reportError); } });
+      row.addEventListener("click", event => { if (owned()) { this.choose(index, files ? Keymap.isModEvent(event) : event.ctrlKey).catch(reportError); } });
+      if (files) { row.addEventListener("auxclick", event => { if (event.button === 1 && owned()) { event.preventDefault(); this.choose(index, Keymap.isModEvent(event)).catch(reportError); } }); }
       this.results.appendChild(row);
     });
     this.renderSelection();
   }
 
-  private async createSwitcherNote(query: string, newTab: boolean, sourcePath = this.app.workspace.getActiveFile()?.path ?? "", linked = false): Promise<void> {
+  private async createSwitcherNote(query: string, newTab: PaneType, sourcePath = this.app.workspace.getActiveFile()?.path ?? "", linked = false): Promise<void> {
     const root = this.app.vault.rootPath;
     await this.app.core.run(async () => {
       await this.app.saveAll();
@@ -790,7 +925,7 @@ export class DesktopUI {
       if (!existing) {
         await this.app.vault.create(path, "");
       }
-      await this.app.openFile(existing?.path ?? path, newTab ? "tab" : false);
+      await this.app.openFile(existing?.path ?? path, newTab === true ? "tab" : newTab, { active: true });
     });
   }
 
@@ -808,7 +943,7 @@ export class DesktopUI {
     }
   }
 
-  private async choose(index: number, newTab: boolean): Promise<void> {
+  private async choose(index: number, newTab: PaneType): Promise<void> {
     if (!this.picker.open) { return; }
     const item = this.visible[index];
     if (!item) {
@@ -896,6 +1031,18 @@ export class DesktopUI {
     });
   }
 
+  private getWordCounter(): WordCountController { return this.wordCounter ??= new WordCountController(this.app); }
+  private updateWordCount(view = this.app.workspace.getActiveViewOfType(MarkdownView), text = view?.file ? view.editor.getValue() : "", cache?: CachedMetadata): void {
+    if (!view?.file || !this.app.core.isEnabled("word-count")) { this.wordCounter?.reset(); element("editor-statistics").textContent = ""; return; }
+    const document = this.app.metadataCache.getDocument(view.file.path);
+    const metadata = cache ?? (document?.text === text ? document.cache : parseMarkdown(text));
+    const selection = view.getMode() === "source" ? view.editor.getSelection() : "";
+    // The retained UI counts rendered Reading selections as the whole source note.
+    const counted = selection || text.slice(metadata.frontmatterPosition?.end.offset ?? 0);
+    const { words, characters } = this.getWordCounter().updateCount(counted, Boolean(selection), view.file.path);
+    element("editor-statistics").textContent = `${words} ${words === 1 ? "word" : "words"}   ${characters} ${characters === 1 ? "character" : "characters"}`;
+  }
+
   updateEditorChrome(): void {
     this.autosave.update();
     this.app.attachments.update();
@@ -903,12 +1050,7 @@ export class DesktopUI {
     const text = view?.file ? view.editor.getValue() : "";
     const document = view?.file ? this.app.metadataCache.getDocument(view.file.path) : null;
     const cache = document?.text === text ? document.cache : parseMarkdown(text);
-    const selection = view?.getMode() === "source" ? view.editor.getSelection() : "";
-    const counted = selection || text.slice(cache.frontmatterPosition?.end.offset ?? 0);
-    if (view?.file && this.app.core.isEnabled("word-count")) {
-      const words = countWords(counted), characters = counted.length;
-      element("editor-statistics").textContent = `${words} ${words === 1 ? "word" : "words"}   ${characters} ${characters === 1 ? "character" : "characters"}`;
-    } else { element("editor-statistics").textContent = ""; }
+    this.updateWordCount(view, text, cache);
     if (!this.app.core.isEnabled("outline")) {
       this.outlineEvents?.abort();
       element("outline-content").replaceChildren();

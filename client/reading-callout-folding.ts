@@ -1,20 +1,11 @@
 /** Original-main Reading callout folds never change note text or rendered owners. */
+import { calloutSources, type CalloutHeader } from "./callout-source";
+import { markdownStructuralTree, parseMarkdown } from "./markdown";
+export { parseCalloutHeader, type CalloutHeader } from "./callout-source";
 export const MAX_READING_CALLOUT_SOURCE = 1_048_576;
 export const MAX_READING_CALLOUT_NODES = 8_192;
 export const MAX_READING_CALLOUTS = 512;
 export const MAX_READING_CALLOUT_DEPTH = 32;
-
-export interface CalloutHeader { type: string; metadata: string | undefined; fold: string; length: number }
-
-/** The first quote line owns the marker; metadata keeps its exact authored text. */
-export function parseCalloutHeader(source: string): CalloutHeader | null {
-  const first = source.split(/\r\n|\n|\r/, 1)[0] ?? "";
-  const match = /^\[!([^\]]+)\]([+\-]?)(?:\s|$)/.exec(first);
-  if (!match) { return null; }
-  const pipe = match[1].indexOf("|");
-  const name = pipe < 0 ? match[1] : match[1].slice(0, pipe);
-  return { type: name.trim().toLowerCase().replace(/\s+/g, "-"), metadata: pipe < 0 ? undefined : match[1].slice(pipe + 1), fold: match[2], length: match[0].length };
-}
 
 interface CalloutAncestor { element: HTMLElement; parent: HTMLElement; line: string | undefined }
 export interface ReadingCalloutFold {
@@ -88,10 +79,10 @@ export function readingCalloutState(value: unknown, allowed: readonly number[]):
 }
 
 /** Capture renderer-mapped DIV owners before any postprocessor or embed runs. */
-export function captureReadingCallouts(section: HTMLElement, source: string, options: { local?: boolean } = {}): ReadingCalloutInventory {
+export function captureReadingCallouts(section: HTMLElement, source: string, options: { local?: boolean; headers?: ReadonlyMap<number, CalloutHeader> } = {}): ReadingCalloutInventory {
   const refuse = (message = "This rendered note exceeds the Reading callout-folding limits."): ReadingCalloutInventory => ({ entries: [], message });
   if (source.length > MAX_READING_CALLOUT_SOURCE || section.childElementCount > MAX_READING_CALLOUT_NODES) { return refuse(); }
-  const lines = source.split(/\r\n|\n|\r/), entries: ReadingCalloutFold[] = [], seen = new Set<number>();
+  const headers = options.headers ?? new Map(calloutSources(source, markdownStructuralTree(parseMarkdown(source))).map(header => [header.line, header])), entries: ReadingCalloutFold[] = [], seen = new Set<number>();
   const walker = section.ownerDocument.createTreeWalker(section, 1);
   let nodes = 0;
   for (let node; (node = walker.nextNode());) {
@@ -102,9 +93,7 @@ export function captureReadingCallouts(section: HTMLElement, source: string, opt
       || !options.local && element.closest(".markdown-embed,.markdown-renderer-fragment")
       || options.local && element.closest(".markdown-preview-view") !== section.parentElement) { continue; }
     const raw = element.dataset.sourceLine, line = /^(?:0|[1-9]\d*)$/.test(raw) ? Number(raw) : -1;
-    const text = (lines[line] ?? "").replace(line === 0 ? /^\ufeff/ : /$^/, "");
-    const quote = /^ {0,3}(?:>[ \t]*)+/.exec(text);
-    const header = quote ? parseCalloutHeader(text.slice(quote[0].length)) : null;
+    const header = headers.get(line);
     const title = element.children[0] as HTMLElement | undefined, body = element.children[1] as HTMLElement | undefined;
     const fold = title?.children[2] as HTMLElement | undefined;
     if (!Number.isSafeInteger(line) || line < 0 || seen.has(line) || !header?.fold || element.dataset.callout !== header.type

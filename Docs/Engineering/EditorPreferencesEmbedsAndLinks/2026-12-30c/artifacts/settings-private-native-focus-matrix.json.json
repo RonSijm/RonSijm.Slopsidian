@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "version": "1.12.7",
+  "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+  "helpers": [
+    {
+      "name": "y",
+      "at": 257249,
+      "end": 257542,
+      "sha256": "90e9def6107b0c58217c26e168d44602bb462c03785721bc1bc035bbc2ce6f21"
+    },
+    {
+      "name": "b",
+      "at": 257542,
+      "end": 258625,
+      "sha256": "290e79d8ad70a3ba2e8ed9e02d515ba39aca141332c0d436c6da4263acda9254"
+    }
+  ],
+  "cases": 18,
+  "matrix": [
+    {
+      "focusNewTab": false,
+      "api": "getLeaf-openFile",
+      "active": "omitted",
+      "targetActive": false,
+      "activationCalls": 0,
+      "file": "Target.md"
+    },
+    {
+      "focusNewTab": false,
+      "api": "getLeaf-openFile",
+      "active": false,
+      "targetActive": false,
+      "activationCalls": 0,
+      "file": "Target.md"
+    },
+    {
+      "focusNewTab": false,
+      "api": "getLeaf-openFile",
+      "active": true,
+      "targetActive": true,
+      "activationCalls": 1,
+      "file": "Target.md"
+    },
+    {
+      "focusNewTab": false,
+      "api": "getLeaf-setViewState",
+      "active": "omitted",
+      "targetActive": false,
+      "activationCalls": 0,
+      "file": "Target.md"
+    },
+    {
+      "focusNewTab": false,
+      "api": "getLeaf-setViewState",
+      "active": false,
+      "targetActive": false,
+      "activationCalls": 0,
+      "file": "Target.md"
+    },
+    {
+      "focusNewTab": false,
+      "api": "getLeaf-setViewState",
+      "active": true,
+      "targetActive": true,
+      "activationCalls": 1,
+      "file": "Target.md"
+    },
+    {
+      "focusNewTab": false,
+      "api": "workspace-openLinkText",
+      "active": "omitted",
+      "targetActive": false,
+      "activationCalls": 0,
+      "file": "Target.md"
+    },
+    {
+      "focusNewTab": false,
+      "api": "workspace-openLinkText",
+      "active": false,
+      "targetActive": false,
+      "activationCalls": 0,
+      "file": "Target.md"
+    },
+    {
+      "focusNewTab": false,
+      "api": "workspace-openLinkText",
+      "active": true,
+      "targetActive": true,
+      "activationCalls": 1,
+      "file": "Target.md"
+    },
+    {
+      "focusNewTab": true,
+      "api": "getLeaf-openFile",
+      "active": "omitted",
+      "targetActive": true,
+      "activationCalls": 2,
+      "file": "Target.md"
+    },
+    {
+      "focusNewTab": true,
+      "api": "getLeaf-openFile",
+      "active": false,
+      "targetActive": true,
+      "activationCalls": 1,
+      "file": "Target.md"
+    },
+    {
+      "focusNewTab": true,
+      "api": "getLeaf-openFile",
+      "active": true,
+      "targetActive": true,
+      "activationCalls": 2,
+      "file": "Target.md"
+    },
+    {
+      "focusNewTab": true,
+      "api": "getLeaf-setViewState",
+      "active": "omitted",
+      "targetActive": true,
+      "activationCalls": 1,
+      "file": "Target.md"
+    },
+    {
+      "focusNewTab": true,
+      "api": "getLeaf-setViewState",
+      "active": false,
+      "targetActive": true,
+      "activationCalls": 1,
+      "file": "Target.md"
+    },
+    {
+      "focusNewTab": true,
+      "api": "getLeaf-setViewState",
+      "active": true,
+      "targetActive": true,
+      "activationCalls": 2,
+      "file": "Target.md"
+    },
+    {
+      "focusNewTab": true,
+      "api": "workspace-openLinkText",
+      "active": "omitted",
+      "targetActive": true,
+      "activationCalls": 2,
+      "file": "Target.md"
+    },
+    {
+      "focusNewTab": true,
+      "api": "workspace-openLinkText",
+      "active": false,
+      "targetActive": true,
+      "activationCalls": 1,
+      "file": "Target.md"
+    },
+    {
+      "focusNewTab": true,
+      "api": "workspace-openLinkText",
+      "active": true,
+      "targetActive": true,
+      "activationCalls": 2,
+      "file": "Target.md"
+    }
+  ],
+  "conclusions": [
+    "getLeaf(true/tab) calls createLeafInTabGroup, which immediately activates a newly created leaf only when focusNewTab is truthy.",
+    "WorkspaceLeaf.openFile omitted active defaults to whether that leaf is already the active leaf.",
+    "WorkspaceLeaf.setViewState only activates on truthy state.active; false/omitted does not restore an earlier active leaf.",
+    "Explicit active:true can force foreground with focusNewTab:false. Explicit false prevents the later activation, but cannot undo the native create-helper activation when focusNewTab:true.",
+    "Workspace.openLinkText forwards its fourth options argument through the leaf openLinkText to openFile."
+  ],
+  "ports": "Six exact unmodified supplied methods and exact selected original awaiter/generator helpers are executed. DOM/view creation/history/layout, metadata lookup and file existence are declared synthetic lifecycle/provider ports; no original full app or physical gesture claim.",
+  "scope": "Native default propagation matrix before choosing implementation. No production source changed.",
+  "retainedProbeLimit": "Attempt1 expected a TypeScript compiler API not exported by installed7.0.2; it never executed the reference and is retained separately. No dependency changes."
+}

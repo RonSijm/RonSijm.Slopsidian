@@ -1,0 +1,532 @@
+✖ linked creation uses the exact saved containing context and one ordinary acknowledged writer (800.1323ms)
+✖ linked creation uses the exact dirty containing context and one ordinary acknowledged writer (9.6259ms)
+✖ inline creation uses the exact saved containing context and one ordinary acknowledged writer (15.3564ms)
+✖ inline creation uses the exact dirty containing context and one ordinary acknowledged writer (7.499ms)
+✖ linked nested popout and duplicate owner panes retain their own document, session and destination (7.8245ms)
+✖ inline nested popout and duplicate owner panes retain their own document, session and destination (8.7451ms)
+✖ default filename uses native case-insensitive first-free suffix before review and never retargets a held review (8.833ms)
+✖ explicit root and template-parent settings use the same context and exact typed saved template values (7.576ms)
+✖ cancel creates nothing and a source edit never saves or replaces the held dirty draft (5.8299ms)
+✖ held document change refuses before creation without a second writer (5.2878ms)
+✖ held session change refuses before creation without a second writer (6.3874ms)
+✖ held config change refuses before creation without a second writer (4.6221ms)
+✖ held adapter-owner change refuses before creation without a second writer (4.4159ms)
+✖ held provider change refuses before creation without a second writer (5.5332ms)
+✖ held leaf change refuses before creation without a second writer (4.8377ms)
+✖ held leaf-intent change refuses before creation without a second writer (6.4375ms)
+✖ held window change refuses before creation without a second writer (6.5928ms)
+✖ held host change refuses before creation without a second writer (10.9507ms)
+✖ held physical change refuses before creation without a second writer (5.3629ms)
+✖ held draft change refuses before creation without a second writer (6.0276ms)
+✖ held readOnly change refuses before creation without a second writer (4.7502ms)
+✖ acknowledged creation survives source/session/query retirement and preserves genuine peer Undo history (5.8318ms)
+✖ read-only and incomplete owned source controls cannot allocate a writer or perform authoring reads (13.1362ms)
+✖ actual creation modal forwards Markdown draft authority through Review and Create pointer gestures (4.9654ms)
+✖ closing the actual modal during a held template load keeps its owned completion pending and releases all bindings (10.8109ms)
+✖ actual modal keeps an acknowledged file when closed before its Create continuation settles (7.4793ms)
+✖ root template overrides inferred folder in the actual modal and displays every preserved typed value (6.7326ms)
+✖ a stale metadata context cannot masquerade as the newer containing draft; a matching refresh restores eligibility (8.2277ms)
+✖ dispose calls share the real owned modal cleanup rather than returning an already fulfilled second promise (5.595ms)
+✖ closing one duplicate pane retires only that creation envelope and does not change the other dirty editor (5.0161ms)
+✖ inactive and hidden creation controls cannot launch a modal, while passive results remain available (5.4452ms)
+✖ an observed draft-owner change remains retired even when its visible text is restored before confirmation (7.7349ms)
+✖ standalone creation uses the same native first-free name and existing reviewed writer after shared extraction (13.9966ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 0
+ℹ fail 33
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1499.5893
+
+✖ failing tests:
+
+test at tests\bases-embed-creation.test.mjs:59:64
+✖ linked creation uses the exact saved containing context and one ordinary acknowledged writer (800.1323ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:60:125)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:59:64
+✖ linked creation uses the exact dirty containing context and one ordinary acknowledged writer (9.6259ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:60:125)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:59:64
+✖ inline creation uses the exact saved containing context and one ordinary acknowledged writer (15.3564ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:60:125)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:59:64
+✖ inline creation uses the exact dirty containing context and one ordinary acknowledged writer (7.499ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:60:125)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:63:33
+✖ linked nested popout and duplicate owner panes retain their own document, session and destination (7.8245ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:63:284)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:63:33
+✖ inline nested popout and duplicate owner panes retain their own document, session and destination (8.7451ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:63:284)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:64:1
+✖ default filename uses native case-insensitive first-free suffix before review and never retargets a held review (8.833ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:64:284)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:65:1
+✖ explicit root and template-parent settings use the same context and exact typed saved template values (7.576ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:65:237)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:66:1
+✖ cancel creates nothing and a source edit never saves or replaces the held dirty draft (5.8299ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:66:181)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:67:146
+✖ held document change refuses before creation without a second writer (5.2878ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:67:311)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:67:146
+✖ held session change refuses before creation without a second writer (6.3874ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:67:311)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:67:146
+✖ held config change refuses before creation without a second writer (4.6221ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:67:311)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:67:146
+✖ held adapter-owner change refuses before creation without a second writer (4.4159ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:67:311)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:67:146
+✖ held provider change refuses before creation without a second writer (5.5332ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:67:311)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:67:146
+✖ held leaf change refuses before creation without a second writer (4.8377ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:67:311)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:67:146
+✖ held leaf-intent change refuses before creation without a second writer (6.4375ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:67:311)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:67:146
+✖ held window change refuses before creation without a second writer (6.5928ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:67:311)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:67:146
+✖ held host change refuses before creation without a second writer (10.9507ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:67:311)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:67:146
+✖ held physical change refuses before creation without a second writer (5.3629ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:67:311)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:67:146
+✖ held draft change refuses before creation without a second writer (6.0276ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:67:311)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:67:146
+✖ held readOnly change refuses before creation without a second writer (4.7502ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:67:311)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:71:1
+✖ acknowledged creation survives source/session/query retirement and preserves genuine peer Undo history (5.8318ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:71:198)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:72:1
+✖ read-only and incomplete owned source controls cannot allocate a writer or perform authoring reads (13.1362ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(control)
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:72:224)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:78:1
+✖ actual creation modal forwards Markdown draft authority through Review and Create pointer gestures (4.9654ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at actualModal (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:75:67)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:78:163)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:79:1
+✖ closing the actual modal during a held template load keeps its owned completion pending and releases all bindings (10.8109ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at actualModal (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:75:67)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:79:348)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:80:1
+✖ actual modal keeps an acknowledged file when closed before its Create continuation settles (7.4793ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at actualModal (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:75:67)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:80:155)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:81:1
+✖ root template overrides inferred folder in the actual modal and displays every preserved typed value (6.7326ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at actualModal (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:75:67)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:81:184)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:82:1
+✖ a stale metadata context cannot masquerade as the newer containing draft; a matching refresh restores eligibility (8.2277ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'disabled')
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:82:391)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\bases-embed-creation.test.mjs:83:1
+✖ dispose calls share the real owned modal cleanup rather than returning an already fulfilled second promise (5.595ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:83:202)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:84:1
+✖ closing one duplicate pane retires only that creation envelope and does not change the other dirty editor (5.0161ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:84:217)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:85:1
+✖ inactive and hidden creation controls cannot launch a modal, while passive results remain available (5.4452ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'click')
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:85:254)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\bases-embed-creation.test.mjs:86:1
+✖ an observed draft-owner change remains retired even when its visible text is restored before confirmation (7.7349ms)
+  AssertionError [ERR_ASSERTION]: the actual rendered embed has a creation control
+      at Object.open (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:52:119)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:86:201)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bases-embed-creation.test.mjs:87:1
+✖ standalone creation uses the same native first-free name and existing reviewed writer after shared extraction (13.9966ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - '/Untitled 1.md'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30c/tests/bases-embed-creation.test.mjs:88:548)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: '/Untitled 1.md',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

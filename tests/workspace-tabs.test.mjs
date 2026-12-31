@@ -37,6 +37,32 @@ function fixture(groups = [["a", "b", "c"], ["d", "e"]]) {
 }
 const ids = group => group.children.map(leaf => leaf.id);
 
+function stackingFixture() {
+  const f = fixture([["a", "b"], ["peer"]]); Object.assign(f.workspace, { layoutReady: true, windows: [], canUseLeaf: () => true }); f.workspace.app.core = { busy: false };
+  for (const group of f.tabs) { group.isStacked = false; for (const leaf of group.children) { leaf.serialize = () => ({ id: leaf.id, type: "leaf", state: { type: "empty", state: {}, pinned: leaf.pinned } }); } }
+  return f;
+}
+
+test("stacking is a live main-group preference, preserves owners/proportions and remains available read-only", () => {
+  const { workspace, tabs, events } = stackingFixture(), group = tabs[0], before = group.children.map(leaf => ({ leaf, view: leaf.view, history: leaf.history })); group.dimension = 61.5; const peer = workspace.activeLeaf = tabs[1].children[0]; workspace.app.vault.readOnly = true;
+  assert.equal(workspace.canStackTabs(group), true); group.setStacked(true); assert.equal(group.isStacked, true); assert.equal(group.serialize().stacked, true); assert.equal(group.serialize().dimension, 61.5); assert.equal(workspace.activeLeaf, peer);
+  for (const [i, old] of before.entries()) { assert.equal(group.children[i], old.leaf); assert.equal(old.leaf.view, old.view); assert.equal(old.leaf.history, old.history); } assert.ok(events.includes("resize"));
+  group.setStacked(false); assert.equal(Object.hasOwn(group.serialize(), "stacked"), false); assert.equal(group.dimension, 61.5); assert.equal(workspace.activeLeaf, peer);
+});
+
+test("stacking rejects sidebar, foreign, closing and changing owners without changing preference", () => {
+  for (const change of [f => f.workspace.app.changingVault = true, f => f.workspace.app.core.busy = true, f => f.workspace.layoutReady = false, f => f.workspace.restoring = true, f => f.workspace.changingLayout = true, f => f.workspace.changingFiles = true, f => f.workspace.changingViews = 1, f => f.workspace.canUseLeaf = () => false, f => f.tabs[0].children[0].running = 1, f => { f.workspace.rootSplit.children.shift(); f.workspace.leftSplit.children.push(f.tabs[0]); f.tabs[0].parent = f.workspace.leftSplit; }]) {
+    const f = stackingFixture(), group = f.tabs[0]; change(f); assert.equal(f.workspace.canStackTabs(group), false); assert.throws(() => group.setStacked(true), /live main or popup/); assert.equal(group.isStacked, false);
+  }
+  const { workspace, tabs } = stackingFixture(); assert.equal(workspace.canStackTabs({ ...tabs[0] }), false); assert.throws(() => tabs[0].setStacked("true"), /Boolean/);
+});
+
+test("a failed stack transition rolls back the exact tree, preference, active leaf and dimensions", () => {
+  const { workspace, tabs } = stackingFixture(), group = tabs[0], children = [...group.children], active = workspace.activeLeaf; group.dimension = 55;
+  group.render = () => { if (group.isStacked) { group.dimension = 10; group.children.reverse(); workspace.activeLeaf = tabs[1].children[0]; throw Error("Synthetic layout refusal"); } };
+  assert.throws(() => group.setStacked(true), /Synthetic layout refusal/); assert.equal(group.isStacked, false); assert.deepEqual(group.children, children); assert.equal(group.dimension, 55); assert.equal(workspace.activeLeaf, active);
+});
+
 test("recent files follow departed active files rather than initial loading or background tabs, and stay vault-owned", async () => {
   const { workspace } = fixture(), vault = new Vault(async () => {});
   vault.setSnapshot({ root: "test-vault", name: "Test", files: ["First.md", "Second.md", "Third.md"].map(path => ({
@@ -527,7 +553,7 @@ function closeOpenGate() {
 
 function closeOpenFixture({ available = true, pinned = false } = {}) {
   const { workspace, tabs } = fixture([["closing", "destination"]]);
-  const vault = new Vault(async () => {});
+  const vault = new Vault(async () => {}, undefined, () => undefined);
   vault.setSnapshot({ root: "test-vault", name: "Test", files: ["Closing.md", "Destination.md", "Target.md"].map(path => ({ path, name: path, basename: path.slice(0, -3), extension: "md", stat: { ctime: 1, mtime: 1, size: 0 } })) });
   workspace.app.vault = vault;
   workspace.app.notifyEditor = async () => {};

@@ -116,6 +116,16 @@ export function propertyNoteDragAvailable(app: App, transfer: DataTransfer | nul
   try { const token = transfer.getData(PROPERTY_NOTE_DRAG); return !token || token === drag.token; } catch { return true; }
 }
 
+/** Read an actual app-owned source for another core consumer; transfer text never supplies the items. */
+export function capturePropertyNoteDragItems(app: App, transfer: DataTransfer, accept = false): { token: string; source: HTMLElement; items: readonly PropertyNoteDragItem[]; current: () => boolean; retire: () => void; onRetire: (callback: () => void) => () => void } | null {
+  const drag = drags.get(app);
+  if (!drag || !safe(drag.current) || !Array.from(transfer.types).includes(PROPERTY_NOTE_DRAG)) { return null; }
+  let token = ""; try { token = transfer.getData(PROPERTY_NOTE_DRAG); } catch { if (accept) { return null; } }
+  if (accept ? token !== drag.token : Boolean(token) && token !== drag.token) { return null; }
+  return { token: drag.token, source: drag.source, items: drag.items, current: drag.leaseCurrent, retire: drag.retire,
+    onRetire: callback => { drag.cleanups.add(callback); return () => { drag.cleanups.delete(callback); }; } };
+}
+
 /** A consumed gesture retains its source lease, never raw transfer pathnames. */
 export function consumePropertyNoteDrag(app: App, transfer: DataTransfer, sourcePath: string, embeds = true): PropertyNoteDragCopy | null {
   const drag = drags.get(app);

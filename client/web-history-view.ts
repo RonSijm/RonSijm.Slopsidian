@@ -13,8 +13,9 @@ import { WebHistoryLimitModal } from "./web-history-limit-modal";
 import { setIcon } from "./icons";
 import { historyOpenReview, WEB_HISTORY_OPEN_LIMIT } from "./web-history-open";
 import { WebHistoryOpenModal } from "./web-history-open-modal";
+import { captureWebPaneOwner } from "./web-pane-owner";
 
-interface HistoryRemovalReview { snapshot: WebHistorySnapshot; query: string | null; revision: number; dates: WebHistoryDateBounds; ids?: string[]; redo?: WebHistoryUndoReview; orderRevision?: number }
+interface HistoryRemovalReview { snapshot: WebHistorySnapshot; query: string | null; revision: number; dates: WebHistoryDateBounds; ids?: string[]; redo?: WebHistoryUndoReview; orderRevision?: number; ownerCurrent?: () => boolean }
 
 export class WebHistoryView extends ItemView {
   override icon = "clock";
@@ -60,7 +61,7 @@ export class WebHistoryView extends ItemView {
 
   constructor(leaf: WorkspaceLeaf, private readonly provider: WebViewers) {
     super(leaf);
-    this.headerEl.hidden = true;
+    this.headerEl.classList.add("view-header-always-show");
     this.contentEl.classList.add("web-history");
     this.contentEl.dataset.webHistory = "";
     const heading = document.createElement("h2"); heading.textContent = "Web history";
@@ -155,6 +156,26 @@ export class WebHistoryView extends ItemView {
   }
   getViewType(): string { return "webviewer-history"; }
   getDisplayText(): string { return "Web history"; }
+  override onPaneMenu(menu: Menu, source: string): void {
+    super.onPaneMenu(menu, source);
+    const action = this.paneClearAction();
+    menu.addItem(item => {
+      item.setTitle("Clear history").setIcon("lucide-eraser").setSection("action").setDisabled(!action.available()).onClick(action.run);
+      item.dom.dataset.webHistoryPaneAction = "clear";
+    });
+  }
+  private paneClearAction(): { available(): boolean; run(): Promise<void> } {
+    const owner = captureWebPaneOwner(this, this.provider), snapshot = this.snapshot, revision = this.revision, orderRevision = this.orderRevision;
+    let used = false;
+    const current = (): boolean => Boolean(snapshot && this.snapshot === snapshot && this.revision === revision && this.orderRevision === orderRevision
+      && !this.busy && !this.refreshing && !this.disposed && !this.app.vault.readOnly && this.reviewCurrent(snapshot) && owner.current());
+    const available = (): boolean => !used && current() && Boolean(snapshot?.history.entries.length);
+    return { available, run: async () => {
+      if (!available()) { return; }
+      used = true;
+      await this.app.core.run(() => { if (current()) { this.beginRemoval(null, owner.current); } });
+    } };
+  }
   override getState(): Record<string, unknown> {
     const state = super.getState(); delete state.sortOrder;
     const order = this.order();
@@ -299,7 +320,7 @@ export class WebHistoryView extends ItemView {
   private removalCurrent(review: HistoryRemovalReview): boolean {
     const current = this.review === review && this.snapshot === review.snapshot && this.revision === review.revision
       && (review.orderRevision ?? 0) === (this.orderRevision ?? 0)
-      && (review.query === null || review.query === this.search.value) && this.reviewCurrent(review.snapshot);
+      && (review.query === null || review.query === this.search.value) && this.reviewCurrent(review.snapshot) && (!review.ownerCurrent || review.ownerCurrent());
     if (!current) { return false; }
     if (review.redo) {
       const available = this.provider.history.getRedo(review.snapshot);
@@ -313,7 +334,8 @@ export class WebHistoryView extends ItemView {
         && dates.start === review.dates.start && dates.end === review.dates.end;
     } catch { return false; }
   }
-  private beginRemoval(query: string | null): void {
+  private beginRemoval(query: string | null, ownerCurrent?: () => boolean): void {
+    if (ownerCurrent && !ownerCurrent()) { return; }
     this.cancelReview();
     const snapshot = this.snapshot;
     if (this.busy || !snapshot || !this.reviewCurrent(snapshot)) { return; }
@@ -321,7 +343,7 @@ export class WebHistoryView extends ItemView {
     const filtered = query !== null && query.length <= 1024 && Boolean(query.trim() || dates.fromDate || dates.throughDate);
     const count = query === null ? snapshot.history.entries.length : filtered ? snapshot.history.newest(query, dates).length : 0;
     if (!count) { return; }
-    this.review = { snapshot, query, revision: this.revision, dates, orderRevision: this.orderRevision ?? 0 };
+    this.review = { snapshot, query, revision: this.revision, dates, orderRevision: this.orderRevision ?? 0, ownerCurrent };
     const bounds = (dates.fromDate ? ` from ${dates.fromDate}` : "") + (dates.throughDate ? ` through ${dates.throughDate}` : "");
     this.confirmation.querySelector("span")!.textContent = query === null ? `Clear all ${count} saved visits? `
       : `Remove ${count} matching ${count === 1 ? "visit" : "visits"}${query.trim() ? ` for “${query}”` : ""}${bounds}? Other visits will be kept. `;

@@ -1,0 +1,373 @@
+{
+  "status": "passed",
+  "provider": "native",
+  "before": false,
+  "sourceFingerprint": "48b2424b9cc48a7c04bdbdf1df695185be31225a275928753f886e83bb110429",
+  "sourceInputs": 1389,
+  "collectorSha256": "3b521f5285887ab480e95070bc63fbc279e25ef12a8cee7c278273c54011f9b2",
+  "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\editor-native-2\\fixture",
+  "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\editor-format-FzsFOd",
+  "config": {
+    "sourceManifest": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\candidate-4\\source.json",
+    "fingerprint": "48b2424b9cc48a7c04bdbdf1df695185be31225a275928753f886e83bb110429",
+    "sourceInputs": 1389,
+    "native": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\package\\run-7ExUuL\\stage\\Slopsidian\\Slopsidian.exe",
+    "web": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\candidate-4\\published-web",
+    "candidate": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\candidate-4",
+    "runtimeReady": true,
+    "phase": "Build and focused regression gates passed; full default candidate-4 validation remains pending. Runtime acceptance and parent closure are separate.",
+    "policy": "Synthetic fixtures only, explicitly owned data directories, hidden/unfocused windows and strict normal teardown. No foreground OS input, clipboard, pickers, external delivery or security policy changes."
+  },
+  "checks": [
+    {
+      "name": "Actual source editor context menu opens for the exact saved note",
+      "details": [
+        {
+          "title": "Formatting",
+          "disabled": false,
+          "checked": null,
+          "icons": 2
+        },
+        {
+          "title": "Paragraph",
+          "disabled": false,
+          "checked": null,
+          "icons": 2
+        },
+        {
+          "title": "Insert",
+          "disabled": false,
+          "checked": null,
+          "icons": 2
+        },
+        {
+          "title": "Cut",
+          "disabled": false,
+          "checked": null,
+          "icons": 1
+        },
+        {
+          "title": "Copy",
+          "disabled": false,
+          "checked": null,
+          "icons": 1
+        },
+        {
+          "title": "Paste",
+          "disabled": false,
+          "checked": null,
+          "icons": 1
+        },
+        {
+          "title": "Select all",
+          "disabled": false,
+          "checked": null,
+          "icons": 1
+        }
+      ]
+    },
+    {
+      "name": "Formatting submenu writes real Markdown through the retained editor/session"
+    },
+    {
+      "name": "Default formatting shortcut and separate one-action Undo/Redo preserve exact CRLF content"
+    },
+    {
+      "name": "Paragraph hierarchy changes the actual offered lines and supports ordinary Undo"
+    },
+    {
+      "name": "Insert hierarchy creates a real fenced block in the original CRLF document"
+    },
+    {
+      "name": "Visible inactive editor formatting retains active dirty peer focus, session, CodeMirror state, selection and Undo history",
+      "details": {
+        "activePeer": true,
+        "offeredFocus": false,
+        "peerFocus": true
+      }
+    },
+    {
+      "name": "The same actual editor menus write in Live Preview without replacing its editor/session"
+    },
+    {
+      "name": "Light 420px Paragraph menu and submenu remain inside the actual viewport",
+      "details": [
+        {
+          "x": 124,
+          "y": 186,
+          "right": 334,
+          "bottom": 416,
+          "width": 210,
+          "height": 230,
+          "scrollHeight": 228,
+          "clientHeight": 228
+        },
+        {
+          "x": 8,
+          "y": 230,
+          "right": 218,
+          "bottom": 553.8000183105469,
+          "width": 210,
+          "height": 323.8000183105469,
+          "scrollHeight": 322,
+          "clientHeight": 322
+        }
+      ]
+    },
+    {
+      "name": "Actual temporary file-mutation lock disables all formatting menus and shared commands without changing document bytes",
+      "details": [
+        {
+          "title": "Formatting",
+          "disabled": true,
+          "checked": null,
+          "icons": 2
+        },
+        {
+          "title": "Paragraph",
+          "disabled": true,
+          "checked": null,
+          "icons": 2
+        },
+        {
+          "title": "Insert",
+          "disabled": true,
+          "checked": null,
+          "icons": 2
+        },
+        {
+          "title": "Cut",
+          "disabled": true,
+          "checked": null,
+          "icons": 1
+        },
+        {
+          "title": "Copy",
+          "disabled": false,
+          "checked": null,
+          "icons": 1
+        },
+        {
+          "title": "Paste",
+          "disabled": true,
+          "checked": null,
+          "icons": 1
+        },
+        {
+          "title": "Select all",
+          "disabled": false,
+          "checked": null,
+          "icons": 1
+        }
+      ]
+    },
+    {
+      "name": "Original saved notes and both independent drafts are restored exactly before explicitly closing the clean peer for the narrow scene"
+    }
+  ],
+  "captures": [
+    {
+      "name": "source-menu-overview",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\editor-native-2\\source-menu-overview.png",
+      "scope": "Unedited local synthetic hidden native current frozen source"
+    },
+    {
+      "name": "formatting-submenu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\editor-native-2\\formatting-submenu.png",
+      "scope": "Unedited local synthetic hidden native current frozen source"
+    },
+    {
+      "name": "formatted-source",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\editor-native-2\\formatted-source.png",
+      "scope": "Unedited local synthetic hidden native current frozen source"
+    },
+    {
+      "name": "insertion-submenu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\editor-native-2\\insertion-submenu.png",
+      "scope": "Unedited local synthetic hidden native current frozen source"
+    },
+    {
+      "name": "fenced-block-source",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\editor-native-2\\fenced-block-source.png",
+      "scope": "Unedited local synthetic hidden native current frozen source"
+    },
+    {
+      "name": "live-preview-formatting",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\editor-native-2\\live-preview-formatting.png",
+      "scope": "Unedited local synthetic hidden native current frozen source"
+    },
+    {
+      "name": "formatted-live-preview",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\editor-native-2\\formatted-live-preview.png",
+      "scope": "Unedited local synthetic hidden native current frozen source"
+    },
+    {
+      "name": "light-narrow-paragraph",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\editor-native-2\\light-narrow-paragraph.png",
+      "scope": "Unedited local synthetic hidden native current frozen source"
+    },
+    {
+      "name": "mutation-locked-menu",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\editor-native-2\\mutation-locked-menu.png",
+      "scope": "Unedited local synthetic hidden native current frozen source"
+    }
+  ],
+  "scope": "Local synthetic hidden native/standalone-WASM genuine OPFS. Menu opening is an explicitly synthetic browser contextmenu event; menu activation/keyboard shortcuts use owned CDP input. No physical OS input, clipboard, picker UI or foreground windows.",
+  "initialRows": [
+    {
+      "title": "Formatting",
+      "disabled": false,
+      "checked": null,
+      "icons": 2
+    },
+    {
+      "title": "Paragraph",
+      "disabled": false,
+      "checked": null,
+      "icons": 2
+    },
+    {
+      "title": "Insert",
+      "disabled": false,
+      "checked": null,
+      "icons": 2
+    },
+    {
+      "title": "Cut",
+      "disabled": false,
+      "checked": null,
+      "icons": 1
+    },
+    {
+      "title": "Copy",
+      "disabled": false,
+      "checked": null,
+      "icons": 1
+    },
+    {
+      "title": "Paste",
+      "disabled": false,
+      "checked": null,
+      "icons": 1
+    },
+    {
+      "title": "Select all",
+      "disabled": false,
+      "checked": null,
+      "icons": 1
+    }
+  ],
+  "inactiveFocus": {
+    "activePeer": true,
+    "offeredFocus": false,
+    "peerFocus": true
+  },
+  "narrowFixture": {
+    "closedCleanPeer": true,
+    "collapsedSidebar": true,
+    "rootLight": true,
+    "bodyLight": true,
+    "scope": "Owned synthetic narrow-layout scene: explicitly close the restored clean peer, collapse the ordinary sidebar, and preview the production appearance mode without persisting theme preferences."
+  },
+  "narrowBounds": [
+    {
+      "x": 124,
+      "y": 186,
+      "right": 334,
+      "bottom": 416,
+      "width": 210,
+      "height": 230,
+      "scrollHeight": 228,
+      "clientHeight": 228
+    },
+    {
+      "x": 8,
+      "y": 230,
+      "right": 218,
+      "bottom": 553.8000183105469,
+      "width": 210,
+      "height": 323.8000183105469,
+      "scrollHeight": 322,
+      "clientHeight": 322
+    }
+  ],
+  "originals": {
+    "Editor.md": "d8ea7bccbbd65dcf91cdf7392fecfca03ff7737edf8449046be4cc901b5b86ae",
+    "Peer.md": "ae7a26c55b4b7f19b74c604747a736dad991a7a9e85d15023c3c134eaf23691f",
+    ".obsidian/app.json": "5316da5d235e4ecb5cf2679ce872dc865f280001ee03308c3db32cf2e8893b61",
+    ".obsidian/core-plugins.json": "03a7e4cf7e17a10d43f1334a8e0f6654ad3b554998237a4b31a834a3e063555d",
+    ".obsidian/appearance.json": "0fcd3c67dc832afe78eef18d46bbdbe71a207d617caf4402fcd260fcdd11f356"
+  },
+  "session": {
+    "host": "native",
+    "status": "passed",
+    "startedAt": "2026-12-30T20:58:24.919Z",
+    "mode": "background",
+    "exceptions": [],
+    "consoleErrors": [],
+    "dialogs": [],
+    "pid": 79364,
+    "shellMs": 1861.8895,
+    "exit": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "shutdown": {
+      "exited": true,
+      "forced": false,
+      "elapsedMs": 334.3648000000003,
+      "deadlineMs": 10000
+    },
+    "windows": {
+      "count": 1,
+      "show": 0,
+      "focus": 0,
+      "states": [
+        {
+          "id": 1,
+          "title": "Slopsidian",
+          "reason": "created",
+          "background": true,
+          "at": "2026-12-30T20:58:25.916Z",
+          "destroyed": false,
+          "isVisible": false,
+          "isFocused": false,
+          "events": {
+            "show": 0,
+            "hide": 0,
+            "focus": 0,
+            "blur": 0
+          }
+        },
+        {
+          "id": 1,
+          "title": "Slopsidian",
+          "reason": "closed",
+          "background": true,
+          "at": "2026-12-30T20:58:31.423Z",
+          "destroyed": true,
+          "isVisible": false,
+          "isFocused": false,
+          "events": {
+            "show": 0,
+            "hide": 0,
+            "focus": 0,
+            "blur": 0
+          }
+        }
+      ]
+    },
+    "errorLogAudit": {
+      "status": "passed",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\editor-native-2\\session\\native-performance-errors.jsonl",
+      "nativePaths": [
+        "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\editor-native-2\\data\\smoke-profile-budget\\logs\\errors-2026-12-30.jsonl"
+      ],
+      "records": 0,
+      "expected": 0,
+      "unexpected": [],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "includesFinalTeardown": true
+    }
+  }
+}

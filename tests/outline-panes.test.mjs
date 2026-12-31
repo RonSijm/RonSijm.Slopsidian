@@ -215,7 +215,7 @@ test("plain Outline labels do not replace raw metadata, duplicate identities, so
 
 test("dedicated Outline writes plain button and fold labels while retaining raw generation, keys and navigation lines", () => labelDocument(({ document, Element }) => {
   const text = '# **Parent**\n## &lt;img src=x onerror=boom&gt;\n# Parent\n', headings = parseMarkdown(text).headings, before = structuredClone(headings), tree = new Element("div");
-  const outline = Object.assign(Object.create(OutlineView.prototype), { app: { vault: { readOnly: true } }, snapshot: { id: 37, path: "N.md", text, headings }, options: { showSearch: false, searchQuery: "", foldedHeadings: [] }, filteredFolds: new Set(), tree, status: new Element("p"), message: "", updateControls() {}, roving() {}, highlight() {} });
+  const outline = Object.assign(Object.create(OutlineView.prototype), { app: { vault: { readOnly: true } }, snapshot: { id: 37, path: "N.md", text, headings }, options: { showSearch: false, searchQuery: "", foldedHeadings: [] }, filteredFolds: new Set(), tree, pager: new Element("div"), status: new Element("p"), message: "", updateControls() {}, roving() {}, highlight() {} });
   outline.renderTree();
   assert.equal(document.activeElement, null);
   assert.deepEqual(tree.children.map(row => row.children[1].textContent), ["Parent", "<img src=x onerror=boom>", "Parent"]);

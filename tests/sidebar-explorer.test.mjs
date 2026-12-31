@@ -6,7 +6,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-let directory, SidebarExplorer, Menu;
+let directory, SidebarExplorer, SidebarFileSelection, Menu;
 before(async () => {
   directory = await mkdtemp(join(root, ".runtime/sidebar-explorer-tests-"));
   const outfile = join(directory, "sidebar.mjs");
@@ -15,13 +15,13 @@ before(async () => {
     "./icons": 'export function icon(name){const node=document.createElement("svg");node.dataset.icon=name;return node} export function setIcon(node,name){node.replaceChildren(icon(name))} export function iconButton(name,label,action){const node=document.createElement("button");node.type="button";node.className="clickable-icon";node.title=label;node.setAttribute("aria-label",label);node.append(icon(name));node.addEventListener("click",action);return node}',
     "./menu": 'export class Menu{constructor(){this.items=[];this.dom={dataset:{}};globalThis.sidebarTestMenus.push(this)}static forEvent(event){const menu=new Menu();menu.eventTarget=event.target;return menu}addItem(callback){const item={dom:{dataset:{}},setTitle(value){this.title=value;return this},setChecked(value){this.checked=value;return this},setIcon(value){this.icon=value;return this},setSection(value){this.section=value;return this},setDisabled(value){this.disabled=value;return this},setSubmenu(){return this.submenu??=new Menu()},onClick(action){this.action=action;return this}};callback(item);this.items.push(item);return this}setParentElement(parent){this.parent=parent;return this}showAtPosition(point){this.point=point;this.visible=true;return this}hide(){this.visible=false}}',
   };
-  await build({ stdin: {contents:'export {SidebarExplorer} from "./client/sidebar-explorer";export {Menu} from "./menu";',resolveDir:root}, outfile, bundle: true, platform: "node", format: "esm", logLevel: "silent",
+  await build({ stdin: {contents:'export {SidebarExplorer} from "./client/sidebar-explorer";export {SidebarFileSelection} from "./client/sidebar-file-selection";export {Menu} from "./menu";',resolveDir:root}, outfile, bundle: true, platform: "node", format: "esm", logLevel: "silent",
     plugins: [{ name: "sidebar-explorer-boundaries", setup(builder) {
       builder.onResolve({ filter: /^\.\/(dom|icons|menu)$/ }, args => ({ path: args.path, namespace: "sidebar-boundary" }));
       builder.onLoad({ filter: /.*/, namespace: "sidebar-boundary" }, args => ({ contents: sources[args.path] }));
     } }],
   });
-  ({ SidebarExplorer, Menu } = await import(pathToFileURL(outfile).href));
+  ({ SidebarExplorer, SidebarFileSelection, Menu } = await import(pathToFileURL(outfile).href));
 });
 after(async () => {
   if (directory) {
@@ -50,6 +50,7 @@ class NodeModel {
   set textContent(value) { this.replaceChildren(); this.ownText = String(value); }
   setAttribute(name, value) { this.attrs.set(name, String(value)); }
   getAttribute(name) { return this.attrs.get(name) ?? null; }
+  removeAttribute(name) { this.attrs.delete(name); }
   append(...nodes) {
     for (let node of nodes) {
       if (typeof node === "string") { const text = new NodeModel(this.ownerDocument, "#text"); text.ownText = node; node = text; }
@@ -69,11 +70,13 @@ class NodeModel {
   }
   querySelectorAll(selector) { return this.childNodes.flatMap(node => [...(node.matches(selector) ? [node] : []), ...node.querySelectorAll(selector)]); }
   querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
+  closest(selector) { for (let node = this; node; node = node.parentElement) if (node.matches(selector)) return node; return null; }
   addEventListener(type, listener) { this.events.set(type, [...(this.events.get(type) ?? []), listener]); }
   emit(type) { const event = { target: this, preventDefault() {}, stopPropagation() {} }; for (let node = this; node; node = node.parentElement) for (const listener of node.events.get(type) ?? []) listener(event); }
   focus() { this.ownerDocument.activeElement = this; }
   scrollIntoView(options) { this.scrolled = options; }
   getBoundingClientRect() { return { left: 0, bottom: 16 }; } // Anchor API only; no layout assertions.
+  checkVisibility() { return this.isConnected && !this.hidden; } // Availability boundary; real details geometry is exercised by smoke.
 }
 class DetailsModel extends NodeModel { constructor(doc) { super(doc, "details"); } }
 const dataKey = key => "data-" + String(key).replace(/[A-Z]/g, character => "-" + character.toLowerCase());
@@ -82,7 +85,7 @@ const deferred = () => { let resolve; const promise = new Promise(yes => { resol
 
 async function fixture(t, options = {}) {
   const saved = new Map(["document", "HTMLDetailsElement", "MutationObserver", "CSS", "sidebarTestErrors", "sidebarTestMenus"].map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
-  const doc = { createElement(tag) { return tag === "details" ? new DetailsModel(this) : new NodeModel(this, tag); }, getElementById(id) { return this.body.querySelector("#" + id); } };
+  const doc = { defaultView: {closed:false,addEventListener(){}}, addEventListener() {}, createElement(tag) { return tag === "details" ? new DetailsModel(this) : new NodeModel(this, tag); }, getElementById(id) { return this.body.querySelector("#" + id); } };
   doc.body = doc.createElement("body"); doc.activeElement = doc.body;
   const host = doc.createElement("div"); host.id = "sidebar-file-controls";
   const section = doc.createElement("section"); section.id = "file-explorer-view";
@@ -93,16 +96,17 @@ async function fixture(t, options = {}) {
   const errors = [], menus = [], events = new Map(), leave = [], calls = { commands: [], sorts: [], saves: [], commandFocus: [] };
   Object.assign(globalThis, { document: doc, HTMLDetailsElement: DetailsModel, MutationObserver: class { observe() {} }, CSS: { escape: value => String(value) }, sidebarTestErrors: errors, sidebarTestMenus: menus });
   const f = { doc, host, section, tree, outer, inner, row, errors, menus, calls, leave, sortGate: null, sortHeld: null,
-    activeFile: { path: "Folder/Nested/Note.md" }, stored: new Map([["vault-a", { opaque: { keep: true }, ...options }]]) };
+    activeFile: { path: "Folder/Nested/Note.md", extension: "md" }, preferences: { showUnsupportedFiles: false }, configWatchers: new Set(), viewTypes: new Set(["md"]), stored: new Map([["vault-a", { opaque: { keep: true }, ...options }]]) };
   const on = (name, listener) => { events.set(name, [...(events.get(name) ?? []), listener]); return {}; };
   const app = f.app = {
-    vault: { rootPath: "vault-a", readOnly: false, on, getRoot: () => f.rootObject ??= {}, getFileByPath: path => f.activeFile?.path === path ? f.activeFile : null }, changingVault: false,
-    workspace: { layoutReady: true, isChangingLayout: false, isChangingFiles: false, on,
+    vault: { rootPath: "vault-a", readOnly: false, on, getConfig: key => f.preferences[key], getRoot: () => f.rootObject ??= {}, getAbstractFileByPath: path => f.activeFile?.path === path ? f.activeFile : null, getFileByPath: path => f.activeFile?.path === path ? f.activeFile : null }, changingVault: false,
+    configuration: { watch(id, callback) { assert.equal(id, "app"); f.configWatchers.add(callback); return () => f.configWatchers.delete(callback); } },
+    workspace: { layoutReady: true, isChangingLayout: false, isChangingFiles: false, on, viewTypeForExtension: extension => f.viewTypes.has(extension) ? "fixture-view" : null,
       getActiveFile: () => f.activeFile,
       getViewOptions: () => structuredClone(f.stored.get(app.vault.rootPath) ?? {}),
       setViewOptions(id, value) { calls.saves.push({ root: app.vault.rootPath, id, value: structuredClone(value) }); f.stored.set(app.vault.rootPath, structuredClone(value)); },
     },
-    core: { busy: false, isEnabled: () => true, on, run: action => Promise.resolve().then(action) },
+    core: { busy: false, getPluginById: () => f.pluginObject??={}, isEnabled: () => true, on, run: action => Promise.resolve().then(action) },
     commands: { async executeCommandById(id) { calls.commands.push(id); calls.commandFocus.push(doc.activeElement); if (id === "file-explorer:file-actions") { f.menuFocus = doc.createElement("button"); doc.body.append(f.menuFocus); f.menuFocus.focus(); } } },
     dotNet: { async invokeMethodAsync(method, root, order) { calls.sorts.push({ method, root, order }); if (f.sortGate && order === "alphabeticalReverse") { f.sortHeld?.resolve(); await f.sortGate.promise; } } },
     registerLeaveGuard(guard) { leave.push(guard); return () => {}; },
@@ -118,6 +122,25 @@ async function fixture(t, options = {}) {
   outer.emit("toggle"); inner.emit("toggle");
   return f;
 }
+
+test("legacy Files applies acknowledged visibility and dynamic registration without replacing Razor rows or saved folds", async t => {
+  const f = await fixture(t), row = f.row, file = f.activeFile, parent = row.parentElement, before = f.calls.saves.length; file.extension = "xyz";
+  for (const notify of f.configWatchers) notify(); await flush(); assert.equal(row.hidden, true); assert.equal(row.parentElement, parent); assert.equal(f.app.vault.getFileByPath(file.path), file);
+  f.preferences.showUnsupportedFiles = true; for (const notify of f.configWatchers) notify(); await flush(); assert.equal(row.hidden, false);
+  f.preferences.showUnsupportedFiles = false; f.viewTypes.add("xyz"); f.emit("extensions-changed"); await flush(); assert.equal(row.hidden, false);
+  f.viewTypes.delete("xyz"); f.emit("extensions-changed"); await flush(); assert.equal(row.hidden, true); assert.equal(row.parentElement, parent); assert.equal(f.calls.saves.length, before);
+  assert.equal(f.configWatchers.size, 1); f.emit("layout-ready"); await flush(); assert.equal(f.configWatchers.size, 1, "A new layout renews the selection-owned watch without duplicate observers"); assert.deepEqual(f.errors, []);
+});
+
+test("the actual legacy capture guard stops hidden click, context, keyboard and drag gestures before managed delegation", async t => {
+  const f = await fixture(t); f.activeFile.extension = "xyz";
+  for (const type of ["click", "dblclick", "contextmenu", "keydown", "dragstart"]) {
+    let prevented = 0, stopped = 0; const event = { target: f.row, preventDefault() { prevented++; }, stopImmediatePropagation() { stopped++; } };
+    f.tree.events.get(type)[0](event); assert.equal(prevented, 1, type); assert.equal(stopped, 1, type);
+    f.preferences.showUnsupportedFiles = true; prevented = stopped = 0; f.tree.events.get(type)[0](event); assert.equal(prevented, 0); assert.equal(stopped, 0); f.preferences.showUnsupportedFiles = false;
+  }
+  assert.deepEqual(f.calls.commands, []); assert.deepEqual(f.errors, []);
+});
 
 test("legacy Files renders canonical controls into the JS island while retaining the original tree", async t => {
   const f = await fixture(t), c = f.controller, toolbar = f.host.querySelector(".navigation-controls");
@@ -214,7 +237,8 @@ function legacyItem(f,id,current){const row=legacyMenu(f,current).items.find(ite
 
 test("legacy panes remove the disclosure while exposing checked sort, reveal, refresh and explicit folding choices",async t=>{
  const f=await fixture(t),menu=legacyMenu(f);assert.deepEqual([...f.controller.buttons.keys()],["new-note","new-folder","sort","auto-reveal","collapse"]);assert.equal(f.host.querySelector("details"),null);
- assert.deepEqual(menu.items.map(row=>row.title),["Sort files","Refresh files","Reveal active file","Current file actions","Auto-reveal active file","Collapse all folders","Expand all folders"]);assert.equal(legacyItem(f,"auto-reveal").checked,false);assert.equal(menu.items[0].submenu.items.length,6);
+ assert.deepEqual(menu.items.map(row=>row.title),["Sort files","Refresh files","Reveal active file","Current file actions","Recover vault trash","Auto-reveal active file","Collapse all folders","Expand all folders","Select files"]);assert.equal(legacyItem(f,"auto-reveal").checked,false);assert.equal(menu.items[0].submenu.items.length,6);
+ const selection=menu.items.at(-1);assert.equal(selection.dom.dataset.sidebarExplorerAction,"select-files");assert.equal(selection.checked,false);assert.equal(selection.disabled,false);assert.equal(selection.icon,"check");assert.equal(typeof selection.action,"function");
  legacyItem(f,"collapse").action();await flush();assert.equal(f.outer.open,false);legacyItem(f,"expand").action();await flush();assert.equal(f.outer.open,true);assert.equal(f.inner.open,true);assert.deepEqual(f.calls.commands,[]);
 });
 test("old sidebar registrations and replaced vault roots reject retained pane and submenu callbacks",async t=>{
@@ -223,4 +247,15 @@ test("old sidebar registrations and replaced vault roots reject retained pane an
 });
 test("queued current-file choices refuse a changed note before invoking its command",async t=>{
  const f=await fixture(t);legacyItem(f,"file-actions").action();f.activeFile={path:"Another.md"};await flush();assert.deepEqual(f.calls.commands,[]);assert.match(f.errors.at(-1).message,/current file changed/);assert.equal(f.calls.saves.length,0);
+});
+
+test("selected sidebar Right arrow stays on an expanded empty folder",()=>{
+ let focused='Tree/Empty';const empty={tagName:'SUMMARY',parentElement:{open:true},getAttribute:name=>name==='aria-level'?'2':null,focus(){focused='Tree/Empty'}},peer={tagName:'BUTTON',getAttribute:name=>name==='aria-level'?'2':null,focus(){focused='Tree/Peer.md'}};
+ const controller=Object.create(SidebarFileSelection.prototype);Object.assign(controller,{current:()=>true,row:()=>empty,rows:()=>[empty,peer],sync(){}});
+ const event={key:'ArrowRight',target:empty,altKey:false,metaKey:false,ctrlKey:false,shiftKey:false,isComposing:false,defaultPrevented:false,preventDefault(){this.defaultPrevented=true},stopImmediatePropagation(){}};
+ controller.key(event);assert.equal(event.defaultPrevented,true);assert.equal(focused,'Tree/Empty');
+});
+test("selected sidebar Left on an empty folder goes directly to its parent",()=>{
+ let focused='Tree/Empty';const parent={focus(){focused='Tree'}},empty={tagName:'SUMMARY',parentElement:{open:true},getAttribute:name=>name==='aria-level'?'2':null,closest(){return{parentElement:{querySelector(){return parent}}}}};
+ const controller=Object.create(SidebarFileSelection.prototype);Object.assign(controller,{current:()=>true,row:()=>empty,rows:()=>[empty],sync(){}});controller.key({key:'ArrowLeft',target:empty,altKey:false,metaKey:false,ctrlKey:false,shiftKey:false,isComposing:false,defaultPrevented:false,preventDefault(){},stopImmediatePropagation(){}});assert.equal(focused,'Tree');
 });

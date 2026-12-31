@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual production Clear transaction plus installed CodeMirror history/Undo/Redo in a declared DOM-free EditorState port. Parser readiness is forced only for this existing model-style probe, never application action. Not original UI/bootstrap or browser evidence.",
+  "stages": [
+    {
+      "stage": "before",
+      "raw": "# Synthetic formatting\r\n\r\n## **Bold** and *italic*\r\n\r\n==mark== %%comment%% $x$\r\n\r\nPlain anchor for table insertion.\r\n\r\n| H | B |\r\n| --- | --- |\r\n| **one** and ==two== | other |\r\n\r\nTail.\r\n",
+      "selection": {
+        "ranges": [
+          {
+            "anchor": 48,
+            "head": 24
+          },
+          {
+            "anchor": 50,
+            "head": 74
+          }
+        ],
+        "main": 0
+      },
+      "undo": 0,
+      "redo": 0
+    },
+    {
+      "stage": "clear",
+      "raw": "# Synthetic formatting\r\n\r\nBold and italic\r\n\r\nmark comment x\r\n\r\nPlain anchor for table insertion.\r\n\r\n| H | B |\r\n| --- | --- |\r\n| **one** and ==two== | other |\r\n\r\nTail.\r\n",
+      "selection": {
+        "ranges": [
+          {
+            "anchor": 39,
+            "head": 24
+          },
+          {
+            "anchor": 41,
+            "head": 55
+          }
+        ],
+        "main": 0
+      },
+      "undo": 1,
+      "redo": 0
+    },
+    {
+      "stage": "first undo",
+      "raw": "# Synthetic formatting\r\n\r\n## **Bold** and *italic*\r\n\r\n==mark== %%comment%% $x$\r\n\r\nPlain anchor for table insertion.\r\n\r\n| H | B |\r\n| --- | --- |\r\n| **one** and ==two== | other |\r\n\r\nTail.\r\n",
+      "selection": {
+        "ranges": [
+          {
+            "anchor": 48,
+            "head": 24
+          },
+          {
+            "anchor": 50,
+            "head": 74
+          }
+        ],
+        "main": 0
+      },
+      "undo": 0,
+      "redo": 1
+    },
+    {
+      "stage": "first redo",
+      "raw": "# Synthetic formatting\r\n\r\nBold and italic\r\n\r\nmark comment x\r\n\r\nPlain anchor for table insertion.\r\n\r\n| H | B |\r\n| --- | --- |\r\n| **one** and ==two== | other |\r\n\r\nTail.\r\n",
+      "selection": {
+        "ranges": [
+          {
+            "anchor": 39,
+            "head": 24
+          },
+          {
+            "anchor": 41,
+            "head": 55
+          }
+        ],
+        "main": 0
+      },
+      "undo": 1,
+      "redo": 0
+    },
+    {
+      "stage": "second cleanup undo",
+      "raw": "# Synthetic formatting\r\n\r\n## **Bold** and *italic*\r\n\r\n==mark== %%comment%% $x$\r\n\r\nPlain anchor for table insertion.\r\n\r\n| H | B |\r\n| --- | --- |\r\n| **one** and ==two== | other |\r\n\r\nTail.\r\n",
+      "selection": {
+        "ranges": [
+          {
+            "anchor": 47,
+            "head": 29
+          },
+          {
+            "anchor": 52,
+            "head": 73
+          }
+        ],
+        "main": 0
+      },
+      "undo": 0,
+      "redo": 1
+    }
+  ],
+  "firstUndoSelectionSame": true,
+  "firstRedoSelectionSame": true,
+  "secondUndoSelectionSame": false,
+  "allUndoTextExact": true,
+  "actors": 0
+}

@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {coreVerificationInputs} from '../../tools/core-verification-inputs.mjs';
+const root=resolve(import.meta.dirname,'../..'),sdk=await readFile(join(root,'node_modules/obsidian/obsidian.d.ts'),'utf8'),source=await readFile(join(root,'client/vault.ts'),'utf8');
+const body=(file,name)=>{const start=new RegExp('^(?:export )?(?:class|interface) '+name+'\\b[^\\n]*\\{','m').exec(file);assert.ok(start);const rest=file.slice(start.index+start[0].length),end=/^\}/m.exec(rest);assert.ok(end);return rest.slice(0,end.index)};
+const sdkMethods=(name)=>[...body(sdk,name).matchAll(/^ {4}(static )?(\w+)\(/gm)].map(m=>({name:m[2],static:!!m[1]}));
+const sourceMethods=(name)=>[...body(source,name).matchAll(/^ {2}((?:(?:static|async|private|protected|public|override|readonly)\s+)*)(\w+)(?:<[^>\r\n]+>)?\(/gm)].map(m=>({name:m[2],static:/\bstatic\b/.test(m[1])}));
+const sdkData=sdkMethods('DataAdapter'),sdkNative=sdkMethods('FileSystemAdapter'),base=sourceMethods('VaultAdapter'),native=sourceMethods('FileSystemAdapter');
+const instance=new Set([...base,...native].filter(m=>!m.static).map(m=>m.name)),statics=new Set(native.filter(m=>m.static).map(m=>m.name));
+const data=sdkData.map(m=>({...m,present:instance.has(m.name)})),filesystem=sdkNative.map(m=>({...m,present:(m.static?statics:instance).has(m.name)}));
+assert.deepEqual(data.filter(m=>!m.present).map(m=>m.name),['getResourcePath']);assert.deepEqual(filesystem.filter(m=>!m.present).map(m=>m.name),['getResourcePath']);
+const sdkVersion=JSON.parse(await readFile(join(root,'node_modules/obsidian/package.json'),'utf8')).version;
+const report={scope:'Structural method presence only, not behavioral parity. Existing visible-entry mutation restrictions remain. The Beads task stays in progress.',sdkVersion,sourceFingerprint:(await coreVerificationInputs(root)).sourceFingerprint,data,filesystem,remainingSemantics:['Hidden/configuration and unloaded-entry rename, copy, remove, rmdir, trashLocal and trashSystem including directory trees and workspace/draft effects.','getResourcePath must return usable native/browser resource URLs with source, identity, lifetime and CSP guards.','Wider encoding/file-type/root and concurrency/durability acceptance from the original parent; no full parity inferred from method presence.']};await writeFile(join(import.meta.dirname,'sdk-contract.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({sdkVersion,dataMethods:data.length,nativeMethods:filesystem.length,absent:['getResourcePath'],source:report.sourceFingerprint}));

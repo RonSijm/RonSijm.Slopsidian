@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "scope": "preflight-and-runtime-builds-only",
+  "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9",
+  "sourceInputs": 1419,
+  "commands": [
+    {
+      "label": "typecheck",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9"
+    },
+    {
+      "label": "ui-build",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/build.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9"
+    },
+    {
+      "label": "debug-build",
+      "exe": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\dotnet\\dotnet.exe",
+      "args": [
+        "build",
+        "src/RonSijm.Slopsidian/RonSijm.Slopsidian.csproj",
+        "--configuration",
+        "Debug",
+        "--no-restore",
+        "--nologo"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9"
+    },
+    {
+      "label": "publish-web",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/publish-web.mjs",
+        "--out",
+        "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\published-web"
+      ],
+      "cwd": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9"
+    },
+    {
+      "label": "verify-web",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/verify-web.mjs",
+        "--out=D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\published-web"
+      ],
+      "cwd": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9"
+    },
+    {
+      "label": "package",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/package-desktop.mjs",
+        "--isolated-work",
+        "--no-installer"
+      ],
+      "cwd": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\build-source",
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9"
+    }
+  ],
+  "files": [
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\preflight-commands.json",
+      "bytes": 1039,
+      "sha256": "6fdd354f6fd20b200ddff1921628bbdb8c2cbe3b191524a279b9eea020600b01"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\builds-commands.json",
+      "bytes": 1445,
+      "sha256": "4c9f9bd8e199871d8723ac7f667b4e1d8e20441652887ce2fd43b7213b1e6f0d"
+    }
+  ],
+  "fullRegression": {
+    "status": "running-at-launch-readiness",
+    "handle": "exec-session:49164",
+    "requiredBeforeAcceptance": true,
+    "finalBundle": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\quality-gates.json"
+  },
+  "note": "Allows independent background UI validation to overlap the source-bound full regression run. This six-command record is not an eight-gate or full-test acceptance claim."
+}

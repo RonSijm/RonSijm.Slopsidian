@@ -1,0 +1,54 @@
+✔ native method packets retain the supplied exact source identity and declared tokenizer boundary (302.2737ms)
+✔ Clear formatting matches228 native text/selection outcomes over76 original grammar vectors (112.0294ms)
+✔ Table insertion matches the actual native anchor-line rule and first-cell caret across occupied/empty/backwards/multiple selections (8.4321ms)
+✔ Clear formatting removes syntax markers rather than selected content or destination/title text (1.2502ms)
+✔ an empty caret and punctuation-only plain text do not acquire a fake Clear transaction (0.578ms)
+✔ Clear formatting respects native delimiter endpoint inclusion while leaving unrelated markers outside a partial selection (0.8576ms)
+✔ Clear uses one transaction for independent backwards/multiple ranges and supports exact Undo (0.6581ms)
+✔ frontmatter, raw HTML and code bodies retain literal Markdown while owned code delimiters clear (6.2735ms)
+✔ supported highlight/math/comment wrappers clear without scanning escaped or code-contained punctuation (0.8883ms)
+✔ Clear/Table retain serialized uniform CRLF and mixed literal CR bytes through edits and Undo (2.5075ms)
+✔ readonly, composition and an unrelated active grammar refuse Clear/Table without publishing changes (1.6074ms)
+✔ real formatting inventory adds Clear/Table and keeps existing link IDs in native selection-link rows (2.6387ms)
+✔ a table marker without a registered exact cell capability cannot format the parent source (1.1596ms)
+✔ held Clear/Table callbacks retire a same-root adapter-epoch change (1.0417ms)
+✔ held Clear/Table callbacks retire a same-root configuration-owner change (1.0572ms)
+✔ held Clear/Table callbacks retire a same-root configuration-directory change (0.5313ms)
+✔ Clear command requires a selection while its native caret context-menu offer remains harmless (0.8763ms)
+✔ long malformed link/wiki prefixes still clear owned markers and retain exact one-step Undo (3250.176ms)
+✔ Clear consumes an already ready editor tree without calling full metadata parsing again (0.9881ms)
+✔ pending grammar leaves the exact document/selection/history unchanged and can clear after syntax-only readiness publication (48.3445ms)
+✔ Table history facts retain exact native method/island identity and whole-range/main-index outcomes (0.2822ms)
+✔ public Table publishes one consecutive native-sequence batch, one Doc change and exact first Undo/Redo (4.7024ms)
+✖ Table refuses rejected or rewritten native change/selection preparation without publishing a partial document (1.9701ms)
+✔ Table respects preparation reentrancy and cannot restore a retired state or selection (0.6735ms)
+✔ Table final-publication callback sees final cell state and its replacement selection is never overwritten (0.5736ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 24
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3993.3076
+
+✖ failing tests:
+
+test at .runtime\continuation-context-menus-2026-12-30d\.runtime\context-formatting\table-history-fix-f-2\executed-history-regression-final.test.mjs:168:1
+✖ Table refuses rejected or rewritten native change/selection preparation without publishing a partial document (1.9701ms)
+  AssertionError [ERR_ASSERTION]: rewrite-same-text-change
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/table-history-fix-f-2/executed-history-regression-final.test.mjs:171:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

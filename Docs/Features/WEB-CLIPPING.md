@@ -1,5 +1,7 @@
 # Desktop Web viewer Markdown clipping
 
+**2026-12-28 — Web viewer pane menus:** the visible header/ellipsis and six captured page actions now work in main and popup, preserving independent drafts and exact source ownership. Native Find/zoom and article review/save/readback pass in hidden/offscreen guests. Shared popup stylesheets stay loaded during inline-style updates. Five build/check steps, 5711 default tests, 49 GitHub tests, 64 native checks and 19 individually reviewed before/current captures support this bounded delivery. Broader native/private/upstream UI work remains in Beads. [Behavior, captures and validation](../Engineering/CONTEXT-MENU-INVENTORY.md#web-viewer-pane-menus-2026-12-28).
+
 [Feature-parity index](../FEATURE-PARITY.md) · [Web viewer](WEB-VIEWER.md) · [Reader](WEB-READER.md)
 
 **Ownership:** Codex, claimed and completed 2026-10-22. The independent desktop

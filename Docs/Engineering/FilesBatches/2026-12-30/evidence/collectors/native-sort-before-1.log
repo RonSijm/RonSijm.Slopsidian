@@ -1,0 +1,204 @@
+✔ ordinary click establishes a range anchor without selecting or replacing the existing open gesture (431.2217ms)
+✔ Alt selection includes the prior ordinary anchor, toggles without opening, and preserves insertion order (0.8741ms)
+✔ Shift ranges add to existing noncontiguous selection and retain their original anchor in either direction (0.4167ms)
+✔ removing the Alt target does not move the anchor used by a following Shift gesture (0.2712ms)
+✔ primary opening modifier ctrlKey takes precedence and clears transient multi-selection (0.2618ms)
+✔ primary opening modifier metaKey takes precedence and clears transient multi-selection (0.2562ms)
+✔ plain current-file focus retains a mixed selection while clicking another entry resumes browsing (0.3391ms)
+✔ Shift without a prior anchor selects just each offered item rather than inventing a first-row anchor (0.2883ms)
+✔ Alt Shift uses the additive range rather than toggle behavior (0.3097ms)
+✔ a same-path replacement cannot inherit a removed range anchor or selected identity (0.3194ms)
+✔ range selection uses the offered visible sort order, excluding collapsed or filtered identities (0.2084ms)
+✔ the 64-entry safety limit refuses the whole native range without selecting an arbitrary prefix (0.478ms)
+✔ a foreign or no-longer-visible pointer does not alter current selection (0.2592ms)
+✖ reverse file-name order retains ascending natural folder order (3.2851ms)
+✖ equal file basenames preserve supplied sibling order under alphabetical (0.9664ms)
+✖ equal file basenames preserve supplied sibling order under alphabeticalReverse (0.8312ms)
+✖ equal timestamp keys preserve supplied sibling order under byModifiedTime (0.7404ms)
+✖ equal timestamp keys preserve supplied sibling order under byModifiedTimeReverse (1.5299ms)
+✖ equal timestamp keys preserve supplied sibling order under byCreatedTime (0.3064ms)
+✖ equal timestamp keys preserve supplied sibling order under byCreatedTimeReverse (0.2311ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 13
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 662.2611
+
+✖ failing tests:
+
+test at tests\files-native-selection.test.mjs:52:1
+✖ reverse file-name order retains ascending natural folder order (3.2851ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'Folder 10',
+      'Folder 2',
+  -   'Folder 10',
+      'Z.md',
+      'A.md'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/files-batches/tests/files-native-selection.test.mjs:54:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Folder 10', 'Folder 2', 'Z.md', 'A.md' ],
+    expected: [ 'Folder 2', 'Folder 10', 'Z.md', 'A.md' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\files-native-selection.test.mjs:56:59
+✖ equal file basenames preserve supplied sibling order under alphabetical (0.9664ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'Same.a',
+      'Same.z',
+  -   'Same.a'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/files-batches/tests/files-native-selection.test.mjs:58:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Same.a', 'Same.z' ],
+    expected: [ 'Same.z', 'Same.a' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\files-native-selection.test.mjs:56:59
+✖ equal file basenames preserve supplied sibling order under alphabeticalReverse (0.8312ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'Same.z',
+      'Same.a',
+  -   'Same.z'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/files-batches/tests/files-native-selection.test.mjs:59:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Same.z', 'Same.a' ],
+    expected: [ 'Same.a', 'Same.z' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\files-native-selection.test.mjs:61:102
+✖ equal timestamp keys preserve supplied sibling order under byModifiedTime (0.7404ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'Folder',
+  +   'A.md',
+      'B.md',
+  -   'A.md'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/files-batches/tests/files-native-selection.test.mjs:63:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Folder', 'A.md', 'B.md' ],
+    expected: [ 'Folder', 'B.md', 'A.md' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\files-native-selection.test.mjs:61:102
+✖ equal timestamp keys preserve supplied sibling order under byModifiedTimeReverse (1.5299ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'Folder',
+  +   'A.md',
+      'B.md',
+  -   'A.md'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/files-batches/tests/files-native-selection.test.mjs:63:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Folder', 'A.md', 'B.md' ],
+    expected: [ 'Folder', 'B.md', 'A.md' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\files-native-selection.test.mjs:61:102
+✖ equal timestamp keys preserve supplied sibling order under byCreatedTime (0.3064ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'Folder',
+  +   'A.md',
+      'B.md',
+  -   'A.md'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/files-batches/tests/files-native-selection.test.mjs:63:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Folder', 'A.md', 'B.md' ],
+    expected: [ 'Folder', 'B.md', 'A.md' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\files-native-selection.test.mjs:61:102
+✖ equal timestamp keys preserve supplied sibling order under byCreatedTimeReverse (0.2311ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'Folder',
+  +   'A.md',
+      'B.md',
+  -   'A.md'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/files-batches/tests/files-native-selection.test.mjs:63:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Folder', 'A.md', 'B.md' ],
+    expected: [ 'Folder', 'B.md', 'A.md' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

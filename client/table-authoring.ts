@@ -6,6 +6,11 @@ import { Menu } from "./menu";
 import { icon } from "./icons";
 import { planTableAction, tableCellSource, tableCellText, tableSources, type TableAction, type TablePlan, type TableSource } from "./table-source";
 import type { WorkspaceLeaf, MarkdownView } from "./workspace";
+import { prepareMarkdownFormat, markdownFormatChecked, type MarkdownFormat } from "./editor-formatting";
+import { MARKDOWN_FORMAT_ACTIONS } from "./editor-formatting-menu";
+import { registerMarkdownCellFormatting, type MarkdownCellFormatting, type MarkdownCellRegistration } from "./editor-formatting-cell";
+
+const cellFormats = new Set<MarkdownFormat>(["bold", "italic", "strikethrough", "highlight", "code", "math", "comment", "clear-formatting", "internal-link", "external-link"]);
 
 export interface TableCellSelection { readonly anchor: number; readonly head: number }
 export interface TableFocus extends TableCellSelection {
@@ -62,10 +67,12 @@ export function captureTableOwner(view: EditorView, leaf: WorkspaceLeaf, expecte
   const app = leaf.app, workspace = leaf.workspace, vault = app.vault, root = vault.rootPath, adapter = vault.adapter;
   const owner = leaf.view as MarkdownView, file = owner?.file, session = owner?.session, parent = leaf.parent, tree = leaf.getRoot();
   const sourceEl = owner?.sourceEl, container = owner?.containerEl, document = view.dom.ownerDocument;
+  const adapterOwner = vault.getAdapterOwner?.(), configDir = vault.configDir, configuration = app.configuration, configurationOwner = configuration?.getOwner?.();
   return () => {
     try {
       const snapshot = expected();
       return Boolean(root && file && session && app.vault === vault && app.workspace === workspace && vault.rootPath === root && vault.adapter === adapter
+        && vault.getAdapterOwner?.() === adapterOwner && vault.configDir === configDir && app.configuration === configuration && configuration?.getOwner?.() === configurationOwner
         && !app.changingVault && !app.core.busy && !workspace.isChangingFiles && !workspace.isChangingLayout && owner.isLoaded
         && workspace.getLeafById(leaf.id) === leaf && leaf.parent === parent && leaf.getRoot() === tree && leaf.view === owner
         && owner.file === file && vault.getFileByPath(file.path) === file && owner.session === session && session.originRoot === root
@@ -108,7 +115,7 @@ export class RenderedTableAuthoring {
   private readonly columnButton: HTMLElement;
   private readonly handles: HTMLElement[] = [];
   private readonly observer: MutationObserver;
-  private active: { cell: Cell; editor: EditorView; events: AbortController } | null = null;
+  private active: { cell: Cell; editor: EditorView; events: AbortController; formatting?: MarkdownCellRegistration } | null = null;
   private menu: Menu | null = null;
   private stopped = false;
   private trusted: Event | null = null;
@@ -120,6 +127,9 @@ export class RenderedTableAuthoring {
   private readonly previousTabindex: string | null;
   private readonly hadClass: boolean;
   private readonly sourceLine: string | undefined;
+  private readonly formattingRetirements = new Map<number, MarkdownCellFormatting>();
+  private readonly formattingMenuHolds = new Set<{ editor: EditorView; host: HTMLElement; current(): boolean; release(): void }>();
+  private readonly formattingMenuTimers = new Map<number, () => void>();
 
   static capture(table: HTMLTableElement, source: TableSource, options: RenderedTableOptions): RenderedTableAuthoring | null {
     if (table.tagName !== "TABLE" || !table.parentElement || table.rows.length !== source.rows.length
@@ -313,6 +323,8 @@ export class RenderedTableAuthoring {
     });
     const cellEvents = new AbortController();
     this.active = { cell, editor, events: cellEvents };
+    const formatting = this.active.formatting = registerMarkdownCellFormatting(this.options.view, field => this.captureCellFormatting(field));
+    cellEvents.signal.addEventListener("abort", () => formatting.dispose(), { once: true });
     for (const type of ["keydown", "beforeinput", "input", "paste", "compositionstart", "compositionupdate", "compositionend"]) {
       host.addEventListener(type, event => this.remember(event), { capture: true, signal: cellEvents.signal });
     }
@@ -335,12 +347,17 @@ export class RenderedTableAuthoring {
     if (!active || active.editor !== pending.editor || pending.host !== active.editor.dom.parentElement || pending.host.contains(this.document.activeElement)) { this.pendingBlur = null; return; }
     const hold = this.pointerHold;
     if (hold && hold.editor === active.editor && hold.host === pending.host && this.available()) { return; }
+    for (const offer of this.formattingMenuHolds) { if (offer.editor === active.editor && offer.host === pending.host && offer.current()) { return; } }
+    // A stale offer can retire recursively and its destroy callback can install
+    // another editor. Only finish the same pending blur inspected above.
+    if (this.active !== active || this.pendingBlur !== pending) { return; }
     this.finish();
   }
   private finish(): void {
     this.clearPointerHold(); this.pendingBlur = null;
     const active = this.active; if (!active) { return; }
     this.active = null; const host = active.editor.dom.parentElement;
+    for (const offer of [...this.formattingMenuHolds]) { if (offer.editor === active.editor) { offer.release(); } }
     active.events.abort(); this.trusted = null;
     if (this.trustedTimer !== undefined) { this.window.clearTimeout(this.trustedTimer); this.trustedTimer = undefined; }
     active.editor.destroy(); host?.remove(); active.cell.wrapper.hidden = false;
@@ -358,6 +375,67 @@ export class RenderedTableAuthoring {
       if (changed && action.kind === "cell" && this.active) { this.active.cell.changed = true; }
       return changed;
     } catch (error) { this.options.onError(error); return false; }
+  }
+  /** One offered field/selection, never a later activeElement or replacement cell. */
+  private captureCellFormatting(field?: HTMLElement): MarkdownCellFormatting | null {
+    const active = this.active; if (!active || field && field !== active.editor.contentDOM || !this.available()) { return null; }
+    const editor = active.editor, state = editor.state, source = this.source, parent = this.options.view;
+    const document = editor.dom.ownerDocument, content = editor.contentDOM, host = editor.dom.parentElement;
+    const parentDocument = parent.state.doc, parentSelection = parent.state.selection;
+    let used = false, retired = false, releaseMenu: (() => void) | undefined;
+    const owned = (): boolean => Boolean(this.active === active && active.formatting?.current() && active.editor === editor && editor.state === state
+      && editor.state.doc === state.doc && editor.state.selection === state.selection && !editor.composing && !editor.compositionStarted
+      && editor.dom.isConnected && editor.dom.ownerDocument === document && content === editor.contentDOM && content.ownerDocument === document
+      && host && editor.dom.parentElement === host && host.parentElement === active.cell.node && active.cell.node.ownerDocument === document
+      && parent.dom.ownerDocument === document && parent.dom.contains(content) && this.source === source && parent.state.doc === parentDocument && parent.state.selection === parentSelection
+      && state.doc.toString() === this.text(active.cell) && this.available() && this.options.writable() && !(this.options.readOnly?.() ?? false));
+    if (!owned()) { return null; }
+    const retire = (): void => { retired = true; const release = releaseMenu; releaseMenu = undefined; release?.(); };
+    const current = (): boolean => { if (used || retired) { return false; } if (!owned()) { retire(); return false; } return true; };
+    return { state, field: content, current, retire, retainMenu: menu => {
+      if (!current() || releaseMenu || !host) { throw new Error("This table field or menu offer changed. Open its menu again."); }
+      let closing = false, released = false; const timers = new Set<number>();
+      const release = (): void => {
+        if (released) { return; } released = true; retired = true;
+        this.formattingMenuHolds.delete(offer);
+        for (const timer of timers) { this.window.clearTimeout(timer); this.formattingMenuTimers.delete(timer); } timers.clear();
+        // An old menu/timer must never finish a later editor, even in this cell.
+        if (this.active === active && this.pendingBlur?.editor === editor && this.pendingBlur.host === host) { this.finishBlurredEditor(); }
+      };
+      const schedule = (callback: () => void): void => {
+        const timer = this.window.setTimeout(() => { timers.delete(timer); this.formattingMenuTimers.delete(timer); callback(); }, 0);
+        timers.add(timer); this.formattingMenuTimers.set(timer, release);
+      };
+      const offer = { editor, host, release, current: (): boolean => !released && current()
+        && (closing || menu.dom.isConnected && menu.dom.ownerDocument === document) };
+      releaseMenu = release; this.formattingMenuHolds.add(offer);
+      menu.onHide(() => { if (!released) { closing = true; schedule(retire); } });
+      // Composition alone is not a lasting hold. Normal Menu.forEvent presents
+      // in its microtask; a menu which never opens releases on the next task.
+      schedule(() => { if (!menu.dom.isConnected || menu.dom.ownerDocument !== document || !current()) { retire(); } });
+    }, format: action => {
+      if (!current() || !cellFormats.has(action)) { throw new Error("This table field, selection or source changed. Open its menu again."); }
+      used = true;
+      // Planning alone bypasses the cell's trusted-input filter. It does not
+      // dispatch through that second writer: the parent checked plan commits
+      // first, then the same still-owned inner view accepts the prepared state.
+      const transaction = prepareMarkdownFormat(state, action, { filter: false });
+      if (!transaction?.docChanged) { return false; }
+      if (!owned()) { throw new Error("This table field changed while formatting was prepared."); }
+      const range = transaction.newSelection.main, selection = { anchor: range.anchor, head: range.head };
+      const plan = planTableAction(source, { kind: "cell", row: active.cell.row, col: active.cell.col, text: transaction.newDoc.toString() });
+      if (!plan) { return false; }
+      const accepted = this.options.commit(plan, selection, true);
+      if (!accepted) { return false; }
+      // A synchronous consumer can retire the widget after acknowledging the
+      // source edit. Keep that receipt; never update a replacement or roll back.
+      if (this.active === active && editor.state === state && editor.dom.isConnected && editor.dom.ownerDocument === document
+        && editor.dom.parentElement === host && host?.parentElement === active.cell.node && this.available()) {
+        active.cell.changed = true;
+        editor.update([transaction]);
+      }
+      return true;
+    } };
   }
   private leave(side: "before" | "after"): boolean {
     if (!this.available()) { return false; }
@@ -384,16 +462,37 @@ export class RenderedTableAuthoring {
     if (!this.available()) { return; } this.menu?.hide();
     if (!this.available()) { return; }
     const menuSource = this.source.source, menuDocument = this.options.view.state.doc;
+    const retained = !kind && this.active?.cell === cell ? this.active : null;
+    const formatting = retained ? this.captureCellFormatting(retained.editor.contentDOM) : null;
     const menu = this.menu = new Menu();
-    try { this.finish(); } catch (error) { if (this.menu === menu) { this.menu = null; } menu.hide(); throw error; }
+    try { if (!formatting) { this.finish(); } } catch (error) { if (this.menu === menu) { this.menu = null; } menu.hide(); throw error; }
     if (this.menu !== menu || !this.available() || this.source.source !== menuSource || this.options.view.state.doc !== menuDocument) {
       if (this.menu === menu) { this.menu = null; } menu.hide(); return;
     }
     const action = (target: Menu, title: string, glyph: string, callback: () => void, disabled = false): void => {
       target.addItem(item => item.setTitle(title).setIcon(glyph).setDisabled(disabled).onClick(input => {
-        if (!input.isTrusted || !this.available() || this.source.source !== menuSource || this.options.view.state.doc !== menuDocument) { return; } callback();
+        if (!input.isTrusted || !this.available() || this.source.source !== menuSource || this.options.view.state.doc !== menuDocument) { return; }
+        if (retained) {
+          if (this.active !== retained) { return; }
+          this.finish();
+          if (!this.available() || this.source.source !== menuSource || this.options.view.state.doc !== menuDocument || this.active !== null) { return; }
+        }
+        callback();
       }));
     };
+    if (formatting) {
+      menu.addItem(item => {
+        item.setTitle("Format").setIcon("paintbrush"); const child = item.setSubmenu();
+        for (const definition of MARKDOWN_FORMAT_ACTIONS.filter(definition => definition.section.startsWith("format"))) {
+          child.addItem(entry => {
+            entry.setTitle(definition.title).setIcon(definition.icon).setSection(definition.section === "format.danger" ? "danger" : "basic").setDisabled(!formatting.current());
+            if (definition.action !== "clear-formatting") { entry.setChecked(markdownFormatChecked(formatting.state, definition.action)); }
+            entry.onClick(input => { if (!input.isTrusted) { return; } formatting.format(definition.action); });
+          });
+        }
+      });
+      menu.addSeparator();
+    }
     const rows = (target: Menu): void => {
       action(target, "Add row above", "lucide-panel-top-close", () => this.apply({ kind: "insert-row", index: cell.row, col: cell.col }));
       action(target, "Add row below", "lucide-panel-bottom-close", () => this.apply({ kind: "insert-row", index: cell.row + 1, col: cell.col }));
@@ -426,10 +525,23 @@ export class RenderedTableAuthoring {
       menu.addSeparator();
       for (const descending of [false, true]) { action(menu, descending ? "Sort Z → A" : "Sort A → Z", descending ? "lucide-arrow-up-za" : "lucide-arrow-down-az", () => this.apply({ kind: "sort", row: cell.row, col: cell.col, descending, keys: this.cells.map(row => row[cell.col].wrapper.innerText) })); }
     }
-    menu.onHide(() => { if (this.menu === menu) { this.menu = null; this.options.onEditingEnd?.(); } }); menu.showAtMouseEvent(event);
+    menu.onHide(() => {
+      if (formatting) {
+        // Menu hides before its exact callback microtask runs. Retire only this
+        // lease on the next task, never whichever editor/menu exists later.
+        if (this.stopped) { formatting.retire(); }
+        else {
+          const timer = this.window.setTimeout(() => { this.formattingRetirements.delete(timer); formatting.retire(); }, 0);
+          this.formattingRetirements.set(timer, formatting);
+        }
+      }
+      if (this.menu === menu) { this.menu = null; this.options.onEditingEnd?.(); }
+    }); menu.showAtMouseEvent(event);
   }
   dispose(): void {
     if (this.stopped) { return; } this.stopped = true; this.finish();
+    for (const [timer, formatting] of this.formattingRetirements) { this.window.clearTimeout(timer); formatting.retire(); } this.formattingRetirements.clear();
+    for (const [timer, release] of [...this.formattingMenuTimers]) { this.window.clearTimeout(timer); release(); } this.formattingMenuTimers.clear();
     this.events.abort(); this.observer.disconnect(); this.menu?.hide(); this.menu = null; this.pendingClick = null; this.trusted = null;
     if (this.trustedTimer !== undefined) { this.window.clearTimeout(this.trustedTimer); this.trustedTimer = undefined; }
     this.rowButton.remove(); this.columnButton.remove(); for (const handle of this.handles) { handle.remove(); }

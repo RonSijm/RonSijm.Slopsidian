@@ -1,19 +1,53 @@
 import type { App } from "./app";
+import { mutateAdapterWorkspace } from "./adapter-mutation-workspace";
+import type { AdapterOperationRequest } from "./adapter-operations";
+import { canUseNativeFiles, captureNativeFileAction } from "./native-file-actions";
 import { reportError } from "./dom";
 import { composerFragment, composerHeading, composerTemplate, insertMarkdown, parseMarkdown, renameFrontmatterProperty, updateFrontmatter, type SourceRange } from "./markdown";
 import { propertyName } from "./property-types";
-import { copyViewData, type VaultConfigurationDocument, type VaultDocument, type VaultFileEdit } from "./contracts";
-import { normalizePath, TAbstractFile, TFile, TFolder } from "./vault";
+import { copyViewData, getBrowserHost, type VaultConfigurationDocument, type VaultDocument, type VaultFileEdit } from "./contracts";
+import { captureWriteOptions, type DataWriteOptions } from "./write-options";
+import { normalizePath, TAbstractFile, TFile, TFolder, type FolderManifestEntry } from "./vault";
 import { FileView, TextFileView } from "./views";
-import { MarkdownView } from "./workspace";
-import { createLinkResolver, fileLinktext, linkTextFormat, newLinkedNotePath, relocateMarkdownLinks, resolveSubpath, rewriteFileLinks, rewriteFolderLinks, rewriteSectionLinks } from "./links";
+import { MarkdownView, type WorkspaceFileMutation } from "./workspace";
+import { createLinkResolver, createLinkRewriteContext, fileLinktext, linkTextFormat, newLinkedNotePath, relocateMarkdownLinks, resolveSubpath, rewriteFileLinks, rewriteFolderLinks, rewriteSectionLinks } from "./links";
 import { Modal, Notice } from "./ui";
 import { rewriteCanvasFolderReferences, rewriteCanvasReferences } from "./canvas-model";
 import { Menu } from "./menu";
 import { FileLinkUpdatePrompt } from "./file-link-update";
 import type { VaultTrashRestoreReview, VaultTrashRestoreItem, VaultTrashRestoreResult } from "./contracts";
+import type { VaultTrashItemsReview, VaultTrashItemReviewItem, VaultTrashItemRestoreResult } from "./trash-recovery-contracts";
+import { requireCleanRemovalSources, removalFolders, sameRemovalFolders, sameRemovalManifest, type FileRemovalMode, type ReviewedFileRemoval } from "./file-removal-model";
+import { captureFileMenuSource, setFileMenuSource, type FileMenuSource } from "./file-menu-source";
+import type { WorkspaceLeaf } from "./workspace";
+import { leafMenuIntent } from "./leaf-menu-intent";
+import { ownerDoc } from "./realm";
+import { cancelDeletionRequests, promptForDeletion as requestDeletion, promptForDeletionSelection as requestSelectedDeletion, whenDeletionIdle, type DeletionOwner } from "./deletion-policy";
+import { prepareBaseReferenceEdits } from "./bases-reference-transaction";
+
+type OwnedReviewedRemoval = ReviewedFileRemoval & { transitioned?: () => void };
 
 const FOLDER_LINK_UPDATE_LIMIT = 256;
+/** An explicit chooser move keeps drafts and verifies the reviewed stored versions. */
+export interface ReviewedFileMove {
+  current: (mutation: WorkspaceFileMutation) => boolean;
+  version?: string;
+  manifest?: readonly FolderManifestEntry[];
+  folders?: readonly string[];
+  acknowledged: (documents: readonly VaultDocument[]) => void;
+}
+export interface ReviewedFileCopy {
+  current: (mutation: WorkspaceFileMutation) => boolean;
+  version?: string;
+  manifest?: readonly FolderManifestEntry[];
+  folders?: readonly string[];
+  acknowledged: (copied: TAbstractFile) => void;
+}
+
+function sameMoveManifest(left: readonly FolderManifestEntry[], right: readonly FolderManifestEntry[]): boolean {
+  const expected = new Map(left.map(item => [item.path, item.version]));
+  return expected.size === left.length && left.length === right.length && right.every(item => expected.get(item.path) === item.version);
+}
 export interface NoteComposition {
   root: string;
   source: TFile;
@@ -32,6 +66,8 @@ export interface NoteComposition {
 export class FileManager {
   private readonly operations = new Map<string, Promise<void>>();
   private readonly navigationMenus = new WeakSet<Menu>();
+  private readonly windowMenus = new WeakSet<Menu>();
+  private readonly copyRenameOwners = new WeakSet<TAbstractFile>();
   private batch: Promise<void> | null = null;
   private modal: Modal | null = null;
   private linkPrompt: FileLinkUpdatePrompt | null = null;
@@ -157,24 +193,29 @@ export class FileManager {
     throw new Error("The configured new-note location must be root, current or folder.");
   }
 
-  private mutate<T>(action: () => Promise<T>, saveOpenFiles = true): Promise<T> {
+  adapterOperation(request:AdapterOperationRequest):Promise<void>{
+    const vault=this.app.vault,root=vault.rootPath,owner=vault.getAdapterOwner();
+    return this.mutate(mutation=>{if(this.app.vault!==vault||vault.rootPath!==root||vault.getAdapterOwner()!==owner)throw new Error("The selected vault changed before its adapter operation.");return mutateAdapterWorkspace(this.app,request,mutation);},"preserve");
+  }
+
+  private mutate<T>(action: (mutation: WorkspaceFileMutation) => Promise<T>, saveOpenFiles: boolean | "preserve" = true): Promise<T> {
     try { this.app.vault.assertWritable("file-management"); } catch (error) { return Promise.reject(error); }
     if (this.batch) { return Promise.reject(new Error("Wait for the current file or vault-wide property operation to finish.")); }
     const root = this.app.vault.rootPath;
     let operation: Promise<T>;
     try {
-      operation = this.app.workspace.withFileMutation(async () => {
+      operation = this.app.workspace.withFileMutation(async mutation => {
         if (!root || root !== this.app.vault.rootPath || this.app.changingVault) { throw new Error("Wait for the selected vault to finish loading."); }
         this.app.vault.assertWritable("file-management");
-        if (saveOpenFiles) { await this.app.saveAll(); }
-        else if (this.app.workspace.hasUnsavedChanges) { throw new Error("Save or reload unsaved views before applying a planned Markdown batch. No notes were changed."); }
+        if (saveOpenFiles === true) { await this.app.saveAll(); }
+        else if (saveOpenFiles === false && this.app.workspace.hasUnsavedChanges) { throw new Error("Save or reload unsaved views before applying a planned Markdown batch. No notes were changed."); }
         await this.app.metadataCache.refresh();
         await this.app.metadataCache.pause();
         let failure: unknown;
         let failed = false;
         try {
           if (root !== this.app.vault.rootPath || this.app.changingVault) { throw new Error("The vault changed before its files could be updated."); }
-          return await action();
+          return await action(mutation);
         } catch (error) {
           failed = true;
           failure = error;
@@ -206,8 +247,148 @@ export class FileManager {
     if (file.vault !== this.app.vault || this.app.vault.getAbstractFileByPath(file.path) !== file) { throw new Error("This file is no longer in the selected vault."); }
   }
 
-  createFolder(path: string): Promise<TFolder> {
-    return this.mutate(() => this.app.vault.createDirectory(path.replaceAll("\\", "/")));
+  createFolder(path: string, originCurrent?: () => boolean): Promise<TFolder> {
+    return this.mutate(() => {
+      if (originCurrent && !originCurrent()) { throw new Error("The folder creation source changed. No folder was created."); }
+      return this.app.vault.createDirectory(path.replaceAll("\\", "/"));
+    }, originCurrent ? "preserve" : true);
+  }
+
+  /** Contextual creation uses the captured folder/window, never the global placement or a draft save. */
+  async createContextNote(folder: TFolder, leaf: WorkspaceLeaf | null, originCurrent: () => boolean = () => true): Promise<TFile> {
+    const app = this.app, vault = app.vault, workspace = app.workspace, core = app.core, root = vault.rootPath, vaultRoot = vault.getRoot(), adapter = vault.adapter, parentPath = folder.path;
+    const view = leaf?.view, parent = leaf?.parent, tree = leaf?.getRoot(), document = view?.containerEl.ownerDocument;
+    const pinned = leaf?.pinned, group = leaf ? workspace.getGroup(leaf) : null, intent = leafMenuIntent(leaf ?? undefined);
+    const type = workspace.viewTypeForExtension("md"), creator = type ? workspace.registeredViewCreators[type] : undefined;
+    let retired = false;
+    const current = (): boolean => Boolean(!retired && root && leaf && app.vault === vault && app.workspace === workspace && app.core === core
+      && vault.rootPath === root && vault.getRoot() === vaultRoot && vault.adapter === adapter && !vault.readOnly && !app.changingVault && !core.busy
+      && !workspace.isChangingLayout && workspace.layoutReady && originCurrent() && folder.vault === vault && folder.path === parentPath
+      && vault.getFolderByPath(parentPath) === folder && workspace.getLeafById(leaf.id) === leaf && leaf.view === view && leaf.parent === parent && leaf.getRoot() === tree
+      && leaf.pinned === pinned && workspace.getGroup(leaf) === group && leafMenuIntent(leaf) === intent
+      && type && (type === "markdown" || creator) && workspace.viewTypeForExtension("md") === type && workspace.registeredViewCreators[type] === creator
+      && view?.isLoaded && view.containerEl.isConnected && view.containerEl.ownerDocument === document && document?.defaultView && !document.defaultView.closed);
+    if (this.batch || workspace.isChangingFiles || !current()) { throw new Error("Choose a current writable folder and Files window before creating a note."); }
+    const retire = (entry: unknown): void => { if (entry === folder) retired = true; };
+    const refs = [vault.on("rename", retire), vault.on("delete", retire)];
+    try {
+    const targetPath = vault.getAvailablePath((folder.isRoot() ? "" : parentPath + "/") + "Untitled", "md");
+    const created = await this.mutate(() => {
+      if (!current()) { throw new Error("The new note's folder or window changed. No note was created."); }
+      return vault.create(targetPath, "");
+    }, "preserve");
+    // A genuine storage acknowledgement survives later owner/provider retirement.
+    if (!current()) { new Notice(`Created '${created.path}'. Its original window changed before opening.`); return created; }
+    try {
+      const target = workspace.createTab(parent!);
+      await target.openFile(created, { active: false });
+      if (current() && workspace.getLeafById(target.id) === target && target.parent === parent && target.getRoot() === tree
+        && target.view.containerEl.ownerDocument === document && target.view instanceof FileView && target.view.file === created) {
+        workspace.setActiveLeaf(target, { focus: true });
+        if (target.view instanceof MarkdownView) target.view.setMode("source");
+        // A fresh note uses the same draft-preserving rename path as a fresh copy.
+        this.copyRenameOwners.add(created);
+        try { target.view.setEphemeralState({ rename: "all" }); }
+        finally { this.copyRenameOwners.delete(created); }
+      }
+    } catch (error) { new Notice(`Created '${created.path}', but its view could not open: ${error instanceof Error ? error.message : String(error)}`); }
+    return created;
+    } finally { for (const ref of refs) vault.offref(ref); }
+  }
+
+  canMakeCopy(file: TAbstractFile | null): boolean {
+    const app = this.app, workspace = app.workspace, vault = app.vault;
+    return Boolean(file && (file instanceof TFile || file instanceof TFolder && !file.isRoot()) && file.vault === vault && vault.getAbstractFileByPath(file.path) === file
+      && vault.rootPath && !vault.readOnly && !app.changingVault && !app.core.busy && !this.batch && workspace.layoutReady && !workspace.isChangingLayout && !workspace.isChangingFiles);
+  }
+
+  /** The stored source stays intact; follow-up navigation belongs only to this request's still-current UI. */
+  async makeCopy(file: TAbstractFile, newTab = false, originCurrent: () => boolean = () => true): Promise<TAbstractFile> {
+    if (!this.canMakeCopy(file) || !originCurrent()) { throw new Error("Copy a current writable file or folder after workspace operations finish."); }
+    const app = this.app, vault = app.vault, workspace = app.workspace, core = app.core, root = vault.rootPath, vaultRoot = vault.getRoot(), adapter = vault.adapter, path = file.path;
+    const active = workspace.activeLeaf, activeView = active.view, parent = active.parent, tree = active.getRoot(), document = activeView.containerEl.ownerDocument, modal = this.modal;
+    const activeFile = activeView instanceof FileView ? activeView.file : null, activePath = activeFile?.path, session = active.session, pinned = active.pinned, group = workspace.getGroup(active);
+    const history = [...active.history], historyIndex = active.historyIndex;
+    const editor = activeView instanceof MarkdownView ? activeView.editor.cm : null, editorDoc = editor?.state.doc, selection = editor?.state.selection;
+    const target = file instanceof TFile ? vault.getAvailablePath(file.extension ? path.slice(0, -file.extension.length - 1) : path, file.extension) : vault.getAvailablePath(path);
+    const current = (): boolean => app.vault === vault && app.workspace === workspace && app.core === core && vault.rootPath === root && vault.getRoot() === vaultRoot && vault.adapter === adapter
+      && !vault.readOnly && !app.changingVault && !core.busy && file.path === path && vault.getAbstractFileByPath(path) === file && originCurrent();
+    let allowedActive = active, changedSelection = false;
+    const ref = workspace.on("active-leaf-change", (leaf: unknown) => { if (leaf !== allowedActive) { changedSelection = true; } });
+    const mayPresent = (): boolean => current() && !changedSelection && this.modal === modal && workspace.activeLeaf === active && active.view === activeView
+      && active.parent === parent && active.getRoot() === tree && workspace.getLeafById(active.id) === active && activeView.containerEl.isConnected
+      && active.session === session && active.pinned === pinned && workspace.getGroup(active) === group
+      && active.historyIndex === historyIndex && active.history.length === history.length && active.history.every((entry, index) => entry === history[index])
+      && (!(activeView instanceof FileView) || activeView.file === activeFile && activeFile?.path === activePath)
+      && (!editor || editor.state.doc === editorDoc && Boolean(selection?.eq(editor.state.selection)))
+      && activeView.containerEl.ownerDocument === document && !document.defaultView?.closed;
+    try {
+      const copied = await this.mutate(async () => {
+        if (!current()) { throw new Error("The selected copy source or workspace changed before copying. No copy was requested."); }
+        return vault.copy(file, target);
+      }, "preserve");
+      if (!mayPresent()) { return copied; }
+      this.copyRenameOwners.add(copied);
+      try {
+        const type = copied instanceof TFile ? workspace.viewTypeForExtension(copied.extension) : null;
+        if (copied instanceof TFolder || !type || type !== "markdown" && !workspace.registeredViewCreators[type]) {
+          this.editDialog("rename", copied, "", "all");
+          return copied;
+        }
+        // Files can own focus while getLeaf(false) resolves a different file pane.
+        // Inspect that actual destination before openFile can save its current note.
+        const candidate = activeView instanceof FileView ? active : newTab ? workspace.getLeaf("tab") : workspace.getLeaf(false);
+        const dirty = Boolean(candidate.session?.dirty || candidate.view instanceof TextFileView && candidate.view.hasUnsavedChanges);
+        const leaf = (newTab && activeView instanceof FileView) || candidate.pinned || dirty ? workspace.createTab(candidate.parent) : candidate;
+        const targetParent = leaf.parent, targetTree = leaf.getRoot();
+        allowedActive = leaf;
+        try {
+          await leaf.openFile(copied as TFile, { active: true });
+          if (current() && !changedSelection && this.modal === modal && workspace.activeLeaf === leaf && workspace.getLeafById(leaf.id) === leaf
+            && leaf.parent === targetParent && leaf.getRoot() === targetTree && leaf.view.containerEl.isConnected && !leaf.view.containerEl.ownerDocument.defaultView?.closed
+            && leaf.view instanceof FileView && leaf.view.file === copied && !leaf.session?.dirty && !(leaf.view instanceof TextFileView && leaf.view.hasUnsavedChanges)) {
+            leaf.view.setEphemeralState({ rename: "all" });
+          }
+        } catch (error) {
+          // A genuine stored copy survives renderer/provider loading failure.
+          if (current() && !changedSelection && this.modal === modal && vault.getAbstractFileByPath(copied.path) === copied) { this.editDialog("rename", copied, "", "all"); }
+          new Notice(`Created '${copied.path}', but its view could not open: ${error instanceof Error ? error.message : String(error)}`);
+        }
+      } finally { this.copyRenameOwners.delete(copied); }
+      return copied;
+    } finally { workspace.offref(ref); }
+  }
+
+  /** A batch review copies saved bytes without follow-up navigation, rename, or draft saves. */
+  copyReviewedEntry(file: TAbstractFile, target: string, review: ReviewedFileCopy): Promise<TAbstractFile> {
+    const vault = this.app.vault, root = vault.rootPath, path = file.path;
+    return this.mutate(async mutation => {
+      const current = (): boolean => this.app.vault === vault && vault.rootPath === root && file.path === path && file.vault === vault
+        && vault.getAbstractFileByPath(path) === file && review.current(mutation);
+      if (!current() || !(file instanceof TFile || file instanceof TFolder && !file.isRoot())) { throw new Error("The reviewed copy source changed."); }
+      let folders: readonly string[] | undefined;
+      if (file instanceof TFile) {
+        const info = await vault.getFileInfo(file);
+        if (!current() || info.version !== review.version) { throw new Error("A reviewed source file changed before copying."); }
+      } else {
+        const manifest = await vault.folderManifest(file as TFolder);
+        if (!current() || !review.manifest || !sameMoveManifest(manifest, review.manifest)) { throw new Error("A reviewed source folder changed before copying."); }
+        folders = review.folders ?? removalFolders(file as TFolder);
+        if (!sameRemovalFolders(removalFolders(file as TFolder), folders)) { throw new Error("The reviewed copy's descendant folders changed."); }
+      }
+      if (vault.getAbstractFileByPathInsensitive(target) || await vault.adapter.exists(target)) { throw new Error("A planned copy destination is now present: " + target + ". Inspect it before retrying; no copy was repeated."); }
+      if (!current()) { throw new Error("The Files selection changed before copying."); }
+      return vault.copy(file, target, review.acknowledged, { version: review.version, manifest: review.manifest, folders });
+    }, "preserve");
+  }
+
+  private requireCleanCopyRename(paths: readonly string[], move = false): void {
+    const selected = new Set(paths.map(path => path.toLowerCase())), workspace = this.app.workspace;
+    const dirty = [...workspace.sessions].filter(([path, session]) => selected.has(path.toLowerCase()) && session.dirty).map(([path]) => path);
+    for (const leaf of workspace.leaves()) {
+      if (leaf.view instanceof TextFileView && leaf.view.file && selected.has(leaf.view.file.path.toLowerCase()) && leaf.view.hasUnsavedChanges) { dirty.push(leaf.view.file.path); }
+    }
+    if (dirty.length) { throw new Error((move ? "Updating links would change unsaved drafts. Save or reload these notes, or choose not to update links: " : "The copy's rename would affect unsaved drafts. Save or reload these notes, or turn link updates off for independent notes: ") + [...new Set(dirty)].join(", ")); }
   }
 
   applyMarkdownEdits(root: string, edits: readonly VaultFileEdit[]): Promise<VaultDocument[]> {
@@ -216,6 +397,35 @@ export class FileManager {
       if (this.app.workspace.hasUnsavedChanges) { throw new Error("An open view changed after the Markdown batch was planned. Its text was retained; no notes were changed."); }
       const documents = await this.app.vault.editDocuments(edits, documents => this.app.workspace.acceptExternalDocuments(documents));
       return documents;
+    }, false);
+  }
+
+  /** One reviewed existing note; an ACK is retained before inventory/view refresh. */
+  applyMarkdownEdit(root: string, edit: VaultFileEdit, options?: DataWriteOptions, review?: {
+    current: () => boolean;
+    acknowledged: (document: VaultDocument) => void;
+  }): Promise<VaultDocument> {
+    const vault = this.app.vault, workspace = this.app.workspace, owner = vault.getAdapterOwner();
+    const path = edit.path, content = edit.content, version = edit.version, file = vault.getFileByPath(path);
+    let captured: DataWriteOptions | undefined;
+    const sameOwner = (): boolean => vault.getAdapterOwner() === owner && this.app.vault === vault && this.app.workspace === workspace
+      && root === vault.rootPath && !this.app.changingVault && file instanceof TFile && file.vault === vault && file.path === path && vault.getFileByPath(path) === file;
+    try {
+      captured = captureWriteOptions(options, !getBrowserHost());
+      if (edit.create || typeof version !== "string" || !version || typeof content !== "string" || !(file instanceof TFile) || file.extension.toLowerCase() !== "md") {
+        throw new Error("A reviewed conversion updates an existing Markdown note with its exact saved version.");
+      }
+      if (!sameOwner() || review && review.current() !== true || !sameOwner()) { throw new Error("The reviewed conversion source changed. No note was written."); }
+    } catch (error) { return Promise.reject(error); }
+    return this.mutate(async () => {
+      if (!sameOwner() || review && review.current() !== true || !sameOwner()) { throw new Error("The reviewed conversion source changed before writing. No note was written."); }
+      if (workspace.hasUnsavedChanges) { throw new Error("An open view changed before the reviewed conversion write. Its text was retained; no note was written."); }
+      const document = await vault.writeDocument(path, content, version, false, value => review?.acknowledged(value), captured);
+      if (!sameOwner()) { throw new Error("The conversion was saved in its original vault, but its context changed before the view could refresh."); }
+      if (workspace.hasUnsavedChanges) { throw new Error("The conversion was saved, but an open view now has unsaved changes. Its draft was retained; reload or save it before continuing."); }
+      workspace.acceptExternalDocuments([document]);
+      if (!sameOwner()) { throw new Error("The conversion was saved, but its context changed while its view refreshed."); }
+      return document;
     }, false);
   }
 
@@ -367,12 +577,25 @@ export class FileManager {
     return this.renameFileWithDecision(file, value, updateLinks, review);
   }
 
-  private renameFileWithDecision(file: TAbstractFile, value: string, updateLinks: boolean, review?: { guard: () => boolean }, decide?: (edits: readonly VaultFileEdit[]) => Promise<boolean>): Promise<void> {
-    if (file instanceof TFolder) { if (review) { return Promise.reject(new Error("Reviewed note moves cannot move folders.")); } return this.renameFolder(file, value, updateLinks, decide); }
+  moveReviewedEntry(file: TAbstractFile, path: string, review: ReviewedFileMove, decide: (edits: readonly VaultFileEdit[]) => Promise<boolean>, updateLinks = true): Promise<void> {
+    if (typeof updateLinks !== "boolean") { return Promise.reject(new Error("Choose whether to update links before renaming files.")); }
+    return this.renameFileWithDecision(file, path, updateLinks, undefined, decide, true, review);
+  }
+
+  createReviewedMoveFolder(path: string, current: (mutation: WorkspaceFileMutation) => boolean): Promise<TFolder> {
+    return this.mutate(async mutation => {
+      if (!current(mutation) || this.app.vault.getAbstractFileByPathInsensitive(path)) { throw new Error("The move destination changed. No folder was created."); }
+      return this.app.vault.createDirectory(path);
+    }, "preserve");
+  }
+
+  private renameFileWithDecision(file: TAbstractFile, value: string, updateLinks: boolean, review?: { guard: () => boolean }, decide?: (edits: readonly VaultFileEdit[]) => Promise<boolean>, preserveOpenFiles = false, moveReview?: ReviewedFileMove): Promise<void> {
+    if (file instanceof TFolder) { if (review) { return Promise.reject(new Error("Reviewed note moves cannot move folders.")); } return this.renameFolder(file, value, updateLinks, decide, preserveOpenFiles, moveReview); }
     const reviewedPath = file.path;
-    return this.mutate(async () => {
+    return this.mutate(async mutation => {
       this.requireFile(file);
       const vault = this.app.vault, root = vault.rootPath;
+      if (moveReview && !moveReview.current(mutation)) { throw new Error("The move owner changed. Reopen its actions."); }
       if (review && (file.path !== reviewedPath || review.guard() !== true)) { throw new Error("The reviewed move changed. No file was moved."); }
       const path = value.replaceAll("\\", "/");
       const oldPath = file.path;
@@ -384,6 +607,7 @@ export class FileManager {
         throw new Error("Close views that do not accept the new file extension before changing it.");
       }
       const info = await this.app.vault.getFileInfo(file);
+      if (moveReview && info.version !== moveReview.version) { throw new Error("The source file changed after the move was reviewed. No file was moved."); }
       const files = this.app.vault.getFiles().map(entry => ({ path: entry.path }));
       const originals = new Map(this.app.metadataCache.getDocuments().map(entry => [entry.document.file.path, entry]));
       if (updateLinks) {
@@ -393,10 +617,13 @@ export class FileManager {
           throw new Error("The source note changed after reference indexing. No files were moved; retry using the refreshed note.");
         }
       }
+      const linkContext = updateLinks ? createLinkRewriteContext(files, { oldPath, newPath: path }) : null;
+      linkContext?.assertCurrent();
       const edits = updateLinks ? [...originals.values()].flatMap(entry => {
-        const content = rewriteFileLinks(entry.text, entry.cache, files, entry.document.file.path, oldPath, path);
+        const content = rewriteFileLinks(entry.text, entry.cache, files, entry.document.file.path, oldPath, path, linkContext ?? undefined);
         return content === entry.text ? [] : [{ path: entry.document.file.path, version: entry.document.version, content }];
       }) : [];
+      linkContext?.assertCurrent();
       if (updateLinks) {
         for (const canvas of this.app.vault.getFiles().filter(file => file.extension.toLowerCase() === "canvas")) {
           const document = await this.app.vault.readDocument(canvas.path);
@@ -406,17 +633,22 @@ export class FileManager {
           if (content !== document.content) { edits.push({ path: canvas.path, version: document.version, content }); }
         }
       }
-      if (edits.length > 256) { throw new Error("A rename currently supports up to 256 affected Markdown/Canvas files. No files were moved."); }
-      if (edits.length && decide && !await decide(edits)) { edits.length = 0; }
+      let baseReferences = updateLinks ? await prepareBaseReferenceEdits(this.app, { kind: "files", files, moves: new Map([[oldPath, path]]), sourcePath: "" }, () => this.app.vault === vault && vault.rootPath === root && file.path === oldPath && (!moveReview || moveReview.current(mutation)) && (!review || review.guard()), edits) : null;
+      for (const edit of baseReferences?.edits ?? []) { const at = edits.findIndex(prior => prior.path === edit.path); if (at < 0) edits.push(edit); else edits[at] = edit; }
+      if (edits.length > 256) { throw new Error("A rename currently supports up to 256 affected Markdown/Canvas/Bases files. No files were moved."); }
+      if (edits.length && decide && !await decide(edits)) { edits.length = 0; baseReferences = null; }
       this.requireFile(file);
       if (this.app.vault !== vault || vault.rootPath !== root || this.app.changingVault || file.path !== oldPath) { throw new Error("The selected vault or file changed during rename planning. No files were moved."); }
-      if (this.app.workspace.hasUnsavedChanges) { throw new Error("An open view changed during rename planning. Its text was retained; save it before retrying."); }
+      this.requireCleanCopyRename([...(moveReview ? [] : [oldPath]), ...edits.map(edit => edit.path)], Boolean(moveReview));
       if (review && (file.path !== reviewedPath || review.guard() !== true)) { throw new Error("The reviewed move changed during planning. No file was moved."); }
+      if (moveReview && !moveReview.current(mutation)) { throw new Error("The move owner or destination changed during planning. No file was moved."); }
+      await baseReferences?.revalidate();
       const result = await this.app.vault.moveFile(file, path, info.version, edits);
       const entry = result.snapshot.files.find(entry => entry.path === file.path);
       if (!entry) { throw new Error("The moved file is absent from its returned inventory."); }
       this.app.workspace.acceptFileRename(file, oldPath, entry, result.documents);
       this.app.metadataCache.acceptFileMutation(file, oldPath, entry);
+      moveReview?.acknowledged(result.documents);
       const errors: unknown[] = [];
       for (const leaf of this.app.workspace.leaves()) {
         if (leaf.view instanceof FileView && leaf.view.file === file) {
@@ -436,14 +668,13 @@ export class FileManager {
       this.app.workspace.trigger("file-open", this.app.workspace.getActiveFile());
       await this.app.notifyEditor();
       if (errors.length) { throw new AggregateError(errors, "The file moved successfully, but an open view's rename hook failed."); }
-    });
+    }, "preserve");
   }
 
   trashFile(file: TAbstractFile, system = false, review?: { guard: () => boolean; version: string; removed?: () => void }): Promise<void> {
     if (file instanceof TFolder) {
       if (review) { return Promise.reject(new Error("Reviewed note trash cannot remove folders.")); }
-      if (!system) { return Promise.reject(new Error("Vault-local folder trash is not supported; folders can be moved to the system trash, renamed, or permanently deleted after a verified manifest check.")); }
-      return this.deleteFolder(file, "system");
+      return this.deleteFolder(file, system ? "system" : "vault");
     }
     return this.removeFile(file, system ? "system" : "vault", review);
   }
@@ -454,6 +685,27 @@ export class FileManager {
       return this.deleteFolder(file);
     }
     return this.removeFile(file, "permanent", review);
+  }
+
+  /** Original interactive preference routing; explicit Vault and reviewed methods do not add prompts. */
+  promptForDeletion(file: TAbstractFile, owner?: DeletionOwner): Promise<boolean> { return requestDeletion(this.app, file, owner); }
+  promptForFileDeletion(file: TFile, owner?: DeletionOwner): Promise<boolean> { return this.promptForDeletion(file, owner); }
+  promptForFolderDeletion(folder: TFolder, owner?: DeletionOwner): Promise<boolean> { return this.promptForDeletion(folder, owner); }
+  promptForDeletionSelection(files: readonly TAbstractFile[], owner?: DeletionOwner): Promise<boolean> { return requestSelectedDeletion(this.app, files, owner); }
+  whenDeletionIdle(): Promise<void> { return whenDeletionIdle(this.app); }
+
+  removeReviewedEntry(file: TAbstractFile, mode: FileRemovalMode, review: OwnedReviewedRemoval): Promise<void> {
+    if(!["vault","system","permanent"].includes(mode)||!review||typeof review.current!=="function"||typeof review.acknowledged!=="function")return Promise.reject(new Error("A current reviewed file removal is required."));
+    return file instanceof TFolder?this.deleteFolder(file,mode,review):this.removeFile(file,mode,undefined,review);
+  }
+
+  restoreTrashItem(review: VaultTrashItemsReview, item: VaultTrashItemReviewItem, guard: () => boolean, acknowledged: () => void): Promise<VaultTrashItemRestoreResult> {
+    return this.mutate(async () => {
+      if (!guard() || review.root !== this.app.vault.rootPath || this.app.vault.getAbstractFileByPathInsensitive(item.newPath)) throw new Error("The restore selection or destination changed. Review vault trash again.");
+      const target = item.newPath.toLowerCase(), conflicts = (path: string): boolean => path.toLowerCase() === target || item.kind === "folder" && path.toLowerCase().startsWith(target + "/");
+      if ([...this.app.workspace.sessions.keys()].some(conflicts) || this.app.workspace.leaves().some(leaf => { const path = (leaf.view as { file?: TAbstractFile }).file?.path; return !!path && conflicts(path); })) throw new Error("Close the existing or missing-file views under the restore destination before reviewing again.");
+      return this.app.vault.restoreTrashItem(review, item, () => acknowledged());
+    }, "preserve");
   }
 
   restoreTrashFile(review: VaultTrashRestoreReview, item: VaultTrashRestoreItem, guard: () => boolean, acknowledged: () => void): Promise<VaultTrashRestoreResult> {
@@ -471,9 +723,10 @@ export class FileManager {
     }
   }
 
-  private renameFolder(folder: TFolder, value: string, updateLinks: boolean, decide?: (edits: readonly VaultFileEdit[]) => Promise<boolean>): Promise<void> {
-    return this.mutate(async () => {
+  private renameFolder(folder: TFolder, value: string, updateLinks: boolean, decide?: (edits: readonly VaultFileEdit[]) => Promise<boolean>, _preserveOpenFiles = false, moveReview?: ReviewedFileMove): Promise<void> {
+    return this.mutate(async mutation => {
       this.requireFolder(folder);
+      if (moveReview && !moveReview.current(mutation)) { throw new Error("The move owner changed. Reopen its actions."); }
       const vault = this.app.vault, root = vault.rootPath;
       const path = normalizePath(value);
       const oldPath = folder.path;
@@ -485,6 +738,8 @@ export class FileManager {
       const files = this.app.vault.folderFiles(folder);
       if (updateLinks && files.length > FOLDER_LINK_UPDATE_LIMIT) { throw new Error(`Link updates support folders of up to ${FOLDER_LINK_UPDATE_LIMIT} files; this folder has ${files.length}. No files were moved; turn link updates off to move it without rewriting references.`); }
       const manifest = await this.app.vault.folderManifest(folder);
+      if (moveReview && (!moveReview.manifest || !sameMoveManifest(moveReview.manifest, manifest))) { throw new Error("The folder's stored files changed after the move was reviewed. No files were moved."); }
+      if (moveReview?.folders && !sameRemovalFolders(moveReview.folders, removalFolders(folder))) { throw new Error("The reviewed descendant folders changed. No files were moved."); }
       const originals = new Map(this.app.metadataCache.getDocuments().map(entry => [entry.document.file.path, entry]));
       const moves = new Map(files.map(file => [file.path, path + file.path.slice(oldPath.length)]));
       const edits: VaultFileEdit[] = [];
@@ -497,13 +752,15 @@ export class FileManager {
           const cached = originals.get(item.path);
           if (!cached || cached.document.version !== item.version) { throw new Error("No files were moved. " + item.path + " changed on disk after it was indexed; wait for the refresh or reopen the vault, then retry."); }
         }
+        const linkContext = createLinkRewriteContext(listing, { oldPath: "", newPath: "", moves }); linkContext.assertCurrent();
         for (const entry of originals.values()) {
           const documentPath = entry.document.file.path;
           let content: string;
-          try { content = rewriteFolderLinks(entry.text, entry.cache, listing, documentPath, moves); }
+          try { content = rewriteFolderLinks(entry.text, entry.cache, listing, documentPath, moves, linkContext); }
           catch (error) { throw new Error("No files were moved. " + (error instanceof Error ? error.message : String(error)) + " (" + documentPath + "); fix it or explicitly turn link updates off."); }
           if (content !== entry.text) { edits.push({ path: documentPath, version: entry.document.version, content }); }
         }
+        linkContext.assertCurrent();
         for (const canvas of this.app.vault.getFiles().filter(file => file.extension.toLowerCase() === "canvas")) {
           const document = await this.app.vault.readDocument(canvas.path);
           let content = document.content;
@@ -512,12 +769,19 @@ export class FileManager {
           if (content !== document.content) { edits.push({ path: canvas.path, version: document.version, content }); }
         }
       }
-      if (edits.length > 256) { throw new Error(`A folder move with link updates supports up to 256 affected Markdown/Canvas files (this one affects ${edits.length}). No files were moved; turn link updates off to move without rewriting references.`); }
-      if (edits.length && decide && !await decide(edits)) { edits.length = 0; }
+      let baseReferences = updateLinks ? await prepareBaseReferenceEdits(this.app, { kind: "files", files: vault.getFiles().map(file => ({ path: file.path })), moves, sourcePath: "", folder: { from: oldPath, to: path } }, () => this.app.vault === vault && vault.rootPath === root && folder.path === oldPath && (!moveReview || moveReview.current(mutation)), edits) : null;
+      for (const edit of baseReferences?.edits ?? []) { const at = edits.findIndex(prior => prior.path === edit.path); if (at < 0) edits.push(edit); else edits[at] = edit; }
+      if (edits.length > 256) { throw new Error(`A folder move with link updates supports up to 256 affected Markdown/Canvas/Bases files (this one affects ${edits.length}). No files were moved; turn link updates off to move without rewriting references.`); }
+      if (edits.length && decide && !await decide(edits)) { edits.length = 0; baseReferences = null; }
       this.requireFolder(folder);
       if (this.app.vault !== vault || vault.rootPath !== root || this.app.changingVault || folder.path !== oldPath) { throw new Error("The selected vault or folder changed during move planning. No files were moved."); }
-      if (this.app.workspace.hasUnsavedChanges) { throw new Error("An open view changed during folder move planning. Its text was retained; save it before retrying."); }
-      const result = await this.app.vault.moveFolder(folder, path, manifest, edits);
+      this.requireCleanCopyRename([...(moveReview ? [] : files.map(file => file.path)), ...edits.map(edit => edit.path)], Boolean(moveReview));
+      if (moveReview && !moveReview.current(mutation)) { throw new Error("The move owner or destination changed during planning. No files were moved."); }
+      if (moveReview?.folders && !sameRemovalFolders(moveReview.folders, removalFolders(folder))) { throw new Error("The reviewed descendant folders changed during planning. No files were moved."); }
+      const renamedFolders = vault.getAllLoadedFiles().filter((entry): entry is TFolder => entry instanceof TFolder && entry.path.startsWith(oldPath + "/"))
+        .map(file => ({ file, oldPath: file.path }));
+      await baseReferences?.revalidate();
+      const result = await this.app.vault.moveFolder(folder, path, manifest, edits, moveReview?.folders);
       const errors: unknown[] = [];
       const renamed: { file: TFile; oldPath: string }[] = [];
       for (const move of result.files) {
@@ -529,6 +793,7 @@ export class FileManager {
         renamed.push({ file, oldPath: move.oldPath });
       }
       this.app.workspace.acceptExternalDocuments(result.documents);
+      moveReview?.acknowledged(result.documents);
       for (const { file } of renamed) {
         for (const leaf of this.app.workspace.leaves()) {
           if (leaf.view instanceof FileView && leaf.view.file === file) {
@@ -538,6 +803,10 @@ export class FileManager {
         }
       }
       this.app.vault.trigger("rename", folder, oldPath);
+      for (const { file, oldPath: previous } of renamedFolders) {
+        if (vault.getFolderByPath(file.path) !== file) { errors.push(new Error("A moved descendant folder changed before its rename event.")); }
+        else { this.app.vault.trigger("rename", file, previous); }
+      }
       for (const { file, oldPath: previous } of renamed) { this.app.vault.trigger("rename", file, previous); }
       for (const document of result.documents) {
         const before = [...moves].find(([, to]) => to === document.file.path)?.[0] ?? document.file.path;
@@ -550,18 +819,22 @@ export class FileManager {
       this.app.workspace.trigger("file-open", this.app.workspace.getActiveFile());
       await this.app.notifyEditor();
       if (errors.length) { throw new AggregateError(errors, "The folder moved successfully, but an open view's rename hook failed."); }
-    });
+    }, "preserve");
   }
 
-  private deleteFolder(folder: TFolder, mode: "permanent" | "system" = "permanent"): Promise<void> {
-    const noun = mode === "system" ? "Folder system trash" : "Folder deletion";
-    return this.mutate(async () => {
+  private deleteFolder(folder: TFolder, mode: FileRemovalMode = "permanent", review?: OwnedReviewedRemoval): Promise<void> {
+    const noun = mode === "system" ? "Folder system trash" : mode === "vault" ? "Folder vault trash" : "Folder deletion";
+    return this.mutate(async mutation => {
       this.requireFolder(folder);
       if (mode === "system" && !this.app.vault.supportsSystemTrash) { throw new Error("System trash is only available in the Windows native host. Nothing was deleted; use rename or permanent deletion instead."); }
       const root = this.app.vault.rootPath;
       const files = this.app.vault.folderFiles(folder);
       const manifest = await this.app.vault.folderManifest(folder);
-      const staged: { file: TFile; path: string; stage: { commit(): void; rollback(): Promise<void> } }[] = [];
+      const folders=removalFolders(folder),path=folder.path;
+      const current=():boolean=>!review||review.current(mutation);
+      if(review&&(!current()||!review.manifest||!review.folders||!sameRemovalManifest(review.manifest,manifest)||!sameRemovalFolders(review.folders,folders)))throw new Error("The reviewed folder contents changed. Nothing was removed.");
+      if(review)requireCleanRemovalSources(this.app,files);
+      const staged: { file: TFile; path: string; stage: { current?():boolean;commit(): void|Promise<void>; rollback(): void|Promise<void> } }[] = [];
       const rollback = async (only?: (path: string) => boolean): Promise<unknown[]> => {
         const errors: unknown[] = [];
         for (const item of staged.toReversed()) {
@@ -571,24 +844,33 @@ export class FileManager {
         return errors;
       };
       try {
-        for (const file of files) { staged.push({ file, path: file.path, stage: await this.app.workspace.stageFileTrash(file) }); }
-        if (this.app.workspace.hasUnsavedChanges) { throw new Error("An open view changed while folder views were closing. No files were " + (mode === "system" ? "moved" : "deleted") + "."); }
+        for (const file of files) { staged.push({ file, path: file.path, stage: await (review?this.app.workspace.prepareFileRemoval(file):this.app.workspace.stageFileTrash(file)) }); }
+        if(review){requireCleanRemovalSources(this.app,files);if(!current()||staged.some(item=>item.stage.current?.()===false))throw new Error("The reviewed folder or affected views changed. Nothing was removed.");}
+        else if (this.app.workspace.hasUnsavedChanges) { throw new Error("An open view changed while folder views were closing. No files were " + (mode === "system" ? "moved" : "deleted") + "."); }
       } catch (error) {
         const errors = [error, ...await rollback()];
         if (errors.length > 1) { throw new AggregateError(errors, noun + " was cancelled, but some open file views could not be restored."); }
         throw error;
       }
-      const finish = async (removed: readonly { file: TFile; path: string; stage: { commit(): void } }[], includeFolder: boolean): Promise<void> => {
+      const finish = async (removed: readonly { file: TFile; path: string; stage: { commit(): void|Promise<void> } }[], includeFolder: boolean): Promise<void> => {
+        const errors:unknown[]=[];
         for (const item of removed) {
-          item.stage.commit();
-          this.app.metadataCache.acceptFileMutation(item.file, item.path, null);
-          this.app.vault.trigger("delete", item.file);
+          try{await item.stage.commit()}catch(error){errors.push(error)}
+          try{this.app.metadataCache.acceptFileMutation(item.file, item.path, null)}catch(error){errors.push(error)}
+          try{this.app.vault.trigger("delete", item.file)}catch(error){errors.push(error)}
         }
-        if (includeFolder) { this.app.vault.trigger("delete", folder); }
-        this.app.workspace.trigger("file-open", this.app.workspace.getActiveFile());
-        await this.app.notifyEditor();
+        if (includeFolder && !errors.length) { try{review?.transitioned?.()}catch(error){errors.push(error)} }
+        if (includeFolder) { try{this.app.vault.trigger("delete", folder)}catch(error){errors.push(error)} }
+        try{this.app.workspace.trigger("file-open", this.app.workspace.getActiveFile());await this.app.notifyEditor()}catch(error){errors.push(error)}
+        if(errors.length)throw new AggregateError(errors,"The folder removal was acknowledged, but some view or metadata consumers failed.");
       };
-      try { if (mode === "system") { await this.app.vault.systemTrashFolder(folder, manifest); } else { await this.app.vault.deleteFolder(folder, manifest); } }
+      try {
+        let storedPath:string|null=null;
+        if(mode==="vault")storedPath=(await this.app.vault.trashFolder(folder,manifest,folders)).trashPath;
+        else if (mode === "system")storedPath=(await this.app.vault.systemTrashFolder(folder, manifest,review?folders:undefined)).recycledPath;
+        else await this.app.vault.deleteFolder(folder, manifest,review?folders:undefined);
+        review?.acknowledged({path,kind:"folder",mode,storedPath});
+      }
       catch (error) {
         const errors: unknown[] = [error];
         let present: Set<string> | null = null;
@@ -601,15 +883,15 @@ export class FileManager {
         const kept = new Set(staged.filter(item => present!.has(item.path)).map(item => item.path));
         try { await finish(gone, !this.app.vault.getAbstractFileByPath(folder.path)); } catch (finishError) { errors.push(finishError); }
         errors.push(...await rollback(path => kept.has(path)));
-        throw new AggregateError(errors, gone.length ? `${noun} was partial or unconfirmed: ${gone.length} of ${staged.length} files are gone and ${kept.size} remain. Views for deleted files stay closed; views for remaining files were restored.` : noun + (mode === "system" ? " failed; nothing was moved: " + (error instanceof Error ? error.message : String(error)) : " failed; nothing was deleted."));
+        throw new AggregateError(errors, gone.length ? `${noun} was partial or unconfirmed: ${gone.length} of ${staged.length} files are gone and ${kept.size} remain. Views for deleted files stay closed; views for remaining files were restored. `+(error instanceof Error?error.message:String(error)) : noun + (mode !== "permanent" ? " failed; nothing was moved: " + (error instanceof Error ? error.message : String(error)) : " failed; nothing was deleted."));
       }
       await finish(staged, true);
-    });
+    },review?"preserve":true);
   }
 
-  private removeFile(file: TAbstractFile, mode: "vault" | "system" | "permanent", review?: { guard: () => boolean; version: string; removed?: () => void }): Promise<void> {
+  private removeFile(file: TAbstractFile, mode: FileRemovalMode, review?: { guard: () => boolean; version: string; removed?: () => void }, entryReview?: OwnedReviewedRemoval): Promise<void> {
     const reviewedPath = file.path;
-    return this.mutate(async () => {
+    return this.mutate(async mutation => {
       this.requireFile(file);
       const current = (): boolean => file.path === reviewedPath && file.vault === this.app.vault && this.app.vault.getFileByPath(reviewedPath) === file && review?.guard() === true;
       if (review && !current()) { throw new Error("The reviewed removal selection changed. No note was removed."); }
@@ -617,22 +899,29 @@ export class FileManager {
       const root = this.app.vault.rootPath;
       const info = await this.app.vault.getFileInfo(file);
       if (review && (info.version !== review.version || !current())) { throw new Error("The reviewed note changed before removal. Review the selection again."); }
-      const staged = await this.app.workspace.stageFileTrash(file);
+      if(entryReview){if(info.version!==entryReview.version||!entryReview.current(mutation))throw new Error("The reviewed file changed before removal. Nothing was removed.");requireCleanRemovalSources(this.app,[file]);}
+      const staged = await (entryReview?this.app.workspace.prepareFileRemoval(file):this.app.workspace.stageFileTrash(file));
       const finish = async (): Promise<void> => {
-        staged.commit();
+        await staged.commit();
+        let transitionFailed = false, transitionError: unknown;
+        try { entryReview?.transitioned?.(); } catch (error) { transitionFailed = true; transitionError = error; }
         this.app.metadataCache.acceptFileMutation(file, file.path, null);
         this.app.vault.trigger("delete", file);
         this.app.workspace.trigger("file-open", this.app.workspace.getActiveFile());
         await this.app.notifyEditor();
+        if (transitionFailed) { throw transitionError; }
       };
       try {
         if (review && (this.app.workspace.hasUnsavedChanges || !current())) { throw new Error("The reviewed selection or an open note changed while views were closing. No note was removed."); }
+        if(entryReview){requireCleanRemovalSources(this.app,[file]);if(!entryReview.current(mutation)||'current' in staged&&!staged.current())throw new Error("The reviewed source or affected view changed. Nothing was removed.");}
+        let storedPath:string|null=null;
         if (mode === "permanent") { await this.app.vault.deleteFile(file, info.version); }
-        else if (mode === "system") { await this.app.vault.systemTrashFile(file, info.version); }
-        else { await this.app.vault.trashFile(file, info.version); }
+        else if (mode === "system")storedPath=(await this.app.vault.systemTrashFile(file, info.version)).recycledPath;
+        else storedPath=(await this.app.vault.trashFile(file, info.version)).trashPath;
         // A missing source alone cannot prove this operation moved it to trash.
         // Deliver the host acknowledgement before view/metadata cleanup.
         review?.removed?.();
+        entryReview?.acknowledged({path:reviewedPath,kind:"file",mode,storedPath});
       }
       catch (error) {
         const errors: unknown[] = [error];
@@ -653,11 +942,16 @@ export class FileManager {
         throw error;
       }
       await finish();
-    });
+    },entryReview?"preserve":true);
   }
 
-  openContextMenu(path: string, event: MouseEvent): void {
-    this.fileMenu(path, Menu.forEvent(event), "file-explorer");
+  openContextMenu(path: string, event: MouseEvent, origin?: FileMenuSource): void {
+    if (!origin) {
+      const target = event.target instanceof Element ? event.target : ownerDoc(event).activeElement;
+      const tree = target?.closest<HTMLElement>(".file-tree");
+      if (tree) origin = captureFileMenuSource(this.app, tree, this.app.workspace.getMostRecentLeaf() ?? undefined);
+    }
+    this.fileMenu(path, Menu.forEvent(event), "file-explorer", origin);
   }
 
   openActions(path: string, anchor?: HTMLElement): void {
@@ -669,16 +963,34 @@ export class FileManager {
   }
 
   /** Shared file-menu browsing actions; callers can retain their own Open-in-place behavior. */
-  addFileNavigationActions(menu: Menu, file: TAbstractFile, source?: { isCurrent: () => boolean; openHere?: () => unknown }): void {
+  addFileNavigationActions(menu: Menu, file: TAbstractFile, source?: { isCurrent: () => boolean; isOwned?: () => boolean; openHere?: () => unknown }): void {
     if (this.navigationMenus.has(menu)) { return; }
     this.navigationMenus.add(menu);
     menu.addSections(["open", "action", "", "navigation", "danger"]);
-    const vault = this.app.vault, root = vault.rootPath, path = file.path, core = this.app.core;
-    const current = (): boolean => this.app.vault === vault && this.app.core === core && root === vault.rootPath
+    const vault = this.app.vault, root = vault.rootPath, vaultRoot = vault.getRoot(), adapter = vault.adapter, path = file.path, core = this.app.core, workspace = this.app.workspace;
+    const current = (): boolean => this.app.vault === vault && this.app.core === core && this.app.workspace === workspace && root === vault.rootPath
+      && vault.getRoot() === vaultRoot && vault.adapter === adapter
       && file.vault === vault && file.path === path && vault.getAbstractFileByPath(path) === file
       && !this.app.changingVault && !this.app.workspace.isChangingFiles && !this.app.workspace.isChangingLayout
       && !core.busy && (!source || source.isCurrent());
     const requireCurrent = (): void => { if (!current()) { throw new Error("The selected vault or file changed. Reopen its actions."); } };
+    if (file instanceof TFile || file instanceof TFolder && !file.isRoot()) {
+      const readOnly = vault.readOnly;
+      const copyOwner = (): boolean => this.app.vault === vault && this.app.workspace === workspace && this.app.core === core && vault.rootPath === root && vault.getRoot() === vaultRoot
+        && vault.adapter === adapter && vault.readOnly === readOnly && !readOnly && file.path === path && file.vault === vault && vault.getAbstractFileByPath(path) === file
+        && (!source || (source.isOwned ?? source.isCurrent)());
+      let used = false;
+      menu.addItem(item => {
+        item.setTitle(/Mac/.test(globalThis.navigator?.platform ?? "") ? "Duplicate" : "Make a copy").setIcon("files").setSection("action")
+          .setDisabled(!current() || !this.canMakeCopy(file)).onClick(event => {
+            requireCurrent();
+            if (used || !copyOwner() || !this.canMakeCopy(file)) { throw new Error("The offered copy source was changed or already used. Reopen its actions."); }
+            used = true;
+            return workspace.track(this.makeCopy(file, /Mac/.test(globalThis.navigator?.platform ?? "") ? event.metaKey : event.ctrlKey, copyOwner));
+          });
+        item.dom.dataset.entryCopy = "copy";
+      });
+    }
     if (file instanceof TFile) {
       const type = this.app.workspace.viewTypeForExtension(file.extension);
       const creator = type ? this.app.workspace.registeredViewCreators[type] : undefined;
@@ -698,6 +1010,18 @@ export class FileManager {
         if (source?.openHere) { add("Open", "file", "open", source.openHere); }
         add("Open in new tab", "file-plus", "tab", () => this.app.openFile(path, "tab"));
         add("Open to the right", "separator-vertical", "split", () => this.app.openFile(path, "split"));
+        this.addFileWindowAction(menu, file, current);
+      } else if (!type && canUseNativeFiles(this.app)) {
+        const captured = captureNativeFileAction(this.app, file, "open", menu.dom.ownerDocument, undefined, {}, current);
+        if (!captured) { return; }
+        menu.addItem(item => {
+          item.setTitle("Open").setIcon("file").setSection("open").onClick(() => {
+            requireCurrent();
+            if (workspace.viewTypeForExtension(file.extension)) { throw new Error("The file's view provider changed. Reopen its actions."); }
+            return workspace.track(captured.run());
+          });
+          item.dom.dataset.fileNavigate = "open";
+        });
       }
     }
     const explorer = this.app.internalPlugins.getEnabledPluginById("file-explorer") as { app: App; revealInFolder?: (file: TAbstractFile) => unknown } | null;
@@ -716,33 +1040,92 @@ export class FileManager {
     }
   }
 
-  private fileMenu(path: string, menu: Menu, source: string): Menu {
+  /** Shared file-menu window contribution, including pane and plugin file contexts. */
+  addFileWindowAction(menu: Menu, file: TFile, originCurrent: () => boolean = () => true): void {
+    if (this.windowMenus.has(menu)) { return; }
+    this.windowMenus.add(menu);
+    const workspace = this.app.workspace, vault = this.app.vault, root = vault.rootPath, vaultRoot = vault.getRoot(), adapter = vault.adapter, core = this.app.core, path = file.path;
+    const type = workspace.viewTypeForExtension(file.extension), creator = type ? workspace.registeredViewCreators[type] : undefined;
+    if (!type || type !== "markdown" && !creator || !workspace.popoutSupport().ok) { return; }
+    const current = (): boolean => originCurrent() && this.app.workspace === workspace && this.app.vault === vault && this.app.core === core
+      && vault.rootPath === root && vault.getRoot() === vaultRoot && vault.adapter === adapter && file.vault === vault && file.path === path && vault.getAbstractFileByPath(path) === file
+      && !this.app.changingVault && !workspace.isChangingLayout && !workspace.isChangingFiles && !core.busy;
+    const providerCurrent = (): boolean => workspace.viewTypeForExtension(file.extension) === type && workspace.registeredViewCreators[type] === creator;
+    menu.addItem(item => {
+      item.setTitle("Open in new window").setIcon("picture-in-picture-2").setSection("open").setDisabled(!current()).onClick(() => {
+        if (!current()) { throw new Error("The selected vault, file or menu owner changed. Reopen its actions."); }
+        if (!providerCurrent()) { throw new Error("The file's view provider changed. Reopen its actions."); }
+        if (!workspace.popoutSupport().ok) { throw new Error("A new window is unavailable now. Reopen the file's actions."); }
+        return workspace.openFileInNewWindow(file, () => current() && providerCurrent());
+      });
+      item.dom.dataset.fileNavigate = "window";
+    });
+  }
+
+  private fileMenu(path: string, menu: Menu, source: string, origin?: FileMenuSource): Menu {
     if (this.app.changingVault || this.app.workspace.isChangingFiles) { throw new Error("Wait for the current vault operation before opening file actions."); }
     const file = this.app.vault.getAbstractFileByPath(path);
     if (!file) { throw new Error("This vault entry no longer exists: " + path); }
     const root = this.app.vault.rootPath;
     const originalPath = file.path;
+    const vault = this.app.vault, workspace = this.app.workspace, core = this.app.core, adapter = vault.adapter, vaultRoot = vault.getRoot();
+    const current = (): boolean => this.app.vault === vault && this.app.workspace === workspace && this.app.core === core && vault.rootPath === root
+      && vault.getRoot() === vaultRoot && vault.adapter === adapter && file.path === originalPath && vault.getAbstractFileByPath(originalPath) === file
+      && !this.app.changingVault && !workspace.isChangingLayout && !core.busy && (!origin || origin.current());
+    setFileMenuSource(menu, origin);
+    if (origin) { menu.setSourceGuard(() => current() && !workspace.isChangingFiles); }
     this.addFileNavigationActions(menu, file);
     menu.dom.dataset.fileMenu = "actions";
     const add = (label: string, action: "folder" | "rename" | "trash" | "system-trash" | "delete"): void => {
       menu.addItem(item => {
-        item.setTitle(label).setIcon(action === "folder" ? "folder-plus" : action === "rename" ? "pencil" : "trash-2")
+        item.setTitle(label).setIcon(action === "folder" ? "folder-open" : action === "rename" ? "pencil" : "trash-2")
           .setSection(action === "trash" || action === "system-trash" || action === "delete" ? "danger" : "action").setWarning(action === "trash" || action === "system-trash" || action === "delete")
           .setDisabled(this.app.vault.readOnly || this.app.workspace.isChangingLayout || this.app.workspace.isChangingFiles || this.app.core?.busy === true)
           .onClick(() => {
-            if (root !== this.app.vault.rootPath || this.app.changingVault || this.app.workspace.isChangingLayout || this.app.workspace.isChangingFiles || this.app.core?.busy || file.path !== originalPath || this.app.vault.getAbstractFileByPath(file.path) !== file) {
+            if (!current() || this.app.workspace.isChangingFiles) {
               throw new Error("The selected vault or file changed. Reopen its actions.");
             }
             if (this.app.vault.readOnly) { throw new Error("This vault is read-only. No file action was performed."); }
-            this.editDialog(action, action === "folder" ? null : file, action === "folder" && file instanceof TFolder && !file.isRoot() ? file.path + "/" : "");
+            this.editDialog(action, action === "folder" ? null : file, action === "folder" && file instanceof TFolder && !file.isRoot() ? file.path + "/" : "", undefined, current);
           });
         item.dom.dataset.fileAction = action;
       });
     };
+    if (!(file instanceof TFolder) || !file.isRoot()) {
+      let used = false;
+      menu.addItem(item => {
+        item.setTitle("Delete").setIcon("trash-2").setSection("danger").setWarning(true)
+          .setDisabled(vault.readOnly || workspace.isChangingLayout || workspace.isChangingFiles || core.busy)
+          .onClick(() => {
+            if (vault.readOnly) { throw new Error("This vault is read-only. No file action was performed."); }
+            if (used || !current() || workspace.isChangingFiles) { throw new Error("This delete offer changed or was already used. Reopen its file menu."); }
+            used = true;
+            return this.promptForDeletion(file, {
+              document: menu.dom.ownerDocument, leaf: origin?.leaf ?? workspace.getMostRecentLeaf() ?? undefined,
+              current: () => origin?.current() ?? true, sourceCurrent: current,
+              transitioned: (removed, _mutation, receipt) => origin?.acknowledgeRemovalTransition?.(removed, receipt),
+            });
+          });
+        item.dom.dataset.fileAction = "delete-configured";
+      });
+    }
     if (file instanceof TFolder) {
+      const leaf = origin?.leaf ?? workspace.getMostRecentLeaf();
+      const type = workspace.viewTypeForExtension("md"), creator = type ? workspace.registeredViewCreators[type] : undefined;
+      const noteCurrent = (): boolean => current() && Boolean(type && (type === "markdown" || creator)) && workspace.viewTypeForExtension("md") === type && workspace.registeredViewCreators[type!] === creator;
+      let used = false;
+      menu.addItem(item => {
+        item.setTitle("New note").setIcon("edit").setSection("action").setDisabled(vault.readOnly || !leaf || !noteCurrent() || workspace.isChangingFiles).onClick(() => {
+          if (used || !noteCurrent() || vault.readOnly || workspace.isChangingFiles) { throw new Error("This new-note offer changed or was already used. Reopen its folder menu."); }
+          used = true;
+          return workspace.track(this.createContextNote(file, leaf, noteCurrent));
+        });
+        item.dom.dataset.fileCreate = "note";
+      });
       add("New folder", "folder");
       if (!file.isRoot()) {
         add("Rename or move folder", "rename");
+        add("Move folder to vault trash", "trash");
         if (this.app.vault.supportsSystemTrash) { add("Move folder to system trash", "system-trash"); }
         add("Delete folder permanently", "delete");
       }
@@ -756,13 +1139,14 @@ export class FileManager {
     return menu;
   }
 
-  editDialog(action: "folder" | "rename" | "trash" | "system-trash" | "delete", file: TAbstractFile | null = null, initial = "", renameSelection?: "all" | "start" | "end"): void {
+  editDialog(action: "folder" | "rename" | "trash" | "system-trash" | "delete", file: TAbstractFile | null = null, initial = "", renameSelection?: "all" | "start" | "end", originCurrent: () => boolean = () => true, document: Document = globalThis.document): void {
     if (action !== "folder" && !file) { throw new Error("Choose a file first."); }
+    const preserveCopyDrafts = action === "rename" && file !== null && this.copyRenameOwners.delete(file);
     const confirmOnly = action === "trash" || action === "system-trash" || action === "delete";
     const root = this.app.vault.rootPath;
     const originalPath = file?.path;
     this.modal?.close();
-    const modal = new Modal(this.app).setTitle(action === "folder" ? "Create folder" : action === "rename" ? (file instanceof TFolder ? "Rename or move folder" : "Rename or move file") : action === "delete" ? "Delete permanently" : action === "system-trash" ? (file instanceof TFolder ? "Move folder to system trash" : "Move file to system trash") : "Move file to vault trash");
+    const modal = new Modal(this.app).setTitle(action === "folder" ? "Create folder" : action === "rename" ? (file instanceof TFolder ? "Rename or move folder" : "Rename or move file") : action === "delete" ? "Delete permanently" : action === "system-trash" ? (file instanceof TFolder ? "Move folder to system trash" : "Move file to system trash") : file instanceof TFolder ? "Move folder to vault trash" : "Move file to vault trash");
     this.modal = modal;
     modal.modalEl.dataset.fileDialog = action;
     const form = document.createElement("form");
@@ -772,7 +1156,7 @@ export class FileManager {
       : action === "system-trash"
       ? `${file!.path}${file instanceof TFolder ? " and all of its contents" : ""} will be moved to the Windows Recycle Bin after ${file instanceof TFolder ? "every file is verified unchanged" : "its version is verified"}, not permanently deleted. Restore it from the Recycle Bin; incoming links are not rewritten. Open views must allow closing.`
       : action === "trash"
-      ? `${file!.path} will be moved into this vault's .trash folder, not permanently deleted. Incoming links and bookmarks are retained. Open views must allow closing.`
+      ? `${file!.path}${file instanceof TFolder ? " and all of its contents, including empty folders," : ""} will be moved into this vault's .trash folder. Incoming links and bookmarks are retained. Open views must allow closing. Folders and binary attachments currently require manual recovery from .trash.`
       : "Enter the complete relative vault path. Existing files and folders will not be overwritten.";
     const input = document.createElement("input");
     input.dataset.fileField = "path";
@@ -813,15 +1197,18 @@ export class FileManager {
         cancel.disabled = true;
         error.textContent = "";
         try {
-          if (root !== this.app.vault.rootPath || this.app.changingVault || file && (file.path !== originalPath || this.app.vault.getAbstractFileByPath(file.path) !== file)) {
+          if (!originCurrent() || root !== this.app.vault.rootPath || this.app.changingVault || file && (file.path !== originalPath || this.app.vault.getAbstractFileByPath(file.path) !== file)) {
             throw new Error("The selected vault or file changed while this dialog was open. No action was taken.");
           }
-          if (action === "folder") { await this.createFolder(input.value); }
-          else if (action === "rename") {
+          if (action === "folder") {
             const path = input.value;
+            await this.createFolder(path, () => originCurrent() && this.modal === modal && modal.isOpen && input.value === path && root === this.app.vault.rootPath);
+          }
+          else if (action === "rename") {
+            const path = input.value, updateLinks = update.checked;
             const current = (): boolean => this.modal === modal && modal.isOpen && root === this.app.vault.rootPath && !this.app.changingVault
               && !this.app.vault.readOnly && !this.app.workspace.isChangingLayout && !this.app.core.busy
-              && input.value === path && file!.path === originalPath && this.app.vault.getAbstractFileByPath(originalPath!) === file;
+              && originCurrent() && input.value === path && update.checked === updateLinks && file!.path === originalPath && this.app.vault.getAbstractFileByPath(originalPath!) === file;
             const decide = async (edits: readonly VaultFileEdit[]): Promise<boolean> => {
               if (!current()) { throw new Error("The rename or move dialog changed. No files were moved."); }
               if (this.app.vault.getConfig("alwaysUpdateLinks") === true) { return true; }
@@ -833,12 +1220,12 @@ export class FileManager {
               }
               finally { if (this.linkPrompt === prompt) { this.linkPrompt = null; } }
             };
-            await this.renameFileWithDecision(file!, path, update.checked, undefined, decide);
+            await this.renameFileWithDecision(file!, path, updateLinks, file instanceof TFile ? { guard: current } : undefined, decide, preserveCopyDrafts);
           }
           else if (action === "delete") { await this.deleteFile(file!); }
           else { await this.trashFile(file!, action === "system-trash"); }
           close();
-          if (action === "trash") { new Notice("File moved to this vault's .trash folder."); }
+          if (action === "trash") { new Notice((file instanceof TFolder ? "Folder" : "File")+" moved to this vault's .trash folder."); }
           else if (action === "system-trash") { new Notice((file instanceof TFolder ? "Folder" : "File") + " moved to the Windows Recycle Bin."); }
         } catch (issue) {
           error.textContent = issue instanceof Error ? issue.message : String(issue);
@@ -847,7 +1234,7 @@ export class FileManager {
       run().catch(reportError);
     });
     modal.contentEl.append(form);
-    modal.open();
+    modal.open(document);
     if (!confirmOnly) {
       input.focus();
       if (action === "rename" && file instanceof TFile && renameSelection) {
@@ -859,7 +1246,7 @@ export class FileManager {
     else { cancel.focus(); }
   }
 
-  cancelPrompts(): void { this.linkPrompt?.cancel(); this.linkPrompt = null; this.modal?.close(); this.modal = null; }
+  cancelPrompts(): void { cancelDeletionRequests(this.app); this.linkPrompt?.cancel(); this.linkPrompt = null; this.modal?.close(); this.modal = null; }
 
   /** Internal guards validate owned UI choices before saves and again after asynchronous reads. */
   processFrontMatter(file: TFile, change: (properties: Record<string, unknown>) => void, options?: { ctime?: number; mtime?: number }, guard?: (content: string) => void, transform?: (updated: string, original: string) => string): Promise<void> {
@@ -955,19 +1342,23 @@ export class FileManager {
     const prior = Promise.all([...this.operations.values()]);
     const action = async (): Promise<void> => {
       if (!root || root !== this.app.vault.rootPath || this.app.changingVault || this.app.workspace.isChangingLayout) { throw new Error("Wait for the selected vault and workspace to finish loading."); }
-      await this.app.saveAll();
       await this.app.metadataCache.refresh();
       const issues = this.app.metadataCache.getIssues().filter(issue => {
+        if (issue.path && this.app.metadataCache.isUserIgnored(issue.path)) { return false; }
         const entry = this.app.metadataCache.getDocument(issue.path);
         return !issue.path || issue.path.toLowerCase().endsWith(".md") && (!entry || entry.missing || entry.cache.errors.length > 0);
       });
       if (issues.length) { throw new Error("Resolve metadata/YAML errors before renaming a property across the vault: " + issues.map(issue => issue.path + ": " + issue.message).join("; ")); }
-      const edits = this.app.metadataCache.getDocuments().filter(entry => entry.document.file.extension.toLowerCase() === "md").flatMap(entry => {
+      const ignoreKey = this.app.metadataCache.getUserIgnoreKey();
+      const edits = this.app.metadataCache.getDocuments().filter(entry => entry.document.file.extension.toLowerCase() === "md" && !this.app.metadataCache.isUserIgnored(entry.document.file.path)).flatMap(entry => {
         const content = renameFrontmatterProperty(entry.text, oldName, newName);
         return content === entry.text ? [] : [{ path: entry.document.file.path, version: entry.document.version, content }];
       });
-      if (!edits.length) { throw new Error("No notes contain this property: " + oldName); }
-      if (edits.length > 256) { throw new Error("A property rename currently supports up to 256 affected notes; no notes were changed."); }
+      const baseReferences = await prepareBaseReferenceEdits(this.app, { kind: "property", from: oldName, to: newName }, () => this.app.vault.rootPath === root && !this.app.changingVault, edits);
+      for (const edit of baseReferences.edits) { const at = edits.findIndex(prior => prior.path === edit.path); if (at < 0) edits.push(edit); else edits[at] = edit; }
+      if (!edits.length) { throw new Error("No notes or Bases sources contain this property: " + oldName); }
+      if (edits.length > 256) { throw new Error("A property rename currently supports up to 256 affected notes/Bases sources; no files were changed."); }
+      this.requireCleanCopyRename(edits.map(edit => edit.path), true);
       const document = await this.app.configuration.read("types");
       const data = copyViewData(document.data, 256);
       const rawTypes = data.types === undefined ? {} : data.types;
@@ -984,7 +1375,11 @@ export class FileManager {
       data.types = types;
       let written: VaultConfigurationDocument | null = null;
       try {
+        if (this.app.metadataCache.getUserIgnoreKey() !== ignoreKey) { throw new Error("Excluded files changed while planning this property rename. Try the rename again."); }
+        await baseReferences.revalidate(); this.requireCleanCopyRename(edits.map(edit => edit.path), true);
         if (sources.length) { written = await this.app.configuration.write(document, data); }
+        if (this.app.metadataCache.getUserIgnoreKey() !== ignoreKey) { throw new Error("Excluded files changed before renaming properties. No note edits were submitted."); }
+        baseReferences.current(); this.requireCleanCopyRename(edits.map(edit => edit.path), true);
         await this.app.vault.editDocuments(edits, documents => this.app.workspace.acceptExternalDocuments(documents));
       } catch (error) {
         if (written) {

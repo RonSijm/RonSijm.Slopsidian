@@ -115,7 +115,8 @@ test("Exhausted names and overlong combined paths fail explicitly", () => {
 });
 
 test("Root, configured and note-relative placement follow the existing attachment preference", () => {
-  for (const value of [undefined, "", ".", "/"]) { assert.equal(recordingFolder(value, "Notes/Note.md"), ""); }
+  for (const value of [undefined, "", "/"]) { assert.equal(recordingFolder(value, "Notes/Note.md"), ""); }
+  assert.equal(recordingFolder(".", "Notes/Note.md"), "Notes");
   assert.equal(recordingFolder("Attachments/Images", "Notes/Note.md"), "Attachments/Images");
   assert.equal(recordingFolder("./Assets", "Notes/Note.md"), "Notes/Assets"); assert.equal(recordingFolder("./", "Notes/Note.md"), "Notes");
 });
@@ -132,6 +133,17 @@ test("Attachment links are relative to their owning note; files are links and su
   assert.equal(attachmentMarkdown("Notes/picture.PNG", "Notes/Note.md"), "![picture.PNG](./picture.PNG)");
   assert.equal(attachmentMarkdown("Notes/Assets/Document.pdf", "Notes/Note.md"), "[Document.pdf](./Assets/Document.pdf)");
   assert.equal(attachmentMarkdown("data.bin", "Notes/Note.md"), "[data.bin](../data.bin)");
+});
+
+test("imported links keep the selected vault policy and image embedding without manufacturing aliases", () => {
+  for (const [path, link, expected] of [
+    ["Notes/picture.PNG", "[[picture.PNG]]", "![[picture.PNG]]"],
+    ["Notes/Assets/Document.pdf", "[[Assets/Document.pdf]]", "[[Assets/Document.pdf]]"],
+    ["Notes/picture.PNG", "[picture.PNG](picture.PNG)", "![picture.PNG](picture.PNG)"],
+    ["Assets/picture.PNG", "[picture.PNG](../Assets/picture.PNG)", "![picture.PNG](../Assets/picture.PNG)"],
+    ["Assets/picture.PNG", "[[Assets/picture.PNG]]", "![[Assets/picture.PNG]]"],
+  ]) assert.equal(attachmentMarkdown(path, "Notes/Note.md", link), expected);
+  assert.throws(() => attachmentMarkdown("../outside.png", "Notes/Note.md", "[[outside.png]]"), /path/i);
 });
 
 test("Explicit relative links cannot be captured by a same-named attachment folder at the vault root", () => {

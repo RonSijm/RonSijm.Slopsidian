@@ -1,0 +1,6591 @@
+{
+  "schemaVersion": 1,
+  "version": "1.12.7",
+  "source": "Supplied local app.js exact OV extension and aP list-prefix expression; real CodeMirror6 document/selection, declared viewport/RangeSetBuilder value ports. No original full application.",
+  "extensionSha256": "a16bb3610e8d75779a8a0467e71756b51f3698156099964847c552493ca9787b",
+  "patternSha256": "e37ccb1839a213ff0c9d0af11d4a4752dbb947f0050b29fef5d46bf8d02da95e",
+  "vectors": [
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 58,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "active"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "active"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "guide"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 20,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 9,
+      "from": 0,
+      "to": 58,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "guide"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "active"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 9,
+      "from": 9,
+      "to": 41,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "guide"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 21,
+      "from": 0,
+      "to": 58,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "guide"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "guide"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 21,
+      "from": 21,
+      "to": 52,
+      "expected": [
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "guide"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 42,
+      "from": 0,
+      "to": 58,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "guide"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "guide"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 42,
+      "from": 42,
+      "to": 58,
+      "expected": [
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 53,
+      "from": 0,
+      "to": 58,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "guide"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "guide"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 53,
+      "from": 53,
+      "to": 58,
+      "expected": []
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 58,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "active"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "active"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "guide"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 20,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 9,
+      "from": 0,
+      "to": 58,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "guide"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "active"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 9,
+      "from": 9,
+      "to": 41,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "guide"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 21,
+      "from": 0,
+      "to": 58,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "guide"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "guide"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 21,
+      "from": 21,
+      "to": 52,
+      "expected": [
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "guide"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 42,
+      "from": 0,
+      "to": 58,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "guide"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "guide"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 42,
+      "from": 42,
+      "to": 58,
+      "expected": [
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 53,
+      "from": 0,
+      "to": 58,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "guide"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "guide"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 53,
+      "from": 53,
+      "to": 58,
+      "expected": []
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 58,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "active"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "active"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "guide"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 20,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 9,
+      "from": 0,
+      "to": 58,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "guide"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "active"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 9,
+      "from": 9,
+      "to": 41,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "guide"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 21,
+      "from": 0,
+      "to": 58,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "guide"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "guide"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 21,
+      "from": 21,
+      "to": 52,
+      "expected": [
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "guide"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 42,
+      "from": 0,
+      "to": 58,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "guide"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "guide"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 42,
+      "from": 42,
+      "to": 58,
+      "expected": [
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 53,
+      "from": 0,
+      "to": 58,
+      "expected": [
+        {
+          "from": 9,
+          "to": 13,
+          "kind": "guide"
+        },
+        {
+          "from": 21,
+          "to": 25,
+          "kind": "guide"
+        },
+        {
+          "from": 25,
+          "to": 29,
+          "kind": "guide"
+        },
+        {
+          "from": 42,
+          "to": 46,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fourSpaces",
+      "source": "- Parent\n    - Child\n        - Grandchild\n    - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 53,
+      "from": 53,
+      "to": 58,
+      "expected": []
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 50,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "active"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 18,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 9,
+      "from": 0,
+      "to": 50,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 9,
+      "from": 9,
+      "to": 35,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 19,
+      "from": 0,
+      "to": 50,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 19,
+      "from": 19,
+      "to": 44,
+      "expected": [
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 36,
+      "from": 0,
+      "to": 50,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 36,
+      "from": 36,
+      "to": 50,
+      "expected": [
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 45,
+      "from": 0,
+      "to": 50,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 45,
+      "from": 45,
+      "to": 50,
+      "expected": []
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 50,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "active"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 18,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 9,
+      "from": 0,
+      "to": 50,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 9,
+      "from": 9,
+      "to": 35,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 19,
+      "from": 0,
+      "to": 50,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 19,
+      "from": 19,
+      "to": 44,
+      "expected": [
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 36,
+      "from": 0,
+      "to": 50,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 36,
+      "from": 36,
+      "to": 50,
+      "expected": [
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 45,
+      "from": 0,
+      "to": 50,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 45,
+      "from": 45,
+      "to": 50,
+      "expected": []
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 50,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "active"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 18,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 9,
+      "from": 0,
+      "to": 50,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 9,
+      "from": 9,
+      "to": 35,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 19,
+      "from": 0,
+      "to": 50,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 19,
+      "from": 19,
+      "to": 44,
+      "expected": [
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 36,
+      "from": 0,
+      "to": 50,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 36,
+      "from": 36,
+      "to": 50,
+      "expected": [
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 45,
+      "from": 0,
+      "to": 50,
+      "expected": [
+        {
+          "from": 9,
+          "to": 11,
+          "kind": "spacing"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 36,
+          "to": 38,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "twoSpaces",
+      "source": "- Parent\n  - Child\n    - Grandchild\n  - Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 45,
+      "from": 45,
+      "to": 50,
+      "expected": []
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "active"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "active"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "guide"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 17,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 9,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "active"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 9,
+      "from": 9,
+      "to": 32,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 18,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "guide"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 18,
+      "from": 18,
+      "to": 40,
+      "expected": [
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "guide"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 33,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "guide"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 33,
+      "from": 33,
+      "to": 46,
+      "expected": [
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 41,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "guide"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 2,
+      "anchor": 41,
+      "from": 41,
+      "to": 46,
+      "expected": []
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "active"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "active"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "guide"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 17,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 9,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "active"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 9,
+      "from": 9,
+      "to": 32,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 18,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "guide"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 18,
+      "from": 18,
+      "to": 40,
+      "expected": [
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "guide"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 33,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "guide"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 33,
+      "from": 33,
+      "to": 46,
+      "expected": [
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 41,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "guide"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 4,
+      "anchor": 41,
+      "from": 41,
+      "to": 46,
+      "expected": []
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "active"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "active"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "guide"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 17,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 9,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "active"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 9,
+      "from": 9,
+      "to": 32,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 18,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "guide"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 18,
+      "from": 18,
+      "to": 40,
+      "expected": [
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "guide"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 33,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "guide"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 33,
+      "from": 33,
+      "to": 46,
+      "expected": [
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 41,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "kind": "guide"
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "- Parent\n\t- Child\n\t\t- Grandchild\n\t- Peer\nAfter",
+      "tabSize": 8,
+      "anchor": 41,
+      "from": 41,
+      "to": 46,
+      "expected": []
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 47,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "active"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 24,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 2,
+      "anchor": 11,
+      "from": 0,
+      "to": 47,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 2,
+      "anchor": 11,
+      "from": 11,
+      "to": 41,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 2,
+      "anchor": 25,
+      "from": 0,
+      "to": 47,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 2,
+      "anchor": 25,
+      "from": 25,
+      "to": 47,
+      "expected": [
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 2,
+      "anchor": 42,
+      "from": 0,
+      "to": 47,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 2,
+      "anchor": 42,
+      "from": 42,
+      "to": 47,
+      "expected": []
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 47,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "active"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 24,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 4,
+      "anchor": 11,
+      "from": 0,
+      "to": 47,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 4,
+      "anchor": 11,
+      "from": 11,
+      "to": 41,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 4,
+      "anchor": 25,
+      "from": 0,
+      "to": 47,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 4,
+      "anchor": 25,
+      "from": 25,
+      "to": 47,
+      "expected": [
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 4,
+      "anchor": 42,
+      "from": 0,
+      "to": 47,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 4,
+      "anchor": 42,
+      "from": 42,
+      "to": 47,
+      "expected": []
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 47,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "active"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 24,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 8,
+      "anchor": 11,
+      "from": 0,
+      "to": 47,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 8,
+      "anchor": 11,
+      "from": 11,
+      "to": 41,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 8,
+      "anchor": 25,
+      "from": 0,
+      "to": 47,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 8,
+      "anchor": 25,
+      "from": 25,
+      "to": 47,
+      "expected": [
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 8,
+      "anchor": 42,
+      "from": 0,
+      "to": 47,
+      "expected": [
+        {
+          "from": 13,
+          "to": 17,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "quotes",
+      "source": "> - Parent\n>     - Child\n> >\tNested quote\nAfter",
+      "tabSize": 8,
+      "anchor": 42,
+      "from": 42,
+      "to": 47,
+      "expected": []
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 45,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "guide"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 10,
+      "expected": []
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 2,
+      "anchor": 10,
+      "from": 0,
+      "to": 45,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "active"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "active"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 2,
+      "anchor": 10,
+      "from": 10,
+      "to": 19,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 2,
+      "anchor": 11,
+      "from": 0,
+      "to": 45,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "guide"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 2,
+      "anchor": 11,
+      "from": 11,
+      "to": 39,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "guide"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 2,
+      "anchor": 20,
+      "from": 0,
+      "to": 45,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "guide"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 2,
+      "anchor": 20,
+      "from": 20,
+      "to": 45,
+      "expected": [
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 2,
+      "anchor": 40,
+      "from": 0,
+      "to": 45,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "guide"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 2,
+      "anchor": 40,
+      "from": 40,
+      "to": 45,
+      "expected": []
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 45,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "guide"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 10,
+      "expected": []
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 4,
+      "anchor": 10,
+      "from": 0,
+      "to": 45,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "active"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "active"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 4,
+      "anchor": 10,
+      "from": 10,
+      "to": 19,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 4,
+      "anchor": 11,
+      "from": 0,
+      "to": 45,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "guide"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 4,
+      "anchor": 11,
+      "from": 11,
+      "to": 39,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "guide"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 4,
+      "anchor": 20,
+      "from": 0,
+      "to": 45,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "guide"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 4,
+      "anchor": 20,
+      "from": 20,
+      "to": 45,
+      "expected": [
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 4,
+      "anchor": 40,
+      "from": 0,
+      "to": 45,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "guide"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 4,
+      "anchor": 40,
+      "from": 40,
+      "to": 45,
+      "expected": []
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 45,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "guide"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 10,
+      "expected": []
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 8,
+      "anchor": 10,
+      "from": 0,
+      "to": 45,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "active"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "active"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 8,
+      "anchor": 10,
+      "from": 10,
+      "to": 19,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 8,
+      "anchor": 11,
+      "from": 0,
+      "to": 45,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "guide"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 8,
+      "anchor": 11,
+      "from": 11,
+      "to": 39,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "guide"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 8,
+      "anchor": 20,
+      "from": 0,
+      "to": 45,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "guide"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 8,
+      "anchor": 20,
+      "from": 20,
+      "to": 45,
+      "expected": [
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 8,
+      "anchor": 40,
+      "from": 0,
+      "to": 45,
+      "expected": [
+        {
+          "from": 11,
+          "to": 15,
+          "kind": "guide"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "kind": "guide"
+        },
+        {
+          "from": 24,
+          "to": 28,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "source": "Indented:\n\n    code\n        nested code\nAfter",
+      "tabSize": 8,
+      "anchor": 40,
+      "from": 40,
+      "to": 45,
+      "expected": []
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "active"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 16,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 2,
+      "anchor": 8,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "guide"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 2,
+      "anchor": 8,
+      "from": 8,
+      "to": 22,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "guide"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 2,
+      "anchor": 17,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "guide"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 2,
+      "anchor": 17,
+      "from": 17,
+      "to": 26,
+      "expected": [
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 2,
+      "anchor": 23,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "guide"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 2,
+      "anchor": 23,
+      "from": 23,
+      "to": 32,
+      "expected": []
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 2,
+      "anchor": 27,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "guide"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 2,
+      "anchor": 27,
+      "from": 27,
+      "to": 32,
+      "expected": []
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "active"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 16,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 4,
+      "anchor": 8,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "guide"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 4,
+      "anchor": 8,
+      "from": 8,
+      "to": 22,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "guide"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 4,
+      "anchor": 17,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "guide"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 4,
+      "anchor": 17,
+      "from": 17,
+      "to": 26,
+      "expected": [
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 4,
+      "anchor": 23,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "guide"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 4,
+      "anchor": 23,
+      "from": 23,
+      "to": 32,
+      "expected": []
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 4,
+      "anchor": 27,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "guide"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 4,
+      "anchor": 27,
+      "from": 27,
+      "to": 32,
+      "expected": []
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "active"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 16,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 8,
+      "anchor": 8,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "guide"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 8,
+      "anchor": 8,
+      "from": 8,
+      "to": 22,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "guide"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 8,
+      "anchor": 17,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "guide"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 8,
+      "anchor": 17,
+      "from": 17,
+      "to": 26,
+      "expected": [
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 8,
+      "anchor": 23,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "guide"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 8,
+      "anchor": 23,
+      "from": 23,
+      "to": 32,
+      "expected": []
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 8,
+      "anchor": 27,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 8,
+          "to": 12,
+          "kind": "guide"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "source": "```text\n    code\n\tcode\n```\nAfter",
+      "tabSize": 8,
+      "anchor": 27,
+      "from": 27,
+      "to": 32,
+      "expected": []
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "active"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 27,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 2,
+      "anchor": 10,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 2,
+      "anchor": 10,
+      "from": 10,
+      "to": 40,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 2,
+      "anchor": 28,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 2,
+      "anchor": 28,
+      "from": 28,
+      "to": 46,
+      "expected": [
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 2,
+      "anchor": 41,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 2,
+      "anchor": 41,
+      "from": 41,
+      "to": 46,
+      "expected": []
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "active"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 27,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 4,
+      "anchor": 10,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 4,
+      "anchor": 10,
+      "from": 10,
+      "to": 40,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 4,
+      "anchor": 28,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 4,
+      "anchor": 28,
+      "from": 28,
+      "to": 46,
+      "expected": [
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 4,
+      "anchor": 41,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 4,
+      "anchor": 41,
+      "from": 41,
+      "to": 46,
+      "expected": []
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "active"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 27,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 8,
+      "anchor": 10,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 8,
+      "anchor": 10,
+      "from": 10,
+      "to": 40,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 8,
+      "anchor": 28,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 8,
+      "anchor": 28,
+      "from": 28,
+      "to": 46,
+      "expected": [
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 8,
+      "anchor": 41,
+      "from": 0,
+      "to": 46,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 28,
+          "to": 30,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "source": "Paragraph\n    leading prose\n  two spaces\nAfter",
+      "tabSize": 8,
+      "anchor": 41,
+      "from": 41,
+      "to": 46,
+      "expected": []
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 43,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "active"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "active"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 21,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "active"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 2,
+      "anchor": 9,
+      "from": 0,
+      "to": 43,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 2,
+      "anchor": 9,
+      "from": 9,
+      "to": 37,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 2,
+      "anchor": 22,
+      "from": 0,
+      "to": 43,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 2,
+      "anchor": 22,
+      "from": 22,
+      "to": 43,
+      "expected": [
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 2,
+      "anchor": 38,
+      "from": 0,
+      "to": 43,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 2,
+      "anchor": 38,
+      "from": 38,
+      "to": 43,
+      "expected": []
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 43,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "active"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "active"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 21,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "active"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 4,
+      "anchor": 9,
+      "from": 0,
+      "to": 43,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 4,
+      "anchor": 9,
+      "from": 9,
+      "to": 37,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 4,
+      "anchor": 22,
+      "from": 0,
+      "to": 43,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 4,
+      "anchor": 22,
+      "from": 22,
+      "to": 43,
+      "expected": [
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 4,
+      "anchor": 38,
+      "from": 0,
+      "to": 43,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 4,
+      "anchor": 38,
+      "from": 38,
+      "to": 43,
+      "expected": []
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 43,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "active"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "active"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 21,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "active"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 8,
+      "anchor": 9,
+      "from": 0,
+      "to": 43,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 8,
+      "anchor": 9,
+      "from": 9,
+      "to": 37,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 8,
+      "anchor": 22,
+      "from": 0,
+      "to": 43,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 8,
+      "anchor": 22,
+      "from": 22,
+      "to": 43,
+      "expected": [
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 8,
+      "anchor": 38,
+      "from": 0,
+      "to": 43,
+      "expected": [
+        {
+          "from": 9,
+          "to": 10,
+          "kind": "guide"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 23,
+          "to": 25,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "source": "- Parent\n\t    - Child\n\t  continuation\nAfter",
+      "tabSize": 8,
+      "anchor": 38,
+      "from": 38,
+      "to": 43,
+      "expected": []
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 61,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "active"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "active"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 34,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "active"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 2,
+      "anchor": 15,
+      "from": 0,
+      "to": 61,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "guide"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 2,
+      "anchor": 15,
+      "from": 15,
+      "to": 55,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "guide"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 2,
+      "anchor": 35,
+      "from": 0,
+      "to": 61,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "guide"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 2,
+      "anchor": 35,
+      "from": 35,
+      "to": 61,
+      "expected": [
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "guide"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 2,
+      "anchor": 56,
+      "from": 0,
+      "to": 61,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "guide"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 2,
+      "anchor": 56,
+      "from": 56,
+      "to": 61,
+      "expected": []
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 61,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "active"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "active"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 34,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "active"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 4,
+      "anchor": 15,
+      "from": 0,
+      "to": 61,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "guide"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 4,
+      "anchor": 15,
+      "from": 15,
+      "to": 55,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "guide"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 4,
+      "anchor": 35,
+      "from": 0,
+      "to": 61,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "guide"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 4,
+      "anchor": 35,
+      "from": 35,
+      "to": 61,
+      "expected": [
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "guide"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 4,
+      "anchor": 56,
+      "from": 0,
+      "to": 61,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "guide"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 4,
+      "anchor": 56,
+      "from": 56,
+      "to": 61,
+      "expected": []
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 61,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "active"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "active"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 34,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "active"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 8,
+      "anchor": 15,
+      "from": 0,
+      "to": 61,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "guide"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 8,
+      "anchor": 15,
+      "from": 15,
+      "to": 55,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "guide"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 8,
+      "anchor": 35,
+      "from": 0,
+      "to": 61,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "guide"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 8,
+      "anchor": 35,
+      "from": 35,
+      "to": 61,
+      "expected": [
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "guide"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 8,
+      "anchor": 56,
+      "from": 0,
+      "to": 61,
+      "expected": [
+        {
+          "from": 15,
+          "to": 19,
+          "kind": "guide"
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "kind": "guide"
+        },
+        {
+          "from": 35,
+          "to": 39,
+          "kind": "guide"
+        },
+        {
+          "from": 39,
+          "to": 43,
+          "kind": "guide"
+        },
+        {
+          "from": 43,
+          "to": 47,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "source": "12. [ ] Parent\n        - [x] Child\n            Continue\nAfter",
+      "tabSize": 8,
+      "anchor": 56,
+      "from": 56,
+      "to": 61,
+      "expected": []
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 38,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 11,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 2,
+      "anchor": 5,
+      "from": 0,
+      "to": 38,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 2,
+      "anchor": 5,
+      "from": 5,
+      "to": 28,
+      "expected": [
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 2,
+      "anchor": 12,
+      "from": 0,
+      "to": 38,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 2,
+      "anchor": 12,
+      "from": 12,
+      "to": 32,
+      "expected": [
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 2,
+      "anchor": 29,
+      "from": 0,
+      "to": 38,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 2,
+      "anchor": 29,
+      "from": 29,
+      "to": 38,
+      "expected": []
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 2,
+      "anchor": 33,
+      "from": 0,
+      "to": 38,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 2,
+      "anchor": 33,
+      "from": 33,
+      "to": 38,
+      "expected": []
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 38,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 11,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 4,
+      "anchor": 5,
+      "from": 0,
+      "to": 38,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 4,
+      "anchor": 5,
+      "from": 5,
+      "to": 28,
+      "expected": [
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 4,
+      "anchor": 12,
+      "from": 0,
+      "to": 38,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 4,
+      "anchor": 12,
+      "from": 12,
+      "to": 32,
+      "expected": [
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 4,
+      "anchor": 29,
+      "from": 0,
+      "to": 38,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 4,
+      "anchor": 29,
+      "from": 29,
+      "to": 38,
+      "expected": []
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 4,
+      "anchor": 33,
+      "from": 0,
+      "to": 38,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 4,
+      "anchor": 33,
+      "from": 33,
+      "to": 38,
+      "expected": []
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 38,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 11,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 8,
+      "anchor": 5,
+      "from": 0,
+      "to": 38,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 8,
+      "anchor": 5,
+      "from": 5,
+      "to": 28,
+      "expected": [
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 8,
+      "anchor": 12,
+      "from": 0,
+      "to": 38,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 8,
+      "anchor": 12,
+      "from": 12,
+      "to": 32,
+      "expected": [
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 8,
+      "anchor": 29,
+      "from": 0,
+      "to": 38,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 8,
+      "anchor": 29,
+      "from": 29,
+      "to": 38,
+      "expected": []
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 8,
+      "anchor": 33,
+      "from": 0,
+      "to": 38,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 12,
+          "to": 16,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "source": "﻿---\nlabel:\n    nested: true\n---\nAfter",
+      "tabSize": 8,
+      "anchor": 33,
+      "from": 33,
+      "to": 38,
+      "expected": []
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 18,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 7,
+          "to": 7,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 12,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 7,
+          "to": 7,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 2,
+      "anchor": 7,
+      "from": 0,
+      "to": 18,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 7,
+          "to": 7,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 2,
+      "anchor": 7,
+      "from": 7,
+      "to": 18,
+      "expected": [
+        {
+          "from": 7,
+          "to": 7,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 2,
+      "anchor": 13,
+      "from": 0,
+      "to": 18,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 7,
+          "to": 7,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 2,
+      "anchor": 13,
+      "from": 13,
+      "to": 18,
+      "expected": []
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 18,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 7,
+          "to": 7,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 12,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 7,
+          "to": 7,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 4,
+      "anchor": 7,
+      "from": 0,
+      "to": 18,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 7,
+          "to": 7,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 4,
+      "anchor": 7,
+      "from": 7,
+      "to": 18,
+      "expected": [
+        {
+          "from": 7,
+          "to": 7,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 4,
+      "anchor": 13,
+      "from": 0,
+      "to": 18,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 7,
+          "to": 7,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 4,
+      "anchor": 13,
+      "from": 13,
+      "to": 18,
+      "expected": []
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 18,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 7,
+          "to": 7,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 12,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 7,
+          "to": 7,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 8,
+      "anchor": 7,
+      "from": 0,
+      "to": 18,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 7,
+          "to": 7,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 8,
+      "anchor": 7,
+      "from": 7,
+      "to": 18,
+      "expected": [
+        {
+          "from": 7,
+          "to": 7,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 8,
+      "anchor": 13,
+      "from": 0,
+      "to": 18,
+      "expected": [
+        {
+          "from": 0,
+          "to": 0,
+          "kind": "spacing"
+        },
+        {
+          "from": 7,
+          "to": 7,
+          "kind": "spacing"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "source": " Space\n Wide\nAfter",
+      "tabSize": 8,
+      "anchor": 13,
+      "from": 13,
+      "to": 18,
+      "expected": []
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 2,
+      "anchor": 0,
+      "from": 0,
+      "to": 9,
+      "expected": []
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 2,
+      "anchor": 9,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "active"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 2,
+      "anchor": 9,
+      "from": 9,
+      "to": 21,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 2,
+      "anchor": 10,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 2,
+      "anchor": 10,
+      "from": 10,
+      "to": 26,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 2,
+      "anchor": 22,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 2,
+      "anchor": 22,
+      "from": 22,
+      "to": 32,
+      "expected": [
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 2,
+      "anchor": 27,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 2,
+      "anchor": 27,
+      "from": 27,
+      "to": 32,
+      "expected": []
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 4,
+      "anchor": 0,
+      "from": 0,
+      "to": 9,
+      "expected": []
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 4,
+      "anchor": 9,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "active"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 4,
+      "anchor": 9,
+      "from": 9,
+      "to": 21,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 4,
+      "anchor": 10,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 4,
+      "anchor": 10,
+      "from": 10,
+      "to": 26,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 4,
+      "anchor": 22,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 4,
+      "anchor": 22,
+      "from": 22,
+      "to": 32,
+      "expected": [
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 4,
+      "anchor": 27,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 4,
+      "anchor": 27,
+      "from": 27,
+      "to": 32,
+      "expected": []
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 8,
+      "anchor": 0,
+      "from": 0,
+      "to": 9,
+      "expected": []
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 8,
+      "anchor": 9,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "active"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 8,
+      "anchor": 9,
+      "from": 9,
+      "to": 21,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "active"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 8,
+      "anchor": 10,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 8,
+      "anchor": 10,
+      "from": 10,
+      "to": 26,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 8,
+      "anchor": 22,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 8,
+      "anchor": 22,
+      "from": 22,
+      "to": 32,
+      "expected": [
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 8,
+      "anchor": 27,
+      "from": 0,
+      "to": 32,
+      "expected": [
+        {
+          "from": 10,
+          "to": 14,
+          "kind": "guide"
+        },
+        {
+          "from": 22,
+          "to": 26,
+          "kind": "guide"
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "source": "- Parent\n\n    - Child\n    \nAfter",
+      "tabSize": 8,
+      "anchor": 27,
+      "from": 27,
+      "to": 32,
+      "expected": []
+    }
+  ]
+}

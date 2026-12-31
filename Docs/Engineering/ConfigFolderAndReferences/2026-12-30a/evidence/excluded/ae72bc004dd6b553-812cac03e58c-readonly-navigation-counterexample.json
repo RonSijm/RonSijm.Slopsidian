@@ -1,0 +1,171 @@
+{
+  "status": "source-bound-functional-counterexample",
+  "sourceFingerprint": "50b26d87f3100e3b6417e5db9ed13bcbcf7d2b73c1c44acf9e653af3d36c65c6",
+  "sourceInputs": 1379,
+  "reportSha256": "2279f1863125dc45a692ed5aecd38c2d86a87549329c9f88ac1ebbf2caddc124",
+  "reportPointer": "/hosts/readonly/processes/current/alternate",
+  "expected": {
+    "configDir": ".alternate",
+    "activeFile": "Alternate.md",
+    "workspaceSource": ".alternate/workspace.json",
+    "leafId": "alternate-note"
+  },
+  "actual": {
+    "root": "github-vault:%5B%22slopsidian-fixtures%2Fconfig-directory-readonly-6f71983e-541a-4a6c-bd7b-30f6aeace345%22%2C%22main%22%2C%22%22%5D",
+    "configDir": ".alternate",
+    "configurationOwner": "b431787f-8c3c-4725-8408-ad8d10376053",
+    "activeFile": "Default.md",
+    "layout": {
+      "version": 1,
+      "main": {
+        "id": "alternate-main",
+        "type": "split",
+        "direction": "vertical",
+        "children": [
+          {
+            "id": "alternate-tabs",
+            "type": "tabs",
+            "children": [
+              {
+                "id": "alternate-note",
+                "type": "leaf",
+                "state": {
+                  "type": "markdown",
+                  "state": {
+                    "mode": "source",
+                    "source": true,
+                    "file": "Default.md"
+                  },
+                  "pinned": false
+                }
+              }
+            ],
+            "currentTab": 0
+          }
+        ]
+      },
+      "active": "alternate-note",
+      "left": {
+        "width": 300,
+        "collapsed": false
+      },
+      "right": {
+        "width": 300,
+        "collapsed": true
+      },
+      "views": {
+        "workspace-startup": {
+          "source": ".alternate/workspace.json",
+          "version": "git:1cf68ac6e665c6c226fd8ae45676dffa874bdfc8",
+          "warnings": []
+        },
+        "workspace-navigation": {
+          "lastMainLeaf": "alternate-note",
+          "lastFile": "Default.md"
+        }
+      }
+    },
+    "originalWorkspace": {
+      "root": "github-vault:%5B%22slopsidian-fixtures%2Fconfig-directory-readonly-6f71983e-541a-4a6c-bd7b-30f6aeace345%22%2C%22main%22%2C%22%22%5D",
+      "id": "workspace",
+      "path": ".alternate/workspace.json",
+      "version": "git:1cf68ac6e665c6c226fd8ae45676dffa874bdfc8",
+      "data": {
+        "main": {
+          "id": "alternate-main",
+          "type": "split",
+          "direction": "vertical",
+          "children": [
+            {
+              "id": "alternate-tabs",
+              "type": "tabs",
+              "currentTab": 0,
+              "children": [
+                {
+                  "id": "alternate-note",
+                  "type": "leaf",
+                  "state": {
+                    "type": "markdown",
+                    "state": {
+                      "file": "Alternate.md",
+                      "mode": "source"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "active": "alternate-note",
+        "lastOpenFiles": [
+          "Alternate.md"
+        ],
+        "futureWorkspace": {
+          "marker": "alternate",
+          "keep": [
+            false,
+            "λ"
+          ]
+        }
+      },
+      "observation": "Independent bound cached-inventory/blob read with Git SHA verification"
+    },
+    "plugin": {
+      "dir": ".alternate/plugins/config-probe",
+      "data": {
+        "marker": "alternate",
+        "futurePluginData": {
+          "keep": [
+            true,
+            "Ω",
+            {
+              "decomposed": "Café"
+            }
+          ]
+        }
+      },
+      "initialData": {
+        "marker": "alternate",
+        "futurePluginData": {
+          "keep": [
+            true,
+            "Ω",
+            {
+              "decomposed": "Café"
+            }
+          ]
+        }
+      }
+    },
+    "appearance": {
+      "root": "github-vault:%5B%22slopsidian-fixtures%2Fconfig-directory-readonly-6f71983e-541a-4a6c-bd7b-30f6aeace345%22%2C%22main%22%2C%22%22%5D",
+      "id": "appearance",
+      "data": {
+        "theme": "obsidian",
+        "cssTheme": "ConfigProbe",
+        "enabledCssSnippets": [
+          "configuration-probe"
+        ],
+        "futureAppearance": {
+          "marker": "alternate",
+          "keep": "Ω"
+        }
+      },
+      "version": "git:eb453d96b3f8a59dca4cfdf50761152f367b4de1"
+    },
+    "stylePaths": [
+      ".alternate/themes/ConfigProbe/theme.css",
+      ".alternate/snippets/configuration-probe.css"
+    ]
+  },
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Default.md'\n- 'Alternate.md'\n\n    at assertConfigured (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/browser-validation.mjs:125:32)\n    at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/browser-validation.mjs:201:78",
+  "consoleErrors": [],
+  "exceptions": [],
+  "sourceAfterTerminal": "source-after-terminal.json",
+  "ownedExit": "owned-process-exit.json",
+  "diagnosis": {
+    "observed": "The alternate config/plugin/styles/core and workspace tree/source/version were selected, but the restored alternate-note leaf displays Default.md.",
+    "sourceCandidate": "BrowserVaultNavigation.ready() calls navigate() on a same-vault browser URL; configuration transition accept calls vaultReady() and its pending-file/ready navigation. This can replay the previous file into the new workspace leaf.",
+    "limit": "The C3 collector did not record location.href, so the exact old URL is a source-based diagnosis, not an observed URL. C4 collector will add read-only URL observation. No assertion was weakened and no production edit was made by this worker."
+  }
+}

@@ -1,5 +1,5 @@
 import { EditorState, Facet, Text, type Extension, type StateEffect } from "@codemirror/state";
-import { codeFolding, ensureSyntaxTree, foldable, foldedRanges, foldEffect, foldKeymap, foldService, language, StreamLanguage, syntaxTree, unfoldCode, unfoldEffect } from "@codemirror/language";
+import { codeFolding, ensureSyntaxTree, foldable, foldedRanges, foldEffect, foldKeymap, foldService, language, StreamLanguage, syntaxTree, syntaxTreeAvailable, unfoldCode, unfoldEffect } from "@codemirror/language";
 import { EditorView, GutterMarker, gutter } from "@codemirror/view";
 import type { Tree } from "@lezer/common";
 import { markdownSupport } from "./editor-language";
@@ -9,27 +9,65 @@ export type EditorFoldKind = "heading" | "list" | "other" | "unknown";
 export const MAX_FOLDING_DOCUMENT = 1_048_576;
 const defaultPreferences: Readonly<EditorFoldingPreferences> = Object.freeze({ foldHeading: true, foldIndent: true });
 export const editorFoldingPreferences = Facet.define<EditorFoldingPreferences, EditorFoldingPreferences>({ combine: values => values[0] ?? defaultPreferences });
-interface MarkdownFolds { state: EditorState; tree: Tree | null; frontmatterTo: number }
-const markdownStates = new WeakMap<Text, MarkdownFolds>();
+interface MarkdownFolds { state: EditorState | null; tree: Tree | null; frontmatterTo: number }
+interface MarkdownFoldCache {
+  frontmatterTo: number;
+  canonical?: MarkdownFolds;
+  fallback?: MarkdownFolds;
+  pendingUpdate?: object;
+}
+const markdownStates = new WeakMap<Text, MarkdownFoldCache>();
+const foldingUpdates = new WeakMap<EditorState, object>();
 
-/** One bounded Markdown parse per immutable document, even if a plugin supplies a stream language. */
+function foldingUpdate(state: EditorState): object {
+  let token = foldingUpdates.get(state);
+  if (!token) { token = {}; foldingUpdates.set(state, token); }
+  return token;
+}
+
+/** Reuse ready canonical syntax; otherwise resume one bounded independent parse per update. */
 function markdownFolds(state: EditorState): MarkdownFolds {
-  const retained = markdownStates.get(state.doc);
-  if (retained) { return retained; }
   const document = state.doc;
+  let retained = markdownStates.get(document);
   if (document.length > MAX_FOLDING_DOCUMENT) {
-    const value = { state, tree: null, frontmatterTo: 0 }; markdownStates.set(document, value); return value;
+    const value = retained?.fallback ?? { state: null, tree: null, frontmatterTo: 0 };
+    if (!retained) { markdownStates.set(document, { frontmatterTo: 0, fallback: value }); }
+    return value;
   }
-  let frontmatterTo = 0;
-  if (document.line(1).text === "---") {
-    const closing = /\n(?:---|\.\.\.)(?=\n|$)/.exec(document.sliceString(0));
-    frontmatterTo = closing ? closing.index + closing[0].length : document.length;
+  if (!retained) {
+    let frontmatterTo = 0;
+    if (document.line(1).text === "---") {
+      const closing = /\n(?:---|\.\.\.)(?=\n|$)/.exec(document.sliceString(0));
+      frontmatterTo = closing ? closing.index + closing[0].length : document.length;
+    }
+    retained = { frontmatterTo }; markdownStates.set(document, retained);
   }
-  const initial = EditorState.create({ doc: document, extensions: [markdownSupport] });
+  if (state.facet(language) === markdownSupport.language && syntaxTreeAvailable(state, document.length)) {
+    // Read the completed parser context even if the caller has not yet applied
+    // its next parser transaction. This does no additional parse work.
+    const tree = ensureSyntaxTree(state, document.length, 50);
+    if (tree) {
+      if (retained.canonical?.tree !== tree) { retained.canonical = { state: null, tree, frontmatterTo: retained.frontmatterTo }; }
+      return retained.canonical!;
+    }
+  }
+  if (retained.fallback?.tree) { return retained.fallback; }
+  const update = foldingUpdate(state);
+  if (retained.pendingUpdate === update && retained.fallback) { return retained.fallback; }
+  // The fallback never acquires the caller's plugin fields or fold services.
+  // An opaque update token avoids retaining that caller state in the Text cache.
+  const initial = retained.fallback?.state ?? EditorState.create({ doc: document, extensions: [markdownSupport] });
   const tree = ensureSyntaxTree(initial, document.length, 50);
-  const value = { state: tree ? initial.update({}).state : initial, tree, frontmatterTo };
-  markdownStates.set(document, value);
+  const value = { state: tree ? initial.update({}).state : initial, tree, frontmatterTo: retained.frontmatterTo };
+  retained.fallback = value;
+  retained.pendingUpdate = tree ? undefined : update;
   return value;
+}
+
+function pendingMarkdownFolds(state: EditorState): boolean {
+  if (state.doc.length > MAX_FOLDING_DOCUMENT || state.facet(language) === markdownSupport.language && syntaxTreeAvailable(state, state.doc.length)) { return false; }
+  const pending = markdownStates.get(state.doc)?.fallback;
+  return Boolean(pending?.state && !pending.tree);
 }
 
 /** Classify the opening line; a fence's apparent # or list markers are never Markdown folds. */
@@ -61,7 +99,7 @@ export function editorFoldAllowed(state: EditorState, from: number): boolean {
 export const markdownStreamFolding = foldService.of((state, from, to) => {
   if (!(state.facet(language) instanceof StreamLanguage)) { return null; }
   const parsed = markdownFolds(state);
-  return parsed.tree ? foldable(parsed.state, from, to) : null;
+  return parsed.tree && parsed.state ? foldable(parsed.state, from, to) : null;
 });
 
 export function availableEditorFold(state: EditorState, from: number, to: number): { from: number; to: number } | null {
@@ -149,8 +187,10 @@ export const editorFolding: Extension = [
       return range ? new EditorFoldMarker(!folded, editorFoldKind(view.state, range.from), view.state.doc.lineAt(range.from).number) : null;
     },
     initialSpacer: () => new EditorFoldMarker(false, "other"),
+    // A pending independent parse can advance while a stream tree stays unchanged.
     lineMarkerChange: update => update.docChanged || update.startState.facet(editorFoldingPreferences) !== update.state.facet(editorFoldingPreferences)
-      || foldedRanges(update.startState) !== foldedRanges(update.state) || syntaxTree(update.startState) !== syntaxTree(update.state),
+      || foldedRanges(update.startState) !== foldedRanges(update.state) || syntaxTree(update.startState) !== syntaxTree(update.state)
+      || update.startState !== update.state && pendingMarkdownFolds(update.state),
     domEventHandlers: { click(view, line, event) {
       if ((event as MouseEvent).button !== 0) { return false; }
       const folded = foldedOnLine(view.state, line.from, line.to), range = folded ?? availableEditorFold(view.state, line.from, line.to);

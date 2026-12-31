@@ -1,0 +1,28 @@
+# Settings search, routes and focus
+
+Bounded child: `Slopsidian-v16.15.7`. The broader Settings parent `Slopsidian-v16.15` remains open.
+
+The final integrated source is `91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583` with 1,389 core inputs. The four final amended Settings source/test files in MAIN exactly match the privately frozen packet5. Root owns final whole-batch builds, default tests, durable publication and tracker disposition.
+
+The change makes unmatched search a no-op, limits keyboard navigation to current visible actions, reveals the exact filtered result, carries literal parent context, and returns Back focus to its exact occurrence. Shared pages keep independent local queries while their metadata moves, becomes shared, disappears or is restored. A removed owner cannot borrow a sibling's query. General preference writes keep their source/document/row lease, drain before navigation/close, refuse retired callbacks, and permit the controller's explicitly authorized recovery after a failed auxiliary-window close.
+
+All three actual local application cohorts passed: native filesystem, real OPFS and genuine offline cache-only GitHub provider. Each exercises the modal and verified owned auxiliary Settings windows. The final report contains 45 functional groups, 12 wholly hidden windows and 39 unchanged screenshots. Every screenshot was opened and inspected. Normal unforced main-host exits were 463 ms native, 349 ms OPFS and 820 ms cache-only, within the unchanged 10-second gate. All final windows were closed without show/focus events; console, exception, dialog and complete teardown error journals are empty. Independent read-only verification confirmed all exact owned app/backend PIDs absent.
+
+The runtime checks preserve the unrelated actual editor, document, selection, Undo/Redo, history, pin and pane owners. The native/OPFS note is a controlled unsaved draft; cache-only remains readonly. Full acknowledged preference documents retain opaque data. Other synthetic note/plugin/configuration bytes remain exact, and all cache blobs remain exact. The held configuration-writer port records real pending/call/ack behavior; it does not replace the storage provider.
+
+Focused private verification passed 308 tests across 15 Settings modules, with TypeScript exit0. Independent final source review passed 16 ownership replays and routes47/controller60 component tests. These focused counts overlap the integrated default suite and must not be added to its total. Exact earlier source-bound red tests, failed independent reviews, frozen packets and raw preimages are retained. The final component tests cover failed-close recovery and foreign-owner refusal through declared DOM/provider ports; the actual app cohorts cover ordinary held-save navigation and pending auxiliary close with successful acknowledgement.
+
+`settings-apps-1` is an intermediate C2 native pass followed by a collector-only OPFS initial-dialog race; it is not final acceptance. `settings-apps-2` is an excluded final-source attempt stopped by the collector's misspelled `.settings-page-titlebar` screenshot selector. The functional move assertion passed before that failure. Ready7 retains ready6 preimages and corrects only the selector to `.setting-page-titlebar`; assertions, counts and normal teardown/error/window gates are unchanged. `settings-apps-3` is the accepted complete three-provider replay.
+
+Comparison is confined to the supplied authorized Obsidian 1.12.7 artifact and retained exact selected components/English/defaults. Global preference search is a Slopsidian extension: the supplied original Settings modal has no corresponding global preference search. These are synthetic local captures, not deployment or full original-application parity evidence. Equal visible labels can still give equal visible breadcrumbs; exact occurrence ownership is proved by route/owner fields. Narrow captures use a 680x840 desktop viewport. Native/OPFS narrow modal screenshots retain a scrolled sidebar position and a normal workspace-import notice; the principal Back/filter/disabled/Manage controls remain legible. No physical mobile, DPI, screen-reader or universal plugin claims are made.
+
+Remaining broader-parent work includes original Editor controls (Always focus new tabs, strict line breaks, properties-in-document, indentation guides, RTL and Vim), some native Appearance/system controls, original General/update/language/help/CLI/license dispositions, exact original page icons/order/section sorting, and additional original-word search aliases. Preserved `useTab`/fresh-vault ribbon defaults and empty-snippet wording differ from the original and need separate product decisions. All 18 Files preferences are delivered by already closed children and are not reopened by this child. The source-bound page/preference inventory records platform-gated rows and dynamic/unresolved entries rather than treating a raw factory count as simultaneously visible preferences.
+
+Reproduce after Root's approved build/package verification:
+
+```text
+node settings-validation.mjs --candidate=<final candidate-3> --output=<fresh owned campaign output> --host=all --root-authorized
+node settings-review.mjs --candidate=<same candidate> --report=<output/report.json> --inspection=<actual-eyed image-inspection.json> --output=<fresh independent-review.json>
+```
+
+The runner and reviewer refuse foreign source models, reused outputs, invalid owned-window identities, unexpected provider writes, nonempty final error journals and forced teardown. Inspection metadata must bind all actual screenshot paths/hashes/capture pointers; it must never be copied forward to unseen images.

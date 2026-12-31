@@ -1,0 +1,64 @@
+✔ native exclusion null / Draft/Note.md (466.9763ms)
+✔ native exclusion null / archive.md (0.5895ms)
+✔ native exclusion ["Archive/"] / Archive/Note.md (0.7517ms)
+✔ native exclusion ["Archive/"] / archive/Note.md (0.4652ms)
+✔ native exclusion ["Archive/"] / Archives/Note.md (0.7048ms)
+✔ native exclusion ["Archive/"] / X/Archive/Note.md (0.3192ms)
+✔ native exclusion ["Note"] / Note.md (0.4187ms)
+✔ native exclusion ["Note"] / notes/a.md (0.4602ms)
+✔ native exclusion ["Note"] / X/Note.md (0.6531ms)
+✔ native exclusion ["Note"] / Another Note.md (0.2631ms)
+✔ native exclusion ["a.b","a*b"] / a.b.md (0.2249ms)
+✔ native exclusion ["a.b","a*b"] / axb.md (0.5011ms)
+✔ native exclusion ["a.b","a*b"] / a*b.md (0.2286ms)
+✔ native exclusion ["a.b","a*b"] / aaab.md (0.2349ms)
+✔ native exclusion [" /drafts?\\// ",""] / Draft/One.md (2.6066ms)
+✔ native exclusion [" /drafts?\\// ",""] / x/drafts/a.md (0.5319ms)
+✔ native exclusion [" /drafts?\\// ",""] / a.md (0.1727ms)
+✔ native exclusion ["/[/","Good/"] / Bad/a.md (0.2523ms)
+✔ native exclusion ["/[/","Good/"] / Good/a.md (0.1358ms)
+✔ native exclusion ["/x/i","//","  "] / /x/i.md (0.0761ms)
+✔ native exclusion ["/x/i","//","  "] / xx.md (0.0767ms)
+✔ native exclusion ["/x/i","//","  "] / //a.md (0.079ms)
+✔ native exclusion ["/\\.png$/"] / asset.PNG (0.3168ms)
+✔ native exclusion ["/\\.png$/"] / x.png.md (0.1617ms)
+✔ native exclusion ["/\\.png$/"] / x/asset.png (0.0986ms)
+✔ filter replacement invalidates positive and negative cached matches without changing raw imported values (1.6016ms)
+✔ unsupported imports are reported without inventing exclusion rules or rewriting their values (0.9504ms)
+✔ pathological imported regex execution is bounded and reported while ordinary filters still work (21.7598ms)
+✔ queued filters own their input and merge acknowledged opaque configuration without saved aliases (3.2318ms)
+✔ retired queued exclusion edits never reach their configuration provider (1.5603ms)
+✖ exclusions retain full metadata/link resolution while tags and graph omit the excluded node (65.0653ms)
+✔ empty link suggestions hide excluded notes; typed queries retain and downrank their names and aliases (2.6551ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 31
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 870.1515
+
+✖ failing tests:
+
+test at tests\excluded-files.test.mjs:65:1
+✖ exclusions retain full metadata/link resolution while tags and graph omit the excluded node (65.0653ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'Archive/Hidden.md',
+      'Visible.md'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/excluded-files.test.mjs:76:173)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Archive/Hidden.md', 'Visible.md' ],
+    expected: [ 'Visible.md' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

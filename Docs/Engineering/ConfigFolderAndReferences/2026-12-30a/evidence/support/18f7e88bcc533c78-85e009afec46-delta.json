@@ -1,0 +1,75 @@
+{
+  "kind": "Current actual Settings/Setting/FileSettings regression and exact original Advanced row-order correction",
+  "beforeSource": "72741b05019510daad61b0260aa821597ce41b1efb41ee4e05ea3d69ba35c193",
+  "delta": [
+    {
+      "path": "client/file-settings.ts",
+      "before": {
+        "archive": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-config-references-2026-12-30a\\candidate-4-source.zip",
+        "rawSha256": "236205dee1b595078052037a526f596e4c051049017c6afde27cb5767f782bdb",
+        "normalizedSha256": "236205dee1b595078052037a526f596e4c051049017c6afde27cb5767f782bdb",
+        "bytes": 25913
+      },
+      "after": {
+        "bytes": 25913,
+        "rawSha256": "1eac563f66b8ef562a25deb6eab279b8f371ea18498ba21d4ade42b5215d0c6a",
+        "normalizedSha256": "1eac563f66b8ef562a25deb6eab279b8f371ea18498ba21d4ade42b5215d0c6a"
+      }
+    },
+    {
+      "path": "client/settings.ts",
+      "before": {
+        "archive": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-config-references-2026-12-30a\\candidate-4-source.zip",
+        "rawSha256": "1909bc90870bfa0c9c3bc9761f1fd6976ff799e3a4747370b7a9f39fcb8919aa",
+        "normalizedSha256": "1909bc90870bfa0c9c3bc9761f1fd6976ff799e3a4747370b7a9f39fcb8919aa",
+        "bytes": 30337
+      },
+      "after": {
+        "bytes": 30526,
+        "rawSha256": "ffdb96babf8ccc108586750be6e473711ae74fb88644e115271837fc42472fbf",
+        "normalizedSha256": "ffdb96babf8ccc108586750be6e473711ae74fb88644e115271837fc42472fbf"
+      }
+    },
+    {
+      "path": "tests/settings-custom-disabled.test.mjs",
+      "before": null,
+      "after": {
+        "bytes": 7969,
+        "rawSha256": "b900095591188a20be87eaa5dc854bf42e002e0e92ed5f200c51e75b6c13f0f1",
+        "normalizedSha256": "b900095591188a20be87eaa5dc854bf42e002e0e92ed5f200c51e75b6c13f0f1"
+      }
+    },
+    {
+      "path": "tools/default-test-files.mjs",
+      "before": {
+        "archive": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-config-references-2026-12-30a\\candidate-4-source.zip",
+        "rawSha256": "6535d5775c001af87d0d1d5d0076d5200254bf5e3768cdbf8eb82c991818228a",
+        "normalizedSha256": "13fd11556299907fa1f2748ff33460d7b7d24f9335031289368bc472d8eac7e4",
+        "bytes": 14496
+      },
+      "after": {
+        "bytes": 14542,
+        "rawSha256": "c409d2f1d63ff4b31fa54213a5fdf6dbce5370c96aa360eb99361e13ee0f1e26",
+        "normalizedSha256": "472649ac2d136291c9542e71f281815644230ad477b1eb63a95b6fff976885f8"
+      }
+    }
+  ],
+  "regressions": {
+    "red-before": {
+      "path": "red-before.log",
+      "sha256": "875bea25b41d8d5572f0593a36982f0d94838eec26687458a7df412b647b6357",
+      "tests": 4,
+      "passed": 1,
+      "failed": 3
+    },
+    "green-after": {
+      "path": "green-after.log",
+      "sha256": "17907b4a702a8834501f6eab70c48a683d55d879ffc22e0b1f287ef26fe14ed7",
+      "tests": 124,
+      "passed": 124,
+      "failed": 0
+    }
+  },
+  "scope": "No UI/Setting classes are stubbed. Only node/document/event ports are synthetic; the real SettingTab and component render/refresh methods run. No host launches establish acceptance here.",
+  "behavior": "An absent row-level disabled policy no longer overwrites custom control state. Explicit row disabled predicates continue to toggle components. The SDK Setting.setDisabled imperative contract is unchanged. Advanced rows follow retained supplied-reference order Excluded/Override/URI/Rebuild."
+}

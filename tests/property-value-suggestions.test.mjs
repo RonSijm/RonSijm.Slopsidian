@@ -31,6 +31,7 @@ const editField = row => { row.focusValue?.(); return row.valueEl.querySelector(
 function fixture(source = '---\nstatus: Open\ntags: [shared]\nlabels: [kept]\n---\nBody.\n', sourcePath = "Source.md") {
   const documents = new Map(), files = new Map(), sessions = new Map(), config = new Map();
   const app = { vault: { rootPath: "fixture", readOnly: false, getFileByPath: path => files.get(path) ?? null, getFiles: () => [...files.values()], getConfig: name => config.get(name) }, workspace: { sessions, isChangingFiles: false }, metadataCache: { getDocument: path => documents.get(path), getDocuments: () => [...documents.values()], fileToLinktext: (target, source, omit) => feature.fileLinktext([...files.values()], target.path, source, omit, config.get("newLinkFormat")), resolveReference: (link, source) => feature.resolveLink([...files.values()], link.link, source) }, core: { isEnabled: () => true }, changingVault: false };
+  app.metadataCache.isUserIgnored = () => false;
   const add = (path, text) => { const file = { path, extension: "md", vault: app.vault }; files.set(path, file); documents.set(path, { document: { file: { path } }, text, cache: feature.parseMarkdown(text), missing: false }); return file; };
   const file = add(sourcePath, source);
   const choices = (query = "", key = "status", widget = "text", existing = []) => feature.propertyValueChoices(app, file, key, widget, existing, query);

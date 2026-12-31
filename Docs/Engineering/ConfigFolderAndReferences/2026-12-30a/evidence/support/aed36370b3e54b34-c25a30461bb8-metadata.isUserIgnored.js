@@ -1,0 +1,1 @@
+function(e){var t=this.userIgnoreFilters,n=this.userIgnoreFilterCache;if(!t)return!1;if(Object.hasOwn(n,e))return n[e];for(var i=!1,r=0,o=t;r<o.length;r++){if(o[r].test(e)){i=!0;break}}return n[e]=i,i}

@@ -1,4 +1,4 @@
-import { GitHubError, GitHubReader, MAX_GITHUB_FILE_BYTES, type GitHubMount } from "../plugins/github-vault/provider";
+import { GitHubError, GitHubReader, MAX_GITHUB_FILE_BYTES, githubConfigurationDirectory, type GitHubMount } from "../plugins/github-vault/provider";
 import { copyViewData, type PluginManifest, type PluginSource } from "./contracts";
 import { isPluginId } from "./plugin-id";
 
@@ -16,6 +16,7 @@ export class GitHubVaultSettings {
   readonly plugins: PluginManifest[] = [];
   private readonly parsed = new Map<string, Promise<unknown>>();
   constructor(private readonly reader: GitHubReader, readonly mount: GitHubMount, private readonly cached: boolean) {}
+  get configDir(): string { return githubConfigurationDirectory(this.mount.configDir ?? ".obsidian"); }
   version(path: string): string | null { const file = this.mount.configurationFiles?.find(file => file.path === path); return file ? "git:" + file.sha : null; }
   async text(path: string, limit = MAX_GITHUB_FILE_BYTES): Promise<string | null> {
     const file = this.mount.configurationFiles?.find(file => file.path === path);
@@ -40,19 +41,19 @@ export class GitHubVaultSettings {
     return structuredClone(await operation);
   }
   async configuration(id: string): Promise<Record<string, unknown>> {
-    const value = await this.json(`.obsidian/${id}.json`, {});
-    if (!value || typeof value !== "object" || Array.isArray(value)) throw new GitHubError(`.obsidian/${id}.json must contain a JSON object.`, 422);
+    const value = await this.json(`${this.configDir}/${id}.json`, {});
+    if (!value || typeof value !== "object" || Array.isArray(value)) throw new GitHubError(`${this.configDir}/${id}.json must contain a JSON object.`, 422);
     return value as Record<string, unknown>;
   }
   async enablement(): Promise<Record<string, boolean>> {
-    const value = await this.json(".obsidian/core-plugins.json", {});
+    const value = await this.json(this.configDir + "/core-plugins.json", {});
     if (Array.isArray(value) && value.every(id => typeof id === "string")) return Object.fromEntries(value.map(id => [id, true]));
-    if (!value || typeof value !== "object" || Array.isArray(value) || Object.values(value).some(enabled => typeof enabled !== "boolean")) throw new GitHubError(".obsidian/core-plugins.json must contain plugin IDs or Boolean enablement values.", 422);
+    if (!value || typeof value !== "object" || Array.isArray(value) || Object.values(value).some(enabled => typeof enabled !== "boolean")) throw new GitHubError(this.configDir + "/core-plugins.json must contain plugin IDs or Boolean enablement values.", 422);
     return value as Record<string, boolean>;
   }
   async loadManifests(): Promise<void> {
     const ids = [...new Set((this.mount.configurationFiles ?? []).flatMap(file => {
-      const match = /^\.obsidian\/plugins\/([^/]+)\//.exec(file.path); return match ? [match[1]] : [];
+      const prefix = this.configDir + "/plugins/", tail = file.path.startsWith(prefix) ? file.path.slice(prefix.length) : ""; return tail.includes("/") ? [tail.slice(0, tail.indexOf("/"))] : [];
     }))];
     if (ids.length > 4096) throw new GitHubError("This vault has more than 4096 plugin directories.", 413);
     let cursor = 0;
@@ -61,12 +62,12 @@ export class GitHubVaultSettings {
         const id = ids[cursor++];
         try {
           githubPluginId(id);
-          const value = await this.json(`.obsidian/plugins/${id}/manifest.json`, null);
+          const value = await this.json(`${this.configDir}/plugins/${id}/manifest.json`, null);
           if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("The plugin is missing a valid manifest.json.");
           const raw = value as Record<string, unknown>;
           if (raw.id !== id || ["name", "version", "description"].some(key => typeof raw[key] !== "string") || !String(raw.name).trim() || !String(raw.version).trim() || raw.isDesktopOnly !== undefined && typeof raw.isDesktopOnly !== "boolean") throw new Error("The plugin manifest must match its folder and provide valid name, version, description and isDesktopOnly fields.");
-          if (!this.version(`.obsidian/plugins/${id}/main.js`)) throw new Error("The plugin is missing main.js.");
-          const manifest: PluginManifest = { id, name: String(raw.name), version: String(raw.version), description: String(raw.description), isDesktopOnly: raw.isDesktopOnly === true, error: null, dir: `.obsidian/plugins/${id}` };
+          if (!this.version(`${this.configDir}/plugins/${id}/main.js`)) throw new Error("The plugin is missing main.js.");
+          const manifest: PluginManifest = { id, name: String(raw.name), version: String(raw.version), description: String(raw.description), isDesktopOnly: raw.isDesktopOnly === true, error: null, dir: `${this.configDir}/plugins/${id}` };
           for (const key of ["author", "authorUrl", "minAppVersion"] as const) {
             if (raw[key] !== undefined && typeof raw[key] !== "string") throw new Error("Invalid manifest field: " + key);
             if (typeof raw[key] === "string") manifest[key] = raw[key];
@@ -88,7 +89,7 @@ export class GitHubVaultSettings {
     return manifest;
   }
   async source(id: string): Promise<PluginSource> {
-    const manifest = this.plugin(id), base = `.obsidian/plugins/${id}`;
+    const manifest = this.plugin(id), base = `${this.configDir}/plugins/${id}`;
     const [code, css] = await Promise.all([this.text(base + "/main.js"), this.text(base + "/styles.css")]);
     if (code === null) throw new GitHubError("The plugin is missing main.js.", 404);
     return { manifest: structuredClone(manifest), code, css };

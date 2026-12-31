@@ -1,0 +1,363 @@
+✖ property method references preserve direct and computed File.hasProperty results without changing ordinary string arguments (42.0199ms)
+✖ property provenance follows a File-valued formula: file("Target") (8.1786ms)
+✖ property provenance follows a File-valued formula: if(selector == "score", file("Target"), file("Peer")) (5.3713ms)
+✖ property provenance follows a File-valued formula: link("Target").asFile() (5.1596ms)
+✖ ambiguous affected formula owners refuse while ordinary nested metadata and unrelated property methods retain their source (2.1994ms)
+✖ File-valued formula property references preserve ignored target classification and reject a mixed migration before authoring (6.1219ms)
+✖ property rename composes proved File method and formula-File references into its single acknowledged aggregate (37.5254ms)
+✖ affected ambiguous formula property owner refuses before any frontmatter/configuration/storage mutation (6.6065ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 602.758
+
+✖ failing tests:
+
+test at tests\bases-reference-rewrite.test.mjs:76:1
+✖ property method references preserve direct and computed File.hasProperty results without changing ordinary string arguments (42.0199ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      columns: [
+        {
+          key: 'formula.Static',
+          label: 'Static',
+  ...
+            {
+  +           text: 'false'
+  -           text: 'true'
+            },
+            {
+  +           text: 'false'
+  -           text: 'true'
+            },
+            {
+              text: 'hasProperty(score)'
+            }
+          ],
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/bases-reference-rewrite.test.mjs:77:565)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { columns: [ [Object], [Object], [Object] ], summaries: [ null, null, null ], rows: [ [Object] ], total: 1, matched: 1, page: 0, pages: 1, groupProperty: null, groups: [], errors: [], warnings: [] },
+    expected: { columns: [ [Object], [Object], [Object] ], summaries: [ null, null, null ], rows: [ [Object] ], total: 1, matched: 1, page: 0, pages: 1, groupProperty: null, groups: [], errors: [], warnings: [] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-reference-rewrite.test.mjs:80:122
+✖ property provenance follows a File-valued formula: file("Target") (8.1786ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      columns: [
+        {
+          key: 'formula.Score',
+          label: 'Score',
+  +       summaryKind: 'other'
+  -       summaryKind: 'number'
+        },
+        {
+          key: 'formula.Has',
+          label: 'Has',
+          summaryKind: 'boolean'
+  ...
+            {
+  +           empty: true,
+  +           text: ''
+  -           text: '7'
+            },
+            {
+  +           text: 'false'
+  -           text: 'true'
+            }
+          ],
+          group: '',
+          groupKey: '',
+          path: 'Peer.md'
+  ...
+            {
+  +           empty: true,
+  +           text: ''
+  -           text: '7'
+            },
+            {
+  +           text: 'false'
+  -           text: 'true'
+            }
+          ],
+          group: '',
+          groupKey: '',
+          path: 'Rows/One.md'
+  ...
+            {
+  +           empty: true,
+  +           text: ''
+  -           text: '7'
+            },
+            {
+  +           text: 'false'
+  -           text: 'true'
+            }
+          ],
+          group: '',
+          groupKey: '',
+          path: 'Target.md'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/bases-reference-rewrite.test.mjs:81:599)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { columns: [ [Object], [Object] ], summaries: [ null, null ], rows: [ [Object], [Object], [Object] ], total: 3, matched: 3, page: 0, pages: 1, groupProperty: null, groups: [], errors: [], warnings: [] },
+    expected: { columns: [ [Object], [Object] ], summaries: [ null, null ], rows: [ [Object], [Object], [Object] ], total: 3, matched: 3, page: 0, pages: 1, groupProperty: null, groups: [], errors: [], warnings: [] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-reference-rewrite.test.mjs:80:122
+✖ property provenance follows a File-valued formula: if(selector == "score", file("Target"), file("Peer")) (5.3713ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      columns: [
+        {
+          key: 'formula.Score',
+          label: 'Score',
+  +       summaryKind: 'other'
+  -       summaryKind: 'number'
+        },
+        {
+          key: 'formula.Has',
+          label: 'Has',
+          summaryKind: 'boolean'
+  ...
+            {
+  +           empty: true,
+  +           text: ''
+  -           text: '11'
+            },
+            {
+  +           text: 'false'
+  -           text: 'true'
+            }
+          ],
+          group: '',
+          groupKey: '',
+          path: 'Peer.md'
+  ...
+            {
+  +           empty: true,
+  +           text: ''
+  -           text: '7'
+            },
+            {
+  +           text: 'false'
+  -           text: 'true'
+            }
+          ],
+          group: '',
+          groupKey: '',
+          path: 'Rows/One.md'
+  ...
+            {
+  +           empty: true,
+  +           text: ''
+  -           text: '11'
+            },
+            {
+  +           text: 'false'
+  -           text: 'true'
+            }
+          ],
+          group: '',
+          groupKey: '',
+          path: 'Target.md'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/bases-reference-rewrite.test.mjs:81:599)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { columns: [ [Object], [Object] ], summaries: [ null, null ], rows: [ [Object], [Object], [Object] ], total: 3, matched: 3, page: 0, pages: 1, groupProperty: null, groups: [], errors: [], warnings: [] },
+    expected: { columns: [ [Object], [Object] ], summaries: [ null, null ], rows: [ [Object], [Object], [Object] ], total: 3, matched: 3, page: 0, pages: 1, groupProperty: null, groups: [], errors: [], warnings: [] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-reference-rewrite.test.mjs:80:122
+✖ property provenance follows a File-valued formula: link("Target").asFile() (5.1596ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      columns: [
+        {
+          key: 'formula.Score',
+          label: 'Score',
+  +       summaryKind: 'other'
+  -       summaryKind: 'number'
+        },
+        {
+          key: 'formula.Has',
+          label: 'Has',
+          summaryKind: 'boolean'
+  ...
+            {
+  +           empty: true,
+  +           text: ''
+  -           text: '7'
+            },
+            {
+  +           text: 'false'
+  -           text: 'true'
+            }
+          ],
+          group: '',
+          groupKey: '',
+          path: 'Peer.md'
+  ...
+            {
+  +           empty: true,
+  +           text: ''
+  -           text: '7'
+            },
+            {
+  +           text: 'false'
+  -           text: 'true'
+            }
+          ],
+          group: '',
+          groupKey: '',
+          path: 'Rows/One.md'
+  ...
+            {
+  +           empty: true,
+  +           text: ''
+  -           text: '7'
+            },
+            {
+  +           text: 'false'
+  -           text: 'true'
+            }
+          ],
+          group: '',
+          groupKey: '',
+          path: 'Target.md'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/bases-reference-rewrite.test.mjs:81:599)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { columns: [ [Object], [Object] ], summaries: [ null, null ], rows: [ [Object], [Object], [Object] ], total: 3, matched: 3, page: 0, pages: 1, groupProperty: null, groups: [], errors: [], warnings: [] },
+    expected: { columns: [ [Object], [Object] ], summaries: [ null, null ], rows: [ [Object], [Object], [Object] ], total: 3, matched: 3, page: 0, pages: 1, groupProperty: null, groups: [], errors: [], warnings: [] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-reference-rewrite.test.mjs:83:1
+✖ ambiguous affected formula owners refuse while ordinary nested metadata and unrelated property methods retain their source (2.1994ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/bases-reference-rewrite.test.mjs:84:280)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /prov|ambig|cycle|owner/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\bases-reference-rewrite.test.mjs:87:1
+✖ File-valued formula property references preserve ignored target classification and reject a mixed migration before authoring (6.1219ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/bases-reference-rewrite.test.mjs:88:507)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /excluded|mix|prov/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\bases-reference-transaction.test.mjs:84:1
+✖ property rename composes proved File method and formula-File references into its single acknowledged aggregate (37.5254ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'Old.md',
+  -   'Catalog.base'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/bases-reference-transaction.test.mjs:85:427)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Old.md' ],
+    expected: [ 'Old.md', 'Catalog.base' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-reference-transaction.test.mjs:87:1
+✖ affected ambiguous formula property owner refuses before any frontmatter/configuration/storage mutation (6.6065ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/bases-reference-transaction.test.mjs:88:281)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /prov|ambig|owner/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }

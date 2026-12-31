@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-per-provider-executed-driver-final-verifier",
+  "before": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\verify-bases-runtime-v8.mjs",
+    "sha256": "3c3c708fac9c63531f7f58c9868c0817154a66f3c4c1a6abf3f0449bc1940ff1",
+    "bytes": 20084
+  },
+  "after": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\verify-bases-runtime-mixed-v9.mjs",
+    "sha256": "3fcdb21edccb703e6732fe6e1fde71c4d3366575abee1cb091f43248687bf249",
+    "bytes": 21559
+  },
+  "edits": [
+    {
+      "before": "import assert from 'node:assert/strict';",
+      "after": "import assert from 'node:assert/strict';\nimport {verifyUiActionObservations} from './verify-ui-action-observations-v9.mjs';"
+    },
+    {
+      "before": "driverHash='43c973497b6fe0682d5ef30e19fdaaab7d609fff7c1e323f3e2d07843e820aa3'",
+      "after": "driverHashes={native:'43c973497b6fe0682d5ef30e19fdaaab7d609fff7c1e323f3e2d07843e820aa3',opfs:'03e144b2f1ecbc09d8f5e31c201b51e14fb8f3417627f3bf52458b640c39c06a'}"
+    },
+    {
+      "before": "for(const[host,dir]of[['native',options.native],['opfs',options.opfs]]){",
+      "after": "for(const[host,dir]of[['native',options.native],['opfs',options.opfs]]){const driverHash=driverHashes[host];"
+    },
+    {
+      "before": "const observed=JSON.parse(await anchor(join(dir,'retained-ack-observations.json')));assert.equal(observed.status,'original-operation-acknowledged-observations-retained');assert.deepEqual(observed.errors,[]);const probe=observed.renderer;assert.ok(probe?.initial&&probe?.final);assert.deepEqual(probe.probeErrors,[]);assert.equal(probe.droppedEvents,0);assert.deepEqual(probe.pendingPosttasks,[]);assert.ok(probe.geometry.length>0&&probe.geometry.length<=96);assert.equal(probe.events.length,15);assert.deepEqual(observed.transport.map(entry=>entry.params.type),['mouseMoved','mousePressed','mouseReleased']);for(const entry of observed.transport){assert.equal(entry.sameThis,true);assert.equal(entry.params.x,observed.transport[0].params.x);assert.equal(entry.params.y,observed.transport[0].params.y)}for(const type of['pointerdown','mousedown','pointerup','mouseup','click']){const events=probe.events.filter(entry=>entry.kind==='event'&&entry.type===type);assert.deepEqual(events.map(entry=>entry.phase),['capture','bubble']);for(const event of events){assert.equal(event.isTrusted,true);assert.equal(event.createContainsTarget,true);assert.equal(event.defaultPrevented,false)}const post=probe.events.find(entry=>entry.kind==='posttask'&&entry.type===type);assert.ok(post);assert.equal(post.bubbleSeen,true);assert.equal(post.defaultPrevented,false)}assert.equal(probe.initial.identity.sameModalReview,true);assert.equal(probe.initial.identity.sameWriterReview,true);assert.equal(probe.initial.review.started,false);assert.equal(probe.initial.review.receipt.attempted,false);assert.equal(probe.initial.review.receipt.completed,false);assert.equal(probe.initial.review.receipt.document,null);const click=probe.events.find(entry=>entry.kind==='event'&&entry.type==='click'&&entry.phase==='bubble');assert.equal(click.snapshot.review.started,true);assert.equal(click.snapshot.modal.busy,true);assert.equal(probe.final.identity.sameModalReview,true);assert.equal(probe.final.review.closed,true);assert.equal(probe.final.review.receipt.completed,true);assert.equal(probe.final.review.receipt.document.path,'Rows/Retained ACK Ω.md');assert.equal(probe.final.writer.callsCount,1);assert.equal(probe.final.writer.acksCount,1);\n\n assert.ok(probe.initial.notice&&probe.final.notice&&probe.notice);assert.deepEqual(probe.notice.errors,[]);assert.equal(probe.notice.dropped,0);assert.equal(probe.notice.errorDropped,0);assert.equal(probe.notice.bindingDropped,0);assert.ok(probe.notice.records.length<=32&&probe.notice.bindings<=4);assert.ok([0,1].includes(probe.notice.initialContainerCount));if(probe.notice.initialContainerCount===1)assert.ok(probe.notice.bindings>=1);for(const frame of probe.geometry){assert.ok(frame.notice);assert.equal(typeof frame.modalClass,'string')}assert.equal(r.retainedAckObservation.probeErrors,0);assert.equal(r.retainedAckObservation.noticeProbeErrors,0);assert.equal(r.retainedAckObservation.noticeDropped,0);assert.equal(r.retainedAckObservation.noticeBindingDropped,0);\n",
+      "after": "let actionObservationVerification=null;if(host==='native'){const observed=JSON.parse(await anchor(join(dir,'retained-ack-observations.json')));assert.equal(observed.status,'original-operation-acknowledged-observations-retained');assert.deepEqual(observed.errors,[]);const probe=observed.renderer;assert.ok(probe?.initial&&probe?.final);assert.deepEqual(probe.probeErrors,[]);assert.equal(probe.droppedEvents,0);assert.deepEqual(probe.pendingPosttasks,[]);assert.ok(probe.geometry.length>0&&probe.geometry.length<=96);assert.equal(probe.events.length,15);assert.deepEqual(observed.transport.map(entry=>entry.params.type),['mouseMoved','mousePressed','mouseReleased']);for(const entry of observed.transport){assert.equal(entry.sameThis,true);assert.equal(entry.params.x,observed.transport[0].params.x);assert.equal(entry.params.y,observed.transport[0].params.y)}for(const type of['pointerdown','mousedown','pointerup','mouseup','click']){const events=probe.events.filter(entry=>entry.kind==='event'&&entry.type===type);assert.deepEqual(events.map(entry=>entry.phase),['capture','bubble']);for(const event of events){assert.equal(event.isTrusted,true);assert.equal(event.createContainsTarget,true);assert.equal(event.defaultPrevented,false)}const post=probe.events.find(entry=>entry.kind==='posttask'&&entry.type===type);assert.ok(post);assert.equal(post.bubbleSeen,true);assert.equal(post.defaultPrevented,false)}assert.equal(probe.initial.identity.sameModalReview,true);assert.equal(probe.initial.identity.sameWriterReview,true);assert.equal(probe.initial.review.started,false);assert.equal(probe.initial.review.receipt.attempted,false);assert.equal(probe.initial.review.receipt.completed,false);assert.equal(probe.initial.review.receipt.document,null);const click=probe.events.find(entry=>entry.kind==='event'&&entry.type==='click'&&entry.phase==='bubble');assert.equal(click.snapshot.review.started,true);assert.equal(click.snapshot.modal.busy,true);assert.equal(probe.final.identity.sameModalReview,true);assert.equal(probe.final.review.closed,true);assert.equal(probe.final.review.receipt.completed,true);assert.equal(probe.final.review.receipt.document.path,'Rows/Retained ACK Ω.md');assert.equal(probe.final.writer.callsCount,1);assert.equal(probe.final.writer.acksCount,1);\n\n assert.ok(probe.initial.notice&&probe.final.notice&&probe.notice);assert.deepEqual(probe.notice.errors,[]);assert.equal(probe.notice.dropped,0);assert.equal(probe.notice.errorDropped,0);assert.equal(probe.notice.bindingDropped,0);assert.ok(probe.notice.records.length<=32&&probe.notice.bindings<=4);assert.ok([0,1].includes(probe.notice.initialContainerCount));if(probe.notice.initialContainerCount===1)assert.ok(probe.notice.bindings>=1);for(const frame of probe.geometry){assert.ok(frame.notice);assert.equal(typeof frame.modalClass,'string')}assert.equal(r.retainedAckObservation.probeErrors,0);assert.equal(r.retainedAckObservation.noticeProbeErrors,0);assert.equal(r.retainedAckObservation.noticeDropped,0);assert.equal(r.retainedAckObservation.noticeBindingDropped,0);\n}else{actionObservationVerification=await verifyUiActionObservations({report:r,reportPath:path,source,anchor});}\n"
+    },
+    {
+      "before": "assert.match(refused.status,/Creation was not attempted.[sS]*Close and review again./);",
+      "after": "assert.equal(refused.status,'Creation was not attempted. The base or its query changed. Close and review again.');"
+    },
+    {
+      "before": "normalShutdown:true,acknowledgedTransportClose",
+      "after": "normalShutdown:true,collectorSha256:driverHash,actionObservationVerification,acknowledgedTransportClose"
+    },
+    {
+      "before": "driverSha256:driverHash,groups:58",
+      "after": "driverBindings:driverHashes,groups:58"
+    },
+    {
+      "before": "const result={status:",
+      "after": "const reversalProofPath=join(directory,'all-action-driver-v9/proof-and-delta.json'),reversal=JSON.parse(await anchor(reversalProofPath));assert.equal(reversal.after.sha256,driverHashes.opfs);assert.equal(reversal.before.sha256,driverHashes.native);let restored=(await anchor(join(options.opfs,'executed-collector.mjs'))).toString();for(const edit of [...reversal.edits].reverse())restored=restored.replace(edit.after,()=>edit.before);assert.equal(sha(restored),driverHashes.native);assert.equal(restored,(await readFile(join(options.native,'executed-collector.mjs'))).toString());const guard3=(await anchor(reversal.guard.path)).toString(),guardRestored=guard3.slice(reversal.guardEdits.addedImport.length).replace(reversal.guardEdits.after,()=>reversal.guardEdits.before);assert.equal(sha(guardRestored),reversal.guard.beforeSha256);assert.equal(reversal.originalGroups,29);assert.equal(reversal.originalAckCreates,15);assert.equal(reversal.originalRawFiles,48);assert.equal(reversal.originalOwnerWitnesses,30);\nconst result={status:"
+    }
+  ],
+  "byteExactReversalVerified": true,
+  "scope": "Strict original native8 and observed OPFS9 use different explicitly pinned collector bytes on the same D3 source. All29groups/15ACK/48files/30owner witnesses/query/first-free/create-only/10snormal hidden/error checks retained per host. Native retained/Notice verification preserved; OPFS verifies all54complete unsaturated actions and exact driver9→8/guard3→2 reversal. Status regex escaping typo corrected to exact fixed message equality. No app/runtime/source change or original timeout attribution."
+}

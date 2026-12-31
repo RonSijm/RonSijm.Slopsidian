@@ -55,11 +55,12 @@ function gestureFixture(){
   const scrollDOM=Object.assign(new EventTarget(),{closest:()=>({})}),dom={ownerDocument:first};
   let extension=api.livePreview(context(false)),state=EditorState.create({doc:'```js\nvalue\n```\n\nEnd',selection:{anchor:20},extensions:[history(),compartment.of(extension)]}),dispatches=0;
   const view={dom,scrollDOM,root:first,hasFocus:false,get state(){return state},dispatch(spec){dispatches++;state=state.update(spec).state}};
-  const create=()=>extension.find(value=>value instanceof ViewPlugin).create(view);let plugin=create();
+  const create=()=>extension.filter(value=>value instanceof ViewPlugin).map(value=>value.create(view));let plugins=create();
+  const destroy=()=>{const retiring=plugins;plugins=[];for(const plugin of retiring)plugin.destroy?.()};
   const owner={metadataEditor:{closeMenus(){}},reading:{closeSearch(){},clear(){}},editor:{cm:view,moveToDocument(doc){dom.ownerDocument=doc;view.root=doc}},
-    configureLivePreview(){plugin.destroy();extension=api.livePreview(context(false));state=state.update({effects:compartment.reconfigure(extension)}).state;plugin=create();},refreshReading(){}};
+    configureLivePreview(){destroy();extension=api.livePreview(context(false));state=state.update({effects:compartment.reconfigure(extension)}).state;plugins=create();},refreshReading(){}};
   const mouse=(target,type)=>{const event=new Event(type);Object.defineProperty(event,'button',{value:0});target.dispatchEvent(event)};
-  return{first,second,view,owner,mouse,get dispatches(){return dispatches},destroy(){plugin.destroy()}};
+  return{first,second,view,owner,mouse,get dispatches(){return dispatches},destroy};
 }
 test('moving a live editor to another document resets its held gesture and binds release to the new document',async()=>{const f=gestureFixture();try{const doc=f.view.state.doc,selection=f.view.state.selection.toJSON(),widget=stateControls(f.view.state)[0];f.mouse(f.view.scrollDOM,'mousedown');assert.equal(f.dispatches,1);api.MarkdownView.prototype.onWindowMoved.call(f.owner,f.second);assert.notEqual(stateControls(f.view.state)[0],widget);const before=f.dispatches;f.mouse(f.first,'mouseup');await new Promise(resolve=>setTimeout(resolve,70));assert.equal(f.dispatches,before);f.mouse(f.view.scrollDOM,'mousedown');assert.equal(f.dispatches,before+1);f.mouse(f.second,'mouseup');await new Promise(resolve=>setTimeout(resolve,70));assert.equal(f.dispatches,before+2);assert.equal(f.view.state.doc,doc);assert.deepEqual(f.view.state.selection.toJSON(),selection);assert.equal(undoDepth(f.view.state),0);assert.equal(redoDepth(f.view.state),0);}finally{f.destroy()}});
 test('ordinary editor widgets keep their immediate edit/resource lifecycle outside code-copy gestures',()=>{const f=gestureFixture();try{f.view.scrollDOM.closest=()=>null;f.mouse(f.view.scrollDOM,'mousedown');assert.equal(f.dispatches,0);f.view.dispatch({selection:{anchor:8},effects:api.liveCodeFocusChanged.of(true)});assert.equal(stateControls(f.view.state).length,0);}finally{f.destroy()}});

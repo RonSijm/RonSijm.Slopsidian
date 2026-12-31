@@ -1,0 +1,78 @@
+{
+  "scope": "C3 visual-only source correction; all functional C2 code/tests unchanged. New unique runtime outputs preserve prior failures.",
+  "files": [
+    {
+      "path": "mixed-copyto-product-c3.mjs",
+      "originalSha256": "74e366015c2416a6fefa31f54957c0fd4d59f55e04a5d6535de6b23541bf03ce",
+      "sha256": "fbac51a4673ba6750f804b4367b319bd21c702b98b851a62a5662849dec256e1",
+      "changes": [
+        "Approved fixture cleanup sequencing: await prior metadata scan, remove only injected owned empty directory, then await fresh scan.",
+        "All controlled pre-storage faults, storage/partial/byte/owner and final error assertions unchanged; no production retry or suppressed diagnostics."
+      ]
+    },
+    {
+      "path": "mixed-copyto-scenarios-c3.mjs",
+      "originalSha256": "18f61ef90315abeda37973c503041a1f87a3b4b7a081e7b5a5d59c77e5746fc2",
+      "sha256": "b6b90b3739783d218034b5126b46aba19f9e408b2dd50178fc6b8c9a8153c74e",
+      "changes": [
+        "Use explicitly sequenced owned fixture restoration."
+      ]
+    },
+    {
+      "path": "parity-native-c3.mjs",
+      "originalSha256": "0e7fd15c9d92866f12144029d661f3c0d93a1dd3ee1a5206cc1e8f8c929ea0b1",
+      "sha256": "56416e54e2fce18b6833cce5f356d97ff9b18ed1ab41931cbc58a8bd916536f6",
+      "changes": [
+        "Current C3 assets and unchanged full workflow with added actual selected-row style assertions."
+      ]
+    },
+    {
+      "path": "copyto-native-c3.mjs",
+      "originalSha256": "9d03e8ff1b36bb6d76a13c1e0993a6171e2313943b9f052e6d25c661f3f6b782",
+      "sha256": "ada1a427d72e79bda5a23d2e200454ef7ac207f0d71939ff055681e6bba9b1b5",
+      "changes": [
+        "Current C3 assets and approved exact-fixture cleanup fence."
+      ]
+    },
+    {
+      "path": "move-native-c3.mjs",
+      "originalSha256": "ada1a427d72e79bda5a23d2e200454ef7ac207f0d71939ff055681e6bba9b1b5",
+      "sha256": "4ddfe05ad2c196441ee97247b9bf4cbab8117413acfbf71f1197a7c5481dd3d6",
+      "changes": [
+        "Unique native output; CLI chooses --file-move with existing source/reference/mixed-partial acceptance workflow."
+      ]
+    },
+    {
+      "path": "parity-opfs-c3.mjs",
+      "originalSha256": "cbfb7a0c348ad0c81ffd282e3a734d1d6e63af768adf74949b7f0fae7a46d8df",
+      "sha256": "2bc135d5da695fe653049867097e8762612ed8c65a23452097fccf0dea304521",
+      "changes": [
+        "Current C3 assets and unchanged full workflow with added actual selected-row style assertions."
+      ]
+    },
+    {
+      "path": "copyto-opfs-c3.mjs",
+      "originalSha256": "b2ea4e230dfaf47a273e3aa586fc7f8a1be4c6a5bbb603440cc59242f2e6f68a",
+      "sha256": "8cfc8e458102e069634a4121ce3edf418584fa167a9b06250eb1079f53d02c4e",
+      "changes": [
+        "Current C3 assets and approved exact-fixture cleanup fence."
+      ]
+    },
+    {
+      "path": "parity-readonly-c3.mjs",
+      "originalSha256": "4aeabf6f29d3515aae9dd47ff5066e1be501074ab328420d11b8ea6df7feaf46",
+      "sha256": "97e61ce1e6997d72abd99443122cee2383db692af8553fab9268cd06aa378858",
+      "changes": [
+        "Current C3 assets and unchanged full workflow with added actual selected-row style assertions."
+      ]
+    },
+    {
+      "path": "copyto-readonly-c3.mjs",
+      "originalSha256": "7871a4d75e526304c97e3b25d1964b437474e8317ce543eedcf51543bf85f5c2",
+      "sha256": "dcbe5371119f3022112e8eea1da757d5b9c45363d6751862fdd3998e7b0a78ad",
+      "changes": [
+        "Current C3 assets and approved exact-fixture cleanup fence."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+✖ all queued controllers refuse a real same-root beginSelection even when the identical snapshot retains every other identity (691.6395ms)
+✖ same-object configuration clear, replaced configuration provider and changed config directory retire queued controller writes (4.5384ms)
+✖ acknowledged writes retain their receipt but cannot adopt into a same-root replacement selection or configuration owner (9.3993ms)
+✖ an earlier same-root configuration read cannot republish into a new vault or configuration selection (4.321ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 973.1641
+
+✖ failing tests:
+
+test at tests\bookmark-targets.test.mjs:261:1
+✖ all queued controllers refuse a real same-root beginSelection even when the identical snapshot retains every other identity (691.6395ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/bookmarks-contract/tests/bookmark-targets.test.mjs:266:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /target|configuration|scope|selection/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\bookmark-targets.test.mjs:270:1
+✖ same-object configuration clear, replaced configuration provider and changed config directory retire queued controller writes (4.5384ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/bookmarks-contract/tests/bookmark-targets.test.mjs:273:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /target|configuration|scope|selection/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\bookmark-targets.test.mjs:277:1
+✖ acknowledged writes retain their receipt but cannot adopt into a same-root replacement selection or configuration owner (9.3993ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/bookmarks-contract/tests/bookmark-targets.test.mjs:282:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /earlier owner/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\bookmark-targets.test.mjs:286:1
+✖ an earlier same-root configuration read cannot republish into a new vault or configuration selection (4.321ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/bookmarks-contract/tests/bookmark-targets.test.mjs:290:59)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /scope|selection|configuration changed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

@@ -249,6 +249,7 @@ function gestureFixture() {
   win.document = doc;
   class NodeBox {
     ownerDocument = doc; parentElement = null; children = []; dataset = {}; style = {}; hidden = false;
+    classes = new Set(); classList = { contains: name => this.classes.has(name), add: name => this.classes.add(name), remove: name => this.classes.delete(name) };
     get isConnected() { return this === doc.body || Boolean(this.parentElement?.isConnected); }
     append(child) { child.remove(); this.children.push(child); child.parentElement = this; }
     remove() { if (this.parentElement) { this.parentElement.children.splice(this.parentElement.children.indexOf(this), 1); this.parentElement = null; } }

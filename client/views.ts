@@ -113,16 +113,34 @@ export abstract class ItemView extends View {
     super.onTabMenu(menu);
     const app = this.app, leaf = this.leaf, workspace = leaf.workspace, vault = app.vault, root = vault.rootPath, vaultRoot = vault.getRoot();
     const parent = leaf.parent, tree = leaf.getRoot(), group = workspace.getGroup?.(leaf) ?? null, document = this.containerEl.ownerDocument;
+    const adapter = vault.adapter, pinned = leaf.pinned;
     const file = (this as ItemView & { file?: TFile | null }).file, path = file?.path;
-    menu.addItem(item => item.setSection("pane").setTitle(group ? "Unlink tab" : "Link tab").setIcon("lucide-link").onClick(() => {
-      if (app.workspace !== workspace || app.vault !== vault || vault.rootPath !== root || vault.getRoot() !== vaultRoot || leaf.view !== this || leaf.parent !== parent || leaf.getRoot() !== tree
+    const requireOwner = (): void => {
+      if (app.workspace !== workspace || app.vault !== vault || vault.rootPath !== root || vault.getRoot() !== vaultRoot
+        || leaf.view !== this || leaf.parent !== parent || leaf.getRoot() !== tree
         || workspace.getLeafById(leaf.id) !== leaf || !this.isLoaded || !this.containerEl.isConnected || this.containerEl.ownerDocument !== document
-        || !workspace.canMoveLeaf(leaf, parent, parent.children.length) || (workspace.getGroup?.(leaf) ?? null) !== group
-        || (this as ItemView & { file?: TFile | null }).file !== file || file && (file.path !== path || vault.getFileByPath(path!) !== file)) {
+        || !workspace.canMoveLeaf(leaf, parent, parent.children.length)
+        || (workspace.getGroup?.(leaf) ?? null) !== group || (this as ItemView & { file?: TFile | null }).file !== file
+        || file && (file.path !== path || vault.getFileByPath(path!) !== file)) {
         throw new Error("The tab or linked group changed. Reopen its tab menu.");
       }
+    };
+    menu.addItem(item => item.setSection("pane").setTitle(group ? "Unlink tab" : "Link tab").setIcon("lucide-link").onClick(() => {
+      requireOwner();
       if (group) { leaf.setGroup(null); } else { workspace.onStartLink(leaf); }
     }));
+    if (workspace.popoutSupport().ok) {
+      menu.addItem(item => {
+        item.setSection("open").setTitle("Move to new window").setIcon("lucide-picture-in-picture").setDisabled(app.core.busy || !workspace.canPopoutLeaf(leaf)).onClick(() => {
+          requireOwner();
+          if (vault.adapter !== adapter || leaf.pinned !== pinned || !document.defaultView || document.defaultView.closed || app.core.busy || !workspace.canPopoutLeaf(leaf)) {
+            throw new Error("This tab cannot move to a new window now. Reopen its tab menu.");
+          }
+          return workspace.popoutLeaf(leaf);
+        });
+        item.dom.dataset.tabWindow = "move";
+      });
+    }
   }
 
   override onPaneMenu(menu: Menu, source: string): void {

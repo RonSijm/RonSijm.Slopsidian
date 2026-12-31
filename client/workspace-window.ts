@@ -2,6 +2,7 @@ import type { SplitLayout, TabsLayout, LeafLayout } from "./contracts";
 import { validateViewType } from "./contracts";
 import { GROUP_ID } from "./workspace-groups";
 import { registerRealm } from "./realm";
+import { mirrorPopoutStyles, popoutStyleMetadata, waitForPopoutStyles, PopoutStyleError, type MirroredPopoutStyle } from "./popout-style-mirror";
 
 /** Opaque persisted key for popout windows. The server retains it with the other workspace views. */
 export const WINDOWS_VIEW_ID = "workspace-windows";
@@ -42,6 +43,7 @@ export interface PopoutSurface {
   readonly document: Document;
   readonly window: Window;
   readonly root: HTMLElement;
+  whenStylesReady?(): Promise<void>;
   close(): void;
   focus(): void;
   bounds(): WindowBounds;
@@ -82,6 +84,7 @@ export function layoutIds(node: SplitLayout | TabsLayout, into: Set<string> = ne
 function validLeaf(value: unknown, used: Set<string>): LeafLayout {
   if (!value || typeof value !== "object") { throw new Error("A popout leaf must be an object."); }
   const leaf = value as Record<string, unknown>;
+  if (leaf.stacked !== undefined && typeof leaf.stacked !== "boolean" || leaf.stacked === true) { throw new Error("Only tab groups can have a Boolean stacked preference."); }
   if (leaf.type !== "leaf" || typeof leaf.id !== "string" || !GROUP_ID.test(leaf.id) || used.has(leaf.id)) { throw new Error("A popout leaf needs a unique identifier."); }
   used.add(leaf.id);
   const state = leaf.state as Record<string, unknown> | undefined;
@@ -95,6 +98,7 @@ function validLeaf(value: unknown, used: Set<string>): LeafLayout {
 function validNode(value: unknown, used: Set<string>, depth: number, parent: "split" | null): SplitLayout | TabsLayout {
   if (!value || typeof value !== "object" || depth > MAX_DEPTH) { throw new Error("A popout layout node is malformed or too deep."); }
   const node = value as Record<string, unknown>;
+  if (node.stacked !== undefined && typeof node.stacked !== "boolean" || node.stacked === true && node.type !== "tabs") { throw new Error("Only tab groups can have a Boolean stacked preference."); }
   if (typeof node.id !== "string" || !GROUP_ID.test(node.id) || used.has(node.id)) { throw new Error("A popout layout node needs a unique identifier."); }
   if (node.dimension !== undefined && (typeof node.dimension !== "number" || !Number.isFinite(node.dimension) || node.dimension <= 0)) { throw new Error("A popout pane size must be positive."); }
   used.add(node.id);
@@ -293,7 +297,6 @@ export function desktopPopoutBridge(probe: DesktopProbe = runtimeProbe): Desktop
 }
 
 const PAGEHIDE_RECHECKS = 50;
-const MIRROR = "data-slopsidian-mirror";
 const POPOUT_STYLE = "html,body{margin:0;height:100%;overflow:hidden}.workspace-popout-root{display:flex;flex-direction:column;height:100vh;width:100vw;overflow:hidden}.workspace-popout-root>.workspace-split{flex:1 1 auto;min-height:0;min-width:0}";
 
 /** Same-document-origin popup host. It never creates an iframe or a CSS panel; a refused popup is an explicit error. */
@@ -331,6 +334,9 @@ function createWindowSurfaceHost(opener: Window, kind: "workspace" | "settings" 
         }
       }
       let lastSheets = "", lastBody = "";
+      let mirroredSheets = new Map<object, HTMLElement>();
+      const styleWaiters = new Set<() => void>();
+      const metadataSignature = (): string => JSON.stringify([...opener.document.querySelectorAll<HTMLElement>("link[rel~=stylesheet], style")].map(sheet => ({ kind: sheet.localName, ...popoutStyleMetadata(sheet) })));
       const sheetText = (sheet: HTMLElement): string => {
         // Rules added with insertRule do not change textContent, so read the live CSSOM when it is available.
         const live = (sheet as HTMLStyleElement).sheet;
@@ -341,24 +347,21 @@ function createWindowSurfaceHost(opener: Window, kind: "workspace" | "settings" 
       const adoptedSize = (): string => (opener.document.adoptedStyleSheets ?? []).map(sheet => sheet.cssRules.length).join(",");
       let adoptedSeen = adoptedSize();
       const mirror = (): void => {
-        if (popup!.closed) { return; }
+        if (popup!.closed || !own.isConnected) { return; }
         const source = opener.document;
         const sheets = [...source.querySelectorAll<HTMLElement>("link[rel~=stylesheet], style")];
         const adopted = adoptedText();
-        const sheetSignature = sheets.map(sheet => sheet instanceof HTMLLinkElement ? "L" + sheet.href : "S" + sheetText(sheet)).join("\u0000") + "\u0002" + adopted.join("\u0000");
+        const sheetSignature = sheets.map(sheet => (sheet instanceof HTMLLinkElement ? "L" + sheet.href : "S" + sheetText(sheet)) + JSON.stringify(popoutStyleMetadata(sheet))).join("\u0000") + "\u0002" + adopted.join("\u0000");
         if (sheetSignature !== lastSheets) {
           lastSheets = sheetSignature;
-          doc.head.querySelectorAll(`[${MIRROR}]`).forEach(node => node.remove());
-          for (const sheet of sheets) {
-            const copy = sheet instanceof HTMLLinkElement ? Object.assign(doc.createElement("link"), { rel: "stylesheet", href: sheet.href }) : Object.assign(doc.createElement("style"), { textContent: sheetText(sheet) });
-            copy.setAttribute(MIRROR, "");
-            doc.head.insertBefore(copy, own);
-          }
+          const desired: MirroredPopoutStyle[] = sheets.map(sheet => ({ source: sheet, kind: sheet instanceof HTMLLinkElement ? "link" : "style", content: sheet instanceof HTMLLinkElement ? sheet.href : sheetText(sheet), ...popoutStyleMetadata(sheet) }));
+          mirroredSheets = mirrorPopoutStyles(doc, own, desired, mirroredSheets);
           // Constructable sheets must come from the popup's own realm.
           const Sheet = (popup as unknown as { CSSStyleSheet?: new () => CSSStyleSheet }).CSSStyleSheet;
           if (Sheet && "adoptedStyleSheets" in doc) {
             doc.adoptedStyleSheets = adopted.map(text => { const copy = new Sheet(); copy.replaceSync(text); return copy; });
           }
+          styleWaiters.forEach(listener => listener());
         }
         // Body-only theme/accent changes must not unload an already mounted external stylesheet.
         const bodySignature = source.documentElement.className + "\u0001" + source.documentElement.getAttribute("style") + "\u0001" + source.body.className + "\u0001" + source.body.getAttribute("style")
@@ -376,6 +379,7 @@ function createWindowSurfaceHost(opener: Window, kind: "workspace" | "settings" 
         else { doc.body.setAttribute("data-appearance-accent", accent); }
       };
       mirror();
+      let metadataSeen = metadataSignature();
       let queued = 0;
       const schedule = (): void => { if (!queued) { queued = opener.requestAnimationFrame(() => { queued = 0; mirror(); }); } };
       const observer = new MutationObserver(schedule);
@@ -390,6 +394,7 @@ function createWindowSurfaceHost(opener: Window, kind: "workspace" | "settings" 
       const finish = (): void => {
         if (finished) { return; }
         finished = true;
+        styleWaiters.forEach(listener => listener());
         observer.disconnect();
         unregister();
         opener.clearInterval(timer);
@@ -400,6 +405,8 @@ function createWindowSurfaceHost(opener: Window, kind: "workspace" | "settings" 
         if (popup!.closed) { finish(); return; }
         const size = adoptedSize();
         if (size !== adoptedSeen) { adoptedSeen = size; schedule(); }
+        const metadata = metadataSignature();
+        if (metadata !== metadataSeen) { metadataSeen = metadata; schedule(); }
         const now = frame();
         if (now !== framed) { framed = now; resized.forEach(listener => listener()); }
       }, 500);
@@ -419,9 +426,14 @@ function createWindowSurfaceHost(opener: Window, kind: "workspace" | "settings" 
         };
         opener.setTimeout(recheck, 0);
       });
-      popup.addEventListener("resize", () => resized.forEach(listener => listener()));
+      popup.addEventListener("resize", () => { styleWaiters.forEach(listener => listener()); resized.forEach(listener => listener()); });
       return {
         name, document: doc, window: popup, root,
+        async whenStylesReady() {
+          mirror();
+          try { await waitForPopoutStyles({ links: () => [...mirroredSheets.values()].filter((node): node is HTMLLinkElement => node.localName === "link") as HTMLLinkElement[], closed: () => finished || popup!.closed, subscribe: listener => { styleWaiters.add(listener); return () => { styleWaiters.delete(listener); }; }, window: { matchMedia: query => popup!.matchMedia(query), setTimeout: opener.setTimeout.bind(opener), clearTimeout: opener.clearTimeout.bind(opener) } }); }
+          catch (error) { throw new PopoutError(error instanceof PopoutStyleError && error.reason === "closed" ? "closed" : "unsupported", error instanceof Error ? error.message : "The separate window's styles could not be loaded."); }
+        },
         close() { if (!popup!.closed) { popup!.close(); } if (!settings) { finish(); } },
         focus() { try { popup!.focus(); } catch { /* Focus can be refused by the host. */ } },
         bounds() { return { x: popup!.screenX, y: popup!.screenY, width: popup!.outerWidth, height: popup!.outerHeight }; },

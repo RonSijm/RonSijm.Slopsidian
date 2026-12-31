@@ -1,0 +1,219 @@
+✖ base file.folder == "/" keeps root ahead of ordinary Normal (35.815ms)
+✖ base file.folder == "/" keeps root ahead of ordinary Dashboards (4.3979ms)
+✖ base file.folder == "/" keeps root ahead of ordinary / (3.6137ms)
+✖ view file.folder == "/" keeps root ahead of ordinary Normal (7.8293ms)
+✖ view file.folder == "/" keeps root ahead of ordinary Dashboards (2.5945ms)
+✖ view file.folder == "/" keeps root ahead of ordinary / (2.2179ms)
+✔ base file.inFolder("/") keeps root ahead of ordinary Normal (3.8576ms)
+✔ base file.inFolder("/") keeps root ahead of ordinary Dashboards (3.0587ms)
+✔ base file.inFolder("/") keeps root ahead of ordinary / (1.9513ms)
+✔ view file.inFolder("/") keeps root ahead of ordinary Normal (2.0514ms)
+✔ view file.inFolder("/") keeps root ahead of ordinary Dashboards (1.5964ms)
+✔ view file.inFolder("/") keeps root ahead of ordinary / (1.4163ms)
+✔ file.folder == "" preserves the measured ordinary-placement fallback (1.5658ms)
+✔ file.inFolder("") preserves the measured ordinary-placement fallback (1.3818ms)
+✔ prospective file and saved this frames remain distinct for file.folder == "/" (6.7491ms)
+✔ prospective file and saved this frames remain distinct for file.inFolder("/") (6.5039ms)
+✖ a saved contextual root expression retains its input dependency (3.0884ms)
+✔ configured/template precedence over inferred root: {"folder":"Configured","expected":"Configured/Untitled.md"} (1.7597ms)
+✔ configured/template precedence over inferred root: {"folder":"/","template":"Templates/Seed.md","expected":"Untitled 2.md"} (1.5391ms)
+✔ configured/template precedence over inferred root: {"template":"Templates/Seed.md","expected":"Templates/Untitled.md"} (3.8197ms)
+✔ configured/template precedence over inferred root: {"template":"RootSeed.md","expected":"Untitled 2.md"} (2.494ms)
+✔ configured/template precedence over inferred root: {"template":"Missing.md","missingTemplate":true,"expected":"Untitled 2.md"} (1.6937ms)
+✔ documented most-specific-folder extension stays explicit: file.inFolder("/") && file.inFolder("Rows") (2.2309ms)
+✔ documented most-specific-folder extension stays explicit: file.inFolder("Rows") && file.inFolder("/") (1.8839ms)
+✔ an exact inferred root conflicts with an incompatible descendant instead of choosing a branch (1.596ms)
+✔ standalone low-level prospective root file has no doubled slash (1.4783ms)
+✔ a reviewed root note writes exact manual typed bytes once, acknowledges, survives owner loss and refuses replay (11.0647ms)
+✔ a late root destination conflict refuses the fixed reviewed name without suffix retarget (2.5678ms)
+✔ root placement retains queued owner preflight (2.2968ms)
+✔ root placement retains queued type preflight (3.2937ms)
+✔ root placement retains queued source preflight (2.4095ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 24
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 584.0897
+
+✖ failing tests:
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ base file.folder == "/" keeps root ahead of ordinary Normal (35.815ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'Some filters need values entered manually. OR, negated rules, strict comparisons and unsupported expressions do not supply defaults.'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:282)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Some filters need values entered manually. OR, negated rules, strict comparisons and unsupported expressions do not supply defaults.' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ base file.folder == "/" keeps root ahead of ordinary Dashboards (4.3979ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'Some filters need values entered manually. OR, negated rules, strict comparisons and unsupported expressions do not supply defaults.'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:282)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Some filters need values entered manually. OR, negated rules, strict comparisons and unsupported expressions do not supply defaults.' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ base file.folder == "/" keeps root ahead of ordinary / (3.6137ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'Some filters need values entered manually. OR, negated rules, strict comparisons and unsupported expressions do not supply defaults.'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:282)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Some filters need values entered manually. OR, negated rules, strict comparisons and unsupported expressions do not supply defaults.' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ view file.folder == "/" keeps root ahead of ordinary Normal (7.8293ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'Some filters need values entered manually. OR, negated rules, strict comparisons and unsupported expressions do not supply defaults.'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:282)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Some filters need values entered manually. OR, negated rules, strict comparisons and unsupported expressions do not supply defaults.' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ view file.folder == "/" keeps root ahead of ordinary Dashboards (2.5945ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'Some filters need values entered manually. OR, negated rules, strict comparisons and unsupported expressions do not supply defaults.'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:282)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Some filters need values entered manually. OR, negated rules, strict comparisons and unsupported expressions do not supply defaults.' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:24:158
+✖ view file.folder == "/" keeps root ahead of ordinary / (2.2179ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'Some filters need values entered manually. OR, negated rules, strict comparisons and unsupported expressions do not supply defaults.'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:25:282)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Some filters need values entered manually. OR, negated rules, strict comparisons and unsupported expressions do not supply defaults.' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-inferred-root.test.mjs:35:1
+✖ a saved contextual root expression retains its input dependency (3.0884ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Normal/Untitled.md'
+  - 'Untitled 2.md'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/tests/bases-inferred-root.test.mjs:35:138)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Normal/Untitled.md',
+    expected: 'Untitled 2.md',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

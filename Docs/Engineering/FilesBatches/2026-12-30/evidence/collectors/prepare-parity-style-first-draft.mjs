@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+const directory=fileURLToPath(new URL('./',import.meta.url)),sha=b=>createHash('sha256').update(b).digest('hex');
+const before=await readFile(join(directory,'files-parity-scenarios-v2.mjs'),'utf8');let current=before;
+const anchor=" const runPointer=async(client,name)=>{";assert.ok(current.includes(anchor));
+const helper=` const visual=async(client,name,phase)=>{const proof=await client.evaluate(`(()=>{const rows=[...document.querySelectorAll(${q(selected(name))})],probe=document.createElement('span');probe.style.cssText='position:fixed;left:-10000px;top:-10000px;background:var(--background-modifier-active-hover);color:var(--text-normal)';document.body.append(probe);const style=getComputedStyle(probe),expected={background:style.backgroundColor,color:style.color},actual=rows.map(e=>{const s=getComputedStyle(e);return{path:e.dataset.explorerPath??e.dataset.notePath??e.parentElement.dataset.folderPath,background:s.backgroundColor,color:s.color}});probe.remove();return{expected,actual,phase:${q(phase)}}})()`);(detail.visualStyles??=[]).push({surface:name,...proof});assert.ok(proof.actual.length>=2);assert.notEqual(proof.expected.background,'rgba(0, 0, 0, 0)');for(const row of proof.actual){assert.equal(row.background,proof.expected.background,'Selected '+name+' row must have a visible theme selection highlight: '+row.path);assert.equal(row.color,proof.expected.color)}};
+`;
+current=current.replace(anchor,helper+anchor);
+const alt="await capture('files-native-alt-'+name,{command:client.command});";assert.ok(current.includes(alt));current=current.replace(alt,"await visual(client,name,'dark-alt');"+alt);
+const light="await capture('files-native-light-popup',{command:client.command});";assert.ok(current.includes(light));current=current.replace(light,"await visual(client,name,'light-range');"+light);
+await writeFile(join(directory,'files-parity-scenarios-v3.mjs'),current,{flag:'wx'});
+const driver=await readFile(join(directory,'parity-opfs-c2-v2.mjs'),'utf8'),port=driver.replaceAll('./files-parity-scenarios-v2.mjs','./files-parity-scenarios-v3.mjs');await writeFile(join(directory,'style-before-opfs-c2.mjs'),port,{flag:'wx'});
+await writeFile(join(directory,'parity-style-manifest.json'),JSON.stringify({scope:'C2 rendered-style regression before the private CSS fix. Real selected styles must equal the theme selected background/text in dark and light; no static CSS string assertions.',beforeSha256:sha(before),afterSha256:sha(current),driverSha256:sha(port)},null,2),{flag:'wx'});

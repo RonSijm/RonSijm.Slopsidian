@@ -1,0 +1,146 @@
+{
+  "sourceAppJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+  "exportBinding": "FileSystemAdapter:()=>Eu",
+  "classStart": 562461,
+  "classEnd": 582690,
+  "corrects": "reference-methods.json was a local parser-boundary failure (no accepted snippets); retained unchanged",
+  "scope": "Exact small method assignments from supplied1.12.7 component; entirelylocal static inspection, no original code executed or network/export.",
+  "snippets": [
+    {
+      "name": "getName",
+      "static": false,
+      "offset": 563250,
+      "bytes": 73,
+      "sha256": "f349259e32bc2448bc5ccfe0eb26438d71d3090d63a1e5c1eeef66d7cc34a0c8",
+      "source": "e.prototype.getName=function(){return this.path.basename(this.basePath)},"
+    },
+    {
+      "name": "getBasePath",
+      "static": false,
+      "offset": 563323,
+      "bytes": 57,
+      "sha256": "142777d11c7f00870c8d0ef7a877ccc7620b457cc62f240b7cda160fd5e26f0c",
+      "source": "e.prototype.getBasePath=function(){return this.basePath},"
+    },
+    {
+      "name": "mkdir",
+      "static": false,
+      "offset": 564564,
+      "bytes": 332,
+      "sha256": "9c538fec74ccf02b49010bb82b9fab1ef685b2dd5cf76b6cc54e028538b54b1c",
+      "source": "e.prototype.mkdir=function(e){var t=this;return this.queue((function(){return y(t,void 0,void 0,(function(){var t;return b(this,(function(n){switch(n.label){case 0:return t=this.getFullPath(e),[4,this.fsPromises.mkdir(t,{recursive:!0})];case 1:return n.sent(),[4,this.reconcileInternalFile(e)];case 2:return n.sent(),[2]}}))}))}))},"
+    },
+    {
+      "name": "rmdir",
+      "static": false,
+      "offset": 565842,
+      "bytes": 453,
+      "sha256": "f29dfd0bfaab9a2f60a315dee506bc3d1bb26492028edbf6f9f3577a632f4528",
+      "source": "e.prototype.rmdir=function(e,t){var n=this;return this.queue((function(){return y(n,void 0,void 0,(function(){var n;return b(this,(function(i){switch(i.label){case 0:return n=this.getFullPath(e),t?[4,this.fsPromises.rm(n,{maxRetries:5,recursive:t})]:[3,2];case 1:return i.sent(),[3,4];case 2:return[4,this.fsPromises.rmdir(n,{maxRetries:5})];case 3:i.sent(),i.label=4;case 4:return[4,this.reconcileInternalFile(e)];case 5:return i.sent(),[2]}}))}))}))},"
+    },
+    {
+      "name": "read",
+      "static": false,
+      "offset": 566295,
+      "bytes": 315,
+      "sha256": "5bb0cb0f850c297275f20cfacb438a0a4039865b6408982accdf44cd908104f7",
+      "source": "e.prototype.read=function(e){var t=this;return this.queue((function(){return y(t,void 0,void 0,(function(){var t,n=this;return b(this,(function(i){t=this.getFullPath(e);try{return[2,this.fsPromises.readFile(t,\"utf8\")]}catch(t){throw this.queue((function(){return n.reconcileInternalFile(e)})),t}return[2]}))}))}))},"
+    },
+    {
+      "name": "write",
+      "static": false,
+      "offset": 567032,
+      "bytes": 464,
+      "sha256": "ce1c16b0c4fe38864985e8e1a5ee0c2f4009c05978f5869689e4142ba34722ad",
+      "source": "e.prototype.write=function(e,t,n){var i=this;return this.queue((function(){return y(i,void 0,void 0,(function(){var i;return b(this,(function(r){switch(r.label){case 0:i=this.getFullPath(e),r.label=1;case 1:return r.trys.push([1,,4,6]),[4,this.fsPromises.writeFile(i,t,\"utf8\")];case 2:return r.sent(),[4,this.applyWriteOptions(i,n)];case 3:return r.sent(),[3,6];case 4:return[4,this.reconcileInternalFile(e)];case 5:return r.sent(),[7];case 6:return[2]}}))}))}))},"
+    },
+    {
+      "name": "append",
+      "static": false,
+      "offset": 567969,
+      "bytes": 466,
+      "sha256": "5a5800f9f8f9e3cb2c79976146abb26f54dc8b09bd1c6492578eed43115d8021",
+      "source": "e.prototype.append=function(e,t,n){var i=this;return this.queue((function(){return y(i,void 0,void 0,(function(){var i;return b(this,(function(r){switch(r.label){case 0:i=this.getFullPath(e),r.label=1;case 1:return r.trys.push([1,,4,6]),[4,this.fsPromises.appendFile(i,t,\"utf8\")];case 2:return r.sent(),[4,this.applyWriteOptions(i,n)];case 3:return r.sent(),[3,6];case 4:return[4,this.reconcileInternalFile(e)];case 5:return r.sent(),[7];case 6:return[2]}}))}))}))},"
+    },
+    {
+      "name": "process",
+      "static": false,
+      "offset": 568910,
+      "bytes": 564,
+      "sha256": "9e82c69f7202052a0cc8625d5f51bed9cc054db10a363f7334876e96da66cc26",
+      "source": "e.prototype.process=function(e,t,n){var i=this;return this.queue((function(){return y(i,void 0,void 0,(function(){var i,r,o;return b(this,(function(a){switch(a.label){case 0:return i=this.getFullPath(e),[4,this.fsPromises.readFile(i,\"utf8\")];case 1:if(r=a.sent(),(o=t(r))===r)return[2,r];a.label=2;case 2:return a.trys.push([2,,5,7]),[4,this.fsPromises.writeFile(i,o,\"utf8\")];case 3:return a.sent(),[4,this.applyWriteOptions(i,n)];case 4:return a.sent(),[3,7];case 5:return[4,this.reconcileInternalFile(e)];case 6:return a.sent(),[7];case 7:return[2,o]}}))}))}))},"
+    },
+    {
+      "name": "getFilePath",
+      "static": false,
+      "offset": 570119,
+      "bytes": 120,
+      "sha256": "ab2047379516a515c0b1b8b833cfd833f24a092dfafa151d8376db229fd8ad1c",
+      "source": "e.prototype.getFilePath=function(e){var t=this.getFullPath(e);return window.require(\"url\").pathToFileURL(t).toString()},"
+    },
+    {
+      "name": "rename",
+      "static": false,
+      "offset": 570795,
+      "bytes": 1138,
+      "sha256": "b641d0ffc186efabbd025610473cf3a251e332ff9463b7c7765d03da7cbe861f",
+      "source": "e.prototype.rename=function(e,t){return y(this,void 0,Promise,(function(){var n=this;return b(this,(function(i){switch(i.label){case 0:return e===t?[2]:[4,this.queue((function(){return y(n,void 0,void 0,(function(){var n,i,r,o,a,s,l,c,u,h;return b(this,(function(p){switch(p.label){case 0:return n=this.getFullPath(e),i=this.getFullPath(t),[4,this._exists(i,!1)];case 1:if(p.sent()&&(!this.insensitive||e.toLowerCase()!==t.toLowerCase()))throw new Error(\"Destination file already exists!\");return r=this.files[e],o=r?r.realpath:null,[4,this.fsPromises.rename(n,i)];case 2:return p.sent(),r?(delete this.files[e],a=this.getRealPath(t),r.realpath=a,this.files[t]=r,this.trigger(\"renamed\",t,e),\"folder\"===r.type&&this.watchers.hasOwnProperty(e)?(this.stopWatchPath(e),[4,this.startWatchPath(t)]):[3,4]):[2];case 3:p.sent(),p.label=4;case 4:if(\"folder\"===r.type)for(s in this.files)this.files.hasOwnProperty(s)&&s.startsWith(e+\"/\")&&(l=s.slice(e.length),c=t+l,u=this.files[s],delete this.files[s],h=u.realpath.slice(o.length),u.realpath=a+h,this.files[c]=u,this.trigger(\"renamed\",c,s));return[2]}}))}))}))];case 1:return i.sent(),[2]}}))}))},"
+    },
+    {
+      "name": "copy",
+      "static": false,
+      "offset": 572606,
+      "bytes": 469,
+      "sha256": "5169a77c88377349574d175ab75a9ec4a8be0177f125c73951b4d5222998df62",
+      "source": "e.prototype.copy=function(e,t){return y(this,void 0,Promise,(function(){var n=this;return b(this,(function(i){switch(i.label){case 0:return[4,this.queue((function(){return y(n,void 0,void 0,(function(){var n,i;return b(this,(function(r){switch(r.label){case 0:return n=this.getFullPath(e),i=this.getFullPath(t),[4,this.copyRecursive(n,i)];case 1:return r.sent(),[4,this.reconcileInternalFile(t)];case 2:return r.sent(),[2]}}))}))}))];case 1:return i.sent(),[2]}}))}))},"
+    },
+    {
+      "name": "exists",
+      "static": false,
+      "offset": 573075,
+      "bytes": 200,
+      "sha256": "d503cc2d2bf82c59177504f2ad88d690662d3b8f9ed62fdc4060aebc3ffa327a",
+      "source": "e.prototype.exists=function(e,t){return y(this,void 0,Promise,(function(){var n=this;return b(this,(function(i){return[2,this.queue((function(){var i=n.getFullPath(e);return n._exists(i,t)}))]}))}))},"
+    },
+    {
+      "name": "getRealPath",
+      "static": false,
+      "offset": 581284,
+      "bytes": 160,
+      "sha256": "6c7b24eb4748911547866bd51c15e7660d4e9a8b179ae96fb8e8b33807aba4c6",
+      "source": "e.prototype.getRealPath=function(e){for(var t=e;t;){if(this.files.hasOwnProperty(t)){var n=e.substr(t.length);return this.files[t].realpath+n}t=iu(t)}return e},"
+    },
+    {
+      "name": "getFullPath",
+      "static": false,
+      "offset": 581444,
+      "bytes": 94,
+      "sha256": "6b77e6db3583063460b7a077d0e4ff872e6d4373185b649f10d8e88e8bf6b3a3",
+      "source": "e.prototype.getFullPath=function(e){var t=this.getRealPath(e);return this.getFullRealPath(t)},"
+    },
+    {
+      "name": "getFullRealPath",
+      "static": false,
+      "offset": 581538,
+      "bytes": 80,
+      "sha256": "cedc990fa3eed1bfb3b4d5014ee06d3f8c1b3e0686de40c1ce2b4e69169d177b",
+      "source": "e.prototype.getFullRealPath=function(e){return this.path.join(this.basePath,e)},"
+    },
+    {
+      "name": "readLocalFile",
+      "static": true,
+      "offset": 582159,
+      "bytes": 278,
+      "sha256": "b95236be10f85a9509b8207771ce228e5078a4c4aa97eb7617ae3f4d4b06dbb6",
+      "source": "e.readLocalFile=function(e){return y(this,void 0,Promise,(function(){var t,n,i;return b(this,(function(r){switch(r.label){case 0:return(t=window.require)?(n=t(\"fs\"),i=mu,[4,n.promises.readFile(e)]):[3,2];case 1:return[2,i.apply(void 0,[r.sent()])];case 2:return[2,null]}}))}))},"
+    },
+    {
+      "name": "mkdir",
+      "static": true,
+      "offset": 582437,
+      "bytes": 253,
+      "sha256": "28ad99b009baea20e13dcf22cfe9834afd397f4821e65389a582c11cd0f7d454",
+      "source": "e.mkdir=function(e){return y(this,void 0,Promise,(function(){var t;return b(this,(function(n){switch(n.label){case 0:return(t=window.require)?[4,t(\"fs\").promises.mkdir(e,{recursive:!0})]:[3,2];case 1:return[2,n.sent()];case 2:return[2,null]}}))}))},e}()"
+    }
+  ]
+}

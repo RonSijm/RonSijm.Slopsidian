@@ -7,13 +7,13 @@ import { join, relative } from "node:path";
 import { EventEmitter } from "node:events";
 import { root } from "./host.mjs";
 
-let directory, realm, imp, groups, windows, Workspace, WorkspaceLeaf, WorkspaceWindow, WorkspaceSplit, WorkspaceTabs, MarkdownView, Editor, MutationLock, editorInputConfiguration, EditorState, EditorView, Compartment, popouts;
+let directory, realm, imp, groups, windows, Workspace, WorkspaceLeaf, WorkspaceWindow, WorkspaceSplit, WorkspaceTabs, MarkdownView, View, Editor, MutationLock, editorInputConfiguration, EditorState, EditorView, Compartment, popouts;
 before(async () => {
   await mkdir(join(root, ".runtime"), { recursive: true });
   directory = await mkdtemp(join(root, ".runtime", "workspace-groups-popouts-tests-"));
   const output = join(directory, "bundle.cjs");
-  await build({ stdin: { contents: 'export * as groups from "./client/workspace-groups"; export * as windows from "./client/workspace-window"; export * as realm from "./client/realm"; export * as imp from "./client/workspace-import"; export { Workspace, WorkspaceLeaf, WorkspaceWindow, WorkspaceSplit, WorkspaceTabs, MarkdownView } from "./client/workspace"; export { Editor } from "./client/editor"; export { MutationLock, editorInputConfiguration } from "./client/editor-barrier"; export { EditorState, Compartment } from "@codemirror/state"; export { EditorView } from "@codemirror/view";', resolveDir: root }, outfile: output, bundle: true, platform: "node", format: "cjs", logLevel: "silent" });
-  ({ groups, realm, imp, windows, Workspace, WorkspaceLeaf, WorkspaceWindow, WorkspaceSplit, WorkspaceTabs, MarkdownView, Editor, MutationLock, editorInputConfiguration, EditorState, EditorView, Compartment } = createRequire(import.meta.url)(output));
+  await build({ stdin: { contents: 'export * as groups from "./client/workspace-groups"; export * as windows from "./client/workspace-window"; export * as realm from "./client/realm"; export * as imp from "./client/workspace-import"; export { Workspace, WorkspaceLeaf, WorkspaceWindow, WorkspaceSplit, WorkspaceTabs, MarkdownView } from "./client/workspace"; export { View } from "./client/views"; export { Editor } from "./client/editor"; export { MutationLock, editorInputConfiguration } from "./client/editor-barrier"; export { EditorState, Compartment } from "@codemirror/state"; export { EditorView } from "@codemirror/view";', resolveDir: root }, outfile: output, bundle: true, platform: "node", format: "cjs", logLevel: "silent" });
+  ({ groups, realm, imp, windows, Workspace, WorkspaceLeaf, WorkspaceWindow, WorkspaceSplit, WorkspaceTabs, MarkdownView, View, Editor, MutationLock, editorInputConfiguration, EditorState, EditorView, Compartment } = createRequire(import.meta.url)(output));
   popouts = createRequire(import.meta.url)(join(root, "desktop", "popout-windows.cjs"));
 });
 after(async () => {
@@ -23,6 +23,19 @@ after(async () => {
 const leaf = (id, extra = {}) => ({ id, type: "leaf", state: { type: "markdown", state: { file: id + ".md" }, ...extra } });
 const tabs = (id, ...children) => ({ id, type: "tabs", currentTab: 0, children });
 const split = (id, ...children) => ({ id, type: "split", direction: "vertical", children });
+
+test("popout serialization retains live stacked groups and rejects malformed stacking flags without losing the raw rejected entry", () => {
+  const root = split("stack-window", { ...tabs("stack-group", leaf("stack-a"), leaf("stack-b")), stacked: true, currentTab: 1 });
+  const raw = { windows: [{ root, bounds: null, future: { keep: true } }], active: "stack-b", future: "outer" };
+  const parsed = windows.parseWindows(raw, new Set());
+  assert.equal(parsed.windows.length, 1); assert.equal(parsed.windows[0].root.children[0].stacked, true); assert.equal(parsed.windows[0].root.children[0].currentTab, 1);
+  const again = windows.parseWindows(JSON.parse(JSON.stringify(windows.serializeWindows(parsed.windows, parsed.active, parsed.extras, parsed.rejected))), new Set());
+  assert.deepEqual(again.windows, parsed.windows); assert.equal(again.active, "stack-b");
+  for (const change of [r => r.stacked = true, r => r.children[0].stacked = "true", r => r.children[0].stacked = 1, r => r.children[0].children[0].stacked = true]) {
+    const invalid = structuredClone(raw); change(invalid.windows[0].root); const rejected = windows.parseWindows(invalid, new Set());
+    assert.equal(rejected.windows.length, 0); assert.deepEqual(rejected.rejected, invalid.windows);
+  }
+});
 
 test("group data keeps only live linked leaves, rejects malformed entries and preserves unknown keys", () => {
   const reports = [];
@@ -709,6 +722,34 @@ function nestedFixture() {
   return { workspace, held, win, surface, before, mainTabs, rootSplit, m1, p1, p2, p3, mk, saved, restore, wt1, wt2 };
 }
 
+test("moving the last tab to another new window retires only its emptied source through native approval", () => {
+  const f = nestedFixture();
+  try {
+    const { workspace, win, held, p1, p2, p3 } = f;
+    const opened = [];
+    workspace.popoutSupport = () => ({ ok: true });
+    workspace.popouts = { open(id) { opened.push(id); return { root: document.createElement("div"), focus() {}, isClosed: () => false, document: {} }; } };
+    workspace.wireWindow = () => {};
+    workspace.setActiveLeaf = leaf => { workspace.activeLeaf = leaf; };
+    for (const leaf of [p1, p2, p3]) { leaf.view.windowMoveRefusal = () => null; leaf.getDisplayText = () => leaf.id; }
+    for (const leaf of [p1, p2]) {
+      assert.equal(workspace.openWindow(leaf, null), leaf);
+      assert.deepEqual(held.approved, [], "The source still contains other live tabs");
+      assert.equal(win.releasing, false);
+    }
+    assert.equal(workspace.openWindow(p3, null), p3);
+    assert.deepEqual(held.approved, [win.id]);
+    assert.equal(win.releasing, true); assert.equal(win.closeRequested, true);
+    assert.ok(workspace.windows.includes(win), "The old window remains owned until native close confirmation");
+    assert.deepEqual([p1, p2, p3].map(leaf => leaf.getRoot().id), opened);
+    assert.equal(workspace.groups(win).length, 0);
+    workspace.finishRelease(win);
+    assert.equal(workspace.windows.includes(win), false);
+    assert.deepEqual([p1, p2, p3].map(leaf => leaf.getRoot().id), opened);
+    assert.equal(workspace.windows.length, 3);
+  } finally { f.restore(); }
+});
+
 test("an unapproved native close returns the same live tabs to main while preserving retryable nested window intent", () => {
   const f = nestedFixture();
   try {
@@ -945,17 +986,19 @@ test("Settings and popout style mirrors follow initial, changed, restored and fo
   try {
     for (const factory of [windows.createWindowPopoutHost, windows.createSettingsWindowHost]) {
       const { popup, opener, intervals } = windowSurfaceFixture(), frames = [], attributes = body => {
-        const values = new Map(); body.getAttribute = key => values.get(key) ?? null; body.setAttribute = (key, value) => values.set(key, String(value)); body.removeAttribute = key => values.delete(key);
+        const values = new Map(); body.getAttribute = key => values.get(key) ?? null; body.hasAttribute = key => values.has(key); body.setAttribute = (key, value) => values.set(key, String(value)); body.removeAttribute = key => values.delete(key);
       };
       attributes(opener.document.body); attributes(popup.document.body);
-      const link = Object.assign(new Link(), { href: "http://localhost/app.css" }), style = { sheet: { cssRules: [{ cssText: ":root { --theme-accent: blue; }" }] } }, headNodes = [];
+      const link = Object.assign(new Link(), { localName: "link", disabled: false, href: "http://localhost/app.css" }), style = { localName: "style", disabled: false, sheet: { disabled: false, cssRules: [{ cssText: ":root { --theme-accent: blue; }" }] } }, headNodes = [];
+      attributes(link); attributes(style);
       opener.document.querySelectorAll = () => [link, style];
       popup.document.createElement = tag => {
-        const node = { tagName: tag.toUpperCase(), ownerDocument: popup.document, isConnected: false, remove() { const i = headNodes.indexOf(this); if (i >= 0) headNodes.splice(i, 1); this.isConnected = false; } };
+        const node = Object.assign(new EventTarget(), { localName: tag, tagName: tag.toUpperCase(), ownerDocument: popup.document, disabled: false, isConnected: false, parentNode: null, remove() { const i = headNodes.indexOf(this); if (i >= 0) headNodes.splice(i, 1); this.parentNode = null; this.isConnected = false; if (this.localName === "link") this.sheet = null; } });
+        Object.defineProperty(node, "nextSibling", { get() { return headNodes[headNodes.indexOf(this) + 1] ?? null; } });
         attributes(node); return node;
       };
-      popup.document.head.append = (...nodes) => { headNodes.push(...nodes); nodes.forEach(node => { node.isConnected = true; }); };
-      popup.document.head.insertBefore = (node, before) => { headNodes.splice(headNodes.indexOf(before), 0, node); node.isConnected = true; };
+      popup.document.head.append = (...nodes) => { headNodes.push(...nodes); nodes.forEach(node => { node.parentNode = popup.document.head; node.isConnected = true; }); };
+      popup.document.head.insertBefore = (node, before) => { if (node.parentNode) node.remove(); headNodes.splice(headNodes.indexOf(before), 0, node); node.parentNode = popup.document.head; node.isConnected = true; };
       popup.document.head.querySelectorAll = () => headNodes.filter(node => node.getAttribute("data-slopsidian-mirror") !== null);
       opener.document.body.setAttribute("data-appearance-accent", ""); opener.document.body.setAttribute("style", "--accent-h:0;--accent-s:100%;--accent-l:50%");
       opener.requestAnimationFrame = callback => { frames.push(callback); return frames.length; };
@@ -964,6 +1007,7 @@ test("Settings and popout style mirrors follow initial, changed, restored and fo
       assert.equal(popup.document.body.getAttribute("data-appearance-accent"), "");
       assert.equal(popup.document.body.getAttribute("style"), opener.document.body.getAttribute("style"));
       const originalSheets = popup.document.head.querySelectorAll();
+      const loaded = originalSheets[0].sheet = { disabled: false, declaredLoadedSheet: true };
       assert.equal(originalSheets.length, 2); assert.equal(originalSheets[0].href, link.href); assert.equal(originalSheets[1].textContent, style.sheet.cssRules[0].cssText);
       assert.deepEqual(observer.observed.find(item => item.node === opener.document.body).options.attributeFilter, ["class", "style", "data-appearance-accent"]);
       // Only the marker changes. It must be part of the signature, independently of classes/styles/sheets.
@@ -979,7 +1023,7 @@ test("Settings and popout style mirrors follow initial, changed, restored and fo
       assert.deepEqual(popup.document.head.querySelectorAll().map((node, index) => node === originalSheets[index]), [true, true], "Inline accent and theme-class updates must retain stylesheet nodes");
       style.sheet.cssRules[0].cssText = ":root { --theme-accent: green; }"; observer.callback([]); frames.shift()();
       const changedSheets = popup.document.head.querySelectorAll();
-      assert.notEqual(changedSheets[0], originalSheets[0]); assert.equal(changedSheets[1].textContent, style.sheet.cssRules[0].cssText, "A real stylesheet change is still mirrored");
+      assert.equal(changedSheets[0], originalSheets[0]); assert.equal(changedSheets[0].sheet, loaded); assert.equal(changedSheets[1].textContent, style.sheet.cssRules[0].cssText, "An inline CSSOM edit updates its mirror while the loaded external stylesheet survives");
       popup.closed = true; intervals[0]();
       assert.equal(surface.isClosed(), true); assert.equal(observer.disconnected, true);
     }
@@ -1080,4 +1124,62 @@ test("a parked disconnected view defers its document-move lifecycle until it is 
     assert.deepEqual(moved, [main]);
     assert.equal(leaf.homeDocument, main);
   } finally { globalThis.document = previous; }
+});
+
+test("a replacement view in an existing popup receives its own document binding once", () => {
+  const previous = globalThis.document, main = {}, popup = {}, moved = [];
+  globalThis.document = main;
+  try {
+    const leaf = Object.create(WorkspaceLeaf.prototype);
+    leaf.homeDocument = null;
+    leaf.view = { containerEl: { ownerDocument: popup, isConnected: true }, onWindowMoved: doc => moved.push(["empty", doc]) };
+    leaf.syncDocument();
+    const replacement = { containerEl: { ownerDocument: popup, isConnected: true }, onWindowMoved: doc => moved.push(["editor", doc]) };
+    leaf.view = replacement;
+    leaf.syncDocument();
+    leaf.syncDocument();
+    assert.deepEqual(moved, [["empty", popup], ["editor", popup]], "each adopted view owns its observer/input roots even when its leaf stays in the same popup");
+    replacement.containerEl.ownerDocument = main;
+    leaf.syncDocument();
+    leaf.syncDocument();
+    assert.deepEqual(moved, [["empty", popup], ["editor", popup], ["editor", main]]);
+  } finally { globalThis.document = previous; }
+});
+
+test("replacing a view in its existing main document does not invent a window move", () => {
+  const previous = globalThis.document, main = {}, moved = [];
+  globalThis.document = main;
+  try {
+    const leaf = Object.create(WorkspaceLeaf.prototype);
+    leaf.homeDocument = null;
+    for (let n = 0; n < 3; n++) {
+      leaf.view = { containerEl: { ownerDocument: main, isConnected: true }, onWindowMoved: doc => moved.push(doc) };
+      leaf.syncDocument();
+      leaf.syncDocument();
+    }
+    assert.deepEqual(moved, [], "ordinary main-window view replacement needs no cross-window rebind");
+  } finally { globalThis.document = previous; }
+});
+
+test("a completed view transition binds the replacement popup document before returning without another render", async () => {
+  const savedDocument = globalThis.document, main = {}, popup = {}, events = [];
+  globalThis.document = main;
+  try {
+    const workspace = Object.create(Workspace.prototype), leaf = Object.create(WorkspaceLeaf.prototype);
+    const make = type => Object.assign(Object.create(View.prototype), { leaf, _loaded: true, containerEl: { ownerDocument: popup, isConnected: true },
+      getViewType: () => type, getDisplayText: () => type, getIcon: () => "file", getState: () => ({}), getEphemeralState: () => ({}),
+      prepareClose: async () => {}, openView: async () => events.push("open"), setState: async () => events.push("state"), closeView: async () => events.push("close-previous"),
+      onWindowMoved(doc) { assert.equal(doc, popup); assert.equal(leaf.view, this); events.push("bind"); },
+    });
+    const previous = make("old-view"), replacement = make("new-view");
+    Object.assign(leaf, { workspace, view: previous, homeDocument: popup, homeView: previous, pinned: false, updateHeader() {}, mountView() {} });
+    Object.assign(workspace, { changingViews: 0, leaves: () => [leaf], app: { notifyEditor: async () => {}, pluginsChanged: async () => {} },
+      viewCreators: new Map([["new-view", { create: () => replacement }]]), notifyActiveFile() {}, notifyEditor() {}, layoutChanged() {},
+    });
+    await workspace.applyLeafState(leaf, { type: "new-view", state: {}, active: false }, false, false);
+    assert.equal(leaf.view, replacement);
+    assert.deepEqual(events, ["open", "state", "close-previous", "bind"]);
+    leaf.syncDocument();
+    assert.equal(events.filter(event => event === "bind").length, 1);
+  } finally { globalThis.document = savedDocument; }
 });

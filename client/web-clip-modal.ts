@@ -1,6 +1,7 @@
 import type { App } from "./app";
 import { Modal } from "./ui";
 import { clipDefaults, clipName, clipPath, withClipProperties, type WebClip } from "./web-clip-policy";
+import type { TFile } from "./vault";
 
 export class WebClipModal extends Modal {
   private readonly status = document.createElement("p");
@@ -28,8 +29,9 @@ export class WebClipModal extends Modal {
     defaults: () => { clipIncludeProperties?: unknown; clipDefaultTags?: unknown };
     extract: () => Promise<WebClip>;
     folder: () => unknown;
-    guard: () => void;
+    guard: (ownedMutation?: boolean) => void;
     verify: () => Promise<void>;
+    openSaved?: (file: TFile) => Promise<void>;
     closed: () => void;
   }) {
     super(app); const title = actions.fullPage ? "Save page to vault" : actions.selection ? "Save selection to vault" : "Save article to vault"; this.setTitle(title);
@@ -77,9 +79,9 @@ export class WebClipModal extends Modal {
     this.status.textContent = this.actions.fullPage ? "Preparing page…" : this.actions.selection ? "Preparing selection…" : "Preparing article…";
     void this.prepare();
   }
-  private guard(): void {
+  private guard(ownedMutation = false): void {
     if (!this.isOpen || !this.valid) { throw new Error("This article preview is no longer active. Reopen Save to vault."); }
-    this.actions.guard();
+    this.actions.guard(ownedMutation);
   }
   private showError(issue: unknown): void {
     this.error.textContent = (issue instanceof Error ? issue.message : String(issue)).replace(/^Error invoking remote method '[^']+': (?:Error: )?/, "");
@@ -129,7 +131,7 @@ export class WebClipModal extends Modal {
     try {
       const markdown = this.reviewedMarkdown, path = clipPath(this.path.value);
       await this.app.core.run(() => this.app.workspace.withFileMutation(async () => {
-        this.guard(); await this.actions.verify(); this.guard();
+        this.guard(true); await this.actions.verify(); this.guard(true);
         const file = await this.app.vault.create(path, markdown);
         savedPath = file.path;
       }));
@@ -141,7 +143,7 @@ export class WebClipModal extends Modal {
       // never offer a second write or overwrite the newly created note.
       const file = this.app.vault.getFileByPath(savedPath);
       this.forceClose();
-      if (file) { await this.app.workspace.getLeaf("tab").openFile(file).catch(issue => { console.error("The article was saved but could not be opened:", issue); }); }
+      if (file) { await (this.actions.openSaved ? this.actions.openSaved(file) : this.app.workspace.getLeaf("tab").openFile(file)).catch(issue => { console.error("The article was saved but could not be opened:", issue); }); }
     }
   }
   invalidate(): void {

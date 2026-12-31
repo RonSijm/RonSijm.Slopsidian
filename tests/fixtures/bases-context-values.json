@@ -1,0 +1,353 @@
+{
+  "version": "1.12.7",
+  "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+  "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+  "adapter": "Unmodified original oY entry, aY formula cache, sY contextual File and lY namespace; compiled grammar/Value/all80 core registration components. Declared finite metadata/catalog/type/resolver ports; no whole-app bootstrap.",
+  "definitions": {
+    "lower": "file.path",
+    "derived": "formula.LOWER",
+    "context": "this.formula.lower",
+    "recursive": "formula.recursive",
+    "indirect": "formula[selector]"
+  },
+  "context": "Root.md",
+  "row": "Rows/Current.md",
+  "results": [
+    {
+      "expression": "formula.lower",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Rows/Current.md",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "formula.LOWER",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Rows/Current.md",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "formula[\"LoWeR\"]",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Rows/Current.md",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "formula.derived",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Rows/Current.md",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "formula.context",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root.md",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "formula.indirect",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Rows/Current.md",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "formula.recursive",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorInfiniteLoop"
+      }
+    },
+    {
+      "expression": "formula",
+      "expected": {
+        "ok": true,
+        "type": "Formulas",
+        "text": "Formulas[\"lower\",\"derived\",\"context\",\"recursive\",\"indirect\"]",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "formula.toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Formulas[\"lower\",\"derived\",\"context\",\"recursive\",\"indirect\"]",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "formula.isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "formula.isType(\"Formulas\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "formula.isType(\"Any\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "formula.isType(\"Object\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      }
+    },
+    {
+      "expression": "formula.keys()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorInvalidInstanceFunction {\"function\":\"keys\",\"type\":\"Formulas\"}"
+      }
+    },
+    {
+      "expression": "formula == formula",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "FILE.path",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Rows/Current.md",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "NOTE.selector",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "LOWER",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "THIS.file.path",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root.md",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "FORMULA.LOWER",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Rows/Current.md",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "this",
+      "expected": {
+        "ok": true,
+        "type": "ThisFile",
+        "text": "Root.md",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "this.toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root.md",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "this.isType(\"ThisFile\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "this.isType(\"File\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "this.isType(\"String\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      }
+    },
+    {
+      "expression": "this.formula.lower",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root.md",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "this.formula.context",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      }
+    },
+    {
+      "expression": "this.formula.derived",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root.md",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "this.formula.indirect",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root.md",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "this.file.properties.score",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "7",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "this.score",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "7",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "this.path",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      }
+    },
+    {
+      "expression": "formula.missing",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorInvalidObjectAccess {\"index\":\"missing\",\"type\":\"Formulas\"}"
+      }
+    },
+    {
+      "expression": "[1,2].map(VALUE)",
+      "expected": {
+        "ok": true,
+        "type": "List",
+        "text": "null, null",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "[1,2].filter(VALUE > 1)",
+      "expected": {
+        "ok": true,
+        "type": "List",
+        "text": "",
+        "truthy": false
+      }
+    },
+    {
+      "expression": "[1,2].reduce(ACC + VALUE, 0)",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      }
+    },
+    {
+      "expression": "[1,2].map(INDEX)",
+      "expected": {
+        "ok": true,
+        "type": "List",
+        "text": "null, null",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "[1,2].map(value + index)",
+      "expected": {
+        "ok": true,
+        "type": "List",
+        "text": "1, 3",
+        "truthy": true
+      }
+    },
+    {
+      "expression": "[1,2].map(Value)",
+      "expected": {
+        "ok": true,
+        "type": "List",
+        "text": "null, null",
+        "truthy": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,472 @@
+✖ template substitutions match retained case-insensitivity, custom-format spaces and literal title dollars (658.8648ms)
+✖ current date inserts at the main backward-selection head, retains selected source and is one Undo (13.8356ms)
+✖ unique links transform every real CM selection, retaining inner selection orientation and main index (3.4348ms)
+✖ an empty unique link leaves the caret inside the closing brackets with an ordinary Undo (2.8123ms)
+✔ native unique collision advances minutes, keeps global prefix eligibility and refuses constant formats finitely (3.6809ms)
+✖ unique creation honors the configured global new-note parent and exact template title without overwrites (3.4075ms)
+✖ unique held-template read refuses a changed root before any create/open (8.0521ms)
+✖ unique held-template read refuses a changed settings before any create/open (0.7691ms)
+✖ unique held-template read refuses a changed module before any create/open (1.5705ms)
+✖ unique readonly refusal happens before save, refresh or creation (0.6872ms)
+✖ readonly Random opens eligible cached Markdown including the active note, without write preparation (0.7478ms)
+✖ Random refuses a root change during save and never opens an old-root result (0.3546ms)
+✖ readonly previous/next daily navigation uses cached dates, without save or refresh (1.5298ms)
+✖ daily navigation refuses changed root during save (0.5806ms)
+✖ daily navigation refuses changed settings during save (0.5172ms)
+✖ daily navigation refuses changed active source during save (0.433ms)
+✖ template insertion uses the captured real editor without forcing saves and preserves CRLF with one Undo (0.872ms)
+✖ held template refuses changed active editor without replay or retarget (0.5816ms)
+✖ held template refuses changed selection without replay or retarget (0.7472ms)
+✖ held template refuses changed source without replay or retarget (0.8542ms)
+✖ held template refuses changed settings without replay or retarget (0.4385ms)
+✖ held template refuses changed module without replay or retarget (0.4055ms)
+✖ held template refuses changed root without replay or retarget (0.2774ms)
+✖ held template refuses changed realm without replay or retarget (0.2351ms)
+✖ template frontmatter outside cursor zero merges properties and inserts only the body in one reversible change (11.7326ms)
+✖ invalid template properties refuse before either source or history changes (0.8597ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 1
+ℹ fail 25
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1030.8191
+
+✖ failing tests:
+
+test at tests\core-note-workflows.test.mjs:49:1
+✖ template substitutions match retained case-insensitivity, custom-format spaces and literal title dollars (658.8648ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{{TITLE}}|{{Date: [YYYY] }}|{{time:}}|2027-01-02|{{unknown}}|{{title:bad}}'
+  - '$& Ω| YYYY |00:15|2027-01-02|{{unknown}}|{{title:bad}}'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:51:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{{TITLE}}|{{Date: [YYYY] }}|{{time:}}|2027-01-02|{{unknown}}|{{title:bad}}',
+    expected: '$& Ω| YYYY |00:15|2027-01-02|{{unknown}}|{{title:bad}}',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:53:1
+✖ current date inserts at the main backward-selection head, retains selected source and is one Undo (13.8356ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'A2027-01-02D'
+  - 'A2027-01-02BCD'
+                ^
+  
+      at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:54:126
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async clock (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:46:129)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'A2027-01-02D',
+    expected: 'A2027-01-02BCD',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:56:1
+✖ unique links transform every real CM selection, retaining inner selection orientation and main index (3.4348ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[[202701020930 beta]] [[202701020930 beta]]'
+  - '[[202701020930 Alpha]] [[202701020930 beta]]'
+  
+      at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:57:171
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async clock (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:46:129)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '[[202701020930 beta]] [[202701020930 beta]]',
+    expected: '[[202701020930 Alpha]] [[202701020930 beta]]',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:59:1
+✖ an empty unique link leaves the caret inside the closing brackets with an ordinary Undo (2.8123ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  16 !== 14
+  
+      at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:60:182
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async clock (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:46:129)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 16,
+    expected: 14,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:65:1
+✖ unique creation honors the configured global new-note parent and exact template title without overwrites (3.4075ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+  +     content: '{{TITLE}} Ω',
+  +     path: '202701020930.md',
+  -     content: '202701020930 Ω',
+  -     path: 'Notes/202701020930.md',
+        root: 'owned-root'
+      }
+    ]
+  
+      at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:66:155
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async clock (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:46:129)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { path: '202701020930.md', content: '{{TITLE}} Ω', root: 'owned-root' } ],
+    expected: [ { path: 'Notes/202701020930.md', content: '202701020930 Ω', root: 'owned-root' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:68:184
+✖ unique held-template read refuses a changed root before any create/open (8.0521ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:69:129
+      at async clock (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:46:129)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed|active|enabled/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:68:184
+✖ unique held-template read refuses a changed settings before any create/open (0.7691ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:69:129
+      at async clock (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:46:129)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed|active|enabled/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:68:184
+✖ unique held-template read refuses a changed module before any create/open (1.5705ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:69:129
+      at async clock (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:46:129)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed|active|enabled/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:71:1
+✖ unique readonly refusal happens before save, refresh or creation (0.6872ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:72:35)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /read.only/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:74:1
+✖ readonly Random opens eligible cached Markdown including the active note, without write preparation (0.7478ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'save',
+  +   'refresh',
+      'open'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:75:182)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'save', 'refresh', 'open' ],
+    expected: [ 'open' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:77:1
+✖ Random refuses a root change during save and never opens an old-root result (0.3546ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:78:65)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:80:1
+✖ readonly previous/next daily navigation uses cached dates, without save or refresh (1.5298ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'save',
+  +   'refresh',
+      'open'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:81:174)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'save', 'refresh', 'open' ],
+    expected: [ 'open' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:83:212
+✖ daily navigation refuses changed root during save (0.5806ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:84:93)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:83:212
+✖ daily navigation refuses changed settings during save (0.5172ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:84:93)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:83:212
+✖ daily navigation refuses changed active source during save (0.433ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:84:93)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:86:1
+✖ template insertion uses the captured real editor without forcing saves and preserves CRLF with one Undo (0.872ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:87:190)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:89:552
+✖ held template refuses changed active editor without replay or retarget (0.5816ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:90:81)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed|active|available|closed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:89:552
+✖ held template refuses changed selection without replay or retarget (0.7472ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:90:81)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed|active|available|closed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:89:552
+✖ held template refuses changed source without replay or retarget (0.8542ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:90:81)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed|active|available|closed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:89:552
+✖ held template refuses changed settings without replay or retarget (0.4385ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:90:81)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed|active|available|closed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:89:552
+✖ held template refuses changed module without replay or retarget (0.4055ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:90:81)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed|active|available|closed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:89:552
+✖ held template refuses changed root without replay or retarget (0.2774ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:90:81)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed|active|available|closed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:89:552
+✖ held template refuses changed realm without replay or retarget (0.2351ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:90:81)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed|active|available|closed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:92:1
+✖ template frontmatter outside cursor zero merges properties and inserts only the body in one reversible change (11.7326ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(value.endsWith('BodyTail Ω'))
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:93:496)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\core-note-workflows.test.mjs:95:1
+✖ invalid template properties refuse before either source or history changes (0.8597ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/note-workflows/tests/core-note-workflows.test.mjs:96:88)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /template|YAML|properties/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }

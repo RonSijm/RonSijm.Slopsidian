@@ -14,9 +14,14 @@ import { TextFileView, type ViewCreator } from "./views";
 import { VaultConfiguration } from "./configuration";
 import { validateFileSetting } from "./file-settings";
 import { copyObsidianFileUrl, registerFileCopyMenu } from "./file-copy-menu";
+import { registerNativeFileMenus, runNativeFileAction, canUseNativeFiles, captureNativeFileAction } from "./native-file-actions";
+import { registerFileMoveMenus } from "./file-move";
+import { registerFileWindowMenu } from "./file-window-menu";
 import { obsidianFileUrl } from "./file-copy-path";
 import { activeDoc } from "./realm";
 import { isEditorDefaultPreference, validateEditorDefaultPreference } from "./editor-defaults";
+import { isEditorIndentation, validateEditorIndentation } from "./editor-indentation";
+import { isEditorOption, validateEditorOption } from "./editor-options";
 import { InterfaceSettings } from "./interface-settings";
 import { Ribbon } from "./ribbon";
 import { Bookmarks } from "./bookmarks";
@@ -41,12 +46,14 @@ import { EditorSuggestions } from "./suggestions";
 import { registerBuiltinSuggestions } from "./builtin-suggestions";
 import { registerEditorSearchCommands } from "./editor-search-commands";
 import { registerEditorFoldCommands } from "./editor-fold-commands";
+import { registerEditorFormattingCommands } from "./editor-formatting-commands";
 import { registerEditorSpellcheck } from "./editor-spellcheck";
 import { refreshEditorPreferences } from "./editor-preferences";
 import { ReadingView } from "./reading";
 import { registerPrintExportCommands } from "./print-export";
 import { Cli } from "./cli";
 import { ObsidianProtocolRegistry } from "./protocol";
+import { UriCallbacks } from "./uri-callbacks";
 import { EmbedRegistry } from "./markdown-embed";
 import { MarkdownAutosave } from "./markdown-autosave";
 import { Attachments } from "./attachments";
@@ -59,6 +66,7 @@ export { MarkdownView, Workspace, WorkspaceLeaf, WorkspaceSplit, WorkspaceTabs, 
 export interface Command {
   id: string;
   name: string;
+  icon?: string;
   callback?: () => unknown;
   requiresFile?: boolean;
   checkCallback?: (checking: boolean) => boolean | void;
@@ -66,6 +74,11 @@ export interface Command {
   editorCallback?: (editor: Editor, view: MarkdownFileInfo) => unknown;
   hotkeys?: Hotkey[];
   repeatable?: boolean;
+}
+
+export interface ReviewedCommandExecution {
+  readonly command: Command;
+  readonly current: () => boolean;
 }
 
 export class Commands {
@@ -127,7 +140,8 @@ export class Commands {
     return true;
   }
 
-  async execute(id: string): Promise<void> {
+  async execute(id: string, review?: ReviewedCommandExecution): Promise<void> {
+    if (review) { return this.executeReviewed(id, review); }
     if (this.app.changingVault) {
       throw new Error("Wait for the vault change to finish before running commands.");
     }
@@ -155,6 +169,34 @@ export class Commands {
     } else {
       throw new Error(`Command has no implemented callback: ${id}`);
     }
+  }
+
+  private async executeReviewed(id: string, review: ReviewedCommandExecution): Promise<void> {
+    const command = review.command, vault = this.app.vault, readOnly = vault?.readOnly, view = this.app.workspace.activeEditor, editor = view?.editor, file = view?.file;
+    const { callback, checkCallback, editorCallback, editorCheckCallback, name, requiresFile } = command;
+    const same = (): boolean => this.app.vault === vault && vault?.readOnly === readOnly && this.registry.get(id) === command && this.commands[id] === command && command.id === id && command.name === name
+      && command.requiresFile === requiresFile && command.callback === callback && command.checkCallback === checkCallback
+      && command.editorCallback === editorCallback && command.editorCheckCallback === editorCheckCallback
+      && this.app.workspace.activeEditor === view && (!view || view.editor === editor && view.file === file);
+    const requireCurrent = (): void => {
+      if (this.app.changingVault || !same()) { throw new Error("This reviewed command belongs to a changed context."); }
+      const current = review.current();
+      if (current !== true || this.app.changingVault || !same()) { throw new Error("This reviewed command belongs to a changed context."); }
+    };
+    requireCurrent();
+    if (!this.available(command)) { throw new Error(`Command is unavailable: ${id}`); }
+    requireCurrent();
+    // Use the functions and editor captured before availability callbacks ran.
+    if (checkCallback) {
+      if (checkCallback.call(command, false) === false) { throw new Error(`Command declined execution: ${id}`); }
+    } else if (editorCheckCallback) {
+      if (!view || !editor || editorCheckCallback.call(command, false, editor, view) === false) { throw new Error(`Editor command declined execution: ${id}`); }
+    } else if (editorCallback) {
+      if (!view || !editor) { throw new Error("Open a Markdown note before running this editor command."); }
+      await editorCallback.call(command, editor, view);
+    } else if (callback) {
+      await callback.call(command);
+    } else { throw new Error(`Command has no implemented callback: ${id}`); }
   }
 
   isRunnable(id: string): boolean {
@@ -203,6 +245,7 @@ export class App {
   readonly keymap = new Keymap(this.scope);
   readonly cli = new Cli(this);
   readonly protocols = new ObsidianProtocolRegistry(this);
+  readonly uriCallbacks = new UriCallbacks(this);
   readonly embedRegistry = new EmbedRegistry(this);
   readonly configuration = new VaultConfiguration(this);
   readonly fileManager = new FileManager(this);
@@ -222,8 +265,10 @@ export class App {
   constructor(parent: HTMLElement, readonly dotNet: DotNetReference) {
     this.vault = new Vault(() => dotNet.invokeMethodAsync("OnVaultFilesChanged").then(() => {}), this.fileManager, key => key === "showRibbon" || key === "showViewHeader" ? this.interface.getPreference(key) : this.configuration.get("app", key), async (key, value) => {
       if (key === "showRibbon") { await this.interface.setRibbonVisible(value); return; }
-      if (isEditorDefaultPreference(key)) {
-        validateEditorDefaultPreference(key, value);
+      if (isEditorDefaultPreference(key) || isEditorOption(key) || isEditorIndentation(key)) {
+        if (isEditorIndentation(key)) { validateEditorIndentation(key, value); }
+        else if (isEditorOption(key)) { validateEditorOption(key, value); }
+        else { validateEditorDefaultPreference(key, value); }
         const vault = this.vault, root = vault.rootPath;
         const saved = await this.configuration.update("app", data => { data[key] = structuredClone(value); });
         if (key === "livePreview" && this.vault === vault && vault.rootPath === root && saved.root === root
@@ -232,9 +277,13 @@ export class App {
       }
       validateFileSetting(key, value);
       await this.configuration.update("app", data => { data[key] = structuredClone(value); });
-    });
+    }, (root, path) => this.configuration.adapterChanged(root, path));
     this.workspace = new Workspace(this, parent);
+    this.registerLeaveGuard(() => this.uriCallbacks.whenIdle());
     registerFileCopyMenu(this);
+    registerNativeFileMenus(this);
+    registerFileMoveMenus(this);
+    registerFileWindowMenu(this);
     this.markdownAutosave = new MarkdownAutosave(this);
     this.attachments = new Attachments(this);
     this.appearance = new Appearance(this);
@@ -269,6 +318,7 @@ export class App {
     registerBuiltinSuggestions(this);
     registerEditorSearchCommands(this);
     registerEditorFoldCommands(this);
+    registerEditorFormattingCommands(this);
     registerEditorSpellcheck(this);
     registerPrintExportCommands(this);
     this.vault.on("modify", file => {
@@ -302,6 +352,11 @@ export class App {
     return obsidianFileUrl(this.vault.getName(), file.path);
   }
   copyObsidianUrl(file: TFile): void { void copyObsidianFileUrl(this, file, activeDoc()); }
+  async openWithDefaultApp(path: string, explicit = false): Promise<void> {
+    if (typeof explicit !== "boolean") { throw new TypeError("The explicit open flag must be Boolean."); }
+    await runNativeFileAction(this, path, "open");
+  }
+  async showInFolder(path: string): Promise<void> { await runNativeFileAction(this, path, "reveal"); }
 
   private localStorageKey(key: string): string {
     if (typeof key !== "string") { throw new TypeError("A vault-local storage key must be a string."); }
@@ -350,8 +405,10 @@ export class App {
   }
 
   async setVault(snapshot: VaultSnapshot, options: { deferRibbonRegistration?: boolean } = {}): Promise<boolean> {
+    this.vault.beginSelection();
     await this.markdownAutosave.suspend();
     await this.protocols.whenIdle();
+    await this.uriCallbacks.whenIdle();
     this.protocols.reset();
     await this.core.unload();
     this.interface.clear();
@@ -359,13 +416,15 @@ export class App {
     this.appearance.clear();
     this.configuration.clear();
     this.hotkeyManager.reset();
-    this.vault.setSnapshot(snapshot);
+    this.vault.setSnapshot(snapshot, { select: true });
+    this.vault.resources.resume();
     if (snapshot.root) {
       await this.configuration.read("app");
       try { await this.interface.restore(); }
       catch (error) { this.interface.recordFailure(error); }
       // Keep getConfig current even when no settings page is subscribed.
       this.configuration.watch("app", () => {
+        this.metadataCache.updateUserIgnoreFilters();
         refreshEditorPreferences(this);
         for (const leaf of this.workspace.getLeavesOfType("markdown")) {
           const mode = (leaf.view as MarkdownView).currentMode;
@@ -377,10 +436,12 @@ export class App {
       try { await this.appearance.restore(); }
       catch (error) { this.appearance.recordFailure(error); }
     }
+    this.metadataCache.updateUserIgnoreFilters(false);
     const restored = await this.workspace.restore();
     await this.metadataCache.initialize(snapshot.root);
     if (snapshot.root) { await this.metadataTypeManager.initialize(); }
     await this.core.restore();
+    this.uriCallbacks.install();
     if (snapshot.root) {
       try { await this.ribbon.restore({ deferRegistration: options.deferRibbonRegistration }); }
       catch (error) { this.ribbon.recordFailure(error); }
@@ -391,12 +452,18 @@ export class App {
     return restored;
   }
 
-  async openFile(path: string, mode: PaneType = false): Promise<void> {
+  async openFile(path: string, mode: PaneType = false, options?: { active?: boolean }): Promise<void> {
     const file = this.vault.getAbstractFileByPath(path);
     if (!(file instanceof TFile)) {
       throw new Error(`The note does not exist: ${path}`);
     }
-    await this.workspace.getLeaf(mode).openFile(file);
+    if (!this.workspace.viewTypeForExtension(file.extension) && canUseNativeFiles(this)) {
+      const captured = captureNativeFileAction(this, file, "open", activeDoc());
+      if (!captured) { throw new Error("The requested native file is no longer available."); }
+      await captured.run();
+      return;
+    }
+    await this.workspace.getLeaf(mode).openFile(file, options);
   }
 
   async reloadFromDisk(): Promise<void> {

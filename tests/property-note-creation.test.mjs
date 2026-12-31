@@ -77,7 +77,7 @@ function fixture(options = {}) {
     async readDocument(path) { const value = disk.get(path); return { file: { path }, content: value.text, version: value.version }; },
     async writeDocument(path, text, version) { assert.equal(disk.get(path).version, version); disk.set(path, { ...disk.get(path), text, version: state.version++ }); index(files.get(path), text); writes.push(text); },
   });
-  app.metadataCache = { getDocument: path => documents.get(path), getDocuments: () => [...documents.values()], getFileCache: file => documents.get(file.path)?.cache,
+  app.metadataCache = { isUserIgnored: () => false, getDocument: path => documents.get(path), getDocuments: () => [...documents.values()], getFileCache: file => documents.get(file.path)?.cache,
     resolveReference: (reference, path) => api.resolveLink([...files.values()], reference.link, path),
     fileToLinktext: (file, path, omit) => api.fileLinktext([...files.values()], file.path, path, omit, config.get("newLinkFormat")),
     async refresh() { state.refreshes++; await f.onRefresh?.(); }, async pause() {}, resume() {} };

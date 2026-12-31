@@ -1,10 +1,13 @@
 import type { App } from "./app";
-import { requestJson, type FileEntry, type MetadataDocuments, type MetadataIssue, type VaultDocument, type VaultSnapshot } from "./contracts";
+import { getBrowserHost, requestJson, type FileEntry, type MetadataDocuments, type MetadataIssue, type VaultDocument, type VaultSnapshot } from "./contracts";
 import { Events } from "./events";
 import { allTags, parseMarkdown, sameValue, type CachedMetadata, type LinkCache } from "./markdown";
 import { createLinkResolver, fileLinktext, linkTextFormat, type LinkDestination } from "./links";
 import { TAbstractFile, TFile, TFolder } from "./vault";
 import type { PropertyInfo } from "./property-types";
+import { supportedFileType } from "./file-type-policy";
+import { UserIgnoreFilters, type UserIgnoreIssue } from "./user-ignore";
+import { countTagOccurrences } from "./tags-pane-model";
 
 export interface ResolvedReference {
   sourcePath: string;
@@ -23,6 +26,7 @@ export interface IndexedDocument {
 }
 
 export class MetadataCache extends Events {
+  private readonly ignoreFilters = new UserIgnoreFilters();
   resolvedLinks: Record<string, Record<string, number>> = Object.create(null);
   unresolvedLinks: Record<string, Record<string, number>> = Object.create(null);
   private readonly documents = new Map<string, IndexedDocument>();
@@ -69,6 +73,19 @@ export class MetadataCache extends Events {
         changed();
       });
     }
+  }
+
+  isSupportedFile(file: TFile): boolean {
+    return supportedFileType(file.extension, this.app.vault.getConfig("showUnsupportedFiles"), extension => this.app.workspace.viewTypeForExtension(extension));
+  }
+
+  /** Exclusions affect discovery; the complete index and link resolver remain intact. */
+  isUserIgnored(path: string): boolean { return this.ignoreFilters.test(path); }
+  getUserIgnoreKey(): string | undefined { return this.ignoreFilters.key; }
+  getUserIgnoreIssues(): readonly UserIgnoreIssue[] { return this.ignoreFilters.issues; }
+  updateUserIgnoreFilters(notify = true): void {
+    const changed = this.ignoreFilters.update(this.app.vault.rootPath ? this.app.vault.getConfig("userIgnoreFilters") : null);
+    if (changed && notify) { this.trigger("user-ignore-changed"); this.trigger("finished"); }
   }
 
   async initialize(root: string | null): Promise<void> {
@@ -203,17 +220,14 @@ export class MetadataCache extends Events {
   }
 
   getTags(): Record<string, number> {
-    const result: Record<string, number> = Object.create(null);
+    const documents: string[][] = [];
     for (const entry of this.getDocuments()) {
-      for (const tag of allTags(entry.cache)) {
-        const parts = tag.split("/");
-        for (let length = 1; length <= parts.length; length++) {
-          const key = parts.slice(0, length).join("/");
-          result[key] = (result[key] ?? 0) + 1;
-        }
-      }
+      if (this.isUserIgnored(entry.document.file.path)) { continue; }
+      const tags = allTags(entry.cache), inline = entry.cache.tags.length;
+      // The reference visits frontmatter before inline occurrences; equal case totals keep first spelling.
+      documents.push([...tags.slice(inline), ...tags.slice(0, inline)]);
     }
-    return result;
+    return countTagOccurrences(documents);
   }
 
   updateOpenDocuments(): void {
@@ -269,17 +283,29 @@ export class MetadataCache extends Events {
     this.resolutionIssues.set(path, issues);
   }
 
-  refresh(force = true): Promise<void> {
+  /** Re-read and reparse, retaining the current usable index until its replacement is complete. */
+  async rebuild(current: () => boolean = () => true): Promise<void> {
+    if (!this.root || this.root !== this.app.vault.rootPath || !current()) { throw new Error("This vault cache rebuild belongs to an inactive vault or settings page."); }
+    await this.refresh(true, true, current);
+    if (!current()) { throw new Error("The vault or open work changed while rebuilding its cache; the current work was retained."); }
+  }
+
+  refresh(force = true, reparse = false, requireCurrent: () => boolean = () => true): Promise<void> {
+    // Re-entered queued rebuilds must refuse before requesting another pass or
+    // starting I/O; retired work must not force an otherwise ordinary refresh.
+    if (!requireCurrent()) { return Promise.reject(new Error("This vault cache refresh belongs to inactive work; no further cache reads were started.")); }
+    if (reparse && this.pending) { return this.pending.then(() => this.refresh(force, true, requireCurrent)); }
     this.forceRequested ||= force;
     if (this.pending) {
       return this.pending;
     }
     const root: string | null = this.root;
     const generation: number = this.generation;
+    const vault = this.app.vault, owner = vault.getAdapterOwner(), configDir = vault.configDir;
     if (!root || root !== this.app.vault.rootPath) {
       return Promise.resolve();
     }
-    const current = (): boolean => generation === this.generation && root === this.root && root === this.app.vault.rootPath;
+    const current = (): boolean => generation === this.generation && root === this.root && this.app.vault === vault && vault.getAdapterOwner() === owner && vault.configDir === configDir && root === vault.rootPath && requireCurrent();
     const run = async (): Promise<void> => {
       do {
         const force = this.forceRequested;
@@ -293,10 +319,17 @@ export class MetadataCache extends Events {
             continue;
           }
         }
-        const [payload, snapshot]: [MetadataDocuments, VaultSnapshot] = await Promise.all([
-          requestJson<MetadataDocuments>(`/api/metadata/documents?root=${encodeURIComponent(root)}`),
-          requestJson<VaultSnapshot>("/api/vault"),
-        ]);
+        let payload: MetadataDocuments, snapshot: VaultSnapshot;
+        if (getBrowserHost()?.metadataIncludesSnapshot && !this.app.vault.readOnly) {
+          payload = await requestJson<MetadataDocuments>(`/api/metadata/documents?root=${encodeURIComponent(root)}`);
+          if (!current()) { return; }
+          snapshot = payload.snapshot ?? await requestJson<VaultSnapshot>("/api/vault");
+        } else {
+          [payload, snapshot] = await Promise.all([
+            requestJson<MetadataDocuments>(`/api/metadata/documents?root=${encodeURIComponent(root)}`),
+            requestJson<VaultSnapshot>("/api/vault"),
+          ]);
+        }
         if (!current()) {
           return;
         }
@@ -317,7 +350,7 @@ export class MetadataCache extends Events {
         for (const document of payload.documents) {
           const session = this.app.workspace.sessions.get(document.file.path);
           const text: string = session?.dirty || session?.isSaving ? session.text : document.content;
-          const prior = priorDocuments.get(document.file.path);
+          const prior = reparse ? undefined : priorDocuments.get(document.file.path);
           this.documents.set(document.file.path, {
             document, text, cache: prior?.text === text ? prior.cache : parseMarkdown(text),
             dirty: session?.dirty ?? false, missing: false, outgoing: [],
@@ -370,7 +403,11 @@ export class MetadataCache extends Events {
         }
         this.trigger("resolved");
         this.trigger("finished");
-        await this.app.dotNet.invokeMethodAsync("OnVaultFilesChanged");
+        if (payload.snapshot && getBrowserHost()?.metadataIncludesSnapshot && !this.app.vault.readOnly) {
+          await this.app.dotNet.invokeMethodAsync("OnBrowserVaultSnapshotChanged", snapshot);
+        } else {
+          await this.app.dotNet.invokeMethodAsync("OnVaultFilesChanged");
+        }
         await this.app.notifyEditor();
       } while (this.forceRequested && current());
     };

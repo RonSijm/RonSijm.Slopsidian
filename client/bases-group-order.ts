@@ -1,6 +1,7 @@
 import { isAlias, isMap, isNode, isScalar, isSeq, parseDocument, type Node } from "yaml";
 import type { App } from "./app";
 import { BaseDocument, queryBase, supportedBaseView, type BaseFile } from "./bases-model";
+import { compareBaseValues } from "./bases-expression";
 import { baseGroupOrderIdentity, describeBaseGroupOrderValue, readBaseGroupOrderValues, type BaseGroupOrderValue } from "./bases-group-order-values";
 import type { BaseViewManagementAuthority, BaseViewPlan } from "./bases-view-management";
 import type { TFile } from "./vault";
@@ -21,15 +22,17 @@ export function readBaseGroupOrderState(source: string, selected: string): BaseG
 export function baseGroupOrderCandidates(source: string, selected: string, files: BaseFile[], context: BaseFile): BaseGroupOrderValue[] {
   const model = new BaseDocument(source), view = model.views.find(view => view.name === selected);
   if (!view?.groupBy || !supportedBaseView(view.type)) { throw new Error("Choose a supported grouped saved view first."); }
+  const direction = view.groupBy.direction === "DESC" ? -1 : 1;
   const document = parseDocument(source.replace(/^\ufeff/, ""), { uniqueKeys: true, intAsBigInt: true });
   document.deleteIn(["views", view.index, "groupOrder"]); document.deleteIn(["views", view.index, "limit"]);
-  const result = queryBase({ text: document.toString({ lineWidth: 0 }), files, context, view: selected, search: "", page: 0 });
+  const observed: unknown[] = [];
+  const result = queryBase({ text: document.toString({ lineWidth: 0 }), files, context, view: selected, search: "", page: 0 }, value => observed.push(value));
   if (result.errors.length) { throw new Error("Group discovery has query errors. Review base source before changing visibility: " + result.errors[0]); }
   const values: BaseGroupOrderValue[] = [], seen = new Set<string>();
-  for (const group of result.groups) {
-    if (!group.identity) { throw new Error("A group value exceeds supported typed editing bounds. Edit groupOrder in base source."); }
-    const tuple = JSON.parse(group.identity.slice(3)), value = tuple[0] === "none" ? null : ["string", "number", "boolean"].includes(tuple[0]) ? tuple[1] : undefined;
-    if (value === undefined) { throw new Error("Date and link groups need base source review; their native groupOrder encoding is not implemented."); }
+  // Automatic groups may coalesce loosely equal values. Manual editing still offers every exact typed input.
+  for (const actual of observed.sort((a, b) => compareBaseValues(a, b) * direction)) {
+    const value = actual == null ? null : ["string", "number", "boolean"].includes(typeof actual) ? actual as BaseGroupOrderValue : undefined;
+    if (value === undefined) { throw new Error("Date and link groups, URLs, tags and durations need base source review; their native groupOrder encoding is not implemented."); }
     const key = baseGroupOrderIdentity(value)!; if (!seen.has(key)) { seen.add(key); values.push(value); }
   }
   return readBaseGroupOrderValues(values);

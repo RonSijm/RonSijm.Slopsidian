@@ -4,8 +4,8 @@ import {readFile} from 'node:fs/promises';
 import {Script,createContext} from 'node:vm';
 import {parser} from '@lezer/javascript';
 import {explorerOptionsStateExpression,openExplorerOptions,explorerOwnHit,chooseExplorerSort,openSidebarPaneMenu} from '../tools/explorer-options-scenarios.mjs';
-const modules=['file-explorer','file-selection','explorer-move','explorer-rename','explorer-trash','explorer-removal-choices','explorer-drop','crosspane-drop','bulk-system-trash','trash-recovery'];
-const expressionCounts=[90,99,91,84,59,73,70,94,73,84];
+const modules=['file-explorer','file-selection','explorer-move','explorer-rename','explorer-trash','explorer-removal-choices','explorer-drop','crosspane-drop','bulk-system-trash','trash-recovery','mixed-trash-recovery'];
+const expressionCounts=[90,99,91,84,59,73,70,94,73,82,35];
 const selector='[data-file-explorer="actual-files"]';
 function page(open=false,{kind='ellipsis',sidebar=false}={}){
  const f={id:'actual-files',open,kind,sidebar,sortOrder:'alphabetical',selection:'false',registered:true,blocked:false,keyboardSteps:2,afterInput:()=>{},trace:[],roots:[],sortIndex:0},document={activeElement:null};
@@ -46,6 +46,16 @@ test('An ellipsis opens once through trusted input and an already open menu need
 test('Keyboard mode uses bounded reverse Tab and Space or Shift F10 for the actual owned control',async()=>{
  for(const kind of['ellipsis','tab']){const f=page(false,{kind}),receipt=await openExplorerOptions(f.tools,selector,{input:'keyboard'});assert.equal(receipt.tabs,2);assert.equal(f.trace.some(value=>Array.isArray(value)&&value[0]==='click'),false);assert.ok(f.trace.some(value=>Array.isArray(value)&&value[0]==='key'&&value[1]===(kind==='tab'?'F10':' ')));assert.equal(f.app.history,f.source.history)}
 });
+test('Keyboard traversal accommodates an expanded file tree while keeping a document-sized hard bound',async()=>{
+ const f=page(false,{kind:'tab',sidebar:true}),query=f.document.querySelectorAll;f.keyboardSteps=41;
+ f.document.querySelectorAll=value=>value.startsWith('button,input,select')?Array(48).fill(f.control):query(value);
+ await openSidebarPaneMenu(f.tools,'file-explorer',{input:'keyboard'});
+ assert.deepEqual(f.tools.report.paneMenuKeyboardTraversal,[{id:'file-explorer',modifiers:8,tabs:41,limit:49,reached:true}]);
+ const blocked=page(false,{kind:'tab',sidebar:true}),blockedQuery=blocked.document.querySelectorAll;blocked.keyboardSteps=Infinity;
+ blocked.document.querySelectorAll=value=>value.startsWith('button,input,select')?Array(1000).fill(blocked.control):blockedQuery(value);
+ await assert.rejects(openSidebarPaneMenu(blocked.tools,'file-explorer',{input:'keyboard'}),/within 512 steps/);
+ assert.equal(blocked.trace.filter(value=>Array.isArray(value)&&value[1]==='Tab').length,512);assert.equal(blocked.open,false);
+});
 test('Missing, ambiguous, foreign, hidden, inert, disabled and retired owners cannot receive input',async()=>{
  const faults={missing:f=>f.roots=[],ambiguous:f=>f.roots.push(f.root),disconnected:f=>f.root.isConnected=false,foreign:f=>f.root.ownerDocument={},unowned:f=>f.control.closest=()=>({}),duplicate:f=>f.headerButtons.push(f.control),hidden:f=>f.root.checkVisibility=()=>false,inert:f=>f.root.closest=()=>({}),disabled:f=>f.control.disabled=true,sort:f=>f.sort.disabled=true,retired:f=>f.view.isLoaded=false,root:f=>f.view.sourceRoot='Other',registration:f=>f.registered=false,view:f=>f.leaf.view={},busy:f=>f.app.core.busy=true,layout:f=>f.app.workspace.isChangingLayout=true};
  for(const[kind,mutate]of Object.entries(faults)){const f=page();mutate(f);assert.equal(f.evaluate(explorerOptionsStateExpression(selector)).ready,false,kind);await assert.rejects(openExplorerOptions(f.tools,selector),undefined,kind);assert.equal(f.trace.some(Array.isArray),false,kind);assert.equal(f.open,false)}
@@ -82,7 +92,7 @@ function scriptsIn(source,filename){
   if(node.name==='CallExpression'&&node.firstChild.name==='VariableName'&&definitions.has(text(node.firstChild))){const value=definitions.get(text(node.firstChild));if(value.name==='ArrowFunction'&&value.lastChild.name!=='Block')return literal(value.lastChild,seen)}
   return null;
  }
- tree.iterate({enter(ref){const node=ref.node;if(node.name==='CallExpression'&&/^(?:evaluate|wait|tools\.evaluate|tools\.wait)$/.test(text(node.firstChild))){const arg=node.getChild('ArgList')?.firstChild?.nextSibling;if(!arg||arg.name===')')return;const expression=literal(arg),line=source.slice(0,node.from).split('\n').length;if(expression===null)deferred.push({line,argument:text(arg)});else expressions.push({line,expression})}}});
+ tree.iterate({enter(ref){const node=ref.node;if(node.name==='CallExpression'&&/^(?:evaluate|wait|(?:tools|main|client|popup)\.(?:evaluate|wait))$/.test(text(node.firstChild))){const arg=node.getChild('ArgList')?.firstChild?.nextSibling;if(!arg||arg.name===')')return;const expression=literal(arg),line=source.slice(0,node.from).split('\n').length;if(expression===null)deferred.push({line,argument:text(arg)});else expressions.push({line,expression})}}});
  return{expressions,deferred};
 }
 test('All adapted scenario modules and every generated literal/template evaluate/wait script compile independently',async()=>{

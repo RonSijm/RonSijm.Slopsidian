@@ -1,0 +1,72 @@
+{
+  "original": {
+    "path": ".runtime/roadmap-continuation-2026-12-30d/accept-and-seal.mjs",
+    "sha256": "88b64e8b1d7d1a0ef04d252d996f718a3a5f184aa926999585c5f5cf9bb0c3e9"
+  },
+  "current": {
+    "path": ".runtime/roadmap-continuation-2027-01-01f/accept-and-seal.mjs",
+    "sha256": "fcb150d02c2a10ce3911fddc8145e10119fdfad956223b09385af26920ccd1d4"
+  },
+  "edits": [
+    {
+      "before": "IndentationFormattingAndCreation/2026-12-30d",
+      "after": "IndentationFormattingAndCreation/2027-01-01f",
+      "count": 2
+    },
+    {
+      "before": "candidate-4",
+      "after": "candidate-1",
+      "count": 4
+    },
+    {
+      "before": "delta=await json(join(dir,'implemented-input-delta.json'))",
+      "after": "delta=await json(join(dir,'promotion.json'))"
+    },
+    {
+      "before": "(await json(join(dir,'correction-promotion-3/receipt.json'))).sourceFingerprint",
+      "after": "(await json(join(dir,'promotion.json'))).sourceFingerprint"
+    },
+    {
+      "before": "baseline.preservedReceipts.length,33",
+      "after": "baseline.preservedReceipts.length,34"
+    },
+    {
+      "before": "const originals={'Slopsidian-v16.14.24':await json(join(dir,'menus-child-created.json')),'Slopsidian-v16.15.9':await json(join(dir,'settings-child-created.json')),'Slopsidian-dej.22.8':await json(join(dir,'bases-child-created.json'))};",
+      "after": "const originals=Object.fromEntries((await json(join(dir,'contracts.json'))).map(i=>[i.id,i]));"
+    },
+    {
+      "before": "shared='Final D4 '",
+      "after": "shared='Final source '"
+    },
+    {
+      "before": "same D4",
+      "after": "same final854 source",
+      "count": 1
+    },
+    {
+      "before": "All 33 prior formal receipts",
+      "after": "All 34 prior formal receipts"
+    },
+    {
+      "before": ",'Slopsidian-rwb','Slopsidian-v16.14.25'",
+      "after": ",'Slopsidian-rwb','Slopsidian-0iw.26'"
+    },
+    {
+      "before": "'.runtime/evidence/indentation-formatting-creation-2026-12-30d'",
+      "after": "'.runtime/evidence/indentation-formatting-creation-2027-01-01f'"
+    },
+    {
+      "before": "join(dir,'implemented-input-delta.json')",
+      "after": "join(dir,'promotion.json')"
+    },
+    {
+      "before": "changed:delta.changes.length,added:delta.added",
+      "after": "changed:delta.paths.length,added:[]"
+    },
+    {
+      "before": "priorReceiptsRetained:33",
+      "after": "priorReceiptsRetained:34"
+    }
+  ],
+  "scope": "Exact current source/3-path promotion/34 receipts/contracts/previously closed Notice and source epoch bindings only. Original full durable verification, optional five-clause parent proof, all child statuses and fresh CAS guards retained."
+}

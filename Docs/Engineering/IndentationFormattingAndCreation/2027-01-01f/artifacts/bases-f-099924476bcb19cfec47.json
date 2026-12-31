@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-not-launched-awaiting-fixture-and-independent-review",
+  "before": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/observe-base-ui-actions-v4.mjs",
+    "bytes": 22792,
+    "sha256": "af60e5ff9b983998dd15841c6c517c94fc77ef34da1caf9126ef9b5d50ffa51f"
+  },
+  "after": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/observe-base-ui-actions-v5.mjs",
+    "bytes": 23642,
+    "sha256": "d8267e12d65b6d7581f09211f09208163ce339bc426e0951c95ef98764c71758"
+  },
+  "edits": [
+    {
+      "before": "const controller={ownerToken:action.ownerToken,finish(){let final;const pendingPosttasks=[...pending.values()];",
+      "after": "const controller={ownerToken:action.ownerToken,async finish(){let final;const posttaskFlush={pendingBefore:[...pending.values()],pendingAfter:null,barriers:0,startedAt:performance.now(),barrierStartedAt:null,barrierCompletedAt:null,completedAt:null};try{if(pending.size){posttaskFlush.barriers=1;posttaskFlush.barrierStartedAt=performance.now();await new Promise(resolve=>win.setTimeout(()=>{posttaskFlush.barrierCompletedAt=performance.now();resolve()},0))}}catch(error){errorRecord('own posttask flush barrier',error)}posttaskFlush.pendingAfter=[...pending.values()];posttaskFlush.completedAt=performance.now();const pendingPosttasks=[...pending.values()];"
+    },
+    {
+      "before": "geometry,final,probeErrors,pendingPosttasks,notice:",
+      "after": "geometry,final,probeErrors,pendingPosttasks,posttaskFlush,notice:"
+    },
+    {
+      "before": "No additional application guards, semantic polls, input, expiry changes or readiness waits.",
+      "after": "If own event posttasks remain, one captured-window zero-delay observer barrier completes before the final snapshot/cleanup under the unchanged ten-second CDP request deadline. Pending event IDs before/after and barrier times/count are retained; any remaining IDs still fail strict completeness. No application timer drain, guards, semantic polls, input, expiry changes or retries."
+    }
+  ],
+  "byteExactReversalVerified": true,
+  "nullWindowBranchByteExact": true,
+  "nullWindowBranchSha256": "cff84fcfeb162ec26192f6bf1d5c0671e946878dded382ada23d9899ff027f65",
+  "scope": "Only live-document finish becomes asynchronous and awaits at most one new captured-window zero-delay own-observer barrier when its own pending event posttasks exist, before their final snapshot/cancellation. The original operation/gesture/wait/guards/timeouts and scalar null-window branch are unchanged. Remaining own event IDs and all errors stay visible and fail strict completeness."
+}

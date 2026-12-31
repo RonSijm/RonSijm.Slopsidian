@@ -1,0 +1,73 @@
+{
+  "status": "implementation-frozen",
+  "root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+  "ownedPaths": [
+    {
+      "path": "client/metadata.ts",
+      "baseline": {
+        "bytes": 19334,
+        "raw": "c3eb9859af27c7e73f9c69307e1426f7203b08a635d946c404bd297aee3deb24",
+        "normalized": "c3eb9859af27c7e73f9c69307e1426f7203b08a635d946c404bd297aee3deb24"
+      },
+      "final": {
+        "bytes": 19688,
+        "raw": "22a3a29ba3f9ad42694c3f34daa3f9d48f98fa8255264dbc7e1ab5512ec65b45",
+        "normalized": "22a3a29ba3f9ad42694c3f34daa3f9d48f98fa8255264dbc7e1ab5512ec65b45"
+      }
+    },
+    {
+      "path": "tests/files-advanced-preferences.test.mjs",
+      "baseline": {
+        "bytes": 11449,
+        "raw": "6010bec46f460d731104b48d015029878243f373cf82c7126862ed07d8b39965",
+        "normalized": "6010bec46f460d731104b48d015029878243f373cf82c7126862ed07d8b39965"
+      },
+      "final": {
+        "bytes": 17755,
+        "raw": "1196ca2e072bb6e62ab776c76db000ab2d337ee4d79709e93979d5fd989beb47",
+        "normalized": "1196ca2e072bb6e62ab776c76db000ab2d337ee4d79709e93979d5fd989beb47"
+      }
+    }
+  ],
+  "sourceFrozen": true,
+  "behavior": [
+    "Guard requireCurrent before queueing, requesting a forced pass, or starting new refresh I/O",
+    "Re-entered queued rebuilds recheck the same owner before any additional requests",
+    "Guard again between an awaited metadata response and an optional fallback snapshot request",
+    "Ordinary successful refresh coalescing and revision polling remain available"
+  ],
+  "regressions": {
+    "count": 7,
+    "coverage": [
+      "Retired settings owner and dirty peer while ordinary refresh is held",
+      "Included and separately fetched snapshots",
+      "Refused forced work cannot force another ordinary index pass",
+      "Retirement before sequential fallback snapshot I/O",
+      "Retained usable cache object, source, resolved link, TFile identity and exact peer session/document/text"
+    ]
+  },
+  "redBefore": {
+    "path": "red-before-final.log",
+    "exitCode": 1,
+    "sha256": "cc16a205bac1904fa2dbca79dcf3a6c6b4b86da03556018cddfb19292595a734",
+    "tests": 37,
+    "pass": 30,
+    "fail": 7,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "greenAfter": {
+    "path": "green-after.log",
+    "exitCode": 0,
+    "sha256": "006b374f81a3aa3801a16c0d53496cb1ac6c78440b82c6e743bcbff8ca409072",
+    "tests": 37,
+    "pass": 37,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "existingTestsUnchanged": true,
+  "noBuildHostOrDefaultSuiteStarted": true
+}

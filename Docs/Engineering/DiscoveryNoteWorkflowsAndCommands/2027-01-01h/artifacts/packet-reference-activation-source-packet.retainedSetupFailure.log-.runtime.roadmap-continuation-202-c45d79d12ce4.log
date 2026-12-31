@@ -1,0 +1,13 @@
+file:///D:/Source/RonSijm/RonSijm.Slopsidian/[eval1]:5
+const cfg=ts.readConfigFile(join(root,'tsconfig.json'),ts.sys.readFile);if(cfg.error)throw Error(ts.flattenDiagnosticMessageText(cfg.error.messageText,'\n'));const parsed=ts.parseJsonConfigFileContent(cfg.config,ts.sys,root);
+                                                              ^
+
+TypeError: Cannot read properties of undefined (reading 'readFile')
+    at file:///D:/Source/RonSijm/RonSijm.Slopsidian/[eval1]:5:63
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async node:internal/modules/esm/loader:223:26
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:220:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.2

@@ -1,0 +1,42 @@
+{
+  "status": "no-live-owned-processes",
+  "method": "Identity includes PID plus original parent/name/creation time; direct Windows process-list lookup confirmed all original native IDs absent before browser launch and browser launcher absent after normal close.",
+  "references": [
+    {
+      "path": "creation-native-3-direct-process-lookup.json",
+      "sha256": "744c4200b3dab076a71c370030fbe61add2e5bee63817a37259de2f942dcd87e"
+    },
+    {
+      "path": "creation-native-3-owned-process-followup.json",
+      "sha256": "3d40ba05b2ea298b4c5a70ac4fd382da16c651d9b5528b2d7e446af73c2012b6"
+    },
+    {
+      "path": "creation-final-process-audit.json",
+      "sha256": "66caa41e6db630c6ea04bb9860e2192cba03597fa10dcbced434bed9e79d1897"
+    }
+  ],
+  "pidReuse": {
+    "pid": 7320,
+    "original": {
+      "ProcessId": 7320,
+      "ParentProcessId": 47864,
+      "Name": "Slopsidian.exe",
+      "CreationDate": "2026-12-30T21:32:03.102928+01:00",
+      "ExecutablePath": null,
+      "CommandLine": null,
+      "ExecutionState": null
+    },
+    "replacement": {
+      "ProcessId": 7320,
+      "ParentProcessId": 75024,
+      "Name": "conhost.exe",
+      "CreationDate": "2026-12-30T21:35:22.245172+01:00",
+      "ExecutablePath": "C:\\WINDOWS\\system32\\conhost.exe",
+      "CommandLine": "\\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4"
+    },
+    "absenceBetween": "2026-12-30T20:34:09.6172229Z",
+    "classification": "The ID was later reused by unrelated conhost; it is not an owned remaining actor. No termination action was taken."
+  },
+  "correction": "First final census treated an old numeric PID as permanent identity and reported live-processes-remain. Its raw observations are retained. Earlier CIM-only exited child row and failed restricted-CIM observation are also retained, without being used as absence proof.",
+  "noTerminationAction": true
+}

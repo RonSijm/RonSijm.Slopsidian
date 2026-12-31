@@ -184,7 +184,9 @@ export class Attachments {
         const prepared = directory ? await prepareDirectoryAttachments(files as readonly DirectorySource[]) : await prepareAttachmentFiles(files);
         this.validate(context);
         await this.app.workspace.withFileMutation(async mutation => {
-          await this.app.saveAll(); this.validate(context, mutation);
+          // The workspace drained pending writes before acquiring this lease.
+          // Adding binary files does not require saving unrelated manual drafts.
+          this.validate(context, mutation);
           await this.app.vault.refresh(); this.validate(context, mutation);
           const folder = recordingFolder(this.app.vault.getConfig("attachmentFolderPath"), context.path);
           const existing = this.app.vault.getAllLoadedFiles().map(file => ({ path: file.path, folder: file instanceof TFolder }));
@@ -194,7 +196,8 @@ export class Attachments {
             this.status.textContent = "Importing attachment " + (index + 1) + " of " + prepared.length + "…";
             result.uncertain = paths[index];
             const file = await this.app.vault.createBinary(paths[index], prepared[index].bytes);
-            result.confirmed.push({ path: file.path, markdown: attachmentMarkdown(file.path, context.path) }); result.uncertain = null;
+            const link = this.app.fileManager.generateMarkdownLink(file, context.path, "", this.app.vault.getConfig("useMarkdownLinks") === true ? file.name : undefined);
+            result.confirmed.push({ path: file.path, markdown: attachmentMarkdown(file.path, context.path, link) }); result.uncertain = null;
           }
           this.validate(context, mutation);
           const state = context.view.editor.cm.state, range = context.insertion.main;

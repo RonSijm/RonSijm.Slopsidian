@@ -1,0 +1,32 @@
+
+PACKAGED_HOST {"portable":true,"dataDirectory":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-config-references-2026-12-30a\\bases-native-5\\data"}
+ERROR_LOG D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\roadmap-config-references-2026-12-30a\bases-native-5\data\smoke-profile-budget\logs\errors-2026-12-30.jsonl
+(node:21960) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `Slopsidian --trace-warnings ...` to show where the warning was created)
+
+DevTools listening on ws://127.0.0.1:55358/devtools/browser/3f53fac5-da41-4c3b-90fa-5c8b47652192
+ELECTRON_HOST_PID 21960
+DOTNET_HOST_PID 78932
+info: RonSijm.Slopsidian.Services.VaultService[0]
+      Opened vault D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\roadmap-config-references-2026-12-30a\bases-native-5\fixture
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:62968
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\package\run-rn1vBC\stage\Slopsidian\resources\app\src\RonSijm.Slopsidian
+VAULT_READY http://127.0.0.1:62968
+SMOKE_WINDOW_STATE {"id":1,"title":"Slopsidian","reason":"created","background":true,"at":"2026-12-30T17:47:49.681Z","destroyed":false,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+SMOKE_DEADLINE {"milliseconds":300000,"defaultMilliseconds":90000,"configured":true,"scheduledAt":"2026-12-30T17:47:50.507Z"}
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/files/edit
+      RonSijm.Slopsidian.Services.VaultException: Reference content edits are only supported for Markdown notes and Canvas files.
+         at RonSijm.Slopsidian.Services.VaultService.ValidateFileOperationEdits(String source, String destination, IReadOnlyList`1 edits)
+         at RonSijm.Slopsidian.Services.VaultService.ExecuteFileOperationAsync(String sourcePath, String destination, String sourceVersion, IReadOnlyList`1 requestedEdits, CancellationToken cancellationToken, Action beforeMove, Action`1 movedHandle)
+         at RonSijm.Slopsidian.Services.VaultService.EditFilesAsync(EditVaultFilesRequest request, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<>c__DisplayClass102_2.<<HandleRequestBodyAndCompileRequestDelegateForJson>b__2>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()

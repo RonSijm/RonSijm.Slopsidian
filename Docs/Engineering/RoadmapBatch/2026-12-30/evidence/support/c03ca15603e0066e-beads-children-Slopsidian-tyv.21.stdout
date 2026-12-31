@@ -1,0 +1,112 @@
+[
+  {
+    "id": "Slopsidian-tyv.21.3",
+    "title": "Support native Bookmarks copy, cut and paste gestures",
+    "description": "Parallel comparison under the original complete Bookmarks schemas/gestures/identity parent found missing obsidian/bookmarks ClipboardEvent handling. Add selected/focused insertion-order copy/cut, focused group/parent paste, preserved unknown items and fields, native top-level creation-time refresh, and versioned owned writes. Use only owned in-memory DataTransfer/ClipboardEvent fixtures in background validation; never manipulate the user OS clipboard. Broader schema/gesture/path and full public/private API contracts remain open.",
+    "acceptance_criteria": "Bind native copy/cut/paste target methods and clipboard MIME behavior to the exact supplied Obsidian 1.12.7 artifact and verify selected root order, focused fallback, group/parent destination and top-level ctime behavior while retaining nested/unknown data. Paste validates supported known shapes and rejects malformed/unsafe targets without writes; cut confirms the event data before a guarded removal. Writes retain exact expected version and root/provider/configuration/pane/selection/target ownership before deferred IO and cannot adopt path or item reuse; read-only supports copy and explicitly refuses cut/paste. Preserve original full parent acceptance. Meaningful tests and actual hidden native/OPFS/cache-only ClipboardEvent workflows must prove before-handler absence, acknowledged copy/cut/paste/invalid/read-only states, complete stored JSON, unchanged note/binary bytes, independent dirty owners, zero external fetches and no OS clipboard access. Fresh-process reopening must retain complete expected data on each host. Retain frozen source/build identities and failed attempts; directly review durable light/dark/read-only interaction/reopen captures with captions and reproduction. Pass final integrated TypeScript, default/GitHub/focused regressions and native/WASM builds. Close only this bounded clipboard child, leaving universal Bookmarks parity in progress.",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "feature",
+    "assignee": "RonSijm",
+    "owner": "RonSijm",
+    "created_at": "2026-12-30T10:14:57Z",
+    "created_by": "RonSijm",
+    "updated_at": "2026-12-30T11:10:08Z",
+    "started_at": "2026-12-30T10:15:01Z",
+    "closed_at": "2026-12-30T11:10:08Z",
+    "close_reason": "Verified bounded delivery on final candidate5, source a30d390eaed979d75d9599660e994cc8cee4634777cc9a158e7ae3461f3d852a.\n\nNative MIME Copy/Cut/Paste preserves selected/focused insertion order, complete nested/opaque data, versions and owner guards. Corrected same-version parent/array/data target reuse refuses before storage in actual native/OPFS; cache-only copy/refusal and all three fresh-process reopen cohorts retain complete persisted bytes.\n\nEvidence: Docs/Engineering/BookmarkClipboard/2026-12-30/candidate-5/README.md\nReceipt: .runtime/evidence/settings-deletion-2026-12-30/receipt.json (SHA-256 859831dfe36dc965c5c369a3a6c76b052c9ab51c93d285daa3ce7c2b4b470c6c). Independent closeout-verification.json passed. 7,293 default +50 GitHub tests pass (7,343 distinct); 1,469 focused tests overlap. TypeScript, Debug, unsigned native package, standalone WASM publish/verification all pass. Parent contracts remain unchanged; full Settings/menu/visual/defaults/Bases/Bookmarks/adapters/latest-full-app and SDK acceptance remain open. No source was staged, committed, pushed or deployed.\n",
+    "labels": [
+      "area-discovery",
+      "remaining-work",
+      "roadmap"
+    ],
+    "dependencies": [
+      {
+        "issue_id": "Slopsidian-tyv.21.3",
+        "depends_on_id": "Slopsidian-tyv.21",
+        "type": "parent-child",
+        "created_at": "2026-12-30T10:14:57Z",
+        "created_by": "RonSijm",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "Slopsidian-tyv.21"
+  },
+  {
+    "id": "Slopsidian-tyv.21.2",
+    "title": "Complete observed Bookmarks rename identity and native target labels",
+    "description": "Continue Slopsidian-tyv.21 with the remaining observed rename/path identity workflow and default target labels. The supplied original 1.12.7 onFileRename matches exact file/folder paths, not arbitrary missing descendants under a folder prefix. Current Slopsidian schedules a separate asynchronous mutation for the folder and each descendant event against one configuration version; concurrent events can reject while another update writes. It also reads the mutable file.path later, and does not bind the event to the actual selected vault entry. Verify these findings with failing-before tests and an actual hidden application probe before accepting a fix.\n\nImplement coherent handling of actual observed file/folder rename bursts and repeated moves, including duplicate file/heading/block/folder bookmarks, nested groups and unknown fields. Bind updates to the real source vault/root/adapter, actual entry and captured bookmark identities; retain only explicitly observed rename chains. Preserve manual target changes, configuration guards and independent drafts. Do not authorize updates from foreign/replaced entries, malformed paths or guessed same-path/byte identity. Ensure automatic failures are recoverable inline without blind retries or noisy unhandled application errors. Keep cached read-only configurations and source bytes intact. Match the supplied default file/folder/heading title semantics with focused version-specific provenance; avoid claiming full latest-theme/private API equivalence.\n\nValidate model/controller cases and actual native and genuine OPFS rename/reuse flows, read-only/cache-only behavior, independent dirty notes, persisted restart data, matched before/current captures, exact source/build/data and clean normal hidden shutdown for accepted current runs. Preserve all earlier sealed evidence and failed attempts. Broader private APIs, target families, unobserved/physically ambiguous external replacement/rename, arbitrary OS transfers and platform/mobile/accessibility parity remain under the original unchanged parent contract. No foreground desktop automation, staging, commit, push, deployment, policy change or remote tracker sync.\n",
+    "acceptance_criteria": "Compare exact original rename/default-title semantics; verify real native/OPFS file/folder rename bursts, observed chains and path reuse with duplicate/nested/unknown data, captured ownership/manual changes and guarded acknowledgements. Preserve independent drafts, original bytes and cached readonly data, verify fresh restart and retain matched before/current captures plus exact build/source evidence and clean normal hidden shutdown. Keep broader unobserved identity/private/platform parent acceptance open.",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "feature",
+    "assignee": "RonSijm",
+    "owner": "RonSijm",
+    "created_at": "2026-12-30T00:00:43Z",
+    "created_by": "RonSijm",
+    "updated_at": "2026-12-30T00:47:03Z",
+    "started_at": "2026-12-30T00:00:45Z",
+    "closed_at": "2026-12-30T00:47:03Z",
+    "close_reason": "Verified observed Bookmarks rename identity, native-shaped labels and reviewed Files Move handoff; 6,727 tests plus hidden native/OPFS/cache-only/restart evidence and durable captures. Broader parent contracts remain in progress.",
+    "labels": [
+      "area-discovery",
+      "remaining-work",
+      "roadmap"
+    ],
+    "dependencies": [
+      {
+        "issue_id": "Slopsidian-tyv.21.2",
+        "depends_on_id": "Slopsidian-tyv.21",
+        "type": "parent-child",
+        "created_at": "2026-12-30T00:00:43Z",
+        "created_by": "RonSijm",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 2,
+    "parent": "Slopsidian-tyv.21",
+    "comments_omitted": true
+  },
+  {
+    "id": "Slopsidian-tyv.21.1",
+    "title": "Complete captured Bookmarks tree selection and drag/drop gestures",
+    "description": "Finish native-shaped Bookmarks tree gestures against the supplied 1.12.7 reference: Alt-click toggle selection, Shift-click/Shift-arrow selection without navigation, multi-item tree drag ordering, before/after and group/root placement, and copies from existing app-owned file/folder/heading/link drag producers where their exact source capability is available. Preserve normal modified opening and the delivered external link-drag consumers.\n\nRetain source and destination vault/root/adapter/configuration version/revision, actual item identity and full unknown data, pane/provider/pin/group/document/window ownership through hover, accepted drop and queued acknowledgement. Never authorize a write from serialized pathnames or foreign transfer tokens. Retire changed-and-restored offers, cycles, stale/filtered/readonly/closed/moved owners and unavailable destinations without a write. Preserve original saved files and independent dirty editors. Match observed reference ordering/placement, record intentional safety boundaries explicitly, and retain exact before/current runtime and restart/cache-only evidence with hidden hosts and zero show/focus.\n\nThis child delivers the tree selection/drop workflow, not full Bookmarks private API/native target schema equivalence, ambiguous filesystem rename/path identity, arbitrary cross-application/OS clipboard or physical drag/platform acceptance. Keep the original Slopsidian-tyv.21 acceptance and remaining contract intact; do not close that parent from this child alone. Existing contextual-menu progress remains accepted under Slopsidian-v16.14.21. Preserve sealed prior evidence and existing dirty work; no stage/commit/push/remote tracker sync.\n",
+    "acceptance_criteria": "Compare supported gestures and placement/order with supplied original components; verify real native/browser main/sidebar/popup selection, internal reorder/group/root drops and app-owned incoming copies, exact guarded writes/unknown data, no-op/cycle/stale/readonly rejection, persisted restart state and preserved independent drafts. Retain matched before/current captures, exact source/build/data evidence and clean normal hidden shutdown; keep broader target/private/rename/platform acceptance open.",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "feature",
+    "assignee": "RonSijm",
+    "owner": "RonSijm",
+    "created_at": "2026-12-29T22:04:13Z",
+    "created_by": "RonSijm",
+    "updated_at": "2026-12-29T23:53:53Z",
+    "started_at": "2026-12-29T22:04:14Z",
+    "closed_at": "2026-12-29T23:53:53Z",
+    "close_reason": "Verified Bookmarks selection and guarded internal/incoming drops; 6,711 tests, original component matrix, hidden before/current/restart evidence and durable captures. Broader parent contracts remain in progress.",
+    "labels": [
+      "area-discovery",
+      "remaining-work",
+      "roadmap"
+    ],
+    "dependencies": [
+      {
+        "issue_id": "Slopsidian-tyv.21.1",
+        "depends_on_id": "Slopsidian-tyv.21",
+        "type": "parent-child",
+        "created_at": "2026-12-29T22:04:13Z",
+        "created_by": "RonSijm",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 2,
+    "parent": "Slopsidian-tyv.21",
+    "comments_omitted": true
+  }
+]

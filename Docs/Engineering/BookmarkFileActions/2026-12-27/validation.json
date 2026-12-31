@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "status": "passed-local-bounded-validation",
+  "validatedAt": "2026-12-27T17:44:11.839Z",
+  "beadsIssue": "Slopsidian-v16.14.2",
+  "parent": "Slopsidian-v16.14",
+  "sourceFingerprint": "0bfa8033a9112781c293b5bb1aa72ac5a55a6f6017cdbec14f17a15a909a479f",
+  "sourceInputs": 1146,
+  "head": "f479a9f71551fdf40c50218e08dd44b943d55e3b",
+  "builds": [
+    {
+      "name": "typecheck",
+      "exitCode": 0
+    },
+    {
+      "name": "ui",
+      "exitCode": 0
+    },
+    {
+      "name": "native",
+      "exitCode": 0
+    },
+    {
+      "name": "wasm",
+      "exitCode": 0
+    },
+    {
+      "name": "verify-web",
+      "exitCode": 0
+    }
+  ],
+  "defaultModules": 280,
+  "defaultTests": {
+    "tests": 5514,
+    "pass": 5514,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "githubTests": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "newBookmarkChecks": {
+    "native": 6,
+    "opfs": 6,
+    "readonly": 4
+  },
+  "nativeCollectionChecks": 60,
+  "reviewedScreenshots": 17,
+  "windowShow": 0,
+  "windowFocus": 0,
+  "globalOsForegroundSampled": false,
+  "immutableReceipt": ".runtime/evidence/bookmark-file-actions-validated-2026-12-27/receipt.json",
+  "independentVerification": ".runtime/ui-bookmark-file-actions-2026-12-27/verification.json",
+  "runDirectory": ".runtime/ui-bookmark-file-actions-2026-12-27/candidate-4-*",
+  "limits": [
+    "Synthetic local fixtures and genuine native/OPFS/cached-read-only storage; no OS picker, physical clipboard or foreground/popout input claim.",
+    "The retained 1.15.1 static reference hides ordinary file header controls until bookmarked. Broader target types, bookmark drag/drop/private APIs and full original-runtime equivalence remain open."
+  ]
+}

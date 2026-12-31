@@ -1,0 +1,1 @@
+function(e){return y(this,void 0,void 0,(function(){return b(this,(function(t){return this.tree.handleItemSelection(e,this)||this.view.plugin.openBookmark(this.item,Bg.isModEvent(e),{eState:{focus:!0}}),[2]}))}))}

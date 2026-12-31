@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-final-corrected-principal-capture-selector",
+  "noActorsLaunched": false,
+  "records": [
+    {
+      "file": "settings-validation.mjs",
+      "bytes": 21832,
+      "sha256": "ec18adf2f749da25427a61b05fbc24b0f35e8d98a6050cb74ea977afc7ee1271"
+    },
+    {
+      "file": "settings-navigation-workflow.mjs",
+      "bytes": 26181,
+      "sha256": "67749e2488bd272f35b959c8cad0db13d87c1501a38a85a11fce225023407f40"
+    },
+    {
+      "file": "settings-fixture.mjs",
+      "bytes": 10452,
+      "sha256": "a4003eb1b280d08b16472a576612423b2f1b8c4fad98b2261eac2e6f9ca0e03d"
+    },
+    {
+      "file": "settings-review.mjs",
+      "bytes": 13549,
+      "sha256": "9d87d93cc740c90641828d37948079ca6571a3d3b06b96c564e3234b2bb802d6"
+    }
+  ],
+  "commands": {
+    "validation": "node settings-validation.mjs --candidate=<Root final frozen candidate> --output=<fresh campaign/settings-apps-1> --host=all --root-authorized",
+    "review": "node settings-review.mjs --candidate=<same candidate> --report=<output/report.json> --inspection=<actual-eyed review JSON> --output=<fresh independent-review.json>"
+  },
+  "expected": {
+    "providers": [
+      "native",
+      "opfs",
+      "readonly"
+    ],
+    "groupsPerProvider": 15,
+    "windowsPerProvider": 4,
+    "capturesPerProvider": 13
+  },
+  "limits": "Syntax and pure fixture/cache model checked only; actual selector/host behavior and independent final review remain pending Root runtimeReady GO.",
+  "previous": "settings-driver-ready-6.json",
+  "previousBytes": "settings-driver-revision-7-before",
+  "retainedAttempt": "settings-apps-2/report.json",
+  "noActorsCurrentlyRunning": true,
+  "history": "Actual C3 native move/query assertions passed before the new capture used a misspelled CSS selector. Exact executed ready6 files and failed output retained. Only the screenshot selector changes from .settings-page-titlebar to the actual .setting-page-titlebar. No product/source, assertions, gate or count changes. Owned app/backend PIDs82296/7652 confirmed absent before this revision."
+}

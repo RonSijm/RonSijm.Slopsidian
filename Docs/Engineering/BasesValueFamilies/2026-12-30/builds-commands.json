@@ -1,0 +1,43 @@
+{
+  "sourceFingerprint": "1767302d93d6eba3f0aa6f00e9accf3f5b4c224284a8dd2850b8614ca6fae082",
+  "sourceInputs": 1349,
+  "priorFailure": "commands.json native-package NU1301 sandbox socket refusal, retained unmodified",
+  "records": [
+    {
+      "name": "native-package-retry",
+      "command": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/package-desktop.mjs",
+        "--isolated-work",
+        "--no-installer",
+        "--skip-ui-build"
+      ],
+      "status": "terminal",
+      "exitCode": 0,
+      "sourceUnchanged": true
+    },
+    {
+      "name": "publish-web",
+      "command": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/publish-web.mjs",
+        "--out",
+        "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\parallel-roadmap-2026-12-30c\\bases-semantics\\.runtime\\bases-value-families-2026-12-30\\candidate-6\\published-web"
+      ],
+      "status": "terminal",
+      "exitCode": 0,
+      "sourceUnchanged": true
+    },
+    {
+      "name": "verify-web",
+      "command": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/verify-web.mjs",
+        "--out=D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\parallel-roadmap-2026-12-30c\\bases-semantics\\.runtime\\bases-value-families-2026-12-30\\candidate-6\\published-web"
+      ],
+      "status": "terminal",
+      "exitCode": 0,
+      "sourceUnchanged": true
+    }
+  ]
+}

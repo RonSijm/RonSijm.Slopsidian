@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "scope": "Collector only: actual sidebar-collapse preparation and no-stack420 baseline before the original live interval. No existing assertion, case, message, clock, input retry or shutdown change.",
+  "before": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01g\\window-notices\\run-window-notices.mjs",
+    "sha256": "2e554b33488d6b24e8b7513cc929e2845fc64b54b840231cd9ee4802971bc51a",
+    "bytes": 35453
+  },
+  "after": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01g\\window-notices\\run-window-notices-v2.mjs",
+    "sha256": "34642d2719bf983adf7ea32c8cc037bbdbb5c648e6a08f5d41f04e5ac9b57eaa",
+    "bytes": 39055
+  },
+  "edits": [
+    {
+      "kind": "insert",
+      "anchor": "function popupOwner(){",
+      "text": "function narrowBaseline(){const o=__windowNoticeG,box=node=>{const r=node.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}},control=(node,reference)=>{const rect=box(node),point={x:rect.x+rect.width/2,y:rect.y+rect.height/2},hit=document.elementFromPoint(point.x,point.y);return{reference,tag:node.tagName,classes:node.className,rect,point,connected:node.isConnected,documentSame:node.ownerDocument===document,disabled:!!node.disabled,visible:node.checkVisibility(),hitWithin:node.contains(hit),hitTag:hit?.tagName??null,hitClass:hit?.className??null}},p=o.preserved,cm=o.view.editor.cm;return{at:performance.now(),scope:'Actual sidebar collapse and420px no-Notice baseline before the original20s clocks start; no target or Notice mutation.',window:{width:innerWidth,height:innerHeight},bodyClass:document.body.className,rootClass:o.root.className,leftCollapsed:o.root.classList.contains('left-collapsed'),ownedStackExists:Object.hasOwn(globalThis,'__windowNoticeStackG'),root:box(o.root),content:box(o.content),status:box(o.status),regions:[...document.querySelectorAll('.notice-container')].map(node=>({rect:box(node),parent:node.parentElement?.tagName,children:[...node.children].map(child=>child.textContent)})),controls:{new:control(o.embed.createNote,'__windowNoticeG.embed.createNote'),header:control(o.actions.header,'__windowNoticeG.actions.header')},preservation:{sameView:o.view===p.view,sameEditor:o.view.editor===p.editor,sameCM:cm===p.cm,sameSession:o.view.session===p.session,sameSaved:o.view.session.document===p.saved,sameDoc:cm.state.doc===p.doc,sameSelection:cm.state.selection===p.selection,sameHistory:cm.state.field(o.commands.historyField)===p.history,sameText:o.view.editor.getValue()===p.text,textBefore:p.text,textAfter:o.view.editor.getValue(),selectionBefore:p.selection.toJSON(),selectionAfter:cm.state.selection.toJSON(),undoBefore:p.undo,undoAfter:o.commands.undoDepth(cm.state),redoBefore:p.redo,redoAfter:o.commands.redoDepth(cm.state)}}}\n"
+    },
+    {
+      "kind": "insert",
+      "anchor": "  const messages=",
+      "text": "  await page.evaluate('__windowNoticeG.actions.sidebar=document.getElementById(\"left-sidebar-toggle\")');\n  host.sidebarSetup={alreadyCollapsed:await page.evaluate('__windowNoticeG.root.classList.contains(\"left-collapsed\")')};if(!host.sidebarSetup.alreadyCollapsed)await action(page,'sidebar','initial actual Files sidebar collapse',false);await page.wait('__windowNoticeG.root.classList.contains(\"left-collapsed\")','actual sidebar collapse completed');\n  await page.send('Emulation.setDeviceMetricsOverride',{width:420,height:1000,deviceScaleFactor:1,mobile:false});await page.evaluate('app.appearance.mode=\"moonstone\";app.appearance.applyMode();new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');host.narrowBeforeStack=await evaluate(narrowBaseline);assert.equal(host.narrowBeforeStack.leftCollapsed,true);assert.equal(host.narrowBeforeStack.ownedStackExists,false);assert.ok(host.narrowBeforeStack.regions.every(region=>region.children.length===0));for(const control of Object.values(host.narrowBeforeStack.controls))assert.ok(control.connected&&control.documentSame&&control.visible&&!control.disabled&&control.rect.width>0&&control.rect.height>0&&control.hitWithin,'Original420px control is usable before the Notice stack');preservation(host.narrowBeforeStack.preservation);await save();\n  await page.send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});await page.evaluate('app.appearance.mode=\"obsidian\";app.appearance.applyMode();new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');\n"
+    }
+  ],
+  "inverseRestoresExactBefore": true,
+  "sourceChanges": 0,
+  "actors": 0
+}

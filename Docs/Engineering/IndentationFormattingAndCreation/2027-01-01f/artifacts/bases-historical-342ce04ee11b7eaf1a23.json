@@ -1,0 +1,154 @@
+{
+  "host": "browser",
+  "status": "passed",
+  "startedAt": "2026-12-31T01:14:37.470Z",
+  "mode": "background",
+  "exceptions": [],
+  "consoleErrors": [],
+  "dialogs": [],
+  "pid": 38528,
+  "shellMs": 1493.7576999999999,
+  "shutdown": {
+    "drain": {
+      "app": true,
+      "lifecycle": [
+        {
+          "name": "workspace",
+          "idle": true
+        },
+        {
+          "name": "configuration",
+          "idle": true
+        }
+      ],
+      "polls": 0,
+      "drained": true,
+      "preparedClose": true
+    },
+    "committed": true,
+    "acknowledged": true,
+    "exited": true,
+    "forced": false,
+    "early": false,
+    "deadlineHit": false,
+    "requestError": "Owned CDP target closed: Runtime.evaluate; owned expression: console.log(\"SLOPSIDIAN_QUIT 28d8dbc5-4034-40d5-9570-6a139b741178\")",
+    "deadlineMs": 10000,
+    "timeline": [
+      {
+        "phase": "drain-started",
+        "at": "2026-12-31T01:15:30.987Z",
+        "elapsedMs": 0.051800000001094304
+      },
+      {
+        "phase": "drain-finished",
+        "at": "2026-12-31T01:15:30.987Z",
+        "elapsedMs": 0.08269999999902211,
+        "drained": true
+      },
+      {
+        "phase": "request-dispatched",
+        "at": "2026-12-31T01:15:30.987Z",
+        "elapsedMs": 0.12160000000585569
+      },
+      {
+        "phase": "acknowledged",
+        "at": "2026-12-31T01:15:30.993Z",
+        "elapsedMs": 5.962299999999232
+      },
+      {
+        "phase": "process-exited",
+        "at": "2026-12-31T01:15:31.368Z",
+        "elapsedMs": 380.8917000000001,
+        "exitCode": 0,
+        "signal": null
+      }
+    ]
+  },
+  "windows": {
+    "count": 2,
+    "show": 0,
+    "focus": 0,
+    "states": [
+      {
+        "id": 1,
+        "title": "",
+        "reason": "created",
+        "background": true,
+        "at": "2026-12-31T01:14:37.734Z",
+        "destroyed": false,
+        "isVisible": false,
+        "isFocused": false,
+        "events": {
+          "show": 0,
+          "hide": 0,
+          "focus": 0,
+          "blur": 0
+        },
+        "windowCount": 1
+      },
+      {
+        "id": 2,
+        "title": "",
+        "reason": "created",
+        "background": true,
+        "at": "2026-12-31T01:15:27.443Z",
+        "destroyed": false,
+        "isVisible": false,
+        "isFocused": false,
+        "events": {
+          "show": 0,
+          "hide": 0,
+          "focus": 0,
+          "blur": 0
+        },
+        "windowCount": 2
+      },
+      {
+        "id": 2,
+        "title": "",
+        "reason": "closed",
+        "background": true,
+        "at": "2026-12-31T01:15:27.894Z",
+        "destroyed": true,
+        "isVisible": false,
+        "isFocused": false,
+        "events": {
+          "show": 0,
+          "hide": 0,
+          "focus": 0,
+          "blur": 0
+        },
+        "windowCount": 1
+      },
+      {
+        "id": 1,
+        "title": "",
+        "reason": "closed",
+        "background": true,
+        "at": "2026-12-31T01:15:30.995Z",
+        "destroyed": true,
+        "isVisible": false,
+        "isFocused": false,
+        "events": {
+          "show": 0,
+          "hide": 0,
+          "focus": 0,
+          "blur": 0
+        },
+        "windowCount": 0
+      }
+    ]
+  },
+  "errorLogAudit": {
+    "status": "passed",
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-opfs-1\\session\\browser-performance-errors.jsonl",
+    "nativePaths": [
+      "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-opfs-1\\profile\\logs\\errors-web-host.jsonl"
+    ],
+    "records": 0,
+    "expected": 0,
+    "unexpected": [],
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "includesFinalTeardown": true
+  }
+}

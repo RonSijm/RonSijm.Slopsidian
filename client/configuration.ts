@@ -5,12 +5,17 @@ export class VaultConfiguration {
   private readonly pending = new Map<string, Promise<unknown>>();
   private readonly documents = new Map<string, VaultConfigurationDocument>();
   private readonly writeEpochs = new Map<string, number>();
+  private readonly stale = new Set<string>();
   private readonly listeners = new Map<string, Set<(document: VaultConfigurationDocument) => void>>();
   private readonly readSequence = new Map<string, number>();
   private readonly adoptedRead = new Map<string, number>();
   private readonly polls = new Map<string, { timer: ReturnType<typeof setInterval>; running: boolean }>();
   private readonly errorListeners = new Map<string, Set<(error: unknown) => void>>();
   private epoch = 0;
+  private owner = {};
+
+  /** Identity of this loaded configuration scope, including same-vault resets. */
+  getOwner(): object { return this.owner; }
 
   /** Interval of the bounded external-change poll that runs only while a document has watchers. */
   pollMilliseconds = 2000;
@@ -19,8 +24,10 @@ export class VaultConfiguration {
 
   clear(): void {
     this.epoch++;
+    this.owner = {};
     this.documents.clear();
     this.writeEpochs.clear();
+    this.stale.clear();
     this.readSequence.clear();
     this.adoptedRead.clear();
     this.listeners.clear();
@@ -56,7 +63,7 @@ export class VaultConfiguration {
   private startPolling(id: string, epoch: number): void {
     if (this.polls.has(id) || !(this.pollMilliseconds > 0)) { return; }
     const poll = { timer: setInterval(() => {
-      if (poll.running || epoch !== this.epoch || !this.app.vault.rootPath) { return; }
+      if (poll.running || epoch !== this.epoch || !this.app.vault.rootPath || this.app.changingVault) { return; }
       poll.running = true;
       this.read(id).then(() => {}, error => {
         if (epoch !== this.epoch) { return; }
@@ -82,6 +89,7 @@ export class VaultConfiguration {
   private accept(document: VaultConfigurationDocument): void {
     const previous = this.documents.get(document.id);
     this.documents.set(document.id, { ...document, data: copyViewData(document.data, 256) });
+    this.stale.delete(document.id);
     if (previous?.version === document.version && previous.root === document.root) { return; }
     for (const listener of [...(this.listeners.get(document.id) ?? [])]) {
       try { listener({ ...document, data: copyViewData(document.data, 256) }); } catch (error) { console.error(error); }
@@ -90,10 +98,22 @@ export class VaultConfiguration {
 
   get(id: string, key: string): unknown {
     const document = this.documents.get(id);
-    if (!this.app.vault.rootPath || document?.root !== this.app.vault.rootPath) {
+    if (!this.app.vault.rootPath || document?.root !== this.app.vault.rootPath || this.stale.has(id)) {
       throw new Error("Load the selected vault's configuration before reading its values.");
     }
     return Object.hasOwn(document.data, key) ? structuredClone(document.data[key]) : undefined;
+  }
+
+  /** Refresh an already observed JSON configuration after a raw adapter write. */
+  async adapterChanged(root: string, path: string): Promise<void> {
+    if (root !== this.app.vault.rootPath) { throw new Error("The selected vault changed before its adapter configuration update."); }
+    const prefix = this.app.vault.configDir ?? ".obsidian";
+    const match = path.slice(0, prefix.length).toLowerCase() === prefix.toLowerCase() ? /^\/([^/]+)\.json$/i.exec(path.slice(prefix.length)) : null;
+    const id = match?.[1].toLowerCase();
+    if (!id || !this.documents.has(id) && !this.listeners.has(id)) { return; }
+    this.writeEpochs.set(id, (this.writeEpochs.get(id) ?? 0) + 1);
+    this.stale.add(id);
+    await this.read(id);
   }
 
   async read(id: string): Promise<VaultConfigurationDocument> {
@@ -132,11 +152,17 @@ export class VaultConfiguration {
     if (!data || typeof data !== "object" || Array.isArray(data)) {
       throw new Error("Vault configuration must be a JSON object.");
     }
+    const writeEpoch = this.writeEpochs.get(document.id);
     const updated = await requestJson<VaultConfigurationDocument>(`/api/configuration/${encodeURIComponent(document.id)}`, "PUT", {
       root: document.root, version: document.version, data: copyViewData(data, 256),
     });
     if (updated.root !== this.app.vault.rootPath || document.root !== updated.root || epoch !== this.epoch) {
       throw new Error("The configuration was saved in the previous vault, but the selected vault changed.");
+    }
+    if (writeEpoch !== this.writeEpochs.get(document.id)) {
+      // Another accepted write (including raw adapter I/O) superseded this
+      // acknowledgement. Return current physical state, never re-adopt it.
+      return this.read(document.id);
     }
     this.writeEpochs.set(document.id, (this.writeEpochs.get(document.id) ?? 0) + 1);
     this.accept(updated);

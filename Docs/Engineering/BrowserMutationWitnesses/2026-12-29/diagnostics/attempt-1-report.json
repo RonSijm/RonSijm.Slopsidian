@@ -1,0 +1,78 @@
+{
+  "status": "failed",
+  "sourceFingerprint": "62d07f7898a791ab58f473ad8a74e1ca6f0929662ef6b25706348bfeef0f5960",
+  "kind": "Actual hidden unsigned native Release and standalone WASM; synthetic local fixtures and genuine OPFS. Browser-only controlled real-filesystem interleavings. Not deployment, native-ID equivalence or upstream UI parity evidence.",
+  "hosts": {
+    "native": {
+      "status": "running",
+      "checks": [
+        "public FileManager rename retains exact BOM/CRLF bytes and the loaded file object",
+        "public vault copy retains exact binary bytes without changing its source",
+        "ordinary edit batch acknowledges both writes with exact stored text",
+        "reviewed theme create and update acknowledge their actual assets",
+        "community package create and update retain inert scripts and do not enable the plugin",
+        "configuration create and guarded update preserve unknown fields",
+        "trash inspection and checked binary download retain their source"
+      ],
+      "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\smw-mBZB0B",
+      "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\browser-mutation-witnesses-2026-12-29\\candidate-1\\actual-apps\\native\\fixture",
+      "results": [
+        {
+          "name": "public FileManager rename retains exact BOM/CRLF bytes and the loaded file object",
+          "result": true
+        },
+        {
+          "name": "public vault copy retains exact binary bytes without changing its source",
+          "result": true
+        },
+        {
+          "name": "ordinary edit batch acknowledges both writes with exact stored text",
+          "result": {
+            "passed": true,
+            "status": 200
+          }
+        },
+        {
+          "name": "reviewed theme create and update acknowledge their actual assets",
+          "result": {
+            "passed": true,
+            "status": 200
+          }
+        },
+        {
+          "name": "community package create and update retain inert scripts and do not enable the plugin",
+          "result": {
+            "passed": true,
+            "status": 200
+          }
+        },
+        {
+          "name": "configuration create and guarded update preserve unknown fields",
+          "result": {
+            "passed": true,
+            "status": 200
+          }
+        },
+        {
+          "name": "trash inspection and checked binary download retain their source",
+          "result": {
+            "passed": true,
+            "status": 200,
+            "canRestore": true
+          }
+        },
+        {
+          "name": "same-root reopen retires old trash tickets and permits freshly listed previews",
+          "result": {
+            "passed": false,
+            "old": 200,
+            "oldMixed": 200,
+            "fresh": 200
+          }
+        }
+      ]
+    }
+  },
+  "error": "AssertionError [ERR_ASSERTION]: same-root reopen retires old trash tickets and permits freshly listed previews: {\"passed\":false,\"old\":200,\"oldMixed\":200,\"fresh\":200}\n\nfalse !== true\n\n    at check (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-mutation-witnesses-2026-12-29/check-apps.mjs:43:160)\n    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-mutation-witnesses-2026-12-29/check-apps.mjs:77:5",
+  "completedAt": "2026-12-29T06:47:22.881Z"
+}

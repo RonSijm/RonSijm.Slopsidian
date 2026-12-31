@@ -1,0 +1,17 @@
+node:internal/fs/promises:1345
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open 'D:\Source\RonSijm\RonSijm.Slopsidian\Code\<stdin>'
+    at async open (node:internal/fs/promises:1345:25)
+    at async readFile (node:internal/fs/promises:2003:14)
+    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/independent-scope-review-1/probe-property-reference-gaps.mjs:13:109
+    at async Promise.all (index 17)
+    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/independent-scope-review-1/probe-property-reference-gaps.mjs:13:23 {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\<stdin>'
+}
+
+Node.js v24.22.2

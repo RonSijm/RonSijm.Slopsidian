@@ -199,20 +199,78 @@ export function linkDestination<T extends { path: string }>(files: readonly T[],
   return resolveLink(files, link.link, sourcePath, link.kind === "markdown" || link.kind === "reference");
 }
 
-export function rewriteFileLinks(content: string, cache: CachedMetadata, files: readonly { path: string }[], sourcePath: string, oldPath: string, newPath: string): string {
-  return rewriteLinks(content, cache, files, sourcePath, sourcePath === oldPath ? newPath : sourcePath, { oldPath, newPath });
+export interface LinkRewriteChange {
+  readonly oldPath: string;
+  readonly newPath: string;
+  readonly subpaths?: readonly string[];
+  readonly moves?: ReadonlyMap<string, string>;
+}
+export interface LinkRewriteContext {
+  /** Linear check at the operation's planning boundaries, never per note. */
+  assertCurrent(): void;
+}
+type RewriteCatalog = readonly { path: string }[];
+function rewriteResolvers(files: RewriteCatalog, rename?: LinkRewriteChange) {
+  const before = createLinkResolver(files);
+  const paths = files.map(file => rename?.moves ? rename.moves.get(file.path) ?? file.path : rename && !rename.subpaths && file.path === rename.oldPath ? rename.newPath : file.path);
+  if (rename?.subpaths) paths.push(rename.newPath);
+  return { before, after: createLinkResolver([...new Set(paths)].map(path => ({ path }))) };
+}
+interface PreparedLinkRewrite extends ReturnType<typeof rewriteResolvers> {
+  readonly origin: RewriteCatalog;
+  readonly length: number;
+  readonly change?: LinkRewriteChange;
+  readonly moves?: ReadonlyMap<string, string>;
+  readonly subpaths?: readonly string[];
+  readonly retired: () => boolean;
+}
+// Registry of explicitly created operation snapshots, not a catalog cache.
+const preparedLinkRewrites = new WeakMap<LinkRewriteContext, PreparedLinkRewrite>();
+
+/** Prepare once per synchronous plan. Resolver catalogs own frozen path values;
+ * callers check source catalog/change identity at the plan boundaries. Retaining
+ * a mutable live catalog in a global resolver cache would bypass those checks. */
+export function createLinkRewriteContext(files: RewriteCatalog, change?: LinkRewriteChange): LinkRewriteContext {
+  const originals = files.map(file => ({ file, path: file.path })), identities = new Map<object, { path: string }>();
+  const snapshot = Object.freeze(originals.map(({ file, path }) => { let value = identities.get(file); if (!value) { value = Object.freeze({ path }); identities.set(file, value); } return value; }));
+  const moves = change?.moves, subpaths = change?.subpaths;
+  const captured: LinkRewriteChange | undefined = change && Object.freeze({ oldPath: change.oldPath, newPath: change.newPath,
+    ...(moves ? { moves: new Map(moves) } : {}), ...(subpaths ? { subpaths: Object.freeze([...subpaths]) } : {}) });
+  let retired = false;
+  const context = Object.freeze({ assertCurrent(): void {
+    if (retired || files.length !== originals.length || originals.some((entry, at) => files[at] !== entry.file || entry.file.path !== entry.path)
+      || change && (change.oldPath !== captured!.oldPath || change.newPath !== captured!.newPath || change.moves !== moves || change.subpaths !== subpaths)
+      || moves && (moves.size !== captured!.moves!.size || [...captured!.moves!].some(([from, to]) => moves.get(from) !== to))
+      || subpaths && (subpaths.length !== captured!.subpaths!.length || subpaths.some((value, at) => value !== captured!.subpaths![at]))) {
+      retired = true; throw new Error("The link rewrite catalog or operation changed during planning. No stale plan may be submitted.");
+    }
+  } });
+  preparedLinkRewrites.set(context, { ...rewriteResolvers(snapshot, captured), origin: files, length: originals.length, change: captured, moves, subpaths, retired: () => retired });
+  return context;
+}
+function preparedRewrite(context: LinkRewriteContext, files: RewriteCatalog, change?: LinkRewriteChange): PreparedLinkRewrite {
+  const value = preparedLinkRewrites.get(context);
+  if (!value || value.retired() || value.origin !== files || value.length !== files.length || Boolean(value.change) !== Boolean(change)
+    || value.change?.oldPath !== change?.oldPath || value.change?.newPath !== change?.newPath || value.moves !== change?.moves || value.subpaths !== change?.subpaths) {
+    throw new Error("This link rewrite context belongs to a different catalog or operation.");
+  }
+  return value;
 }
 
-export function rewriteFolderLinks(content: string, cache: CachedMetadata, files: readonly { path: string }[], sourcePath: string, moves: ReadonlyMap<string, string>): string {
-  return rewriteLinks(content, cache, files, sourcePath, moves.get(sourcePath) ?? sourcePath, { oldPath: "", newPath: "", moves });
+export function rewriteFileLinks(content: string, cache: CachedMetadata, files: RewriteCatalog, sourcePath: string, oldPath: string, newPath: string, context?: LinkRewriteContext): string {
+  return rewriteLinks(content, cache, files, sourcePath, sourcePath === oldPath ? newPath : sourcePath, { oldPath, newPath }, context);
 }
 
-export function relocateMarkdownLinks(content: string, cache: CachedMetadata, files: readonly { path: string }[], sourcePath: string, destinationPath: string): string {
-  return rewriteLinks(content, cache, files, sourcePath, destinationPath);
+export function rewriteFolderLinks(content: string, cache: CachedMetadata, files: RewriteCatalog, sourcePath: string, moves: ReadonlyMap<string, string>, context?: LinkRewriteContext): string {
+  return rewriteLinks(content, cache, files, sourcePath, moves.get(sourcePath) ?? sourcePath, { oldPath: "", newPath: "", moves }, context);
 }
 
-export function rewriteSectionLinks(content: string, cache: CachedMetadata, files: readonly { path: string }[], sourcePath: string, oldPath: string, newPath: string, subpaths: readonly string[], destinationPath = sourcePath): string {
-  return rewriteLinks(content, cache, files, sourcePath, destinationPath, { oldPath, newPath, subpaths });
+export function relocateMarkdownLinks(content: string, cache: CachedMetadata, files: RewriteCatalog, sourcePath: string, destinationPath: string, context?: LinkRewriteContext): string {
+  return rewriteLinks(content, cache, files, sourcePath, destinationPath, undefined, context);
+}
+
+export function rewriteSectionLinks(content: string, cache: CachedMetadata, files: RewriteCatalog, sourcePath: string, oldPath: string, newPath: string, subpaths: readonly string[], destinationPath = sourcePath, context?: LinkRewriteContext): string {
+  return rewriteLinks(content, cache, files, sourcePath, destinationPath, { oldPath, newPath, subpaths }, context);
 }
 
 export function subpathIdentity(value: string): string {
@@ -220,12 +278,12 @@ export function subpathIdentity(value: string): string {
   return subpath.startsWith("^") ? subpath : subpath.normalize("NFC").trim().toLowerCase().replace(/[*_`]/g, "").replace(/\s+/g, " ");
 }
 
-function rewriteLinks(content: string, cache: CachedMetadata, files: readonly { path: string }[], sourcePath: string, nextSource: string, rename?: { oldPath: string; newPath: string; subpaths?: readonly string[]; moves?: ReadonlyMap<string, string> }): string {
+function rewriteLinks(content: string, cache: CachedMetadata, files: RewriteCatalog, sourcePath: string, nextSource: string, requestedRename?: LinkRewriteChange, context?: LinkRewriteContext): string {
+  if (!cache.links.length && !cache.embeds.length && !cache.frontmatterLinks.length) return content;
   const changingFolder = parentPath(sourcePath).toLowerCase() !== parentPath(nextSource).toLowerCase();
-  const before = createLinkResolver(files);
-  const paths = files.map(file => rename?.moves ? rename.moves.get(file.path) ?? file.path : rename && !rename.subpaths && file.path === rename.oldPath ? rename.newPath : file.path);
-  if (rename?.subpaths) { paths.push(rename.newPath); }
-  const after = createLinkResolver([...new Set(paths)].map(path => ({ path })));
+  const prepared = context ? preparedRewrite(context, files, requestedRename) : null;
+  const { before, after } = prepared ?? rewriteResolvers(files, requestedRename);
+  const rename = prepared ? prepared.change : requestedRename;
   const edits = new Map<string, { from: number; to: number; text: string }>();
   const properties = new Map<string, { path: (string | number)[]; replacements: Map<string, string> }>();
   const wiki = (value: string): string => value.replace(/([\\|#\]])/g, "\\$1");

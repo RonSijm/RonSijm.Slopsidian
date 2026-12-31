@@ -1,0 +1,127 @@
+
+PACKAGED_HOST {"portable":true,"dataDirectory":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\browser-mutation-witnesses-2026-12-29\\candidate-3\\actual-contract\\native\\data"}
+ERROR_LOG D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\browser-mutation-witnesses-2026-12-29\candidate-3\actual-contract\native\data\smoke-profile-budget\logs\errors-2026-12-29.jsonl
+(node:43284) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `Slopsidian --trace-warnings ...` to show where the warning was created)
+
+DevTools listening on ws://127.0.0.1:55520/devtools/browser/9f362726-a273-4797-93e3-83afbc0b5fdf
+ELECTRON_HOST_PID 43284
+DOTNET_HOST_PID 45616
+info: RonSijm.Slopsidian.Services.VaultService[0]
+      Opened vault D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\browser-mutation-witnesses-2026-12-29\candidate-3\actual-contract\native\fixture
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:65148
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\package\run-VC8vtP\stage\Slopsidian\resources\app\src\RonSijm.Slopsidian
+VAULT_READY http://127.0.0.1:65148
+SMOKE_WINDOW_STATE {"id":1,"title":"Slopsidian","reason":"created","background":true,"at":"2026-12-29T07:37:10.917Z","destroyed":false,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+SMOKE_DEADLINE {"milliseconds":90000,"defaultMilliseconds":90000,"configured":false,"scheduledAt":"2026-12-29T07:37:11.234Z"}
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/adapter/text
+      RonSijm.Slopsidian.Services.VaultException: The requested file does not exist.
+         at RonSijm.Slopsidian.Services.VaultService.RequireFileOperationFile(String path)
+         at RonSijm.Slopsidian.Services.VaultService.ReadAdapterTextAsync(String root, String path, Boolean inspect, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/file
+      RonSijm.Slopsidian.Services.VaultException: This file changed on disk. Your unsaved text is retained; reopen the file after resolving the conflict.
+         at RonSijm.Slopsidian.Services.VaultService.WriteAsync(WriteFileRequest request, Boolean create, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<>c__DisplayClass102_2.<<HandleRequestBodyAndCompileRequestDelegateForJson>b__2>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/adapter/file
+      RonSijm.Slopsidian.Services.VaultException: The requested file does not exist.
+         at RonSijm.Slopsidian.Services.VaultService.RequireFileOperationFile(String path)
+         at RonSijm.Slopsidian.Services.VaultService.ReadAdapterFileAsync(String root, String path, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/adapter/text
+      RonSijm.Slopsidian.Services.VaultException: The adapter file is not valid UTF-8. Use readBinary for its original bytes: Adapter Text/Raw.bin
+         at RonSijm.Slopsidian.Services.VaultService.AdapterText(String full, Byte[] bytes, IReadOnlyList`1 parents, FileIdentity identity, Boolean inspect)
+         at RonSijm.Slopsidian.Services.VaultService.ReadAdapterTextAsync(String root, String path, Boolean inspect, CancellationToken cancellationToken)
+         at RonSijm.Slopsidian.Services.VaultService.ReadAdapterTextAsync(String root, String path, Boolean inspect, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/adapter/text
+      RonSijm.Slopsidian.Services.VaultException: The adapter file is not valid UTF-8. Use readBinary for its original bytes: Adapter Text/Raw.bin
+         at RonSijm.Slopsidian.Services.VaultService.AdapterText(String full, Byte[] bytes, IReadOnlyList`1 parents, FileIdentity identity, Boolean inspect)
+         at RonSijm.Slopsidian.Services.VaultService.ReadAdapterTextAsync(String root, String path, Boolean inspect, CancellationToken cancellationToken)
+         at RonSijm.Slopsidian.Services.VaultService.ReadAdapterTextAsync(String root, String path, Boolean inspect, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/adapter/text
+      RonSijm.Slopsidian.Services.VaultException: The requested file does not exist.
+         at RonSijm.Slopsidian.Services.VaultService.RequireFileOperationFile(String path)
+         at RonSijm.Slopsidian.Services.VaultService.ReadAdapterTextAsync(String root, String path, Boolean inspect, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/adapter/text
+      RonSijm.Slopsidian.Services.VaultException: The requested file does not exist.
+         at RonSijm.Slopsidian.Services.VaultService.RequireFileOperationFile(String path)
+         at RonSijm.Slopsidian.Services.VaultService.ReadAdapterTextAsync(String root, String path, Boolean inspect, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+warn: RonSijm.Slopsidian[0]
+      Invalid JSON in vault data
+      System.Text.Json.JsonReaderException: 'not-json' is an invalid JSON literal. Expected the literal 'null'. LineNumber: 0 | BytePositionInLine: 1.
+         at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
+         at System.Text.Json.Utf8JsonReader.ThrowInvalidLiteral(ReadOnlySpan`1 span)
+         at System.Text.Json.Utf8JsonReader.CheckLiteral(ReadOnlySpan`1 span, ReadOnlySpan`1 literal)
+         at System.Text.Json.Utf8JsonReader.ConsumeLiteral(ReadOnlySpan`1 literal, JsonTokenType tokenType)
+         at System.Text.Json.Utf8JsonReader.ConsumeValue(Byte marker)
+         at System.Text.Json.JsonDocument.Parse(ReadOnlySpan`1 utf8JsonSpan, JsonReaderOptions readerOptions, MetadataDb& database, StackRowStack& stack)
+         at System.Text.Json.JsonDocument.Parse(ReadOnlyMemory`1 utf8Json, JsonReaderOptions readerOptions, Byte[] extraRentedArrayPoolBytes, PooledByteBufferWriter extraPooledByteBufferWriter, Boolean allowDuplicateProperties)
+         at System.Text.Json.JsonDocument.Parse(ReadOnlyMemory`1 utf8Json, JsonDocumentOptions options)
+         at RonSijm.Slopsidian.Services.VaultService.ConfigurationDocumentAsync(String id, CancellationToken cancellationToken)
+         at RonSijm.Slopsidian.Services.VaultService.ReadConfigurationAsync(String id, String expectedRoot, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/adapter/text
+      RonSijm.Slopsidian.Services.VaultException: The requested file does not exist.
+         at RonSijm.Slopsidian.Services.VaultService.RequireFileOperationFile(String path)
+         at RonSijm.Slopsidian.Services.VaultService.ReadAdapterTextAsync(String root, String path, Boolean inspect, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/adapter/text
+      RonSijm.Slopsidian.Services.VaultException: The adapter text file or an ancestor changed on disk. Refresh the adapter paths before retrying; newer entries were retained.
+         at RonSijm.Slopsidian.Services.VaultService.WriteAdapterTextAsync(WriteAdapterTextRequest request, Boolean create, CancellationToken cancellationToken)
+         at RonSijm.Slopsidian.Services.VaultService.WriteAdapterTextAsync(WriteAdapterTextRequest request, Boolean create, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<>c__DisplayClass102_2.<<HandleRequestBodyAndCompileRequestDelegateForJson>b__2>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/adapter/file
+      RonSijm.Slopsidian.Services.VaultException: The adapter file or an ancestor changed on disk. Reload it before saving; existing bytes were retained.
+         at RonSijm.Slopsidian.Services.VaultService.WriteAdapterFileAsync(WriteAdapterFileRequest request, Boolean create, CancellationToken cancellationToken)
+         at RonSijm.Slopsidian.Services.VaultService.WriteAdapterFileAsync(WriteAdapterFileRequest request, Boolean create, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<>c__DisplayClass102_2.<<HandleRequestBodyAndCompileRequestDelegateForJson>b__2>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/adapter/operations/commit
+      RonSijm.Slopsidian.Services.VaultException: An adapter file was replaced: Adapter Text/Identity.txt Refresh the adapter paths before retrying; newer entries were retained.
+         at RonSijm.Slopsidian.Services.VaultService.VerifyAdapterOperationTree(AdapterOperationPlan plan, String relocated)
+         at RonSijm.Slopsidian.Services.VaultService.VerifyAdapterOperationFilesAsync(AdapterOperationPlan plan, IReadOnlyDictionary`2 streams, CancellationToken cancellationToken)
+         at RonSijm.Slopsidian.Services.VaultService.CommitAdapterOperationAsync(CommitAdapterOperationRequest request, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<>c__DisplayClass102_2.<<HandleRequestBodyAndCompileRequestDelegateForJson>b__2>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+SMOKE_WINDOW_STATE {"id":1,"title":"Slopsidian","reason":"closed","background":true,"at":"2026-12-29T07:37:20.390Z","destroyed":true,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...

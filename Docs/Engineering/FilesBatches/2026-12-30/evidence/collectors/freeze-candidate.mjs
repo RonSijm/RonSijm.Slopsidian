@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { mkdir,readFile,writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { coreVerificationInputs } from '../../tools/core-verification-inputs.mjs';
+const root=fileURLToPath(new URL('../../',import.meta.url)),name=process.argv[2];assert.match(name,/^candidate-[2-9][0-9]*$/);
+const source=await coreVerificationInputs(root),baseline=JSON.parse(await readFile(join(root,'.runtime/parallel-baseline-source.json'),'utf8'));
+const expected=new Map(baseline.sources.map(e=>[e.path,e.sha256]));
+const files=source.sources.filter(e=>expected.get(e.path)!==e.sha256);
+const old=JSON.parse(await readFile(join(root,'.runtime/files-batches-2026-12-30/candidate-1/source.json'),'utf8'));
+const beforeHover=JSON.parse(await readFile(join(root,'.runtime/files-batches-2026-12-30/hover-before-model.json'),'utf8'));
+const oldPreview=old.sources.find(e=>e.path==='client/page-preview.ts');
+assert.deepEqual(beforeHover.sources.find(e=>e.path===oldPreview.path),oldPreview,'The asynchronously captured before-hover model must contain the untouched C1 preview source.');
+const directory=join(root,'.runtime/files-batches-2026-12-30',name);await mkdir(directory,{recursive:false});
+await writeFile(join(directory,'source.json'),JSON.stringify(source,null,2));
+await writeFile(join(directory,'delta.json'),JSON.stringify({baseline:baseline.sourceFingerprint,sourceFingerprint:source.sourceFingerprint,files},null,2));
+await writeFile(join(directory,'before-hover-model-check.json'),JSON.stringify({beforeFingerprint:beforeHover.sourceFingerprint,candidate1Fingerprint:old.sourceFingerprint,oldPreview,samePreview:true},null,2));
+console.log(JSON.stringify({name,sourceFingerprint:source.sourceFingerprint,inputs:source.sources.length,changed:files.map(e=>e.path)},null,2));

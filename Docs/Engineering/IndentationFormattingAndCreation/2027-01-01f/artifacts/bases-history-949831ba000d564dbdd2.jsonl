@@ -1,0 +1,750 @@
+{"id":1,"phase":"boot","command":"send","detail":"Emulation.setDeviceMetricsOverride","status":"started"}
+{"id":1,"status":"completed","elapsedMs":19.16900000000078}
+{"id":2,"phase":"boot","command":"evaluate","detail":"document.querySelector(\"#core-settings-stash\")?.dataset.coreVerificationSource","status":"started"}
+{"id":2,"status":"completed","elapsedMs":55.56880000000001}
+{"id":3,"phase":"boot","command":"evaluate","detail":"(async function prepareBrowserFixture(name,inputs,manifest,reconnect=false) {\n  if(!/^Budget-[a-f0-9-]{36}$/.test(name)||globalThis.__budgetMount)throw Error(\"Invalid or duplicated owned OPFS fixture\");\n  const storage=await navigator.storage.getDirectory();let handle;\n  if(reconnect)handle=await storage.getDirectoryHandle(name);else{try{await storage.getDirectoryHandle(name);throw Error(\"OPFS fix","status":"started"}
+{"id":3,"status":"completed","elapsedMs":82.46259999999984}
+{"id":4,"phase":"boot","command":"wait","detail":"__budgetMount.ready||__budgetMount.error","status":"started"}
+{"id":4,"status":"completed","elapsedMs":328.64670000000024}
+{"id":5,"phase":"boot","command":"evaluate","detail":"__budgetMount.error","status":"started"}
+{"id":5,"status":"completed","elapsedMs":4.9371000000001}
+{"id":6,"phase":"boot","command":"evaluate","detail":"document.querySelector(\"#vault-dialog\")?.open===true","status":"started"}
+{"id":6,"status":"completed","elapsedMs":4.401000000000749}
+{"id":7,"phase":"boot","command":"click","detail":"#browser-open-vault","status":"started"}
+{"id":7,"status":"completed","elapsedMs":48.31750000000011}
+{"id":8,"phase":"boot","command":"wait","detail":"app.workspace.layoutReady&&!app.changingVault&&!app.core.busy&&!app.metadataCache.pending&&!!app.vault.getFileByPath(\"Catalog.base\")","status":"started"}
+{"id":8,"status":"completed","elapsedMs":1418.7456000000002}
+{"id":9,"phase":"boot","command":"evaluate","detail":"__budgetMount.restorePicker()","status":"started"}
+{"id":9,"status":"completed","elapsedMs":5.29910000000018}
+{"id":10,"phase":"boot","command":"evaluate","detail":"globalThis.__bc={witnesses:Object.create(null)}","status":"started"}
+{"id":10,"status":"completed","elapsedMs":4.956599999999526}
+{"id":11,"phase":"boot","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"open Peer.md-10\"]={done:false,error:null};void Promise.resolve().then(()=>((async()=>{const leaf=app.workspace.getLeaf(\"tab\");await leaf.setViewState({type:\"markdown\",state:{file:\"Peer.md\",mode:\"source\",source:true,view:\"Main\"},active:true});__bc[\"peer\"]=leaf})())).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true})","status":"started"}
+{"id":11,"status":"completed","elapsedMs":167.6297999999997}
+{"id":12,"phase":"boot","command":"wait","detail":"__bcTasks[\"open Peer.md-10\"].done","status":"started"}
+{"id":12,"status":"completed","elapsedMs":543.8962999999994}
+{"id":13,"phase":"boot","command":"evaluate","detail":"__bcTasks[\"open Peer.md-10\"]","status":"started"}
+{"id":13,"status":"completed","elapsedMs":7.600400000000263}
+{"id":14,"phase":"boot","command":"wait","detail":"__bc[\"peer\"].view.isLoaded&&__bc[\"peer\"].view.session?.document.file.path===\"Peer.md\"","status":"started"}
+{"id":14,"status":"completed","elapsedMs":3.5410000000001673}
+{"id":15,"phase":"Independent actual dirty peer","command":"evaluate","detail":"__bc.peer.id","status":"started"}
+{"id":15,"status":"completed","elapsedMs":3.964199999999437}
+{"id":16,"phase":"Independent actual dirty peer","command":"click","detail":"[data-leaf-id=\"eedc3101-3071-4dc9-ad09-c8fd84c013c8\"] .cm-content","status":"started"}
+{"id":16,"status":"completed","elapsedMs":120.76980000000003}
+{"id":17,"phase":"Independent actual dirty peer","command":"press","detail":"End","status":"started"}
+{"id":17,"status":"completed","elapsedMs":64.36659999999938}
+{"id":18,"phase":"Independent actual dirty peer","command":"send","detail":"Input.insertText","status":"started"}
+{"id":18,"status":"completed","elapsedMs":131.64110000000073}
+{"id":19,"phase":"Independent actual dirty peer","command":"press","detail":"ArrowLeft","status":"started"}
+{"id":19,"status":"completed","elapsedMs":116.60980000000018}
+{"id":20,"phase":"Independent actual dirty peer","command":"press","detail":"ArrowLeft","status":"started"}
+{"id":20,"status":"completed","elapsedMs":11.708799999998519}
+{"id":21,"phase":"Independent actual dirty peer","command":"press","detail":"ArrowLeft","status":"started"}
+{"id":21,"status":"completed","elapsedMs":177.2471999999998}
+{"id":22,"phase":"Independent actual dirty peer","command":"wait","detail":"__bc.peer.view.session.dirty","status":"started"}
+{"id":22,"status":"completed","elapsedMs":87.29490000000078}
+{"id":23,"phase":"Independent actual dirty peer","command":"evaluate","detail":"((key,leafKey)=>{const p=__bc[leafKey],v=p.view,e=v.editor,s=v.session,c=app.plugins.modules['@codemirror/commands'];__bc.witnesses[key]={leaf:p,view:v,editor:e,session:s,cm:e.cm,doc:e.cm.state.doc,selection:e.cm.state.selection,saved:s.document,text:e.getValue(),dirty:s.dirty,parent:p.parent,tree:p.getRoot(),history:p.history,index:p.historyIndex,historyJSON:JSON.stringify(p.history),undo:c.undoD","status":"started"}
+{"id":23,"status":"completed","elapsedMs":4.734700000000885}
+{"id":24,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"open Standalone.base-23\"]={done:false,error:null};void Promise.resolve().then(()=>((async()=>{const leaf=app.workspace.getLeaf(\"tab\");await leaf.setViewState({type:\"bases\",state:{file:\"Standalone.base\",mode:\"source\",source:true,view:\"Main\"},active:true});__bc[\"standalone\"]=leaf})())).then(()=>s.done=true).catch(e=>{s.error=e.stack??Stri","status":"started"}
+{"id":24,"status":"completed","elapsedMs":175.5580000000009}
+{"id":25,"phase":"Standalone New native first-free initial suggestion","command":"wait","detail":"__bcTasks[\"open Standalone.base-23\"].done","status":"started"}
+{"id":25,"status":"completed","elapsedMs":476.2577000000001}
+{"id":26,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"__bcTasks[\"open Standalone.base-23\"]","status":"started"}
+{"id":26,"status":"completed","elapsedMs":21.775400000000445}
+{"id":27,"phase":"Standalone New native first-free initial suggestion","command":"wait","detail":"__bc[\"standalone\"].view.contentEl.dataset.basesComplete===\"true\"&&!__bc[\"standalone\"].view.worker&&!app.metadataCache.pending","status":"started"}
+{"id":27,"status":"completed","elapsedMs":78.71939999999995}
+{"id":28,"phase":"Standalone New native first-free initial suggestion","command":"wait","detail":"__bc[\"standalone\"].view.noteCreationReady&&!__bc[\"standalone\"].view.noteCreationButton.disabled&&!__bc[\"standalone\"].view.worker&&!__bc[\"standalone\"].view.debounce&&!__bc[\"standalone\"].view.checkingExternal&&!app.metadataCache.pending","status":"started"}
+{"id":28,"status":"completed","elapsedMs":5.413000000000466}
+{"id":29,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"__bc[\"standalone\"].id","status":"started"}
+{"id":29,"status":"completed","elapsedMs":3.9544999999998254}
+{"id":30,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(function captureControl(selector, key, choose) {\n  const node = document.querySelector(selector); if (!node) return null;\n  const panel = node.closest(\".bases-view[data-bases-view]\"); if (!panel) return null;\n  const leaf = app.workspace.getLeafById(panel.dataset.basesView), view = leaf?.view;\n  if (!leaf || view?.contentEl !== panel || !view.isLoaded || !panel.isConnected || !panel.checkVisibili","status":"started"}
+{"id":30,"status":"completed","elapsedMs":49.243500000000495}
+{"id":31,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(function controlCurrent(key) { return globalThis.__basesControlActions?.get(key)?.current() === true; })(\"bases-control-39480-1\")","status":"started"}
+{"id":31,"status":"completed","elapsedMs":7.670300000001589}
+{"id":32,"phase":"Standalone New native first-free initial suggestion","command":"click","detail":"[data-bases-view=\"b078b352-fb9a-4aff-82e3-7db11106c4ab\"] [data-bases-toolbar-control=\"new\"]","status":"started"}
+{"id":32,"status":"completed","elapsedMs":360.868199999999}
+{"id":33,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(function releaseControl(key) { const leases = globalThis.__basesControlActions, lease = leases?.get(key); for (const item of lease?.menus ?? []) if (item.node.getAttribute(\"data-bases-driver-menu\") === item.marker) item.node.removeAttribute(\"data-bases-driver-menu\"); if (lease?.inline?.getAttribute(\"data-bases-driver-inline\") === key) lease.inline.removeAttribute(\"data-bases-driver-inline\"); leas","status":"started"}
+{"id":33,"status":"completed","elapsedMs":21.70839999999953}
+{"id":34,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(()=>{__bc.modal=__bc[\"standalone\"].view.modal;return true})()","status":"started"}
+{"id":34,"status":"completed","elapsedMs":5.134099999999307}
+{"id":35,"phase":"Standalone New native first-free initial suggestion","command":"wait","detail":"!!__bc.modal?.isOpen&&!__bc.modal.loading&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":35,"status":"completed","elapsedMs":6.8158000000003085}
+{"id":36,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"document.querySelector(\"[data-bases-note-name]\").value","status":"started"}
+{"id":36,"status":"completed","elapsedMs":3.5989000000008673}
+{"id":37,"phase":"Standalone New native first-free initial suggestion","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":37,"status":"completed","elapsedMs":456.02920000000086}
+{"id":38,"phase":"Standalone New native first-free initial suggestion","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-create]\")?.checkVisibility()===true&&!__bc.modal.busy","status":"started"}
+{"id":38,"status":"completed","elapsedMs":16.317300000000614}
+{"id":39,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(()=>{const r=__bc.modal.review;__bc.review=r;return{path:r.path,content:r.plan.content,shownPath:document.querySelector(\"[data-bases-note-path]\").textContent,shown:document.querySelector(\"[data-bases-note-text]\").textContent,preAckReceipt:r.receipt}})()","status":"started"}
+{"id":39,"status":"completed","elapsedMs":16.10609999999906}
+{"id":40,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":40,"status":"completed","elapsedMs":74.60499999999956}
+{"id":41,"phase":"Standalone New native first-free initial suggestion","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":41,"status":"completed","elapsedMs":340.45640000000094}
+{"id":42,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"__bc.modal.isOpen","status":"started"}
+{"id":42,"status":"completed","elapsedMs":58.352600000000166}
+{"id":43,"phase":"Standalone New native first-free initial suggestion","command":"click","detail":"[data-bases-note-creation] [data-bases-note-cancel]","status":"started"}
+{"id":43,"status":"completed","elapsedMs":128.65949999999975}
+{"id":44,"phase":"Standalone New native first-free initial suggestion","command":"wait","detail":"!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":44,"status":"completed","elapsedMs":148.632599999999}
+{"id":45,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"modal owned drain-44\"]={done:false,error:null};void Promise.resolve().then(()=>(__bc.modal.settled)).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":45,"status":"completed","elapsedMs":5.826999999999316}
+{"id":46,"phase":"Standalone New native first-free initial suggestion","command":"wait","detail":"__bcTasks[\"modal owned drain-44\"].done","status":"started"}
+{"id":46,"status":"completed","elapsedMs":4.621900000000096}
+{"id":47,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"__bcTasks[\"modal owned drain-44\"]","status":"started"}
+{"id":47,"status":"completed","elapsedMs":5.951699999999619}
+{"id":48,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Rows/untitled.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":48,"status":"completed","elapsedMs":12.086299999999028}
+{"id":49,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(async path=>{let dir=__budgetMount.handle;const parts=path.split('/');for(const p of parts.slice(0,-1))dir=await dir.getDirectoryHandle(p);const b=await(await(await dir.getFileHandle(parts.at(-1))).getFile()).arrayBuffer();return{bytes:b.byteLength,sha256:[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(n=>n.toString(16).padStart(2,'0')).join('')}})(\"Rows/untitled.md\")","status":"started"}
+{"id":49,"status":"completed","elapsedMs":11.831399999999121}
+{"id":50,"phase":"Standalone New native first-free initial suggestion","command":"wait","detail":"__bc[\"standalone\"].view.noteCreationReady&&!__bc[\"standalone\"].view.noteCreationButton.disabled&&!__bc[\"standalone\"].view.worker&&!__bc[\"standalone\"].view.debounce&&!__bc[\"standalone\"].view.checkingExternal&&!app.metadataCache.pending","status":"started"}
+{"id":50,"status":"completed","elapsedMs":9.943499999999403}
+{"id":51,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"__bc[\"standalone\"].id","status":"started"}
+{"id":51,"status":"completed","elapsedMs":4.847999999999956}
+{"id":52,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(function captureControl(selector, key, choose) {\n  const node = document.querySelector(selector); if (!node) return null;\n  const panel = node.closest(\".bases-view[data-bases-view]\"); if (!panel) return null;\n  const leaf = app.workspace.getLeafById(panel.dataset.basesView), view = leaf?.view;\n  if (!leaf || view?.contentEl !== panel || !view.isLoaded || !panel.isConnected || !panel.checkVisibili","status":"started"}
+{"id":52,"status":"completed","elapsedMs":7.012299999998504}
+{"id":53,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(function controlCurrent(key) { return globalThis.__basesControlActions?.get(key)?.current() === true; })(\"bases-control-39480-2\")","status":"started"}
+{"id":53,"status":"completed","elapsedMs":6.765900000000329}
+{"id":54,"phase":"Standalone New native first-free initial suggestion","command":"click","detail":"[data-bases-view=\"b078b352-fb9a-4aff-82e3-7db11106c4ab\"] [data-bases-toolbar-control=\"new\"]","status":"started"}
+{"id":54,"status":"completed","elapsedMs":66.31580000000031}
+{"id":55,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(function releaseControl(key) { const leases = globalThis.__basesControlActions, lease = leases?.get(key); for (const item of lease?.menus ?? []) if (item.node.getAttribute(\"data-bases-driver-menu\") === item.marker) item.node.removeAttribute(\"data-bases-driver-menu\"); if (lease?.inline?.getAttribute(\"data-bases-driver-inline\") === key) lease.inline.removeAttribute(\"data-bases-driver-inline\"); leas","status":"started"}
+{"id":55,"status":"completed","elapsedMs":5.510299999999916}
+{"id":56,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(()=>{__bc.modal=__bc[\"standalone\"].view.modal;return true})()","status":"started"}
+{"id":56,"status":"completed","elapsedMs":7.031600000000253}
+{"id":57,"phase":"Standalone New native first-free initial suggestion","command":"wait","detail":"!!__bc.modal?.isOpen&&!__bc.modal.loading&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":57,"status":"completed","elapsedMs":46.12010000000009}
+{"id":58,"phase":"Standalone New native first-free initial suggestion","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":58,"status":"completed","elapsedMs":73.8168999999998}
+{"id":59,"phase":"Standalone New native first-free initial suggestion","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-create]\")?.checkVisibility()===true&&!__bc.modal.busy","status":"started"}
+{"id":59,"status":"completed","elapsedMs":9.598400000000765}
+{"id":60,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(()=>{const r=__bc.modal.review;__bc.review=r;return{path:r.path,content:r.plan.content,shownPath:document.querySelector(\"[data-bases-note-path]\").textContent,shown:document.querySelector(\"[data-bases-note-text]\").textContent,preAckReceipt:r.receipt}})()","status":"started"}
+{"id":60,"status":"completed","elapsedMs":6.486300000000483}
+{"id":61,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(retire=>{const modal=__bc.modal,review=modal.review,original=app.vault.create,state=__bc.write={calls:[],acks:[],review};state.wrapper=async function(path,text,ack){state.calls.push({path,text,phase:'ordinary create-only writer entered'});try{return await original.call(this,path,text,doc=>{ack(doc);state.acks.push({path:doc.file.path,version:doc.version,content:doc.content,hasBom:doc.hasBom,recei","status":"started"}
+{"id":61,"status":"completed","elapsedMs":8.689899999999398}
+{"id":62,"phase":"Standalone New native first-free initial suggestion","command":"click","detail":"[data-bases-note-creation] [data-bases-note-create]","status":"started"}
+{"id":62,"status":"completed","elapsedMs":135.1833000000006}
+{"id":63,"phase":"Standalone New native first-free initial suggestion","command":"wait","detail":"__bc.review.receipt.completed===true","status":"started"}
+{"id":63,"status":"completed","elapsedMs":651.0337999999992}
+{"id":64,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"creation drains-63\"]={done:false,error:null};void Promise.resolve().then(()=>(__bc.modal.settled)).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":64,"status":"completed","elapsedMs":149.999600000001}
+{"id":65,"phase":"Standalone New native first-free initial suggestion","command":"wait","detail":"__bcTasks[\"creation drains-63\"].done","status":"started"}
+{"id":65,"status":"completed","elapsedMs":150.71810000000005}
+{"id":66,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"__bcTasks[\"creation drains-63\"]","status":"started"}
+{"id":66,"status":"completed","elapsedMs":109.1877999999997}
+{"id":67,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"({receipt:__bc.review.receipt,calls:__bc.write.calls,acks:__bc.write.acks})","status":"started"}
+{"id":67,"status":"completed","elapsedMs":67.30220000000008}
+{"id":68,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Rows/Untitled 2.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":68,"status":"completed","elapsedMs":115.35990000000129}
+{"id":69,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(async path=>{let dir=__budgetMount.handle;const parts=path.split('/');for(const p of parts.slice(0,-1))dir=await dir.getDirectoryHandle(p);const b=await(await(await dir.getFileHandle(parts.at(-1))).getFile()).arrayBuffer();return{bytes:b.byteLength,sha256:[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(n=>n.toString(16).padStart(2,'0')).join('')}})(\"Rows/Untitled 2.md\")","status":"started"}
+{"id":69,"status":"completed","elapsedMs":11.682600000000093}
+{"id":70,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"__bc.modal.isOpen","status":"started"}
+{"id":70,"status":"completed","elapsedMs":286.8811999999998}
+{"id":71,"phase":"Standalone New native first-free initial suggestion","command":"click","detail":"[data-bases-note-creation] [data-bases-note-cancel]","status":"started"}
+{"id":71,"status":"completed","elapsedMs":83.96709999999985}
+{"id":72,"phase":"Standalone New native first-free initial suggestion","command":"wait","detail":"!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":72,"status":"completed","elapsedMs":8.017299999999523}
+{"id":73,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"modal owned drain-72\"]={done:false,error:null};void Promise.resolve().then(()=>(__bc.modal.settled)).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":73,"status":"completed","elapsedMs":9.034599999999045}
+{"id":74,"phase":"Standalone New native first-free initial suggestion","command":"wait","detail":"__bcTasks[\"modal owned drain-72\"].done","status":"started"}
+{"id":74,"status":"completed","elapsedMs":276.22979999999916}
+{"id":75,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"__bcTasks[\"modal owned drain-72\"]","status":"started"}
+{"id":75,"status":"completed","elapsedMs":156.4379000000008}
+{"id":76,"phase":"Standalone New native first-free initial suggestion","command":"evaluate","detail":"(key=>{const t=__bc.witnesses[key],p=t.leaf,v=p.view,e=v.editor,s=v.session,c=app.plugins.modules['@codemirror/commands'];return{sameView:v===t.view,sameEditor:e===t.editor,sameSession:s===t.session,sameCM:e.cm===t.cm,sameCMDocument:e.cm.state.doc===t.doc,sameSelection:e.cm.state.selection===t.selection,sameSaved:s.document===t.saved,sameText:e.getValue()===t.text,dirty:s.dirty===t.dirty,sameParen","status":"started"}
+{"id":76,"status":"completed","elapsedMs":77.72030000000086}
+{"id":77,"phase":"linked current dirty containing context","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"open Dashboards/Linked.md-76\"]={done:false,error:null};void Promise.resolve().then(()=>((async()=>{const leaf=app.workspace.getLeaf(\"tab\");await leaf.setViewState({type:\"markdown\",state:{file:\"Dashboards/Linked.md\",mode:\"source\",source:true,view:\"Main\"},active:true});__bc[\"linked\"]=leaf})())).then(()=>s.done=true).catch(e=>{s.error=e.st","status":"started"}
+{"id":77,"status":"completed","elapsedMs":303.6356999999989}
+{"id":78,"phase":"linked current dirty containing context","command":"wait","detail":"__bcTasks[\"open Dashboards/Linked.md-76\"].done","status":"started"}
+{"id":78,"status":"completed","elapsedMs":57.30400000000009}
+{"id":79,"phase":"linked current dirty containing context","command":"evaluate","detail":"__bcTasks[\"open Dashboards/Linked.md-76\"]","status":"started"}
+{"id":79,"status":"completed","elapsedMs":13.886000000000422}
+{"id":80,"phase":"linked current dirty containing context","command":"wait","detail":"__bc[\"linked\"].view.isLoaded&&__bc[\"linked\"].view.session?.document.file.path===\"Dashboards/Linked.md\"","status":"started"}
+{"id":80,"status":"completed","elapsedMs":165.67540000000008}
+{"id":81,"phase":"linked current dirty containing context","command":"evaluate","detail":"((key,status)=>{const v=__bc[key].view;v.editor.replaceRange(status,{line:1,ch:8},{line:1,ch:13},'input');v.editor.setSelection({line:1,ch:8},{line:1,ch:8+status.length});app.metadataCache.updateOpenDocuments();return true})(\"linked\",\"linked-draft\")","status":"started"}
+{"id":81,"status":"completed","elapsedMs":63.78529999999955}
+{"id":82,"phase":"linked current dirty containing context","command":"evaluate","detail":"__bc[\"linked\"].view.setEditingMode(\"preview\",false)","status":"started"}
+{"id":82,"status":"completed","elapsedMs":236.0524000000005}
+{"id":83,"phase":"linked current dirty containing context","command":"wait","detail":"__bc[\"linked\"].view.reading.embeds.size>0","status":"started"}
+{"id":83,"status":"completed","elapsedMs":46.91910000000098}
+{"id":84,"phase":"linked current dirty containing context","command":"evaluate","detail":"((key,index)=>{const leaf=__bc[key];app.workspace.setActiveLeaf(leaf,{focus:false});const visit=reading=>[...reading.embeds].flatMap(e=>e.createNote?[e]:e.child?visit(e.child):[]);const list=visit(leaf.view.reading);for(const doc of new Set([document,leaf.view.containerEl.ownerDocument]))for(const node of doc.querySelectorAll('[data-creation-driver-embed]'))delete node.dataset.creationDriverEmbed;","status":"started"}
+{"id":84,"status":"completed","elapsedMs":8.91610000000037}
+{"id":85,"phase":"linked current dirty containing context","command":"wait","detail":"__bc.embed.completeQuery&&__bc.embed.creationQuery&&!__bc.embed.createNote.disabled&&__bc.embed.createNote.checkVisibility()","status":"started"}
+{"id":85,"status":"completed","elapsedMs":866.1304999999993}
+{"id":86,"phase":"linked current dirty containing context","command":"evaluate","detail":"((key,leafKey)=>{const p=__bc[leafKey],v=p.view,e=v.editor,s=v.session,c=app.plugins.modules['@codemirror/commands'];__bc.witnesses[key]={leaf:p,view:v,editor:e,session:s,cm:e.cm,doc:e.cm.state.doc,selection:e.cm.state.selection,saved:s.document,text:e.getValue(),dirty:s.dirty,parent:p.parent,tree:p.getRoot(),history:p.history,index:p.historyIndex,historyJSON:JSON.stringify(p.history),undo:c.undoD","status":"started"}
+{"id":86,"status":"completed","elapsedMs":4.540899999999965}
+{"id":87,"phase":"linked current dirty containing context","command":"evaluate","detail":"(async path=>{let dir=__budgetMount.handle;const parts=path.split('/');for(const p of parts.slice(0,-1))dir=await dir.getDirectoryHandle(p);const b=await(await(await dir.getFileHandle(parts.at(-1))).getFile()).arrayBuffer();return{bytes:b.byteLength,sha256:[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(n=>n.toString(16).padStart(2,'0')).join('')}})(\"Dashboards/Linked.md\")","status":"started"}
+{"id":87,"status":"completed","elapsedMs":8.551799999999275}
+{"id":88,"phase":"linked current dirty containing context","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":88,"status":"completed","elapsedMs":8.552400000000489}
+{"id":89,"phase":"linked current dirty containing context","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":89,"status":"completed","elapsedMs":320.07470000000103}
+{"id":90,"phase":"linked current dirty containing context","command":"click","detail":"[data-creation-driver-embed=\"current\"] [data-bases-embed-create]","status":"started"}
+{"id":90,"status":"completed","elapsedMs":107.65110000000095}
+{"id":91,"phase":"linked current dirty containing context","command":"evaluate","detail":"(()=>{__bc.modal=__bc.embed.creationModal;return true})()","status":"started"}
+{"id":91,"status":"completed","elapsedMs":18.5637999999999}
+{"id":92,"phase":"linked current dirty containing context","command":"wait","detail":"!!__bc.modal?.isOpen&&!__bc.modal.loading&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":92,"status":"completed","elapsedMs":443.2523000000019}
+{"id":93,"phase":"linked current dirty containing context","command":"click","detail":"[data-bases-note-creation] [data-bases-note-name]","status":"started"}
+{"id":93,"status":"completed","elapsedMs":74.14709999999832}
+{"id":94,"phase":"linked current dirty containing context","command":"evaluate","detail":"document.activeElement===document.querySelector(\"[data-bases-note-creation] [data-bases-note-name]\")","status":"started"}
+{"id":94,"status":"completed","elapsedMs":9.331699999998818}
+{"id":95,"phase":"linked current dirty containing context","command":"press","detail":"a","status":"started"}
+{"id":95,"status":"completed","elapsedMs":9.702499999999418}
+{"id":96,"phase":"linked current dirty containing context","command":"send","detail":"Input.insertText","status":"started"}
+{"id":96,"status":"completed","elapsedMs":24.544099999999162}
+{"id":97,"phase":"linked current dirty containing context","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":97,"status":"completed","elapsedMs":218.40610000000015}
+{"id":98,"phase":"linked current dirty containing context","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-create]\")?.checkVisibility()===true&&!__bc.modal.busy","status":"started"}
+{"id":98,"status":"completed","elapsedMs":12.254399999997986}
+{"id":99,"phase":"linked current dirty containing context","command":"evaluate","detail":"(()=>{const r=__bc.modal.review;__bc.review=r;return{path:r.path,content:r.plan.content,shownPath:document.querySelector(\"[data-bases-note-path]\").textContent,shown:document.querySelector(\"[data-bases-note-text]\").textContent,preAckReceipt:r.receipt}})()","status":"started"}
+{"id":99,"status":"completed","elapsedMs":5.71140000000014}
+{"id":100,"phase":"linked current dirty containing context","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":100,"status":"completed","elapsedMs":109.34130000000005}
+{"id":101,"phase":"linked current dirty containing context","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":101,"status":"completed","elapsedMs":153.15090000000055}
+{"id":102,"phase":"linked current dirty containing context","command":"evaluate","detail":"(retire=>{const modal=__bc.modal,review=modal.review,original=app.vault.create,state=__bc.write={calls:[],acks:[],review};state.wrapper=async function(path,text,ack){state.calls.push({path,text,phase:'ordinary create-only writer entered'});try{return await original.call(this,path,text,doc=>{ack(doc);state.acks.push({path:doc.file.path,version:doc.version,content:doc.content,hasBom:doc.hasBom,recei","status":"started"}
+{"id":102,"status":"completed","elapsedMs":7.209600000001956}
+{"id":103,"phase":"linked current dirty containing context","command":"click","detail":"[data-bases-note-creation] [data-bases-note-create]","status":"started"}
+{"id":103,"status":"completed","elapsedMs":77.17380000000048}
+{"id":104,"phase":"linked current dirty containing context","command":"wait","detail":"__bc.review.receipt.completed===true","status":"started"}
+{"id":104,"status":"completed","elapsedMs":793.3237000000008}
+{"id":105,"phase":"linked current dirty containing context","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"creation drains-104\"]={done:false,error:null};void Promise.resolve().then(()=>(__bc.modal.settled)).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":105,"status":"completed","elapsedMs":10.24239999999918}
+{"id":106,"phase":"linked current dirty containing context","command":"wait","detail":"__bcTasks[\"creation drains-104\"].done","status":"started"}
+{"id":106,"status":"completed","elapsedMs":5.83270000000266}
+{"id":107,"phase":"linked current dirty containing context","command":"evaluate","detail":"__bcTasks[\"creation drains-104\"]","status":"started"}
+{"id":107,"status":"completed","elapsedMs":12.289300000000367}
+{"id":108,"phase":"linked current dirty containing context","command":"evaluate","detail":"({receipt:__bc.review.receipt,calls:__bc.write.calls,acks:__bc.write.acks})","status":"started"}
+{"id":108,"status":"completed","elapsedMs":11.427299999999377}
+{"id":109,"phase":"linked current dirty containing context","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Rows/linked draft Ω.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":109,"status":"completed","elapsedMs":61.32930000000124}
+{"id":110,"phase":"linked current dirty containing context","command":"evaluate","detail":"(async path=>{let dir=__budgetMount.handle;const parts=path.split('/');for(const p of parts.slice(0,-1))dir=await dir.getDirectoryHandle(p);const b=await(await(await dir.getFileHandle(parts.at(-1))).getFile()).arrayBuffer();return{bytes:b.byteLength,sha256:[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(n=>n.toString(16).padStart(2,'0')).join('')}})(\"Rows/linked draft Ω.md\")","status":"started"}
+{"id":110,"status":"completed","elapsedMs":11.66189999999915}
+{"id":111,"phase":"linked current dirty containing context","command":"evaluate","detail":"__bc.modal.isOpen","status":"started"}
+{"id":111,"status":"completed","elapsedMs":15.058199999999488}
+{"id":112,"phase":"linked current dirty containing context","command":"wait","detail":"!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":112,"status":"completed","elapsedMs":6.090999999996711}
+{"id":113,"phase":"linked current dirty containing context","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"modal owned drain-112\"]={done:false,error:null};void Promise.resolve().then(()=>(__bc.modal.settled)).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":113,"status":"completed","elapsedMs":7.427100000000792}
+{"id":114,"phase":"linked current dirty containing context","command":"wait","detail":"__bcTasks[\"modal owned drain-112\"].done","status":"started"}
+{"id":114,"status":"completed","elapsedMs":7.365000000001601}
+{"id":115,"phase":"linked current dirty containing context","command":"evaluate","detail":"__bcTasks[\"modal owned drain-112\"]","status":"started"}
+{"id":115,"status":"completed","elapsedMs":5.295799999999872}
+{"id":116,"phase":"linked current dirty containing context","command":"evaluate","detail":"(key=>{const t=__bc.witnesses[key],p=t.leaf,v=p.view,e=v.editor,s=v.session,c=app.plugins.modules['@codemirror/commands'];return{sameView:v===t.view,sameEditor:e===t.editor,sameSession:s===t.session,sameCM:e.cm===t.cm,sameCMDocument:e.cm.state.doc===t.doc,sameSelection:e.cm.state.selection===t.selection,sameSaved:s.document===t.saved,sameText:e.getValue()===t.text,dirty:s.dirty===t.dirty,sameParen","status":"started"}
+{"id":116,"status":"completed","elapsedMs":8.501400000001013}
+{"id":117,"phase":"linked current dirty containing context","command":"evaluate","detail":"(key=>{const t=__bc.witnesses[key],p=t.leaf,v=p.view,e=v.editor,s=v.session,c=app.plugins.modules['@codemirror/commands'];return{sameView:v===t.view,sameEditor:e===t.editor,sameSession:s===t.session,sameCM:e.cm===t.cm,sameCMDocument:e.cm.state.doc===t.doc,sameSelection:e.cm.state.selection===t.selection,sameSaved:s.document===t.saved,sameText:e.getValue()===t.text,dirty:s.dirty===t.dirty,sameParen","status":"started"}
+{"id":117,"status":"completed","elapsedMs":7.170200000000477}
+{"id":118,"phase":"linked current dirty containing context","command":"evaluate","detail":"(async path=>{let dir=__budgetMount.handle;const parts=path.split('/');for(const p of parts.slice(0,-1))dir=await dir.getDirectoryHandle(p);const b=await(await(await dir.getFileHandle(parts.at(-1))).getFile()).arrayBuffer();return{bytes:b.byteLength,sha256:[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(n=>n.toString(16).padStart(2,'0')).join('')}})(\"Dashboards/Linked.md\")","status":"started"}
+{"id":118,"status":"completed","elapsedMs":8.495299999998679}
+{"id":119,"phase":"inline current dirty containing context","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"open Dashboards/Inline.md-118\"]={done:false,error:null};void Promise.resolve().then(()=>((async()=>{const leaf=app.workspace.getLeaf(\"tab\");await leaf.setViewState({type:\"markdown\",state:{file:\"Dashboards/Inline.md\",mode:\"source\",source:true,view:\"Main\"},active:true});__bc[\"inline\"]=leaf})())).then(()=>s.done=true).catch(e=>{s.error=e.s","status":"started"}
+{"id":119,"status":"completed","elapsedMs":48.60710000000108}
+{"id":120,"phase":"inline current dirty containing context","command":"wait","detail":"__bcTasks[\"open Dashboards/Inline.md-118\"].done","status":"started"}
+{"id":120,"status":"completed","elapsedMs":251.84319999999934}
+{"id":121,"phase":"inline current dirty containing context","command":"evaluate","detail":"__bcTasks[\"open Dashboards/Inline.md-118\"]","status":"started"}
+{"id":121,"status":"completed","elapsedMs":7.504000000000815}
+{"id":122,"phase":"inline current dirty containing context","command":"wait","detail":"__bc[\"inline\"].view.isLoaded&&__bc[\"inline\"].view.session?.document.file.path===\"Dashboards/Inline.md\"","status":"started"}
+{"id":122,"status":"completed","elapsedMs":109.03659999999945}
+{"id":123,"phase":"inline current dirty containing context","command":"evaluate","detail":"((key,status)=>{const v=__bc[key].view;v.editor.replaceRange(status,{line:1,ch:8},{line:1,ch:13},'input');v.editor.setSelection({line:1,ch:8},{line:1,ch:8+status.length});app.metadataCache.updateOpenDocuments();return true})(\"inline\",\"inline-draft\")","status":"started"}
+{"id":123,"status":"completed","elapsedMs":43.42580000000089}
+{"id":124,"phase":"inline current dirty containing context","command":"evaluate","detail":"__bc[\"inline\"].view.setEditingMode(\"preview\",false)","status":"started"}
+{"id":124,"status":"completed","elapsedMs":221.77439999999842}
+{"id":125,"phase":"inline current dirty containing context","command":"wait","detail":"__bc[\"inline\"].view.reading.embeds.size>0","status":"started"}
+{"id":125,"status":"completed","elapsedMs":8.48070000000007}
+{"id":126,"phase":"inline current dirty containing context","command":"evaluate","detail":"((key,index)=>{const leaf=__bc[key];app.workspace.setActiveLeaf(leaf,{focus:false});const visit=reading=>[...reading.embeds].flatMap(e=>e.createNote?[e]:e.child?visit(e.child):[]);const list=visit(leaf.view.reading);for(const doc of new Set([document,leaf.view.containerEl.ownerDocument]))for(const node of doc.querySelectorAll('[data-creation-driver-embed]'))delete node.dataset.creationDriverEmbed;","status":"started"}
+{"id":126,"status":"completed","elapsedMs":69.90500000000247}
+{"id":127,"phase":"inline current dirty containing context","command":"wait","detail":"__bc.embed.completeQuery&&__bc.embed.creationQuery&&!__bc.embed.createNote.disabled&&__bc.embed.createNote.checkVisibility()","status":"started"}
+{"id":127,"status":"completed","elapsedMs":9.39600000000064}
+{"id":128,"phase":"inline current dirty containing context","command":"evaluate","detail":"((key,leafKey)=>{const p=__bc[leafKey],v=p.view,e=v.editor,s=v.session,c=app.plugins.modules['@codemirror/commands'];__bc.witnesses[key]={leaf:p,view:v,editor:e,session:s,cm:e.cm,doc:e.cm.state.doc,selection:e.cm.state.selection,saved:s.document,text:e.getValue(),dirty:s.dirty,parent:p.parent,tree:p.getRoot(),history:p.history,index:p.historyIndex,historyJSON:JSON.stringify(p.history),undo:c.undoD","status":"started"}
+{"id":128,"status":"completed","elapsedMs":7.0142999999989115}
+{"id":129,"phase":"inline current dirty containing context","command":"evaluate","detail":"(async path=>{let dir=__budgetMount.handle;const parts=path.split('/');for(const p of parts.slice(0,-1))dir=await dir.getDirectoryHandle(p);const b=await(await(await dir.getFileHandle(parts.at(-1))).getFile()).arrayBuffer();return{bytes:b.byteLength,sha256:[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(n=>n.toString(16).padStart(2,'0')).join('')}})(\"Dashboards/Inline.md\")","status":"started"}
+{"id":129,"status":"completed","elapsedMs":22.295799999999872}
+{"id":130,"phase":"inline current dirty containing context","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":130,"status":"completed","elapsedMs":102.66430000000037}
+{"id":131,"phase":"inline current dirty containing context","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":131,"status":"completed","elapsedMs":155.59310000000187}
+{"id":132,"phase":"inline current dirty containing context","command":"click","detail":"[data-creation-driver-embed=\"current\"] [data-bases-embed-create]","status":"started"}
+{"id":132,"status":"completed","elapsedMs":77.70799999999872}
+{"id":133,"phase":"inline current dirty containing context","command":"evaluate","detail":"(()=>{__bc.modal=__bc.embed.creationModal;return true})()","status":"started"}
+{"id":133,"status":"completed","elapsedMs":17.206599999997707}
+{"id":134,"phase":"inline current dirty containing context","command":"wait","detail":"!!__bc.modal?.isOpen&&!__bc.modal.loading&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":134,"status":"completed","elapsedMs":6.113300000000891}
+{"id":135,"phase":"inline current dirty containing context","command":"click","detail":"[data-bases-note-creation] [data-bases-note-name]","status":"started"}
+{"id":135,"status":"completed","elapsedMs":207.64970000000176}
+{"id":136,"phase":"inline current dirty containing context","command":"evaluate","detail":"document.activeElement===document.querySelector(\"[data-bases-note-creation] [data-bases-note-name]\")","status":"started"}
+{"id":136,"status":"completed","elapsedMs":220.53670000000056}
+{"id":137,"phase":"inline current dirty containing context","command":"press","detail":"a","status":"started"}
+{"id":137,"status":"completed","elapsedMs":19.468299999996816}
+{"id":138,"phase":"inline current dirty containing context","command":"send","detail":"Input.insertText","status":"started"}
+{"id":138,"status":"completed","elapsedMs":9.093500000002678}
+{"id":139,"phase":"inline current dirty containing context","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":139,"status":"completed","elapsedMs":114.9356000000007}
+{"id":140,"phase":"inline current dirty containing context","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-create]\")?.checkVisibility()===true&&!__bc.modal.busy","status":"started"}
+{"id":140,"status":"completed","elapsedMs":236.481200000002}
+{"id":141,"phase":"inline current dirty containing context","command":"evaluate","detail":"(()=>{const r=__bc.modal.review;__bc.review=r;return{path:r.path,content:r.plan.content,shownPath:document.querySelector(\"[data-bases-note-path]\").textContent,shown:document.querySelector(\"[data-bases-note-text]\").textContent,preAckReceipt:r.receipt}})()","status":"started"}
+{"id":141,"status":"completed","elapsedMs":18.07300000000032}
+{"id":142,"phase":"inline current dirty containing context","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":142,"status":"completed","elapsedMs":72.38829999999871}
+{"id":143,"phase":"inline current dirty containing context","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":143,"status":"completed","elapsedMs":191.21119999999792}
+{"id":144,"phase":"inline current dirty containing context","command":"evaluate","detail":"(retire=>{const modal=__bc.modal,review=modal.review,original=app.vault.create,state=__bc.write={calls:[],acks:[],review};state.wrapper=async function(path,text,ack){state.calls.push({path,text,phase:'ordinary create-only writer entered'});try{return await original.call(this,path,text,doc=>{ack(doc);state.acks.push({path:doc.file.path,version:doc.version,content:doc.content,hasBom:doc.hasBom,recei","status":"started"}
+{"id":144,"status":"completed","elapsedMs":5.070799999997689}
+{"id":145,"phase":"inline current dirty containing context","command":"click","detail":"[data-bases-note-creation] [data-bases-note-create]","status":"started"}
+{"id":145,"status":"completed","elapsedMs":84.4162000000033}
+{"id":146,"phase":"inline current dirty containing context","command":"wait","detail":"__bc.review.receipt.completed===true","status":"started"}
+{"id":146,"status":"completed","elapsedMs":720.8267000000014}
+{"id":147,"phase":"inline current dirty containing context","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"creation drains-146\"]={done:false,error:null};void Promise.resolve().then(()=>(__bc.modal.settled)).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":147,"status":"completed","elapsedMs":3.748700000000099}
+{"id":148,"phase":"inline current dirty containing context","command":"wait","detail":"__bcTasks[\"creation drains-146\"].done","status":"started"}
+{"id":148,"status":"completed","elapsedMs":6.463800000001356}
+{"id":149,"phase":"inline current dirty containing context","command":"evaluate","detail":"__bcTasks[\"creation drains-146\"]","status":"started"}
+{"id":149,"status":"completed","elapsedMs":5.111399999997957}
+{"id":150,"phase":"inline current dirty containing context","command":"evaluate","detail":"({receipt:__bc.review.receipt,calls:__bc.write.calls,acks:__bc.write.acks})","status":"started"}
+{"id":150,"status":"completed","elapsedMs":58.233000000000175}
+{"id":151,"phase":"inline current dirty containing context","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Rows/inline draft Ω.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":151,"status":"completed","elapsedMs":10.874100000000908}
+{"id":152,"phase":"inline current dirty containing context","command":"evaluate","detail":"(async path=>{let dir=__budgetMount.handle;const parts=path.split('/');for(const p of parts.slice(0,-1))dir=await dir.getDirectoryHandle(p);const b=await(await(await dir.getFileHandle(parts.at(-1))).getFile()).arrayBuffer();return{bytes:b.byteLength,sha256:[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(n=>n.toString(16).padStart(2,'0')).join('')}})(\"Rows/inline draft Ω.md\")","status":"started"}
+{"id":152,"status":"completed","elapsedMs":54.09149999999863}
+{"id":153,"phase":"inline current dirty containing context","command":"evaluate","detail":"__bc.modal.isOpen","status":"started"}
+{"id":153,"status":"completed","elapsedMs":5.079699999998411}
+{"id":154,"phase":"inline current dirty containing context","command":"wait","detail":"!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":154,"status":"completed","elapsedMs":5.9421000000002095}
+{"id":155,"phase":"inline current dirty containing context","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"modal owned drain-154\"]={done:false,error:null};void Promise.resolve().then(()=>(__bc.modal.settled)).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":155,"status":"completed","elapsedMs":6.178800000001502}
+{"id":156,"phase":"inline current dirty containing context","command":"wait","detail":"__bcTasks[\"modal owned drain-154\"].done","status":"started"}
+{"id":156,"status":"completed","elapsedMs":5.3858000000000175}
+{"id":157,"phase":"inline current dirty containing context","command":"evaluate","detail":"__bcTasks[\"modal owned drain-154\"]","status":"started"}
+{"id":157,"status":"completed","elapsedMs":4.54649999999674}
+{"id":158,"phase":"inline current dirty containing context","command":"evaluate","detail":"(key=>{const t=__bc.witnesses[key],p=t.leaf,v=p.view,e=v.editor,s=v.session,c=app.plugins.modules['@codemirror/commands'];return{sameView:v===t.view,sameEditor:e===t.editor,sameSession:s===t.session,sameCM:e.cm===t.cm,sameCMDocument:e.cm.state.doc===t.doc,sameSelection:e.cm.state.selection===t.selection,sameSaved:s.document===t.saved,sameText:e.getValue()===t.text,dirty:s.dirty===t.dirty,sameParen","status":"started"}
+{"id":158,"status":"completed","elapsedMs":6.443099999996775}
+{"id":159,"phase":"inline current dirty containing context","command":"evaluate","detail":"(key=>{const t=__bc.witnesses[key],p=t.leaf,v=p.view,e=v.editor,s=v.session,c=app.plugins.modules['@codemirror/commands'];return{sameView:v===t.view,sameEditor:e===t.editor,sameSession:s===t.session,sameCM:e.cm===t.cm,sameCMDocument:e.cm.state.doc===t.doc,sameSelection:e.cm.state.selection===t.selection,sameSaved:s.document===t.saved,sameText:e.getValue()===t.text,dirty:s.dirty===t.dirty,sameParen","status":"started"}
+{"id":159,"status":"completed","elapsedMs":5.759500000000116}
+{"id":160,"phase":"inline current dirty containing context","command":"evaluate","detail":"(async path=>{let dir=__budgetMount.handle;const parts=path.split('/');for(const p of parts.slice(0,-1))dir=await dir.getDirectoryHandle(p);const b=await(await(await dir.getFileHandle(parts.at(-1))).getFile()).arrayBuffer();return{bytes:b.byteLength,sha256:[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(n=>n.toString(16).padStart(2,'0')).join('')}})(\"Dashboards/Inline.md\")","status":"started"}
+{"id":160,"status":"completed","elapsedMs":9.769000000000233}
+{"id":161,"phase":"Root template placement","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"open RootTemplate.base-160\"]={done:false,error:null};void Promise.resolve().then(()=>((async()=>{const leaf=app.workspace.getLeaf(\"tab\");await leaf.setViewState({type:\"bases\",state:{file:\"RootTemplate.base\",mode:\"source\",source:true,view:\"Main\"},active:true});__bc[\"rootTemplate\"]=leaf})())).then(()=>s.done=true).catch(e=>{s.error=e.stac","status":"started"}
+{"id":161,"status":"completed","elapsedMs":167.58740000000034}
+{"id":162,"phase":"Root template placement","command":"wait","detail":"__bcTasks[\"open RootTemplate.base-160\"].done","status":"started"}
+{"id":162,"status":"completed","elapsedMs":226.98110000000088}
+{"id":163,"phase":"Root template placement","command":"evaluate","detail":"__bcTasks[\"open RootTemplate.base-160\"]","status":"started"}
+{"id":163,"status":"completed","elapsedMs":4.936499999999796}
+{"id":164,"phase":"Root template placement","command":"wait","detail":"__bc[\"rootTemplate\"].view.contentEl.dataset.basesComplete===\"true\"&&!__bc[\"rootTemplate\"].view.worker&&!app.metadataCache.pending","status":"started"}
+{"id":164,"status":"completed","elapsedMs":5.271700000001147}
+{"id":165,"phase":"Root template placement","command":"wait","detail":"__bc[\"rootTemplate\"].view.noteCreationReady&&!__bc[\"rootTemplate\"].view.noteCreationButton.disabled&&!__bc[\"rootTemplate\"].view.worker&&!__bc[\"rootTemplate\"].view.debounce&&!__bc[\"rootTemplate\"].view.checkingExternal&&!app.metadataCache.pending","status":"started"}
+{"id":165,"status":"completed","elapsedMs":46.666400000001886}
+{"id":166,"phase":"Root template placement","command":"evaluate","detail":"__bc[\"rootTemplate\"].id","status":"started"}
+{"id":166,"status":"completed","elapsedMs":5.096199999999953}
+{"id":167,"phase":"Root template placement","command":"evaluate","detail":"(function captureControl(selector, key, choose) {\n  const node = document.querySelector(selector); if (!node) return null;\n  const panel = node.closest(\".bases-view[data-bases-view]\"); if (!panel) return null;\n  const leaf = app.workspace.getLeafById(panel.dataset.basesView), view = leaf?.view;\n  if (!leaf || view?.contentEl !== panel || !view.isLoaded || !panel.isConnected || !panel.checkVisibili","status":"started"}
+{"id":167,"status":"completed","elapsedMs":5.426800000001094}
+{"id":168,"phase":"Root template placement","command":"evaluate","detail":"(function controlCurrent(key) { return globalThis.__basesControlActions?.get(key)?.current() === true; })(\"bases-control-39480-3\")","status":"started"}
+{"id":168,"status":"completed","elapsedMs":5.340499999998428}
+{"id":169,"phase":"Root template placement","command":"click","detail":"[data-bases-view=\"88fa1ba3-3ccd-447d-9456-33e0a4efa2dd\"] [data-bases-toolbar-control=\"new\"]","status":"started"}
+{"id":169,"status":"completed","elapsedMs":49.37840000000142}
+{"id":170,"phase":"Root template placement","command":"evaluate","detail":"(function releaseControl(key) { const leases = globalThis.__basesControlActions, lease = leases?.get(key); for (const item of lease?.menus ?? []) if (item.node.getAttribute(\"data-bases-driver-menu\") === item.marker) item.node.removeAttribute(\"data-bases-driver-menu\"); if (lease?.inline?.getAttribute(\"data-bases-driver-inline\") === key) lease.inline.removeAttribute(\"data-bases-driver-inline\"); leas","status":"started"}
+{"id":170,"status":"completed","elapsedMs":5.85280000000057}
+{"id":171,"phase":"Root template placement","command":"evaluate","detail":"(()=>{__bc.modal=__bc[\"rootTemplate\"].view.modal;return true})()","status":"started"}
+{"id":171,"status":"completed","elapsedMs":12.982200000002194}
+{"id":172,"phase":"Root template placement","command":"wait","detail":"!!__bc.modal?.isOpen&&!__bc.modal.loading&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":172,"status":"completed","elapsedMs":7.69629999999961}
+{"id":173,"phase":"Root template placement","command":"evaluate","detail":"document.querySelector(\"[data-bases-note-name]\").value","status":"started"}
+{"id":173,"status":"completed","elapsedMs":52.05579999999827}
+{"id":174,"phase":"Root template placement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":174,"status":"completed","elapsedMs":230.28460000000268}
+{"id":175,"phase":"Root template placement","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-create]\")?.checkVisibility()===true&&!__bc.modal.busy","status":"started"}
+{"id":175,"status":"completed","elapsedMs":5.059300000000803}
+{"id":176,"phase":"Root template placement","command":"evaluate","detail":"(()=>{const r=__bc.modal.review;__bc.review=r;return{path:r.path,content:r.plan.content,shownPath:document.querySelector(\"[data-bases-note-path]\").textContent,shown:document.querySelector(\"[data-bases-note-text]\").textContent,preAckReceipt:r.receipt}})()","status":"started"}
+{"id":176,"status":"completed","elapsedMs":6.443200000001525}
+{"id":177,"phase":"Root template placement","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":177,"status":"completed","elapsedMs":84.86260000000038}
+{"id":178,"phase":"Root template placement","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":178,"status":"completed","elapsedMs":231.38340000000244}
+{"id":179,"phase":"Root template placement","command":"evaluate","detail":"(retire=>{const modal=__bc.modal,review=modal.review,original=app.vault.create,state=__bc.write={calls:[],acks:[],review};state.wrapper=async function(path,text,ack){state.calls.push({path,text,phase:'ordinary create-only writer entered'});try{return await original.call(this,path,text,doc=>{ack(doc);state.acks.push({path:doc.file.path,version:doc.version,content:doc.content,hasBom:doc.hasBom,recei","status":"started"}
+{"id":179,"status":"completed","elapsedMs":8.707900000001246}
+{"id":180,"phase":"Root template placement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-create]","status":"started"}
+{"id":180,"status":"completed","elapsedMs":166.47179999999935}
+{"id":181,"phase":"Root template placement","command":"wait","detail":"__bc.review.receipt.completed===true","status":"started"}
+{"id":181,"status":"completed","elapsedMs":532.6723999999995}
+{"id":182,"phase":"Root template placement","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"creation drains-181\"]={done:false,error:null};void Promise.resolve().then(()=>(__bc.modal.settled)).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":182,"status":"completed","elapsedMs":4.8892999999989115}
+{"id":183,"phase":"Root template placement","command":"wait","detail":"__bcTasks[\"creation drains-181\"].done","status":"started"}
+{"id":183,"status":"completed","elapsedMs":208.85610000000088}
+{"id":184,"phase":"Root template placement","command":"evaluate","detail":"__bcTasks[\"creation drains-181\"]","status":"started"}
+{"id":184,"status":"completed","elapsedMs":20.191600000001927}
+{"id":185,"phase":"Root template placement","command":"evaluate","detail":"({receipt:__bc.review.receipt,calls:__bc.write.calls,acks:__bc.write.acks})","status":"started"}
+{"id":185,"status":"completed","elapsedMs":9.258700000002136}
+{"id":186,"phase":"Root template placement","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Untitled 2.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":186,"status":"completed","elapsedMs":11.992999999998574}
+{"id":187,"phase":"Root template placement","command":"evaluate","detail":"(async path=>{let dir=__budgetMount.handle;const parts=path.split('/');for(const p of parts.slice(0,-1))dir=await dir.getDirectoryHandle(p);const b=await(await(await dir.getFileHandle(parts.at(-1))).getFile()).arrayBuffer();return{bytes:b.byteLength,sha256:[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(n=>n.toString(16).padStart(2,'0')).join('')}})(\"Untitled 2.md\")","status":"started"}
+{"id":187,"status":"completed","elapsedMs":7.5625}
+{"id":188,"phase":"Root template placement","command":"evaluate","detail":"__bc.modal.isOpen","status":"started"}
+{"id":188,"status":"completed","elapsedMs":46.897000000000844}
+{"id":189,"phase":"Root template placement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-cancel]","status":"started"}
+{"id":189,"status":"completed","elapsedMs":58.426799999997456}
+{"id":190,"phase":"Root template placement","command":"wait","detail":"!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":190,"status":"completed","elapsedMs":6.212200000001758}
+{"id":191,"phase":"Root template placement","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"modal owned drain-190\"]={done:false,error:null};void Promise.resolve().then(()=>(__bc.modal.settled)).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":191,"status":"completed","elapsedMs":6.2818999999981315}
+{"id":192,"phase":"Root template placement","command":"wait","detail":"__bcTasks[\"modal owned drain-190\"].done","status":"started"}
+{"id":192,"status":"completed","elapsedMs":8.760999999998603}
+{"id":193,"phase":"Root template placement","command":"evaluate","detail":"__bcTasks[\"modal owned drain-190\"]","status":"started"}
+{"id":193,"status":"completed","elapsedMs":8.5070999999989}
+{"id":194,"phase":"Root template placement","command":"evaluate","detail":"(key=>{const t=__bc.witnesses[key],p=t.leaf,v=p.view,e=v.editor,s=v.session,c=app.plugins.modules['@codemirror/commands'];return{sameView:v===t.view,sameEditor:e===t.editor,sameSession:s===t.session,sameCM:e.cm===t.cm,sameCMDocument:e.cm.state.doc===t.doc,sameSelection:e.cm.state.selection===t.selection,sameSaved:s.document===t.saved,sameText:e.getValue()===t.text,dirty:s.dirty===t.dirty,sameParen","status":"started"}
+{"id":194,"status":"completed","elapsedMs":89.08350000000064}
+{"id":195,"phase":"Nested template placement","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"open NestedTemplate.base-194\"]={done:false,error:null};void Promise.resolve().then(()=>((async()=>{const leaf=app.workspace.getLeaf(\"tab\");await leaf.setViewState({type:\"bases\",state:{file:\"NestedTemplate.base\",mode:\"source\",source:true,view:\"Main\"},active:true});__bc[\"nestedTemplate\"]=leaf})())).then(()=>s.done=true).catch(e=>{s.error=","status":"started"}
+{"id":195,"status":"completed","elapsedMs":151.06490000000122}
+{"id":196,"phase":"Nested template placement","command":"wait","detail":"__bcTasks[\"open NestedTemplate.base-194\"].done","status":"started"}
+{"id":196,"status":"completed","elapsedMs":141.35039999999935}
+{"id":197,"phase":"Nested template placement","command":"evaluate","detail":"__bcTasks[\"open NestedTemplate.base-194\"]","status":"started"}
+{"id":197,"status":"completed","elapsedMs":10.208000000002357}
+{"id":198,"phase":"Nested template placement","command":"wait","detail":"__bc[\"nestedTemplate\"].view.contentEl.dataset.basesComplete===\"true\"&&!__bc[\"nestedTemplate\"].view.worker&&!app.metadataCache.pending","status":"started"}
+{"id":198,"status":"completed","elapsedMs":6.59230000000025}
+{"id":199,"phase":"Nested template placement","command":"wait","detail":"__bc[\"nestedTemplate\"].view.noteCreationReady&&!__bc[\"nestedTemplate\"].view.noteCreationButton.disabled&&!__bc[\"nestedTemplate\"].view.worker&&!__bc[\"nestedTemplate\"].view.debounce&&!__bc[\"nestedTemplate\"].view.checkingExternal&&!app.metadataCache.pending","status":"started"}
+{"id":199,"status":"completed","elapsedMs":48.30199999999968}
+{"id":200,"phase":"Nested template placement","command":"evaluate","detail":"__bc[\"nestedTemplate\"].id","status":"started"}
+{"id":200,"status":"completed","elapsedMs":4.950700000001234}
+{"id":201,"phase":"Nested template placement","command":"evaluate","detail":"(function captureControl(selector, key, choose) {\n  const node = document.querySelector(selector); if (!node) return null;\n  const panel = node.closest(\".bases-view[data-bases-view]\"); if (!panel) return null;\n  const leaf = app.workspace.getLeafById(panel.dataset.basesView), view = leaf?.view;\n  if (!leaf || view?.contentEl !== panel || !view.isLoaded || !panel.isConnected || !panel.checkVisibili","status":"started"}
+{"id":201,"status":"completed","elapsedMs":8.614399999998568}
+{"id":202,"phase":"Nested template placement","command":"evaluate","detail":"(function controlCurrent(key) { return globalThis.__basesControlActions?.get(key)?.current() === true; })(\"bases-control-39480-4\")","status":"started"}
+{"id":202,"status":"completed","elapsedMs":42.315599999998085}
+{"id":203,"phase":"Nested template placement","command":"click","detail":"[data-bases-view=\"8eed7a70-fd19-4f64-92e1-77a704f98f56\"] [data-bases-toolbar-control=\"new\"]","status":"started"}
+{"id":203,"status":"completed","elapsedMs":53.93249999999898}
+{"id":204,"phase":"Nested template placement","command":"evaluate","detail":"(function releaseControl(key) { const leases = globalThis.__basesControlActions, lease = leases?.get(key); for (const item of lease?.menus ?? []) if (item.node.getAttribute(\"data-bases-driver-menu\") === item.marker) item.node.removeAttribute(\"data-bases-driver-menu\"); if (lease?.inline?.getAttribute(\"data-bases-driver-inline\") === key) lease.inline.removeAttribute(\"data-bases-driver-inline\"); leas","status":"started"}
+{"id":204,"status":"completed","elapsedMs":6.3695000000006985}
+{"id":205,"phase":"Nested template placement","command":"evaluate","detail":"(()=>{__bc.modal=__bc[\"nestedTemplate\"].view.modal;return true})()","status":"started"}
+{"id":205,"status":"completed","elapsedMs":18.79399999999805}
+{"id":206,"phase":"Nested template placement","command":"wait","detail":"!!__bc.modal?.isOpen&&!__bc.modal.loading&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":206,"status":"completed","elapsedMs":6.394899999999325}
+{"id":207,"phase":"Nested template placement","command":"evaluate","detail":"document.querySelector(\"[data-bases-note-name]\").value","status":"started"}
+{"id":207,"status":"completed","elapsedMs":16.64379999999801}
+{"id":208,"phase":"Nested template placement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":208,"status":"completed","elapsedMs":224.97899999999936}
+{"id":209,"phase":"Nested template placement","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-create]\")?.checkVisibility()===true&&!__bc.modal.busy","status":"started"}
+{"id":209,"status":"completed","elapsedMs":6.056399999997666}
+{"id":210,"phase":"Nested template placement","command":"evaluate","detail":"(()=>{const r=__bc.modal.review;__bc.review=r;return{path:r.path,content:r.plan.content,shownPath:document.querySelector(\"[data-bases-note-path]\").textContent,shown:document.querySelector(\"[data-bases-note-text]\").textContent,preAckReceipt:r.receipt}})()","status":"started"}
+{"id":210,"status":"completed","elapsedMs":5.240699999998469}
+{"id":211,"phase":"Nested template placement","command":"evaluate","detail":"(retire=>{const modal=__bc.modal,review=modal.review,original=app.vault.create,state=__bc.write={calls:[],acks:[],review};state.wrapper=async function(path,text,ack){state.calls.push({path,text,phase:'ordinary create-only writer entered'});try{return await original.call(this,path,text,doc=>{ack(doc);state.acks.push({path:doc.file.path,version:doc.version,content:doc.content,hasBom:doc.hasBom,recei","status":"started"}
+{"id":211,"status":"completed","elapsedMs":5.919000000001688}
+{"id":212,"phase":"Nested template placement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-create]","status":"started"}
+{"id":212,"status":"completed","elapsedMs":157.09579999999914}
+{"id":213,"phase":"Nested template placement","command":"wait","detail":"__bc.review.receipt.completed===true","status":"started"}
+{"id":213,"status":"completed","elapsedMs":483.5750000000007}
+{"id":214,"phase":"Nested template placement","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"creation drains-213\"]={done:false,error:null};void Promise.resolve().then(()=>(__bc.modal.settled)).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":214,"status":"completed","elapsedMs":16.92529999999897}
+{"id":215,"phase":"Nested template placement","command":"wait","detail":"__bcTasks[\"creation drains-213\"].done","status":"started"}
+{"id":215,"status":"completed","elapsedMs":7.3796000000002095}
+{"id":216,"phase":"Nested template placement","command":"evaluate","detail":"__bcTasks[\"creation drains-213\"]","status":"started"}
+{"id":216,"status":"completed","elapsedMs":6.997899999998481}
+{"id":217,"phase":"Nested template placement","command":"evaluate","detail":"({receipt:__bc.review.receipt,calls:__bc.write.calls,acks:__bc.write.acks})","status":"started"}
+{"id":217,"status":"completed","elapsedMs":7.644000000000233}
+{"id":218,"phase":"Nested template placement","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Templates/Untitled 1.md\");return(d.hasBom?String.fromCharCode(65279):\"\")+d.content})()","status":"started"}
+{"id":218,"status":"completed","elapsedMs":11.33179999999993}
+{"id":219,"phase":"Nested template placement","command":"evaluate","detail":"(async path=>{let dir=__budgetMount.handle;const parts=path.split('/');for(const p of parts.slice(0,-1))dir=await dir.getDirectoryHandle(p);const b=await(await(await dir.getFileHandle(parts.at(-1))).getFile()).arrayBuffer();return{bytes:b.byteLength,sha256:[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(n=>n.toString(16).padStart(2,'0')).join('')}})(\"Templates/Untitled 1.md\")","status":"started"}
+{"id":219,"status":"completed","elapsedMs":8.581900000001042}
+{"id":220,"phase":"Nested template placement","command":"evaluate","detail":"__bc.modal.isOpen","status":"started"}
+{"id":220,"status":"completed","elapsedMs":82.26820000000225}
+{"id":221,"phase":"Nested template placement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-cancel]","status":"started"}
+{"id":221,"status":"completed","elapsedMs":248.4896000000008}
+{"id":222,"phase":"Nested template placement","command":"wait","detail":"!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":222,"status":"completed","elapsedMs":13.877599999999802}
+{"id":223,"phase":"Nested template placement","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"modal owned drain-222\"]={done:false,error:null};void Promise.resolve().then(()=>(__bc.modal.settled)).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":223,"status":"completed","elapsedMs":9.882399999998597}
+{"id":224,"phase":"Nested template placement","command":"wait","detail":"__bcTasks[\"modal owned drain-222\"].done","status":"started"}
+{"id":224,"status":"completed","elapsedMs":12.469300000000658}
+{"id":225,"phase":"Nested template placement","command":"evaluate","detail":"__bcTasks[\"modal owned drain-222\"]","status":"started"}
+{"id":225,"status":"completed","elapsedMs":6.152799999999843}
+{"id":226,"phase":"Nested template placement","command":"evaluate","detail":"(key=>{const t=__bc.witnesses[key],p=t.leaf,v=p.view,e=v.editor,s=v.session,c=app.plugins.modules['@codemirror/commands'];return{sameView:v===t.view,sameEditor:e===t.editor,sameSession:s===t.session,sameCM:e.cm===t.cm,sameCMDocument:e.cm.state.doc===t.doc,sameSelection:e.cm.state.selection===t.selection,sameSaved:s.document===t.saved,sameText:e.getValue()===t.text,dirty:s.dirty===t.dirty,sameParen","status":"started"}
+{"id":226,"status":"completed","elapsedMs":93.9375}
+{"id":227,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"((key,index)=>{const leaf=__bc[key];app.workspace.setActiveLeaf(leaf,{focus:false});const visit=reading=>[...reading.embeds].flatMap(e=>e.createNote?[e]:e.child?visit(e.child):[]);const list=visit(leaf.view.reading);for(const doc of new Set([document,leaf.view.containerEl.ownerDocument]))for(const node of doc.querySelectorAll('[data-creation-driver-embed]'))delete node.dataset.creationDriverEmbed;","status":"started"}
+{"id":227,"status":"completed","elapsedMs":25.673000000002503}
+{"id":228,"phase":"Fixed reviewed destination conflict","command":"wait","detail":"__bc.embed.completeQuery&&__bc.embed.creationQuery&&!__bc.embed.createNote.disabled&&__bc.embed.createNote.checkVisibility()","status":"started"}
+{"id":228,"status":"completed","elapsedMs":4.8431000000018685}
+{"id":229,"phase":"Fixed reviewed destination conflict","command":"click","detail":"[data-creation-driver-embed=\"current\"] [data-bases-embed-create]","status":"started"}
+{"id":229,"status":"completed","elapsedMs":55.36109999999826}
+{"id":230,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"(()=>{__bc.modal=__bc.embed.creationModal;return true})()","status":"started"}
+{"id":230,"status":"completed","elapsedMs":75.6875}
+{"id":231,"phase":"Fixed reviewed destination conflict","command":"wait","detail":"!!__bc.modal?.isOpen&&!__bc.modal.loading&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":231,"status":"completed","elapsedMs":194.98010000000068}
+{"id":232,"phase":"Fixed reviewed destination conflict","command":"click","detail":"[data-bases-note-creation] [data-bases-note-name]","status":"started"}
+{"id":232,"status":"completed","elapsedMs":48.57310000000143}
+{"id":233,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"document.activeElement===document.querySelector(\"[data-bases-note-creation] [data-bases-note-name]\")","status":"started"}
+{"id":233,"status":"completed","elapsedMs":4.683000000000902}
+{"id":234,"phase":"Fixed reviewed destination conflict","command":"press","detail":"a","status":"started"}
+{"id":234,"status":"completed","elapsedMs":7.81880000000092}
+{"id":235,"phase":"Fixed reviewed destination conflict","command":"send","detail":"Input.insertText","status":"started"}
+{"id":235,"status":"completed","elapsedMs":7.327900000000227}
+{"id":236,"phase":"Fixed reviewed destination conflict","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":236,"status":"completed","elapsedMs":583.7177000000011}
+{"id":237,"phase":"Fixed reviewed destination conflict","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-create]\")?.checkVisibility()===true&&!__bc.modal.busy","status":"started"}
+{"id":237,"status":"completed","elapsedMs":8.340000000000146}
+{"id":238,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"(()=>{const r=__bc.modal.review;__bc.review=r;return{path:r.path,content:r.plan.content,shownPath:document.querySelector(\"[data-bases-note-path]\").textContent,shown:document.querySelector(\"[data-bases-note-text]\").textContent,preAckReceipt:r.receipt}})()","status":"started"}
+{"id":238,"status":"completed","elapsedMs":7.665799999998853}
+{"id":239,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"(path=>{const a=app.vault.adapter,exists=a.exists;let release;const barrier=new Promise(r=>release=r),h=__bc.conflict={a,exists,release,entered:false};h.wrapper=async function(p){if(p===path){h.entered=true;await barrier}return exists.call(this,p)};a.exists=h.wrapper;return true})(\"Rows/Fixed conflict Ω.md\")","status":"started"}
+{"id":239,"status":"completed","elapsedMs":5.892299999999523}
+{"id":240,"phase":"Fixed reviewed destination conflict","command":"click","detail":"[data-bases-note-creation] [data-bases-note-create]","status":"started"}
+{"id":240,"status":"completed","elapsedMs":220.03429999999935}
+{"id":241,"phase":"Fixed reviewed destination conflict","command":"wait","detail":"__bc.conflict.entered","status":"started"}
+{"id":241,"status":"completed","elapsedMs":176.40929999999935}
+{"id":242,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"independent conflicting raw create-241\"]={done:false,error:null};void Promise.resolve().then(()=>(app.vault.adapter.write(\"Rows/Fixed conflict Ω.md\",\"# Independent collision\\r\\n\"))).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":242,"status":"completed","elapsedMs":6.950100000001839}
+{"id":243,"phase":"Fixed reviewed destination conflict","command":"wait","detail":"__bcTasks[\"independent conflicting raw create-241\"].done","status":"started"}
+{"id":243,"status":"completed","elapsedMs":114.81560000000172}
+{"id":244,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"__bcTasks[\"independent conflicting raw create-241\"]","status":"started"}
+{"id":244,"status":"completed","elapsedMs":12.741300000001502}
+{"id":245,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"__bc.conflict.release()","status":"started"}
+{"id":245,"status":"completed","elapsedMs":98.71600000000035}
+{"id":246,"phase":"Fixed reviewed destination conflict","command":"wait","detail":"__bc.modal.terminal===true&&!__bc.modal.busy","status":"started"}
+{"id":246,"status":"completed","elapsedMs":450.6905000000006}
+{"id":247,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"__bc.modal.review.receipt","status":"started"}
+{"id":247,"status":"completed","elapsedMs":5.415100000001985}
+{"id":248,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"(()=>{const h=__bc.conflict;if(h.a.exists!==h.wrapper)throw Error(\"Different exists owner\");h.a.exists=h.exists;return true})()","status":"started"}
+{"id":248,"status":"completed","elapsedMs":6.770700000000943}
+{"id":249,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"(async path=>{let dir=__budgetMount.handle;const parts=path.split('/');for(const p of parts.slice(0,-1))dir=await dir.getDirectoryHandle(p);const b=await(await(await dir.getFileHandle(parts.at(-1))).getFile()).arrayBuffer();return{bytes:b.byteLength,sha256:[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(n=>n.toString(16).padStart(2,'0')).join('')}})(\"Rows/Fixed conflict Ω.md\")","status":"started"}
+{"id":249,"status":"completed","elapsedMs":53.29030000000057}
+{"id":250,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"app.vault.getFileByPath(\"Rows/Fixed conflict Ω 1.md\")","status":"started"}
+{"id":250,"status":"completed","elapsedMs":7.114300000001094}
+{"id":251,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":251,"status":"completed","elapsedMs":17.554400000000896}
+{"id":252,"phase":"Fixed reviewed destination conflict","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":252,"status":"completed","elapsedMs":220.6999999999971}
+{"id":253,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"__bc.modal.isOpen","status":"started"}
+{"id":253,"status":"completed","elapsedMs":61.346700000001874}
+{"id":254,"phase":"Fixed reviewed destination conflict","command":"wait","detail":"!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":254,"status":"completed","elapsedMs":65.8627000000015}
+{"id":255,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"modal owned drain-254\"]={done:false,error:null};void Promise.resolve().then(()=>(__bc.modal.settled)).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":255,"status":"completed","elapsedMs":16.852999999999156}
+{"id":256,"phase":"Fixed reviewed destination conflict","command":"wait","detail":"__bcTasks[\"modal owned drain-254\"].done","status":"started"}
+{"id":256,"status":"completed","elapsedMs":7.637599999998201}
+{"id":257,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"__bcTasks[\"modal owned drain-254\"]","status":"started"}
+{"id":257,"status":"completed","elapsedMs":7.862399999998161}
+{"id":258,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"index independent conflict-257\"]={done:false,error:null};void Promise.resolve().then(()=>(app.metadataCache.refresh())).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":258,"status":"completed","elapsedMs":12.651400000002468}
+{"id":259,"phase":"Fixed reviewed destination conflict","command":"wait","detail":"__bcTasks[\"index independent conflict-257\"].done","status":"started"}
+{"id":259,"status":"completed","elapsedMs":49.10740000000078}
+{"id":260,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"__bcTasks[\"index independent conflict-257\"]","status":"started"}
+{"id":260,"status":"completed","elapsedMs":14.458999999998923}
+{"id":261,"phase":"Fixed reviewed destination conflict","command":"evaluate","detail":"(key=>{const t=__bc.witnesses[key],p=t.leaf,v=p.view,e=v.editor,s=v.session,c=app.plugins.modules['@codemirror/commands'];return{sameView:v===t.view,sameEditor:e===t.editor,sameSession:s===t.session,sameCM:e.cm===t.cm,sameCMDocument:e.cm.state.doc===t.doc,sameSelection:e.cm.state.selection===t.selection,sameSaved:s.document===t.saved,sameText:e.getValue()===t.text,dirty:s.dirty===t.dirty,sameParen","status":"started"}
+{"id":261,"status":"completed","elapsedMs":7.225399999999354}
+{"id":262,"phase":"Assigned type retirement","command":"evaluate","detail":"((key,index)=>{const leaf=__bc[key];app.workspace.setActiveLeaf(leaf,{focus:false});const visit=reading=>[...reading.embeds].flatMap(e=>e.createNote?[e]:e.child?visit(e.child):[]);const list=visit(leaf.view.reading);for(const doc of new Set([document,leaf.view.containerEl.ownerDocument]))for(const node of doc.querySelectorAll('[data-creation-driver-embed]'))delete node.dataset.creationDriverEmbed;","status":"started"}
+{"id":262,"status":"completed","elapsedMs":219.17979999999807}
+{"id":263,"phase":"Assigned type retirement","command":"wait","detail":"__bc.embed.completeQuery&&__bc.embed.creationQuery&&!__bc.embed.createNote.disabled&&__bc.embed.createNote.checkVisibility()","status":"started"}
+{"id":263,"status":"completed","elapsedMs":186.19100000000253}
+{"id":264,"phase":"Assigned type retirement","command":"click","detail":"[data-creation-driver-embed=\"current\"] [data-bases-embed-create]","status":"started"}
+{"id":264,"status":"completed","elapsedMs":81.46789999999964}
+{"id":265,"phase":"Assigned type retirement","command":"evaluate","detail":"(()=>{__bc.modal=__bc.embed.creationModal;return true})()","status":"started"}
+{"id":265,"status":"completed","elapsedMs":5.877300000000105}
+{"id":266,"phase":"Assigned type retirement","command":"wait","detail":"!!__bc.modal?.isOpen&&!__bc.modal.loading&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":266,"status":"completed","elapsedMs":336.1201000000001}
+{"id":267,"phase":"Assigned type retirement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-name]","status":"started"}
+{"id":267,"status":"completed","elapsedMs":151.01970000000074}
+{"id":268,"phase":"Assigned type retirement","command":"evaluate","detail":"document.activeElement===document.querySelector(\"[data-bases-note-creation] [data-bases-note-name]\")","status":"started"}
+{"id":268,"status":"completed","elapsedMs":64.36829999999827}
+{"id":269,"phase":"Assigned type retirement","command":"press","detail":"a","status":"started"}
+{"id":269,"status":"completed","elapsedMs":51.194500000001426}
+{"id":270,"phase":"Assigned type retirement","command":"send","detail":"Input.insertText","status":"started"}
+{"id":270,"status":"completed","elapsedMs":14.306399999997666}
+{"id":271,"phase":"Assigned type retirement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":271,"status":"completed","elapsedMs":366.3863999999994}
+{"id":272,"phase":"Assigned type retirement","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-create]\")?.checkVisibility()===true&&!__bc.modal.busy","status":"started"}
+{"id":272,"status":"completed","elapsedMs":9.592500000002474}
+{"id":273,"phase":"Assigned type retirement","command":"evaluate","detail":"(()=>{const r=__bc.modal.review;__bc.review=r;return{path:r.path,content:r.plan.content,shownPath:document.querySelector(\"[data-bases-note-path]\").textContent,shown:document.querySelector(\"[data-bases-note-text]\").textContent,preAckReceipt:r.receipt}})()","status":"started"}
+{"id":273,"status":"completed","elapsedMs":64.4997000000003}
+{"id":274,"phase":"Assigned type retirement","command":"evaluate","detail":"(path=>{const a=app.vault.adapter,exists=a.exists;let release;const barrier=new Promise(r=>release=r);const state=__bc.held={entered:false,release,a,exists};state.wrapper=async function(p){if(p===path){state.entered=true;await barrier}return exists.call(this,p)};a.exists=state.wrapper;return true})(\"Rows/Refused assigned-type Ω.md\")","status":"started"}
+{"id":274,"status":"completed","elapsedMs":9.248500000001513}
+{"id":275,"phase":"Assigned type retirement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-create]","status":"started"}
+{"id":275,"status":"completed","elapsedMs":89.9288000000015}
+{"id":276,"phase":"Assigned type retirement","command":"wait","detail":"__bc.held.entered","status":"started"}
+{"id":276,"status":"completed","elapsedMs":292.97399999999834}
+{"id":277,"phase":"Assigned type retirement","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"cause assigned-type-276\"]={done:false,error:null};void Promise.resolve().then(()=>(app.metadataTypeManager.setType(\"status\",\"number\"))).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":277,"status":"completed","elapsedMs":37.96809999999823}
+{"id":278,"phase":"Assigned type retirement","command":"wait","detail":"__bcTasks[\"cause assigned-type-276\"].done","status":"started"}
+{"id":278,"status":"completed","elapsedMs":328.3194000000003}
+{"id":279,"phase":"Assigned type retirement","command":"evaluate","detail":"__bcTasks[\"cause assigned-type-276\"]","status":"started"}
+{"id":279,"status":"completed","elapsedMs":5.386599999997998}
+{"id":280,"phase":"Assigned type retirement","command":"evaluate","detail":"__bc.held.release()","status":"started"}
+{"id":280,"status":"completed","elapsedMs":4.521200000002864}
+{"id":281,"phase":"Assigned type retirement","command":"wait","detail":"!__bc.review.creating&&!__bc.modal.busy","status":"started"}
+{"id":281,"status":"completed","elapsedMs":255.45550000000003}
+{"id":282,"phase":"Assigned type retirement","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"refusal modal drain-281\"]={done:false,error:null};void Promise.resolve().then(()=>(__bc.modal.settled)).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":282,"status":"completed","elapsedMs":4.781100000000151}
+{"id":283,"phase":"Assigned type retirement","command":"wait","detail":"__bcTasks[\"refusal modal drain-281\"].done","status":"started"}
+{"id":283,"status":"completed","elapsedMs":8.71389999999883}
+{"id":284,"phase":"Assigned type retirement","command":"evaluate","detail":"__bcTasks[\"refusal modal drain-281\"]","status":"started"}
+{"id":284,"status":"completed","elapsedMs":45.492999999998574}
+{"id":285,"phase":"Assigned type retirement","command":"evaluate","detail":"__bc.review.receipt","status":"started"}
+{"id":285,"status":"completed","elapsedMs":13.189800000000105}
+{"id":286,"phase":"Assigned type retirement","command":"evaluate","detail":"app.vault.getFileByPath(\"Rows/Refused assigned-type Ω.md\")","status":"started"}
+{"id":286,"status":"completed","elapsedMs":8.039499999998952}
+{"id":287,"phase":"Assigned type retirement","command":"evaluate","detail":"__bc.modal.status.textContent","status":"started"}
+{"id":287,"status":"completed","elapsedMs":7.185399999998481}
+{"id":288,"phase":"Assigned type retirement","command":"evaluate","detail":"(()=>{const h=__bc.held;if(h.a.exists!==h.wrapper)throw Error(\"Different exists owner\");h.a.exists=h.exists;return true})()","status":"started"}
+{"id":288,"status":"completed","elapsedMs":6.272099999998318}
+{"id":289,"phase":"Assigned type retirement","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"restore assigned-type-288\"]={done:false,error:null};void Promise.resolve().then(()=>(app.metadataTypeManager.setType(\"status\",\"text\"))).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":289,"status":"completed","elapsedMs":12.42699999999968}
+{"id":290,"phase":"Assigned type retirement","command":"wait","detail":"__bcTasks[\"restore assigned-type-288\"].done","status":"started"}
+{"id":290,"status":"completed","elapsedMs":62.17349999999715}
+{"id":291,"phase":"Assigned type retirement","command":"evaluate","detail":"__bcTasks[\"restore assigned-type-288\"]","status":"started"}
+{"id":291,"status":"completed","elapsedMs":18.63390000000072}
+{"id":292,"phase":"Assigned type retirement","command":"evaluate","detail":"!!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":292,"status":"completed","elapsedMs":9.892899999998917}
+{"id":293,"phase":"Assigned type retirement","command":"evaluate","detail":"(key=>{const t=__bc.witnesses[key],p=t.leaf,v=p.view,e=v.editor,s=v.session,c=app.plugins.modules['@codemirror/commands'];return{sameView:v===t.view,sameEditor:e===t.editor,sameSession:s===t.session,sameCM:e.cm===t.cm,sameCMDocument:e.cm.state.doc===t.doc,sameSelection:e.cm.state.selection===t.selection,sameSaved:s.document===t.saved,sameText:e.getValue()===t.text,dirty:s.dirty===t.dirty,sameParen","status":"started"}
+{"id":293,"status":"completed","elapsedMs":17.235599999999977}
+{"id":294,"phase":"Exact query retirement","command":"evaluate","detail":"((key,index)=>{const leaf=__bc[key];app.workspace.setActiveLeaf(leaf,{focus:false});const visit=reading=>[...reading.embeds].flatMap(e=>e.createNote?[e]:e.child?visit(e.child):[]);const list=visit(leaf.view.reading);for(const doc of new Set([document,leaf.view.containerEl.ownerDocument]))for(const node of doc.querySelectorAll('[data-creation-driver-embed]'))delete node.dataset.creationDriverEmbed;","status":"started"}
+{"id":294,"status":"completed","elapsedMs":136.62740000000122}
+{"id":295,"phase":"Exact query retirement","command":"wait","detail":"__bc.embed.completeQuery&&__bc.embed.creationQuery&&!__bc.embed.createNote.disabled&&__bc.embed.createNote.checkVisibility()","status":"started"}
+{"id":295,"status":"completed","elapsedMs":239.4434000000001}
+{"id":296,"phase":"Exact query retirement","command":"click","detail":"[data-creation-driver-embed=\"current\"] [data-bases-embed-create]","status":"started"}
+{"id":296,"status":"completed","elapsedMs":62.02219999999943}
+{"id":297,"phase":"Exact query retirement","command":"evaluate","detail":"(()=>{__bc.modal=__bc.embed.creationModal;return true})()","status":"started"}
+{"id":297,"status":"completed","elapsedMs":11.77780000000348}
+{"id":298,"phase":"Exact query retirement","command":"wait","detail":"!!__bc.modal?.isOpen&&!__bc.modal.loading&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":298,"status":"completed","elapsedMs":198.02779999999984}
+{"id":299,"phase":"Exact query retirement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-name]","status":"started"}
+{"id":299,"status":"completed","elapsedMs":261.64400000000023}
+{"id":300,"phase":"Exact query retirement","command":"evaluate","detail":"document.activeElement===document.querySelector(\"[data-bases-note-creation] [data-bases-note-name]\")","status":"started"}
+{"id":300,"status":"completed","elapsedMs":150.7916999999943}
+{"id":301,"phase":"Exact query retirement","command":"press","detail":"a","status":"started"}
+{"id":301,"status":"completed","elapsedMs":19.20679999999993}
+{"id":302,"phase":"Exact query retirement","command":"send","detail":"Input.insertText","status":"started"}
+{"id":302,"status":"completed","elapsedMs":15.078100000006089}
+{"id":303,"phase":"Exact query retirement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":303,"status":"completed","elapsedMs":423.5827000000063}
+{"id":304,"phase":"Exact query retirement","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-create]\")?.checkVisibility()===true&&!__bc.modal.busy","status":"started"}
+{"id":304,"status":"completed","elapsedMs":67.04409999999916}
+{"id":305,"phase":"Exact query retirement","command":"evaluate","detail":"(()=>{const r=__bc.modal.review;__bc.review=r;return{path:r.path,content:r.plan.content,shownPath:document.querySelector(\"[data-bases-note-path]\").textContent,shown:document.querySelector(\"[data-bases-note-text]\").textContent,preAckReceipt:r.receipt}})()","status":"started"}
+{"id":305,"status":"completed","elapsedMs":11.729299999999057}
+{"id":306,"phase":"Exact query retirement","command":"evaluate","detail":"(path=>{const a=app.vault.adapter,exists=a.exists;let release;const barrier=new Promise(r=>release=r);const state=__bc.held={entered:false,release,a,exists};state.wrapper=async function(p){if(p===path){state.entered=true;await barrier}return exists.call(this,p)};a.exists=state.wrapper;return true})(\"Rows/Refused query Ω.md\")","status":"started"}
+{"id":306,"status":"completed","elapsedMs":6.836899999994785}
+{"id":307,"phase":"Exact query retirement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-create]","status":"started"}
+{"id":307,"status":"completed","elapsedMs":67.38899999999558}
+{"id":308,"phase":"Exact query retirement","command":"wait","detail":"__bc.held.entered","status":"started"}
+{"id":308,"status":"completed","elapsedMs":216.60429999999906}
+{"id":309,"phase":"Exact query retirement","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"cause query-308\"]={done:false,error:null};void Promise.resolve().then(()=>((()=>{__bc.embed.search.value=\"new intent\";__bc.embed.search.dispatchEvent(new Event(\"input\",{bubbles:true}));return true})())).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":309,"status":"completed","elapsedMs":49.58129999999801}
+{"id":310,"phase":"Exact query retirement","command":"wait","detail":"__bcTasks[\"cause query-308\"].done","status":"started"}
+{"id":310,"status":"completed","elapsedMs":16.060199999999895}
+{"id":311,"phase":"Exact query retirement","command":"evaluate","detail":"__bcTasks[\"cause query-308\"]","status":"started"}
+{"id":311,"status":"completed","elapsedMs":8.855199999998149}
+{"id":312,"phase":"Exact query retirement","command":"evaluate","detail":"__bc.held.release()","status":"started"}
+{"id":312,"status":"completed","elapsedMs":167.61269999999786}
+{"id":313,"phase":"Exact query retirement","command":"wait","detail":"!__bc.review.creating&&!__bc.modal.busy","status":"started"}
+{"id":313,"status":"completed","elapsedMs":278.3891999999978}
+{"id":314,"phase":"Exact query retirement","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"refusal modal drain-313\"]={done:false,error:null};void Promise.resolve().then(()=>(__bc.modal.settled)).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":314,"status":"completed","elapsedMs":7.360300000000279}
+{"id":315,"phase":"Exact query retirement","command":"wait","detail":"__bcTasks[\"refusal modal drain-313\"].done","status":"started"}
+{"id":315,"status":"completed","elapsedMs":6.257599999997183}
+{"id":316,"phase":"Exact query retirement","command":"evaluate","detail":"__bcTasks[\"refusal modal drain-313\"]","status":"started"}
+{"id":316,"status":"completed","elapsedMs":8.466599999999744}
+{"id":317,"phase":"Exact query retirement","command":"evaluate","detail":"__bc.review.receipt","status":"started"}
+{"id":317,"status":"completed","elapsedMs":63.009799999999814}
+{"id":318,"phase":"Exact query retirement","command":"evaluate","detail":"app.vault.getFileByPath(\"Rows/Refused query Ω.md\")","status":"started"}
+{"id":318,"status":"completed","elapsedMs":4.975399999995716}
+{"id":319,"phase":"Exact query retirement","command":"evaluate","detail":"__bc.modal.status.textContent","status":"started"}
+{"id":319,"status":"completed","elapsedMs":5.26600000000326}
+{"id":320,"phase":"Exact query retirement","command":"evaluate","detail":"(()=>{const h=__bc.held;if(h.a.exists!==h.wrapper)throw Error(\"Different exists owner\");h.a.exists=h.exists;return true})()","status":"started"}
+{"id":320,"status":"completed","elapsedMs":7.438099999999395}
+{"id":321,"phase":"Exact query retirement","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"restore query-320\"]={done:false,error:null};void Promise.resolve().then(()=>((()=>{__bc.embed.search.value=\"\";__bc.embed.search.dispatchEvent(new Event(\"input\",{bubbles:true}));return true})())).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":321,"status":"completed","elapsedMs":13.725400000002992}
+{"id":322,"phase":"Exact query retirement","command":"wait","detail":"__bcTasks[\"restore query-320\"].done","status":"started"}
+{"id":322,"status":"completed","elapsedMs":7.850099999996019}
+{"id":323,"phase":"Exact query retirement","command":"evaluate","detail":"__bcTasks[\"restore query-320\"]","status":"started"}
+{"id":323,"status":"completed","elapsedMs":8.473699999995006}
+{"id":324,"phase":"Exact query retirement","command":"evaluate","detail":"!!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":324,"status":"completed","elapsedMs":6.659899999998743}
+{"id":325,"phase":"Exact query retirement","command":"evaluate","detail":"(key=>{const t=__bc.witnesses[key],p=t.leaf,v=p.view,e=v.editor,s=v.session,c=app.plugins.modules['@codemirror/commands'];return{sameView:v===t.view,sameEditor:e===t.editor,sameSession:s===t.session,sameCM:e.cm===t.cm,sameCMDocument:e.cm.state.doc===t.doc,sameSelection:e.cm.state.selection===t.selection,sameSaved:s.document===t.saved,sameText:e.getValue()===t.text,dirty:s.dirty===t.dirty,sameParen","status":"started"}
+{"id":325,"status":"completed","elapsedMs":7.419999999998254}
+{"id":326,"phase":"Containing owner retirement","command":"evaluate","detail":"((key,index)=>{const leaf=__bc[key];app.workspace.setActiveLeaf(leaf,{focus:false});const visit=reading=>[...reading.embeds].flatMap(e=>e.createNote?[e]:e.child?visit(e.child):[]);const list=visit(leaf.view.reading);for(const doc of new Set([document,leaf.view.containerEl.ownerDocument]))for(const node of doc.querySelectorAll('[data-creation-driver-embed]'))delete node.dataset.creationDriverEmbed;","status":"started"}
+{"id":326,"status":"completed","elapsedMs":125.38270000000193}
+{"id":327,"phase":"Containing owner retirement","command":"wait","detail":"__bc.embed.completeQuery&&__bc.embed.creationQuery&&!__bc.embed.createNote.disabled&&__bc.embed.createNote.checkVisibility()","status":"started"}
+{"id":327,"status":"completed","elapsedMs":88.79099999999744}
+{"id":328,"phase":"Containing owner retirement","command":"click","detail":"[data-creation-driver-embed=\"current\"] [data-bases-embed-create]","status":"started"}
+{"id":328,"status":"completed","elapsedMs":293.5311999999976}
+{"id":329,"phase":"Containing owner retirement","command":"evaluate","detail":"(()=>{__bc.modal=__bc.embed.creationModal;return true})()","status":"started"}
+{"id":329,"status":"completed","elapsedMs":8.37449999999808}
+{"id":330,"phase":"Containing owner retirement","command":"wait","detail":"!!__bc.modal?.isOpen&&!__bc.modal.loading&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":330,"status":"completed","elapsedMs":32.880700000001525}
+{"id":331,"phase":"Containing owner retirement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-name]","status":"started"}
+{"id":331,"status":"completed","elapsedMs":348.2756999999983}
+{"id":332,"phase":"Containing owner retirement","command":"evaluate","detail":"document.activeElement===document.querySelector(\"[data-bases-note-creation] [data-bases-note-name]\")","status":"started"}
+{"id":332,"status":"completed","elapsedMs":7.5362999999997555}
+{"id":333,"phase":"Containing owner retirement","command":"press","detail":"a","status":"started"}
+{"id":333,"status":"completed","elapsedMs":10.430899999999383}
+{"id":334,"phase":"Containing owner retirement","command":"send","detail":"Input.insertText","status":"started"}
+{"id":334,"status":"completed","elapsedMs":12.70400000000518}
+{"id":335,"phase":"Containing owner retirement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":335,"status":"completed","elapsedMs":437.65239999999903}
+{"id":336,"phase":"Containing owner retirement","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-create]\")?.checkVisibility()===true&&!__bc.modal.busy","status":"started"}
+{"id":336,"status":"completed","elapsedMs":147.8061000000016}
+{"id":337,"phase":"Containing owner retirement","command":"evaluate","detail":"(()=>{const r=__bc.modal.review;__bc.review=r;return{path:r.path,content:r.plan.content,shownPath:document.querySelector(\"[data-bases-note-path]\").textContent,shown:document.querySelector(\"[data-bases-note-text]\").textContent,preAckReceipt:r.receipt}})()","status":"started"}
+{"id":337,"status":"completed","elapsedMs":19.962399999996705}
+{"id":338,"phase":"Containing owner retirement","command":"evaluate","detail":"(path=>{const a=app.vault.adapter,exists=a.exists;let release;const barrier=new Promise(r=>release=r);const state=__bc.held={entered:false,release,a,exists};state.wrapper=async function(p){if(p===path){state.entered=true;await barrier}return exists.call(this,p)};a.exists=state.wrapper;return true})(\"Rows/Refused owner Ω.md\")","status":"started"}
+{"id":338,"status":"completed","elapsedMs":9.821299999995972}
+{"id":339,"phase":"Containing owner retirement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-create]","status":"started"}
+{"id":339,"status":"completed","elapsedMs":85.6594999999943}
+{"id":340,"phase":"Containing owner retirement","command":"wait","detail":"__bc.held.entered","status":"started"}
+{"id":340,"status":"completed","elapsedMs":107.65849999999773}
+{"id":341,"phase":"Containing owner retirement","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"cause owner-340\"]={done:false,error:null};void Promise.resolve().then(()=>((()=>{__bc.owner=__bc.inline.pinned;__bc.inline.pinned=!__bc.owner;return true})())).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":341,"status":"completed","elapsedMs":60.954600000004575}
+{"id":342,"phase":"Containing owner retirement","command":"wait","detail":"__bcTasks[\"cause owner-340\"].done","status":"started"}
+{"id":342,"status":"completed","elapsedMs":15.425800000004529}
+{"id":343,"phase":"Containing owner retirement","command":"evaluate","detail":"__bcTasks[\"cause owner-340\"]","status":"started"}
+{"id":343,"status":"completed","elapsedMs":14.209000000002561}
+{"id":344,"phase":"Containing owner retirement","command":"evaluate","detail":"__bc.held.release()","status":"started"}
+{"id":344,"status":"completed","elapsedMs":44.229499999994005}
+{"id":345,"phase":"Containing owner retirement","command":"wait","detail":"!__bc.review.creating&&!__bc.modal.busy","status":"started"}
+{"id":345,"status":"completed","elapsedMs":189.72690000000148}
+{"id":346,"phase":"Containing owner retirement","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"refusal modal drain-345\"]={done:false,error:null};void Promise.resolve().then(()=>(__bc.modal.settled)).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":346,"status":"completed","elapsedMs":12.447400000004563}
+{"id":347,"phase":"Containing owner retirement","command":"wait","detail":"__bcTasks[\"refusal modal drain-345\"].done","status":"started"}
+{"id":347,"status":"completed","elapsedMs":6.578600000000733}
+{"id":348,"phase":"Containing owner retirement","command":"evaluate","detail":"__bcTasks[\"refusal modal drain-345\"]","status":"started"}
+{"id":348,"status":"completed","elapsedMs":5.247799999997369}
+{"id":349,"phase":"Containing owner retirement","command":"evaluate","detail":"__bc.review.receipt","status":"started"}
+{"id":349,"status":"completed","elapsedMs":5.41530000000057}
+{"id":350,"phase":"Containing owner retirement","command":"evaluate","detail":"app.vault.getFileByPath(\"Rows/Refused owner Ω.md\")","status":"started"}
+{"id":350,"status":"completed","elapsedMs":5.3320999999996275}
+{"id":351,"phase":"Containing owner retirement","command":"evaluate","detail":"__bc.modal.status.textContent","status":"started"}
+{"id":351,"status":"completed","elapsedMs":67.76489999999467}
+{"id":352,"phase":"Containing owner retirement","command":"evaluate","detail":"(()=>{const h=__bc.held;if(h.a.exists!==h.wrapper)throw Error(\"Different exists owner\");h.a.exists=h.exists;return true})()","status":"started"}
+{"id":352,"status":"completed","elapsedMs":5.545799999999872}
+{"id":353,"phase":"Containing owner retirement","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"restore owner-352\"]={done:false,error:null};void Promise.resolve().then(()=>((()=>{__bc.inline.pinned=__bc.owner;return true})())).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":353,"status":"completed","elapsedMs":9.401900000004389}
+{"id":354,"phase":"Containing owner retirement","command":"wait","detail":"__bcTasks[\"restore owner-352\"].done","status":"started"}
+{"id":354,"status":"completed","elapsedMs":5.261000000005879}
+{"id":355,"phase":"Containing owner retirement","command":"evaluate","detail":"__bcTasks[\"restore owner-352\"]","status":"started"}
+{"id":355,"status":"completed","elapsedMs":5.182999999997264}
+{"id":356,"phase":"Containing owner retirement","command":"evaluate","detail":"!!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":356,"status":"completed","elapsedMs":6.084999999999127}
+{"id":357,"phase":"Containing owner retirement","command":"evaluate","detail":"__bc.modal.isOpen","status":"started"}
+{"id":357,"status":"completed","elapsedMs":5.444900000002235}
+{"id":358,"phase":"Containing owner retirement","command":"click","detail":"[data-bases-note-creation] [data-bases-note-cancel]","status":"started"}
+{"id":358,"status":"completed","elapsedMs":49.70180000000255}
+{"id":359,"phase":"Containing owner retirement","command":"wait","detail":"!document.querySelector(\"[data-bases-note-creation]\")","status":"started"}
+{"id":359,"status":"completed","elapsedMs":6.958700000002864}
+{"id":360,"phase":"Containing owner retirement","command":"evaluate","detail":"(()=>{const t=globalThis.__bcTasks??=Object.create(null),s=t[\"modal owned drain-359\"]={done:false,error:null};void Promise.resolve().then(()=>(__bc.modal.settled)).then(()=>s.done=true).catch(e=>{s.error=e.stack??String(e);s.done=true});return true})()","status":"started"}
+{"id":360,"status":"completed","elapsedMs":6.6304999999993015}
+{"id":361,"phase":"Containing owner retirement","command":"wait","detail":"__bcTasks[\"modal owned drain-359\"].done","status":"started"}
+{"id":361,"status":"completed","elapsedMs":6.714299999999639}
+{"id":362,"phase":"Containing owner retirement","command":"evaluate","detail":"__bcTasks[\"modal owned drain-359\"]","status":"started"}
+{"id":362,"status":"completed","elapsedMs":10.491399999998976}
+{"id":363,"phase":"Containing owner retirement","command":"evaluate","detail":"(key=>{const t=__bc.witnesses[key],p=t.leaf,v=p.view,e=v.editor,s=v.session,c=app.plugins.modules['@codemirror/commands'];return{sameView:v===t.view,sameEditor:e===t.editor,sameSession:s===t.session,sameCM:e.cm===t.cm,sameCMDocument:e.cm.state.doc===t.doc,sameSelection:e.cm.state.selection===t.selection,sameSaved:s.document===t.saved,sameText:e.getValue()===t.text,dirty:s.dirty===t.dirty,sameParen","status":"started"}
+{"id":363,"status":"completed","elapsedMs":6.482699999993201}
+{"id":364,"phase":"Containing Source Save retires exact draft review","command":"evaluate","detail":"((key,index)=>{const leaf=__bc[key];app.workspace.setActiveLeaf(leaf,{focus:false});const visit=reading=>[...reading.embeds].flatMap(e=>e.createNote?[e]:e.child?visit(e.child):[]);const list=visit(leaf.view.reading);for(const doc of new Set([document,leaf.view.containerEl.ownerDocument]))for(const node of doc.querySelectorAll('[data-creation-driver-embed]'))delete node.dataset.creationDriverEmbed;","status":"started"}
+{"id":364,"status":"completed","elapsedMs":123.02629999999772}
+{"id":365,"phase":"Containing Source Save retires exact draft review","command":"wait","detail":"__bc.embed.completeQuery&&__bc.embed.creationQuery&&!__bc.embed.createNote.disabled&&__bc.embed.createNote.checkVisibility()","status":"started"}
+{"id":365,"status":"completed","elapsedMs":158.1967999999979}
+{"id":366,"phase":"Containing Source Save retires exact draft review","command":"click","detail":"[data-creation-driver-embed=\"current\"] [data-bases-embed-create]","status":"started"}
+{"id":366,"status":"completed","elapsedMs":73.84790000000066}
+{"id":367,"phase":"Containing Source Save retires exact draft review","command":"evaluate","detail":"(()=>{__bc.modal=__bc.embed.creationModal;return true})()","status":"started"}
+{"id":367,"status":"completed","elapsedMs":7.40849999999773}
+{"id":368,"phase":"Containing Source Save retires exact draft review","command":"wait","detail":"!!__bc.modal?.isOpen&&!__bc.modal.loading&&document.querySelector(\"[data-bases-note-creation] [data-bases-note-review]\")?.disabled===false","status":"started"}
+{"id":368,"status":"completed","elapsedMs":111.57289999999921}
+{"id":369,"phase":"Containing Source Save retires exact draft review","command":"click","detail":"[data-bases-note-creation] [data-bases-note-name]","status":"started"}
+{"id":369,"status":"completed","elapsedMs":193.66270000000077}
+{"id":370,"phase":"Containing Source Save retires exact draft review","command":"evaluate","detail":"document.activeElement===document.querySelector(\"[data-bases-note-creation] [data-bases-note-name]\")","status":"started"}
+{"id":370,"status":"completed","elapsedMs":6.2774999999965075}
+{"id":371,"phase":"Containing Source Save retires exact draft review","command":"press","detail":"a","status":"started"}
+{"id":371,"status":"completed","elapsedMs":8.245300000002317}
+{"id":372,"phase":"Containing Source Save retires exact draft review","command":"send","detail":"Input.insertText","status":"started"}
+{"id":372,"status":"completed","elapsedMs":11.460399999996298}
+{"id":373,"phase":"Containing Source Save retires exact draft review","command":"click","detail":"[data-bases-note-creation] [data-bases-note-review]","status":"started"}
+{"id":373,"status":"completed","elapsedMs":384.75210000000516}
+{"id":374,"phase":"Containing Source Save retires exact draft review","command":"wait","detail":"document.querySelector(\"[data-bases-note-creation] [data-bases-note-create]\")?.checkVisibility()===true&&!__bc.modal.busy","status":"started"}
+{"id":374,"status":"failed","error":"Error: Timed out waiting for exact review\n    at Object.wait (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tools/performance/cdp.mjs:28:179)\n    at async page.<computed> [as wait] (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/validate-inferred-root-creation-v8.mjs:66:335)\n    at async review (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/validate-inferred-root-creation-v8.mjs:84:106)\n    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/validate-inferred-root-creation-v8.mjs:110:108","elapsedMs":60002.556300000004}
+{"id":375,"phase":"Containing Source Save retires exact draft review","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":375,"status":"completed","elapsedMs":109.2548999999999}

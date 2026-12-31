@@ -15,6 +15,7 @@ import type { ViewCreator } from "./views";
 import { TFile } from "./vault";
 import { MarkdownView } from "./workspace";
 import { registerLinkedViewMenu } from "./linked-view-menu";
+import { captureSearchMenuOwner as captureMenuOwner, captureSearchCopy as captureCopy, closeSearchCopyReview, searchResultsMoreButton, type SearchMenuOwner, type SearchCopySnapshot } from "./search-results-menu";
 
 function textOption(state: Record<string, unknown>, key: string, fallback = ""): string {
   const value = state[key];
@@ -172,15 +173,31 @@ export class GlobalSearch extends DiscoverySidebar {
   private results: SearchResult[] = [];
   private readonly task = new SearchTask();
   private debounce: ReturnType<typeof setTimeout> | null = null;
+  private resultsMore!: HTMLButtonElement;
+  private queryRevision = 0;
+  private queryDocuments: readonly IndexedDocument[] = [];
 
   constructor(app: App) { super(app, "global-search", "search", "Search", "left", "search"); }
   protected override viewCreators(): Readonly<Record<string, ViewCreator>> { return { search: leaf => new SearchView(leaf) }; }
 
   getGlobalSearchQuery(): string { return this.input?.value ?? ""; }
+  captureSearchMenuOwner(): SearchMenuOwner | null {
+    const panel = this.panel, input = this.input, query = input?.value, matchingCase = this.matchCase, revision = this.queryRevision;
+    if (!panel || !input || query === undefined) { return null; }
+    return captureMenuOwner(this.app, this, panel, query, () => this.panel === panel && this.input === input && this.input.value === query
+      && this.matchCase === matchingCase && this.queryRevision === revision);
+  }
+  captureSearchCopy(): SearchCopySnapshot | null {
+    const owner = this.captureSearchMenuOwner();
+    if (!owner || !owner.query.trim() || this.status.dataset.searchComplete !== "true" || this.status.dataset.completedQuery !== owner.query || this.status.classList.contains("is-error")) { return null; }
+    return captureCopy(this.app, owner, this.results, this.queryDocuments);
+  }
+  protected override watchSettings(): boolean { return true; }
 
   openGlobalSearch(query?: string | null): void {
     this.initLeaf();
     if (query !== undefined && query !== null) {
+      this.queryRevision++;
       this.input.value = query;
       this.save();
       this.refresh();
@@ -211,6 +228,7 @@ export class GlobalSearch extends DiscoverySidebar {
     this.input.dataset.searchQuery = "true";
     this.input.value = textOption(state, "query");
     this.input.addEventListener("input", () => {
+      this.queryRevision++;
       this.save();
       this.cancel();
       this.debounce = setTimeout(() => { this.debounce = null; this.refresh(); }, 150);
@@ -218,19 +236,21 @@ export class GlobalSearch extends DiscoverySidebar {
     this.input.addEventListener("keydown", event => {
       if (event.key === "Enter" && !event.isComposing) {
         event.preventDefault();
+        this.queryRevision++;
         this.refresh();
       }
     });
     const controls = document.createElement("div");
     controls.className = "discovery-controls";
-    checkbox(controls, "Match case", this.matchCase, value => { this.matchCase = value; this.save(); this.refresh(); }).dataset.searchMatchCase = "true";
+    checkbox(controls, "Match case", this.matchCase, value => { this.queryRevision++; this.matchCase = value; this.save(); this.refresh(); }).dataset.searchMatchCase = "true";
     this.status = document.createElement("div");
     this.status.className = "discovery-status";
     this.status.setAttribute("role", "status");
     this.status.dataset.searchStatus = "true";
     this.resultsEl = document.createElement("div");
     this.resultsEl.className = "discovery-results";
-    this.panel!.append(this.input, controls, this.status, this.resultsEl);
+    this.resultsMore = searchResultsMoreButton(this); const resultsHeader = document.createElement("div"); resultsHeader.className = "search-results-header"; resultsHeader.append(this.status, this.resultsMore);
+    this.panel!.append(this.input, controls, resultsHeader, this.resultsEl);
   }
 
   private save(): void {
@@ -245,11 +265,12 @@ export class GlobalSearch extends DiscoverySidebar {
     }
   }
 
-  protected close(): void { this.cancel(); this.results = []; }
+  protected close(): void { closeSearchCopyReview(this); this.cancel(); this.results = []; this.queryDocuments = []; }
 
   protected refresh(): void {
     this.cancel();
     const query = this.input.value;
+    this.resultsMore.hidden = !query.trim(); this.resultsMore.disabled = this.app.core.busy || !this.app.core.isEnabled(this.id);
     this.results = [];
     this.resultsEl.replaceChildren();
     this.status.classList.remove("is-error");
@@ -263,14 +284,17 @@ export class GlobalSearch extends DiscoverySidebar {
     }
     this.status.textContent = "Searching...";
     const root = this.app.vault.rootPath, panel = this.panel;
+    this.queryDocuments = this.app.metadataCache.getDocuments();
+    const ignoreKey = this.app.metadataCache.getUserIgnoreKey();
     this.task.run({ query, options: { matchCase: this.matchCase },
-      documents: this.app.metadataCache.getDocuments().map(entry => ({ path: entry.document.file.path, text: entry.text, cache: entry.cache })),
-    }, () => Boolean(panel) && this.panel === panel && root === this.app.vault.rootPath,
+      documents: this.queryDocuments.filter(entry => !this.app.metadataCache.isUserIgnored(entry.document.file.path)).map(entry => ({ path: entry.document.file.path, text: entry.text, cache: entry.cache })),
+    }, () => Boolean(panel) && this.panel === panel && root === this.app.vault.rootPath && this.app.metadataCache.getUserIgnoreKey() === ignoreKey,
     results => { this.results = results; this.renderResults(); },
     error => { this.status.textContent = error; this.status.classList.add("is-error"); this.status.dataset.searchComplete = "true"; this.status.dataset.completedQuery = query; });
   }
 
   private renderResults(): void {
+    this.resultsMore.disabled = this.app.core.busy || !this.app.core.isEnabled(this.id);
     this.status.textContent = `${this.results.length} matching file${this.results.length === 1 ? "" : "s"}`;
     this.status.dataset.searchComplete = "true";
     this.status.dataset.completedQuery = this.input.value;
@@ -641,6 +665,7 @@ export class BacklinksView extends NoteDiscovery {
       parent.append(heading);
       let count = 0;
       for (const entry of this.app.metadataCache.getDocuments()) {
+        if (this.app.metadataCache.isUserIgnored(entry.document.file.path)) { continue; }
         for (const mention of outgoingMentions(entry.text, entry.cache, entry.document.file.path, [{ path: file.path, basename: file.basename, cache: this.app.metadataCache.getFileCache(file) }])) {
           for (const match of mention.matches) {
             const path = entry.document.file.path;

@@ -1,4 +1,5 @@
 import { localFontName } from "./font-family";
+import { configurationDirectoryName } from "./config-directory";
 
 export const APPEARANCE_CSS_BYTES = 1024 * 1024;
 export type AppearanceMode = "obsidian" | "moonstone" | "system";
@@ -69,7 +70,7 @@ export function appearanceName(value: unknown): string {
 }
 
 export function appearanceOptions(data: Record<string, unknown>): AppearanceOptions {
-  const theme = data.theme === undefined ? "obsidian" : data.theme;
+  const theme = data.theme === undefined ? "system" : data.theme;
   if (theme !== "obsidian" && theme !== "moonstone" && theme !== "system") { throw new AppearanceError("Choose dark, light or system appearance."); }
   // Invalid imported accent values have the native no-override effect, while their saved bytes remain untouched.
   const accentColor = appearanceAccent(data.accentColor) ? data.accentColor as string : "";
@@ -82,25 +83,28 @@ export function appearanceOptions(data: Record<string, unknown>): AppearanceOpti
   const textFontFamily = appearanceFontList(data.textFontFamily === undefined ? "" : data.textFontFamily);
   const monospaceFontFamily = appearanceFontList(data.monospaceFontFamily === undefined ? "" : data.monospaceFontFamily);
   const baseFontSize = data.baseFontSize === undefined ? 16 : data.baseFontSize;
-  if (typeof baseFontSize !== "number" || !Number.isInteger(baseFontSize) || baseFontSize < 12 || baseFontSize > 32) { throw new AppearanceError("Choose a note text size from 12 to 32 whole pixels."); }
+  if (typeof baseFontSize !== "number" || !Number.isInteger(baseFontSize) || baseFontSize < 10 || baseFontSize > 32) { throw new AppearanceError("Choose a note text size from 10 to 32 whole pixels."); }
   const allowLocalResources = data.allowLocalResources === undefined ? false : data.allowLocalResources;
   if (typeof allowLocalResources !== "boolean") { throw new AppearanceError("Trusted local resources must be on or off."); }
   return { theme, accentColor, cssTheme, enabledCssSnippets: [...new Set(snippets.map(appearanceName))], interfaceFontFamily, textFontFamily, monospaceFontFamily, baseFontSize, allowLocalResources };
 }
 
-export function appearanceCssPath(value: unknown): string {
+export function appearanceCssPath(value: unknown, configDir = ".obsidian"): string {
+  configDir = configurationDirectoryName(configDir);
   if (typeof value !== "string") { throw new AppearanceError("An installed theme or snippet CSS path is required."); }
-  const theme = /^\.obsidian\/themes\/([^/]+)\/theme\.css$/.exec(value);
-  const snippet = /^\.obsidian\/snippets\/([^/]+)\.[cC][sS][sS]$/.exec(value);
+  const relative = value.startsWith(configDir + "/") ? value.slice(configDir.length) : "";
+  const theme = /^\/themes\/([^/]+)\/theme\.css$/.exec(relative);
+  const snippet = /^\/snippets\/([^/]+)\.[cC][sS][sS]$/.exec(relative);
   if (!theme && !snippet) { throw new AppearanceError("Only installed theme.css and top-level CSS snippet files can be loaded."); }
   appearanceName((theme ?? snippet)![1]);
   return value;
 }
 
 /** Installed theme.css or manifest.json (the latter only for reviewed-install version checks). */
-export function appearanceThemeFilePath(value: unknown): string {
-  const manifest = typeof value === "string" ? /^\.obsidian\/themes\/([^/]+)\/manifest\.json$/.exec(value) : null;
-  if (!manifest) { return appearanceCssPath(value); }
+export function appearanceThemeFilePath(value: unknown, configDir = ".obsidian"): string {
+  configDir = configurationDirectoryName(configDir);
+  const manifest = typeof value === "string" && value.startsWith(configDir + "/") ? /^\/themes\/([^/]+)\/manifest\.json$/.exec(value.slice(configDir.length)) : null;
+  if (!manifest) { return appearanceCssPath(value, configDir); }
   appearanceName(manifest[1]);
   return value as string;
 }

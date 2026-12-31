@@ -1,0 +1,116 @@
+{
+  "status": "two-confirmed-source-reference-gaps",
+  "boundary": "Actual parser/evaluator/source planner bundled read-only from current MAIN, synthetic BaseFile catalog/property-change port, no actual application/provider or storage writer; this diagnostic does not alter source or tests.",
+  "bundleSha256": "e1fd65375880ac8db9eab0d59e224ac42b73765af64fdd9e5ef96fdf8228d74f",
+  "inputBindings": [
+    {
+      "path": "client/bounded-regexp.ts",
+      "bytes": 18735,
+      "sha256": "974f49f673d8b25b99b6486b2329ae806ad5d90b04d2eba5421049aff8c6cf3b"
+    },
+    {
+      "path": "client/bases-rich-values.ts",
+      "bytes": 1036,
+      "sha256": "c4837889560a38a0af9413b529d9848226064c04004c54f406f16c1b94d68968"
+    },
+    {
+      "path": "client/bases-duration.ts",
+      "bytes": 5026,
+      "sha256": "38f480a9a6792483cafd72894489a65c2131e77e72bd6ed8e3aed5ec8485c3be"
+    },
+    {
+      "path": "client/bases-link-resolver.ts",
+      "bytes": 2993,
+      "sha256": "5b9546c0d4fe7a50a70c5d0d06cf94ac4139b1c440b33e65e29bfcbfb8f1f4c0"
+    },
+    {
+      "path": "client/bases-call-signatures.ts",
+      "bytes": 4186,
+      "sha256": "50bf50b3e0f8531ba24cd905fe05fbca02c9a156c185773af6688bfa85b01b3a"
+    },
+    {
+      "path": "client/bases-value-collections.ts",
+      "bytes": 2694,
+      "sha256": "9161d4d291dae74d9fecaaafd93974f0bb7df58efbbdc654772dd453123e5576"
+    },
+    {
+      "path": "client/bases-special-strings.ts",
+      "bytes": 1904,
+      "sha256": "3f547a7420cd36d0c0ec6e67487f270540bb2d3a2089078db46daeaad761f186"
+    },
+    {
+      "path": "client/bases-expression.ts",
+      "bytes": 67072,
+      "sha256": "a833ae408f1e9234407df7e7b351d51d5b9106dedab2e45730eb1a741d7240b3"
+    },
+    {
+      "path": "client/bases-summaries.ts",
+      "bytes": 2025,
+      "sha256": "95687004c3564554c927367973ae862bcc6d57e709d7a8453aacdf0bee114011"
+    },
+    {
+      "path": "client/bases-group-state.ts",
+      "bytes": 9017,
+      "sha256": "95f34cbe7badceee05ea87c1a48992ee1349efe384e9d15082ac8c7c1e5940b8"
+    },
+    {
+      "path": "client/bases-group-order-values.ts",
+      "bytes": 2635,
+      "sha256": "4918a187e72cabf74b2af3cc7231ba4a426b80bb295e39a6a21675fdaa5eb8e7"
+    },
+    {
+      "path": "client/media-policy.ts",
+      "bytes": 9213,
+      "sha256": "547b73330365893aefaed5a591474edbc55f58abeeaeb17c6e62372c0cbca0cc"
+    },
+    {
+      "path": "client/binary.ts",
+      "bytes": 1191,
+      "sha256": "b664c7dd311cb355d618e7c6700da183644859f90c397967af78ed6c82d64524"
+    },
+    {
+      "path": "client/bases-cards.ts",
+      "bytes": 6904,
+      "sha256": "4c39788f2a65baf2af829da8d652ad82448cb2b65ec97702660fbdd981dc5b06"
+    },
+    {
+      "path": "client/bases-table.ts",
+      "bytes": 4400,
+      "sha256": "7dbef00d03b68e16202f0c6d04df51f40f4ac94357c6b26dc1bea6ff82871fdd"
+    },
+    {
+      "path": "client/bases-model.ts",
+      "bytes": 37366,
+      "sha256": "06b047265c680d809c6244c58e8a08e4553784f0d8561f004e135c07ad7080b2"
+    },
+    {
+      "path": "client/bases-reference-rewrite.ts",
+      "bytes": 33310,
+      "sha256": "c0eb692d5e4fb48c430fb3dfee1e52e5a5555fe27b996213f40d8ce47e654b93"
+    }
+  ],
+  "cases": [
+    {
+      "name": "native hasProperty literal consumer",
+      "expression": "file.hasProperty(\"score\")",
+      "rewritten": "file.hasProperty(\"score\")",
+      "before": "true",
+      "after": "false",
+      "preservedResult": false,
+      "completePlanChanged": false,
+      "source": "formulas:\n  Result: \"file.hasProperty(\\\"score\\\")\"\nviews: [{type: table, name: Main, order: [formula.Result]}]\n",
+      "afterSource": "formulas:\n  Result: \"file.hasProperty(\\\"score\\\")\"\nviews: [{type: table, name: Main, order: [formula.Result]}]\n"
+    },
+    {
+      "name": "statically file-valued formula dependency",
+      "expression": "formula.Target.properties.score",
+      "rewritten": "formula.Target.properties.score",
+      "before": "7",
+      "after": "null",
+      "preservedResult": false,
+      "completePlanChanged": false,
+      "source": "formulas:\n  Target: \"file(\\\"Target\\\")\"\n  Result: \"formula.Target.properties.score\"\nviews: [{type: table, name: Main, order: [formula.Result]}]\n",
+      "afterSource": "formulas:\n  Target: \"file(\\\"Target\\\")\"\n  Result: \"formula.Target.properties.score\"\nviews: [{type: table, name: Main, order: [formula.Result]}]\n"
+    }
+  ]
+}

@@ -1,0 +1,864 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-12-28T21:18:15.730Z",
+  "sourceFingerprint": "55d009f901ccba5c36b06c53f898dec72e54865a435688f28493af0405b4879a",
+  "sourceInputs": 1247,
+  "defaultModules": 306,
+  "defaultTests": 6223,
+  "githubTests": 49,
+  "focusedTests": 780,
+  "newRegressions": 14,
+  "normalUiChecks": 103,
+  "normalWindows": 6,
+  "show": 0,
+  "focus": 0,
+  "negativeControl": {
+    "expectedFailure": true,
+    "uiChecks": 13,
+    "windows": 2,
+    "actualExitSignal": "SIGTERM",
+    "injectedJsExitCode": 0,
+    "deadlineMs": 10000,
+    "originalCauseReproduced": false
+  },
+  "nativeBytes": [
+    {
+      "path": "Move Ω source/Target.md",
+      "bytes": 49,
+      "sha256": "99838ddd124ec4b376239d47ee357947bde34b7e1bfc33e580e37bc5dcf8db4a",
+      "exactKnownSeed": true
+    },
+    {
+      "path": "Move independent peer.md",
+      "bytes": 55,
+      "sha256": "68afb66549b5e97e359cd85553d06ccfcbf89b0b091d559965a5e7f8fcd3f0c6",
+      "exactKnownSeed": true
+    },
+    {
+      "path": "Move Ω source/Other.md",
+      "bytes": 41,
+      "sha256": "f5720962600d43add6d2c42798099ff1ff7b9370d2b5ab2e0fbc59c381e0b69d",
+      "exactKnownSeed": true
+    },
+    {
+      "path": "Move tree/Child.md",
+      "bytes": 43,
+      "sha256": "7e314fdf868b2484b5473cf75fc029e6c8afad61c2236b14dc19a0ff6f8cab02",
+      "exactKnownSeed": true
+    },
+    {
+      "path": "Move tree/Raw.bin",
+      "bytes": 9,
+      "sha256": "0e12df76def5c2f94d3949b3fe52bea8f7bb35c1e1e697078b252b6514c93116",
+      "exactKnownSeed": true
+    },
+    {
+      "path": "Move item.fixturebin",
+      "bytes": 6,
+      "sha256": "87f89d9662db1f8a3eef4d8c0983bb51f0160049adf4a4d270aee1a7a69305b9",
+      "exactKnownSeed": true
+    },
+    {
+      "path": "Move destination/Anchor.md",
+      "bytes": 44,
+      "sha256": "edf5551ea258c16c07b42ecd711654172f1dbc0ab48248b6a038b94f96c30b79",
+      "exactKnownSeed": true
+    },
+    {
+      "path": "Move collision/Target.md",
+      "bytes": 58,
+      "sha256": "7996e20dd910262d603626684c6ea0ada934f44a6f20381053b4c530a2af683a",
+      "exactKnownSeed": true
+    },
+    {
+      "path": "Move links.md",
+      "bytes": 105,
+      "sha256": "5c1e510e4e37faab510351c338666d45fc9076d01e08355e61e7167851f38044",
+      "exactKnownSeed": true
+    },
+    {
+      "path": "Move board.canvas",
+      "bytes": 227,
+      "sha256": "8f13e9757d61d07c6a6354733357e826a8898ba18a0dc11ec48b96cf6f5b1d7c",
+      "exactKnownSeed": true
+    },
+    {
+      "path": ".obsidian/bookmarks.json",
+      "bytes": 409,
+      "sha256": "50b0e451fbc0f85838a7f669eea8fb802e2495f6adb0a8ea2d72c28eeaf94794",
+      "exactKnownSeed": true
+    }
+  ],
+  "previousReceipt": {
+    "path": ".runtime/evidence/files-root-menus-validated-2026-12-28/receipt.json",
+    "sha256": "3836b3cc1d05649e822ba4df3ea383615ae81f6c5868341add03ee24ae4073e7"
+  },
+  "baselineModules": [
+    {
+      "path": "tools/web-smoke-host.cjs",
+      "sha256": "09aa717b1c98f86424d6afb2fbd17151e85a04e7048d1cfd385d0c2c01886008",
+      "exactBetweenFailedAndUnchangedRepeat": true
+    },
+    {
+      "path": "tools/web-smoke-quit.cjs",
+      "sha256": "416a8a89151bf748bace7108999f5c1c8025e3313de730ecd5551023cd154c78",
+      "exactBetweenFailedAndUnchangedRepeat": true
+    },
+    {
+      "path": "tools/settings-web-smoke.mjs",
+      "sha256": "d864ccf8898ba71cb0f8d3806a3421e4086f5efb1562609a316881327f6c3b59",
+      "exactBetweenFailedAndUnchangedRepeat": true
+    },
+    {
+      "path": "tools/settings-target.mjs",
+      "sha256": "7eceb8e7e4862f36a109cbe65b0f40fb8891e0493ca4b41b9f2ad022ba9688cf",
+      "exactBetweenFailedAndUnchangedRepeat": true
+    },
+    {
+      "path": "desktop/error-log.cjs",
+      "sha256": "bbe7c802cb95ada3309da7e9a6e355a8afc72b57455c906a0c0143ee995e9512",
+      "exactBetweenFailedAndUnchangedRepeat": true
+    },
+    {
+      "path": "tools/web-smoke-popup-policy.cjs",
+      "sha256": "f645b2f9c31d39ce2bc3afb01e06a90e042f685457d7258c4751facede85386c",
+      "exactBetweenFailedAndUnchangedRepeat": true
+    }
+  ],
+  "startingDirtyEntriesRetained": 1130,
+  "finalDirtyEntriesBeforeDocs": 1135,
+  "staged": 0,
+  "issue": "Slopsidian-b98.9.1",
+  "disposition": "in_progress; original cause unproven, lifecycle diagnostics and actual negative guard verified",
+  "limits": "Unchanged current b13 workload repeats are not the exact full aeb7 application epoch. Six host/protocol modules match that failed epoch byte-for-byte; the original failure and full source remain in the previous immutable receipt. No policy, signing, driver, dependency, timeout or credentials change. No stage, commit, push or remote sync.",
+  "processAudit": {
+    "status": "passed",
+    "recordedPids": 38,
+    "scope": "Exact recorded driver, runner-step, launcher and browser/dotnet host process IDs only. Absent or reused after recorded completion; no termination performed and no exhaustive child-process claim."
+  },
+  "reports": {
+    "opfs": {
+      "provenance": "Actual synthetic local published-WASM application, hidden offscreen host; original runner and host, no diagnostic preload",
+      "rawReportSha256": "3ee7e615168a3c62bea02d92d9f3d7bcb268fe4dd636f9ce9a671f12e5f3939e",
+      "sourceFingerprint": "55d009f901ccba5c36b06c53f898dec72e54865a435688f28493af0405b4879a",
+      "status": "passed",
+      "checks": 18,
+      "browserShutdown": {
+        "exitCode": 0,
+        "signal": null,
+        "forced": false,
+        "quit": {
+          "drain": {
+            "app": true,
+            "lifecycle": [
+              {
+                "name": "workspace",
+                "idle": true
+              },
+              {
+                "name": "configuration",
+                "idle": true
+              }
+            ],
+            "polls": 0,
+            "drained": true,
+            "opfsCleanup": {
+              "installed": true,
+              "preparedClose": true,
+              "watchersCleared": true,
+              "sameEntry": true,
+              "directoryRemoved": true,
+              "storedHandleRemoved": true,
+              "chooserRestored": true
+            }
+          },
+          "committed": true,
+          "acknowledged": true,
+          "exited": true,
+          "forced": false,
+          "early": false,
+          "deadlineHit": false,
+          "requestError": null,
+          "deadlineMs": 10000,
+          "timeline": [
+            {
+              "phase": "drain-started",
+              "at": "2026-12-28T21:11:58.752Z",
+              "elapsedMs": 0.13289999999688007
+            },
+            {
+              "phase": "drain-finished",
+              "at": "2026-12-28T21:11:58.806Z",
+              "elapsedMs": 54.667600000000675,
+              "drained": true
+            },
+            {
+              "phase": "request-dispatched",
+              "at": "2026-12-28T21:11:58.806Z",
+              "elapsedMs": 54.7899000000034
+            },
+            {
+              "phase": "acknowledged",
+              "at": "2026-12-28T21:11:58.811Z",
+              "elapsedMs": 59.36509999999544
+            },
+            {
+              "phase": "process-exited",
+              "at": "2026-12-28T21:11:59.049Z",
+              "elapsedMs": 297.30070000000705,
+              "exitCode": 0,
+              "signal": null
+            }
+          ]
+        },
+        "rejected": null
+      },
+      "quitLifecycle": {
+        "status": "recorded",
+        "records": [
+          {
+            "schemaVersion": 1,
+            "nonce": "d133714e-2911-4c14-87d3-b5cdac35032a",
+            "sequence": 1,
+            "phase": "request-accepted",
+            "at": "2026-12-28T21:11:58.809Z",
+            "elapsedMs": 0.055499999987659976,
+            "windows": [
+              {
+                "id": 1,
+                "destroyed": false,
+                "visible": false,
+                "focused": false
+              }
+            ],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "d133714e-2911-4c14-87d3-b5cdac35032a",
+            "sequence": 2,
+            "phase": "ack-flushed",
+            "at": "2026-12-28T21:11:58.810Z",
+            "elapsedMs": 0.7430999999924097,
+            "windows": [
+              {
+                "id": 1,
+                "destroyed": false,
+                "visible": false,
+                "focused": false
+              }
+            ],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "d133714e-2911-4c14-87d3-b5cdac35032a",
+            "sequence": 3,
+            "phase": "app-exit-requested",
+            "at": "2026-12-28T21:11:58.810Z",
+            "elapsedMs": 0.7832999999955064,
+            "code": 0,
+            "windows": [
+              {
+                "id": 1,
+                "destroyed": false,
+                "visible": false,
+                "focused": false
+              }
+            ],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "d133714e-2911-4c14-87d3-b5cdac35032a",
+            "sequence": 4,
+            "phase": "window-closed",
+            "at": "2026-12-28T21:11:58.813Z",
+            "elapsedMs": 3.4821999999985565,
+            "windowId": 1,
+            "windows": [],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "d133714e-2911-4c14-87d3-b5cdac35032a",
+            "sequence": 5,
+            "phase": "process-exit",
+            "at": "2026-12-28T21:11:58.813Z",
+            "elapsedMs": 3.5996999999915715,
+            "code": 0,
+            "windows": [],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "d133714e-2911-4c14-87d3-b5cdac35032a",
+            "sequence": 6,
+            "phase": "app-quit",
+            "at": "2026-12-28T21:11:58.813Z",
+            "elapsedMs": 3.6352999999944586,
+            "code": 0,
+            "windows": [],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "d133714e-2911-4c14-87d3-b5cdac35032a",
+            "sequence": 7,
+            "phase": "app-exit-returned",
+            "at": "2026-12-28T21:11:58.814Z",
+            "elapsedMs": 4.304099999993923,
+            "code": 0,
+            "windows": [],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "d133714e-2911-4c14-87d3-b5cdac35032a",
+            "sequence": 8,
+            "phase": "contents-destroyed",
+            "at": "2026-12-28T21:11:58.836Z",
+            "elapsedMs": 26.520699999993667,
+            "contentsId": 1,
+            "windows": [],
+            "contents": []
+          }
+        ],
+        "lastPhase": "contents-destroyed",
+        "limits": "JavaScript/native-window lifecycle observations only. The actual child process exit event, code, signal, acknowledgement and forced-stop verdict remain authoritative."
+      },
+      "nativeWindowAudit": {
+        "status": "passed",
+        "records": 4,
+        "windows": 2,
+        "show": 0,
+        "focus": 0
+      },
+      "errorLogAudit": {
+        "status": "passed",
+        "unexpected": []
+      }
+    },
+    "readonly": {
+      "provenance": "Actual synthetic local published-WASM application, hidden offscreen host; original runner and host, no diagnostic preload",
+      "rawReportSha256": "cc4bfa6d45b1aa60979348baf15057e35d1d0541a02367c6ccc561abf2887b37",
+      "sourceFingerprint": "55d009f901ccba5c36b06c53f898dec72e54865a435688f28493af0405b4879a",
+      "status": "passed",
+      "checks": 13,
+      "browserShutdown": {
+        "exitCode": 0,
+        "signal": null,
+        "forced": false,
+        "quit": {
+          "drain": {
+            "app": true,
+            "lifecycle": [
+              {
+                "name": "workspace",
+                "idle": true
+              },
+              {
+                "name": "configuration",
+                "idle": true
+              }
+            ],
+            "polls": 0,
+            "drained": true
+          },
+          "committed": true,
+          "acknowledged": true,
+          "exited": true,
+          "forced": false,
+          "early": false,
+          "deadlineHit": false,
+          "requestError": null,
+          "deadlineMs": 10000,
+          "timeline": [
+            {
+              "phase": "drain-started",
+              "at": "2026-12-28T21:11:06.932Z",
+              "elapsedMs": 0.2117999999973108
+            },
+            {
+              "phase": "drain-finished",
+              "at": "2026-12-28T21:11:06.946Z",
+              "elapsedMs": 14.691200000001118,
+              "drained": true
+            },
+            {
+              "phase": "request-dispatched",
+              "at": "2026-12-28T21:11:06.946Z",
+              "elapsedMs": 14.836100000000442
+            },
+            {
+              "phase": "acknowledged",
+              "at": "2026-12-28T21:11:06.953Z",
+              "elapsedMs": 21.24199999999837
+            },
+            {
+              "phase": "process-exited",
+              "at": "2026-12-28T21:11:07.312Z",
+              "elapsedMs": 380.1970000000001,
+              "exitCode": 0,
+              "signal": null
+            }
+          ]
+        },
+        "rejected": null
+      },
+      "quitLifecycle": {
+        "status": "recorded",
+        "records": [
+          {
+            "schemaVersion": 1,
+            "nonce": "072c2c7a-10c7-4043-b071-6bef82792f4c",
+            "sequence": 1,
+            "phase": "request-accepted",
+            "at": "2026-12-28T21:11:06.951Z",
+            "elapsedMs": 0.05500000000029104,
+            "windows": [
+              {
+                "id": 1,
+                "destroyed": false,
+                "visible": false,
+                "focused": false
+              }
+            ],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "072c2c7a-10c7-4043-b071-6bef82792f4c",
+            "sequence": 2,
+            "phase": "ack-flushed",
+            "at": "2026-12-28T21:11:06.952Z",
+            "elapsedMs": 0.6984000000011292,
+            "windows": [
+              {
+                "id": 1,
+                "destroyed": false,
+                "visible": false,
+                "focused": false
+              }
+            ],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "072c2c7a-10c7-4043-b071-6bef82792f4c",
+            "sequence": 3,
+            "phase": "app-exit-requested",
+            "at": "2026-12-28T21:11:06.952Z",
+            "elapsedMs": 0.7370999999984633,
+            "code": 0,
+            "windows": [
+              {
+                "id": 1,
+                "destroyed": false,
+                "visible": false,
+                "focused": false
+              }
+            ],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "072c2c7a-10c7-4043-b071-6bef82792f4c",
+            "sequence": 4,
+            "phase": "window-closed",
+            "at": "2026-12-28T21:11:06.956Z",
+            "elapsedMs": 5.217100000001665,
+            "windowId": 1,
+            "windows": [],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "072c2c7a-10c7-4043-b071-6bef82792f4c",
+            "sequence": 5,
+            "phase": "process-exit",
+            "at": "2026-12-28T21:11:06.957Z",
+            "elapsedMs": 5.760900000001129,
+            "code": 0,
+            "windows": [],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "072c2c7a-10c7-4043-b071-6bef82792f4c",
+            "sequence": 6,
+            "phase": "app-quit",
+            "at": "2026-12-28T21:11:06.957Z",
+            "elapsedMs": 5.931899999999587,
+            "code": 0,
+            "windows": [],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "072c2c7a-10c7-4043-b071-6bef82792f4c",
+            "sequence": 7,
+            "phase": "app-exit-returned",
+            "at": "2026-12-28T21:11:06.958Z",
+            "elapsedMs": 7.155200000001059,
+            "code": 0,
+            "windows": [],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "072c2c7a-10c7-4043-b071-6bef82792f4c",
+            "sequence": 8,
+            "phase": "contents-destroyed",
+            "at": "2026-12-28T21:11:06.961Z",
+            "elapsedMs": 10.042099999998754,
+            "contentsId": 1,
+            "windows": [],
+            "contents": []
+          }
+        ],
+        "lastPhase": "contents-destroyed",
+        "limits": "JavaScript/native-window lifecycle observations only. The actual child process exit event, code, signal, acknowledgement and forced-stop verdict remain authoritative."
+      },
+      "nativeWindowAudit": {
+        "status": "passed",
+        "records": 4,
+        "windows": 2,
+        "show": 0,
+        "focus": 0
+      },
+      "errorLogAudit": {
+        "status": "passed",
+        "unexpected": []
+      },
+      "cachedBlobsUnchanged": true,
+      "remoteDownloads": 0
+    },
+    "negativeControl": {
+      "provenance": "Explicit synthetic fault injection: real app workflows/drain/ACK, private wrapper destroys its windows and emits code-zero JS lifecycle events while deliberately retaining its OS process. Expected failed run; not a reproduction of the unexplained original cause.",
+      "status": "failed",
+      "sourceFingerprint": "55d009f901ccba5c36b06c53f898dec72e54865a435688f28493af0405b4879a",
+      "checksBeforeInjectedFailure": 13,
+      "browserShutdown": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "forced": true,
+        "quit": {
+          "drain": {
+            "app": true,
+            "lifecycle": [
+              {
+                "name": "workspace",
+                "idle": true
+              },
+              {
+                "name": "configuration",
+                "idle": true
+              }
+            ],
+            "polls": 0,
+            "drained": true
+          },
+          "committed": true,
+          "acknowledged": true,
+          "exited": false,
+          "forced": true,
+          "early": false,
+          "deadlineHit": true,
+          "requestError": null,
+          "deadlineMs": 10000,
+          "timeline": [
+            {
+              "phase": "drain-started",
+              "at": "2026-12-28T21:13:02.096Z",
+              "elapsedMs": 0.03870000000097207
+            },
+            {
+              "phase": "drain-finished",
+              "at": "2026-12-28T21:13:02.101Z",
+              "elapsedMs": 4.847100000002683,
+              "drained": true
+            },
+            {
+              "phase": "request-dispatched",
+              "at": "2026-12-28T21:13:02.101Z",
+              "elapsedMs": 4.8981000000021595
+            },
+            {
+              "phase": "acknowledged",
+              "at": "2026-12-28T21:13:02.104Z",
+              "elapsedMs": 7.757799999999406
+            },
+            {
+              "phase": "deadline",
+              "at": "2026-12-28T21:13:12.107Z",
+              "elapsedMs": 10010.986500000003
+            },
+            {
+              "phase": "forced-stop-started",
+              "at": "2026-12-28T21:13:12.107Z",
+              "elapsedMs": 10011.020800000002
+            },
+            {
+              "phase": "process-exited",
+              "at": "2026-12-28T21:13:12.552Z",
+              "elapsedMs": 10455.715100000001,
+              "exitCode": null,
+              "signal": "SIGTERM"
+            },
+            {
+              "phase": "forced-stop-finished",
+              "at": "2026-12-28T21:13:12.552Z",
+              "elapsedMs": 10455.7356
+            }
+          ]
+        },
+        "rejected": null
+      },
+      "quitLifecycle": {
+        "status": "recorded",
+        "records": [
+          {
+            "schemaVersion": 1,
+            "nonce": "64e5ca8b-ea6c-48a6-bf93-b6c89d6aa3a7",
+            "sequence": 1,
+            "phase": "request-accepted",
+            "at": "2026-12-28T21:13:02.103Z",
+            "elapsedMs": 0.029199999997217674,
+            "windows": [
+              {
+                "id": 1,
+                "destroyed": false,
+                "visible": false,
+                "focused": false
+              }
+            ],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "64e5ca8b-ea6c-48a6-bf93-b6c89d6aa3a7",
+            "sequence": 2,
+            "phase": "ack-flushed",
+            "at": "2026-12-28T21:13:02.104Z",
+            "elapsedMs": 0.5673999999999069,
+            "windows": [
+              {
+                "id": 1,
+                "destroyed": false,
+                "visible": false,
+                "focused": false
+              }
+            ],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "64e5ca8b-ea6c-48a6-bf93-b6c89d6aa3a7",
+            "sequence": 3,
+            "phase": "app-exit-requested",
+            "at": "2026-12-28T21:13:02.104Z",
+            "elapsedMs": 0.6010999999998603,
+            "code": 0,
+            "windows": [
+              {
+                "id": 1,
+                "destroyed": false,
+                "visible": false,
+                "focused": false
+              }
+            ],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "64e5ca8b-ea6c-48a6-bf93-b6c89d6aa3a7",
+            "sequence": 4,
+            "phase": "window-closed",
+            "at": "2026-12-28T21:13:02.106Z",
+            "elapsedMs": 3.3813999999983935,
+            "windowId": 1,
+            "windows": [],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "64e5ca8b-ea6c-48a6-bf93-b6c89d6aa3a7",
+            "sequence": 5,
+            "phase": "process-exit",
+            "at": "2026-12-28T21:13:02.107Z",
+            "elapsedMs": 4.3751999999985856,
+            "code": 0,
+            "windows": [],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "64e5ca8b-ea6c-48a6-bf93-b6c89d6aa3a7",
+            "sequence": 6,
+            "phase": "process-exit",
+            "at": "2026-12-28T21:13:02.108Z",
+            "elapsedMs": 4.431299999996554,
+            "code": 0,
+            "windows": [],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "64e5ca8b-ea6c-48a6-bf93-b6c89d6aa3a7",
+            "sequence": 7,
+            "phase": "app-quit",
+            "at": "2026-12-28T21:13:02.108Z",
+            "elapsedMs": 4.467799999998533,
+            "code": 0,
+            "windows": [],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "64e5ca8b-ea6c-48a6-bf93-b6c89d6aa3a7",
+            "sequence": 8,
+            "phase": "app-exit-returned",
+            "at": "2026-12-28T21:13:02.108Z",
+            "elapsedMs": 4.498099999997066,
+            "code": 0,
+            "windows": [],
+            "contents": [
+              {
+                "id": 1,
+                "type": "offscreen"
+              }
+            ]
+          },
+          {
+            "schemaVersion": 1,
+            "nonce": "64e5ca8b-ea6c-48a6-bf93-b6c89d6aa3a7",
+            "sequence": 9,
+            "phase": "contents-destroyed",
+            "at": "2026-12-28T21:13:02.108Z",
+            "elapsedMs": 5.250599999999395,
+            "contentsId": 1,
+            "windows": [],
+            "contents": []
+          }
+        ],
+        "lastPhase": "contents-destroyed",
+        "limits": "JavaScript/native-window lifecycle observations only. The actual child process exit event, code, signal, acknowledgement and forced-stop verdict remain authoritative."
+      },
+      "nativeWindowAudit": {
+        "status": "passed",
+        "records": 4,
+        "windows": 2,
+        "show": 0,
+        "focus": 0
+      },
+      "cachedBlobsUnchanged": true,
+      "remoteDownloads": 0
+    }
+  }
+}

@@ -1,0 +1,922 @@
+✖ template substitutions match retained case-insensitivity, custom-format spaces and literal title dollars (101.0058ms)
+✖ current date inserts at the main backward-selection head, retains selected source and is one Undo (0.874ms)
+✖ unique links transform every real CM selection, retaining inner selection orientation and main index (0.1001ms)
+✖ an empty unique link leaves the caret inside the closing brackets with an ordinary Undo (0.0483ms)
+✖ native unique collision advances minutes, keeps global prefix eligibility and refuses constant formats finitely (0.0595ms)
+✖ unique creation honors the configured global new-note parent and exact template title without overwrites (0.0351ms)
+✖ unique held-template read refuses a changed root before any create/open (0.0356ms)
+✖ unique held-template read refuses a changed settings before any create/open (0.0415ms)
+✖ unique held-template read refuses a changed module before any create/open (0.0706ms)
+✖ unique readonly refusal happens before save, refresh or creation (0.0696ms)
+✖ readonly Random opens eligible cached Markdown including the active note, without write preparation (0.0304ms)
+✖ Random refuses a root change during save and never opens an old-root result (0.0237ms)
+✖ readonly previous/next daily navigation uses cached dates, without save or refresh (0.0235ms)
+✖ daily navigation refuses changed root during save (0.0324ms)
+✖ daily navigation refuses changed settings during save (0.0213ms)
+✖ daily navigation refuses changed active source during save (0.0258ms)
+✖ template insertion uses the captured real editor without forcing saves and preserves CRLF with one Undo (0.0221ms)
+✖ held template refuses changed active editor without replay or retarget (0.0387ms)
+✖ held template refuses changed selection without replay or retarget (0.0203ms)
+✖ held template refuses changed source without replay or retarget (0.021ms)
+✖ held template refuses changed settings without replay or retarget (0.0178ms)
+✖ held template refuses changed module without replay or retarget (0.0258ms)
+✖ held template refuses changed root without replay or retarget (0.0175ms)
+✖ held template refuses changed realm without replay or retarget (0.0173ms)
+✖ template frontmatter outside cursor zero merges properties and inserts only the body in one reversible change (0.0172ms)
+✖ invalid template properties refuse before either source or history changes (0.0166ms)
+✖ cursor-zero template retains complete frontmatter/BOM in the target "\n" line format (0.0195ms)
+✖ cursor-zero template retains complete frontmatter/BOM in the target "\r\n" line format (0.0217ms)
+✖ template maps/arrays/null follow retained native merge policy and one Undo/Redo restores exact sources (0.0163ms)
+✖ lossy incoming YAML number 9007199254740993 is refused without changing source/history (0.0163ms)
+✖ lossy incoming YAML number 0.123456789012345678901 is refused without changing source/history (0.0164ms)
+✖ lossy incoming YAML number 1e-1000 is refused without changing source/history (0.02ms)
+✖ lossy incoming YAML number .inf is refused without changing source/history (0.0159ms)
+✖ valid decimal, exponent and safe hexadecimal template properties remain supported (0.0202ms)
+✖ template file replacement during its read cannot hand an old selection to a newer file (0.0165ms)
+✖ readonly template insertion refuses before a read/save and keeps exact state (0.0161ms)
+✖ a same-text template filter rewrite is refused before publishing a broader change (0.019ms)
+✖ a template preparation filter cannot install a replacement owner then dispatch into the old editor (0.0175ms)
+✖ unique creation retries only create conflicts and preserves the winning existing file (0.0341ms)
+✖ an acknowledged unique create survives module retirement without replay or opening another owner (0.0193ms)
+✖ Random eligibility excludes attachments but keeps the active Markdown note and refuses a disappeared sample (0.0175ms)
+✖ configured Templates formats retain leading/trailing spaces through commands and template defaults (0.0172ms)
+✖ oversized ASCII frontmatter refuses before YAML work or source/history publication (0.0189ms)
+✖ oversized UTF8 frontmatter refuses before YAML work or source/history publication (0.0225ms)
+✖ the property-size limit leaves ordinary large template bodies usable with exact Undo (0.0163ms)
+✔ a property date resolves its own configured local calendar path without writes or today's clock (295.9179ms)
+✔ chosen dates use real daily-note folder, format and template expansion with exact template bytes (1.2282ms)
+✔ today's existing command still samples the current day after save and refresh (1.227ms)
+✔ startup resolves today's real daily target without saving unrelated drafts or navigating (0.5164ms)
+✔ read-only startup daily resolution opens no writes and returns only an existing actual file (0.7258ms)
+✔ startup daily resolution refuses a retired template owner before creation and navigation (0.524ms)
+✔ existing daily notes open case-insensitively through every actual workspace modifier mode (0.5875ms)
+✔ daily-note paths follow real vault root, separator and Unicode normalization (0.9576ms)
+✔ an empty Daily folder follows the real FileManager empty-path root current and configured-folder rules (0.5275ms)
+✔ the explicit Daily folder is authoritative and today's command shares the original empty-folder rule (0.471ms)
+✔ an empty-folder default parent must be a genuine current-vault TFolder (1.529ms)
+▶ the live default parent and global location settings cannot change across daily-note awaits
+  ✔ save-f => { f.config.newFileLocation = "root"; } (0.3376ms)
+  ✔ refresh-f => { f.config.newFileLocation = "root"; } (0.1375ms)
+  ✔ read-f => { f.config.newFileLocation = "root"; } (0.1533ms)
+  ✔ save-f => { f.config.newFileFolderPath = "Journal"; } (0.1187ms)
+  ✔ refresh-f => { f.config.newFileFolderPath = "Journal"; } (0.0994ms)
+  ✔ read-f => { f.config.newFileFolderPath = "Journal"; } (0.1128ms)
+  ✔ save-f => { f.folders.set("Templates", new api.TFolder(f.vault, "Templates")); } (0.132ms)
+  ✔ refresh-f => { f.folders.set("Templates", new api.TFolder(f.vault, "Templates")); } (0.0952ms)
+  ✔ read-f => { f.folders.set("Templates", new api.TFolder(f.vault, "Templates")); } (0.2793ms)
+✔ the live default parent and global location settings cannot change across daily-note awaits (2.18ms)
+✔ genuine read-only daily-note navigation opens existing cache without save refresh or creation (0.3521ms)
+✔ daily links refuse disabled invalid missing-folder and unsafe-path choices without inventing a target (0.6835ms)
+▶ a retired property owner is refused before preparation and after every awaited preparation phase
+  ✔ initial (0.1525ms)
+  ✔ save (0.0978ms)
+  ✔ refresh (0.0772ms)
+  ✔ read (0.0992ms)
+  ✔ create (0.1479ms)
+✔ a retired property owner is refused before preparation and after every awaited preparation phase (0.9033ms)
+▶ vault permission plugin and daily-settings changes across awaits refuse stale creation and navigation
+  ✔ save-f => { f.vault.rootPath = "other"; } (0.1728ms)
+  ✔ refresh-f => { f.vault.rootPath = "other"; } (0.0954ms)
+  ✔ read-f => { f.vault.rootPath = "other"; } (0.1235ms)
+  ✔ save-f => { f.vault.readOnly = true; } (1.916ms)
+  ✔ refresh-f => { f.vault.readOnly = true; } (0.181ms)
+  ✔ read-f => { f.vault.readOnly = true; } (0.2021ms)
+  ✔ save-f => { f.app.changingVault = true; } (0.1165ms)
+  ✔ refresh-f => { f.app.changingVault = true; } (0.089ms)
+  ✔ read-f => { f.app.changingVault = true; } (0.1349ms)
+  ✔ save-f => { f.state.enabled = false; } (0.1047ms)
+  ✔ refresh-f => { f.state.enabled = false; } (0.0794ms)
+  ✔ read-f => { f.state.enabled = false; } (0.1026ms)
+  ✔ save-f => { f.settings.format = "YYYY"; } (0.0898ms)
+  ✔ refresh-f => { f.settings.format = "YYYY"; } (0.0693ms)
+  ✔ read-f => { f.settings.format = "YYYY"; } (0.1079ms)
+  ✔ save-f => { f.settings.folder = "Templates"; } (0.0946ms)
+  ✔ refresh-f => { f.settings.folder = "Templates"; } (0.1068ms)
+  ✔ read-f => { f.settings.folder = "Templates"; } (0.0999ms)
+  ✔ save-f => { f.settings.template = "Different"; } (0.1011ms)
+  ✔ refresh-f => { f.settings.template = "Different"; } (0.0678ms)
+  ✔ read-f => { f.settings.template = "Different"; } (0.085ms)
+✔ vault permission plugin and daily-settings changes across awaits refuse stale creation and navigation (6.5871ms)
+✔ a real Host409 race opens only the winning current-vault file and never overwrites it (0.2334ms)
+✔ daily-note conflict fallback rejects folders, absent files, unrelated failures and stale refresh owners (0.5928ms)
+✔ the intentional workspace handoff may retire its property row but cannot follow a changed vault (0.3326ms)
+ℹ tests 99
+ℹ suites 0
+ℹ pass 54
+ℹ fail 45
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 444.0161
+
+✖ failing tests:
+
+test at tests\core-note-workflows.test.mjs:53:1
+✖ template substitutions match retained case-insensitivity, custom-format spaces and literal title dollars (101.0058ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:57:1
+✖ current date inserts at the main backward-selection head, retains selected source and is one Undo (0.874ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:60:1
+✖ unique links transform every real CM selection, retaining inner selection orientation and main index (0.1001ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:63:1
+✖ an empty unique link leaves the caret inside the closing brackets with an ordinary Undo (0.0483ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:66:1
+✖ native unique collision advances minutes, keeps global prefix eligibility and refuses constant formats finitely (0.0595ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:69:1
+✖ unique creation honors the configured global new-note parent and exact template title without overwrites (0.0351ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:72:184
+✖ unique held-template read refuses a changed root before any create/open (0.0356ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:72:184
+✖ unique held-template read refuses a changed settings before any create/open (0.0415ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:72:184
+✖ unique held-template read refuses a changed module before any create/open (0.0706ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:75:1
+✖ unique readonly refusal happens before save, refresh or creation (0.0696ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:78:1
+✖ readonly Random opens eligible cached Markdown including the active note, without write preparation (0.0304ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:81:1
+✖ Random refuses a root change during save and never opens an old-root result (0.0237ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:84:1
+✖ readonly previous/next daily navigation uses cached dates, without save or refresh (0.0235ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:87:212
+✖ daily navigation refuses changed root during save (0.0324ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:87:212
+✖ daily navigation refuses changed settings during save (0.0213ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:87:212
+✖ daily navigation refuses changed active source during save (0.0258ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:90:1
+✖ template insertion uses the captured real editor without forcing saves and preserves CRLF with one Undo (0.0221ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:93:552
+✖ held template refuses changed active editor without replay or retarget (0.0387ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:93:552
+✖ held template refuses changed selection without replay or retarget (0.0203ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:93:552
+✖ held template refuses changed source without replay or retarget (0.021ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:93:552
+✖ held template refuses changed settings without replay or retarget (0.0178ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:93:552
+✖ held template refuses changed module without replay or retarget (0.0258ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:93:552
+✖ held template refuses changed root without replay or retarget (0.0175ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:93:552
+✖ held template refuses changed realm without replay or retarget (0.0173ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:96:1
+✖ template frontmatter outside cursor zero merges properties and inserts only the body in one reversible change (0.0172ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:99:1
+✖ invalid template properties refuse before either source or history changes (0.0166ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:102:35
+✖ cursor-zero template retains complete frontmatter/BOM in the target "\n" line format (0.0195ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:102:35
+✖ cursor-zero template retains complete frontmatter/BOM in the target "\r\n" line format (0.0217ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:105:1
+✖ template maps/arrays/null follow retained native merge policy and one Undo/Redo restores exact sources (0.0163ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:109:86
+✖ lossy incoming YAML number 9007199254740993 is refused without changing source/history (0.0163ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:109:86
+✖ lossy incoming YAML number 0.123456789012345678901 is refused without changing source/history (0.0164ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:109:86
+✖ lossy incoming YAML number 1e-1000 is refused without changing source/history (0.02ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:109:86
+✖ lossy incoming YAML number .inf is refused without changing source/history (0.0159ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:112:1
+✖ valid decimal, exponent and safe hexadecimal template properties remain supported (0.0202ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:115:1
+✖ template file replacement during its read cannot hand an old selection to a newer file (0.0165ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:118:1
+✖ readonly template insertion refuses before a read/save and keeps exact state (0.0161ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:121:1
+✖ a same-text template filter rewrite is refused before publishing a broader change (0.019ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:125:1
+✖ a template preparation filter cannot install a replacement owner then dispatch into the old editor (0.0175ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:128:1
+✖ unique creation retries only create conflicts and preserves the winning existing file (0.0341ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:131:1
+✖ an acknowledged unique create survives module retirement without replay or opening another owner (0.0193ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:134:1
+✖ Random eligibility excludes attachments but keeps the active Markdown note and refuses a disappeared sample (0.0175ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:137:1
+✖ configured Templates formats retain leading/trailing spaces through commands and template defaults (0.0172ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:140:94
+✖ oversized ASCII frontmatter refuses before YAML work or source/history publication (0.0189ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:140:94
+✖ oversized UTF8 frontmatter refuses before YAML work or source/history publication (0.0225ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }
+
+test at tests\core-note-workflows.test.mjs:143:1
+✖ the property-size limit leaves ordinary large template bodies usable with exact Undo (0.0163ms)
+  Error: Build failed with 1 error:
+  template-yaml-observer:observer:1:38: ERROR: Could not resolve "yaml"
+      at failureErrorWithLog (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1752:15)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1211:25
+      at runOnEndCallbacks (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1592:45)
+      at buildResponseToResult (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1209:7)
+      at D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:1236:16
+      at responseCallbacks.<computed> (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:886:9)
+      at handleIncomingPacket (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:941:12)
+      at Socket.readFromStdout (D:\Source\RonSijm\RonSijm.Slopsidian\Code\node_modules\esbuild\lib\main.js:864:7)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:569:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [Array], pluginName: '', text: 'Could not resolve "yaml"' } ],
+    warnings: []
+  }

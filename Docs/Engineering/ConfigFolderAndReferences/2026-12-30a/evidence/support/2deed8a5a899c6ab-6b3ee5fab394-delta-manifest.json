@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-verified-bounded-delta",
+  "baseline": {
+    "sourceFingerprint": "50b26d87f3100e3b6417e5db9ed13bcbcf7d2b73c1c44acf9e653af3d36c65c6",
+    "sourceInputs": 1379
+  },
+  "normalization": "Exact repository standard: UTF-8 decode then CRLF to LF; raw hashes preserve bytes",
+  "paths": [
+    {
+      "path": "client/links.ts",
+      "kind": "modified",
+      "baseline": {
+        "bytes": 20011,
+        "rawSha256": "42ac4de81cdfab540693f7c2d57d29969a8563f42504534047d35b78616b90ab",
+        "normalizedSha256": "42ac4de81cdfab540693f7c2d57d29969a8563f42504534047d35b78616b90ab"
+      },
+      "final": {
+        "bytes": 23916,
+        "rawSha256": "8af3e0ff242ab8190f6c75f62542d4318b2e38098bf1d71a0a419997f72e5a5f",
+        "normalizedSha256": "8af3e0ff242ab8190f6c75f62542d4318b2e38098bf1d71a0a419997f72e5a5f"
+      }
+    },
+    {
+      "path": "client/file-manager.ts",
+      "kind": "modified",
+      "baseline": {
+        "bytes": 101288,
+        "rawSha256": "859027cf5a5e802768b42c8d82bbfc98e841500480c4a918b5c6175c2157401f",
+        "normalizedSha256": "859027cf5a5e802768b42c8d82bbfc98e841500480c4a918b5c6175c2157401f"
+      },
+      "final": {
+        "bytes": 101699,
+        "rawSha256": "e77374b916a81f7ded61f4ccdb3c5f5da9f694c639956d0b57dc0b4ccdf1f736",
+        "normalizedSha256": "e77374b916a81f7ded61f4ccdb3c5f5da9f694c639956d0b57dc0b4ccdf1f736"
+      }
+    },
+    {
+      "path": "tests/link-rewrite-scaling.test.mjs",
+      "kind": "added",
+      "baseline": null,
+      "final": {
+        "bytes": 7460,
+        "rawSha256": "c283750ff22c044efa4c511805083086cdee56bb5dc37677ef0aa2a93617384f",
+        "normalizedSha256": "c283750ff22c044efa4c511805083086cdee56bb5dc37677ef0aa2a93617384f"
+      }
+    }
+  ],
+  "defaultRegistration": "Root owns tests/link-rewrite-scaling.test.mjs registration and declared menu-ux links shim export",
+  "gates": [
+    {
+      "command": "node --test --test-name-pattern=\"sparse|dense prepared file\" tests/link-rewrite-scaling.test.mjs",
+      "phase": "before-production-change",
+      "exitCode": 1,
+      "expectedFailures": 5,
+      "log": "red-before.log"
+    },
+    {
+      "command": "node --test tests/link-rewrite-scaling.test.mjs",
+      "exitCode": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "log": "green-1.log"
+    },
+    {
+      "command": "node --test all tests/bases*.test.mjs +scaling/markdown/heading/nested-property/file-move/file-rename/file-copy/file-link-update",
+      "exitCode": 0,
+      "tests": 12783,
+      "pass": 12783,
+      "fail": 0,
+      "log": "focused-2.log"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "exitCode": 0,
+      "log": "typecheck-2.log"
+    },
+    {
+      "command": "node work-proof.mjs",
+      "exitCode": 0,
+      "report": "work-proof.json",
+      "log": "work-proof.log"
+    }
+  ],
+  "work": {
+    "sparse": "All5000 zero-reference calls finish with0 catalog reads; old function throws on its first irrelevant catalog read",
+    "dense": {
+      "notes": 200,
+      "catalog": 1201,
+      "beforePathReads": 720800,
+      "afterPathReads": 3603,
+      "allSourceOutputsExact": true
+    }
+  },
+  "retainedAttempts": [
+    "focused-1.log:12783passed/70menu-before-hook failures from missing declared new export; root fixed shim separately",
+    "typecheck-1.log:effective rename narrowing corrected with immutable local binding"
+  ],
+  "policy": "Only these3paths edited by this worker after allC3actors terminal. No composer expansion, timeout change, cache over live catalogs, new writer, SaveAll, installs, build or application launch. Root owns integratedC4source/build/default/runtime acceptance."
+}

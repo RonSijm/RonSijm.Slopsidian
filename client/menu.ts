@@ -16,6 +16,7 @@ export class MenuItem {
   private disabled = false;
   private label = false;
   private checked: boolean | null = null;
+  private middleClick = false;
   private childMenu: Menu | null = null;
   callback: MenuCallback | null = null;
 
@@ -46,7 +47,8 @@ export class MenuItem {
   setWarning(warning: boolean): this { this.dom.classList.toggle("is-warning", warning); return this; }
   setIsLabel(label: boolean): this { this.label = label; this.update(); return this; }
   setSection(section: string): this { this.dom.dataset.section = section; return this; }
-  onClick(callback: MenuCallback): this { this.callback = callback; this.update(); return this; }
+  onClick(callback: MenuCallback, options: { middleClick?: boolean } = {}): this { this.callback = callback; this.middleClick = options.middleClick === true; this.update(); return this; }
+  get allowsMiddleClick(): boolean { return this.middleClick; }
   get submenu(): Menu | null { return this.childMenu; }
   setSubmenu(): Menu {
     this.childMenu ??= new Menu();
@@ -94,6 +96,8 @@ export class Menu extends Component {
   private focusBefore: HTMLElement | null = null;
   private ownerMenu: Menu | null = null;
   private ownerItem: MenuItem | null = null;
+  private sourceGuard: (() => boolean) | null = null;
+  private sourceRetired = false;
   private childMenu: Menu | null = null;
   private selectedItem: MenuItem | null = null;
   private hover: { win: Window; timer: number; item: MenuItem } | null = null;
@@ -163,6 +167,17 @@ export class Menu extends Component {
     return this;
   }
   onHide(callback: () => unknown): void { this.hidden.push(callback); }
+  /** Internal source lease. Dismissal does not retire an action already handed to a review. */
+  setSourceGuard(guard: () => boolean): this {
+    const previous = this.sourceGuard;
+    this.sourceGuard = previous ? () => previous() && guard() : guard;
+    return this;
+  }
+  isSourceCurrent(): boolean {
+    if (this.sourceRetired) { return false; }
+    if (this.sourceGuard && !this.sourceGuard()) { this.sourceRetired = true; return false; }
+    return true;
+  }
   onHistoryBack(): void { this.hide(); }
   close(): void { this.hide(); }
   override onunload(): void { this.hide(); }
@@ -255,7 +270,7 @@ export class Menu extends Component {
       if (!menu.ownerItem || menu.ownerItem.dom.disabled) { return false; }
       menu = menu.ownerMenu;
     }
-    return true;
+    return menu.isSourceCurrent();
   }
   private select(item: MenuItem | null, focus: boolean): void {
     this.selectedItem?.dom.classList.remove("selected");
@@ -338,7 +353,7 @@ export class Menu extends Component {
         for (const item of items) {
           item.dom.addEventListener("pointermove", () => this.hoverItem(item), { signal });
           item.dom.addEventListener("focus", () => this.select(item, false), { signal });
-          item.dom.addEventListener("click", event => this.activate(item, event), { signal });
+          this.installActivation(item, signal);
           rendered.push(item);
         }
       }
@@ -361,10 +376,16 @@ export class Menu extends Component {
       if (entry instanceof MenuItem && !this.entries.includes(entry)) {
         entry.dom.addEventListener("pointermove", () => this.hoverItem(entry), { signal });
         entry.dom.addEventListener("focus", () => this.select(entry, false), { signal });
-        entry.dom.addEventListener("click", event => this.activate(entry, event), { signal });
+        this.installActivation(entry, signal);
       }
       this.dom.append(entry.dom);
     }
+  }
+
+  private installActivation(item: MenuItem, signal: AbortSignal): void {
+    item.dom.addEventListener("click", event => this.activate(item, event), { signal });
+    item.dom.addEventListener("pointerdown", event => { if (event.button === 1 && item.allowsMiddleClick) { event.preventDefault(); } }, { signal });
+    item.dom.addEventListener("auxclick", event => { if (event.button === 1 && item.allowsMiddleClick) { this.activate(item, event); } }, { signal });
   }
 
   private activate(item: MenuItem, event: MouseEvent | KeyboardEvent): void {
@@ -378,6 +399,7 @@ export class Menu extends Component {
 
   private onKey(event: KeyboardEvent): void {
     if (event.defaultPrevented || event.isComposing) { return; }
+    if (["Control", "Meta", "Alt", "Shift", "AltGraph"].includes(event.key)) { return; }
     this.cancelHover();
     const buttons = this.buttons();
     const index = buttons.findIndex(button => button === this.dom.ownerDocument.activeElement);

@@ -39,6 +39,7 @@ export class SettingsController {
   readonly containerEl = document.createElement("div");
   private readonly navigation = document.createElement("aside");
   private readonly input = document.createElement("input");
+  private readonly closeButton = document.createElement("button");
   private readonly options = document.createElement("section");
   private readonly pluginOptions = document.createElement("section");
   private readonly results = document.createElement("div");
@@ -63,6 +64,7 @@ export class SettingsController {
   private focusBefore: HTMLElement | null = null;
   private readonly expanded = new Set<string>();
   private readonly pending = new Set<Promise<unknown>>();
+  private readonly preparedSurfaces = new WeakSet<PopoutSurface>();
   private readonly resultOwners = new WeakMap<SettingsSearchResult, { root: string | null; owner: object; epoch: number }>();
   private firstResult: HTMLButtonElement | null = null;
   private readonly activators = new WeakMap<HTMLButtonElement, () => void>();
@@ -72,6 +74,32 @@ export class SettingsController {
   private closeRequest = 0;
   private committing: Promise<void> | null = null;
   private generalRow: HTMLElement | null = null;
+  private recoverGeneral: (() => void) | null = null;
+  private readonly searchChanged = (): void => { if (this.navigationReady()) { this.expanded.clear(); this.renderNavigation(); } };
+  private readonly searchKey = (event: KeyboardEvent): void => {
+    if (!this.navigationReady() || event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) { return; }
+    if (event.key === "Escape" && this.input.value) { event.preventDefault(); event.stopPropagation(); this.input.value = ""; this.renderNavigation(); }
+    else if (event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "Enter") {
+      const buttons = this.navigationButtons();
+      const target = event.key === "ArrowUp" ? buttons.at(-1) : this.firstResult && buttons.includes(this.firstResult) ? this.firstResult : buttons[0];
+      if (!target) { return; } event.preventDefault(); event.stopPropagation();
+      if (event.key === "Enter") { this.activators.get(target)?.(); } else { target.focus(); }
+    }
+  };
+  private readonly navigationKey = (event: KeyboardEvent): void => {
+    if (!this.navigationReady() || event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) { return; }
+    const target = event.target as Element | null, button = target?.closest?.("button") as HTMLButtonElement | null;
+    const buttons = this.navigationButtons(), index = button ? buttons.indexOf(button) : -1;
+    if (index < 0) { return; }
+    let next: HTMLElement | undefined;
+    if (event.key === "ArrowDown") { next = buttons[Math.min(index + 1, buttons.length - 1)]; }
+    else if (event.key === "ArrowUp") { next = index ? buttons[index - 1] : this.input; }
+    else if (event.key === "Home") { next = buttons[0]; }
+    else if (event.key === "End") { next = buttons.at(-1); }
+    if (next) { event.preventDefault(); event.stopPropagation(); next.focus({ preventScroll: true }); if (next !== this.input) { next.scrollIntoView({ block: "nearest" }); } }
+  };
+  private readonly surfaceKey = (event: KeyboardEvent): void => this.onKey(event);
+  private readonly closeClicked = (): void => this.run(() => this.close());
   readonly generalDefinitions: SettingDefinitionItem[] = [{ name: "Open Settings in a new window", desc: "Use a separate window for Settings. Changes apply the next time Settings opens.", aliases: ["popout", "settings window"], control: { type: "toggle", key: "settingsPopoutWindow", defaultValue: true } }];
 
   constructor(private readonly app: App, private readonly pages: () => SettingsPageAdapter[], options: { bridge?: NativeSettingsBridge | null; windowHost?: PopoutHost } = {}) {
@@ -95,26 +123,17 @@ export class SettingsController {
     this.input.setAttribute("aria-controls", "settings-nav-options settings-nav-plugins settings-search-results"); this.results.id = "settings-search-results";
     this.navigation.append(title, label, this.options, this.pluginOptions, this.results);
     this.content.className = "settings-content";
-    const close = document.createElement("button"); close.type = "button"; close.className = "clickable-icon settings-close";
+    const close = this.closeButton; close.type = "button"; close.className = "clickable-icon settings-close";
     close.title = "Close settings"; close.setAttribute("aria-label", "Close settings"); close.dataset.closeDialog = "settings-dialog"; close.append(icon("x"));
-    close.addEventListener("click", () => this.run(() => this.close()));
     this.status.className = "settings-status"; this.status.dataset.settingsStatus = ""; this.status.setAttribute("role", "status"); this.status.hidden = true;
     this.pageHost.className = "settings-page-host"; this.pageHost.dataset.settingsPageHost = "";
     this.content.append(close, this.heading, this.status, this.pageHost);
     this.containerEl.append(this.navigation, this.content);
-    this.input.addEventListener("input", () => { this.expanded.clear(); this.renderNavigation(); });
-    this.input.addEventListener("keydown", event => {
-      if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) { return; }
-      if (event.key === "Escape" && this.input.value) { event.preventDefault(); event.stopPropagation(); this.input.value = ""; this.renderNavigation(); }
-      else if (event.key === "ArrowDown" || event.key === "Enter") {
-        const first = this.firstResult ?? this.options.querySelector<HTMLButtonElement>("button");
-        if (!first) { return; } event.preventDefault(); event.stopPropagation();
-        if (event.key === "Enter") { this.activators.get(first)?.(); } else { first.focus(); }
-      }
-    });
-    this.containerEl.addEventListener("keydown", event => this.onKey(event));
+    this.bindSurfaceEvents();
     this.dialog.addEventListener("cancel", event => { event.preventDefault(); this.run(() => this.close()); });
-    this.dialog.addEventListener("close", () => { if (!this.finishing && this.opened && !this.surface) { this.run(() => this.close()); } });
+    // close() queues its event. It can arrive after this dialog has reopened;
+    // only a currently closed dialog may retire the active Settings owner.
+    this.dialog.addEventListener("close", () => { if (!this.dialog.open && !this.finishing && this.opened && !this.surface) { this.run(() => this.close()); } });
     this.bridge?.on("slopsidian:settings-close-request", (_event, name, requestId) => {
       if (name !== "slopsidian-settings" || !Number.isSafeInteger(requestId) || Number(requestId) <= 0) { return; }
       // An auxiliary surface that failed before mounting has no Settings state
@@ -141,10 +160,33 @@ export class SettingsController {
   get selectedPage(): string | null { return this.selected?.id ?? null; }
   get hostDocument(): Document { return this.containerEl.ownerDocument; }
 
+  private bindSurfaceEvents(): void {
+    // Chromium can discard listeners on reused nodes when their former auxiliary
+    // document closes. Rebind stable controls after adoption, without duplicates.
+    this.input.removeEventListener("input", this.searchChanged); this.input.addEventListener("input", this.searchChanged);
+    this.input.removeEventListener("keydown", this.searchKey); this.input.addEventListener("keydown", this.searchKey);
+    this.navigation.removeEventListener("keydown", this.navigationKey); this.navigation.addEventListener("keydown", this.navigationKey);
+    this.containerEl.removeEventListener("keydown", this.surfaceKey); this.containerEl.addEventListener("keydown", this.surfaceKey);
+    this.closeButton.removeEventListener("click", this.closeClicked); this.closeButton.addEventListener("click", this.closeClicked);
+  }
+
+  private navigationReady(): boolean {
+    return this.opened && !this.closing && !this.committing && !this.app.changingVault && this.app.vault.rootPath === this.root
+      && this.containerEl.isConnected && !this.containerEl.inert && (!this.surface || !this.surface.isClosed());
+  }
+
+  private navigationButtons(): HTMLButtonElement[] {
+    return [...this.navigation.querySelectorAll<HTMLButtonElement>("button")]
+      .filter(button => !button.disabled && !button.closest("[hidden],[inert]"));
+  }
+
   private onKey(event: KeyboardEvent): void {
-    if (event.defaultPrevented || event.isComposing || this.containerEl.ownerDocument.querySelector(".modal-container,.menu,.suggestion-popover:popover-open")) { return; }
+    if (!this.navigationReady() || event.defaultPrevented || event.isComposing || this.containerEl.ownerDocument.querySelector(".modal-container,.menu,.suggestion-popover:popover-open")) { return; }
     if (event.key === "Escape" || (event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "w") {
-      event.preventDefault(); event.stopPropagation(); this.run(() => this.close());
+      event.preventDefault(); event.stopPropagation();
+      if (event.key === "Escape" && this.input.value && this.navigation.contains(event.target as Node | null)) {
+        this.input.value = ""; this.expanded.clear(); this.renderNavigation(); this.input.focus({ preventScroll: true });
+      } else { this.run(() => this.close()); }
     } else if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "f") {
       event.preventDefault(); event.stopPropagation(); this.input.focus(); this.input.select();
     }
@@ -157,9 +199,13 @@ export class SettingsController {
   private failure(error: unknown): void { this.message(error instanceof Error ? error.message : String(error), true); reportError(error); }
   private message(text: string, error = false): void { this.status.textContent = text; this.status.hidden = !text; this.status.classList.toggle("is-error", error); this.status.setAttribute("role", error ? "alert" : "status"); }
 
-  private enqueue(action: () => void | Promise<void>): Promise<void> {
+  private async enqueue(action: () => void | Promise<void>): Promise<void> {
     if (this.closing || this.committing) { return Promise.reject(new Error("Settings is closing. Wait before opening another page.")); }
     const root = this.root, epoch = this.epoch;
+    const surface = this.surface;
+    // Keep readiness outside the save/close queue: navigation and search must
+    // wait too, while closing an unrendered page can retire the wait immediately.
+    if (surface?.whenStylesReady && !this.preparedSurfaces.has(surface) && !await this.prepareSurface(surface, epoch, root)) { return; }
     const next = this.operation.then(async () => {
       if (!this.opened || this.app.changingVault || this.app.vault.rootPath !== root || this.epoch !== epoch) { throw new Error("This Settings request belongs to an inactive window or vault."); }
       await action();
@@ -167,7 +213,7 @@ export class SettingsController {
     this.operation = next.catch(() => {}); return next;
   }
 
-  open(pageId?: string): Promise<void> {
+  async open(pageId?: string): Promise<void> {
     if (this.closing || this.app.changingVault) { return Promise.reject(new Error("Wait for Settings or the vault transition to finish.")); }
     if (!this.opened) {
       this.root = this.app.vault.rootPath; this.epoch++; this.opened = true;
@@ -203,7 +249,9 @@ export class SettingsController {
         }
       }
       if (!this.surface) { this.dialogHost.append(this.containerEl); if (!this.dialog.open) { this.dialog.showModal(); } }
+      this.bindSurfaceEvents();
       this.message(fallback);
+      this.renderNavigation();
     }
     return this.enqueue(async () => {
       const id = pageId ?? this.lastPage;
@@ -215,12 +263,33 @@ export class SettingsController {
     });
   }
 
+  private async prepareSurface(surface: PopoutSurface, epoch: number, root: string | null): Promise<boolean> {
+      const current = (): boolean => this.opened && !this.closing && this.epoch === epoch && this.root === root && this.app.vault.rootPath === root && !this.app.changingVault;
+      let fallback = false;
+      try { await surface.whenStylesReady!(); }
+      catch (error) {
+        if (!current() || this.surface !== surface || surface.isClosed()) { return false; }
+        fallback = true;
+        this.surface = null; surface.close(); this.tooltips?.dispose(); this.tooltips = null;
+        if (!(error instanceof PopoutError)) { reportError(error); }
+        this.dialogHost.append(this.containerEl); if (!this.dialog.open) { this.dialog.showModal(); }
+        this.bindSurfaceEvents();
+        this.message("Settings opened in this window because the separate window's styles were unavailable.");
+      }
+      if (!current() || (fallback ? this.surface !== null : this.surface !== surface || surface.isClosed())) { return false; }
+      if (!fallback) { this.preparedSurfaces.add(surface); }
+      return true;
+  }
+
   private async select(page: SettingsPageAdapter): Promise<void> {
     const epoch = this.epoch;
     const current = this.pages().find(item => item.id === page.id);
     if (!current || current.owner !== page.owner) { throw new Error("This Settings page is no longer registered."); }
     if (this.selected?.owner === page.owner && this.selected.id === page.id) { this.renderNavigation(); return; }
     await this.selected?.whenIdle?.();
+    // General's host preference is owned by this controller rather than a tab.
+    // Navigation must retain its accepted intent until the same save drains.
+    while (this.pending.size) { await Promise.all(this.pending); }
     if (!this.opened || epoch !== this.epoch || this.app.changingVault || this.root !== this.app.vault.rootPath || this.pages().find(item => item.id === page.id)?.owner !== page.owner) { throw new Error("This Settings page belongs to an inactive vault."); }
     await this.selected?.close();
     this.selected = null;
@@ -317,6 +386,11 @@ export class SettingsController {
     button.dataset.settingsSearchResult = result.kind; button.dataset.settingsSearchTab = result.tabId;
     button.dataset.settingsNavFocus = JSON.stringify(["search", result.kind, result.tabId, result.definitionPath]);
     button.dataset.settingsDefinitionPath = result.definitionPath.join(".");
+    if (header && result.kind === "page") {
+      const context = [result.tabName, ...result.pagePath.slice(0, -1)].join(" › ");
+      const breadcrumb = document.createElement("span"); breadcrumb.className = "settings-search-breadcrumb"; breadcrumb.textContent = context;
+      button.append(breadcrumb); button.setAttribute("aria-label", context + " › " + result.name);
+    }
     const name = document.createElement("span"); name.className = "settings-search-name"; name.textContent = result.name; button.append(name);
     if (result.description && !header) { const desc = document.createElement("span"); desc.className = "settings-search-description"; desc.textContent = result.description; button.append(desc); }
     const activate = (): void => this.run(() => this.activate(result));
@@ -329,7 +403,7 @@ export class SettingsController {
     await this.enqueue(async () => {
       await this.select(page);
       if (result.definition && !await page.navigate?.(result)) { throw new Error("This preference changed or is no longer available. Search again."); }
-      // Native Settings retains the query/results sidebar after activation.
+      // This metadata-search extension retains its query/results after activation.
     });
   }
 
@@ -374,7 +448,9 @@ export class SettingsController {
   private recoverClosedSurface(error: unknown): void {
     this.surface = null; this.tooltips?.dispose(); this.tooltips = null; this.closing = null;
     document.adoptNode(this.containerEl); this.dialogHost.append(this.containerEl); this.containerEl.inert = false;
+    this.bindSurfaceEvents();
     if (!this.dialog.open) { this.dialog.showModal(); }
+    this.recoverGeneral?.();
     this.failure(error);
   }
 
@@ -385,7 +461,7 @@ export class SettingsController {
       this.finishing = true;
       try {
         await this.selected?.close();
-        this.opened = false; this.epoch++; this.selected = null; this.closing = null; this.closeRequest = 0;
+        this.opened = false; this.epoch++; this.selected = null; this.closing = null; this.closeRequest = 0; this.recoverGeneral = null;
         this.tooltips?.dispose(); this.tooltips = null;
         this.surface = null;
         if (this.dialog.open) { this.dialog.close(); }
@@ -413,15 +489,34 @@ export class SettingsController {
     const description = document.createElement("div"); description.className = "setting-item-description"; description.textContent = "Use a separate window for Settings. Changes apply the next time Settings opens.";
     info.append(name, description);
     const controls = document.createElement("div"); controls.className = "setting-item-control";
+    const vault = this.app.vault, configuration = this.app.configuration, root = vault.rootPath, epoch = this.epoch;
+    const rootNode = vault.getRoot(), adapterOwner = vault.getAdapterOwner(), configurationOwner = configuration.getOwner();
+    let doc = container.ownerDocument;
+    const sourceCurrent = (): boolean => this.opened && this.epoch === epoch && this.root === root && !this.app.changingVault
+      && this.app.vault === vault && vault.rootPath === root && vault.getRoot() === rootNode && vault.getAdapterOwner() === adapterOwner
+      && this.app.configuration === configuration && configuration.getOwner() === configurationOwner;
+    const current = (): boolean => sourceCurrent() && this.generalRow === row && this.pageHost.contains(row) && row.isConnected
+      && row.ownerDocument === doc && this.containerEl.ownerDocument === doc && !doc.defaultView?.closed;
     const toggle = new ToggleComponent(controls).setValue(this.app.vault.getConfig("settingsPopoutWindow") !== false)
       .setTooltip(name.textContent).setDisabled(!this.app.vault.rootPath || this.app.changingVault);
     toggle.toggleEl.dataset.settingsPopout = "";
     toggle.onChange(value => {
-      const root = this.app.vault.rootPath;
+      if (!current() || this.closing || this.committing || toggle.toggleEl.disabled) { return; }
       toggle.setDisabled(true);
-      const operation = this.app.configuration.update("app", data => { if (root !== this.app.vault.rootPath || this.app.changingVault) { throw new Error("The Settings preference belongs to an inactive vault."); } data.settingsPopoutWindow = value; });
-      this.pending.add(operation); return operation.catch(error => { toggle.setValue(this.app.vault.getConfig("settingsPopoutWindow") !== false); this.failure(error); }).finally(() => { this.pending.delete(operation); toggle.setDisabled(false); });
+      const operation = configuration.update("app", data => { if (!sourceCurrent()) { throw new Error("The Settings preference belongs to an inactive vault or configuration owner."); } data.settingsPopoutWindow = value; });
+      this.pending.add(operation); return operation.catch(error => {
+        if (current()) { toggle.setValue(vault.getConfig("settingsPopoutWindow") !== false); this.failure(error); }
+        else { reportError(error); }
+      }).finally(() => { this.pending.delete(operation); if (current()) { toggle.setDisabled(false); } });
     });
+    this.recoverGeneral = () => {
+      // Only the controller's explicit recovery may hand this same row to the
+      // owned main document. Arbitrary adoption or a retired source stays inert.
+      if (!sourceCurrent() || this.generalRow !== row || !this.pageHost.contains(row) || !this.dialogHost.contains(this.containerEl)
+        || row.ownerDocument !== document || this.containerEl.ownerDocument !== document) { return; }
+      doc = document;
+      toggle.setValue(vault.getConfig("settingsPopoutWindow") !== false).setDisabled(!root);
+    };
     row.append(info, controls); container.append(row);
     // Parsed HTML populates template.content; Blazor creates ordinary child
     // nodes through DOM APIs. Both hosts must retain the existing About text.

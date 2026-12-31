@@ -1,0 +1,259 @@
+{
+  "status": "failed",
+  "sourceFingerprint": "91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583",
+  "sourceInputs": 1389,
+  "runtime": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\runtime-hosts-3.json",
+  "driverSha256": "a009fdc83ad0691e098d0644575e0ee3bc6f10e131c79a0139f8eb0d03b600f3",
+  "helper": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\hidden-session.mjs",
+    "sha256": "d45d784da9a0a062a560727649dd591aaf1c6d43af032d7fc9ec2f616eea7959"
+  },
+  "fixture": "Synthetic local native/genuine OPFS/verified cached Git blobs; original1.12.7 static component evidence is separate. No original full-app or deployment claim.",
+  "seed": [
+    {
+      "path": "Home.md",
+      "bytes": 76,
+      "sha256": "ec982ee31ee5cfc1186327855851b084496bffbf0eb30e9eab404cfc46c9760b"
+    },
+    {
+      "path": "Raw.md",
+      "bytes": 63,
+      "sha256": "2d680ad9fa03d8b08a9dfacc2a4ed99dfc5a3bcd909727303c2847bc690fc0e0"
+    },
+    {
+      "path": "VaultLogical.md",
+      "bytes": 23,
+      "sha256": "ad0ca29753f47fb454bc63d9141d64aa14071b8b359e916b07e66cb8ddf75f1f"
+    },
+    {
+      "path": ".obsidian/app.json",
+      "bytes": 223,
+      "sha256": "02da062e26896ae00da83929e9ce33c04b31095823fa5b960c74809e3eb62492"
+    },
+    {
+      "path": ".obsidian/core-plugins.json",
+      "bytes": 26,
+      "sha256": "db9cb5e99c408b53721c9766d9aa03c8d1868cf04c845449684349756f9092dd"
+    },
+    {
+      "path": ".obsidian/appearance.json",
+      "bytes": 30,
+      "sha256": "a80770e1e159d4e9074b88d3a1123e301e1ded4540184ef96ff81cd90906e12e"
+    },
+    {
+      "path": ".obsidian/workspace.json",
+      "bytes": 504,
+      "sha256": "0f9bd47638ac5bb980ee0e35b0be59c4d9629b5f855564190ba6dc003f1582a5"
+    },
+    {
+      "path": ".obsidian/adapter-raw/Hidden.txt",
+      "bytes": 63,
+      "sha256": "2d680ad9fa03d8b08a9dfacc2a4ed99dfc5a3bcd909727303c2847bc690fc0e0"
+    },
+    {
+      "path": ".alternate/app.json",
+      "bytes": 224,
+      "sha256": "c8d3cd693eaee0d20be9896c11dcdf736c9f398bd203e16d7c8c5c1f29379608"
+    },
+    {
+      "path": ".alternate/core-plugins.json",
+      "bytes": 26,
+      "sha256": "db9cb5e99c408b53721c9766d9aa03c8d1868cf04c845449684349756f9092dd"
+    },
+    {
+      "path": ".alternate/appearance.json",
+      "bytes": 30,
+      "sha256": "a80770e1e159d4e9074b88d3a1123e301e1ded4540184ef96ff81cd90906e12e"
+    },
+    {
+      "path": ".alternate/workspace.json",
+      "bytes": 504,
+      "sha256": "0f9bd47638ac5bb980ee0e35b0be59c4d9629b5f855564190ba6dc003f1582a5"
+    },
+    {
+      "path": ".alternate/adapter-raw/Hidden.txt",
+      "bytes": 63,
+      "sha256": "2d680ad9fa03d8b08a9dfacc2a4ed99dfc5a3bcd909727303c2847bc690fc0e0"
+    }
+  ],
+  "hosts": {
+    "native": {
+      "status": "running",
+      "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-1\\native\\fixture",
+      "profile": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-1\\native\\profile",
+      "name": "Budget-7abb8116-2a8b-4312-a640-30225e33a060",
+      "localId": "browser-vault:110248db-a083-47fe-8b19-fefbc459fcb7",
+      "cache": null,
+      "processes": {
+        "current": {
+          "status": "failed",
+          "sourceFingerprint": "91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583",
+          "externalRequests": [],
+          "probe": {
+            "root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-1\\native\\fixture",
+            "configurationOwner": "b743be1080a84129810208111533bcb3",
+            "configDir": ".alternate",
+            "readOnly": false,
+            "phase": "current",
+            "checks": [
+              "Actual public adapter text/binary reads retain both leading markers and embedded Unicode while ordinary Vault stays logical.",
+              "Actual public process sees raw BOMs; exact writes add/remove them, and text/process/binary append share byte-exact FIFO.",
+              "Ordinary Vault writes remain logical/BOM-preserving; complete opaque configuration adopts the exact public adapter bytes."
+            ],
+            "expected": {
+              "Raw.md": "# Exact caller text Ω\r\nBOM removal is explicit.\r\nCompleted raw adapter operations without changing the note through its editor.\r\n",
+              ".alternate/adapter-raw/Hidden.txt": "# Exact caller text Ω\r\nBOM removal is explicit.\r\nCompleted raw adapter operations without changing the note through its editor.\r\n",
+              "VaultLogical.md": "﻿# Logical edit preserves its existing marker\r\n",
+              ".alternate/app.json": "{\"settingsPopoutWindow\":false,\"markdownAutosave\":false,\"livePreview\":false,\"marker\":\".alternate\",\"future\":{\"keep\":[null,\"Ω\",{\"exact\":\"Café\"}]},\"adapterRaw\":\"acknowledged\",\"opaqueAdapter\":{\"keep\":[null,\"Ω\",\"Café\"]}}\r\n"
+            },
+            "ordinaryLogicalText": "# Exact caller text Ω\r\nBOM removal is explicit.\r\nCompleted raw adapter operations without changing the note through its editor.\r\n",
+            "hiddenHasTFile": false,
+            "boundary": {
+              "externalFetches": [],
+              "pickerCalls": 0,
+              "clipboardCalls": [],
+              "externalOpens": [],
+              "internalSettingsPopupRefusals": []
+            }
+          },
+          "stored": [
+            {
+              "path": "Home.md",
+              "bytes": 76,
+              "sha256": "ec982ee31ee5cfc1186327855851b084496bffbf0eb30e9eab404cfc46c9760b"
+            },
+            {
+              "path": ".obsidian/app.json",
+              "bytes": 223,
+              "sha256": "02da062e26896ae00da83929e9ce33c04b31095823fa5b960c74809e3eb62492"
+            },
+            {
+              "path": ".obsidian/core-plugins.json",
+              "bytes": 26,
+              "sha256": "db9cb5e99c408b53721c9766d9aa03c8d1868cf04c845449684349756f9092dd"
+            },
+            {
+              "path": ".obsidian/appearance.json",
+              "bytes": 30,
+              "sha256": "a80770e1e159d4e9074b88d3a1123e301e1ded4540184ef96ff81cd90906e12e"
+            },
+            {
+              "path": ".obsidian/workspace.json",
+              "bytes": 504,
+              "sha256": "0f9bd47638ac5bb980ee0e35b0be59c4d9629b5f855564190ba6dc003f1582a5"
+            },
+            {
+              "path": ".obsidian/adapter-raw/Hidden.txt",
+              "bytes": 63,
+              "sha256": "2d680ad9fa03d8b08a9dfacc2a4ed99dfc5a3bcd909727303c2847bc690fc0e0"
+            },
+            {
+              "path": ".alternate/core-plugins.json",
+              "bytes": 26,
+              "sha256": "db9cb5e99c408b53721c9766d9aa03c8d1868cf04c845449684349756f9092dd"
+            },
+            {
+              "path": ".alternate/appearance.json",
+              "bytes": 30,
+              "sha256": "a80770e1e159d4e9074b88d3a1123e301e1ded4540184ef96ff81cd90906e12e"
+            },
+            {
+              "path": ".alternate/workspace.json",
+              "bytes": 504,
+              "sha256": "0f9bd47638ac5bb980ee0e35b0be59c4d9629b5f855564190ba6dc003f1582a5"
+            },
+            {
+              "path": "Raw.md",
+              "bytes": 130,
+              "sha256": "3e672f1f0c0616b54050cfd73c47ceaed1464b38fa71e54b9c9367a00c4e2084"
+            },
+            {
+              "path": ".alternate/adapter-raw/Hidden.txt",
+              "bytes": 130,
+              "sha256": "3e672f1f0c0616b54050cfd73c47ceaed1464b38fa71e54b9c9367a00c4e2084"
+            },
+            {
+              "path": "VaultLogical.md",
+              "bytes": 49,
+              "sha256": "c498c624a3d496fe3d3ee208d1a2a5b7f5b3260c197a9d284e260b2c6a9fe179"
+            },
+            {
+              "path": ".alternate/app.json",
+              "bytes": 222,
+              "sha256": "76c83b3f227a684a1fc911b8da10445218c1881702af4d1421b9f7ae99645b56"
+            }
+          ],
+          "nativeFileUrl": "file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-adapters-2026-12-30b/.runtime/native-exit-diagnostic-1/native/fixture/Raw.md",
+          "capture": {
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-1\\native\\current\\raw-adapter-source.png",
+            "sha256": "cb0b6df8eeb9f94126883a507f78cdd7b66f68c17af5ad59a36a4a58f51e4790",
+            "bytes": 32962,
+            "geometry": {
+              "x": 345,
+              "y": 156.00625610351562,
+              "width": 935,
+              "height": 135.0625,
+              "viewport": {
+                "width": 1280,
+                "height": 900
+              },
+              "text": "⌄\n⌄\n# Exact caller text Ω\nBOM removal is explicit.\nCompleted raw adapter operations without changing the note through its editor.\n\n"
+            },
+            "reviewed": false,
+            "caption": "Synthetic local native current: actual Source editor after public adapter raw-byte checks. Full BOM/byte, configuration and readonly results are in the bound probe/report; image alone does not establish backend parity or deployment."
+          },
+          "error": "Error: Process observer did not initialize: {\"exit\":{\"code\":1,\"signal\":null},\"text\":\"File D:\\\\Source\\\\RonSijm\\\\RonSijm.Slopsidian\\\\Code\\\\.runtime\\\\continuation-adapters-2026-12-30b\\\\.runtime\\\\watch-owned-process-\\r\\nexits.ps1 cannot be loaded because running scripts is disabled on this system. For more information, see \\r\\nabout_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.\\r\\n    + CategoryInfo          : SecurityError: (:) [], ParentContainsErrorRecordException\\r\\n    + FullyQualifiedErrorId : UnauthorizedAccess\\r\\n\"}\n    at beginNativeExitTrace (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-adapters-2026-12-30b/.runtime/native-exit-trace.mjs:25:35)\n    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-adapters-2026-12-30b/.runtime/adapter-native-shutdown-diagnostic.mjs:200:23",
+          "failureDom": {
+            "url": "http://127.0.0.1:57953/",
+            "root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-1\\native\\fixture",
+            "changingVault": false,
+            "coreBusy": false,
+            "layoutReady": true,
+            "metadataPending": false,
+            "metadataError": null,
+            "settingsClosing": false,
+            "settingsCommitting": false,
+            "dialogs": [],
+            "header": {
+              "disabled": false,
+              "top": "<svg class=\"svg-icon lucide-folder\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><use href=\"lucide-icons.svg#folder\"></use></svg>"
+            }
+          },
+          "session": {
+            "host": "native",
+            "status": "failed",
+            "startedAt": "2026-12-30T20:42:39.235Z",
+            "mode": "background",
+            "exceptions": [],
+            "consoleErrors": [],
+            "dialogs": [],
+            "pid": 55472,
+            "shellMs": 1548.1475999999998,
+            "error": "Error: Process observer did not initialize: {\"exit\":{\"code\":1,\"signal\":null},\"text\":\"File D:\\\\Source\\\\RonSijm\\\\RonSijm.Slopsidian\\\\Code\\\\.runtime\\\\continuation-adapters-2026-12-30b\\\\.runtime\\\\watch-owned-process-\\r\\nexits.ps1 cannot be loaded because running scripts is disabled on this system. For more information, see \\r\\nabout_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.\\r\\n    + CategoryInfo          : SecurityError: (:) [], ParentContainsErrorRecordException\\r\\n    + FullyQualifiedErrorId : UnauthorizedAccess\\r\\n\"}\n    at beginNativeExitTrace (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-adapters-2026-12-30b/.runtime/native-exit-trace.mjs:25:35)\n    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-adapters-2026-12-30b/.runtime/adapter-native-shutdown-diagnostic.mjs:200:23"
+          }
+        }
+      },
+      "captures": [
+        {
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-1\\native\\current\\raw-adapter-source.png",
+          "sha256": "cb0b6df8eeb9f94126883a507f78cdd7b66f68c17af5ad59a36a4a58f51e4790",
+          "bytes": 32962,
+          "geometry": {
+            "x": 345,
+            "y": 156.00625610351562,
+            "width": 935,
+            "height": 135.0625,
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "text": "⌄\n⌄\n# Exact caller text Ω\nBOM removal is explicit.\nCompleted raw adapter operations without changing the note through its editor.\n\n"
+          },
+          "reviewed": false,
+          "caption": "Synthetic local native current: actual Source editor after public adapter raw-byte checks. Full BOM/byte, configuration and readonly results are in the bound probe/report; image alone does not establish backend parity or deployment."
+        }
+      ]
+    }
+  },
+  "error": "Error: Process observer did not initialize: {\"exit\":{\"code\":1,\"signal\":null},\"text\":\"File D:\\\\Source\\\\RonSijm\\\\RonSijm.Slopsidian\\\\Code\\\\.runtime\\\\continuation-adapters-2026-12-30b\\\\.runtime\\\\watch-owned-process-\\r\\nexits.ps1 cannot be loaded because running scripts is disabled on this system. For more information, see \\r\\nabout_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.\\r\\n    + CategoryInfo          : SecurityError: (:) [], ParentContainsErrorRecordException\\r\\n    + FullyQualifiedErrorId : UnauthorizedAccess\\r\\n\"}\n    at beginNativeExitTrace (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-adapters-2026-12-30b/.runtime/native-exit-trace.mjs:25:35)\n    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-adapters-2026-12-30b/.runtime/adapter-native-shutdown-diagnostic.mjs:200:23"
+}

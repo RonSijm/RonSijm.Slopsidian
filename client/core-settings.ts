@@ -129,12 +129,19 @@ export class CoreSettings {
 
   // An unsaved draft keeps the baseline it was opened with; an external change is announced, never merged.
   private markStale(): void {
+    const state = this.selected ? this.core.state(this.selected) : null;
+    for (const input of this.host.querySelectorAll<HTMLElement>("[data-core-field]")) {
+      const field = state?.fields.find(field => field.key === input.dataset.coreField);
+      const row = input.closest<HTMLElement>(".core-setting-field");
+      if (row) { row.hidden = !field || field.visible === false; }
+    }
+    const save = this.host.querySelector<HTMLButtonElement>("[data-core-save]"); if (save) { save.disabled = true; }
     if (this.host.querySelector("[data-core-stale]")) { return; }
     const notice = this.document.createElement("p");
     notice.className = "plugin-error";
     notice.dataset.coreStale = "";
     notice.setAttribute("role", "status");
-    notice.textContent = "These settings changed on disk after you started editing. Saving is refused until you go back and reopen them; your edits are not merged.";
+    notice.textContent = "These settings or available controls changed after you started editing. Go back and reopen them before saving; your edits are retained here and are not merged.";
     this.host.prepend(notice);
   }
 
@@ -221,6 +228,9 @@ export class CoreSettings {
     const form = this.document.createElement("form");
     form.dataset.coreForm = id;
     const baseline = state.settingsVersion ?? null;
+    const fields = JSON.stringify(state.fields), vault = this.core.app.vault, root = vault.rootPath, adapter = vault.adapter, configDir = vault.configDir;
+    const current = (): boolean => this.selected === id && this.host.contains(form) && this.core.app.vault === vault && vault.rootPath === root && vault.adapter === adapter && vault.configDir === configDir
+      && !this.core.app.changingVault && this.core.isEnabled(id) && (this.core.state(id).settingsVersion ?? null) === baseline && JSON.stringify(this.core.state(id).fields) === fields;
     form.addEventListener("input", () => { this.draft = true; });
     form.addEventListener("change", () => { this.draft = true; });
     form.addEventListener("click", event => { const target = event.target as HTMLButtonElement | null; if (target?.tagName === "BUTTON" && target.type === "button") { this.draft = true; } });
@@ -325,8 +335,10 @@ export class CoreSettings {
     form.appendChild(save);
     form.addEventListener("submit", event => {
       event.preventDefault();
+      if (!current()) { return; }
       const values = Object.fromEntries([...inputs].map(([key, read]) => [key, read()]));
       this.run(async () => {
+        if (!current()) { return; }
         if (id === "webviewer") { clipDefaults(values); readerAppearance(values); }
         await this.core.saveSettings(id, values, baseline);
       });

@@ -31,6 +31,12 @@ test("a saved independent workspace wins without reading or validating the origi
   const result = await startupWorkspace("vault-A", io({ saved: async () => layout, original() { throw Error("Original must not be read"); }, validate() { throw Error("Saved layout already validated by its host"); } }));
   assert.equal(result.layout, layout); assert.equal(result.source, "local");
 });
+test("workspace import records and diagnoses the selected configuration folder", async () => {
+  const result = await startupWorkspace("vault-A", io(), ".alternate");
+  assert.equal(result.layout.views["workspace-startup"].source, ".alternate/workspace.json");
+  const failure = await startupWorkspace("vault-A", io({ original: async () => { throw Error("unreadable selected folder"); } }), ".alternate");
+  assert.match(failure.error.message, /\.alternate\/workspace\.json/); assert.doesNotMatch(failure.error.message, /\.obsidian/);
+});
 test("unreadable independent layouts propagate their recovery error instead of importing over them", async () => {
   const failure = new Error("Saved workspace is corrupt"); let reads = 0;
   await assert.rejects(startupWorkspace("vault-A", io({ saved: async () => { throw failure; }, original: async () => { reads++; } })), error => error === failure);

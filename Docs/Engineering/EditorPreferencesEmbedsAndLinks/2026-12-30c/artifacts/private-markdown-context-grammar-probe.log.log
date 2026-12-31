@@ -1,0 +1,17 @@
+{"text":"[Label][MiXeD] and [mixed][] and [MIXED]\n\n[mixed]: <https://EXAMPLE.com/first> \"title\"\n[MIXED]: https://example.com/second\n","tree":"Document(Paragraph(Link(LinkMark,LinkMark,LinkLabel),Link(LinkMark,LinkMark,LinkLabel),Link(LinkMark,LinkMark)),LinkReference(LinkLabel,LinkMark,URL,LinkTitle),LinkReference(LinkLabel,LinkMark,URL))"}
+{"name":"Link","from":0,"to":14,"children":[{"name":"LinkMark","from":0,"to":1,"text":"["},{"name":"LinkMark","from":6,"to":7,"text":"]"},{"name":"LinkLabel","from":7,"to":14,"text":"[MiXeD]"}]}
+{"name":"Link","from":19,"to":28,"children":[{"name":"LinkMark","from":19,"to":20,"text":"["},{"name":"LinkMark","from":25,"to":26,"text":"]"},{"name":"LinkLabel","from":26,"to":28,"text":"[]"}]}
+{"name":"Link","from":33,"to":40,"children":[{"name":"LinkMark","from":33,"to":34,"text":"["},{"name":"LinkMark","from":39,"to":40,"text":"]"}]}
+{"name":"LinkReference","from":42,"to":86,"children":[{"name":"LinkLabel","from":42,"to":49,"text":"[mixed]"},{"name":"LinkMark","from":49,"to":50,"text":":"},{"name":"URL","from":51,"to":78,"text":"<https://EXAMPLE.com/first>"},{"name":"LinkTitle","from":79,"to":86,"text":"\"title\""}]}
+{"name":"LinkReference","from":87,"to":122,"children":[{"name":"LinkLabel","from":87,"to":94,"text":"[MIXED]"},{"name":"LinkMark","from":94,"to":95,"text":":"},{"name":"URL","from":96,"to":122,"text":"https://example.com/second"}]}
+{"text":"before www.example.com <https://EXAMPLE.com> person@example.com after","tree":"Document(Paragraph(URL,Autolink(LinkMark,URL,LinkMark),URL))"}
+{"name":"Autolink","from":23,"to":44,"children":[{"name":"LinkMark","from":23,"to":24,"text":"<"},{"name":"URL","from":24,"to":43,"text":"https://EXAMPLE.com"},{"name":"LinkMark","from":43,"to":44,"text":">"}]}
+{"text":"[internal](Folder/A\\(B\\).md)","tree":"Document(Paragraph(Link(LinkMark,LinkMark,LinkMark,URL,LinkMark)))"}
+{"name":"Link","from":0,"to":28,"children":[{"name":"LinkMark","from":0,"to":1,"text":"["},{"name":"LinkMark","from":9,"to":10,"text":"]"},{"name":"LinkMark","from":10,"to":11,"text":"("},{"name":"URL","from":11,"to":27,"text":"Folder/A\\(B\\).md"},{"name":"LinkMark","from":27,"to":28,"text":")"}]}
+{"text":"[caption][ Ω\tMiXeD ]\n\n[ω mixed]: https://example.com/ref\n","tree":"Document(Paragraph(Link(LinkMark,LinkMark,LinkLabel)),LinkReference(LinkLabel,LinkMark,URL))"}
+{"name":"Link","from":0,"to":20,"children":[{"name":"LinkMark","from":0,"to":1,"text":"["},{"name":"LinkMark","from":8,"to":9,"text":"]"},{"name":"LinkLabel","from":9,"to":20,"text":"[ Ω\tMiXeD ]"}]}
+{"name":"LinkReference","from":22,"to":56,"children":[{"name":"LinkLabel","from":22,"to":31,"text":"[ω mixed]"},{"name":"LinkMark","from":31,"to":32,"text":":"},{"name":"URL","from":33,"to":56,"text":"https://example.com/ref"}]}
+{"text":"[[A]] [[B]] ^[inline [^missing]]","tree":"Document(Paragraph(Link(LinkMark,LinkMark),Link(LinkMark,LinkMark),Link(LinkMark,LinkMark)))"}
+{"name":"Link","from":1,"to":4,"children":[{"name":"LinkMark","from":1,"to":2,"text":"["},{"name":"LinkMark","from":3,"to":4,"text":"]"}]}
+{"name":"Link","from":7,"to":10,"children":[{"name":"LinkMark","from":7,"to":8,"text":"["},{"name":"LinkMark","from":9,"to":10,"text":"]"}]}
+{"name":"Link","from":21,"to":31,"children":[{"name":"LinkMark","from":21,"to":22,"text":"["},{"name":"LinkMark","from":30,"to":31,"text":"]"}]}

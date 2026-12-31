@@ -80,7 +80,7 @@ public sealed partial class VaultService
             RequireFileOperationRoot(request.Root);
             if (request.Edits is not { Count: > 0 and <= FileOperationEditLimit })
             {
-                throw new VaultException("Provide between 1 and " + FileOperationEditLimit + " Markdown/Canvas edits in one file operation.");
+                throw new VaultException("Provide between 1 and " + FileOperationEditLimit + " Markdown/Canvas/Bases edits in one file operation.");
             }
 
             return await ExecuteFileOperationAsync(null, null, null, request.Edits, cancellationToken);
@@ -214,6 +214,7 @@ public sealed partial class VaultService
             var sourcePath = FileOperationRelativePath(source);
             var manifest = RequireManifest(request.Manifest, sourcePath);
             var tree = EnumerateFolderTree(source);
+            if (request.Folders is not null) { CompareRemovalDirectories(tree, sourcePath, request.Folders); }
             var identities = new List<(string Path, FileIdentity Identity)>();
             Microsoft.Win32.SafeHandles.SafeFileHandle? folderHandle = null;
             SystemTrashResult result;
@@ -400,7 +401,7 @@ public sealed partial class VaultService
         }
 
         var edits = ValidateFileOperationEdits(sourcePath, destination, requestedEdits);
-        var transactionBase = Path.Combine(RequireRoot(), ".obsidian", "vault-dotnet-transactions");
+        var transactionBase = Path.Combine(ConfigurationDirectoryPath(), "vault-dotnet-transactions");
         ValidateFileOperationDirectory(transactionBase);
         var inputs = new List<FileOperationInput>();
         FileOperationTransaction? transaction = null;
@@ -511,7 +512,7 @@ public sealed partial class VaultService
     {
         if (edits.Count > FileOperationEditLimit)
         {
-            throw new VaultException("A file operation supports up to " + FileOperationEditLimit + " Markdown/Canvas edits.");
+            throw new VaultException("A file operation supports up to " + FileOperationEditLimit + " Markdown/Canvas/Bases edits.");
         }
 
         var result = new Dictionary<string, VaultFileEdit>(StringComparer.OrdinalIgnoreCase);
@@ -519,7 +520,7 @@ public sealed partial class VaultService
         {
             if (edit is null || edit.Content is null)
             {
-                throw new VaultException("Each reference edit must include a Markdown/Canvas path, version, and string content.");
+                throw new VaultException("Each reference edit must include a Markdown/Canvas/Bases path, version, and string content.");
             }
 
             if (edit.Create)
@@ -536,7 +537,7 @@ public sealed partial class VaultService
             var path = Resolve(edit.Path);
             if (!IsFileOperationText(path))
             {
-                throw new VaultException("Reference content edits are only supported for Markdown notes and Canvas files.");
+                throw new VaultException("Reference content edits are only supported for Markdown notes, Canvas files and Bases files.");
             }
 
             if (!result.TryAdd(path, edit))
@@ -601,7 +602,7 @@ public sealed partial class VaultService
     private static bool IsFileOperationText(string path)
     {
         var extension = Path.GetExtension(path);
-        return string.Equals(extension, ".md", StringComparison.OrdinalIgnoreCase) || string.Equals(extension, ".canvas", StringComparison.OrdinalIgnoreCase);
+        return string.Equals(extension, ".md", StringComparison.OrdinalIgnoreCase) || string.Equals(extension, ".canvas", StringComparison.OrdinalIgnoreCase) || string.Equals(extension, ".base", StringComparison.OrdinalIgnoreCase);
     }
 
     private string FileOperationRelativePath(string path) => Path.GetRelativePath(RequireRoot(), path).Replace('\\', '/');
@@ -725,7 +726,7 @@ public sealed partial class VaultService
                 }
                 catch (DecoderFallbackException)
                 {
-                    throw new VaultException("Reference edits require valid UTF-8 Markdown/Canvas files.", StatusCodes.Status422UnprocessableEntity);
+                    throw new VaultException("Reference edits require valid UTF-8 Markdown/Canvas/Bases files.", StatusCodes.Status422UnprocessableEntity);
                 }
             }
 

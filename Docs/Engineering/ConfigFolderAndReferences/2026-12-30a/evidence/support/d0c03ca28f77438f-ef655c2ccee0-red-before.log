@@ -1,0 +1,118 @@
+✖ sparse file rewrite never reads a catalog when the exact parsed note has no references (21.3419ms)
+✖ sparse folder rewrite never reads a catalog when the exact parsed note has no references (2.4877ms)
+✖ sparse section rewrite never reads a catalog when the exact parsed note has no references (1.0541ms)
+✖ sparse relocation rewrite never reads a catalog when the exact parsed note has no references (1.128ms)
+✖ dense prepared file planning bounds catalog reads linearly across two hundred linked notes (309.3508ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 685.0759
+
+✖ failing tests:
+
+test at tests\link-rewrite-scaling.test.mjs:11:60
+✖ sparse file rewrite never reads a catalog when the exact parsed note has no references (21.3419ms)
+  AssertionError [ERR_ASSERTION]: A zero-reference note must not enumerate its catalog
+      at get path (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/link-rewrite-scaling.test.mjs:12:156)
+      at createLinkResolver (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/link-rewrite-scaling-tests-VVggYI/links.mjs:996:23)
+      at rewriteLinks (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/link-rewrite-scaling-tests-VVggYI/links.mjs:1089:18)
+      at Module.rewriteFileLinks (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/link-rewrite-scaling-tests-VVggYI/links.mjs:1072:10)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/link-rewrite-scaling.test.mjs:13:30)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }
+
+test at tests\link-rewrite-scaling.test.mjs:11:60
+✖ sparse folder rewrite never reads a catalog when the exact parsed note has no references (2.4877ms)
+  AssertionError [ERR_ASSERTION]: A zero-reference note must not enumerate its catalog
+      at get path (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/link-rewrite-scaling.test.mjs:12:156)
+      at createLinkResolver (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/link-rewrite-scaling-tests-VVggYI/links.mjs:996:23)
+      at rewriteLinks (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/link-rewrite-scaling-tests-VVggYI/links.mjs:1089:18)
+      at Module.rewriteFolderLinks (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/link-rewrite-scaling-tests-VVggYI/links.mjs:1075:10)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/link-rewrite-scaling.test.mjs:14:32)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }
+
+test at tests\link-rewrite-scaling.test.mjs:11:60
+✖ sparse section rewrite never reads a catalog when the exact parsed note has no references (1.0541ms)
+  AssertionError [ERR_ASSERTION]: A zero-reference note must not enumerate its catalog
+      at get path (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/link-rewrite-scaling.test.mjs:12:156)
+      at createLinkResolver (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/link-rewrite-scaling-tests-VVggYI/links.mjs:996:23)
+      at rewriteLinks (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/link-rewrite-scaling-tests-VVggYI/links.mjs:1089:18)
+      at Module.rewriteSectionLinks (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/link-rewrite-scaling-tests-VVggYI/links.mjs:1081:10)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/link-rewrite-scaling.test.mjs:15:33)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }
+
+test at tests\link-rewrite-scaling.test.mjs:11:60
+✖ sparse relocation rewrite never reads a catalog when the exact parsed note has no references (1.128ms)
+  AssertionError [ERR_ASSERTION]: A zero-reference note must not enumerate its catalog
+      at get path (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/link-rewrite-scaling.test.mjs:12:156)
+      at createLinkResolver (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/link-rewrite-scaling-tests-VVggYI/links.mjs:996:23)
+      at rewriteLinks (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/link-rewrite-scaling-tests-VVggYI/links.mjs:1089:18)
+      at Module.relocateMarkdownLinks (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/link-rewrite-scaling-tests-VVggYI/links.mjs:1078:10)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/link-rewrite-scaling.test.mjs:16:36)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }
+
+test at tests\link-rewrite-scaling.test.mjs:19:1
+✖ dense prepared file planning bounds catalog reads linearly across two hundred linked notes (309.3508ms)
+  AssertionError [ERR_ASSERTION]: Catalog path reads must be linear, observed 720800
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/link-rewrite-scaling.test.mjs:22:34)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

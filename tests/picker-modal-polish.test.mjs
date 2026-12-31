@@ -144,10 +144,11 @@ function environment() {
 function key(key, options = {}) { return { key, ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, isComposing: false, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, stopPropagation() { this.stopped = true; }, ...options }; }
 function pickerFixture(commands = []) {
   const document = environment(), executed = [], created = [];
+  const owner = {};
   const hotkeyManager = new HotkeyManager({ dispatch: () => false });
   const picker = Object.create(DesktopUI.prototype);
   Object.assign(picker, {
-    app: { hotkeyManager, commands: { status: () => commands.map(command => ({ enabled: true, ...command })), execute: async id => executed.push(id) }, core: { state: () => ({ settings: { pinned: [] } }) } },
+    app: { hotkeyManager, vault: {rootPath: null, getAdapterOwner: () => owner}, workspace: {activeLeaf: {view: {}}}, commands: { commands: Object.fromEntries(commands.map(command => [command.id, command])), status: () => commands.map(command => ({ enabled: true, ...command })), execute: async id => executed.push(id) }, core: { isEnabled: () => true, state: () => ({ settings: { pinned: [] } }) } },
     picker: document.createElement("dialog"), input: document.createElement("input"), results: document.createElement("div"), caption: document.createElement("h2"), instructions: document.createElement("div"),
     items: [], visible: [], selection: 0, createSwitcherNote: async (...args) => created.push(args),
   });
@@ -239,9 +240,27 @@ test("Ordinary picker arrows wrap and Enter retains command, new-tab and explici
   f.picker.onPickerKeyDown(key("ArrowDown")); assert.equal(f.picker.selection, 0);
   f.picker.onPickerKeyDown(key("Enter")); assert.deepEqual(f.executed, ["one"]); assert.equal(f.picker.picker.open, false);
   let newTab; f.picker.picker.dataset.picker = "files"; f.picker.picker.showModal(); f.picker.visible = [{ action: async value => { newTab = value; } }];
-  f.picker.onPickerKeyDown(key("Enter", { ctrlKey: true })); assert.equal(newTab, true);
+  f.picker.onPickerKeyDown(key("Enter", { ctrlKey: true })); assert.equal(newTab, "tab");
   f.picker.picker.showModal(); f.picker.input.value = "New <literal>"; f.picker.onPickerKeyDown(key("Enter", { shiftKey: true }));
   assert.deepEqual(f.created, [["New <literal>", false]]);
+});
+
+test("Quick switcher uses native tab, split and window modifier intents without treating modified window-open as creation", async () => {
+  const f = pickerFixture(), opened = []; f.picker.picker.dataset.picker = "files";
+  for (const [values, expected] of [[{}, false], [{ ctrlKey: true }, "tab"], [{ ctrlKey: true, altKey: true }, "split"], [{ ctrlKey: true, altKey: true, shiftKey: true }, "window"]]) {
+    f.picker.picker.showModal(); f.picker.visible = [{ action: async pane => opened.push(pane) }]; f.picker.onPickerKeyDown(key("Enter", values)); await Promise.resolve();
+    assert.equal(opened.at(-1), expected);
+  }
+  f.picker.picker.showModal(); f.picker.input.value = "Explicit new note"; f.picker.onPickerKeyDown(key("Enter", { ctrlKey: true, shiftKey: true }));
+  assert.deepEqual(f.created, [["Explicit new note", "tab"]]); assert.equal(opened.length, 4);
+});
+
+test("Quick switcher actual result rows dispatch middle-click and modifier intent once with current row ownership", async () => {
+  const f = pickerFixture(), opened = []; f.picker.picker.dataset.picker = "files"; f.picker.picker.showModal();
+  f.picker.items = [{ id: "file", name: "Note", path: "Note.md", detail: "Note.md", action: async pane => opened.push(pane) }]; f.picker.input.value = "Note"; f.picker.renderResults();
+  const row = f.picker.results.children[0], middle = { button: 1, preventDefault() { this.prevented = true; } }; assert.equal(row.dataset.switcherPath, "Note.md"); row.fire("auxclick", middle); await Promise.resolve(); assert.equal(middle.prevented, true); assert.deepEqual(opened, ["tab"]);
+  row.fire("click", { ctrlKey: true, altKey: true }); await Promise.resolve(); assert.deepEqual(opened, ["tab"], "closed owner blocks a second dispatch");
+  f.picker.picker.showModal(); f.picker.renderResults(); f.picker.results.children[0].fire("click", { ctrlKey: true, altKey: true }); await Promise.resolve(); assert.deepEqual(opened, ["tab", "split"]);
 });
 
 test("Current custom, disabled, restored and plugin hotkeys are rendered from the real manager", () => {
@@ -253,7 +272,7 @@ test("Current custom, disabled, restored and plugin hotkeys are rendered from th
   f.hotkeyManager.setHotkeys("command", [{ modifiers: ["Ctrl", "Shift"], key: "L" }, { modifiers: ["Alt"], key: "Q" }]); f.picker.renderResults();
   assert.deepEqual(labels("command"), ["Ctrl+Shift+L", "Alt+Q"]);
   f.picker.input.value = "shift"; f.picker.renderResults();
-  assert.deepEqual(f.picker.results.querySelectorAll(".suggestion-highlight").map(node => node.textContent), ["Shift"]);
+  assert.equal(f.picker.visible.length, 0, "Shortcut labels remain auxiliary; the native palette matches command names.");
   f.picker.input.value = "";
   f.hotkeyManager.disableHotkeys("command"); f.picker.renderResults(); assert.deepEqual(labels("command"), []);
   f.hotkeyManager.removeHotkeys("command"); f.picker.renderResults(); assert.deepEqual(labels("command"), ["Ctrl+P"]);
@@ -307,7 +326,7 @@ test("Literal highlighting preserves ranking, complete labels, file paths and se
   assert.deepEqual(f.picker.results.children[0].querySelectorAll(".suggestion-highlight").map(node => node.textContent), ["Open", "note"]);
   f.picker.input.value = "<img"; f.picker.renderResults(); const literal = f.picker.results.children[0];
   assert.equal(literal.querySelector(".suggestion-title").textContent, "<img src=x onerror=alert(1)>"); assert.equal(literal.querySelectorAll("img,script").length, 0);
-  f.picker.picker.dataset.picker = "files"; f.picker.items = [{ id: "path", name: "Note", detail: "Folder/Note.md", action: async () => {} }];
+  f.picker.picker.dataset.picker = "files"; f.picker.items = [{ id: "path", name: "Note", path: "Folder/Note.md", detail: "Folder/Note.md", action: async () => {} }];
   f.picker.input.value = "folder note"; f.picker.renderResults();
   assert.equal(f.picker.results.children[0].querySelector(".suggestion-note").textContent, "Folder/Note.md"); assert.equal(f.picker.input.getAttribute("aria-activedescendant"), "desktop-suggestion-0");
 });
@@ -374,4 +393,65 @@ test("Modal initial focus uses the adopted active document and keeps existing ke
   assert.equal(modal.modalEl.ownerDocument, active); assert.equal(active.activeElement, input); assert.equal(original.activeElement, original.body);
   const tab = key("Tab"); active.defaultView.fire("keydown", tab); assert.equal(tab.defaultPrevented, true); assert.equal(active.activeElement, modal.modalEl.querySelector(".modal-close-button"));
   modal.close(); assert.equal(active.activeElement, before); assert.ok([...active.defaultView.listeners.values()].every(listeners => !listeners.size));
+});
+
+test("palette inventory, native name matching and pin/recent precedence retain current shortcut auxiliaries", async () => {
+  const commands = [{id: "z", name: "Zed"}, {id: "r", name: "Recent"}, {id: "short", name: "Open note"}, {id: "long", name: "Open daily note"}, {id: "disabled", name: "Disabled", enabled: false}];
+  const f = pickerFixture(commands), app = f.picker.app; app.vault.rootPath = "palette";
+  app.core.state = () => ({settings: {pinned: ["z", "long"]}}); let recent = ["r"]; app.loadLocalStorage = () => recent; app.saveLocalStorage = (_key, value) => {recent = value;};
+  f.hotkeyManager.addDefaultHotkeys("short", [{modifiers: ["Ctrl"], key: "Q"}]);
+  f.picker.openPicker("commands"); assert.deepEqual(f.picker.visible.map(item => item.id), ["z", "long", "r", "short"]);
+  assert.equal(f.picker.results.children[0].dataset.pinned, "true");
+  f.picker.input.value = "open note"; f.picker.renderResults(); assert.deepEqual(f.picker.visible.map(item => item.id), ["short", "long"]);
+  f.picker.input.value = "Ctrl+Q"; f.picker.renderResults(); assert.equal(f.picker.visible.length, 0);
+  f.picker.input.value = "open note"; f.picker.renderResults(); await f.picker.choose(0, false); assert.deepEqual(f.executed, ["short"]); assert.deepEqual(recent, ["short", "r"]);
+});
+test("palette retained results refuse replacement command, source owner, active view and persistence reentrancy", async () => {
+  for (const change of [
+    f => {f.picker.app.commands.commands.run = {id: "run", name: "Replacement"};},
+    f => {f.picker.app.vault.getAdapterOwner = () => ({});},
+    f => {f.picker.app.workspace.activeLeaf.view = {};},
+    f => {f.picker.app.vault.rootPath = "different";},
+    f => {f.document.defaultView.closed = true;},
+  ]) {
+    const f = pickerFixture([{id: "run", name: "Run"}]); f.picker.openPicker("commands"); const offered = f.picker.items[0]; change(f);
+    await assert.rejects(offered.action(false), /changed context/); assert.deepEqual(f.executed, []);
+  }
+  const f = pickerFixture([{id: "run", name: "Run"}]); f.picker.app.vault.rootPath = "palette";
+  f.picker.app.loadLocalStorage = () => []; f.picker.app.saveLocalStorage = () => {f.picker.app.workspace.activeLeaf.view = {};};
+  f.picker.openPicker("commands"); await assert.rejects(f.picker.items[0].action(false), /context changed/); assert.deepEqual(f.executed, []);
+});
+test("palette editor result retains exact source, selection and file identity through public execution", async () => {
+  for (const change of [editor => {editor.editor.cm.state = {...editor.editor.cm.state, doc: {}};}, editor => {editor.editor.cm.state = {...editor.editor.cm.state, selection: {}};}, editor => {editor.file = {path: "Replacement.md"};}]) {
+    const f = pickerFixture([{id: "edit", name: "Editor action", editorCallback() {}}]), file = {path: "Source.md"};
+    const editor = {editor: {cm: {state: {doc: {}, selection: {}}}}, file}; f.picker.app.workspace.activeEditor = editor;
+    f.picker.app.vault.getFileByPath = path => path === file.path ? file : null; f.picker.openPicker("commands"); const offered = f.picker.items[0]; change(editor);
+    await assert.rejects(offered.action(false), /changed context/); assert.deepEqual(f.executed, []);
+  }
+});
+test("palette Tab is contained while composed/default-handled keys retain their existing policy", () => {
+  const f = pickerFixture([{id: "run", name: "Run"}]); f.picker.openPicker("commands");
+  const tab = key("Tab"); f.picker.onPickerKeyDown(tab); assert.equal(tab.defaultPrevented, true); assert.equal(f.document.activeElement, f.picker.input);
+  const composed = key("Tab", {isComposing: true}); f.picker.onPickerKeyDown(composed); assert.equal(composed.defaultPrevented, false);
+});
+test("palette category prefixes retain the complete literal label and original match offsets", () => {
+  const f = pickerFixture([{id: "format", name: "Editor: Bold Ω"}]); f.picker.openPicker("commands");
+  f.picker.input.value = "bold"; f.picker.renderResults();
+  const title = f.picker.results.querySelector(".suggestion-title");
+  assert.equal(title.textContent, "Editor: Bold Ω"); assert.equal(title.querySelector(".suggestion-prefix").textContent, "Editor: ");
+  assert.deepEqual(title.querySelectorAll(".suggestion-highlight").map(node => node.textContent), ["Bold"]);
+});
+
+test("generic palette actions retain the pre-inventory document and selection lease", async () => {
+  for (const phase of ["during-inventory", "after-offer"]) {
+    const f = pickerFixture([{id: "format", name: "Format", checkCallback: () => true}]), file = {path: "Source.md"};
+    const editor = {editor: {cm: {state: {doc: {}, selection: {}}}}, file}; f.picker.app.workspace.activeEditor = editor;
+    f.picker.app.vault.getFileByPath = path => path === file.path ? file : null;
+    const status = f.picker.app.commands.status;
+    if (phase === "during-inventory") f.picker.app.commands.status = () => {editor.editor.cm.state = {...editor.editor.cm.state, doc: {}}; return status();};
+    f.picker.openPicker("commands"); const offered = f.picker.items[0];
+    if (phase === "after-offer") editor.editor.cm.state = {...editor.editor.cm.state, selection: {}};
+    let error; try {await offered.action(false);} catch (issue) {error = issue;}
+    assert.deepEqual(f.executed, [], phase + " must not retarget a generic editor command"); assert.match(error?.message ?? "", /changed context/);
+  }
 });

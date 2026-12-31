@@ -1,0 +1,40 @@
+{
+  "issue": "Slopsidian-dej.19",
+  "parentRemainsOpen": true,
+  "completed": [
+    {
+      "requirement": "Compare native expression corpus date/time/null/link/list/precision/error behavior",
+      "evidence": [
+        "native-before.json",
+        "native-current.json",
+        "native-context.json",
+        "native-lookup.json",
+        "builtin-signature-coverage.json"
+      ],
+      "limits": "Version1.12.7 selected components and declared ports; error/value classification, not identical localized error messages."
+    },
+    {
+      "requirement": "Implement missing functions and dependency updates without JavaScript escape paths",
+      "evidence": [
+        "delta.json",
+        "logs/bases-tests.log",
+        "logs/review-before.log",
+        "logs/review-after.log"
+      ],
+      "limits": "Fuelled/bounded regex and existing finite/prototype guards retained."
+    },
+    {
+      "requirement": "Verify dirty/external/large query results",
+      "evidence": [
+        "runtime.json",
+        "seed-files.json",
+        "image-review.json"
+      ],
+      "limits": "Two private local hidden hosts, real5000-row/dirty/Undo/external metadata workflows, not deployment."
+    }
+  ],
+  "open": [
+    "Dynamic expression/source reference rewriting. Existing reviewed source operations continue to refuse unsafe referenced/dynamic renames.",
+    "Broader latest-version/default-theme menus and UI/layout comparison."
+  ]
+}

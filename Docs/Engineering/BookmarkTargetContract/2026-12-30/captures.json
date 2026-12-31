@@ -1,0 +1,83 @@
+[
+  {
+    "path": "captures/before-modified-tab.png",
+    "sha256": "0988724ba72475c86f63f1e72e73895b5e50120b1c5fd431d355b1a5939e4b14",
+    "bytes": 40627,
+    "width": 1600,
+    "height": 1000,
+    "caption": "Prior immutable C5 native build, dark theme: the same Mod+Alt row gesture opens another tab in the Bookmarks group instead of an independent split.",
+    "reviewed": "Inspected the actual pixels for readable labels, clipping and visible principal state; 1600x1000 owned hidden viewport. Screenshot is a local synthetic fixture, not integration/deployment or original full-application proof."
+  },
+  {
+    "path": "captures/after-modified-split.png",
+    "sha256": "d46357a3526a87b71eae10b15cdb4343a03e993381e958a568754aa9230c2688",
+    "bytes": 66162,
+    "width": 1600,
+    "height": 1000,
+    "caption": "Final isolated native build, dark theme: Mod+Alt creates the real split at the right; the independent pinned dirty Peer remains unchanged.",
+    "reviewed": "Inspected the actual pixels for readable labels, clipping and visible principal state; 1600x1000 owned hidden viewport. Screenshot is a local synthetic fixture, not integration/deployment or original full-application proof."
+  },
+  {
+    "path": "captures/heading-hover-dark.png",
+    "sha256": "3694e8811b560e89ab1c48884e5a8aaea1319a5a5883a5e407702a8907e3e080",
+    "bytes": 57763,
+    "width": 1600,
+    "height": 1000,
+    "caption": "Final isolated native build: the registered Page preview is actually shown for the saved heading. The controlled unrelated draft remains unsaved.",
+    "reviewed": "Inspected the actual pixels for readable labels, clipping and visible principal state; 1600x1000 owned hidden viewport. Screenshot is a local synthetic fixture, not integration/deployment or original full-application proof."
+  },
+  {
+    "path": "captures/watched-rename-dark.png",
+    "sha256": "4cb9cc98d43572a44312d99c4e91b7846abdef882f7f571227dc9164eabe29fd",
+    "bytes": 64426,
+    "width": 1600,
+    "height": 1000,
+    "caption": "Observed adapter namespace rename updates file/heading/block labels to Renamed; later old-path reuse leaves those targets on the renamed original. Unknown future path metadata is retained.",
+    "reviewed": "Inspected the actual pixels for readable labels, clipping and visible principal state; 1600x1000 owned hidden viewport. Screenshot is a local synthetic fixture, not integration/deployment or original full-application proof."
+  },
+  {
+    "path": "captures/overview-light-opfs.png",
+    "sha256": "29a522892ef76abac9fed845a0664abe2d247efdacd03b2fd5a20b241bde59f0",
+    "bytes": 63555,
+    "width": 1600,
+    "height": 1000,
+    "caption": "Genuine local OPFS build, light theme: all six schemas, heading/block targets, duplicate records, intentionally missing/malformed targets, nested groups and opaque future item are visible.",
+    "reviewed": "Inspected the actual pixels for readable labels, clipping and visible principal state; 1600x1000 owned hidden viewport. Screenshot is a local synthetic fixture, not integration/deployment or original full-application proof."
+  },
+  {
+    "path": "captures/controller-roundtrip-light.png",
+    "sha256": "8e2854bc1518f4815c91a2278618a9dfaaffe87d11b8b708e7392975ec19f85d",
+    "bytes": 73631,
+    "width": 1600,
+    "height": 1000,
+    "caption": "Genuine OPFS after acknowledged add/edit/move/remove controller roundtrip: the exact original bookmark structure and the independent pinned draft are retained. The API receipts in runtime/current.json substantiate the write sequence.",
+    "reviewed": "Inspected the actual pixels for readable labels, clipping and visible principal state; 1600x1000 owned hidden viewport. Screenshot is a local synthetic fixture, not integration/deployment or original full-application proof."
+  },
+  {
+    "path": "captures/cache-only-graph.png",
+    "sha256": "b96e86d185b01b1498a805b40b4ab4357c5d65fce68988c88e66f8e4f4552eb3",
+    "bytes": 68328,
+    "width": 1600,
+    "height": 1000,
+    "caption": "Local synthetic cache-only repository fixture: a real saved Graph preset opens with its own options while the GitHub read-only indicator remains visible; no live repository or external request is used.",
+    "reviewed": "Inspected the actual pixels for readable labels, clipping and visible principal state; 1600x1000 owned hidden viewport. Screenshot is a local synthetic fixture, not integration/deployment or original full-application proof."
+  },
+  {
+    "path": "captures/fresh-process-block-light.png",
+    "sha256": "a90c4ac0c0ab2750d70be9453e7e0f3497d3a4122ac1dcb6bee4e2c4291fd115",
+    "bytes": 75498,
+    "width": 1600,
+    "height": 1000,
+    "caption": "Fresh hidden process, same original OPFS profile/origin without reseeding: renamed saved block preview and all opaque/nested records restore.",
+    "reviewed": "Inspected the actual pixels for readable labels, clipping and visible principal state; 1600x1000 owned hidden viewport. Screenshot is a local synthetic fixture, not integration/deployment or original full-application proof."
+  },
+  {
+    "path": "captures/same-root-acknowledged.png",
+    "sha256": "0f1532e3feac83e5c62d8507a6738f191885b6c52acc8fddce06c7dc6140da4e",
+    "bytes": 49259,
+    "width": 1600,
+    "height": 1000,
+    "caption": "Real same-root App.setVault probe after normal re-selection: the current scope reads the physically acknowledged earlier-scope record. The retired document never adopted it; the structured queue/receipt evidence is runtime/epochs.json.",
+    "reviewed": "Inspected the actual pixels for readable labels, clipping and visible principal state; 1600x1000 owned hidden viewport. Screenshot is a local synthetic fixture, not integration/deployment or original full-application proof."
+  }
+]

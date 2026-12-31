@@ -1,0 +1,1 @@
+function(){e.app.vault.setConfig("tabSize",4),t.setValue(4)}

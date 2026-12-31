@@ -67,17 +67,17 @@ test("stable worker identity survives insertion, direction, filtering and change
   const next = query([file("A.md", { status: "alpha" }), file("B.md", { status: "beta" }), file("C.md", { status: "charlie" })]);
   const beta = original.groups.find(group => group.label === "beta"), betaNext = next.groups.find(group => group.label === "beta");
   assert.notEqual(beta.key, betaNext.key); assert.equal(beta.identity, betaNext.identity);
-  const filtered = query([file("B.md", { status: "beta" }), file("C.md", { status: "charlie" })], { search: "B.md" });
+  const filtered = query([file("B.md", { status: "beta" }), file("C.md", { status: "charlie" })], { search: "B" });
   assert.equal(filtered.groups[0].identity, beta.identity);
   const descending = query([file("B.md", { status: "beta" }), file("C.md", { status: "charlie" })], {}, config().replace("direction: ASC", "direction: DESC"));
   assert.equal(descending.groups.find(group => group.label === "beta").identity, beta.identity);
 });
 
-test("worker identity separates display collisions and exposes canonical grouping property", () => {
+test("worker identity follows native loose groups and separates remaining display collisions", () => {
   const result = query([file("A.md", { status: 1 }), file("B.md", { status: "1" }), file("C.md", { status: 1 }), file("D.md", { status: null }), file("E.md", { status: "" }), file("F.md", { status: "No value" })], {}, config("", "status"));
   assert.equal(result.groupProperty, "note.status");
   const byPath = Object.fromEntries(result.rows.map(row => [row.path, result.groups.find(group => group.key === row.groupKey).identity]));
-  assert.equal(byPath["A.md"], byPath["C.md"]); assert.notEqual(byPath["A.md"], byPath["B.md"]);
+  assert.equal(byPath["A.md"], byPath["C.md"]); assert.equal(byPath["A.md"], byPath["B.md"]);
   assert.notEqual(byPath["D.md"], byPath["E.md"]); assert.notEqual(byPath["D.md"], byPath["F.md"]);
 });
 
@@ -223,7 +223,7 @@ test('a read-only transition refuses retained source, summary and property submi
   for (const action of ['source', 'summary', 'property']) {
     const f = readonlyView(); f.app.vault.readOnly = false; f.app.core.run = async action => action(); let processed = 0;
     f.app.vault.getFileByPath = () => ({ path: 'Row.md', name: 'Row.md' });
-    f.app.metadataCache = { getDocument: () => ({ cache: { errors: [], frontmatter: { amount: 2 } } }) };
+    f.app.metadataCache = { isUserIgnored: () => false, getDocument: () => ({ cache: { errors: [], frontmatter: { amount: 2 } } }) };
     f.app.metadataTypeManager = { getAssignedWidget: () => 'number' }; f.app.fileManager = { async processFrontMatter() { processed++; } };
     const summary = f.current.model.setSummary.bind(f.current.model); f.current.model.setSummary = (...args) => { f.calls.plan++; return summary(...args); };
     if (action === 'source') f.current.sourceDialog(); else if (action === 'summary') f.current.summaryDialog({ key: 'note.amount', label: 'Amount', summaryKind: 'number' }); else f.current.editProperty('Row.md', 'amount');
@@ -248,7 +248,7 @@ test('queued frontmatter edits recheck current writable dialog, root, note and p
     let selected = note, enabled = true, entered = 0, callbacks = 0, release;
     const gate = new Promise(resolve => { release = resolve; });
     f.app.vault.getFileByPath = () => selected; f.app.core.isEnabled = () => enabled; f.app.core.run = async action => action();
-    f.app.metadataCache = { getDocument: () => ({ cache: { errors: [], frontmatter: { ...properties } } }) }; f.app.metadataTypeManager = { getAssignedWidget: () => 'number' };
+    f.app.metadataCache = { isUserIgnored: () => false, getDocument: () => ({ cache: { errors: [], frontmatter: { ...properties } } }) }; f.app.metadataTypeManager = { getAssignedWidget: () => 'number' };
     f.app.fileManager = { async processFrontMatter(_file, change, _options, guard) { assert.equal(typeof guard, 'function'); entered++; await gate; guard('---\namount: 2\n---\n'); callbacks++; change(properties); } };
     f.current.editProperty('Row.md', 'amount'); const modal = f.current.modal, nodes = descendants(modal.contentEl), form = nodes.find(node => node.tagName === 'FORM');
     nodes.find(node => Object.hasOwn(node.dataset, 'basesPropertyValue')).value = '3';

@@ -1,0 +1,23 @@
+✔ native one mixed Markdown/Canvas/Base aggregate acknowledges exact BOM/CRLF bytes and stored versions (1606.4674ms)
+✔ native stale Base in a mixed aggregate rejects every note/canvas/base write (1350.1855ms)
+✔ native reference aggregate still refuses unsupported/protected path Other.txt (1825.841ms)
+✔ native reference aggregate still refuses unsupported/protected path .obsidian/Secret.base (1927.2626ms)
+✔ native file rename and mixed references share the ordinary versioned writer (1425.0488ms)
+✔ native folder move applies inside Base and outside Canvas references in the same manifest transaction (1471.0515ms)
+✔ native unedited Base rename acknowledges the stored text/version with case-insensitive extension (1187.6448ms)
+✔ browser actual aggregate implementation acknowledges one mixed Markdown/Canvas/Base batch with exact BOM/CRLF/version (143.4179ms)
+✔ browser stale Base rejects every member of its mixed aggregate before writes (5.9488ms)
+✔ browser mixed aggregate retains unsupported/protected refusal Other.txt (3.2944ms)
+✔ browser mixed aggregate retains unsupported/protected refusal .obsidian/Secret.base (2.169ms)
+✔ browser mixed aggregate rolls acknowledged Markdown bytes back when the later Base write fails (5.2568ms)
+✔ browser file rename shares mixed Base references and returned source versions (9.4798ms)
+✔ browser folder manifest and inside Base/outside Canvas edits use the same aggregate path (10.6997ms)
+✔ browser unedited Base rename acknowledges the stored text/version with case-insensitive extension (6.5071ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10923.8784

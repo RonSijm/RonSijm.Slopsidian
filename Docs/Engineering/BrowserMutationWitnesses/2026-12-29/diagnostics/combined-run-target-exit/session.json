@@ -1,0 +1,22 @@
+{
+  "host": "browser",
+  "status": "failed",
+  "startedAt": "2026-12-29T07:41:44.566Z",
+  "mode": "background",
+  "exceptions": [],
+  "consoleErrors": [],
+  "dialogs": [],
+  "pid": 50804,
+  "shellMs": 1077.7138999999734,
+  "phase": "forced metadata refresh",
+  "lastWorkspaceState": {
+    "layoutReady": true,
+    "changingVault": false,
+    "coreBusy": false,
+    "notes": 5000,
+    "metadataPending": false,
+    "active": "Welcome.md",
+    "metadataError": null
+  },
+  "error": "Error: Owned CDP target closed: Runtime.evaluate; owned expression: (async()=>{const t=performance.now();await app.metadataCache.refresh(true);if(app.metadataCache.getDocuments().length!==5000)throw Error('Incomplete refreshed index');return performance.now()-t})()\n    at WebSocket.settle (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tools/performance/cdp.mjs:10:97)\n    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:869:20)\n    at WebSocket.dispatchEvent (node:internal/event_target:810:26)\n    at fireEvent (node:internal/deps/undici/undici:14494:14)\n    at #onSocketClose (node:internal/deps/undici/undici:15858:11)\n    at Socket.onSocketClose (node:internal/deps/undici/undici:15556:72)\n    at Socket.emit (node:events:526:24)\n    at TCP.<anonymous> (node:net:362:12)"
+}

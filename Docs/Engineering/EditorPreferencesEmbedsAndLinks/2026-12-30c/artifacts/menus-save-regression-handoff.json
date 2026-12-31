@@ -1,0 +1,187 @@
+{
+  "status": "verified-focused-regression",
+  "issue": "Slopsidian-v16.14.23",
+  "sourceEpochBefore": {
+    "sourceFingerprint": "61eacbf679be5bb13e4f8e4a4b5ca4acc68f0b34e737d9d98f93f6a96ed3f35a",
+    "sourceInputs": 1403
+  },
+  "changedPaths": [
+    {
+      "path": "tests/link-context-menu.test.mjs",
+      "baseline": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c\\.runtime\\link-context-real-apply-1\\test-before.mjs",
+        "bytes": 43567,
+        "sha256": "37f403ce3085d9625df4f73f202d3eac8e69443f9750e36cd6d6f3cc64037171",
+        "normalizedSha256": "37f403ce3085d9625df4f73f202d3eac8e69443f9750e36cd6d6f3cc64037171"
+      },
+      "final": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c\\tests\\link-context-menu.test.mjs",
+        "bytes": 52087,
+        "sha256": "ccf79cf1a3755af6dac3a06979cf78e3a8ad9e66a516d715963d69039af0dfd0",
+        "normalizedSha256": "ccf79cf1a3755af6dac3a06979cf78e3a8ad9e66a516d715963d69039af0dfd0"
+      }
+    }
+  ],
+  "parentOwnedProduction": {
+    "path": "client/workspace.ts",
+    "before": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c\\.runtime\\link-context-real-apply-1\\workspace-before.ts",
+      "bytes": 210291,
+      "sha256": "c14680cc4e96bfc462634bfd3b2021e393d73b62c3a0a1ef8d7f8d73e1cd1089",
+      "normalizedSha256": "c14680cc4e96bfc462634bfd3b2021e393d73b62c3a0a1ef8d7f8d73e1cd1089"
+    },
+    "after": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c\\.runtime\\link-context-real-apply-1\\workspace-after.ts",
+      "bytes": 211066,
+      "sha256": "4e3c4735cc12e0729e1457c659d2a4139d53289bbabf870440a0b30534d8e3cc",
+      "normalizedSha256": "4e3c4735cc12e0729e1457c659d2a4139d53289bbabf870440a0b30534d8e3cc"
+    },
+    "editedByThisChild": false
+  },
+  "checks": [
+    {
+      "id": "abbreviated-baseline",
+      "command": "node --test tests/link-context-menu.test.mjs",
+      "exitCode": 0,
+      "tests": 70,
+      "pass": 70,
+      "fail": 0,
+      "testRevision": "test-before.mjs",
+      "workspaceRevision": "workspace-before.ts",
+      "log": "abbreviated-baseline.log"
+    },
+    {
+      "id": "real-pipeline-red",
+      "command": "node --test --test-name-pattern=\"real Workspace pipeline\" tests/link-context-menu.test.mjs",
+      "exitCode": 1,
+      "tests": 2,
+      "pass": 1,
+      "fail": 1,
+      "testRevision": "test-red-checkpoint.mjs",
+      "workspaceRevision": "workspace-before.ts",
+      "log": "red-checkpoint.log",
+      "failure": "The startup navigation owner or its latest view request changed."
+    },
+    {
+      "id": "same-test-green",
+      "command": "node --test --test-name-pattern=\"real Workspace pipeline\" tests/link-context-menu.test.mjs",
+      "exitCode": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "testRevision": "test-red-checkpoint.mjs",
+      "workspaceRevision": "workspace-after.ts",
+      "log": "green-checkpoint.log"
+    },
+    {
+      "id": "expanded-green",
+      "command": "node --test tests/link-context-menu.test.mjs",
+      "exitCode": 0,
+      "tests": 83,
+      "pass": 83,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "testRevision": "test-expanded.mjs",
+      "workspaceRevision": "workspace-after.ts",
+      "log": "green-expanded.log"
+    }
+  ],
+  "realPipeline": [
+    "Workspace.applyLeafState",
+    "Workspace.setOpeningViewState",
+    "Workspace.loadMarkdownView",
+    "DocumentSession.save",
+    "DocumentSession.persist",
+    "CodeMirror EditorState/history"
+  ],
+  "declaredPorts": [
+    "owned storage read/write acknowledgement",
+    "Menu surface",
+    "loaded MarkdownView presentation/getState/getEphemeralState/setState-to-real-load rendering port",
+    "leaf header and app notification surfaces"
+  ],
+  "coverage": [
+    "clean same-pane control",
+    "dirty ordinary SaveGate receipt",
+    "join same in-flight actual save without duplicate writer",
+    "held document/selection/session/provider/config/adapter/root/saved-document retirement",
+    "foreign path/content host acknowledgement",
+    "acknowledged created note and saved draft are retained on refused navigation",
+    "unrelated dirty peer document/selection/history/session remain exact"
+  ],
+  "limitations": [
+    "focused Node regression only; actual final candidate UI replay pending parent build",
+    "no full DOM MarkdownView construction or full view replacement lifecycle claim",
+    "no MAIN, Git, tracker or runtime-host mutations by this child"
+  ],
+  "artifacts": {
+    "test-before.mjs": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c\\.runtime\\link-context-real-apply-1\\test-before.mjs",
+      "bytes": 43567,
+      "sha256": "37f403ce3085d9625df4f73f202d3eac8e69443f9750e36cd6d6f3cc64037171",
+      "normalizedSha256": "37f403ce3085d9625df4f73f202d3eac8e69443f9750e36cd6d6f3cc64037171"
+    },
+    "workspace-before.ts": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c\\.runtime\\link-context-real-apply-1\\workspace-before.ts",
+      "bytes": 210291,
+      "sha256": "c14680cc4e96bfc462634bfd3b2021e393d73b62c3a0a1ef8d7f8d73e1cd1089",
+      "normalizedSha256": "c14680cc4e96bfc462634bfd3b2021e393d73b62c3a0a1ef8d7f8d73e1cd1089"
+    },
+    "link-context-before.ts": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c\\.runtime\\link-context-real-apply-1\\link-context-before.ts",
+      "bytes": 16163,
+      "sha256": "e116719ff2843970483e33e6401b6b02096288dc916d3047fe062a161d1e5248",
+      "normalizedSha256": "e116719ff2843970483e33e6401b6b02096288dc916d3047fe062a161d1e5248"
+    },
+    "abbreviated-baseline.log": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c\\.runtime\\link-context-real-apply-1\\abbreviated-baseline.log",
+      "bytes": 7274,
+      "sha256": "0337f7c3456ac3dd1c99f7bbe34a518a563ecef40aed3f264f9d83696e19ad45",
+      "normalizedSha256": "ddf90c8532d01764cd7271227fee62da07a0a4fc687889b3baa948cf636b5eff"
+    },
+    "test-red-checkpoint.mjs": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c\\.runtime\\link-context-real-apply-1\\test-red-checkpoint.mjs",
+      "bytes": 47194,
+      "sha256": "879535cc551a378b1532c922c4bb9b9fce7416959ae17f9195b03196c79a9108",
+      "normalizedSha256": "879535cc551a378b1532c922c4bb9b9fce7416959ae17f9195b03196c79a9108"
+    },
+    "red-checkpoint.log": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c\\.runtime\\link-context-real-apply-1\\red-checkpoint.log",
+      "bytes": 2088,
+      "sha256": "a4568492fbbcc673c5c5e3a6adea96119f686cd6aec695104a729b51fd210ecd",
+      "normalizedSha256": "bf558d33b9938e9ab73d316aecbd3358bd376a62b044389efcb784a5d6743341"
+    },
+    "green-checkpoint.log": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c\\.runtime\\link-context-real-apply-1\\green-checkpoint.log",
+      "bytes": 361,
+      "sha256": "a5b75d9340d34f3eca05193f7e68ab5c4b24624b8c7d95bffdde72fcfcae5eb8",
+      "normalizedSha256": "59f7dfda6568f2362dc0f8c724e3588c44c656e9c67a25edd5fdf9945d83a829"
+    },
+    "test-expanded.mjs": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c\\.runtime\\link-context-real-apply-1\\test-expanded.mjs",
+      "bytes": 52087,
+      "sha256": "ccf79cf1a3755af6dac3a06979cf78e3a8ad9e66a516d715963d69039af0dfd0",
+      "normalizedSha256": "ccf79cf1a3755af6dac3a06979cf78e3a8ad9e66a516d715963d69039af0dfd0"
+    },
+    "workspace-after.ts": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c\\.runtime\\link-context-real-apply-1\\workspace-after.ts",
+      "bytes": 211066,
+      "sha256": "4e3c4735cc12e0729e1457c659d2a4139d53289bbabf870440a0b30534d8e3cc",
+      "normalizedSha256": "4e3c4735cc12e0729e1457c659d2a4139d53289bbabf870440a0b30534d8e3cc"
+    },
+    "green-expanded.log": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c\\.runtime\\link-context-real-apply-1\\green-expanded.log",
+      "bytes": 8789,
+      "sha256": "c3cd818ce5f82b663b3f2d6ada5068a137ff5cfc8096959cd5e17fa48811966e",
+      "normalizedSha256": "27a13d4a79c7087bd95b1bc011c3263cc2a228d5d54a8e258bd241e674b2a243"
+    },
+    "record-handoff.mjs": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c\\.runtime\\link-context-real-apply-1\\record-handoff.mjs",
+      "bytes": 5003,
+      "sha256": "ae4f6b6b2abbc78086df126fec657874bc9870b682ba71f6d2e875168a24e597",
+      "normalizedSha256": "ae4f6b6b2abbc78086df126fec657874bc9870b682ba71f6d2e875168a24e597"
+    }
+  }
+}

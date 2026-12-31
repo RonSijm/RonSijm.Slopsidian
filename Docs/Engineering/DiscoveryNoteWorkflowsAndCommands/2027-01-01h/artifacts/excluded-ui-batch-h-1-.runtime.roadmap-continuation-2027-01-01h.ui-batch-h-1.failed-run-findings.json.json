@@ -1,0 +1,18 @@
+{
+  "status": "failed-excluded-from-acceptance",
+  "sourceFingerprint": "962c94d32c05f259ea352d18d8b21b6c6bac38a7070726350080107ba4334367",
+  "completedGroups": 0,
+  "captures": 0,
+  "failure": "The first Notes group asserted February3 immediately after scheduling Daily next navigation; the actual current path was still February1.",
+  "classification": "Collector premature-completion boundary proved by executed bytes and captured timings. Commands.execute completed at5162.2ms after dispatch at5160.4ms; the registered checkCallback had scheduled Core.run navigation, whose save/refresh/open operation had not been observed settling. This failed run does not establish eventual navigation success or failure.",
+  "proposedCorrection": "A new immutable hook revision waits for the actual Core.whenIdle and workspace.whenIdle after the five Daily prev/next dispatches, within the original evaluate budget, then retains all exact destination/source assertions. No sleep, input replay, product edit or acceptance waiver.",
+  "cleanup": {
+    "acceptance": false,
+    "normalExitClaimed": false,
+    "nativePid": 20704,
+    "backendPid": 47632,
+    "ownedActorsAbsent": true,
+    "verification": "Root Get-CimInstance Win32_Process query for both exact IDs and Native parent ID returned no remaining processes after failed cleanup."
+  },
+  "fullSuiteOrPackagingRepeated": false
+}

@@ -14,6 +14,7 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
     private static readonly JsonSerializerOptions WorkspaceJson = new(JsonSerializerDefaults.Web) { WriteIndented = true, MaxDepth = 256 };
     private readonly SemaphoreSlim gate = new(1, 1);
     private string? root;
+    private FileIdentity? rootIdentity;
 
     public async Task<VaultSnapshot> OpenAsync(string path, CancellationToken cancellationToken = default)
     {
@@ -22,9 +23,22 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
         try
         {
             EnsureNotLinked(candidate);
-            var snapshot = Scan(candidate);
+            var candidateIdentity = OperatingSystem.IsWindows() ? SystemTrash.IdentityOfPath(candidate) : null;
+            if (OperatingSystem.IsWindows() && candidateIdentity is null) { throw new VaultException("This filesystem cannot provide the stable vault directory identity required by the Windows host.", StatusCodes.Status501NotImplemented); }
+            var candidateConfigDir = await ReadConfigurationDirectorySelectionAsync(candidate, cancellationToken);
+            var candidateConfigPath = ConfigurationDirectoryPath(candidate, candidateConfigDir);
+            using var candidateConfigLease = OperatingSystem.IsWindows() && Directory.Exists(candidateConfigPath) ? OpenCommunityDirectory(candidateConfigPath) : null;
+            FileIdentity? candidateConfigIdentity = OperatingSystem.IsWindows() && Directory.Exists(candidateConfigPath) ? AdapterIdentity(candidateConfigPath) : null;
+            var candidateOwner = Guid.NewGuid().ToString("N");
+            var snapshot = Scan(candidate, candidateConfigDir, candidateOwner);
+            if (OperatingSystem.IsWindows() && (candidateIdentity is null || SystemTrash.IdentityOfPath(candidate) != candidateIdentity)) { throw new VaultException("The vault folder changed while opening it.", StatusCodes.Status409Conflict); }
             watch.Select(candidate);
             root = candidate;
+            rootIdentity = candidateIdentity;
+            configDir = candidateConfigDir;
+            configurationDirectoryIdentity = candidateConfigIdentity;
+            configurationDirectories.Clear(); configurationOwner = candidateOwner;
+            RetireAdapterOperations();
             logger.LogInformation("Opened vault {Vault}", candidate);
             return snapshot;
         }
@@ -63,9 +77,22 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
                 throw new VaultException("A file or folder with that name already exists. Open an existing vault instead.", StatusCodes.Status409Conflict);
             }
 
-            var snapshot = Scan(candidate);
+            var candidateIdentity = OperatingSystem.IsWindows() ? SystemTrash.IdentityOfPath(candidate) : null;
+            if (OperatingSystem.IsWindows() && candidateIdentity is null) { throw new VaultException("This filesystem cannot provide the stable vault directory identity required by the Windows host.", StatusCodes.Status501NotImplemented); }
+            var candidateConfigDir = await ReadConfigurationDirectorySelectionAsync(candidate, cancellationToken);
+            var candidateConfigPath = ConfigurationDirectoryPath(candidate, candidateConfigDir);
+            using var candidateConfigLease = OperatingSystem.IsWindows() && Directory.Exists(candidateConfigPath) ? OpenCommunityDirectory(candidateConfigPath) : null;
+            FileIdentity? candidateConfigIdentity = OperatingSystem.IsWindows() && Directory.Exists(candidateConfigPath) ? AdapterIdentity(candidateConfigPath) : null;
+            var candidateOwner = Guid.NewGuid().ToString("N");
+            var snapshot = Scan(candidate, candidateConfigDir, candidateOwner);
+            if (OperatingSystem.IsWindows() && (candidateIdentity is null || SystemTrash.IdentityOfPath(candidate) != candidateIdentity)) { throw new VaultException("The vault folder changed while creating it.", StatusCodes.Status409Conflict); }
             watch.Select(candidate);
             root = candidate;
+            rootIdentity = candidateIdentity;
+            configDir = candidateConfigDir;
+            configurationDirectoryIdentity = candidateConfigIdentity;
+            configurationDirectories.Clear(); configurationOwner = candidateOwner;
+            RetireAdapterOperations();
             logger.LogInformation("Created vault {Vault}", candidate);
             return snapshot;
         }
@@ -94,10 +121,10 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
         {
             if (root is null)
             {
-                return new VaultSnapshot(null, "No vault selected", [], []);
+                return new VaultSnapshot(null, "No vault selected", [], [], ConfigDir: configDir, ConfigurationOwner: configurationOwner);
             }
 
-            return Scan(root);
+            return Scan(RequireRoot());
         }
         finally
         {
@@ -153,16 +180,19 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
                 ".gif" => "image/gif",
                 ".webp" => "image/webp",
                 ".avif" => "image/avif",
+                ".svg" => "image/svg+xml",
                 ".m4a" or ".mp4" => "audio/mp4",
                 ".webm" => "audio/webm",
                 ".ogg" => "audio/ogg",
                 ".mp3" => "audio/mpeg",
                 ".wav" => "audio/wav",
-                _ => throw new VaultException("Reading view supports local raster images and M4A, WebM, Ogg, MP3 and WAV audio.", StatusCodes.Status415UnsupportedMediaType)
+                _ => throw new VaultException("Reading view supports local raster/SVG images and M4A, WebM, Ogg, MP3 and WAV audio.", StatusCodes.Status415UnsupportedMediaType)
             };
             if (contentType.StartsWith("audio/", StringComparison.Ordinal) && new FileInfo(fullPath).Length > MaximumBinaryBytes) { throw new VaultException("Audio resources support files up to 16 MiB.", StatusCodes.Status413PayloadTooLarge); }
+            if (contentType == "image/svg+xml" && new FileInfo(fullPath).Length > MaximumBinaryBytes) { throw new VaultException("SVG resources support files up to 16 MiB.", StatusCodes.Status413PayloadTooLarge); }
             var bytes = await File.ReadAllBytesAsync(fullPath, cancellationToken);
             if (contentType.StartsWith("audio/", StringComparison.Ordinal) && bytes.Length > MaximumBinaryBytes) { throw new VaultException("Audio resources support files up to 16 MiB.", StatusCodes.Status413PayloadTooLarge); }
+            if (contentType == "image/svg+xml" && bytes.Length > MaximumBinaryBytes) { throw new VaultException("SVG resources support files up to 16 MiB.", StatusCodes.Status413PayloadTooLarge); }
             return new VaultResource(contentType, Convert.ToBase64String(bytes));
         }
         finally
@@ -173,6 +203,7 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
 
     public async Task<VaultDocument> WriteAsync(WriteFileRequest request, bool create, CancellationToken cancellationToken = default)
     {
+        var options = ParseWriteOptions(request.Options);
         if (request.Content is null)
         {
             throw new VaultException("File content must be a string.");
@@ -217,7 +248,7 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
             byte[] bytes = existing.AsSpan().StartsWith(Encoding.UTF8.Preamble)
                 ? [.. Encoding.UTF8.Preamble, .. content]
                 : content;
-            await AtomicWriteAsync(fullPath, bytes, !create, cancellationToken);
+            await AtomicWriteAsync(fullPath, bytes, !create, cancellationToken, create ? null : existing, writeOptions: options);
             return Document(fullPath, bytes);
         }
         finally
@@ -357,7 +388,7 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
 
     private string WorkspacePath()
     {
-        var configuration = Path.Combine(RequireRoot(), ".obsidian");
+        var configuration = ConfigurationDirectoryPath();
         var path = Path.Combine(configuration, "vault-dotnet-workspace.json");
         EnsureNotLinked(configuration);
         EnsureNotLinked(path);
@@ -378,7 +409,7 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
 
         var identifiers = new HashSet<string>(StringComparer.Ordinal);
         var leaves = new HashSet<string>(StringComparer.Ordinal);
-        void Visit(WorkspaceNode node, int depth = 0)
+        void Visit(WorkspaceNode node, int depth = 0, bool allowStacked = true)
         {
             if (node is null || depth > 64 || identifiers.Count >= 4096 || string.IsNullOrWhiteSpace(node.Id) || !WorkspaceId.IsMatch(node.Id) || !identifiers.Add(node.Id))
             {
@@ -389,6 +420,12 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
                 && (dimension.ValueKind != JsonValueKind.Number || !dimension.TryGetDouble(out var size) || !double.IsFinite(size) || size <= 0 || size > 100))
             {
                 throw new VaultException("Pane dimensions must be numbers greater than zero and at most 100.");
+            }
+
+            if (node.Stacked.ValueKind is not (JsonValueKind.Undefined or JsonValueKind.True or JsonValueKind.False)
+                || node.Stacked.ValueKind is JsonValueKind.True && (node.Type != "tabs" || !allowStacked))
+            {
+                throw new VaultException("Only main or popup tab groups may have a Boolean stacked preference.");
             }
 
             if (node.Type == "leaf")
@@ -484,7 +521,7 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
 
             foreach (var child in node.Children)
             {
-                Visit(child, depth + 1);
+                Visit(child, depth + 1, allowStacked);
             }
         }
 
@@ -503,7 +540,7 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
                     throw new VaultException("A sidedock requires a root split.");
                 }
 
-                Visit(sideRoot);
+                Visit(sideRoot, allowStacked: false);
             }
         }
 
@@ -536,7 +573,7 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
         }
     }
 
-    private VaultSnapshot Scan(string directory)
+    private VaultSnapshot Scan(string directory, string? selectedConfigDir = null, string? selectedConfigurationOwner = null)
     {
         var files = new List<VaultFile>();
         var folders = new List<string>();
@@ -565,7 +602,7 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
         }
 
         var plugins = new List<PluginManifest>();
-        var configuration = Path.Combine(directory, ".obsidian");
+        var configuration = ConfigurationDirectoryPath(directory, selectedConfigDir);
         var pluginDirectory = Path.Combine(configuration, "plugins");
         EnsureNotLinked(configuration);
         EnsureNotLinked(pluginDirectory);
@@ -587,7 +624,7 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
             }
         }
 
-        return new VaultSnapshot(directory, Path.GetFileName(directory), files.OrderBy(file => file.Path, StringComparer.OrdinalIgnoreCase).ToArray(), plugins.OrderBy(plugin => plugin.Name, StringComparer.OrdinalIgnoreCase).ToArray(), folders.Order(StringComparer.OrdinalIgnoreCase).ToArray());
+        return new VaultSnapshot(directory, Path.GetFileName(directory), files.OrderBy(file => file.Path, StringComparer.OrdinalIgnoreCase).ToArray(), plugins.OrderBy(plugin => plugin.Name, StringComparer.OrdinalIgnoreCase).ToArray(), folders.Order(StringComparer.OrdinalIgnoreCase).ToArray(), ConfigDir: selectedConfigDir ?? configDir, ConfigurationOwner: selectedConfigurationOwner ?? configurationOwner);
     }
 
     public async Task<VaultAdapterStat?> StatAdapterPathAsync(string expectedRoot, string path, CancellationToken cancellationToken = default)
@@ -675,6 +712,9 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
             throw new VaultException("A relative vault file path is required.");
         }
 
+        try { _ = Utf8.GetByteCount(path); }
+        catch (EncoderFallbackException) { throw new VaultException("A vault path must be valid Unicode text."); }
+
         var segments = path.Replace('\\', '/').Split('/');
         if (Path.IsPathRooted(path) || segments.Any(segment => InvalidPathSegment(segment, allowHidden)))
         {
@@ -717,7 +757,7 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
             throw new VaultException("Invalid plugin identifier.");
         }
 
-        var configuration = Path.Combine(RequireRoot(), ".obsidian");
+        var configuration = ConfigurationDirectoryPath();
         var plugins = Path.Combine(configuration, "plugins");
         var directory = Path.Combine(plugins, id);
         EnsureNotLinked(configuration);
@@ -733,11 +773,17 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
 
     private string RequireRoot()
     {
+        RequireConfigurationRequestOwner();
         if (root is null)
         {
             throw new VaultException("Open a vault first.", StatusCodes.Status409Conflict);
         }
 
+        EnsureNotLinked(root);
+        if (OperatingSystem.IsWindows() && (rootIdentity is null || SystemTrash.IdentityOfPath(root) != rootIdentity))
+        {
+            throw new VaultException("The selected vault directory was removed or replaced. Reopen the vault before continuing.", StatusCodes.Status409Conflict);
+        }
         return root;
     }
 
@@ -846,12 +892,17 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
 
     private sealed class WritePreconditionException(string message) : IOException(message);
 
-    private async Task ReplaceWithRetryAsync(string temporary, string destination, byte[] expected, DateTime created, CancellationToken cancellationToken)
+    private async Task ReplaceWithRetryAsync(string temporary, string destination, byte[] expected, DateTime created, CancellationToken cancellationToken, FileIdentity? expectedIdentity = null, Action? beforeCommit = null)
     {
         for (var attempt = 1; ; attempt++)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            beforeCommit?.Invoke();
             EnsureReplaceTargetUnlinked(destination);
+            if (expectedIdentity is not null && AdapterIdentity(destination) != expectedIdentity)
+            {
+                throw new WritePreconditionException("The destination file identity changed; nothing was overwritten.");
+            }
             if (File.GetCreationTimeUtc(destination) != created)
             {
                 throw new WritePreconditionException("The destination was replaced by a different file before the replacement completed; nothing was overwritten.");
@@ -876,7 +927,7 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
         }
     }
 
-    private async Task AtomicWriteAsync(string destination, byte[] bytes, bool overwrite, CancellationToken cancellationToken, byte[]? expectedBytes = null, Action<string>? stagedBeforeCreate = null)
+    private async Task AtomicWriteAsync(string destination, byte[] bytes, bool overwrite, CancellationToken cancellationToken, byte[]? expectedBytes = null, Action<string>? stagedBeforeCreate = null, NativeWriteOptions? writeOptions = null, FileIdentity? expectedIdentity = null, Action? beforeCommit = null)
     {
         var parent = Path.GetDirectoryName(destination)!;
         Directory.CreateDirectory(parent);
@@ -891,20 +942,55 @@ public sealed partial class VaultService(ILogger<VaultService> logger, VaultWatc
             var created = overwrite ? File.GetCreationTimeUtc(destination) : default;
             var expected = overwrite ? expectedBytes ?? await ReadSharedAsync(destination, cancellationToken) : null;
             await File.WriteAllBytesAsync(temporary, bytes, cancellationToken);
+            FileIdentity? timestampIdentity = null;
+            if (writeOptions is not null)
+            {
+                // ReplaceFile requires the replacement's writable handle closed.
+                // Capture its identity before closing; verify it after the move.
+                using var stagedHandle = File.OpenHandle(temporary, FileMode.Open, FileAccess.ReadWrite, FileShare.Read);
+                ApplyWriteOptions(stagedHandle, writeOptions);
+                if (OperatingSystem.IsWindows()) { timestampIdentity = SystemTrash.IdentityOf(stagedHandle) ?? throw new IOException("Cannot identify the timestamped staged file; nothing was saved."); }
+            }
             if (expected is not null)
             {
-                await ReplaceWithRetryAsync(temporary, destination, expected, created, cancellationToken);
+                await ReplaceWithRetryAsync(temporary, destination, expected, created, cancellationToken, expectedIdentity, beforeCommit);
             }
             else
             {
                 try
                 {
                     stagedBeforeCreate?.Invoke(temporary);
+                    beforeCommit?.Invoke();
                     File.Move(temporary, destination);
                 }
                 catch (IOException) when (File.Exists(destination))
                 {
                     throw new WritePreconditionException("The destination appeared before the file was created; nothing was overwritten.");
+                }
+            }
+            if (writeOptions is not null)
+            {
+                try
+                {
+                    EnsureReplaceTargetUnlinked(destination);
+                    await using var saved = new FileStream(destination, FileMode.Open, FileAccess.ReadWrite, FileShare.Read, 4096, true);
+                    if (OperatingSystem.IsWindows() && (timestampIdentity is null || SystemTrash.IdentityOf(saved.SafeFileHandle) != timestampIdentity))
+                    {
+                        throw new IOException("The saved path no longer identifies the timestamped file.");
+                    }
+                    if (saved.Length != bytes.Length) { throw new IOException("The saved bytes changed before their timestamps could be applied."); }
+                    var confirmed = new byte[bytes.Length];
+                    await saved.ReadExactlyAsync(confirmed, cancellationToken);
+                    if (!confirmed.AsSpan().SequenceEqual(bytes)) { throw new IOException("The saved bytes changed before their timestamps could be applied."); }
+                    // This checked handle excludes other writers and renames.
+                    // Windows replacement preserves destination creation time.
+                    ApplyWriteOptions(saved.SafeFileHandle, writeOptions);
+                    EnsureReplaceTargetUnlinked(destination);
+                }
+                catch (Exception exception)
+                {
+                    logger.LogError(exception, "Bytes saved at {Path}, but requested timestamps could not be confirmed", destination);
+                    throw new VaultException("File bytes were saved, but requested timestamps could not be fully applied or confirmed. Inspect the file before retrying: " + destination, StatusCodes.Status500InternalServerError);
                 }
             }
         }

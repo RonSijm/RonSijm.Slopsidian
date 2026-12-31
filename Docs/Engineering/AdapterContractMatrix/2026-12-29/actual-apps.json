@@ -1,0 +1,290 @@
+{
+  "status": "passed",
+  "sourceFingerprint": "2267122fc87ab15f0652cea88bda6037f0f30a052ab8a929269d39d2de2cb9d2",
+  "kind": "Actual hidden unsigned native Release and standalone WASM; synthetic local vaults, genuine OPFS and public adapter calls. Backend contract evidence, not deployment or upstream visual parity.",
+  "hosts": {
+    "native": {
+      "status": "passed",
+      "checks": [
+        "public process reads stored text, preserves the BOM/CRLF and writes its exact callback result",
+        "stored text writes preserve the selected real dirty editor, TFile/session/document/selection/undo and old saved version",
+        "the retained old document version refuses a later stale save without replacing stored adapter text",
+        "unrelated dirty editor state is unchanged by the adapter writes",
+        "malformed text refuses read/process before callback while binary APIs retain exact source bytes",
+        "explicit text write repairs invalid source bytes without decoding them first",
+        "loaded visible binary append captures caller bytes and retains raw byte ordering",
+        "17 MiB visible text supports actual create/read/process/append above the binary limit",
+        "independent physical reads confirm the exact greater-than-16-MiB stored bytes",
+        "large visible source may be explicitly reduced without losing its existing BOM",
+        "hidden configuration text writes refresh actual observed values before resolving",
+        "invalid configuration stays saved with explicit cache failure, and a later valid write recovers",
+        "root and folder file operations refuse without invoking processing callbacks",
+        "actual replacement refuses the old text receipt with native identity or observed FSA metadata guards",
+        "actual replacement refuses the old binary receipt without changing replacement bytes",
+        "actual replacement refuses the reviewed removal without deleting the replacement"
+      ],
+      "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\sat-C8s4zS",
+      "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\adapter-contract-matrix-2026-12-29\\candidate-2\\actual-apps\\native\\fixture",
+      "large": {
+        "bytes": 17825821,
+        "sha256": "112fe4be951f52d603eb4986e6dbac4972648e7edf9effe1bd769053721e3d7c"
+      },
+      "identityBoundary": {
+        "statuses": {
+          "text": 409,
+          "binary": 409,
+          "removal": 409
+        },
+        "sameEntry": false,
+        "beforeModified": 1798523754583,
+        "afterModified": 1798523754613,
+        "retained": "Same stored bytes\r\n"
+      },
+      "originals": {
+        "files": 3,
+        "originalBytesExact": true
+      },
+      "session": {
+        "host": "native",
+        "status": "passed",
+        "startedAt": "2026-12-29T05:55:46.693Z",
+        "mode": "background",
+        "exceptions": [],
+        "consoleErrors": [],
+        "dialogs": [],
+        "pid": 56640,
+        "shellMs": 2066.5674000000004,
+        "exit": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "shutdown": {
+          "exited": true,
+          "forced": false,
+          "elapsedMs": 453.1846999999998,
+          "deadlineMs": 10000
+        },
+        "windows": {
+          "count": 1,
+          "show": 0,
+          "focus": 0,
+          "states": [
+            {
+              "id": 1,
+              "title": "Slopsidian",
+              "reason": "created",
+              "background": true,
+              "at": "2026-12-29T05:55:47.956Z",
+              "destroyed": false,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              }
+            },
+            {
+              "id": 1,
+              "title": "Slopsidian",
+              "reason": "closed",
+              "background": true,
+              "at": "2026-12-29T05:55:55.283Z",
+              "destroyed": true,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              }
+            }
+          ]
+        },
+        "errorLogAudit": {
+          "status": "passed",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\adapter-contract-matrix-2026-12-29\\candidate-2\\actual-apps\\native\\session\\native-performance-errors.jsonl",
+          "nativePaths": [
+            "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\adapter-contract-matrix-2026-12-29\\candidate-2\\actual-apps\\native\\data\\smoke-profile-budget\\logs\\errors-2026-12-29.jsonl"
+          ],
+          "records": 0,
+          "expected": 0,
+          "unexpected": [],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "includesFinalTeardown": true
+        }
+      }
+    },
+    "browser": {
+      "status": "passed",
+      "checks": [
+        "public process reads stored text, preserves the BOM/CRLF and writes its exact callback result",
+        "stored text writes preserve the selected real dirty editor, TFile/session/document/selection/undo and old saved version",
+        "the retained old document version refuses a later stale save without replacing stored adapter text",
+        "unrelated dirty editor state is unchanged by the adapter writes",
+        "malformed text refuses read/process before callback while binary APIs retain exact source bytes",
+        "explicit text write repairs invalid source bytes without decoding them first",
+        "loaded visible binary append captures caller bytes and retains raw byte ordering",
+        "17 MiB visible text supports actual create/read/process/append above the binary limit",
+        "independent physical reads confirm the exact greater-than-16-MiB stored bytes",
+        "large visible source may be explicitly reduced without losing its existing BOM",
+        "hidden configuration text writes refresh actual observed values before resolving",
+        "invalid configuration stays saved with explicit cache failure, and a later valid write recovers",
+        "root and folder file operations refuse without invoking processing callbacks",
+        "actual replacement refuses the old text receipt with native identity or observed FSA metadata guards",
+        "actual replacement refuses the old binary receipt without changing replacement bytes",
+        "actual replacement refuses the reviewed removal without deleting the replacement",
+        "records actual empty-directory locator equivalence as an explicit browser boundary"
+      ],
+      "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\sat-KNXDz9",
+      "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\adapter-contract-matrix-2026-12-29\\candidate-2\\actual-apps\\browser\\fixture",
+      "large": {
+        "bytes": 17825821,
+        "sha256": "112fe4be951f52d603eb4986e6dbac4972648e7edf9effe1bd769053721e3d7c"
+      },
+      "identityBoundary": {
+        "statuses": {
+          "text": 409,
+          "binary": 409,
+          "removal": 409
+        },
+        "sameEntry": true,
+        "beforeModified": 1798523763198,
+        "afterModified": 1798523763275,
+        "retained": "Same stored bytes\r\n"
+      },
+      "directoryBoundary": {
+        "isSameEntry": true,
+        "empty": true
+      },
+      "originals": {
+        "files": 3,
+        "originalBytesExact": true,
+        "sameDirectory": true
+      },
+      "session": {
+        "host": "browser",
+        "status": "passed",
+        "startedAt": "2026-12-29T05:55:55.932Z",
+        "mode": "background",
+        "exceptions": [],
+        "consoleErrors": [],
+        "dialogs": [],
+        "pid": 25016,
+        "shellMs": 1272.5112000000008,
+        "shutdown": {
+          "drain": {
+            "app": true,
+            "lifecycle": [
+              {
+                "name": "workspace",
+                "idle": true
+              },
+              {
+                "name": "configuration",
+                "idle": true
+              }
+            ],
+            "polls": 0,
+            "drained": true,
+            "preparedClose": true
+          },
+          "committed": true,
+          "acknowledged": true,
+          "exited": true,
+          "forced": false,
+          "early": false,
+          "deadlineHit": false,
+          "requestError": "Owned CDP target closed: Runtime.evaluate; owned expression: console.log(\"SLOPSIDIAN_QUIT 5c463283-5da8-4773-a7a7-8858401dac34\")",
+          "deadlineMs": 10000,
+          "timeline": [
+            {
+              "phase": "drain-started",
+              "at": "2026-12-29T05:56:03.932Z",
+              "elapsedMs": 0.03930000000036671
+            },
+            {
+              "phase": "drain-finished",
+              "at": "2026-12-29T05:56:03.932Z",
+              "elapsedMs": 0.06009999999878346,
+              "drained": true
+            },
+            {
+              "phase": "request-dispatched",
+              "at": "2026-12-29T05:56:03.932Z",
+              "elapsedMs": 0.08390000000144937
+            },
+            {
+              "phase": "acknowledged",
+              "at": "2026-12-29T05:56:03.935Z",
+              "elapsedMs": 3.558099999998376
+            },
+            {
+              "phase": "process-exited",
+              "at": "2026-12-29T05:56:04.114Z",
+              "elapsedMs": 182.08150000000023,
+              "exitCode": 0,
+              "signal": null
+            }
+          ]
+        },
+        "windows": {
+          "count": 1,
+          "show": 0,
+          "focus": 0,
+          "states": [
+            {
+              "id": 1,
+              "title": "",
+              "reason": "created",
+              "background": true,
+              "at": "2026-12-29T05:55:56.114Z",
+              "destroyed": false,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              },
+              "windowCount": 1
+            },
+            {
+              "id": 1,
+              "title": "",
+              "reason": "closed",
+              "background": true,
+              "at": "2026-12-29T05:56:03.936Z",
+              "destroyed": true,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              },
+              "windowCount": 0
+            }
+          ]
+        },
+        "errorLogAudit": {
+          "status": "passed",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\adapter-contract-matrix-2026-12-29\\candidate-2\\actual-apps\\browser\\session\\browser-performance-errors.jsonl",
+          "nativePaths": [
+            "C:\\Users\\Ron\\AppData\\Local\\Temp\\sat-KNXDz9\\logs\\errors-web-host.jsonl"
+          ],
+          "records": 0,
+          "expected": 0,
+          "unexpected": [],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "includesFinalTeardown": true
+        }
+      }
+    }
+  },
+  "completedAt": "2026-12-29T05:56:04.323Z"
+}

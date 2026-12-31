@@ -1,0 +1,19 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Error: The owned clock operation must establish an actually incomplete native parse
+    at check (eval at <anonymous> (:1:42), <anonymous>:4:67)
+    at probe.begin (eval at <anonymous> (:1:42), <anonymous>:44:7)
+    at Object.evaluate (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tools/performance/cdp.mjs:21:14)
+    at async collectFoldingReadiness (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-next-2026-12-30/check-folding-apps.mjs:210:7)
+    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-next-2026-12-30/check-folding-apps.mjs:243:26 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.2

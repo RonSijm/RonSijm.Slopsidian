@@ -99,7 +99,7 @@ function fixture(t, { readOnly = false, inline = false } = {}) {
   const workspace = Object.assign(new api.Events(), { isChangingFiles: false, layoutChanged() { calls.layout++; }, getGroup: () => null, getLeafById: id => id === leaf.id ? leaf : null });
   const calls = { layout: 0, refresh: 0, schedule: 0, actions: [], saved: 0 }, file = { path: "Catalog.base" }, tree = {};
   const app = { workspace, changingVault: false, vault: { readOnly, rootPath: "owned-vault", adapter: {}, getRoot: () => tree, getFileByPath: path => path === file.path ? file : null, assertWritable() { if (this.readOnly) throw Error("read-only"); } },
-    core: Object.assign(new api.Events(), { busy: false, isEnabled: () => true }), metadataCache: new api.Events(), metadataTypeManager: new api.Events() };
+    core: Object.assign(new api.Events(), { busy: false, isEnabled: () => true }), metadataCache: Object.assign(new api.Events(), { isUserIgnored: () => false }), metadataTypeManager: new api.Events() };
   const leaf = { id: "owned-bases", app, parent: {}, getRoot: () => tree }, view = new api.BasesView(leaf, { app }); leaf.view = view; doc.body.append(view.containerEl); view.file = file;
   app.core.getEnabledPluginById = () => view.provider;
   // Preserve every legacy adapter assertion below over the actual retained
@@ -122,6 +122,19 @@ test("the actual Bases constructor mounts one compact native header and keeps ad
   assert.deepEqual(all(toolbar).filter(node => node.dataset.basesToolbarControl).map(node => node.dataset.basesToolbarControl), ["views", "results", "sort", "group", "filter", "properties", "search", "new"]);
   assert.equal(all(toolbar).filter(node => Object.hasOwn(node.dataset, "basesAction")).length, 0);
   assert.equal(f.view.contentEl.querySelector(".bases-search-row").hidden, true);
+  assert.equal(f.view.getViewData(), f.source); assert.equal(f.calls.saved, 0);
+});
+test("New keeps its primary creation action while its auxiliary defaults button and keyboard routes honor availability and owner teardown", t => {
+  const f = fixture(t), settings = all(f.view.contentEl).find(node => Object.hasOwn(node.dataset, "basesNewSettings")), primary = f.controls("new"), calls = [];
+  assert.ok(settings); assert.equal(settings.getAttribute("aria-label"), "New note defaults"); assert.equal(settings.getAttribute("aria-haspopup"), "dialog");
+  f.view.openCreationSettings = () => calls.push("settings"); f.view.openNoteCreation = () => calls.push("create");
+  // The query worker is not started in this DOM model; supply its existing available-action state.
+  f.view.noteCreationButton.disabled = false; f.view.controls.syncActions();
+  settings.click(); primary.fire("keydown", { key: "ArrowDown" }); primary.fire("keydown", { key: "ContextMenu" }); primary.fire("contextmenu"); primary.click();
+  assert.deepEqual(calls, ["settings", "settings", "settings", "settings", "create"]);
+  f.view.noteCreationButton.disabled = true; f.view.controls.syncActions(); assert.equal(settings.disabled, false); settings.click(); primary.fire("keydown", { key: "ArrowDown" }); assert.equal(calls.length, 6, "settings remain repairable while creation is unavailable");
+  f.view.viewConfigurationButton.disabled = true; f.view.controls.syncActions(); assert.equal(settings.disabled, true); settings.click(); assert.equal(calls.length, 6);
+  f.view.noteCreationButton.disabled = f.view.viewConfigurationButton.disabled = false; f.view.controls.syncActions(); f.view.containerEl.remove(); settings.click(); primary.fire("contextmenu"); assert.equal(calls.length, 6);
   assert.equal(f.view.getViewData(), f.source); assert.equal(f.calls.saved, 0);
 });
 

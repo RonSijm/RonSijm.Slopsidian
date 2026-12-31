@@ -5,6 +5,7 @@ import { sourcePositions, type SourceRange } from "./markdown";
 import type { IndexedDocument } from "./metadata";
 import { searchPaneState, searchSorts, sortedSearchResults, type SearchPaneState } from "./search-pane-model";
 import { SearchTask } from "./search-task";
+import { captureSearchMenuOwner as captureMenuOwner, captureSearchCopy as captureCopy, closeSearchCopyReview, searchResultsMoreButton, type SearchMenuOwner, type SearchCopySnapshot } from "./search-results-menu";
 import type { SearchResult } from "./search";
 import { TFile } from "./vault";
 import { ItemView } from "./views";
@@ -22,12 +23,15 @@ export class SearchView extends ItemView {
   private readonly fold = document.createElement("button");
   private readonly explanation = document.createElement("p");
   private readonly status = document.createElement("p");
+  private readonly resultsMore = searchResultsMoreButton(this);
   private readonly resultsEl = document.createElement("div");
   private results: SearchResult[] = [];
   private documents = new Map<string, { text: string; file: TFile; stat: TFile["stat"] }>();
   private debounce: ReturnType<typeof setTimeout> | null = null;
   private queued = false;
   private searching = false;
+  private queryRevision = 0;
+  private queryDocuments: readonly IndexedDocument[] = [];
 
   constructor(leaf: WorkspaceLeaf) {
     super(leaf); this.sourceRoot = this.app.vault.rootPath;
@@ -46,21 +50,22 @@ export class SearchView extends ItemView {
     this.explanation.textContent = 'Combine terms with AND, OR, NOT or parentheses. Use path:, file:, tag:, [property:value], "phrases" or /regular expressions/. Searches use indexed notes, including current unsaved text.';
     this.status.className = "discovery-status"; this.status.dataset.searchStatus = "true"; this.status.setAttribute("role", "status");
     this.resultsEl.className = "discovery-results"; this.resultsEl.dataset.searchResults = "true";
-    this.contentEl.append(this.inputEl, this.controls, this.sort, this.explanation, this.status, this.resultsEl);
-    this.registerDomEvent(this.inputEl, "input", () => this.run(() => { this.options.query = this.inputEl.value; this.save(); this.schedule(150); }));
-    this.registerDomEvent(this.inputEl, "keydown", event => { if (event instanceof KeyboardEvent && event.key === "Enter" && !event.isComposing) { event.preventDefault(); this.run(() => this.refresh()); } });
+    const resultsHeader = document.createElement("div"); resultsHeader.className = "search-results-header"; resultsHeader.append(this.status, this.resultsMore);
+    this.contentEl.append(this.inputEl, this.controls, this.sort, this.explanation, resultsHeader, this.resultsEl);
+    this.registerDomEvent(this.inputEl, "input", () => { this.queryRevision++; this.run(() => { this.options.query = this.inputEl.value; this.save(); this.schedule(150); }); });
+    this.registerDomEvent(this.inputEl, "keydown", event => { if (event instanceof KeyboardEvent && event.key === "Enter" && !event.isComposing) { event.preventDefault(); this.queryRevision++; this.run(() => this.refresh()); } });
     this.registerDomEvent(this.controls, "change", event => this.run(() => {
       const input = event.target; if (!(input instanceof HTMLInputElement)) { return; }
       const key = input.dataset.searchOption;
       if (key !== "matchingCase" && key !== "extraContext" && key !== "explainSearch") { return; }
-      this.options[key] = input.checked; this.save();
+      if (key === "matchingCase") { this.queryRevision++; } this.options[key] = input.checked; this.save();
       if (key === "matchingCase") { this.refresh(); } else { this.updateControls(); this.renderResults(); }
     }));
     this.registerDomEvent(this.fold, "click", () => this.run(() => {
       this.options.collapseAll = !this.options.collapseAll; this.options.collapsedFiles = []; this.options.expandedFiles = [];
       this.save(); this.updateControls(); this.renderResults();
     }));
-    this.registerDomEvent(this.sort, "change", () => this.run(() => { this.options.sortOrder = searchPaneState({ sortOrder: this.sort.value }).sortOrder; this.save(); this.renderResults(); }));
+    this.registerDomEvent(this.sort, "change", () => this.run(() => { this.queryRevision++; this.options.sortOrder = searchPaneState({ sortOrder: this.sort.value }).sortOrder; this.save(); this.renderResults(); }));
     this.registerDomEvent(this.resultsEl, "click", event => {
       if (!(event instanceof MouseEvent) || !(event.target instanceof Element)) { return; }
       const fold = event.target.closest<HTMLElement>("[data-search-fold]");
@@ -69,6 +74,7 @@ export class SearchView extends ItemView {
       if (target) { this.run(() => this.open(target.dataset.searchOpen!, Number(target.dataset.searchFrom), Number(target.dataset.searchTo), event.ctrlKey || event.metaKey)); }
     });
     this.registerEvent(this.app.metadataCache.on("finished", () => this.schedule(150)));
+    this.registerEvent(this.app.metadataCache.on("user-ignore-changed", () => { this.queryRevision++; closeSearchCopyReview(this); this.schedule(0); }));
     this.registerEvent(this.app.vault.on("rename", (file, oldPath) => {
       if (file instanceof TFile && typeof oldPath === "string" && this.owned()) {
         for (const key of ["collapsedFiles", "expandedFiles"] as const) { this.options[key] = this.options[key].map(path => path === oldPath ? file.path : path); }
@@ -78,21 +84,32 @@ export class SearchView extends ItemView {
     this.registerEvent(this.app.core.on("changed", () => { this.updateControls(); this.schedule(0); }));
     this.registerEvent(this.app.workspace.on("layout-ready", () => this.schedule(0)));
     this.registerEvent(this.app.workspace.on("layout-change", () => { if (this.inputEl.disabled === this.interactive()) { this.updateControls(); this.schedule(0); } }));
-    this.register(() => { this.cancel(); this.documents.clear(); this.results = []; });
+    this.register(() => { closeSearchCopyReview(this); this.cancel(); this.documents.clear(); this.results = []; this.queryDocuments = []; });
   }
 
   getViewType(): string { return "search"; }
   getDisplayText(): string { return "Search"; }
   getQuery(): string { return this.options.query; }
+  captureSearchMenuOwner(): SearchMenuOwner | null {
+    const query = this.options.query, matchingCase = this.options.matchingCase, sort = this.options.sortOrder, revision = this.queryRevision;
+    return captureMenuOwner(this.app, this, this.containerEl, query, () => this.queryRevision === revision && this.sourceRoot === this.app.vault.rootPath
+      && this.options.query === query && this.inputEl.value === query && this.options.matchingCase === matchingCase && this.checks.get("matchingCase")?.checked === matchingCase
+      && this.options.sortOrder === sort && this.sort.value === sort, this.leaf);
+  }
+  captureSearchCopy(): SearchCopySnapshot | null {
+    const owner = this.captureSearchMenuOwner();
+    if (!owner || !owner.query.trim() || this.searching || this.status.classList.contains("is-error") || this.status.dataset.completedQuery !== owner.query) { return null; }
+    return captureCopy(this.app, owner, sortedSearchResults(this.results, this.options.sortOrder, path => this.documents.get(path)?.stat), this.queryDocuments);
+  }
   setQuery(query: string): void {
     const options = searchPaneState({ ...this.options, query });
     if (!this.interactive()) { throw new Error("Set a query on a live Search pane after vault/core operations finish."); }
-    this.options = options; this.inputEl.value = query; this.save(); this.refresh();
+    this.queryRevision++; this.options = options; this.inputEl.value = query; this.save(); this.refresh();
   }
   override getState(): Record<string, unknown> { return { ...super.getState(), ...this.options, collapsedFiles: [...this.options.collapsedFiles], expandedFiles: [...this.options.expandedFiles] }; }
   override async setState(value: unknown, result: ViewStateResult): Promise<void> {
     const state = copyViewData(value), options = searchPaneState(state); await super.setState(state, result);
-    this.cancel(); this.options = options; this.inputEl.value = options.query; this.updateControls(); this.schedule(0);
+    this.queryRevision++; this.cancel(); this.options = options; this.inputEl.value = options.query; this.updateControls(); this.schedule(0);
   }
   protected override async onOpen(): Promise<void> { this.updateControls(); this.schedule(0); }
   override focus(): void { this.inputEl.focus(); }
@@ -120,6 +137,7 @@ export class SearchView extends ItemView {
     this.fold.title = this.options.collapseAll ? "Expand all results" : "Collapse all results"; this.fold.setAttribute("aria-label", this.fold.title); this.fold.setAttribute("aria-pressed", String(this.options.collapseAll));
     for (const [key, input] of this.checks) { input.disabled = !enabled; input.checked = this.options[key as "matchingCase" | "explainSearch" | "extraContext"]; }
     this.resultsEl.querySelectorAll<HTMLButtonElement>("button").forEach(button => { button.disabled = !enabled; });
+    this.resultsMore.disabled = !enabled; this.resultsMore.hidden = !this.options.query.trim();
   }
   private finish(text: string, error = false): void {
     this.status.textContent = text; this.status.classList.toggle("is-error", error); this.status.dataset.searchComplete = "true"; this.status.dataset.completedQuery = this.options.query;
@@ -132,12 +150,14 @@ export class SearchView extends ItemView {
     this.searching = Boolean(query.trim());
     if (!query.trim()) { this.finish("Type a query to search this vault."); return; }
     this.status.textContent = "Searching…";
-    const entries: IndexedDocument[] = this.app.metadataCache.getDocuments();
+    const all = this.app.metadataCache.getDocuments(), ignoreKey = this.app.metadataCache.getUserIgnoreKey();
+    const entries = all.filter(entry => !this.app.metadataCache.isUserIgnored(entry.document.file.path));
+    this.queryDocuments = all;
     for (const entry of entries) {
       const file = this.app.vault.getFileByPath(entry.document.file.path); if (file) { this.documents.set(file.path, { text: entry.text, file, stat: { ...file.stat } }); }
     }
     this.task.run({ query, options: { matchCase: this.options.matchingCase }, documents: entries.map(entry => ({ path: entry.document.file.path, text: entry.text, cache: entry.cache })) },
-      () => this.interactive() && this.options.query === query,
+      () => this.interactive() && this.options.query === query && this.app.metadataCache.getUserIgnoreKey() === ignoreKey,
       results => { this.searching = false; this.results = results; this.renderResults(); }, error => { this.searching = false; this.finish(error, true); });
   }
   private folded(path: string): boolean { return this.options.collapseAll ? !this.options.expandedFiles.includes(path) : this.options.collapsedFiles.includes(path); }
@@ -150,7 +170,7 @@ export class SearchView extends ItemView {
   }
   private async open(path: string, from: number, to: number, tab: boolean): Promise<void> {
     const entry = this.documents.get(path), file = this.app.vault.getFileByPath(path);
-    if (!entry || file !== entry.file || this.app.metadataCache.getDocument(path)?.text !== entry.text || !Number.isInteger(from) || !Number.isInteger(to) || from < 0 || to < from || to > entry.text.length) {
+    if (!entry || this.app.metadataCache.isUserIgnored(path) || file !== entry.file || this.app.metadataCache.getDocument(path)?.text !== entry.text || !Number.isInteger(from) || !Number.isInteger(to) || from < 0 || to < from || to > entry.text.length) {
       this.schedule(0); return;
     }
     const leaf = this.app.workspace.getLeaf(tab ? "tab" : false); await leaf.openFile(file);

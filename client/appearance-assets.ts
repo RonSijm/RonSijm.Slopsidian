@@ -1,4 +1,5 @@
 import { AppearanceError, appearanceName, validateAppearanceCss, type AppearanceUrl } from "./appearance-model";
+import { configurationDirectoryName } from "./config-directory";
 
 export const APPEARANCE_ASSET_BYTES = 8 * 1024 * 1024;
 export const APPEARANCE_ASSET_TOTAL_BYTES = 16 * 1024 * 1024;
@@ -18,11 +19,12 @@ function extensionType(path: string): string {
   return types[extension];
 }
 
-export function appearanceAssetPath(value: unknown): string {
+export function appearanceAssetPath(value: unknown, configDir = ".obsidian"): string {
+  configDir = configurationDirectoryName(configDir);
   if (typeof value !== "string") { throw new AppearanceError("An appearance asset path is required."); }
   const parts = value.split("/");
-  const theme = parts.length >= 4 && parts.length <= 10 && parts[0] === ".obsidian" && parts[1] === "themes";
-  const snippet = parts.length >= 3 && parts.length <= 9 && parts[0] === ".obsidian" && parts[1] === "snippets";
+  const theme = parts.length >= 4 && parts.length <= 10 && parts[0] === configDir && parts[1] === "themes";
+  const snippet = parts.length >= 3 && parts.length <= 9 && parts[0] === configDir && parts[1] === "snippets";
   if (!theme && !snippet) { throw new AppearanceError("Appearance assets must be inside an installed theme folder or the snippets folder."); }
   for (const part of parts.slice(2)) { if (part.startsWith(".")) { throw new AppearanceError("Hidden appearance asset paths are refused."); } appearanceName(part); }
   extensionType(value);
@@ -30,7 +32,7 @@ export function appearanceAssetPath(value: unknown): string {
 }
 
 // Resolves a stylesheet-relative URL; the result cannot leave the selected theme folder or the snippets folder.
-export function resolveAppearanceResource(cssPath: string, raw: string): string {
+export function resolveAppearanceResource(cssPath: string, raw: string, configDir = ".obsidian"): string {
   if (!raw || raw.length > 400 || /^[a-z][a-z0-9+.-]*:/i.test(raw) || raw.startsWith("/") || raw.startsWith("//") || /[\\%?#\x00-\x1f\x7f]/.test(raw)) {
     throw new AppearanceError("Only relative local resource paths are supported; remote, absolute, encoded, query or fragment URLs are refused: " + raw.slice(0, 80));
   }
@@ -39,7 +41,7 @@ export function resolveAppearanceResource(cssPath: string, raw: string): string 
   const segments = raw.split("/");
   if (segments.some((segment, index) => segment === ".." || segment === "" || segment === "." && index > 0)) { throw new AppearanceError("Resource paths must not contain traversal or empty segments: " + raw.slice(0, 80)); }
   const target = [...base, ...segments.filter(segment => segment !== ".")].join("/");
-  return appearanceAssetPath(target);
+  return appearanceAssetPath(target, configDir);
 }
 
 const bytesAt = (bytes: Uint8Array, offset: number, text: string): boolean => [...text].every((character, index) => bytes[offset + index] === character.charCodeAt(0));
@@ -90,7 +92,7 @@ export async function verifyAppearanceAssetVersion(version: unknown, bytes: Uint
 
 // Validates CSS and replaces every local url() with a checked data: URL (the CSP already permits data: fonts and images).
 // The materialized output is bounded before it is allocated, so repeated references cannot multiply one asset without limit.
-export async function inlineAppearanceResources(css: string, cssPath: string, read: AppearanceAssetReader, budget: AppearanceAssetBudget): Promise<string> {
+export async function inlineAppearanceResources(css: string, cssPath: string, read: AppearanceAssetReader, budget: AppearanceAssetBudget, configDir = ".obsidian"): Promise<string> {
   const urls: AppearanceUrl[] = [];
   validateAppearanceCss(css, urls);
   const parts: string[] = [];
@@ -101,7 +103,7 @@ export async function inlineAppearanceResources(css: string, cssPath: string, re
     parts.push(text);
   };
   for (const token of urls) {
-    const path = resolveAppearanceResource(cssPath, token.value);
+    const path = resolveAppearanceResource(cssPath, token.value, configDir);
     let asset = budget.assets.get(path);
     if (asset === undefined) {
       if (budget.assets.size >= APPEARANCE_ASSET_COUNT) { throw new AppearanceError("Selected appearance styles use more than 64 local resources."); }

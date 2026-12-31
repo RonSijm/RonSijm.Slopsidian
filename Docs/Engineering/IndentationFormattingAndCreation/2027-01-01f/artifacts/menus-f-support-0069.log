@@ -1,0 +1,137 @@
+✔ native method packets retain the supplied exact source identity and declared tokenizer boundary (372.016ms)
+✔ Clear formatting matches228 native text/selection outcomes over76 original grammar vectors (142.8744ms)
+✖ Table insertion matches the actual native anchor-line rule and first-cell caret across occupied/empty/backwards/multiple selections (1.5807ms)
+✔ Clear formatting removes syntax markers rather than selected content or destination/title text (1.0962ms)
+✔ an empty caret and punctuation-only plain text do not acquire a fake Clear transaction (0.4643ms)
+✔ Clear formatting respects native delimiter endpoint inclusion while leaving unrelated markers outside a partial selection (0.5525ms)
+✔ Clear uses one transaction for independent backwards/multiple ranges and supports exact Undo (0.5216ms)
+✔ frontmatter, raw HTML and code bodies retain literal Markdown while owned code delimiters clear (2.66ms)
+✔ supported highlight/math/comment wrappers clear without scanning escaped or code-contained punctuation (0.8112ms)
+✖ Clear/Table retain serialized uniform CRLF and mixed literal CR bytes through edits and Undo (1.0624ms)
+✔ readonly, composition and an unrelated active grammar refuse Clear/Table without publishing changes (1.3786ms)
+✔ real formatting inventory adds Clear/Table and keeps existing link IDs in native selection-link rows (1.9508ms)
+✔ a table marker without a registered exact cell capability cannot format the parent source (1.0504ms)
+✔ held Clear/Table callbacks retire a same-root adapter-epoch change (0.82ms)
+✔ held Clear/Table callbacks retire a same-root configuration-owner change (0.5435ms)
+✔ held Clear/Table callbacks retire a same-root configuration-directory change (0.5664ms)
+✔ Clear command requires a selection while its native caret context-menu offer remains harmless (0.8514ms)
+✔ long malformed link/wiki prefixes still clear owned markers and retain exact one-step Undo (3776.1761ms)
+✔ Clear consumes an already ready editor tree without calling full metadata parsing again (0.9342ms)
+✔ pending grammar leaves the exact document/selection/history unchanged and can clear after syntax-only readiness publication (41.3461ms)
+✔ Table history facts retain exact native method/island identity and whole-range/main-index outcomes (0.3523ms)
+✖ public Table publishes one consecutive native-sequence batch, one Doc change and exact first Undo/Redo (1.1884ms)
+✖ Table refuses rejected or rewritten native change/selection preparation without publishing a partial document (1.2279ms)
+✖ Table respects preparation reentrancy and cannot restore a retired state or selection (1.5168ms)
+✖ Table final-publication callback sees final cell state and its replacement selection is never overwritten (0.8354ms)
+✖ public Table first Redo retains the exact measured native caret and multirange mapping (0.6892ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 19
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4627.6526
+
+✖ failing tests:
+
+test at .runtime\continuation-context-menus-2026-12-30d\.runtime\context-formatting\table-history-fix-f-1\executed-history-regression-final.test.mjs:47:1
+✖ Table insertion matches the actual native anchor-line rule and first-cell caret across occupied/empty/backwards/multiple selections (1.5807ms)
+  ReferenceError [Error]: Transaction is not defined
+      at prepareMarkdownTableBatch (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/context-insertions-iZqAcd/feature.mjs:3315:217)
+      at Module.formatMarkdown (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/context-insertions-iZqAcd/feature.mjs:3330:26)
+      at apply (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/table-history-fix-f-1/executed-history-regression-final.test.mjs:26:29)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/table-history-fix-f-1/executed-history-regression-final.test.mjs:50:66)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at .runtime\continuation-context-menus-2026-12-30d\.runtime\context-formatting\table-history-fix-f-1\executed-history-regression-final.test.mjs:81:1
+✖ Clear/Table retain serialized uniform CRLF and mixed literal CR bytes through edits and Undo (1.0624ms)
+  ReferenceError [Error]: Transaction is not defined
+      at prepareMarkdownTableBatch (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/context-insertions-iZqAcd/feature.mjs:3315:217)
+      at Module.formatMarkdown (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/context-insertions-iZqAcd/feature.mjs:3330:26)
+      at apply (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/table-history-fix-f-1/executed-history-regression-final.test.mjs:26:29)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/table-history-fix-f-1/executed-history-regression-final.test.mjs:83:57)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at .runtime\continuation-context-menus-2026-12-30d\.runtime\context-formatting\table-history-fix-f-1\executed-history-regression-final.test.mjs:158:1
+✖ public Table publishes one consecutive native-sequence batch, one Doc change and exact first Undo/Redo (1.1884ms)
+  ReferenceError [Error]: Transaction is not defined
+      at prepareMarkdownTableBatch (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/context-insertions-iZqAcd/feature.mjs:3315:217)
+      at Module.formatMarkdown (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/context-insertions-iZqAcd/feature.mjs:3330:26)
+      at apply (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/table-history-fix-f-1/executed-history-regression-final.test.mjs:26:29)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/table-history-fix-f-1/executed-history-regression-final.test.mjs:160:104)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at .runtime\continuation-context-menus-2026-12-30d\.runtime\context-formatting\table-history-fix-f-1\executed-history-regression-final.test.mjs:167:1
+✖ Table refuses rejected or rewritten native change/selection preparation without publishing a partial document (1.2279ms)
+  ReferenceError [Error]: Transaction is not defined
+      at prepareMarkdownTableBatch (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/context-insertions-iZqAcd/feature.mjs:3315:217)
+      at Module.formatMarkdown (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/context-insertions-iZqAcd/feature.mjs:3330:26)
+      at apply (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/table-history-fix-f-1/executed-history-regression-final.test.mjs:26:29)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/table-history-fix-f-1/executed-history-regression-final.test.mjs:170:67)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at .runtime\continuation-context-menus-2026-12-30d\.runtime\context-formatting\table-history-fix-f-1\executed-history-regression-final.test.mjs:173:1
+✖ Table respects preparation reentrancy and cannot restore a retired state or selection (1.5168ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /changed while formatting/. Input:
+  
+  'ReferenceError: Transaction is not defined'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/table-history-fix-f-1/executed-history-regression-final.test.mjs:174:329)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ReferenceError: Transaction is not defined
+        at prepareMarkdownTableBatch (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/context-insertions-iZqAcd/feature.mjs:3315:217)
+        at Module.formatMarkdown (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/context-insertions-iZqAcd/feature.mjs:3330:26)
+        at apply (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/table-history-fix-f-1/executed-history-regression-final.test.mjs:26:29)
+        at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/table-history-fix-f-1/executed-history-regression-final.test.mjs:174:340
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/table-history-fix-f-1/executed-history-regression-final.test.mjs:174:329)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1402:25)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5),
+    expected: /changed while formatting/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at .runtime\continuation-context-menus-2026-12-30d\.runtime\context-formatting\table-history-fix-f-1\executed-history-regression-final.test.mjs:176:1
+✖ Table final-publication callback sees final cell state and its replacement selection is never overwritten (0.8354ms)
+  ReferenceError [Error]: Transaction is not defined
+      at prepareMarkdownTableBatch (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/context-insertions-iZqAcd/feature.mjs:3315:217)
+      at Module.formatMarkdown (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/context-insertions-iZqAcd/feature.mjs:3330:26)
+      at apply (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/table-history-fix-f-1/executed-history-regression-final.test.mjs:26:29)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/table-history-fix-f-1/executed-history-regression-final.test.mjs:177:332)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at .runtime\continuation-context-menus-2026-12-30d\.runtime\context-formatting\table-history-fix-f-1\executed-history-regression-final.test.mjs:180:1
+✖ public Table first Redo retains the exact measured native caret and multirange mapping (0.6892ms)
+  ReferenceError [Error]: Transaction is not defined
+      at prepareMarkdownTableBatch (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/context-insertions-iZqAcd/feature.mjs:3315:217)
+      at Module.formatMarkdown (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/context-insertions-iZqAcd/feature.mjs:3330:26)
+      at apply (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/table-history-fix-f-1/executed-history-regression-final.test.mjs:26:29)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/table-history-fix-f-1/executed-history-regression-final.test.mjs:181:123)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

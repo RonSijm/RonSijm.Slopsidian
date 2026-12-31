@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "status": "static-six-actual-shutdown-records-passed-no-actors",
+  "before": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\collect-batch-checkpoint-v4.mjs",
+    "sha256": "a74e314f25f29a557698ef912ee89b99d99eb82c31f6acaceaefdac911d71e39",
+    "bytes": 64800
+  },
+  "after": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\collect-batch-checkpoint-v5.mjs",
+    "sha256": "f4f2560b7644a527ee472ae13fef8e7a077af6a194e574f2c68079839abde36a",
+    "bytes": 65986
+  },
+  "normalFunctionBeforeSha256": "c984350f87f2a5e6b2886cda15e7fafafae6e5ddfed12d2fe8a20022b839b09f",
+  "normalFunctionAfterSha256": "744ffd78e2a769fe1b42213bfab49456a2ad00e07c7eb21508771183af7383a4",
+  "quitPrimitive": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\web-smoke-quit.cjs",
+    "sha256": "c53c68e05f4d3f881e164f19087c2e38cfc231af4e02b83c8d28240c70f8b7b1",
+    "bytes": 5196
+  },
+  "reports": [
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-batch-h-6\\report.json",
+      "sha256": "d7c4b326942f6a6a2159dbc47911f5494986f1b6e9db568cb9f2ac437825732c",
+      "bytes": 1513415,
+      "status": "failed",
+      "sourceFingerprint": "2abde61dd4df3eec50dd3df770831f5d5fdda80dfe1083d70656f1347f26e8e8"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-batch-h-10\\report.json",
+      "sha256": "f89f7f3dc9b52e9ff192b6e70bccfe67dd5f85d43f6020fc76c0c8d90bc30271",
+      "bytes": 763061,
+      "status": "passed",
+      "sourceFingerprint": "2abde61dd4df3eec50dd3df770831f5d5fdda80dfe1083d70656f1347f26e8e8"
+    }
+  ],
+  "summary": {
+    "actualSessions": 6,
+    "native": 2,
+    "browser": 4,
+    "v4Accepted": 2,
+    "v4Rejected": 4,
+    "v5Accepted": 6
+  },
+  "rows": [
+    {
+      "provider": "native",
+      "session": 1,
+      "parent": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-batch-h-6\\report.json",
+      "reportPointer": "/providers/native/sessions/0/report/shutdown",
+      "standalone": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-batch-h-6\\native\\session-1\\session.json",
+        "sha256": "03192608e8519bce4766e59631649fc06c0e8e6d8354a7ee22b41cb180edd52a",
+        "bytes": 3968,
+        "pointer": "/shutdown"
+      },
+      "host": "native",
+      "before": {
+        "status": "passed",
+        "error": null
+      },
+      "after": {
+        "status": "passed",
+        "measurement": "elapsedMs",
+        "elapsedMs": 365.2147999999979
+      },
+      "originalShutdown": {
+        "exited": true,
+        "forced": false,
+        "elapsedMs": 365.2147999999979,
+        "deadlineMs": 10000
+      }
+    },
+    {
+      "provider": "native",
+      "session": 2,
+      "parent": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-batch-h-6\\report.json",
+      "reportPointer": "/providers/native/sessions/1/report/shutdown",
+      "standalone": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-batch-h-6\\native\\session-2\\session.json",
+        "sha256": "6c77231b7281554b17c34330e43909748fe4c52e7e08874bb2ecf0da22c463b7",
+        "bytes": 1811,
+        "pointer": "/shutdown"
+      },
+      "host": "native",
+      "before": {
+        "status": "passed",
+        "error": null
+      },
+      "after": {
+        "status": "passed",
+        "measurement": "elapsedMs",
+        "elapsedMs": 234.5989000000045
+      },
+      "originalShutdown": {
+        "exited": true,
+        "forced": false,
+        "elapsedMs": 234.5989000000045,
+        "deadlineMs": 10000
+      }
+    },
+    {
+      "provider": "opfs",
+      "session": 1,
+      "parent": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-batch-h-6\\report.json",
+      "reportPointer": "/providers/opfs/sessions/0/report/shutdown",
+      "standalone": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-batch-h-6\\opfs\\session-1\\session.json",
+        "sha256": "924af31bbc4c0d154e81b0eec02e79eee534b1286942605ca29317b7c427346b",
+        "bytes": 5175,
+        "pointer": "/shutdown"
+      },
+      "host": "browser",
+      "before": {
+        "status": "rejected",
+        "error": {
+          "name": "AssertionError",
+          "message": "opfs session 1 measured close"
+        }
+      },
+      "after": {
+        "status": "passed",
+        "measurement": "timeline/process-exited/elapsedMs",
+        "elapsedMs": 364.61530000000494
+      },
+      "originalShutdown": {
+        "drain": {
+          "app": true,
+          "lifecycle": [
+            {
+              "name": "workspace",
+              "idle": true
+            },
+            {
+              "name": "configuration",
+              "idle": true
+            }
+          ],
+          "polls": 0,
+          "drained": true,
+          "preparedClose": true
+        },
+        "committed": true,
+        "acknowledged": true,
+        "exited": true,
+        "forced": false,
+        "early": false,
+        "deadlineHit": false,
+        "requestError": null,
+        "deadlineMs": 10000,
+        "timeline": [
+          {
+            "phase": "drain-started",
+            "at": "2027-01-01T16:09:08.094Z",
+            "elapsedMs": 0.03500000000349246
+          },
+          {
+            "phase": "drain-finished",
+            "at": "2027-01-01T16:09:08.094Z",
+            "elapsedMs": 0.05460000000311993,
+            "drained": true
+          },
+          {
+            "phase": "request-dispatched",
+            "at": "2027-01-01T16:09:08.094Z",
+            "elapsedMs": 0.07490000000689179
+          },
+          {
+            "phase": "acknowledged",
+            "at": "2027-01-01T16:09:08.097Z",
+            "elapsedMs": 2.8426000000035856
+          },
+          {
+            "phase": "process-exited",
+            "at": "2027-01-01T16:09:08.459Z",
+            "elapsedMs": 364.61530000000494,
+            "exitCode": 0,
+            "signal": null
+          }
+        ]
+      }
+    },
+    {
+      "provider": "opfs",
+      "session": 2,
+      "parent": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-batch-h-6\\report.json",
+      "reportPointer": "/providers/opfs/sessions/1/report/shutdown",
+      "standalone": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-batch-h-6\\opfs\\session-2\\session.json",
+        "sha256": "e1b8f8aa54454ad30f1e7c3289ea9fc45077ffcc74e9c6ffb4b7cfdc1845d808",
+        "bytes": 2913,
+        "pointer": "/shutdown"
+      },
+      "host": "browser",
+      "before": {
+        "status": "rejected",
+        "error": {
+          "name": "AssertionError",
+          "message": "opfs session 2 measured close"
+        }
+      },
+      "after": {
+        "status": "passed",
+        "measurement": "timeline/process-exited/elapsedMs",
+        "elapsedMs": 178.81059999999707
+      },
+      "originalShutdown": {
+        "drain": {
+          "app": true,
+          "lifecycle": [
+            {
+              "name": "workspace",
+              "idle": true
+            },
+            {
+              "name": "configuration",
+              "idle": true
+            }
+          ],
+          "polls": 0,
+          "drained": true,
+          "preparedClose": true
+        },
+        "committed": true,
+        "acknowledged": true,
+        "exited": true,
+        "forced": false,
+        "early": false,
+        "deadlineHit": false,
+        "requestError": null,
+        "deadlineMs": 10000,
+        "timeline": [
+          {
+            "phase": "drain-started",
+            "at": "2027-01-01T16:09:12.909Z",
+            "elapsedMs": 0.015800000008312054
+          },
+          {
+            "phase": "drain-finished",
+            "at": "2027-01-01T16:09:12.909Z",
+            "elapsedMs": 0.023300000000745058,
+            "drained": true
+          },
+          {
+            "phase": "request-dispatched",
+            "at": "2027-01-01T16:09:12.909Z",
+            "elapsedMs": 0.03190000000176951
+          },
+          {
+            "phase": "acknowledged",
+            "at": "2027-01-01T16:09:12.912Z",
+            "elapsedMs": 2.88300000000163
+          },
+          {
+            "phase": "process-exited",
+            "at": "2027-01-01T16:09:13.088Z",
+            "elapsedMs": 178.81059999999707,
+            "exitCode": 0,
+            "signal": null
+          }
+        ]
+      }
+    },
+    {
+      "provider": "cached-readonly",
+      "session": 1,
+      "parent": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-batch-h-10\\report.json",
+      "reportPointer": "/providers/cached-readonly/sessions/0/report/shutdown",
+      "standalone": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-batch-h-10\\cached-readonly\\session-1\\session.json",
+        "sha256": "65032dc531625d85fb4b441e1b2c277635f55565460567227f309c85d4d26925",
+        "bytes": 4562,
+        "pointer": "/shutdown"
+      },
+      "host": "browser",
+      "before": {
+        "status": "rejected",
+        "error": {
+          "name": "AssertionError",
+          "message": "cached-readonly session 1 measured close"
+        }
+      },
+      "after": {
+        "status": "passed",
+        "measurement": "timeline/process-exited/elapsedMs",
+        "elapsedMs": 311.71800000000076
+      },
+      "originalShutdown": {
+        "drain": {
+          "app": true,
+          "lifecycle": [
+            {
+              "name": "workspace",
+              "idle": true
+            },
+            {
+              "name": "configuration",
+              "idle": true
+            }
+          ],
+          "polls": 0,
+          "drained": true,
+          "preparedClose": true
+        },
+        "committed": true,
+        "acknowledged": true,
+        "exited": true,
+        "forced": false,
+        "early": false,
+        "deadlineHit": false,
+        "requestError": "Owned CDP target closed: Runtime.evaluate; owned expression: console.log(\"SLOPSIDIAN_QUIT 27ce5702-0d08-4a4f-8e9b-26bb4692de6c\")",
+        "deadlineMs": 10000,
+        "timeline": [
+          {
+            "phase": "drain-started",
+            "at": "2027-01-01T16:41:53.896Z",
+            "elapsedMs": 0.0503000000026077
+          },
+          {
+            "phase": "drain-finished",
+            "at": "2027-01-01T16:41:53.897Z",
+            "elapsedMs": 0.0783000000010361,
+            "drained": true
+          },
+          {
+            "phase": "request-dispatched",
+            "at": "2027-01-01T16:41:53.897Z",
+            "elapsedMs": 0.10420000000158325
+          },
+          {
+            "phase": "acknowledged",
+            "at": "2027-01-01T16:41:53.900Z",
+            "elapsedMs": 3.7260000000023865
+          },
+          {
+            "phase": "process-exited",
+            "at": "2027-01-01T16:41:54.208Z",
+            "elapsedMs": 311.71800000000076,
+            "exitCode": 0,
+            "signal": null
+          }
+        ]
+      }
+    },
+    {
+      "provider": "cached-readonly",
+      "session": 2,
+      "parent": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-batch-h-10\\report.json",
+      "reportPointer": "/providers/cached-readonly/sessions/1/report/shutdown",
+      "standalone": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\ui-batch-h-10\\cached-readonly\\session-2\\session.json",
+        "sha256": "9eb8f708b88b034b094217e55694d14577b548b2651f2a73c33704a172abe844",
+        "bytes": 2936,
+        "pointer": "/shutdown"
+      },
+      "host": "browser",
+      "before": {
+        "status": "rejected",
+        "error": {
+          "name": "AssertionError",
+          "message": "cached-readonly session 2 measured close"
+        }
+      },
+      "after": {
+        "status": "passed",
+        "measurement": "timeline/process-exited/elapsedMs",
+        "elapsedMs": 344.1303000000007
+      },
+      "originalShutdown": {
+        "drain": {
+          "app": true,
+          "lifecycle": [
+            {
+              "name": "workspace",
+              "idle": true
+            },
+            {
+              "name": "configuration",
+              "idle": true
+            }
+          ],
+          "polls": 0,
+          "drained": true,
+          "preparedClose": true
+        },
+        "committed": true,
+        "acknowledged": true,
+        "exited": true,
+        "forced": false,
+        "early": false,
+        "deadlineHit": false,
+        "requestError": null,
+        "deadlineMs": 10000,
+        "timeline": [
+          {
+            "phase": "drain-started",
+            "at": "2027-01-01T16:41:58.518Z",
+            "elapsedMs": 0.02200000000084401
+          },
+          {
+            "phase": "drain-finished",
+            "at": "2027-01-01T16:41:58.518Z",
+            "elapsedMs": 0.035199999998440035,
+            "drained": true
+          },
+          {
+            "phase": "request-dispatched",
+            "at": "2027-01-01T16:41:58.518Z",
+            "elapsedMs": 0.05519999999887659
+          },
+          {
+            "phase": "acknowledged",
+            "at": "2027-01-01T16:41:58.523Z",
+            "elapsedMs": 5.251199999998789
+          },
+          {
+            "phase": "process-exited",
+            "at": "2027-01-01T16:41:58.862Z",
+            "elapsedMs": 344.1303000000007,
+            "exitCode": 0,
+            "signal": null
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "Only isolated pure normal() metadata functions were compiled and called over unchanged JSON records. No collector, app, test suite, build, source mutation or durable collection ran. Browser requestError remains raw; actual nonce acknowledgement/order/exit0/no force/no deadline are required."
+}

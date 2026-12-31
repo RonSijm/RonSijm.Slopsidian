@@ -1,0 +1,298 @@
+[
+  {
+    "id": "Slopsidian-6rz.4.8",
+    "title": "Complete Files root/background menus and contextual note creation",
+    "description": "Complete the actual Files root/background and contextual-folder creation entry points under the assigned Files/menu roadmap work. Current main/popup Files and original-sidebar empty-space right clicks return without a menu. Shared folder menus offer New folder but omit contextual New note. The retained Obsidian 1.15.1 static reference offers New note/New folder for folders including root; this comparison does not claim fresh latest-upstream runtime equivalence.\n\nExpose root actions on actual tree background in main/popup and original sidebar, including an empty tree's keyboard Context Menu/Shift+F10 route, without retargeting a selected group or opening an entry's menu from nested content whitespace. Keep pointer/keyboard focus return, menu sections/icons, root exclusions and extension hooks. Folder/root New note creates a uniquely named blank Markdown note in that exact folder, independent of global new-file placement, through ordinary guarded storage; show the result in its source window and offer existing filename editing. Preserve unrelated dirty editors instead of saving them to create an entry. Existing folder creation keeps its normal dialog but retains the original owner/parent through confirmation and queued writes.\n\nBind menu, queued creation and presentation to exact vault/root/adapter, entry/model, core/provider, source pane/parent/tree/pin/group and registered document/window. Stale or replayed offers refuse; acknowledged created entries survive later UI failures without duplicate creation or deleting unacknowledged files. Root has no copy/rename/remove/bookmark actions. Cached read-only navigation/context remains useful while all creation actions are visibly disabled and forced underlying calls refuse.\n\nVerify current source with meaningful regressions, actual hidden native/writable-OPFS/cached-read-only input, source-window ownership, dirty editor identity/selection/Undo and original saved bytes/inventory/configuration, acknowledged cleanup and zero window show/focus. Save individually inspected real before/current screenshots with captions and reproduction. Keep wider Files/menu/accessibility/platform/OS-input/latest-upstream scope open.\n",
+    "acceptance_criteria": "Actual main/popup/default-sidebar root background menus and empty-tree keyboard routes expose shared root actions with correct exclusions/icons and owner/focus behavior. Contextual New note creates in the captured folder/window without saving dirty peers; folder creation retains its parent/source through queued confirmation. Read-only and stale/replayed requests refuse. Verify hidden native/OPFS/read-only runtime, exact bytes/owners/cleanup, same-source builds/tests and durable inspected before/current screenshots; keep broader roadmap scope open.",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "feature",
+    "assignee": "RonSijm",
+    "owner": "RonSijm",
+    "created_at": "2026-12-28T19:11:23Z",
+    "created_by": "RonSijm",
+    "updated_at": "2026-12-28T20:43:52Z",
+    "started_at": "2026-12-28T19:11:26Z",
+    "closed_at": "2026-12-28T20:43:52Z",
+    "close_reason": "Verified complete within the bounded acceptance: actual original-sidebar/main/popup root contexts, source-folder/window note creation and rename, readable full-path selection, guarded folder dialogs and read-only/owner retirement; all five builds, complete/default/GitHub/focused tests, hidden native/OPFS/cached-read-only UI, exact bytes/owners/cleanup and durable inspected captures independently verified. Wider roadmap and real-screen-reader/physical-input work remains open.",
+    "labels": [
+      "area-files",
+      "remaining-work",
+      "roadmap"
+    ],
+    "dependencies": [
+      {
+        "issue_id": "Slopsidian-6rz.4.8",
+        "depends_on_id": "Slopsidian-6rz.4",
+        "type": "parent-child",
+        "created_at": "2026-12-28T19:11:23Z",
+        "created_by": "RonSijm",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 2,
+    "parent": "Slopsidian-6rz.4",
+    "comments_omitted": true
+  },
+  {
+    "id": "Slopsidian-6rz.4.7",
+    "title": "Complete Files tree keyboard browsing and type-ahead navigation",
+    "description": "Complete keyboard browsing and type-ahead navigation for the actual Files trees. Continue the active Files multi-selection/tree and contextual-menu packages, without reopening the six verified copy/move/rename/removal children or treating those deliveries as complete parity.\n\nThe original default sidebar currently adds Arrow/Home/End navigation only in Select files mode; ordinary browsing uses unrelated native Tab stops. Its selected-tree Right arrow can focus a sibling of an expanded empty folder. Main/popup Files already have arrow navigation and focusin-based roving focus; do not claim those existing behaviors missing. Neither current controller provides timed type-ahead navigation. The sidebar's unsupported browser file buttons are physically disabled, which also prevents useful keyboard focus/context actions; preserve preview availability while making the actual tree operable.\n\nImplement consistent visible-tree ArrowUp/Down, Home/End, parent/first-child and expand/collapse semantics, including empty folders. Preserve one keyboard entry point and owned focus across original Razor row replacement/sorting/folding, clearing stale path/identity intent rather than jumping into a hidden or replaced owner. Keep exact selection behavior separate: plain arrows/type-ahead move focus without opening files or rewriting a mixed selection; Shift extends the existing visible range, Ctrl/Command preserves toggle rules, Space/Enter keep the established selection actions and caps. Pointer/keyboard menus must belong to the exact focused folder/file; unsupported attachments remain available for contextual actions while preview refuses appropriately. Existing supported note/default-native activation must retain its ordinary producer.\n\nAdd timed, bounded Unicode/diacritic-aware type-ahead on displayed names, repeated-character cycling and visible-order wrapping, independently per tree/document. Ignore commands, Alt/AltGraph, composing/229, Dead keys and editable controls; reset on blur, navigation, owner/state/filter/order/inventory changes. Avoid opening a file, changing drafts/history, writing preferences or stealing focus when typing to navigate. Read-only browsing/context availability stays usable; writes retain existing disabled/current-source guards. Source/root/adapter/plugin/provider/window lifecycle checks must remain authoritative.\n\nVerify real ordinary/selected main/popup/default-sidebar input, folder and empty-folder behavior, range selection, type-ahead cycling/diacritics/timeout/reset, independent document scopes, keyboard context menus and unsupported/read-only entries. Preserve retained dirty editors, sessions, CodeMirror documents, selections/Undo, histories, iframe and saved bytes. Capture before/after and dark/light/narrow states in hidden offscreen/unfocused windows; inspect durable screenshots and record reproducible runtime evidence. Run full source-bound type/UI/native/WASM/web builds and complete default/GitHub/focused regressions. Independently verify evidence and owned cleanup before closing this child.\n\nKeep the broader Slopsidian-6rz.4, Slopsidian-v16.14 and systematic accessibility Slopsidian-b98.5 scopes open. This task does not establish real screen-reader, physical IME/keyboard-layout/macOS/Linux/touch, OS clipboard/picker/drag, native/private API or latest-upstream equivalence. No commit/push/remote tracker sync. Codebase graph discovery found no exact-checkout index; asynchronous indexing was refused outside the configured allowed root. Use current source/known literal searches without changing allowed roots or borrowing another checkout's graph.\n",
+    "acceptance_criteria": "Actual ordinary and selected main/popup/default-sidebar keyboard trees provide visible-order focus, correct folder navigation and independent timed type-ahead without opening files or changing drafts/history/selection unexpectedly. Focus/context ownership and unsupported/read-only behavior remain guarded. Verify real hidden native/OPFS/read-only input, exact owners/bytes/cleanup, full same-source builds/tests and durable inspected before/current screenshots. Keep broader Files/menu/systematic accessibility/platform scope open.",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "feature",
+    "assignee": "RonSijm",
+    "owner": "RonSijm",
+    "created_at": "2026-12-28T17:40:52Z",
+    "created_by": "RonSijm",
+    "updated_at": "2026-12-28T19:02:05Z",
+    "started_at": "2026-12-28T17:40:57Z",
+    "closed_at": "2026-12-28T19:02:05Z",
+    "close_reason": "Verified complete within the bounded acceptance: actual original-sidebar/main/popup keyboard trees, timed identity-bound type-ahead and focused context/selection/read-only guards; all five builds, complete/default/GitHub/focused tests, hidden native/OPFS/cached-read-only UI, exact bytes/owners/cleanup and durable inspected captures independently verified. Wider roadmap and real-screen-reader/physical-input work remains open.",
+    "labels": [
+      "area-files",
+      "remaining-work",
+      "roadmap"
+    ],
+    "dependencies": [
+      {
+        "issue_id": "Slopsidian-6rz.4.7",
+        "depends_on_id": "Slopsidian-6rz.4",
+        "type": "parent-child",
+        "created_at": "2026-12-28T17:40:52Z",
+        "created_by": "RonSijm",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 3,
+    "parent": "Slopsidian-6rz.4",
+    "comments_omitted": true
+  },
+  {
+    "id": "Slopsidian-6rz.4.6",
+    "title": "Add reviewed destination copies and modifier-copy Files dragging",
+    "description": "Continue the assigned Files/tree/binary batch transfer work, Slopsidian-6rz.4, and its contextual-menu inventory parent Slopsidian-v16.14. Current mixed Make a copy only duplicates beside each source; mixed drag carries a move-only token. Deliver real reviewed copying of a whole selection into a chosen existing/new folder or vault root, through actual main/popup Files and original default-sidebar actions, with a matching platform modifier-copy drag gesture. Do not treat this as OS clipboard/import support or close the broader parents.\n\nAdd a source-owned Copy to… destination chooser with fuzzy existing-folder search, keyboard navigation/completion, explicit creation of a typed missing folder and a separate complete copy review before confirmation. Up to 64 current selected entries normalize selected folder descendants once. Reserve deterministic available names for every normalized root, including occupied destinations, equal basenames from different parents and same-parent copies. Keep extensions and exact saved BOM/CRLF/binary contents plus all descendants/empty directories. No overwrite/merging, no silent replanning after review, and no source draft save/navigation. A field/destination/link-owner change invalidates review. A partial failure retains actual acknowledged copies, fixes the remaining destinations and retries only unfinished roots. Retire ambiguous/unacknowledged outcomes, name both locations and never remove unknown copies.\n\nUse the ordinary real FileManager/Vault/native/browser copy implementation. Carry complete reviewed source file versions/folder manifests/empty-directory lists through storage, rather than only checking cached versions before entering the writer. Compare the entire remaining group and destinations before its first mutation; bind source selection intent, file/folder/parent, provider/view/document/window/root/adapter and destination/receiving owner, including changed-and-restored pin/group intent. Preserve source/independent live editors, sessions, CM documents, selections, Undo, histories, pins/groups, iframe state and original Recents order apart from acknowledged creates. Acknowledgements precede every create consumer; post-acknowledgement consumer failures retain their real copies. Root/hidden/foreign/read-only/unsafe/recursive sources/destinations and stale/conflicting reviews refuse. Preserve the current legacy unreviewed API contract when optional review arguments are absent.\n\nMixed drag should allow move/copy effects and choose the copy operation on the platform copy modifier (Ctrl on Windows/Linux, Option on macOS), with an accurate cursor/drop cue. The accepted action is sealed at the exact drop and cannot be changed by foreign/replayed callbacks. Source dragend may retire the physical gesture while its own review remains valid. No copy occurs on hover/drop/cancel. Support real same-pane/cross-pane/default-sidebar/root/popup dispatch with retained source DOM during owned hover expansion. Normal moves and the existing separate note-only behavior stay covered. Do not claim physical cross-window OS transport from renderer-dispatched payloads.\n\nBefore product edits, record current unchanged-product menus and modifier-drag behavior. Verify meaningful pure model/real FileManager/native/browser API and actual native/OPFS/cached-read-only UI cases, including versions/empty-folder changes at the storage boundary, collisions, dirty source/independent drafts, partial retries and held callbacks. Label fixture/fault/transport boundaries. Use only disposable synthetic vaults and hidden/offscreen/unfocused windows. Retain complete source snapshots for every formal candidate and failed attempt, same-source all five builds/full default+GitHub tests, independently verified source/artifacts/bytes/owned storage/popup/process cleanup, and individually inspected durable before/current screenshots with captions/reproduction.\n\nKeep Slopsidian-6rz.4 and Slopsidian-v16.14 in progress. Binary/folder recovery UI and direct browser restore remain in Slopsidian-j8j.8; attachment clipboard/import and actual OS clipboard/picker acceptance remain separate (Slopsidian-6rz.7/Slopsidian-b98.3). No race-free filesystem/inode identity, atomic/crash-durable transactions, dirty-reference conflict merging, platform/private APIs, or fresh latest-upstream equivalence is implied. Source-index registration is unavailable for this exact checkout; indexing was refused outside the configured allowed root. Use current source/known literal searches without changing allowed roots or borrowing another checkout's graph. No commit, push or remote tracker sync.\n",
+    "acceptance_criteria": "Actual whole-group Copy to destination/root/new-folder review and platform modifier-copy drops must bind full source versions/manifests/empty directories and receiving owners through ordinary native/browser storage. Reserve all names before confirmation, retain exact bytes/live dirty owners, refuse changed/foreign/read-only/recursive sources, and retry only unfinished actual acknowledgements. Verify source-bound complete builds/tests/background native+OPFS+cached-read-only input/storage, individually inspected durable captures and exact owned cleanup.",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "feature",
+    "assignee": "RonSijm",
+    "owner": "RonSijm",
+    "created_at": "2026-12-28T16:08:14Z",
+    "created_by": "RonSijm",
+    "updated_at": "2026-12-28T17:32:51Z",
+    "started_at": "2026-12-28T16:08:17Z",
+    "closed_at": "2026-12-28T17:32:51Z",
+    "close_reason": "Verified complete within the bounded acceptance: actual mixed Copy to/new-folder/root/modifier gestures, real reviewed native/OPFS storage and acknowledgement-aware retry; all five builds, complete/default/GitHub/focused tests, hidden native/OPFS/read-only UI, independent exact bytes/owners/cleanup and durable inspected captures. Wider roadmap work remains open.",
+    "labels": [
+      "area-files",
+      "remaining-work",
+      "roadmap"
+    ],
+    "dependencies": [
+      {
+        "issue_id": "Slopsidian-6rz.4.6",
+        "depends_on_id": "Slopsidian-6rz.4",
+        "type": "parent-child",
+        "created_at": "2026-12-28T16:08:14Z",
+        "created_by": "RonSijm",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 2,
+    "parent": "Slopsidian-6rz.4",
+    "comments_omitted": true
+  },
+  {
+    "id": "Slopsidian-6rz.4.5",
+    "title": "Bind reviewed folder directories through queued link decisions",
+    "description": "The initial suspicion about changes made before confirmation was disproved: the unchanged product passed all four external add/remove file/empty-directory variants, because FileManager.mutate refreshes the actual inventory before its first action. Keep that positive regression. The first helper also had a separate duplicate esbuild class-identity setup error; both helper failures are retained and are not product failure evidence.\n\nThe demonstrated remaining gap is a change while a real queued link decision is open. The current FileManager reviewed-folder contract does not carry the descendant directory list. A real FileManager/BrowserVault/storage regression adds an external empty directory inside the actual ordinary link decision and returns Do not update. The old product acknowledges and moves the changed folder, including that unreviewed directory. The expected refusal fails at source 5d28627d14ce747a3d1b3437414917749964ddcf7fc534f7cac1a6a5db80ed8c. Complete source bytes, log and reproducibility scope are retained at Code/.runtime/ui-mixed-rename-2026-12-28/folder-queued-decision-before. This is the verified bug; do not claim the earlier before-confirmation hypothesis was reproduced.\n\nBind the full reviewed descendant directory list, including empty directories, through the actual existing captured move operation and the new mixed rename operation. Extend the optional ReviewedFileMove/folder transport contract while preserving old callers when absent. Real FileManager must recheck client ownership/directory shape around queued decisions; native/browser folder writers must check the supplied directory list before any reference edit, immediately before source movement and after verified movement. Reject changed/duplicate/foreign/unsafe lists without overwriting or merging, preserve all original bytes/references on refusal, and retain known completed outcomes on later uncertainty. No new inert tree-list endpoint is required to correct the disproved earlier hypothesis.\n\nVerify the real queued-decision failure changes from red to green, API-level native/browser file/empty-tree changes, read-only/root/hidden/link/bounds guards and untouched independent dirty editors. Include actual hidden UI queued-decision tests and this iteration's same-source full tests/builds/bytes/captures. Keep the previous immutable receipt unchanged and describe the old accepted scope honestly. This does not make storage transactions atomic/crash-durable or prove a race-free filesystem snapshot/physical inode identity across review; wider Files/menu/recovery/reliability work remains open.\n",
+    "acceptance_criteria": "Demonstrate the actual queued-link-decision gap, then bind reviewed descendant directory lists through real move/rename FileManager/native/browser transports so changed empty directories refuse before reference edits or source movement. Preserve the existing passing pre-confirmation guard, exact bytes/references/dirty owners, old callers and immutable evidence; verify complete same-source gates and hidden UI.",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "bug",
+    "assignee": "RonSijm",
+    "owner": "RonSijm",
+    "created_at": "2026-12-28T14:59:58Z",
+    "created_by": "RonSijm",
+    "updated_at": "2026-12-28T15:58:55Z",
+    "started_at": "2026-12-28T15:00:02Z",
+    "closed_at": "2026-12-28T15:58:55Z",
+    "close_reason": "Verified complete within the bounded acceptance: actual mixed rename and reviewed directory/ownership guards; same-source all five builds, full/default/GitHub/focused tests, hidden native/OPFS/read-only UI, exact bytes/owners/cleanup and durable inspected captures independently verified. Wider roadmap work remains open.",
+    "labels": [
+      "area-files",
+      "remaining-work",
+      "roadmap"
+    ],
+    "dependencies": [
+      {
+        "issue_id": "Slopsidian-6rz.4.5",
+        "depends_on_id": "Slopsidian-6rz.4",
+        "type": "parent-child",
+        "created_at": "2026-12-28T14:59:58Z",
+        "created_by": "RonSijm",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 2,
+    "parent": "Slopsidian-6rz.4",
+    "comments_omitted": true
+  },
+  {
+    "id": "Slopsidian-6rz.4.4",
+    "title": "Add reviewed mixed Files batch renaming",
+    "description": "The current accepted source has whole mixed Files selection, shared copy/move, real folder/root dragging and reviewed removal (Slopsidian-6rz.4.1–3). Rename remains restricted to the older 1–20 Markdown selection. The actual shared menu has no complete mixed rename action. Continue the assigned Files/menu work with an actual source-owned batch rename workflow for folders, selected descendants, notes and unsupported binary attachments, up to 64 current selected entries.\n\nNormalize selected descendants once. Keep each normalized root in its current parent and preserve file extensions by default. Review the complete deterministic naming plan, saved versions, complete folder manifests/empty directories and every destination/collision before a separate explicit confirmation. Empty/unsafe names, duplicate destinations, occupied targets, root/hidden/foreign/read-only sources and unsupported cyclic replacements must refuse the entire remaining batch before its first write. Unchanged entries must be explicit, not silently discarded. Changing naming options invalidates the review. Bind the original ordered selection intent, source file/folder/parent, view/provider/document/window/root/adapter and folder identities throughout the operation, including queued link decisions. A restored source state or pin must not revive a retired review.\n\nDelegate storage/reference updates to the ordinary real FileManager reviewed move/rename path. Retain the configured link-update policy and genuine owner-bound link decisions, including dirty-reference conflict refusal; do not save independent dirty drafts. All remaining reviewed versions/manifests/destinations must be rechecked before the first rename. Native/browser folder transport must validate the reviewed descendant directory list, including empty folders. Preserve exact BOM/CRLF/binary saved bytes, folder descendants/empty directories, file identities and independent live editor/session/CodeMirror document/selection/Undo/pin/group/history/frame owners. Acknowledgements precede UI/metadata consumers. Keep real completed outcomes after later refusal; retry touches only unfinished roots, using their original fixed naming options and destinations plus only acknowledged reference-version changes. An absent/remapped source without a matching acknowledgement or a replaced owner retires replay and requires inspection.\n\nExpose the action in actual main/popup Files and original default-sidebar Selected file actions. Use real icon/warning/disabled/keyboard/pointer/Cancel behavior with source-owned dialogs, readable dark/light/narrow states and inert previews. Cached read-only actions remain disabled and forced callbacks refuse before writes. Preserve the established note-only controls and the already accepted copy/move/removal paths.\n\nBefore product edits, record actual unchanged-product main/popup/default-sidebar menu evidence. Add meaningful model, real FileManager/native/browser API and actual native/OPFS/cached-read-only UI checks. Label fault injection, external mutation, public state restoration and fixture cleanup boundaries; use only owned synthetic vaults. Keep every window hidden/offscreen/unfocused. Retain complete source snapshots for each candidate, failed attempts, exact bytes and owned cleanup, same-source full tests/all five builds, independently rehashed artifacts and individually inspected durable before/current screenshots with captions and reproduction.\n\nKeep Slopsidian-6rz.4 and Slopsidian-v16.14 open for their broader inventory/selection/native-reference scope. Slopsidian-j8j.8 remains blocked by the Files parent; this does not implement browser direct restore or binary/folder recovery UI. External/cross-vault operations, unobserved external rename lineage (Slopsidian-6rz.6), arbitrary dirty-reference merging, staging/cyclic replacements, OS/platform/private APIs, atomic/crash-durable transactions and fresh latest-upstream equivalence remain separate. Do not mark the overall roadmap complete for this delivery. No commit, push or remote tracker sync is authorized by this task.\n",
+    "acceptance_criteria": "Actual main/popup/default-sidebar shared mixed rename reviews every normalized root, naming rule, saved version, complete folder tree and destination before explicit confirmation. Reuse real reference-aware FileManager mutations, preserve binary bytes/empty directories/dirty owners, refuse whole-batch collisions and changed/foreign/read-only owners, and retry only unfinished acknowledged outcomes. Verify model/native/browser/actual hidden UI behavior, complete candidate source archives, same-source full tests/all five builds, inspected durable captures and independent artifact/process/byte cleanup.",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "feature",
+    "assignee": "RonSijm",
+    "owner": "RonSijm",
+    "created_at": "2026-12-28T14:50:53Z",
+    "created_by": "RonSijm",
+    "updated_at": "2026-12-28T15:58:59Z",
+    "started_at": "2026-12-28T14:50:57Z",
+    "closed_at": "2026-12-28T15:58:59Z",
+    "close_reason": "Verified complete within the bounded acceptance: actual mixed rename and reviewed directory/ownership guards; same-source all five builds, full/default/GitHub/focused tests, hidden native/OPFS/read-only UI, exact bytes/owners/cleanup and durable inspected captures independently verified. Wider roadmap work remains open.",
+    "labels": [
+      "area-files",
+      "remaining-work",
+      "roadmap"
+    ],
+    "dependencies": [
+      {
+        "issue_id": "Slopsidian-6rz.4.4",
+        "depends_on_id": "Slopsidian-6rz.4",
+        "type": "parent-child",
+        "created_at": "2026-12-28T14:50:53Z",
+        "created_by": "RonSijm",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 1,
+    "parent": "Slopsidian-6rz.4",
+    "comments_omitted": true
+  },
+  {
+    "id": "Slopsidian-6rz.4.3",
+    "title": "Add reviewed mixed Files removal and recoverable folder vault trash",
+    "description": "Mixed Files selection, shared copy/move and actual app-local folder/root drags are accepted in Slopsidian-6rz.4.1 and Slopsidian-6rz.4.2. Mixed selections still have no shared reviewed removal action; folder vault-local trash is explicitly unsupported. The note-only 1–20 removal path cannot remove a complete selected folder/descendant/note/binary group.\n\nAdd an actual source-owned removal review to Selected file actions in the workspace/main/popup and original default sidebar. Retain the whole current selection up to 64, normalize selected descendants once and bind source versions/manifests, all folder identities (including empty folders), original view/provider/document/window/root/adapter and monotonic selection intent. Default to vault-local trash each time. Expose supported system-trash and permanent modes with explicit irreversible acknowledgement and fresh review after mode/selection changes. Refuse root/protected/dirty/changed/foreign/read-only sources and impose the established aggregate review limits before any write.\n\nImplement recoverable vault-local folder trash on native and writable browser storage through a typed host API and the existing folder verification/move primitives. Preserve exact saved bytes, relative descendants and empty folders; never overwrite or merge occupied trash roots. Return the actual stored trash path. Keep system/permanent folder removal on ordinary existing storage implementations. Extend reviewed FileManager mutations so all remaining sources are checked before the first removal, selected dirty sources refuse, independent dirty owners are never saved, and real acknowledgements precede metadata/view/delete consumers. Retain completed outcomes after later refusal; retry may touch only unfinished roots. Unconfirmed partial folder/response outcomes must retire replay and name the retained locations instead of deleting unknown entries.\n\nValidate model and real Vault/FileManager/native/browser APIs, exact source versions/folder manifests/empty-directory changes/collision/hidden/symlink/root/cached-read-only guards and acknowledgement ordering. Exercise actual main/popup/default-sidebar pointer/keyboard menus, two-phase review/confirm/cancel, mixed normalization, dirty refusal, source retirement, supported modes, partial retry and correct selected clean-view closure while independent live dirty editor/session/CodeMirror document/selection/Undo/history/pin/group/Recents/iframe owners remain retained. Use only disposable synthetic storage with verified owned fixture cleanup and explicitly label fault boundaries and teardown reconstruction. Keep every window hidden/offscreen/unfocused; retain inspected durable before/current dark/light/narrow screenshots, full same-source builds/tests/runtime evidence, independent rehash and process cleanup.\n\nKeep Slopsidian-6rz.4, Slopsidian-v16.14 and Slopsidian-j8j.8 open. This implements removal into real recoverable storage, not a binary/folder recovery UI. Direct browser restore, root removal, OS trash on unsupported platforms, physical system-trash restore transport, native database compatibility, arbitrary dirty-reference merging and atomic/crash-durable transactions remain separate. Do not silently substitute permanent deletion or flatten a folder when vault trash is selected. External app/OS clipboard/picker/foreground interaction is unnecessary; system-trash verification may use only specifically owned disposable files and the established noninteractive restore helper.\n",
+    "acceptance_criteria": "Actual workspace/default-sidebar mixed file/folder removal requires fresh source-owned mode/version/manifest review and explicit confirmation. Native/browser folder vault trash preserves nested exact bytes/empty folders without overwrite or merging. Verify dirty/root/ownership/cached-readonly refusal, all-remaining preflight, real acknowledgement-aware partial retry and targeted view closure while unrelated dirty owners remain exact; same-source tests/builds/UI/bytes/captures and hidden/unfocused cleanup evidence.",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "feature",
+    "assignee": "RonSijm",
+    "owner": "RonSijm",
+    "created_at": "2026-12-28T13:09:19Z",
+    "created_by": "RonSijm",
+    "updated_at": "2026-12-28T14:40:58Z",
+    "started_at": "2026-12-28T13:09:22Z",
+    "closed_at": "2026-12-28T14:40:58Z",
+    "close_reason": "Verified complete: actual reviewed mixed Files removal, native/browser recoverable folder vault trash, explicit supported modes, full version/dirty/root/ownership/read-only preflight, acknowledgement-aware retry and targeted clean-view closure; same-source builds/tests/native/OPFS/read-only UI/bytes/captures independently verified. Wider Files/menu/recovery/reliability work stays open.",
+    "labels": [
+      "area-files",
+      "remaining-work",
+      "roadmap"
+    ],
+    "dependencies": [
+      {
+        "issue_id": "Slopsidian-6rz.4.3",
+        "depends_on_id": "Slopsidian-6rz.4",
+        "type": "parent-child",
+        "created_at": "2026-12-28T13:09:19Z",
+        "created_by": "RonSijm",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 1,
+    "parent": "Slopsidian-6rz.4",
+    "comments_omitted": true
+  },
+  {
+    "id": "Slopsidian-6rz.4.2",
+    "title": "Connect mixed Files drag gestures to reviewed folder and vault-root moves",
+    "description": "Mixed file/folder selection and captured copy/move menus are delivered in Slopsidian-6rz.4.1. Actual Files dragging still requires 1–20 Markdown notes and only targets non-root folders in workspace Files panes. The original default Razor sidebar has no equivalent mixed drag surface.\n\nExtend the actual app-local gesture to current selected folders, descendants, notes and unsupported binary attachments, up to the existing selection limit. Retain the established Markdown drag/property-link behavior. Support source and destination Files panes and the original default sidebar, with ordinary folders and vault-root drop areas. A drop must open the existing source-owned Move chooser with the exact destination preselected; it must not write before explicit confirmation. Reuse normal captured move/reference/collision/acknowledgement logic rather than a second storage implementation.\n\nBind gesture, queued review and confirmed operation to original selection, file/folder identity, source/destination view/provider/document/window/vault/root/adapter ownership. Exclude self/descendant destinations, malformed/foreign/replayed gestures and read-only writes. Hover expansion may preserve only its own valid gesture; cancellation, source changes, teardown and unrelated redraws retire it. Opaque app-local payloads must not insert selected counts/paths into writable editors or become an OS/external transfer.\n\nVerify actual native and genuine OPFS pointer/drag/drop/review/confirmation, cached-read-only refusal, folder-plus-descendant normalization, collisions, source/destination retirement and replay, root returns, default-sidebar and main/popup document ownership. Preserve exact original BOM/CRLF/binary/configuration bytes, independent dirty notes/editors, sessions/CodeMirror document/selection/Undo/history, pins/groups/Recents and retained iframe realms; account for acknowledged path remaps. Restore only verified owned fixtures and acknowledge popup/process/storage cleanup. Keep every window hidden/offscreen/unfocused; retain inspected durable before/current dark/light/narrow screenshots and reproducible source-bound evidence.\n\nKeep Slopsidian-6rz.4 and Slopsidian-v16.14 open. External/OS/cross-vault transfer, physical cross-window drag acceptance, binary/folder removal/recovery, dirty-reference conflict merging, atomic/crash-durable transactions, platform/private APIs and fresh latest-upstream comparison remain separate work. Do not claim those broader requirements from this child.\n",
+    "acceptance_criteria": "Actual workspace/default-sidebar mixed file/folder dragging opens captured existing Move review with exact folder/root destination and no write on drop/cancel. Verify pointer/drag, hover, normalization, collision, retirement/replay and read-only guards on native/OPFS/cached-read-only storage, with retained dirty owners/bytes and acknowledged cleanup, inspected screenshots and hidden/unfocused windows.",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "feature",
+    "assignee": "RonSijm",
+    "owner": "RonSijm",
+    "created_at": "2026-12-28T12:07:09Z",
+    "created_by": "RonSijm",
+    "updated_at": "2026-12-28T13:00:39Z",
+    "started_at": "2026-12-28T12:07:15Z",
+    "closed_at": "2026-12-28T13:00:39Z",
+    "close_reason": "Verified complete: actual mixed Files drag sources/receivers, reviewed exact folder/root destinations, cancellation/replay/editor no-insertion, queued ownership/collision/read-only refusal and acknowledgement-aware retry; full same-source builds/tests/native/OPFS/read-only UI/bytes/captures independently verified. Broader parents stay open.",
+    "labels": [
+      "area-files",
+      "remaining-work",
+      "roadmap"
+    ],
+    "dependencies": [
+      {
+        "issue_id": "Slopsidian-6rz.4.2",
+        "depends_on_id": "Slopsidian-6rz.4",
+        "type": "parent-child",
+        "created_at": "2026-12-28T12:07:09Z",
+        "created_by": "RonSijm",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 1,
+    "parent": "Slopsidian-6rz.4",
+    "comments_omitted": true
+  },
+  {
+    "id": "Slopsidian-6rz.4.1",
+    "title": "Connect real mixed Files selections to shared copy and move actions",
+    "description": "The actual dockable Files selection UI only selects Markdown notes. Folders toggle browsing and attachments refuse selection; its context menu dispatches a single file even when several notes are selected. The shared captured Move to engine accepts supplied mixed files/folders. Make a copy currently copies one file or folder tree per request; the real mixed-selection surface also needs an explicit fixed-destination batch-copy review over that ordinary copy engine. The default Razor-backed sidebar has no equivalent mixed-selection surface.\n\nConnect actual default-sidebar and workspace/popup Files selection to those existing guarded operations. Keep ordinary browsing/modifier-open behavior; expose an explicit Select files mode, pointer toggles/ranges, keyboard/selection feedback and the real selected-items context menu. Include non-root folders, Markdown, other registered files and unsupported binary attachments. Note-only open/rename/trash actions must state/retain their full-selection eligibility rather than silently acting on a Markdown subset. Folder disclosure remains available separately from selecting a folder.\n\nBind each offered mixed action and queued copy/move commit to the original selection revision and ordered identities as well as existing view/provider/vault/document/root/storage ownership. A change and restoration must not revive an old offer. Reuse acknowledged ordinary copy/move engines, collision/reference preflight, descendant normalization and partial-outcome/retry semantics; do not invent a second storage implementation. Read-only selection/navigation remains useful while writers remain disabled and forced invocations refuse.\n\nVerify actual pointer and keyboard UI on native, genuine OPFS and cached read-only storage, main/popup and default dark/light/narrow states. Preserve existing independent dirty editors, sessions, CM document/selection/Undo/history, pins/groups/recents, retained frames and exact original BOM/CRLF/binary/configuration bytes. Test folder-plus-descendant selections, collisions, source retirement and actual acknowledged copies/moves. Restore owned fixtures and acknowledge popup/process/storage cleanup. Keep every app window hidden/offscreen/unfocused; retain inspected durable screenshots and source-bound evidence.\n\nThis child advances Slopsidian-6rz.4 and the real mixed-context surface under Slopsidian-v16.14. Wider native drag/drop/root/tree-transfer/dirty-reference/platform/private/latest-upstream equivalence stays in those broader issues; they must not be closed for this delivery.\n",
+    "acceptance_criteria": "Actual default/sidebar and workspace/popup Files UI selects mixed file/folder identities with pointer/keyboard range/toggle controls and dispatches captured shared copy/move actions; note-only actions never silently subset mixed selections. Selection/source retirement, collision/descendant/partial/read-only behavior, actual native/OPFS bytes and exact draft/editor/frame/configuration/lifecycle cleanup are verified with reviewed dark/light/narrow captures. All windows stay hidden and unfocused.",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "feature",
+    "assignee": "RonSijm",
+    "owner": "RonSijm",
+    "created_at": "2026-12-28T10:31:21Z",
+    "created_by": "RonSijm",
+    "updated_at": "2026-12-28T11:54:45Z",
+    "started_at": "2026-12-28T10:31:23Z",
+    "closed_at": "2026-12-28T11:54:45Z",
+    "close_reason": "Verified complete: actual default/sidebar/main/popup mixed Files selection, captured whole-group copy/move, fixed copy review/acknowledgement-aware retry, source retirement/collisions/read-only refusal and retained dirty owners; same-source full/focused/build/UI/byte evidence independently rehashed. Broader parents stay open.",
+    "labels": [
+      "area-files",
+      "remaining-work",
+      "roadmap"
+    ],
+    "dependencies": [
+      {
+        "issue_id": "Slopsidian-6rz.4.1",
+        "depends_on_id": "Slopsidian-6rz.4",
+        "type": "parent-child",
+        "created_at": "2026-12-28T10:31:21Z",
+        "created_by": "RonSijm",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 3,
+    "parent": "Slopsidian-6rz.4",
+    "comments_omitted": true
+  }
+]

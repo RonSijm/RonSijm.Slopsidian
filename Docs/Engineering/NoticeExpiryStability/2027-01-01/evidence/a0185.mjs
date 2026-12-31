@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {resolve,join} from 'node:path';
+import {coreVerificationInputs} from '../../tools/core-verification-inputs.mjs';
+const root=resolve(import.meta.dirname,'../..'),sha=b=>createHash('sha256').update(b).digest('hex');
+const baseline=JSON.parse(await readFile(join(import.meta.dirname,'baseline.json'),'utf8'));
+assert.deepEqual(await coreVerificationInputs(root),baseline.source);
+const path='src/RonSijm.Slopsidian/wwwroot/app.css',candidate=join(root,'.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/settings-shelf-fix-current-1/app.css');
+const before=await readFile(join(root,path)),after=await readFile(candidate);
+assert.equal(sha(before),'f35a7d3d00750d118a2537bd7ab992798c5d375c7ede2ba4bc1b7fd38f1087b4');assert.equal(sha(after),'28a865aae336c70865b127c0b8ef1bb48b483cdf3f80f03f2564c842986bb4d1');
+const old='.modal.mod-has-notice-shelf, dialog[open].mod-has-notice-shelf {',next='.modal.mod-has-notice-shelf, dialog[open].mod-has-notice-shelf, dialog.settings-dialog[open].mod-has-notice-shelf {';
+assert.equal(before.toString().split(old).length,2);assert.equal(before.toString().replace(old,next),after.toString());
+await writeFile(join(root,path),after);
+const source=await coreVerificationInputs(root),changed=source.sources.filter(e=>baseline.source.sources.find(b=>b.path===e.path)?.sha256!==e.sha256);assert.deepEqual(changed.map(e=>e.path),[path]);assert.equal(source.sources.length,1419);
+await writeFile(join(import.meta.dirname,'settings-shelf-promotion.json'),JSON.stringify({createdAt:new Date().toISOString(),path,candidate,before:{sha256:sha(before),bytes:before.length},after:{sha256:sha(after),bytes:after.length},sourceFingerprint:source.sourceFingerprint,inputs:source.sources.length,changed:changed.map(e=>e.path),scope:'One selector addition. No declaration, timer, production test, ownership or package-retention changes.'},null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({sourceFingerprint:source.sourceFingerprint,inputs:source.sources.length,changed}));

@@ -1,7 +1,10 @@
-import type { BrowserVaultState, HostResponse } from "./contracts";
+import type { BrowserVaultState, HostResponse, HostRequestOptions } from "./contracts";
 import { BrowserVault, IndexedDbVaultStore, type BrowserCoreDefinition } from "./browser-vault";
 
 let vault: BrowserVault | null = null;
+
+// Metadata and inventory come from one guarded scan of the same selected vault.
+export const metadataIncludesSnapshot = true;
 
 function host(): BrowserVault {
   if (!vault) {
@@ -42,6 +45,6 @@ export async function chooseDirectory(purpose: "open" | "create", recentId?: str
   return host().select(selected);
 }
 
-export function request(path: string, method = "GET", body?: unknown): Promise<HostResponse> {
-  return host().request(path, method, body);
+export function request(path: string, method = "GET", body?: unknown, options?: HostRequestOptions): Promise<HostResponse> {
+  return host().request(path, method, body, options);
 }

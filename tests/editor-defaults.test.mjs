@@ -1,3 +1,4 @@
+const flattenSettings = items => items.flatMap(item => item.items ? flattenSettings(item.items) : [item]);
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { build } from "esbuild";
@@ -87,9 +88,10 @@ test("an acknowledged Editor write cannot apply an editing flag superseded by a 
 });
 
 test("native settings definitions expose source/preview and live-preview/source choices and a true-default conversion toggle", async () => {
-  const f = fixture(), definitions = f.tab.getSettingDefinitions();
-  assert.equal(definitions[0].name, "Default view for new tabs");
-  assert.deepEqual(definitions[0].control.options, { source: "Editing view", preview: "Reading view" });
+  const f = fixture(), definitions = flattenSettings(f.tab.getSettingDefinitions());
+  assert.equal(definitions[0].name, "Always focus new tabs");
+  assert.equal(definitions[1].name, "Default view for new tabs");
+  assert.deepEqual(definitions[1].control.options, { source: "Editing view", preview: "Reading view" });
   const row = definitions.find(row => row.name === "Default editing mode"), component = {
     options: {}, addOption(key, text) { this.options[key] = text; return this; }, setValue(value) { this.value = value; return this; }, onChange(callback) { this.callback = callback; return this; },
   };
@@ -106,7 +108,7 @@ test("native settings definitions expose source/preview and live-preview/source 
 
 test("malformed imported defaults use a described bounded fallback until an explicit valid choice", () => {
   const f = fixture(), data = f.tab.document.data; Object.assign(data, { defaultViewMode: "foreign", livePreview: "false", autoConvertHtml: null });
-  const before = structuredClone(data), rows = f.tab.getSettingDefinitions();
+  const before = structuredClone(data), rows = flattenSettings(f.tab.getSettingDefinitions());
   for (const [key, name] of [["defaultViewMode", "Default view for new tabs"], ["livePreview", "Default editing mode"], ["autoConvertHtml", "Convert pasted HTML to Markdown"]]) {
     assert.equal(f.tab.getControlValue(key), feature.EDITOR_DEFAULT_PREFERENCES[key]); assert.match(rows.find(row => row.name === name).desc, /saved value is invalid/);
   }

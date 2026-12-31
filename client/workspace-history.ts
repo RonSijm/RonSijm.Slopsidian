@@ -9,6 +9,9 @@ const SELECTION_LIMIT = 64;
 const DEPTH_LIMIT = 24;
 
 export interface NavigationEntry extends ViewState {
+  /** Presentation captured from the actual view; older records may omit it. */
+  title?: string;
+  icon?: string;
   /** Ephemeral location (cursor, selection, scroll) captured when the entry was left. */
   eState?: Record<string, unknown>;
 }
@@ -61,6 +64,12 @@ export function sameLocation(left: Pick<ViewState, "type" | "state">, right: Pic
 export type HistoryDiagnostic = (message: string) => void;
 const LOCATION_KEYS = ["cursor", "selections", "main", "scroll"];
 
+export interface HistoryPresentation { title?: string; icon?: string }
+export function capturePresentation(view: { getDisplayText?(): unknown; getIcon?(): unknown }): HistoryPresentation {
+  const title = view.getDisplayText?.(), icon = view.getIcon?.();
+  return { ...(typeof title === "string" && title ? { title } : {}), ...(typeof icon === "string" && icon ? { icon } : {}) };
+}
+
 /** Shrinks an oversized location to the selections that fit, always keeping the main cursor and scroll. */
 function fitLocation(location: Record<string, unknown>, report?: HistoryDiagnostic): Record<string, unknown> | null {
   if (size(location) <= LOCATION_LIMIT) { return location; }
@@ -77,8 +86,15 @@ function fitLocation(location: Record<string, unknown>, report?: HistoryDiagnost
   return scroll;
 }
 
-export function captureEntry(type: string, state: Record<string, unknown> | null | undefined, eState?: Record<string, unknown>, report?: HistoryDiagnostic): NavigationEntry {
+export function captureEntry(type: string, state: Record<string, unknown> | null | undefined, eState?: Record<string, unknown>, report?: HistoryDiagnostic, presentation?: HistoryPresentation): NavigationEntry {
   const entry: NavigationEntry = { type, state: copyViewData(state) };
+  for (const [key, limit] of [["title", 4096], ["icon", 256]] as const) {
+    const value = presentation?.[key];
+    if (typeof value === "string" && value && !/[\x00-\x1f\x7f-\x9f]/.test(value)) {
+      entry[key] = value.slice(0, limit);
+      if (value.length > limit) { report?.(`A navigation ${key} was shortened to fit its presentation limit.`); }
+    }
+  }
   if (eState && Object.keys(eState).length) {
     try {
       const fitted = fitLocation(copyViewData(eState, DEPTH_LIMIT), report);
@@ -92,7 +108,8 @@ export function captureEntry(type: string, state: Record<string, unknown> | null
 export function refreshEntry(previous: NavigationEntry | undefined, captured: NavigationEntry): NavigationEntry {
   if (!previous || previous.type !== captured.type) { return captured; }
   const { type: _type, state: oldState, eState: oldLocation, ...extras } = previous;
-  const merged: NavigationEntry = { ...extras, type: captured.type, state: { ...oldState, ...captured.state } };
+  const merged: NavigationEntry = { ...extras, type: captured.type, state: { ...oldState, ...captured.state },
+    ...(captured.title !== undefined ? { title: captured.title } : {}), ...(captured.icon !== undefined ? { icon: captured.icon } : {}) };
   const location = { ...Object.fromEntries(Object.entries(oldLocation ?? {}).filter(([key]) => !LOCATION_KEYS.includes(key))), ...captured.eState };
   if (Object.keys(location).length) { merged.eState = location; }
   return merged;

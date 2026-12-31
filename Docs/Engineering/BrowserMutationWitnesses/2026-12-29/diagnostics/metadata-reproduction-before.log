@@ -1,0 +1,25 @@
+✖ browser metadata handles a bulk inventory without a second path-lookup per note while reading every version afresh (901.9666ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1177.43
+
+✖ failing tests:
+
+test at .runtime\browser-mutation-witnesses-2026-12-29\metadata-repro-before.test.mjs:1746:1
+✖ browser metadata handles a bulk inventory without a second path-lookup per note while reading every version afresh (901.9666ms)
+  AssertionError [ERR_ASSERTION]: Bulk metadata must use the handles supplied by enumeration rather than one extra IPC per note
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-mutation-witnesses-2026-12-29/metadata-repro-before.test.mjs:1750:159)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

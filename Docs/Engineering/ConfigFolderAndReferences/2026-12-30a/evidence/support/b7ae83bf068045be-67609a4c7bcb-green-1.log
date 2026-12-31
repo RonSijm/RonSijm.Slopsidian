@@ -1,0 +1,17 @@
+✔ sparse file rewrite never reads a catalog when the exact parsed note has no references (36.7202ms)
+✔ sparse folder rewrite never reads a catalog when the exact parsed note has no references (5.867ms)
+✔ sparse section rewrite never reads a catalog when the exact parsed note has no references (2.7116ms)
+✔ sparse relocation rewrite never reads a catalog when the exact parsed note has no references (2.4758ms)
+✔ dense prepared file planning bounds catalog reads linearly across two hundred linked notes (35.4556ms)
+✔ dense prepared folder planning reuses the same immutable before and after catalogs (18.3799ms)
+✔ prepared file contexts preserve exact legacy output for URI, reference, frontmatter, self, ambiguity and invalid URL cases (36.1531ms)
+✔ prepared section and relocation contexts match the original defaults and preserve duplicate catalog identities (1.7146ms)
+✔ prepared plans reject a different operation/catalog and explicitly retire changed snapshot inputs at linear boundaries (1.6585ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 723.073

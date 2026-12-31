@@ -56,7 +56,14 @@ test("current-view and search commands capture the actual pane rather than a sta
   const { app, bookmarks } = fixture();
   const options = { search: "path:Current", showAttachments: true, colorGroups: [] };
   const graph = Object.assign(Object.create(GraphView.prototype), { pane: { options } });
-  app.workspace.activeLeaf = { view: graph };
+  const vaultRoot = {}, tree = {}, document = { defaultView: { closed: false } }, graphProvider = {}, searchProvider = { getGlobalSearchQuery: () => "file:Old-sidebar" };
+  Object.assign(app.vault, { adapter: {}, readOnly: false, getRoot: () => vaultRoot });
+  const leaf = { id: "actual", workspace: app.workspace, parent: {}, getRoot: () => tree, pinned: false, isBusy: false, isVisible: () => true };
+  const activate = view => { Object.assign(view, { leaf, graphs: graphProvider, containerEl: { isConnected: true, ownerDocument: document } }); Object.defineProperty(view, "isLoaded", { value: true }); leaf.view = view; app.workspace.activeLeaf = leaf; };
+  Object.assign(app.workspace, { rootSplit: { containerEl: { ownerDocument: document } }, windows: [], getGroup: () => null, canUseLeaf: () => true, getLeafById: () => leaf, registeredViewCreators: { graph: () => {}, search: () => {} } });
+  app.core.getEnabledPluginById = id => id === "bookmarks" ? bookmarks : id === "graph" ? graphProvider : searchProvider;
+  bookmarks.document = { root: "local-vault", version: "v1", data: { items: [] } };
+  activate(graph);
   app.workspace.getActiveFile = () => { throw new Error("A real graph/search must not fall back to the previous file."); };
   let captured;
   bookmarks.editDialog = (_path, item) => { captured = item; };
@@ -67,8 +74,7 @@ test("current-view and search commands capture the actual pane rather than a sta
   assert.equal(captured.type, "graph");
   assert.equal(captured.options.search, "path:Current");
   assert.notEqual(captured.options, options);
-  app.workspace.activeLeaf.view = Object.assign(Object.create(SearchView.prototype), { options: { query: "file:Actual" } });
-  app.core.getEnabledPluginById = () => ({ getGlobalSearchQuery: () => "file:Old-sidebar" });
+  activate(Object.assign(Object.create(SearchView.prototype), { options: { query: "file:Actual" } }));
   for (const id of ["bookmarks:bookmark-current-view", "bookmarks:bookmark-current-search"]) {
     command = bookmarks.commands().find(command => command.id === id);
     assert.equal(command.checkCallback(false), true);
@@ -141,7 +147,7 @@ test("nested original groups without timestamps retain distinct, storable fold k
 test("bookmark fold state validates atomically, preserves opaque state and returns detached fold arrays", async () => {
   const view = Object.assign(Object.create(BookmarksView.prototype), {
     state: {}, filter: "", collapsed: new Set(), filteredCollapsed: new Set(),
-    contentEl: { querySelector: () => null }, render() {},
+    contentEl: { querySelector: () => null }, selection: { clear() {} }, render() {},
   });
   await view.setState({ filter: "Work", collapsedGroups: ["ctime:1"], future: { keep: true } }, {});
   const before = view.getState();

@@ -1,0 +1,50 @@
+✖ browser metadata handles a bulk inventory without a second path-lookup per note while reading every version afresh (659.615ms)
+✖ browser metadata keeps document bytes and inventory stats coherent through a concurrent change and observes it on the next scan (2.0377ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 735.621
+
+✖ failing tests:
+
+test at .runtime\browser-mutation-witnesses-2026-12-29\metadata-repro-before-combined.test.mjs:1749:1
+✖ browser metadata handles a bulk inventory without a second path-lookup per note while reading every version afresh (659.615ms)
+  AssertionError [ERR_ASSERTION]: Each document and inventory stat should share one File observation, with no second observation per note
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-mutation-witnesses-2026-12-29/metadata-repro-before-combined.test.mjs:1754:277)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at .runtime\browser-mutation-witnesses-2026-12-29\metadata-repro-before-combined.test.mjs:1771:1
+✖ browser metadata keeps document bytes and inventory stats coherent through a concurrent change and observes it on the next scan (2.0377ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      ctime: 0,
+  +   mtime: 3,
+  +   size: 18
+  -   mtime: 2,
+  -   size: 8
+    }
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-mutation-witnesses-2026-12-29/metadata-repro-before-combined.test.mjs:1774:146)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { ctime: 0, mtime: 3, size: 18 },
+    expected: { ctime: 0, mtime: 2, size: 8 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,117 @@
+{
+  "status": "affected-and-current-build-gates-passed-ui-pending",
+  "sourceFingerprint": "962c94d32c05f259ea352d18d8b21b6c6bac38a7070726350080107ba4334367",
+  "sourceInputs": 1443,
+  "priorFull": {
+    "sourceFingerprint": "e4976e18196190ac386590227caba81bdfcfe2179e9375134e8722baa41ba234",
+    "defaultTests": 20511,
+    "githubTests": 56,
+    "exitCode": 0,
+    "currentSourceFullSuiteClaimed": false
+  },
+  "currentAffected": {
+    "tests": 25,
+    "passed": 25,
+    "failed": 0,
+    "command": {
+      "label": "cancel-main-1",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "--test",
+        "tests/format-converter-workflow.test.mjs",
+        "tests/format-conversion-run.test.mjs"
+      ],
+      "cwd": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+      "sourceFingerprint": "962c94d32c05f259ea352d18d8b21b6c6bac38a7070726350080107ba4334367",
+      "code": 0,
+      "signal": null,
+      "scope": "Affected modules only during larger-batch development. No full-suite/build/package/UI operation."
+    }
+  },
+  "currentPreflightAndBuilds": [
+    {
+      "label": "typecheck",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "962c94d32c05f259ea352d18d8b21b6c6bac38a7070726350080107ba4334367"
+    },
+    {
+      "label": "ui-build",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/build.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "962c94d32c05f259ea352d18d8b21b6c6bac38a7070726350080107ba4334367"
+    },
+    {
+      "label": "debug-build",
+      "exe": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\dotnet\\dotnet.exe",
+      "args": [
+        "build",
+        "src/RonSijm.Slopsidian/RonSijm.Slopsidian.csproj",
+        "--configuration",
+        "Debug",
+        "--no-restore",
+        "--nologo"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "962c94d32c05f259ea352d18d8b21b6c6bac38a7070726350080107ba4334367"
+    },
+    {
+      "label": "publish-web",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/publish-web.mjs",
+        "--out",
+        "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\candidate-2\\published-web"
+      ],
+      "cwd": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "962c94d32c05f259ea352d18d8b21b6c6bac38a7070726350080107ba4334367"
+    },
+    {
+      "label": "verify-web",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/verify-web.mjs",
+        "--out=D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\candidate-2\\published-web"
+      ],
+      "cwd": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "962c94d32c05f259ea352d18d8b21b6c6bac38a7070726350080107ba4334367"
+    },
+    {
+      "label": "package",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/package-desktop.mjs",
+        "--isolated-work",
+        "--no-installer"
+      ],
+      "cwd": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\build-source-2",
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "962c94d32c05f259ea352d18d8b21b6c6bac38a7070726350080107ba4334367"
+    }
+  ],
+  "rawSourceBridge": {
+    "changed": [
+      "client/format-converter.ts",
+      "tests/format-converter-workflow.test.mjs"
+    ],
+    "unchangedRawInputs": 1441,
+    "proof": "cancel-planning-source-bridge.json"
+  },
+  "fullSuiteRepeats": 0,
+  "scope": "One full eight-Bead run at candidate1 plus a narrowly covered production cancellation correction. Fresh actual candidate2 runtimes and UI acceptance remain required; source labels are never relabelled."
+}

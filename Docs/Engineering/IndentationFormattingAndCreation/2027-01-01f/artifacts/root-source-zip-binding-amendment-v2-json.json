@@ -1,0 +1,46 @@
+{
+  "status": "completed-source-zip-raw-proof-binding",
+  "finding": "Source ZIP had been checked but was absent from raw proof anchors; new verifier anchors ZIP bytes, builder requires equality with verified archive record, sealer requires original and durable copies match proof ZIP/record before every CAS.",
+  "files": [
+    {
+      "path": "verify-final-batch.mjs",
+      "before": {
+        "sha256": "0997c6c7adefd527b7cc74fb9b9b573b8ecc0531e60f6a0b14a29af2ddb4a5ba",
+        "bytes": 18110
+      },
+      "after": {
+        "sha256": "c47553afa687d4721bcf554fe645734ba25763c661e80a93aedcfa942373d52d",
+        "bytes": 18272
+      }
+    },
+    {
+      "path": "prepare-closeout.mjs",
+      "before": {
+        "sha256": "0a40e02981d2db3eaa05ea422dd1a34c419aa0cf9233b7a9dfc466f7229970cb",
+        "bytes": 17594
+      },
+      "after": {
+        "sha256": "dcd080ea39ccab133e7d2cb2f8238a39b9a12ddebd58a99a1003d0a36478f09f",
+        "bytes": 17900
+      }
+    },
+    {
+      "path": "accept-and-seal.mjs",
+      "before": {
+        "sha256": "4ea5268cf3f7bc895b92cb8a43d8a7b03b5ba008a7507384737551b49665e973",
+        "bytes": 16128
+      },
+      "after": {
+        "sha256": "29195c9f9ee50bf99adafe56f214cf9eabf1eb2a9aeaac2dba25289370443e82",
+        "bytes": 17706
+      }
+    }
+  ],
+  "failedPreparation": {
+    "script": "amend-source-zip-binding.mjs",
+    "status": "failed-before-fourth-edit",
+    "error": "EEXIST on a second preimage of accept-and-seal.mjs; the first three exact edits completed. No final proof/collection/actor/tracker mutation occurred. All initial preimages and partial sealer are retained.",
+    "recovery": "This new script applied only missing freshGuard invocation, then recorded complete before/after hashes and added provenance to collection."
+  },
+  "scope": "No source/gate/CRC/member/role/parent/Git/receipt/CAS/deadline guard removed or relaxed."
+}

@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import vm from 'node:vm';
+import {build} from 'esbuild';
+import {root,source,definition,extract,retain,provenance} from './native-source.mjs';
+import {coreVerificationInputs} from '../../tools/core-verification-inputs.mjs';
+const realm=vm.createContext({});vm.runInContext('globalThis.m=(child,parent)=>{Object.setPrototypeOf(child,parent);child.prototype=Object.create(parent.prototype);Object.defineProperty(child.prototype,"constructor",{value:child,writable:true,configurable:true})};globalThis.v=Object.assign;String.isString=x=>typeof x==="string";Number.isNumber=x=>typeof x==="number";',realm);
+for(const name of ['gW','wW','kW','bW','CW','EW','MW','SW','LW','XK'])realm[name]=vm.runInContext('('+await definition(name,'variable')+')',realm);
+for(const name of ['zW','$K'])realm[name]=vm.runInContext('('+await definition(name,'function')+')',realm);
+for(const name of ['getSummaryFormula','getSummaryValue']){const marker='prototype.'+name+'=function',matches=[...source.matchAll(new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'))];assert.equal(matches.length,1);const entry=extract(matches[0].index+('prototype.'+name+'=').length);realm[name]=vm.runInContext('('+await retain(name,'selected-summary-method',entry)+')',realm);}
+// Only the explicit custom-override case executes this labelled synthetic expression/frame adapter.
+vm.runInContext('globalThis.DK=function(text){this.text=text;this.getValue=()=>new EW(Number(text))};globalThis.ZK=function(app,values){this.values=values};',realm);
+const output=join(import.meta.dirname,'summary-absence-feature.mjs');await build({stdin:{contents:'export {queryBase} from "./client/bases-model";',resolveDir:root},outfile:output,bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'silent'});const {queryBase}=await import(pathToFileURL(output).href);
+const file=(path,amount)=>({path,name:path,basename:path.replace('.md',''),extension:'md',properties:{amount},stat:{ctime:1,mtime:2,size:3},tags:[],links:[]}),cases=[];
+for(const [kind,values,names]of [['empty',[],['Empty','Filled','Unique','Sum','Unchecked']],['null-only',[null,null],['Empty','Filled','Unique','Sum','Unchecked']],['text',['x'],['Sum','Unchecked','Earliest']],['numeric',[1,2],['Unchecked','Earliest']],['boolean',[true,false],['Sum','Range']]])for(const name of names){
+ const entries=values.map(value=>({getValue:()=>realm.zW(value)})),query={summaryFormulas:null,getSummaryFormula:realm.getSummaryFormula},native=realm.getSummaryValue.call({summaryCache:new WeakMap(),app:{}},{query},entries,'note.amount',name);assert.equal(native,realm.bW.value,kind+' '+name);
+ const files=values.map((v,i)=>file('N'+i+'.md',v)),result=queryBase({text:'views: [{type: table, name: Table, order: [note.amount], summaries: {note.amount: '+name+'}}]\n',files,context:file('Catalog.base',null),view:'Table',search:'',page:0}),actual=result.summaries[0];
+ cases.push({kind,name,values,native:'No value',slopsidian:actual.text,errors:result.errors,matched:actual.text==='No value'&&result.errors.length===0});
+}
+const entries=[],query={summaryFormulas:{Custom:new realm.DK('7')},getSummaryFormula:realm.getSummaryFormula},native=realm.getSummaryValue.call({summaryCache:new WeakMap(),app:{}},{query},entries,'note.amount','Custom');assert.equal(native.data,7);
+const result=queryBase({text:'summaries: {Custom: "7"}\nviews: [{type: table, name: Table, order: [note.amount], summaries: {note.amount: Custom}}]\n',files:[],context:file('Catalog.base',null),view:'Table',search:'',page:0});cases.push({kind:'explicit custom override on empty result',native:'7',slopsidian:result.summaries[0].text,errors:result.errors,matched:result.summaries[0].text==='7'&&result.errors.length===0});
+const report={status:cases.every(c=>c.matched)?'passed':'failed',sourceFingerprint:(await coreVerificationInputs(root)).sourceFingerprint,kind:'Unmodified original summary constructor map, type-chain helper and getSummaryFormula/getSummaryValue bodies. Standard inheritance/type/assign helpers and synthetic entries replace the host. Absent/incompatible cases never evaluate a formula; the explicit custom override uses a labelled constant-expression/frame adapter. No original parser, complete evaluator, app storage or UI.',reference:provenance(),cases,total:cases.length,matched:cases.filter(c=>c.matched).length};await writeFile(join(import.meta.dirname,process.argv[2]??'native-summary-absence.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({status:report.status,total:report.total,matched:report.matched,firstMismatches:cases.filter(c=>!c.matched).slice(0,5)}));if(report.status!=='passed')process.exitCode=1;

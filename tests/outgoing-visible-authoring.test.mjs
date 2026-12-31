@@ -48,7 +48,7 @@ function fixture({ reading = false, text = original } = {}) {
   const source = add("Notes/Source.md", text), target = add("Targets/Destination.md", targetText);
   Object.assign(app.vault, { getFiles: () => [...files.values()], getMarkdownFiles: () => [...files.values()].filter(file => file.extension === "md"), getFileByPath: path => files.get(path) ?? null, getConfig: key => config.get(key),
     async readDocument(path) { reads.push(path); const doc = { file: { path }, ...disk.get(path) }; await f.onRead?.(path, doc); return doc; } });
-  app.metadataCache = { getDocument: path => documents.get(path) ?? null, getFileCache: file => documents.get(file.path)?.cache ?? null,
+  app.metadataCache = { isUserIgnored: () => false, getDocument: path => documents.get(path) ?? null, getFileCache: file => documents.get(file.path)?.cache ?? null,
     resolveReference: (reference, path) => api.resolveLink([...files.values()], reference.link, path, reference.kind === "markdown" || reference.kind === "reference"),
     updateOpenDocuments() { state.updates++; for (const [path, session] of sessions) index(files.get(path), session.text, session.document); } };
   app.fileManager = new api.FileManager(app);
@@ -74,7 +74,7 @@ function fixture({ reading = false, text = original } = {}) {
 }
 
 function realMetadata(f) {
-  const events = new api.Events(); Object.assign(f.app.vault, { on: events.on.bind(events), trigger() {}, setSnapshot() {}, notifyFileChanged() {}, getAllLoadedFiles: () => [...f.files.values()], getAbstractFileByPath: path => f.files.get(path) ?? null });
+  const events = new api.Events(), adapterOwner = Object.freeze({}); Object.assign(f.app.vault, { configDir: ".obsidian", getAdapterOwner: () => adapterOwner, on: events.on.bind(events), trigger() {}, setSnapshot() {}, notifyFileChanged() {}, getAllLoadedFiles: () => [...f.files.values()], getAbstractFileByPath: path => f.files.get(path) ?? null });
   f.app.workspace.acceptExternalDocuments = api.Workspace.prototype.acceptExternalDocuments;
   f.app.dotNet = { invokeMethodAsync: async () => {} }; f.app.notifyEditor = async () => f.app.metadataCache.updateOpenDocuments();
   const metadata = new api.MetadataCache(f.app); metadata.root = f.app.vault.rootPath; metadata.documents = new Map(f.documents); f.app.metadataCache = metadata;

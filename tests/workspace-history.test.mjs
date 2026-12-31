@@ -6,13 +6,13 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { root } from "./host.mjs";
 
-let directory, Workspace, history;
+let directory, Workspace, FileView, history;
 before(async () => {
   await mkdir(join(root, ".runtime"), { recursive: true });
   directory = await mkdtemp(join(root, ".runtime", "workspace-history-tests-"));
   const output = join(directory, "history.cjs");
-  await build({ stdin: { contents: 'export { Workspace } from "./client/workspace"; export * as history from "./client/workspace-history";', resolveDir: root }, outfile: output, bundle: true, platform: "node", format: "cjs", logLevel: "silent" });
-  ({ Workspace, history } = createRequire(import.meta.url)(output));
+  await build({ stdin: { contents: 'export { Workspace } from "./client/workspace"; export {FileView} from "./client/views"; export * as history from "./client/workspace-history";', resolveDir: root }, outfile: output, bundle: true, platform: "node", format: "cjs", logLevel: "silent" });
+  ({ Workspace, FileView, history } = createRequire(import.meta.url)(output));
 });
 after(async () => {
   if (directory) { assert.match(relative(root, directory).replaceAll("\\", "/"), /^\.runtime\/workspace-history-tests-[^/]+$/); await rm(directory, { recursive: true }); }
@@ -68,6 +68,122 @@ test("saved histories keep unknown keys, ignore malformed leaves and never carry
   assert.deepEqual(history.parseHistory(null).leaves.size, 0);
 });
 
+test("actual view presentation survives refresh and persistence with independent unknown data", () => {
+  const view = { getDisplayText: () => 'Search: title:"Café"', getIcon: () => "search" }, diagnostics = [];
+  const entry = history.captureEntry("search", { query: "Café" }, { scroll: 9 }, message => diagnostics.push(message), history.capturePresentation(view));
+  assert.equal(entry.title, view.getDisplayText()); assert.equal(entry.icon, "search");
+  const refreshed = history.refreshEntry({ ...entry, future: { keep: [1, false] }, title: "Older search", icon: "file" }, entry);
+  const saved = history.serializeHistory([{ id: "custom", history: [refreshed], historyIndex: 0 }], history.parseHistory(null));
+  const parsed = history.parseHistory(JSON.parse(JSON.stringify(saved))).leaves.get("custom").entries[0];
+  assert.deepEqual(parsed, refreshed); assert.deepEqual(parsed.future, { keep: [1, false] }); assert.deepEqual(diagnostics, []);
+  assert.equal(history.refreshEntry(refreshed, history.captureEntry("search", { query: "updated" })).title, entry.title);
+});
+
+test("presentation limits do not discard navigation state or execute a destination view", () => {
+  const warnings = [], entry = history.captureEntry("custom", { literal: "keep" }, undefined, message => warnings.push(message), { title: "λ".repeat(5000), icon: "x".repeat(300) });
+  assert.equal(entry.title.length, 4096); assert.equal(entry.icon.length, 256); assert.equal(warnings.length, 2); assert.deepEqual(entry.state, { literal: "keep" });
+  assert.deepEqual(history.captureEntry("custom", {}, undefined, undefined, { title: "bad\u0000title", icon: "bad\nicon" }), { type: "custom", state: {} });
+  assert.deepEqual(history.capturePresentation({ getDisplayText: () => null, getIcon: () => ({}) }), {});
+});
+
+function copyFixture() {
+  const f = { events: [], created: [], registered: new Map(), files: new Map(), onSave: null, onApply: null, blocked: false };
+  for (const path of ["a.md", "b.md", "c.md", "d.md"]) f.files.set(path, { path, basename: path.slice(0, -3) });
+  const document = { defaultView: { closed: false } }, vaultRoot = {}, tree = {}, sourceParent = {}, workspace = Object.create(Workspace.prototype);
+  const vault = { rootPath: "vault", readOnly: false, adapter: {}, getRoot: () => vaultRoot, getFileByPath: path => f.files.get(path) ?? null }, app = { vault, workspace, core: { busy: false } };
+  const view = (type, file = null) => Object.assign(Object.create(file ? FileView.prototype : Object.prototype), {
+    file, containerEl: { ownerDocument: document, isConnected: true }, getViewType: () => type,
+    getDisplayText: () => file?.basename ?? "New tab", getIcon: () => file ? "file-text" : "file",
+    getEphemeralState: () => ({ scroll: 77 }), setEphemeralState: value => f.events.push(["location", structuredClone(value)]), windowMoveRefusal: () => null,
+  });
+  const leaf = (id, parent, type, path) => {
+    const value = { id, workspace, parent, pinned: id === "source", history: [], historyIndex: -1, view: view(type, f.files.get(path)), session: null, isBusy: false,
+      getRoot: () => tree, isVisible: () => true, updateHeader() {}, getViewState: () => ({ type: value.view.getViewType(), state: value.view.file ? { file: value.view.file.path, mode: "source" } : {}, pinned: value.pinned }),
+      run: operation => Promise.resolve().then(operation),
+    };
+    f.registered.set(id, value); return value;
+  };
+  const source = leaf("source", sourceParent, "markdown", "c.md");
+  source.history.push(...["a.md", "b.md", "c.md", "d.md"].map((path, index) => ({ ...note(path, { scroll: index + 10 }), title: path.slice(0, -3), icon: "file-text", future: { keep: [index] } })));
+  source.historyIndex = 2; source.session = { save: async () => { f.events.push("source-save"); await f.onSave?.(); } };
+  const reserve = (mode, parent) => { f.events.push(["reserve", mode]); const created = leaf("new-" + f.created.length, parent, "empty"); f.created.push(created); if (mode === "window") workspace.activeLeaf = created; return created; };
+  Object.assign(workspace, { app, changingLayout: false, changingFiles: false, changingViews: 0, restoring: false, paneResize: null, viewCreators: new Map(), extensions: new Map(), fileViewTypes: new Set(["markdown"]),
+    stateRequests: new WeakMap(), closingLeaves: new Set(), activeLeaf: source, canUseLeaf: value => !f.blocked && f.registered.get(value.id) === value,
+    getLeafById: id => f.registered.get(id), leaves: () => [...f.registered.values()], getGroup: value => value === source ? "linked" : null,
+    createTab: parent => reserve("tab", parent), createLeafBySplit: value => { assert.equal(value, source); return reserve("split", {}); }, getLeaf: mode => { assert.equal(mode, "window"); return reserve(mode, {}); },
+    setActiveLeaf(value) { workspace.activeLeaf = value; workspace.activationRequest = Symbol(); f.events.push(["activate", value.id]); },
+    async applyLeafState(value, state, _unavailable, record) { assert.equal(record, false); if (f.applyError) throw f.applyError; f.events.push(["apply", value.id, state.type, state.state.file]); value.view = view(state.type, f.files.get(state.state.file)); await f.onApply?.(value); },
+    requestSaveLayout: async () => { f.events.push("layout-save"); }, closeLeaf: async value => { f.events.push(["close", value.id]); f.registered.delete(value.id); },
+  });
+  return Object.assign(f, { app, workspace, vault, source, document, tree, sourceParent, view });
+}
+
+test("modified history destinations copy both branches and location without mutating pinned linked sources", async () => {
+  for (const mode of ["tab", "split", "window"]) {
+    const f = copyFixture(), original = JSON.stringify(f.source.history), references = [...f.source.history], view = f.source.view;
+    await f.workspace.navigateToHistory(f.source, 0, () => true, mode);
+    const created = f.created[0]; assert.equal(created.historyIndex, 0); assert.equal(created.history.length, 4); assert.equal(created.pinned, false);
+    assert.equal(created.view.file, f.files.get("a.md")); assert.deepEqual(f.events.find(event => Array.isArray(event) && event[0] === "location"), ["location", { scroll: 10 }]);
+    assert.deepEqual(created.history[2].eState, { scroll: 77 }); assert.equal(created.history[2].title, "c");
+    created.history[0].future.keep.push("independent"); created.history[1].state.mode = "preview";
+    assert.equal(JSON.stringify(f.source.history), original); assert.ok(f.source.history.every((entry, index) => entry === references[index])); assert.equal(f.source.historyIndex, 2); assert.equal(f.source.view, view); assert.equal(f.source.pinned, true); assert.equal(f.workspace.getGroup(f.source), "linked");
+    if (mode === "tab") assert.equal(created.parent, f.sourceParent);
+    assert.equal(f.events.filter(event => Array.isArray(event) && event[0] === "apply").length, 1);
+  }
+});
+
+test("modified buttons select the nearest available target without pruning the source branch", async () => {
+  for (const direction of [-1, 1]) {
+    const f = copyFixture(); if (direction === -1) f.files.delete("b.md"); const before = JSON.stringify(f.source.history);
+    await f.workspace.navigate(f.source, direction, "tab", () => true);
+    assert.equal(f.created[0].view.file.path, direction === -1 ? "a.md" : "d.md"); assert.equal(JSON.stringify(f.source.history), before); assert.equal(f.source.historyIndex, 2);
+  }
+  const edge = copyFixture(); edge.source.historyIndex = 0; await edge.workspace.navigate(edge.source, -1, "tab"); assert.equal(edge.created.length, 0);
+});
+
+test("a modified history window is reserved before awaiting the source queue or save", async () => {
+  const f = copyFixture(); let resume; f.source.run = operation => new Promise(resolve => { resume = () => resolve(operation()); });
+  const pending = f.workspace.navigateToHistory(f.source, 0, () => true, "window"); assert.equal(f.created.length, 1); assert.deepEqual(f.events[0], ["reserve", "window"]); assert.ok(!f.events.includes("source-save"));
+  resume(); await pending; assert.equal(f.created[0].historyIndex, 0);
+});
+
+test("foreign or retired workspaces and a retiring window hook refuse before creating any destination", async () => {
+  for (const kind of ["foreign", "retired", "hook"]) {
+    const f = copyFixture(), original = JSON.stringify(f.source.history);
+    if (kind === "foreign") f.source.workspace = { ...f.workspace };
+    if (kind === "retired") f.app.workspace = {};
+    if (kind === "hook") f.source.view.windowMoveRefusal = () => { f.app.workspace = {}; return null; };
+    await assert.rejects(f.workspace.navigateToHistory(f.source, 0, () => true, "window"));
+    assert.equal(f.created.length, 0); assert.deepEqual(f.events, []); assert.equal(JSON.stringify(f.source.history), original); assert.equal(f.source.historyIndex, 2);
+  }
+});
+
+test("stale sources, permissions, history, target identities and providers refuse queued copies", async () => {
+  const mutations = [f => f.app.vault = { ...f.vault }, f => f.vault.rootPath = "different", f => f.vault.adapter = {}, f => f.vault.readOnly = true,
+    f => f.source.view = { ...f.source.view }, f => f.source.parent = {}, f => f.source.historyIndex--, f => f.source.history[0].eState.scroll++, f => f.files.set("a.md", { path: "a.md" }),
+    f => f.workspace.viewCreators.set("markdown", {}), f => f.app.core.busy = true, f => f.blocked = true];
+  for (const mutate of mutations) {
+    const f = copyFixture(), adapter = f.vault.adapter; f.onSave = () => mutate(f); await assert.rejects(f.workspace.navigateToHistory(f.source, 0, () => true, "tab"));
+    assert.equal(f.events.some(event => Array.isArray(event) && event[0] === "apply"), false); assert.ok(!f.events.includes("layout-save"));
+    if (f.app.vault === f.vault && f.vault.rootPath === "vault" && f.vault.adapter === adapter) assert.equal(f.registered.has("new-0"), false);
+  }
+});
+
+test("failed history loads retire only their unchanged clean destination", async () => {
+  const failed = copyFixture(); failed.applyError = Error("load refused"); await assert.rejects(failed.workspace.navigateToHistory(failed.source, 0, () => true, "split"), /load refused/); assert.equal(failed.registered.has("new-0"), false);
+  for (const state of ["request", "pin", "dirty", "group"]) {
+    const f = copyFixture(); f.onApply = created => { if (state === "request") f.workspace.stateRequests.set(created, Symbol()); if (state === "pin") created.pinned = true; if (state === "dirty") { created.session = { dirty: true }; } if (state === "group") f.workspace.getGroup = value => value === f.source ? "linked" : "new-user-group"; };
+    await assert.rejects(f.workspace.navigateToHistory(f.source, 0, () => true, "tab")); assert.equal(f.registered.get("new-0"), f.created[0], state); assert.equal(f.source.historyIndex, 2);
+  }
+});
+
+test("view-provider replacement during load cannot publish a copied history or steal newer activation", async () => {
+  const f = copyFixture(); f.source.history[0] = { type: "custom", state: { title: "Target" }, title: "Custom target", icon: "sparkles" }; const provider = { closing: false }; f.workspace.viewCreators.set("custom", provider);
+  f.onApply = () => f.workspace.viewCreators.set("custom", { closing: false }); await assert.rejects(f.workspace.navigateToHistory(f.source, 0, () => true, "tab")); assert.equal(f.registered.has("new-0"), false); assert.equal(f.source.historyIndex, 2);
+  const newer = copyFixture(); const peer = { id: "user-peer" }; newer.onApply = () => { newer.workspace.activeLeaf = peer; newer.workspace.activationRequest = Symbol(); };
+  await newer.workspace.navigateToHistory(newer.source, 0, () => true, "tab"); assert.equal(newer.workspace.activeLeaf, peer); assert.equal(newer.created[0].historyIndex, 0);
+});
+
 function fixture(files, entries, index, live) {
   const events = []; const workspace = Object.create(Workspace.prototype);
   let current = live ?? structuredClone(entries[index]);
@@ -107,6 +223,54 @@ test("navigation is fenced by vault changes and leaves a failed target's history
   failing.workspace.applyLeafState = async () => { throw new Error("view failed"); };
   await assert.rejects(failing.workspace.navigate(failing.leaf, -1), /view failed/);
   assert.equal(failing.leaf.historyIndex, 1); assert.equal(failing.leaf.history.length, 2);
+});
+
+test("a selected history entry opens once, captures the outgoing location and retains forward entries", async () => {
+  const { workspace, leaf, events } = fixture(new Set(["a.md", "b.md", "c.md", "d.md"]), [note("a.md", { scroll: 5 }), note("b.md"), note("c.md"), note("d.md")], 3);
+  await workspace.navigateToHistory(leaf, 0, () => true);
+  assert.equal(leaf.historyIndex, 0);
+  assert.equal(leaf.history.length, 4);
+  assert.deepEqual(leaf.history[3].eState, { scroll: 77 });
+  assert.deepEqual(events, [["apply", "a.md"], ["eState", { scroll: 5 }], "save"]);
+  assert.equal(workspace.canNavigate(leaf, 1), true);
+  events.length = 0;
+  await workspace.navigateToHistory(leaf, 2, () => true);
+  assert.equal(leaf.historyIndex, 2);
+  assert.deepEqual(events, [["apply", "c.md"], "save"]);
+});
+
+test("history selection refuses stale owners, deleted targets and invalid slots before applying or saving", async () => {
+  for (const index of [-1, 0.5, 1, 2, NaN]) {
+    const f = fixture(new Set(["a.md", "b.md"]), [note("a.md"), note("b.md")], 1);
+    assert.equal(f.workspace.canNavigateToHistory(f.leaf, index), false);
+    await assert.rejects(f.workspace.navigateToHistory(f.leaf, index, () => true), /history changed/);
+    assert.deepEqual(f.events, []);
+  }
+  for (const current of [() => false, () => true]) {
+    const f = fixture(new Set(current() ? ["b.md"] : ["a.md", "b.md"]), [note("a.md"), note("b.md")], 1);
+    await assert.rejects(f.workspace.navigateToHistory(f.leaf, 0, current), /history changed/);
+    assert.equal(f.leaf.historyIndex, 1); assert.deepEqual(f.events, []);
+  }
+});
+
+test("history selection rechecks its owner and exact entry after waiting for the leaf queue", async () => {
+  for (const change of [f => f.stillCurrent = false, f => f.leaf.history[0] = note("a.md"), f => f.workspace.app.vault.getFileByPath = () => null]) {
+    const f = fixture(new Set(["a.md", "b.md"]), [note("a.md"), note("b.md")], 1);
+    f.stillCurrent = true;
+    let queued;
+    f.leaf.run = operation => { queued = operation; return Promise.resolve().then(() => queued()); };
+    const pending = f.workspace.navigateToHistory(f.leaf, 0, () => f.stillCurrent);
+    change(f);
+    await assert.rejects(pending, /history changed/);
+    assert.deepEqual(f.events, []); assert.equal(f.leaf.historyIndex, 1);
+  }
+});
+
+test("failed direct history navigation leaves its selected and current slots available for retry", async () => {
+  const f = fixture(new Set(["a.md", "b.md", "c.md"]), [note("a.md"), note("b.md"), note("c.md")], 2);
+  f.workspace.applyLeafState = async () => { throw Error("close/save refused"); };
+  await assert.rejects(f.workspace.navigateToHistory(f.leaf, 0, () => true), /close\/save refused/);
+  assert.equal(f.leaf.historyIndex, 2); assert.equal(f.leaf.history.length, 3); assert.deepEqual(f.events, []);
 });
 
 test("layout serialization refreshes the live location, restores matching records only and keeps saved unknown keys", () => {

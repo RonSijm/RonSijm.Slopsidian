@@ -1,0 +1,15 @@
+{
+  "path": "client/desktop-ui.ts",
+  "exactForward": true,
+  "exactReverse": true,
+  "edits": [
+    {
+      "before": "          await this.app.openFile(file.path, newTab === true ? \"tab\" : newTab);",
+      "after": "          await this.app.openFile(file.path, newTab === true ? \"tab\" : newTab, { active: true });"
+    },
+    {
+      "before": "      await this.app.openFile(existing?.path ?? path, newTab === true ? \"tab\" : newTab);",
+      "after": "      await this.app.openFile(existing?.path ?? path, newTab === true ? \"tab\" : newTab, { active: true });"
+    }
+  ]
+}

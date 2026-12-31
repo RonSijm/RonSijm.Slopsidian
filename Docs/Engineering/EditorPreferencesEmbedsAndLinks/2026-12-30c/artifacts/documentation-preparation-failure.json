@@ -1,0 +1,13 @@
+{
+  "status": "excluded-documentation-label-adapter-failure",
+  "command": "node .runtime/roadmap-continuation-2026-12-30c/build-docs-input.mjs final-verification-1.json",
+  "toolChunk": "5ce733",
+  "exitCode": 1,
+  "error": "AssertionError: Missing inspected principal image settings",
+  "cause": "Curation incorrectly filtered each file's optional role label instead of its independently verified fragment role.id. All 39 Settings images had already passed the final verifier. The failed preparation stopped before writing README, collection input or Docs.",
+  "beforeScript": "build-docs-input-before-role-label-fix.mjs",
+  "correction": "Attach evidenceRole from the verified fragment role.id to collection metadata and use that field for README image selection. Preserve original raw role label, report, capture, fragment and proof bytes.",
+  "productionSourceUnchanged": "b8487c4d600d116df411153efee9f30e9930a9ce89d64cc897c09d6aeeea2f7b",
+  "productFailure": false,
+  "featureAcceptanceChanged": false
+}

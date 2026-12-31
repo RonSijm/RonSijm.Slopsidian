@@ -1,0 +1,1 @@
+function(){var e=this.cm,t=e.state.selection.main.anchor,n=e.state.doc.lineAt(t),i="\n";n.text.length&&(t=n.to,i="\n\n"),e.dispatch({changes:[{from:t,insert:i+"|     |     |\n| --- | --- |\n|     |     |\n"}]}),e.dispatch({selection:{anchor:t+i.length+1}})}

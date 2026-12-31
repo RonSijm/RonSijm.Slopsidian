@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
+import {dirname,join,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const directory=fileURLToPath(new URL('./',import.meta.url)),sha=b=>createHash('sha256').update(b).digest('hex'),read=path=>readFile(join(directory,path)),json=async path=>JSON.parse(await read(path));
+const manifest=await json('manifest.json');
+for(const entry of manifest.files){assert.ok(!entry.path.startsWith('/')&&!entry.path.split('/').includes('..'));const bytes=await read(entry.path);assert.equal(bytes.length,entry.bytes,entry.path);assert.equal(sha(bytes),entry.sha256,entry.path)}
+const models={};for(const name of['baseline','candidate-1','candidate-2','candidate-3']){const m=models[name]=await json('evidence/models/'+name+'.json');assert.equal(sha(JSON.stringify(m.sources)),m.sourceFingerprint);assert.equal(new Set(m.sources.map(e=>e.path)).size,m.sources.length)}
+assert.equal(models['candidate-3'].sourceFingerprint,manifest.finalSource);assert.equal(models['candidate-3'].sources.length,1338);
+const c2=new Map(models['candidate-2'].sources.map(e=>[e.path,e.sha256]));assert.deepEqual(models['candidate-3'].sources.filter(e=>c2.get(e.path)!==e.sha256).map(e=>e.path),['src/RonSijm.Slopsidian/wwwroot/app.css']);
+const require=createRequire(import.meta.url),yauzl=require('yauzl'),crc32=require('buffer-crc32');let members=0;
+for(const name of['candidate-1','candidate-3']){
+ const receipt=await json('evidence/source/'+name+'-source-archive.json'),archive=join(directory,'evidence/source/'+name+'-source.zip');assert.equal(sha(await readFile(archive)),receipt.sha256);const expected=new Map(models[name].sources.map(e=>[e.path,e.sha256])),raw=new Map(receipt.entries.map(e=>[e.path,e]));
+ await new Promise((ok,no)=>yauzl.open(archive,{lazyEntries:true},(error,zip)=>{if(error)return no(error);zip.on('error',no);zip.on('end',ok);zip.on('entry',entry=>zip.openReadStream(entry,(error,stream)=>{if(error)return no(error);const chunks=[];stream.on('data',b=>chunks.push(b));stream.on('error',no);stream.on('end',()=>{try{const bytes=Buffer.concat(chunks),r=raw.get(entry.fileName);assert.ok(r);assert.equal(crc32.unsigned(bytes),entry.crc32);assert.equal(bytes.length,r.bytes);assert.equal(sha(bytes),r.sha256);assert.equal(sha(bytes.toString('utf8').replaceAll('\r\n','\n')),expected.get(entry.fileName));expected.delete(entry.fileName);members++;zip.readEntry()}catch(e){no(e)}})}));zip.readEntry()}));assert.equal(expected.size,0)
+}
+const acceptance=await json('acceptance.json');assert.equal(acceptance.originalContract.id,'Slopsidian-6rz.4');assert.equal(acceptance.originalContract.acceptance_criteria,'Define and exercise supported mixed file/folder selections, destination/collision/reference preflight and partial outcomes; preserve live panes and exact bytes with external/root changes and compare native selection/drag behavior.');
+const reference=await json('evidence/reference/report.json');assert.equal(reference.status,'passed');assert.equal(reference.version,'1.12.7');assert.equal(reference.cases.length,48);
+const nativeBuild=await json('evidence/build/c3-package-manifest.json');assert.equal(nativeBuild.source.coreVerificationInputs,manifest.finalSource);assert.equal(nativeBuild.sourceUnchangedDuringBuild,true);
+const results=[];
+for(const cohort of acceptance.accepted){
+ const r=await json(cohort.report);assert.equal(r.status,'passed',cohort.name);assert.equal(r.errorLogAudit.status,'passed');assert.equal(r.errorLogAudit.records,0);assert.equal(r.errorLogAudit.includesFinalTeardown,true);const errorArtifact=dirname(cohort.report)+'/'+r.errorLogAudit.path.replaceAll('\\','/').split('/').at(-1);assert.equal((await read(errorArtifact)).length,0);
+ if(r.host==='browser'){
+  assert.equal(r.sourceFingerprint,cohort.source);assert.equal(r.identities.sourceBefore,cohort.source);assert.equal(r.identities.sourceAfter,cohort.source);assert.equal(r.identities.unchanged,true);assert.deepEqual(r.identities.artifactsBefore,r.identities.artifactsAfter);assert.equal(r.browserShutdown.exitCode,0);assert.equal(r.browserShutdown.signal,null);assert.equal(r.browserShutdown.forced,false);assert.equal(r.browserShutdown.quit.acknowledged,true);assert.equal(r.browserShutdown.quit.exited,true);assert.equal(r.browserShutdown.quit.deadlineHit,false);assert.equal(r.nativeWindowAudit.status,'passed');for(const key of['exceptions','consoleErrors','javascriptDialogs'])assert.deepEqual(r[key],[]);
+ }else{assert.equal(r.exitCode,0);assert.equal(r.exitSignal,null);assert.deepEqual(r.browserErrors,[]);assert.deepEqual(r.consoleErrors,[]);assert.ok(r.processes.length);for(const p of r.processes){assert.equal(p.exitCode,0);assert.equal(p.exitSignal,null);assert.equal(p.deadlineExpired,false)}}
+ const states=r.nativeWindowStates??r.windowExecution?.states;assert.ok(states?.length);for(const s of states){assert.equal(s.isVisible,false);assert.equal(s.isFocused,false);assert.equal(s.events.show,0);assert.equal(s.events.focus,0)}
+ const d=r[cohort.detail];assert.equal(d.status,'passed');assert.ok(d.checks.length>=cohort.minimumGroups);for(const value of Object.values(d.cleanup??{}))assert.equal(value,true);
+ if(cohort.detail==='filesParity'){assert.equal(d.pointer.length,6);assert.equal(d.sorts.length,12);assert.deepEqual(d.bytesAfter,d.bytesBefore);assert.ok(d.inputs.every(e=>e.trusted));assert.equal(d.visualStyles.length,4);for(const p of d.visualStyles){assert.ok(p.actual.length>=2);for(const actual of p.actual){assert.equal(actual.background,p.expected.background);assert.equal(actual.color,p.expected.color)}}if(!d.initial.readOnly){assert.equal(d.drags.length,6);assert.equal(d.epoch.newEpoch,true);assert.equal(d.epoch.sameFile,true);assert.equal(d.freshEpochReview.enabled,true);assert.ok(d.owners.dirty.every(Boolean))}}
+ if(cohort.detail==='mixedCopyTo'&&!d.initial.readOnly){assert.equal(d.storageRefusals.length,2);assert.match(d.partial,/Completed copies/);assert.ok(d.gestures.length);if(cohort.name==='opfs-copy')assert.ok(d.fixtureCleanupScans.some(e=>e.phase==='prior-in-flight-scan-drained-before-owned-removal'))}
+ results.push({name:cohort.name,groups:d.checks.length,windows:new Set(states.map(s=>s.id)).size,source:cohort.source})
+}
+for(const diagnostic of acceptance.excluded){assert.ok(!acceptance.accepted.some(c=>c.report===diagnostic.report));const r=await json(diagnostic.report);if(diagnostic.expectedStatus)assert.equal(r.status,diagnostic.expectedStatus)}
+console.log(JSON.stringify({status:'passed',artifacts:manifest.files.length,zipMembers:members,source:manifest.finalSource,cohorts:results,excluded:acceptance.excluded.length,limits:'Private candidate proof only; final integrated gates and Beads disposition belong to parent.'},null,2));

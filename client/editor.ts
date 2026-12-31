@@ -17,6 +17,7 @@ import { EditorFoldState } from "./editor-fold-state";
 import { foldStatePort } from "./fold-state-storage";
 import { EditorColumnLayout } from "./editor-column-layout";
 import { editorDocumentInput } from "./editor-paste";
+import { editorIndentationPermission } from "./editor-indent-keymap";
 
 const editorContext = Facet.define<MarkdownView | null, MarkdownView | null>({ combine: values => values[0] ?? null });
 
@@ -58,6 +59,15 @@ export interface EditorFoldInfo {
 function positionOffset(document: Text, position: EditorPosition): number {
   const line = document.line(position.line + 1);
   return line.from + Math.max(0, Math.min(position.ch, line.length));
+}
+
+/** Keep mixed newline bytes while exposing every LF boundary to Markdown positions. */
+function documentLineSeparator(content: string): "\r\n" | "\n" {
+  // An explicit CRLF separator leaves lone LF characters inside a Text line.
+  // Metadata still counts those LF boundaries, so its headings/fences could
+  // point outside that document. In a mixed note, split on LF and retain each
+  // original CR as literal source; sliceDoc then returns the exact raw spelling.
+  return content.includes("\r\n") && !/(?:^|[^\r])\n/.test(content) ? "\r\n" : "\n";
 }
 
 function editorTheme(dark: boolean): Extension {
@@ -106,19 +116,21 @@ export class Editor {
     if (this.cm.root === doc) { return; }
     const focused = this.cm.hasFocus;
     this.cm.setRoot(doc);
+    this.refreshIndentationWidth();
     this.columnLayout?.measure(this.cm);
     this.cm.requestMeasure();
     if (focused) { this.cm.focus(); }
   }
 
   private state(content: string, editable: boolean): EditorState {
-    const lineSeparator = content.includes("\r\n") ? "\r\n" : "\n";
+    const lineSeparator = documentLineSeparator(content);
     return EditorState.create({
       doc: content,
       extensions: [
         // Only the first fallback highlighter is used; plugin highlighters still take precedence.
         editorSearch(() => this.searchWritable(), { managed: Boolean(this.owner) }),
         editorBaseSetup,
+        editorIndentationPermission.of(() => this.indentationAvailable()),
         editorEditorField.init(() => this.cm),
         editorContext.of(this.owner ?? null),
         editorInfoField,
@@ -157,6 +169,7 @@ export class Editor {
   setDocument(content: string, editable = true): void {
     this.foldState?.detach(); this.foldState = null;
     this.cm.setState(this.state(content, editable));
+    this.refreshIndentationWidth();
     this.columnLayout?.measure(this.cm);
     this.bindFoldState(!this.owner?.session?.dirty);
   }
@@ -219,11 +232,32 @@ export class Editor {
 
   /** Update text preferences and spelling on the same editor without resetting its history. */
   refreshPreferences(): void {
+    this.refreshIndentationWidth();
     this.cm.dispatch({ effects: [
       this.preferencesCompartment.reconfigure(editorPreferences(readEditorPreferences(this))),
       this.spellcheckCompartment.reconfigure(editorSpellcheck(this, editorSpellcheckEnabled(this))),
     ] });
     this.cm.requestMeasure();
+  }
+
+  private refreshIndentationWidth(): void {
+    const owner = this.owner;
+    if (!owner || owner.app.changingVault || owner.leaf.workspace !== owner.app.workspace || owner.leaf.view !== owner
+      || !owner.file || owner.app.vault.getFileByPath(owner.file.path) !== owner.file || !this.cm.dom.isConnected) { return; }
+    this.cm.dom.ownerDocument.body.style.setProperty("--indent-size", String(readEditorPreferences(this).tabSize));
+  }
+
+  private indentationAvailable(): boolean {
+    const owner = this.owner;
+    if (!owner) { return true; }
+    const app = owner.app;
+    return Boolean(this.searchWritable() && owner.leaf.view === owner && owner.leaf.workspace === app.workspace
+      && app.workspace.activeLeaf === owner.leaf && owner.file && app.vault.getFileByPath(owner.file.path) === owner.file
+      && this.cm.dom.isConnected && this.cm.dom.ownerDocument === owner.containerEl.ownerDocument
+      && !app.editorSuggestions.suggests.some(value => {
+        const suggest = value as { isOpen?: boolean; context?: { editor?: Editor } | null };
+        return suggest.isOpen === true && suggest.context?.editor === this;
+      }));
   }
 
   setDarkMode(dark: boolean): void {
@@ -251,8 +285,11 @@ export class Editor {
       return;
     }
     const selection = this.cm.state.selection.main;
-    const separator = content.includes("\r\n") ? "\r\n" : "\n";
-    const sameSeparator = separator === (original.includes("\r\n") ? "\r\n" : "\n");
+    const separator = documentLineSeparator(content);
+    // Editing a mixed note may remove its final lone LF while its existing
+    // Text still retains literal CRs. Compare the actual facet before deciding
+    // whether synchronization can update a slice or must rebuild the lines.
+    const sameSeparator = separator === this.cm.state.lineBreak;
     let from = 0;
     let to = original.length;
     let end = content.length;

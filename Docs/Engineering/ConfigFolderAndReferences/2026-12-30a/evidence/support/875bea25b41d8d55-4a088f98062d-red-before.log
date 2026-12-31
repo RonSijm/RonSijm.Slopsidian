@@ -1,0 +1,68 @@
+✖ real config-folder controls retain unchanged, invalid, busy and retired disabled states across Settings refreshes (116.4327ms)
+✖ custom component disabled state is locally owned when no row policy is declared (1.1726ms)
+✔ explicit row disabled predicates continue to disable and enable the actual components (0.4416ms)
+✖ a host without a config restart callback keeps Relaunch unavailable after a valid draft and refresh (0.7407ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 220.5783
+
+✖ failing tests:
+
+test at tests\settings-custom-disabled.test.mjs:46:1
+✖ real config-folder controls retain unchanged, invalid, busy and retired disabled states across Settings refreshes (116.4327ms)
+  AssertionError [ERR_ASSERTION]: Unchanged default folder must not offer Relaunch
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/settings-custom-disabled.test.mjs:51:47)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\settings-custom-disabled.test.mjs:58:1
+✖ custom component disabled state is locally owned when no row policy is declared (1.1726ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/settings-custom-disabled.test.mjs:62:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\settings-custom-disabled.test.mjs:73:1
+✖ a host without a config restart callback keeps Relaunch unavailable after a valid draft and refresh (0.7407ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/settings-custom-disabled.test.mjs:76:139)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

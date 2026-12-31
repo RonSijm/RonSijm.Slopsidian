@@ -72,7 +72,7 @@ export class CommunitySettings {
       this.query = "";
     }
     this.host.replaceChildren();
-    if (this.app.vault.readOnly) this.message(this.host, "GitHub vault settings and installed plugins come from .obsidian. Preference and enablement changes are saved locally. Plugin actions that modify vault files remain read-only.");
+    if (this.app.vault.readOnly) this.message(this.host, `GitHub vault settings and installed plugins come from ${this.app.vault.configDir ?? ".obsidian"}. Preference and enablement changes are saved locally. Plugin actions that modify vault files remain read-only.`);
     const failure = this.failure || this.plugins.configurationError;
     if (failure) {
       const error = this.document.createElement("p");
@@ -126,10 +126,10 @@ export class CommunitySettings {
       missing.className = "plugin-card";
       missing.dataset.missingPlugin = id;
       this.message(missing, this.app.vault.readOnly
-        ? `Enabled in this vault, but .obsidian/plugins/${id}/ is missing from the GitHub snapshot. Include manifest.json and main.js in the repository to load it. The enabled entry has been preserved.`
+        ? `Enabled in this vault, but ${this.app.vault.configDir ?? ".obsidian"}/plugins/${id}/ is missing from the GitHub snapshot. Include manifest.json and main.js in the repository to load it. The enabled entry has been preserved.`
         : `Enabled in this vault but not installed: ${id}. The enabled entry has been preserved.`);
       const forget = this.button("Remove from enabled list", async () => {
-        if (this.document.defaultView?.confirm(this.app.vault.readOnly ? `Remove "${id}" from this browser's enabled-plugin list? Repository files will stay unchanged.` : `Remove "${id}" from .obsidian/community-plugins.json? No plugin files or settings will be deleted.`)) {
+        if (this.document.defaultView?.confirm(this.app.vault.readOnly ? `Remove "${id}" from this browser's enabled-plugin list? Repository files will stay unchanged.` : `Remove "${id}" from ${this.app.vault.configDir ?? ".obsidian"}/community-plugins.json? No plugin files or settings will be deleted.`)) {
           await this.plugins.disablePluginAndSave(id);
         }
       });

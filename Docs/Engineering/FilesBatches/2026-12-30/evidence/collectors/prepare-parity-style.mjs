@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+const directory=fileURLToPath(new URL('./',import.meta.url)),sha=b=>createHash('sha256').update(b).digest('hex');
+const before=await readFile(join(directory,'files-parity-scenarios-v2.mjs'),'utf8');let current=before;
+current='import{assertFilesSelectionVisual}from"./files-visual-check.mjs";\n'+current;
+const alt="await capture('files-native-alt-'+name,{command:client.command});";assert.ok(current.includes(alt));current=current.replace(alt,"await assertFilesSelectionVisual(client,selected(name),name,'dark-alt',detail);"+alt);
+const light="await capture('files-native-light-popup',{command:client.command});";assert.ok(current.includes(light));current=current.replace(light,"await assertFilesSelectionVisual(client,selected(name),name,'light-range',detail);"+light);
+await writeFile(join(directory,'files-parity-scenarios-v3.mjs'),current,{flag:'wx'});
+const driver=await readFile(join(directory,'parity-opfs-c2-v2.mjs'),'utf8'),port=driver.replaceAll('./files-parity-scenarios-v2.mjs','./files-parity-scenarios-v3.mjs');await writeFile(join(directory,'style-before-opfs-c2.mjs'),port,{flag:'wx'});
+await writeFile(join(directory,'parity-style-manifest.json'),JSON.stringify({scope:'C2 rendered-style regression before the private CSS fix. Real selected styles must equal the theme selected background/text in dark and light; no static CSS string assertions.',beforeSha256:sha(before),afterSha256:sha(current),driverSha256:sha(port)},null,2),{flag:'wx'});

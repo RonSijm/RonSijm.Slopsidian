@@ -1,3 +1,4 @@
+const flattenSettings = items => items.flatMap(item => item.items ? flattenSettings(item.items) : [item]);
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { build } from "esbuild";
@@ -22,7 +23,7 @@ before(async () => {
 after(async () => { if (directory) { assert.match(relative(root, directory).replaceAll("\\", "/"), /^\.runtime\/editor-preference-tests-[^/]+$/); await rm(directory, { recursive: true }); } });
 
 test("editor preference defaults are bounded and malformed imports are never coerced", () => {
-  assert.deepEqual(feature.EDITOR_PREFERENCE_DEFAULTS, { showLineNumber: false, lineWrap: true, readableLineLength: true, tabSize: 4, useTab: false, foldHeading: true, foldIndent: true, autoPairBrackets: true, autoPairMarkdown: true, smartIndentList: true });
+  assert.deepEqual(feature.EDITOR_PREFERENCE_DEFAULTS, { showLineNumber: false, lineWrap: true, readableLineLength: true, tabSize: 4, useTab: true, foldHeading: true, foldIndent: true, autoPairBrackets: true, autoPairMarkdown: true, smartIndentList: true, showIndentGuide: true, rightToLeft: false });
   for (const key of ["showLineNumber", "lineWrap", "readableLineLength", "useTab", "foldHeading", "foldIndent", "autoPairBrackets", "autoPairMarkdown", "smartIndentList"]) {
     assert.deepEqual(feature.editorPreference(key, undefined), { value: feature.EDITOR_PREFERENCE_DEFAULTS[key], valid: true });
     for (const value of [true, false]) assert.deepEqual(feature.editorPreference(key, value), { value, valid: true });
@@ -64,10 +65,10 @@ test("optional display and indentation extensions reconfigure without replacing 
   assert.equal(redo(f.view), true); assert.equal(f.view.state.sliceDoc(), f.source + "typed");
 });
 
-test("indent commands follow the current spaces width or tab unit, preserve CRLF and Undo exactly", () => {
+test("indent commands follow the native fixed four-space or tab unit, preserve CRLF and Undo exactly", () => {
   const f = stateFixture({ tabSize: 2, useTab: false });
   f.view.dispatch({ selection: EditorSelection.single(f.view.state.doc.line(2).from) });
-  indentMore(f.view); assert.equal(f.view.state.sliceDoc(), "😀 λ\r\n  Keep\tindentation\r\n");
+  indentMore(f.view); assert.equal(f.view.state.sliceDoc(), "😀 λ\r\n    Keep\tindentation\r\n");
   assert.equal(undo(f.view), true); assert.equal(f.view.state.sliceDoc(), f.source);
   f.view.dispatch({ effects: f.compartment.reconfigure(feature.editorPreferences({ ...feature.EDITOR_PREFERENCE_DEFAULTS, tabSize: 8, useTab: true })) });
   indentMore(f.view); assert.equal(f.view.state.sliceDoc(), "😀 λ\r\n\tKeep\tindentation\r\n");
@@ -75,7 +76,7 @@ test("indent commands follow the current spaces width or tab unit, preserve CRLF
 });
 
 test("owned and standalone editors read accepted preferences and tolerate unavailable or malformed configuration", () => {
-  const data = { showLineNumber: false, lineWrap: false, readableLineLength: false, tabSize: 7, useTab: true, foldHeading: false, foldIndent: true, autoPairBrackets: false, autoPairMarkdown: true, smartIndentList: true };
+  const data = { showLineNumber: false, lineWrap: false, readableLineLength: false, tabSize: 7, useTab: true, foldHeading: false, foldIndent: true, autoPairBrackets: false, autoPairMarkdown: true, smartIndentList: true, showIndentGuide: false, rightToLeft: true };
   assert.deepEqual(feature.readEditorPreferences({ editorComponent: { app: { configuration: { get: (_id, key) => data[key] } } } }), data);
   assert.deepEqual(feature.readEditorPreferences({ editorComponent: null }), feature.EDITOR_PREFERENCE_DEFAULTS);
   assert.deepEqual(feature.readEditorPreferences({ editorComponent: { app: { configuration: { get() { throw new Error("not ready"); } } } } }), feature.EDITOR_PREFERENCE_DEFAULTS);
@@ -83,7 +84,7 @@ test("owned and standalone editors read accepted preferences and tolerate unavai
 
 test("the actual Editor facade refreshes accepted settings and spelling on its existing state", () => {
   const f = stateFixture(), api = Object.create(feature.Editor.prototype), data = { tabSize: 6, useTab: true, lineWrap: false };
-  Object.assign(api, { cm: f.view, preferencesCompartment: f.compartment, spellcheckCompartment: f.spelling, owner: { app: { configuration: { get: (_id, key) => data[key] } } } });
+  Object.assign(api, { cm: f.view, preferencesCompartment: f.compartment, spellcheckCompartment: f.spelling, owner: { leaf: { workspace: {} }, app: { workspace: {}, vault: {}, configuration: { get: (_id, key) => data[key] } } } });
   const document = f.view.state.doc, selection = f.view.state.selection;
   api.refreshPreferences(); assert.equal(f.view.state.tabSize, 6); assert.equal(f.view.state.facet(indentUnit), "\t"); assert.equal(f.attrs()["data-editor-line-wrap"], "false"); assert.equal(f.view.measures, 1);
   assert.equal(f.view.state.doc, document); assert.equal(f.view.state.selection, selection); assert.equal(undo(f.view), false);
@@ -118,7 +119,7 @@ test("external version refusal and closing a queued control retain the accepted 
 
 test("malformed setting descriptions identify each fallback without changing imported values", () => {
   const f = settingsFixture(); Object.assign(f.tab.document.data, { tabSize: "4", useTab: null, lineWrap: 0 });
-  const controls = f.tab.getSettingDefinitions().filter(item => item.control);
+  const controls = flattenSettings(f.tab.getSettingDefinitions()).filter(item => item.control);
   for (const key of ["tabSize", "useTab", "lineWrap"]) { const row = controls.find(item => item.control.key === key); assert.match(row.desc, /saved value is invalid; the default is used/); assert.equal(f.tab.getControlValue(key), feature.EDITOR_PREFERENCE_DEFAULTS[key]); }
   assert.equal(f.tab.document.data.tabSize, "4"); assert.equal(f.tab.document.data.useTab, null);
 });
@@ -135,8 +136,8 @@ test("the two folding controls use guarded queued Boolean writes and retain opaq
 
 test("folding controls describe invalid imports and preserve the original values until an explicit choice", () => {
   const f = settingsFixture(); Object.assign(f.tab.document.data, { foldHeading: "false", foldIndent: null });
-  const definitions = f.tab.getSettingDefinitions();
-  for (const [key, name] of [["foldHeading", "Fold headings"], ["foldIndent", "Fold lists"]]) {
+  const definitions = flattenSettings(f.tab.getSettingDefinitions());
+  for (const [key, name] of [["foldHeading", "Fold heading"], ["foldIndent", "Fold indent"]]) {
     const definition = definitions.find(row => row.control?.key === key);
     assert.equal(definition.name, name); assert.equal(definition.control.defaultValue, true); assert.match(definition.desc, /saved value is invalid; the default is used/);
     assert.equal(f.tab.getControlValue(key), true);
@@ -156,8 +157,8 @@ test("typing settings use queued Boolean version guards while retaining unrelate
 
 test("typing descriptions expose invalid imported defaults without rewriting raw values", () => {
   const f = settingsFixture(); Object.assign(f.tab.document.data, { autoPairBrackets: null, smartIndentList: "true" });
-  for (const [key, label] of [["autoPairBrackets", "Automatic bracket pairs"], ["smartIndentList", "Continue lists and quotes"]]) {
-    const row = f.tab.getSettingDefinitions().find(row => row.control?.key === key); assert.equal(row.name, label); assert.equal(row.control.defaultValue, true);
+  for (const [key, label] of [["autoPairBrackets", "Auto-pair brackets"], ["smartIndentList", "Smart lists"]]) {
+    const row = flattenSettings(f.tab.getSettingDefinitions()).find(row => row.control?.key === key); assert.equal(row.name, label); assert.equal(row.control.defaultValue, true);
     assert.match(row.desc, /saved value is invalid; the default is used/); assert.equal(f.tab.getControlValue(key), true);
   }
   assert.equal(f.tab.document.data.autoPairBrackets, null); assert.equal(f.tab.document.data.smartIndentList, "true");
@@ -175,8 +176,8 @@ test("Markdown pairing writes use the same queued version baseline and Boolean g
 
 test("Automatic Markdown pairs defaults malformed imports visibly without rewriting them", () => {
   const f = settingsFixture(); f.tab.document.data.autoPairMarkdown = "false";
-  const row = f.tab.getSettingDefinitions().find(row => row.control?.key === "autoPairMarkdown");
-  assert.equal(row.name, "Automatic Markdown pairs"); assert.equal(row.control.defaultValue, true); assert.match(row.desc, /saved value is invalid; the default is used/);
+  const row = flattenSettings(f.tab.getSettingDefinitions()).find(row => row.control?.key === "autoPairMarkdown");
+  assert.equal(row.name, "Auto-pair Markdown syntax"); assert.equal(row.control.defaultValue, true); assert.match(row.desc, /saved value is invalid; the default is used/);
   assert.equal(f.tab.getControlValue("autoPairMarkdown"), true); assert.equal(f.tab.document.data.autoPairMarkdown, "false");
 });
 

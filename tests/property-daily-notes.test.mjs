@@ -73,6 +73,35 @@ test("today's existing command still samples the current day after save and refr
   await f.notes.openDaily(); assert.equal(f.created[0].path, "Journal/2028-02-29.md"); assert.equal(f.opened[0].mode, false);
 });
 
+test("startup resolves today's real daily target without saving unrelated drafts or navigating", async t => {
+  const f = fixture(), original = moment.now, timestamp = moment("2028-02-29T12:34:56").valueOf(); moment.now = () => timestamp;
+  t.after(() => { moment.now = original; });
+  f.settings.template = "Templates/Daily"; f.add("Templates/Daily.md", "# {{title}}\r\n{{date}} Ω\r\n");
+  f.app.saveAll = async () => { throw Error("A startup target must not save unrelated manual drafts"); };
+  const target = await f.notes.resolveStartupDaily(f.current);
+  assert.equal(target, f.files.get("Journal/2028-02-29.md"));
+  assert.deepEqual(f.calls, ["refresh", "read", "create"]); assert.deepEqual(f.opened, []);
+  assert.equal(f.disk.get("Templates/Daily.md"), "# {{title}}\r\n{{date}} Ω\r\n");
+  assert.equal(f.created[0].content, "# 2028-02-29\r\n2028-02-29 Ω\r\n");
+});
+
+test("read-only startup daily resolution opens no writes and returns only an existing actual file", async t => {
+  const f = fixture({ readOnly: true }), original = moment.now, timestamp = moment("2028-02-29T12:34:56").valueOf(); moment.now = () => timestamp;
+  t.after(() => { moment.now = original; }); const actual = f.add("Journal/2028-02-29.MD", "retained\r\n");
+  assert.equal(await f.notes.resolveStartupDaily(f.current), actual); assert.deepEqual(f.calls, []); assert.deepEqual(f.opened, []);
+  f.files.delete(actual.path);
+  await assert.rejects(f.notes.resolveStartupDaily(f.current), /read-only/);
+  assert.deepEqual(f.calls, []); assert.deepEqual(f.created, []);
+});
+
+test("startup daily resolution refuses a retired template owner before creation and navigation", async t => {
+  const f = fixture(), original = moment.now, timestamp = moment("2028-02-29T12:34:56").valueOf(); moment.now = () => timestamp;
+  t.after(() => { moment.now = original; }); f.settings.template = "Templates/Daily"; f.add("Templates/Daily.md", "{{title}}");
+  f.hooks.read = () => { f.state.owned = false; };
+  await assert.rejects(f.notes.resolveStartupDaily(f.current), /owner/);
+  assert.deepEqual(f.calls, ["refresh", "read"]); assert.deepEqual(f.created, []); assert.deepEqual(f.opened, []);
+});
+
 test("existing daily notes open case-insensitively through every actual workspace modifier mode", async () => {
   for (const mode of [false, true, "tab", "split", "window"]) {
     const f = fixture(); f.add("Journal/2028-02-29.MD", "\ufeffKeep original bytes\r\n");

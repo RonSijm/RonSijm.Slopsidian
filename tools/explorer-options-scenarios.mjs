@@ -30,9 +30,13 @@ async function contextClick(tools,selector){
   for(const type of['mouseMoved','mousePressed','mouseReleased'])await tools.command('Input.dispatchMouseEvent',{type,x:point.x,y:point.y,...(type==='mouseMoved'?{}:{button:'right',clickCount:1})});
 }
 async function keyboardFocus(tools,expression,before,modifiers=8){
+  // Expanded file trees add real tab stops. Bound traversal by the actual document
+  // rather than assuming every fixture fits within the first 32 controls.
+  const limit=await tools.evaluate(`Math.min(512,Math.max(32,document.querySelectorAll('button,input,select,textarea,a[href],[tabindex],[contenteditable]').length+1))`);
   let current=before,tabs=0;
-  while(!current.controlFocused&&tabs<32){await tools.press('Tab','Tab',9,modifiers);tabs++;current=await tools.evaluate(expression);assert.equal(current.ready,true,'Keyboard navigation retains a current interactive owner');assert.equal(current.id,before.id);assert.equal(current.root,before.root)}
-  assert.equal(current.controlFocused,true,'Bounded reverse Tab reaches the owned menu control');return tabs;
+  while(!current.controlFocused&&tabs<limit){await tools.press('Tab','Tab',9,modifiers);tabs++;current=await tools.evaluate(expression);assert.equal(current.ready,true,'Keyboard navigation retains a current interactive owner');assert.equal(current.id,before.id);assert.equal(current.root,before.root)}
+  if(tools.report)(tools.report.paneMenuKeyboardTraversal??=[]).push({id:before.id,modifiers,tabs,limit,reached:current.controlFocused});
+  assert.equal(current.controlFocused,true,'Bounded Tab traversal reaches the owned menu control within '+limit+' steps');return tabs;
 }
 export async function openWorkspacePaneMenu(tools,selector,{input='pointer',type='file-explorer'}={}){
   assert.ok(['pointer','keyboard'].includes(input));assert.ok(['file-explorer','outline'].includes(type));

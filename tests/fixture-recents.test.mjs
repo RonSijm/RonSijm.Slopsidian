@@ -5,9 +5,49 @@ import { createRequire } from "node:module";
 import { mkdtemp, mkdir, rm } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { captureFixtureRecents } from "../tools/fixture-recents.mjs";
+import { mixedOwnersExact } from "../tools/mixed-files-owners.mjs";
 import { root } from "./host.mjs";
 
 let directory, api;
+
+function mixedCopyRecentsProof({ prior, created, actual, alter }) {
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, "__bookmarkFileCase"), model = new api.RecentFiles(); model.load(actual);
+  const leaf = { id: "owned-copy" }, workspace = { activeLeaf: leaf, recentFiles: model };
+  const state = { active: leaf, stamps: [], initialPaths: new Map(), recents: prior, createdRecentPaths: created, recentModel: model, recentConstructor: api.RecentFiles, recentMethods: ["load", "serialize", "collect", "rename"].map(key => [key, model[key]]) };
+  globalThis.__bookmarkFileCase = { w: workspace, mixedFiles: state }; alter?.(workspace, model);
+  try { return mixedOwnersExact(() => ({ exact: true }), leaf.id); }
+  finally { if (descriptor) Object.defineProperty(globalThis, "__bookmarkFileCase", descriptor); else delete globalThis.__bookmarkFileCase; }
+}
+
+test("mixed-copy owner checks retain normal binary-category eviction and the exact older Markdown order", () => {
+  const prior = ["Original.md", "Peer.md"], created = Array.from({ length: 12 }, (_, i) => "Copied/" + (i + 1) + ".bin"), actual = [...created.slice(1).reverse(), ...prior];
+  const proof = mixedCopyRecentsProof({ prior, created, actual }); assert.equal(proof.exact, true); assert.equal(proof.recentsRespectCategoryLimits, true);
+});
+
+test("mixed-copy owner checks retain the real independent image and attachment category limits", () => {
+  const prior = ["Original.md"], images = Array.from({ length: 12 }, (_, i) => "Image " + (i + 1) + ".PNG"), binaries = Array.from({ length: 12 }, (_, i) => "Raw " + (i + 1) + ".bin"), created = [...images, ...binaries];
+  // The final attachment is newest; previous images/attachments each retain their original category allowance.
+  const actual = [...binaries.slice(1).reverse(), ...images.slice(2).reverse(), ...prior]; assert.equal(mixedCopyRecentsProof({ prior, created, actual }).exact, true);
+});
+
+test("mixed-copy owner checks refuse unexpected loss below capacity", () => {
+  assert.throws(() => mixedCopyRecentsProof({ prior: ["Original.md", "Peer.md"], created: ["Copied.md"], actual: ["Copied.md", "Original.md"] }), /Recent files changed beyond/);
+});
+
+test("mixed-copy owner checks refuse unacknowledged entries and reordering after category eviction", () => {
+  const prior = ["Original.md", "Peer.md"], created = Array.from({ length: 12 }, (_, i) => "Copied/" + (i + 1) + ".bin"), actual = [...created.slice(1).reverse(), ...prior];
+  assert.throws(() => mixedCopyRecentsProof({ prior, created, actual: ["Foreign.bin", ...actual.slice(1)] }), /Recent files changed beyond/);
+  assert.throws(() => mixedCopyRecentsProof({ prior, created, actual: [...actual.slice(0, -2), "Peer.md", "Original.md"] }), /Recent files changed beyond/);
+});
+
+test("mixed-copy owner checks refuse a replaced collection even when its visible paths are identical", () => {
+  const actual = ["Copied.md", "Original.md"];
+  assert.throws(() => mixedCopyRecentsProof({ prior: ["Original.md"], created: ["Copied.md"], actual, alter: workspace => { workspace.recentFiles = new api.RecentFiles(); workspace.recentFiles.load(actual); } }), /collection owner or producer changed/);
+});
+
+test("mixed-copy owner checks refuse a replaced producer rather than replaying through a modified policy", () => {
+  assert.throws(() => mixedCopyRecentsProof({ prior: ["Original.md"], created: [], actual: ["Original.md"], alter: (_workspace, model) => { const collect = model.collect; model.collect = function (...args) { return collect.apply(this, args); }; } }), /collection owner or producer changed/);
+});
 before(async () => {
   await mkdir(join(root, ".runtime"), { recursive: true });
   directory = await mkdtemp(join(root, ".runtime", "fixture-recents-tests-"));

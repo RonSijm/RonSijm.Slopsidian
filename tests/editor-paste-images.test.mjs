@@ -102,7 +102,8 @@ function attachmentFixture(text = "Before\r\nafter") {
   f.config.set("attachmentFolderPath", "/");
   f.vault.assertWritable = () => { if (f.vault.readOnly) { throw Error("read-only"); } };
   f.vault.getAllLoadedFiles = () => [...f.files.values()]; f.vault.refresh = async () => {};
-  f.app.saveAll = async () => {};
+  f.app.saveAll = async () => { assert.fail("Importing binary attachments must not save unrelated manual drafts"); };
+  f.app.markdownAutosave = { whenIdle: async () => {} };
   f.workspace.withFileMutation = action => {
     const previous = globalThis.document; globalThis.document = { getElementById: id => id === "desktop-shell" ? f.document.body : null };
     try { return input.api.Workspace.prototype.withFileMutation.call(f.workspace, action); } finally { globalThis.document = previous; }
@@ -113,6 +114,26 @@ function attachmentFixture(text = "Before\r\nafter") {
   return Object.assign(f, { importer, imported, feedback });
 }
 async function settleImport(f) { const pending = f.importer.operation; assert.ok(pending, "production attachment operation started"); await pending; }
+
+for (const [markdown, format, expected] of [
+  [false, "shortest", "![[Photo \\# λ.png]]"],
+  [false, "relative", "![[../Photo \\# λ.png]]"],
+  [false, "absolute", "![[Photo \\# λ.png]]"],
+  [true, "shortest", "![Photo # λ.png](Photo%20%23%20%CE%BB.png)"],
+  [true, "relative", "![Photo # λ.png](../Photo%20%23%20%CE%BB.png)"],
+  [true, "absolute", "![Photo # λ.png](Photo%20%23%20%CE%BB.png)"],
+]) test(`actual attachment import respects ${markdown ? "Markdown" : "Wikilinks"} ${format} policy and preserves manual drafts`, async () => {
+  const f = attachmentFixture(), original = f.text();
+  f.config.set("useMarkdownLinks", markdown); f.config.set("newLinkFormat", format);
+  const manual = { dirty: true, document: { bytes: "opaque peer" }, save() { assert.fail("Independent manual draft was saved"); } };
+  f.workspace.sessions.set("Manual.md", manual);
+  await f.importer.import([new File([Buffer.from(png, "base64")], "Photo # λ.png", { type: "image/png" })], f.importer.capture(f.owner));
+  assert.equal(f.importer.last.error, ""); assert.equal(f.importer.last.inserted, true);
+  assert.equal(f.importer.last.confirmed[0].markdown, expected); assert.equal(f.text(), expected + original);
+  assert.deepEqual(f.imported.map(file => file.path), ["Photo # λ.png"]); assert.deepEqual(f.imported[0].bytes, Buffer.from(png, "base64"));
+  assert.equal(undoDepth(f.view.state), 1); assert.equal(undo(f.view), true); assert.equal(f.text(), original);
+  assert.equal(f.workspace.sessions.get("Manual.md"), manual); assert.equal(manual.dirty, true); assert.deepEqual(manual.document, { bytes: "opaque peer" });
+});
 
 function vaultPreviewFixture(mode = "live-preview") {
   const f = attachmentFixture(), preview = new Compartment(), refreshes = [], references = [];
@@ -188,7 +209,7 @@ test("actual Attachments imports mixed HTML once, uses collision-safe paths and 
 });
 test("actual async attachment preparation refuses a changed selection before creating a file", async () => {
   const f = attachmentFixture(), original = f.text(); let release;
-  f.app.saveAll = () => new Promise(resolve => { release = resolve; });
+  f.vault.refresh = () => new Promise(resolve => { release = resolve; });
   f.paste(new Transfer({ "text/html": '<img src="' + uri + '"/>' })); const pending = f.importer.operation;
   while (!release) { await new Promise(resolve => setImmediate(resolve)); }
   f.cursor(1); release();
@@ -207,7 +228,7 @@ test("a source retirement after one real create retains its exact receipt and in
 });
 test("the actual workspace lease admits only its own inert/editable/readOnly suppression", async () => {
   const f = attachmentFixture(), current = input.api.captureEditorInput(f.view, f.owner);
-  f.app.saveAll = async () => {
+  f.vault.refresh = async () => {
     assert.equal(f.document.body.inert, true); assert.equal(f.view.state.readOnly, true); assert.equal(f.view.state.facet(EditorView.editable), false);
     assert.equal(current(), false); assert.equal(current(true), false); assert.equal(current({ ownsEditor: () => true, ownsInertRoot: () => true }), false);
     assert.equal(current(f.workspace.fileMutation), true);
@@ -218,13 +239,13 @@ test("the actual workspace lease admits only its own inert/editable/readOnly sup
 });
 test("an independent readonly configuration inside the real lock refuses before any file is created", async () => {
   const f = attachmentFixture(), original = f.text();
-  f.app.saveAll = async () => { f.view.dispatch({ effects: StateEffect.appendConfig.of(Prec.highest(EditorState.readOnly.of(true))) }); };
+  f.vault.refresh = async () => { f.view.dispatch({ effects: StateEffect.appendConfig.of(Prec.highest(EditorState.readOnly.of(true))) }); };
   f.paste(new Transfer({ "text/html": '<img src="' + uri + '"/>' })); await settleImport(f);
   assert.deepEqual(f.imported, []); assert.equal(f.text(), original); assert.equal(f.importer.last.inserted, false); assert.match(f.importer.last.error, /changed/);
   assert.equal(f.view.state.readOnly, true, "the workspace releases its own lock and retains the independently authored readonly facet");
 });
 test("an independently inert source cannot borrow its containing workspace shell's lease", async () => {
-  const f = attachmentFixture(), original = f.text(); f.app.saveAll = async () => { f.owner.sourceEl.inert = true; };
+  const f = attachmentFixture(), original = f.text(); f.vault.refresh = async () => { f.owner.sourceEl.inert = true; };
   f.paste(new Transfer({ "text/html": '<img src="' + uri + '"/>' })); await settleImport(f);
   assert.deepEqual(f.imported, []); assert.equal(f.text(), original); assert.match(f.importer.last.error, /changed/); assert.equal(f.owner.sourceEl.inert, true);
 });

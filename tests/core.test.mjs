@@ -278,9 +278,15 @@ test("Quick switcher settings retain unknown options, gate unsupported-file cont
   assert.deepEqual(await readFile(path), bytes);
   assert.equal((await app.request("/api/vault/open", "POST", { path: app.directory })).status, 200);
   assert.deepEqual((await state()).settings, { ...original, ...defaults });
-  await writeFile(appPath, '{"showUnsupportedFiles":"invalid"}');
-  assert.equal((await app.request("/api/core")).status, 400);
-  assert.deepEqual(await readFile(path), bytes);
+  const switcherVersion = (await state()).settingsVersion;
+  for (const value of [false, true, null, 0, 1, "", "false", {}, []]) {
+    const raw = "\ufeff" + JSON.stringify({ showUnsupportedFiles: value, future: { keep: "λ" } }) + "\r\n";
+    await writeFile(appPath, raw);
+    const current = await state();
+    assert.equal(current.fields.find(field => field.key === "showAllFileTypes").visible, Boolean(value));
+    assert.equal(current.settingsVersion, switcherVersion, "App visibility does not rewrite the plugin document");
+    assert.equal(await readFile(appPath, "utf8"), raw); assert.deepEqual(await readFile(path), bytes);
+  }
 });
 
 test("Backlinks has valid fresh-vault defaults and strictly typed settings preserving unknown data", async t => {

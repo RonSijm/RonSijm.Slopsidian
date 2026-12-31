@@ -1,0 +1,147 @@
+{
+  "status": "passed",
+  "kind": "Private diagnostic overlay of the current browser host read-concurrency constant; genuine OPFS and unchanged 5000-note data. Not a frozen artifact or performance acceptance.",
+  "limit": 64,
+  "observed": true,
+  "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\srp-ps1Hnm",
+  "moduleSha256": "00eced02f5d1aacf5d2bd7b16a626b2cffc14cdb17333b378e49b88abfd1ab15",
+  "runs": [
+    {
+      "done": true,
+      "error": null,
+      "ms": 2073.100000023842,
+      "exactVersions": 5000
+    },
+    {
+      "done": true,
+      "error": null,
+      "ms": 2078.600000023842,
+      "exactVersions": 5000
+    }
+  ],
+  "originals": {
+    "files": 5005,
+    "originalBytesExact": true,
+    "sameDirectory": true
+  },
+  "session": {
+    "host": "browser",
+    "status": "passed",
+    "startedAt": "2026-12-29T08:50:08.490Z",
+    "mode": "background",
+    "exceptions": [],
+    "consoleErrors": [],
+    "dialogs": [],
+    "pid": 45060,
+    "shellMs": 1136.7238,
+    "shutdown": {
+      "drain": {
+        "app": true,
+        "lifecycle": [
+          {
+            "name": "workspace",
+            "idle": true
+          },
+          {
+            "name": "configuration",
+            "idle": true
+          }
+        ],
+        "polls": 0,
+        "drained": true,
+        "preparedClose": true
+      },
+      "committed": true,
+      "acknowledged": true,
+      "exited": true,
+      "forced": false,
+      "early": false,
+      "deadlineHit": false,
+      "requestError": null,
+      "deadlineMs": 10000,
+      "timeline": [
+        {
+          "phase": "drain-started",
+          "at": "2026-12-29T08:50:37.219Z",
+          "elapsedMs": 0.03809999999793945
+        },
+        {
+          "phase": "drain-finished",
+          "at": "2026-12-29T08:50:37.219Z",
+          "elapsedMs": 0.05979999999908614,
+          "drained": true
+        },
+        {
+          "phase": "request-dispatched",
+          "at": "2026-12-29T08:50:37.219Z",
+          "elapsedMs": 0.08359999999811407
+        },
+        {
+          "phase": "acknowledged",
+          "at": "2026-12-29T08:50:37.222Z",
+          "elapsedMs": 3.478800000000774
+        },
+        {
+          "phase": "process-exited",
+          "at": "2026-12-29T08:50:37.405Z",
+          "elapsedMs": 186.22520000000077,
+          "exitCode": 0,
+          "signal": null
+        }
+      ]
+    },
+    "windows": {
+      "count": 1,
+      "show": 0,
+      "focus": 0,
+      "states": [
+        {
+          "id": 1,
+          "title": "",
+          "reason": "created",
+          "background": true,
+          "at": "2026-12-29T08:50:08.663Z",
+          "destroyed": false,
+          "isVisible": false,
+          "isFocused": false,
+          "events": {
+            "show": 0,
+            "hide": 0,
+            "focus": 0,
+            "blur": 0
+          },
+          "windowCount": 1
+        },
+        {
+          "id": 1,
+          "title": "",
+          "reason": "closed",
+          "background": true,
+          "at": "2026-12-29T08:50:37.224Z",
+          "destroyed": true,
+          "isVisible": false,
+          "isFocused": false,
+          "events": {
+            "show": 0,
+            "hide": 0,
+            "focus": 0,
+            "blur": 0
+          },
+          "windowCount": 0
+        }
+      ]
+    },
+    "errorLogAudit": {
+      "status": "passed",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\browser-mutation-witnesses-2026-12-29\\concurrency-probe-64-observed\\session\\browser-performance-errors.jsonl",
+      "nativePaths": [
+        "C:\\Users\\Ron\\AppData\\Local\\Temp\\srp-ps1Hnm\\logs\\errors-web-host.jsonl"
+      ],
+      "records": 0,
+      "expected": 0,
+      "unexpected": [],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "includesFinalTeardown": true
+    }
+  }
+}

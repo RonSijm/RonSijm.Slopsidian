@@ -1,0 +1,62 @@
+✔ an initially missing configuration retains empty/null semantics and never creates a preference file (67.9122ms)
+✔ a post-presence NotFoundError at getFile recovers the complete fresh configuration and exact byte version (3.8645ms)
+✔ a post-presence NotFoundError at arrayBuffer recovers the complete fresh configuration and exact byte version (1.3679ms)
+✔ a post-presence NotReadableError at getFile recovers the complete fresh configuration and exact byte version (0.756ms)
+✔ a post-presence NotReadableError at arrayBuffer recovers the complete fresh configuration and exact byte version (0.7753ms)
+✔ persistent disappearance after a present handle fails instead of publishing an empty default document (1.7654ms)
+✔ persistent NotFoundError has a finite fresh-read budget and preserves an explicit failure (0.5763ms)
+✔ persistent NotReadableError has a finite fresh-read budget and preserves an explicit failure (0.3299ms)
+✔ NotAllowedError is preserved without retrying a configuration read (0.4807ms)
+✔ SecurityError is preserved without retrying a configuration read (0.3359ms)
+✔ AbortError is preserved without retrying a configuration read (0.2795ms)
+✔ a generic error named like a stale DOM exception is not retried or replaced (0.3448ms)
+✔ a stale-read-looking error before any file handle was observed is not given a post-presence retry (0.3117ms)
+✔ malformed or non-object configuration {broken json is not normalized or retried (1.534ms)
+✔ malformed or non-object configuration [] is not normalized or retried (1.7627ms)
+✔ malformed or non-object configuration null is not normalized or retried (1.0102ms)
+✔ a malformed complete replacement remains a parse failure after recovery, retaining its exact bytes (0.9089ms)
+✔ replacement with a directory remains an explicit wrong-kind error rather than absence (0.4049ms)
+✔ unsupported configuration IDs stay rejected before file lookup (0.2321ms)
+✔ same-root configuration clear cannot accept a recovered old configuration request (1.4288ms)
+✔ root change cannot accept a recovered old configuration request (1.0517ms)
+✔ adapter reselection with lifecycle reset cannot accept a recovered old configuration request (0.807ms)
+✔ configuration-directory switch with lifecycle reset cannot accept a recovered old configuration request (0.8838ms)
+✔ configuration owner replacement cannot accept a recovered old configuration request (0.8798ms)
+✔ a held earlier recovered response cannot replace a newer accepted read (0.8753ms)
+✔ a held recovered response cannot roll back a newer acknowledged preference write (4.6437ms)
+✖ a recovered PUT baseline still rejects an older client version without writing over the replacement (2.3707ms)
+✔ configuration polling recovers a transient snapshot without error callbacks or accidental writes (11.9556ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 27
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1225.1272
+
+✖ failing tests:
+
+test at tests\browser-configuration-snapshot.test.mjs:262:1
+✖ a recovered PUT baseline still rejects an older client version without writing over the replacement (2.3707ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{\n' +
+  - '﻿{\n' +
+      '  "promptDelete": false,\n' +
+      '  "future": {\n' +
+      '    "keep": [\n' +
+      '      "Ω",\n' +
+      '      false,\n' +
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:268:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{\n  "promptDelete": false,\n  "future": {\n    "keep": [\n      "Ω",\n      false,\n      9002\n    ],\n    "external": {\n      "exact": "Café"\n    }\n  }\n}\r\n',
+    expected: '﻿{\n  "promptDelete": false,\n  "future": {\n    "keep": [\n      "Ω",\n      false,\n      9002\n    ],\n    "external": {\n      "exact": "Café"\n    }\n  }\n}\r\n',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

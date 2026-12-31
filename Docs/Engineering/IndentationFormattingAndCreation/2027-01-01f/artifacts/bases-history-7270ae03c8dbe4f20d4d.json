@@ -1,0 +1,664 @@
+{
+  "schemaVersion": 1,
+  "status": "bounded-read-only-shutdown-forensics-no-cause-established",
+  "capturedAtUtc": "2026-12-31T09:32:50.465Z",
+  "sourceFingerprint": "df29818860c3ac7605e39927785969b1549d9136b118160c2c05f3d358a3ec4f",
+  "sourceInputs": 1417,
+  "actions": {
+    "actorsLaunched": 0,
+    "originalFilesModified": 0,
+    "timeoutChanged": false,
+    "lifecycleWorkaround": false
+  },
+  "outcome": {
+    "noticeNormalExitGate": "failed-unchanged",
+    "baseComparator": "passed-native-only",
+    "collectorOwnedPendingResourceDefectDemonstrated": false,
+    "unsavedStateDefectDemonstrated": false,
+    "backendExitWithinDeadlineProved": false,
+    "rootCause": "unknown",
+    "relationshipToB98_9_2": "not-investigated-and-not-inferred",
+    "runtimeAcceptance": false,
+    "parentAcceptance": false
+  },
+  "nativeNotice": {
+    "sessionStartedAt": "2026-12-31T09:09:02.697Z",
+    "pid": 4992,
+    "backendPid": 47228,
+    "sourceCollectorSha256": "50f7c47fc7f7ce640d34c6919544f511a672d0da7083abba6982927521e2e47c",
+    "observerSha256": "a8b70564ebc67f1271b223e98e063cd61cb32a2198e67b3faedc52e7ebba0ce1",
+    "windowEvents": [
+      {
+        "id": 1,
+        "title": "Slopsidian",
+        "reason": "created",
+        "background": true,
+        "at": "2026-12-31T09:09:05.699Z",
+        "destroyed": false,
+        "isVisible": false,
+        "isFocused": false,
+        "events": {
+          "show": 0,
+          "hide": 0,
+          "focus": 0,
+          "blur": 0
+        }
+      },
+      {
+        "id": 1,
+        "title": "Slopsidian",
+        "reason": "closed",
+        "background": true,
+        "at": "2026-12-31T09:09:35.112Z",
+        "destroyed": true,
+        "isVisible": false,
+        "isFocused": false,
+        "events": {
+          "show": 0,
+          "hide": 0,
+          "focus": 0,
+          "blur": 0
+        }
+      }
+    ],
+    "gateError": "Error: Native performance host failed the 10-second normal-exit gate\n    at Timeout.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-next-2026-12-30/hidden-session.mjs:50:189)\n    at listOnTimeout (node:internal/timers:685:17)\n    at process.processTimers (node:internal/timers:618:7)",
+    "shutdownRecord": null,
+    "exitRecord": null,
+    "rawEmptyJournalsAreNotCompletedFinalAudit": true,
+    "laterOwnedAbsence": {
+      "Status": "read-only-terminal-owned-process-check",
+      "CapturedAtUtc": "2026-12-31T09:11:30.0678320Z",
+      "OwnedIds": [
+        4992,
+        47228
+      ],
+      "AdditionalExactPattern": "notice-geometry-native-opfs-1|probe-natural-notice-geometry-1.mjs",
+      "Matches": [],
+      "Absent": true
+    }
+  },
+  "passedNativeComparator": {
+    "sessionStartedAt": "2026-12-31T08:44:12.535Z",
+    "pid": 51944,
+    "backendPid": 49964,
+    "collectorSha256": "43c973497b6fe0682d5ef30e19fdaaab7d609fff7c1e323f3e2d07843e820aa3",
+    "shutdown": {
+      "exited": true,
+      "forced": false,
+      "elapsedMs": 673.1978999999992,
+      "deadlineMs": 10000
+    },
+    "exit": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "windowEvents": [
+      {
+        "id": 1,
+        "title": "Slopsidian",
+        "reason": "created",
+        "background": true,
+        "at": "2026-12-31T08:44:14.883Z",
+        "destroyed": false,
+        "isVisible": false,
+        "isFocused": false,
+        "events": {
+          "show": 0,
+          "hide": 0,
+          "focus": 0,
+          "blur": 0
+        }
+      },
+      {
+        "id": 2,
+        "title": "Slopsidian",
+        "reason": "created",
+        "background": true,
+        "at": "2026-12-31T08:45:21.082Z",
+        "destroyed": false,
+        "isVisible": false,
+        "isFocused": false,
+        "events": {
+          "show": 0,
+          "hide": 0,
+          "focus": 0,
+          "blur": 0
+        }
+      },
+      {
+        "id": 2,
+        "title": "Slopsidian",
+        "reason": "closed",
+        "background": true,
+        "at": "2026-12-31T08:45:21.362Z",
+        "destroyed": true,
+        "isVisible": false,
+        "isFocused": false,
+        "events": {
+          "show": 0,
+          "hide": 0,
+          "focus": 0,
+          "blur": 0
+        }
+      },
+      {
+        "id": 1,
+        "title": "Slopsidian",
+        "reason": "closed",
+        "background": true,
+        "at": "2026-12-31T08:45:23.888Z",
+        "destroyed": true,
+        "isVisible": false,
+        "isFocused": false,
+        "events": {
+          "show": 0,
+          "hide": 0,
+          "focus": 0,
+          "blur": 0
+        }
+      }
+    ],
+    "errorLogAudit": {
+      "status": "passed",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-final-1\\session\\native-performance-errors.jsonl",
+      "nativePaths": [
+        "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-final-1\\data\\smoke-profile-budget\\logs\\errors-2026-12-31.jsonl"
+      ],
+      "records": 0,
+      "expected": 0,
+      "unexpected": [],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "includesFinalTeardown": true
+    },
+    "scope": "Different workflow/fixture with two native windows, compared only to establish shared helper/package and recorded successful process-exit coverage. It does not explain the Notice outcome."
+  },
+  "stages": [
+    {
+      "stage": "collector-final-resource-and-file-check",
+      "classification": "direct-raw-plus-exact-control-flow",
+      "finding": "All4 case recorders finished with done=true, no errors/drops/pending posttasks. Each modal was cancelled and the collector awaited workspace/configuration/plugins idle, removed its exact vault-create ref, captured zero creates/external/clipboard/open requests, checked its two data paths and the5 seed bytes before session.close.",
+      "refs": [
+        "notice-report",
+        "notice-executed-collector",
+        "notice-case-wide-dark-draft",
+        "notice-case-wide-light-review",
+        "notice-case-narrow-light-draft",
+        "notice-case-narrow-dark-review"
+      ],
+      "sourceLines": {
+        "notice-executed-collector": [
+          34,
+          36,
+          38
+        ]
+      }
+    },
+    {
+      "stage": "harness-audit-and-fixture-drain",
+      "classification": "exact-source-control-flow-inference",
+      "finding": "The specific native exit-gate error can be constructed only after audit.flush, fixtureDrainScript returned drained=true, app.workspace.hasUnsavedChanges was asserted false and report.consoleErrors was asserted empty. The drain function awaits workspace/configuration idle and checks no named shell mutation lock remains. The native path does not persist its drain object or separate drain entry/completion timestamps; exact durations are unknown.",
+      "refs": [
+        "notice-session",
+        "shared-native-session-helper",
+        "shared-fixture-drain-source"
+      ],
+      "sourceLines": {
+        "shared-native-session-helper": [
+          47,
+          48,
+          50
+        ]
+      }
+    },
+    {
+      "stage": "native-close-request",
+      "classification": "exact-source-control-flow-inference-with-visible-effect",
+      "finding": "The helper invokes browser.send(Browser.close) before starting its10000ms native exit race. The command response/error is deliberately discarded by the existing catch and not persisted. A per-command acknowledgement or send timestamp is not available; the recorded native window close is the direct effect evidence. No browser nonce ACK is expected on this native channel.",
+      "refs": [
+        "notice-session",
+        "shared-native-session-helper",
+        "notice-host-log"
+      ]
+    },
+    {
+      "stage": "native-window-close",
+      "classification": "direct-raw-event",
+      "finding": "The only owned native window reports reason=closed,destroyed=true at2026-12-31T09:09:35.112Z. Its show/focus counters remain0. This proves window closure, not parent/backend process exit.",
+      "refs": [
+        "notice-host-log"
+      ]
+    },
+    {
+      "stage": "renderer-prepare-and-native-backend-stop-order",
+      "classification": "source-ordering-plus-backend-lifetime-log",
+      "finding": "Exact packaged normal quit awaits renderer prepareClose, closes the prepared owner, then calls stopBackend, writes shutdown to backend stdin, waits backend exit and finally calls app.quit. The backend lifetime log directly proves shutdown began. There is no separate runtime marker for renderer prepareClose completion, stdin delivery or backend exit/quit callback; normal-route ordering is supporting source evidence, not an independently timestamped trace.",
+      "refs": [
+        "exact-packaged-native-main",
+        "exact-packaged-prepared-shutdown",
+        "source-backend-program",
+        "notice-host-log"
+      ],
+      "sourceLines": {
+        "exact-packaged-native-main": [
+          247,
+          256,
+          262,
+          294,
+          313,
+          319
+        ],
+        "exact-packaged-prepared-shutdown": [
+          46,
+          48,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "stage": "native-host-ten-second-deadline",
+      "classification": "direct-error-plus-pinned-timer-source",
+      "finding": "The collector records the exact native10000ms normal-exit timer failure. Its child exit promise did not win the race by that timer callback. No UTC callback timestamp or raw native exitCode/signal/shutdown.elapsedMs was persisted for this failed session. The normal10s gate remains failed.",
+      "refs": [
+        "notice-session",
+        "notice-collector-terminal-log",
+        "shared-native-session-helper"
+      ]
+    },
+    {
+      "stage": "post-failure-owned-cleanup-and-absence",
+      "classification": "conditional-source-cleanup-plus-later-read-only-observation",
+      "finding": "The helper catch invokes stopOwned, which conditionally requests child.kill when no exitRecord exists and awaits exit. The actual kill/exit code and backend exit timestamp are not persisted by this failed path. A separate exact-owned check at2026-12-31T09:11:30.0678320Z reports both4992/47228 and matching fixture commands absent. That later absence cannot establish clean exit or its time relative to the10s deadline.",
+      "refs": [
+        "shared-native-session-helper",
+        "notice-later-owned-absence"
+      ]
+    }
+  ],
+  "resourceReview": {
+    "recorder": {
+      "demonstrablePendingDefect": false,
+      "evidence": [
+        {
+          "id": "wide-dark-draft",
+          "done": true,
+          "errors": 0,
+          "dropped": {
+            "events": 0,
+            "geometry": 0,
+            "mutations": 0
+          },
+          "pendingPosttasks": 0,
+          "createdBeforeRendererMs": 5346.0999999996275,
+          "removedAtRendererMs": 10359.200000000186,
+          "finalRendererMs": 10567.900000000373,
+          "clockScope": "Per-renderer performance.now only; not compared with Node or UTC clocks"
+        },
+        {
+          "id": "wide-light-review",
+          "done": true,
+          "errors": 0,
+          "dropped": {
+            "events": 0,
+            "geometry": 0,
+            "mutations": 0
+          },
+          "pendingPosttasks": 0,
+          "createdBeforeRendererMs": 11721.700000000186,
+          "removedAtRendererMs": 16727.799999999814,
+          "finalRendererMs": 16776.799999999814,
+          "clockScope": "Per-renderer performance.now only; not compared with Node or UTC clocks"
+        },
+        {
+          "id": "narrow-light-draft",
+          "done": true,
+          "errors": 0,
+          "dropped": {
+            "events": 0,
+            "geometry": 0,
+            "mutations": 0
+          },
+          "pendingPosttasks": 0,
+          "createdBeforeRendererMs": 17700.700000000186,
+          "removedAtRendererMs": 22717.299999999814,
+          "finalRendererMs": 22815.400000000373,
+          "clockScope": "Per-renderer performance.now only; not compared with Node or UTC clocks"
+        },
+        {
+          "id": "narrow-dark-review",
+          "done": true,
+          "errors": 0,
+          "dropped": {
+            "events": 0,
+            "geometry": 0,
+            "mutations": 0
+          },
+          "pendingPosttasks": 0,
+          "createdBeforeRendererMs": 23544.799999999814,
+          "removedAtRendererMs": 28550.599999999627,
+          "finalRendererMs": 28645.599999999627,
+          "clockScope": "Per-renderer performance.now only; not compared with Node or UTC clocks"
+        }
+      ],
+      "sourceCleanup": "finish independently removes its captured document listeners, cancels its own rAF, clears owned posttask timers, drains/disconnects the two exact observers and deletes its owned recorder global. Each done path stops scheduling after3post-removal frames; pendingPosttasks0 and dropped/errors0 are retained.",
+      "limitations": "No live global handle census or full renderer resource snapshot was captured at shutdown. A zero pending-posttask counter is limited to this recorder, not the entire application."
+    },
+    "retainedReferences": {
+      "finding": "The remaining __noticeGeometryOwner contains app/view/API refs and policy fixture functions. A retained JS reference/function does not itself demonstrate a pending timer or event-loop task. Its vault-create listener is explicitly removed before close. No extra create or unsaved-state defect is demonstrated."
+    },
+    "sessionConnections": {
+      "finding": "The shared harness keeps its own page/browser CDP connections until close finally and has the usual pending Browser.close command timeout. These are collector-side resources on both passed and failed paths, not a demonstrated new observer leak or a proven cause of Electron/backend non-exit."
+    }
+  },
+  "loggingCoverage": {
+    "hostLog": "The exact helper captures both native child stdout/stderr and the packaged native parent forwards backend stdout/stderr. host-live.log and host.log bytes are equal for this run. This bounds claims to emitted text that reached those streams.",
+    "journals": "Both retained Notice journals are0bytes, but session.close failed before audit.drain/audit.finish and there is no includesFinalTeardown acceptance. Their emptiness is not a complete teardown-clearance claim.",
+    "backendExit": "The packaged native parent has no unconditional backend exit-success/timestamp line and the native helper persists exit metadata only after the race succeeds. Missing exit text is not proof the backend never exited; the failed session lacks that coverage.",
+    "utc": "Only explicit session/window/owned-absence ISO values are event timestamps. Artifact filesystem mtimes and renderer relative clocks are separately labelled and never substituted for missing shutdown markers."
+  },
+  "limits": [
+    "Read-only existing artifacts/source comparison only; no actors, current() probes, state mutation, altered timeout, forced-pass relabelling or lifecycle workaround.",
+    "No claim that b98.9.2 or either earlier Base timeout has the same cause.",
+    "No cause inferred from a passing comparator or absent log line.",
+    "All4 geometry measurements remain useful bounded evidence, but this failed session is not runtime/parent acceptance."
+  ],
+  "anchors": [
+    {
+      "id": "notice-report",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\notice-geometry-native-opfs-1\\report.json",
+      "bytes": 3117639,
+      "sha256": "f64234e07093c48d284e0cf778a05b781380c3755e287db28ac17ab2d4f75980",
+      "classification": "failed-current-D3-diagnostic-raw",
+      "filesystemLastWriteUtc": "2026-12-31T09:09:47.298Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "notice-session",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\notice-geometry-native-opfs-1\\native\\session\\session.json",
+      "bytes": 544,
+      "sha256": "a151f120794701726cba5b31b237c3b85d56051da818658745d2e859900e4fa9",
+      "classification": "failed-native-shutdown-raw",
+      "filesystemLastWriteUtc": "2026-12-31T09:09:47.127Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "notice-host-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\notice-geometry-native-opfs-1\\native\\session\\host.log",
+      "bytes": 2113,
+      "sha256": "e718d9b7230159d3442c643fd5fded56a6dab2364911d73aff975d51759e2600",
+      "classification": "combined-host-and-backend-stdout-stderr",
+      "filesystemLastWriteUtc": "2026-12-31T09:09:47.121Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "notice-host-live-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\notice-geometry-native-opfs-1\\native\\session\\host-live.log",
+      "bytes": 2113,
+      "sha256": "e718d9b7230159d3442c643fd5fded56a6dab2364911d73aff975d51759e2600",
+      "classification": "incremental-combined-host-and-backend-log",
+      "filesystemLastWriteUtc": "2026-12-31T09:09:35.151Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "notice-executed-collector",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\notice-geometry-native-opfs-1\\executed-collector.mjs",
+      "bytes": 13255,
+      "sha256": "50f7c47fc7f7ce640d34c6919544f511a672d0da7083abba6982927521e2e47c",
+      "classification": "exact-executed-source",
+      "filesystemLastWriteUtc": "2026-12-31T09:06:03.198Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "notice-observer",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\observe-natural-notice-geometry-1.mjs",
+      "bytes": 7653,
+      "sha256": "a8b70564ebc67f1271b223e98e063cd61cb32a2198e67b3faedc52e7ebba0ce1",
+      "classification": "readiness-pinned-renderer-observer-source",
+      "filesystemLastWriteUtc": "2026-12-31T09:06:02.020Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "notice-readiness",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\notice-geometry-readiness-1.json",
+      "bytes": 8168,
+      "sha256": "e4f8e669346b9fc0f878b115f3ef42e9f6c9e1d1ea548da6d66c0d0846b1875d",
+      "classification": "pre-run-source-and-helper-pins",
+      "filesystemLastWriteUtc": "2026-12-31T09:08:03.810Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "notice-executed-runtime",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\notice-geometry-native-opfs-1\\executed-runtime.json",
+      "bytes": 1033,
+      "sha256": "35be15497d7adcd21db6c56e0bc62b630d725a6d252bd077859811b5c6b9d80e",
+      "classification": "same-source-runtime-package-binding",
+      "filesystemLastWriteUtc": "2026-12-31T08:41:37.416Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "notice-later-owned-absence",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\notice-geometry-native-opfs-1\\owner-exit-1.json",
+      "bytes": 292,
+      "sha256": "779f666e5f25a72d67763687735b8ee9cdcfe751a7aa335e2bfc07a4dd14a777",
+      "classification": "later-owned-absence-only",
+      "filesystemLastWriteUtc": "2026-12-31T09:11:30.208Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "base-native-report",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-final-1\\report.json",
+      "bytes": 164392,
+      "sha256": "554c0eb0b34e6c355f3afcc8340209848c634a8184e04a6a6b6b9972ec110cb5",
+      "classification": "passed-current-D3-native-only-comparator",
+      "filesystemLastWriteUtc": "2026-12-31T08:45:24.573Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "base-native-session",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-final-1\\session\\session.json",
+      "bytes": 2584,
+      "sha256": "604ce09727830fea0f94715940b18b91d84264a9175e6aa95aaac207c7707d71",
+      "classification": "passed-native-shutdown-raw",
+      "filesystemLastWriteUtc": "2026-12-31T08:45:24.526Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "base-native-host-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-final-1\\session\\host.log",
+      "bytes": 3801,
+      "sha256": "a37164543c46ea51c6d3cdc06b661b33a17f51cbb78d155b80a90c4f1582f07c",
+      "classification": "combined-comparator-host-and-backend-stdout-stderr",
+      "filesystemLastWriteUtc": "2026-12-31T08:45:24.525Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "base-native-executed-collector",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-final-1\\executed-collector.mjs",
+      "bytes": 51439,
+      "sha256": "43c973497b6fe0682d5ef30e19fdaaab7d609fff7c1e323f3e2d07843e820aa3",
+      "classification": "exact-executed-comparator-source",
+      "filesystemLastWriteUtc": "2026-12-31T08:39:50.207Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "base-pre-run-helper-inventory",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-controlled-helpers-pre-d3-v8.json",
+      "bytes": 7056,
+      "sha256": "e15c332807e44b6baca4d26f444766fd2a82b6f262a361bd4504c9725ae6395a",
+      "classification": "historical-helper-pins",
+      "filesystemLastWriteUtc": "2026-12-31T08:42:18.585Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "shared-native-session-helper",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\hidden-session.mjs",
+      "bytes": 9428,
+      "sha256": "d45d784da9a0a062a560727649dd591aaf1c6d43af032d7fc9ec2f616eea7959",
+      "classification": "source-control-flow-coverage",
+      "filesystemLastWriteUtc": "2026-12-30T07:46:42.614Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "shared-fixture-drain-source",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\tools\\web-smoke-quit.cjs",
+      "bytes": 5196,
+      "sha256": "c53c68e05f4d3f881e164f19087c2e38cfc231af4e02b83c8d28240c70f8b7b1",
+      "classification": "source-control-flow-coverage",
+      "filesystemLastWriteUtc": "2026-12-28T21:06:24.292Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "exact-packaged-native-main",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\package\\run-k0TjAq\\stage\\Slopsidian\\resources\\app\\desktop\\main.cjs",
+      "bytes": 31193,
+      "sha256": "492d22b401f56de9fcbacb1a836ef10863d3d32b9a4afaa95b2cb33c82e90464",
+      "classification": "exact-runtime-shutdown-source",
+      "filesystemLastWriteUtc": "2026-12-31T08:38:58.709Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "exact-packaged-prepared-shutdown",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\package\\run-k0TjAq\\stage\\Slopsidian\\resources\\app\\desktop\\prepared-shutdown.cjs",
+      "bytes": 2657,
+      "sha256": "05f41426f772ccbaf34800f9f666cec15131939867ce5677ca032ebcc34960b0",
+      "classification": "exact-runtime-window-and-backend-ordering",
+      "filesystemLastWriteUtc": "2026-11-03T20:38:44.470Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "D3-source-manifest",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30d\\candidate-3\\source.json",
+      "bytes": 207628,
+      "sha256": "abe9a88d7f42069ba63f7bd39701141fad11892bf25474543c4866faf0b5aeeb",
+      "classification": "current-D3-source-binding",
+      "filesystemLastWriteUtc": "2026-12-31T08:36:48.065Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "D3-independent-package-proof",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30d\\runtime-package-verification-4.json",
+      "bytes": 919846,
+      "sha256": "2c52eb91d538e1e2dfb0b00b61f66e6c31829b01507693a48d1bd3e68964d46f",
+      "classification": "independent-package-binding",
+      "filesystemLastWriteUtc": "2026-12-31T08:42:18.718Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "source-native-main",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\desktop\\main.cjs",
+      "bytes": 31212,
+      "sha256": "4a68f5746371248f7f45d94b0164b5934359d8fb227b3417b93421c765bbbdf6",
+      "classification": "source-manifest-bound-source",
+      "filesystemLastWriteUtc": "2026-12-30T15:28:00.526Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "source-prepared-shutdown",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\desktop\\prepared-shutdown.cjs",
+      "bytes": 2657,
+      "sha256": "05f41426f772ccbaf34800f9f666cec15131939867ce5677ca032ebcc34960b0",
+      "classification": "source-manifest-bound-source",
+      "filesystemLastWriteUtc": "2026-11-03T20:38:44.470Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "source-backend-program",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\src\\RonSijm.Slopsidian\\Program.cs",
+      "bytes": 14284,
+      "sha256": "cb85df818ae25a52b7baba803706471a25a080668211c9ae2ca82ff882d32d71",
+      "classification": "source-manifest-bound-source",
+      "filesystemLastWriteUtc": "2026-12-30T15:30:09.659Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "packaged-backend-dll",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\package\\run-k0TjAq\\stage\\Slopsidian\\resources\\app\\src\\RonSijm.Slopsidian\\RonSijm.Slopsidian.dll",
+      "bytes": 789504,
+      "sha256": "d6a7705aaae97f64e8102d3f39e59807f01675f3c13f7a42aad79ef5e13b4026",
+      "classification": "runtime-binary-identity-only",
+      "filesystemLastWriteUtc": "2026-12-30T19:33:59.898Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "notice-collector-terminal-log",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\notice-geometry-native-opfs-1-collector.log",
+      "bytes": 320,
+      "sha256": "e3f1a342c8e60f0f8088c2bb971f24a22e190f20b38189fccdecab7f1325a7b7",
+      "classification": "collector-terminal-gate-error",
+      "filesystemLastWriteUtc": "2026-12-31T09:09:47.475Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "notice-harness-journal",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\notice-geometry-native-opfs-1\\native\\session\\native-performance-errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "empty-retained-journal-without-completed-final-audit",
+      "filesystemLastWriteUtc": "2026-12-31T09:09:02.753Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "notice-native-profile-journal",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\notice-geometry-native-opfs-1\\native\\data\\smoke-profile-budget\\logs\\errors-2026-12-31.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "empty-retained-journal-without-completed-final-audit;native-profile-app-error-journal-not-backend-exit-trace",
+      "filesystemLastWriteUtc": "2026-12-31T09:09:03.198Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "base-harness-journal",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-final-1\\session\\native-performance-errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "passed-final-teardown-audit-journal",
+      "filesystemLastWriteUtc": "2026-12-31T08:44:12.561Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "base-native-profile-journal",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-final-1\\data\\smoke-profile-budget\\logs\\errors-2026-12-31.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "passed-final-teardown-audit-journal;native-profile-app-error-journal-not-backend-exit-trace",
+      "filesystemLastWriteUtc": "2026-12-31T08:44:12.850Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "notice-case-wide-dark-draft",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\notice-geometry-native-opfs-1\\native\\wide-dark-draft-observation.json",
+      "bytes": 533307,
+      "sha256": "5b61a6929a0327a3f9528856e402a69729b88335016c2ba4fb5633b61bdcc072",
+      "classification": "finished-recorder-raw",
+      "filesystemLastWriteUtc": "2026-12-31T09:09:16.360Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "notice-case-wide-light-review",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\notice-geometry-native-opfs-1\\native\\wide-light-review-observation.json",
+      "bytes": 612674,
+      "sha256": "dae2bf8b84d1e52b489c0902118d6d3cbab5a21afdf4cc20c84740da95aa7010",
+      "classification": "finished-recorder-raw",
+      "filesystemLastWriteUtc": "2026-12-31T09:09:22.634Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "notice-case-narrow-light-draft",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\notice-geometry-native-opfs-1\\native\\narrow-light-draft-observation.json",
+      "bytes": 630161,
+      "sha256": "d7aca746c6f2a08a74b81490f3ca46384eb9ec1fa5f4f0394d84e8cb10b4ac3e",
+      "classification": "finished-recorder-raw",
+      "filesystemLastWriteUtc": "2026-12-31T09:09:28.636Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    },
+    {
+      "id": "notice-case-narrow-dark-review",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\notice-geometry-native-opfs-1\\native\\narrow-dark-review-observation.json",
+      "bytes": 637565,
+      "sha256": "aea6127536c9d3931f9eb8b0bf68453628215562b2add272a47e76c350964b26",
+      "classification": "finished-recorder-raw",
+      "filesystemLastWriteUtc": "2026-12-31T09:09:34.461Z",
+      "filesystemTimestampScope": "Filesystem metadata only, not a shutdown-event timestamp"
+    }
+  ]
+}

@@ -1,99 +1,142 @@
 import type { App } from "./app";
-import type { VaultTrashEntry, VaultTrashPreview } from "./contracts";
-import { TFolder } from "./vault";
 import { Modal } from "./ui";
-import { reviewTrashRecovery, restoreTrashRecovery, type TrashRecoveryPlan } from "./explorer-trash-recovery";
+import { icon } from "./icons";
+import { TFolder } from "./vault";
+import { disposeTrashItemsPlan, reviewTrashItems, restoreTrashItems, type TrashItemsPlan } from "./trash-recovery";
+import type { VaultTrashItem, VaultTrashItemInspection } from "./trash-recovery-contracts";
 
-/** Browsing and previews are inert; only a separate reviewed confirmation restores. */
 export class ExplorerTrashRecoveryModal extends Modal {
   private busy = false;
   private generation = 0;
-  constructor(app: App, current: () => boolean, finished: (message: string) => void) {
-    super(app); this.setTitle("Recover notes from vault trash"); this.containerEl.dataset.trashRecovery = "";
-    const root = app.vault.rootPath, form = document.createElement("form"), description = document.createElement("p"), list = document.createElement("div"), preview = document.createElement("pre"), reviewList = document.createElement("ul"), status = document.createElement("p");
-    description.textContent = "Browse up to 500 UTF-8 Markdown notes of at most 1 MiB in this vault’s flat .trash folder. Stored filenames are retained; original folders are not recorded. Preview one note, then download an exact copy. Browser downloads leave vault trash untouched; Windows desktop also supports reviewed restores into an existing folder.";
-    const capability = document.createElement("p"); capability.dataset.trashRecoveryCapability = "";
-    const search = document.createElement("input"), folder = document.createElement("select"), refresh = document.createElement("button"), review = document.createElement("button"), confirm = document.createElement("button"), cancel = document.createElement("button"), download = document.createElement("button");
-    search.type = "search"; search.placeholder = "Filter trash notes…"; search.setAttribute("aria-label", "Filter trash notes"); search.dataset.trashRecoverySearch = "";
-    folder.setAttribute("aria-label", "Restore into existing folder"); folder.dataset.trashRecoveryFolder = "";
-    refresh.type = review.type = cancel.type = "button"; confirm.type = "submit";
-    download.type = "button";
-    for (const [button, name, text] of [[refresh, "refresh", "Refresh trash"], [review, "review", "Review restore destinations"], [confirm, "confirm", "Restore notes"], [cancel, "cancel", "Cancel"], [download, "download", "Download copy"]] as const) { button.textContent = text; button.setAttribute("data-trash-recovery-" + name, ""); }
-    list.dataset.trashRecoveryEntries = ""; preview.dataset.trashRecoveryPreview = ""; preview.tabIndex = 0; preview.style.whiteSpace = "pre-wrap"; preview.style.overflowWrap = "anywhere"; preview.style.maxHeight = "220px"; preview.style.overflow = "auto";
-    list.style.maxHeight = "220px"; list.style.overflow = "auto"; reviewList.dataset.trashRecoveryDestinations = ""; reviewList.style.overflowWrap = "anywhere";
-    status.dataset.trashRecoveryStatus = ""; status.setAttribute("role", "status");
-    Object.assign(form.style, { display: "grid", gap: "10px", minWidth: "0" }); form.append(description, capability, search, refresh, list, folder, preview, download, reviewList, status, review, confirm, cancel); this.contentEl.append(form);
-    let entries: VaultTrashEntry[] = [], selected = new Set<string>(), plan: TrashRecoveryPlan | null = null, previewed: VaultTrashPreview | null = null, previewRevision = 0, canRestore = false;
-    const owned = (): boolean => this.isOpen && this.containerEl.isConnected && current() && root === app.vault.rootPath && !app.vault.readOnly;
-    const selectedEntries = (): VaultTrashEntry[] => entries.filter(entry => selected.has(entry.path));
-    const state = (): string => JSON.stringify([folder.value, selectedEntries().map(entry => [entry.path, entry.token])]);
-    const invalidate = (): void => { ++this.generation; plan = null; confirm.disabled = true; reviewList.replaceChildren(); };
-    const controls = (): void => { review.disabled = this.busy || !owned() || !canRestore || selected.size < 1 || selected.size > 20; confirm.disabled = this.busy || !plan || !owned() || !canRestore; download.disabled = this.busy || !owned() || !previewed; };
+  private plan: TrashItemsPlan | null = null;
+  constructor(app: App, current: () => boolean, finished: (message: string) => void, ownerDocument?: Document) {
+    super(app);
+    this.setTitle("Recover vault trash"); this.containerEl.dataset.trashRecovery = ""; this.modalEl.className += " trash-recovery-modal";
+    const doc = ownerDocument ?? this.contentEl.ownerDocument, root = app.vault.rootPath;
+    const form = doc.createElement("form"), description = doc.createElement("p"), capability = doc.createElement("p"), filters = doc.createElement("div"), body = doc.createElement("div"), sources = doc.createElement("section"), details = doc.createElement("section"), list = doc.createElement("div"), preview = doc.createElement("pre"), reviewList = doc.createElement("div"), status = doc.createElement("p"), footer = doc.createElement("div");
+    form.className = "trash-recovery-form"; description.className = "trash-recovery-description"; capability.className = "trash-recovery-capability"; filters.className = "trash-recovery-filters"; body.className = "trash-recovery-body"; sources.className = "trash-recovery-sources"; details.className = "trash-recovery-details"; footer.className = "trash-recovery-actions";
+    description.textContent = "Inspect saved files and folder trees, then review exact destinations. Stored names are retained.";
+    capability.dataset.trashRecoveryCapability = "";
+    const search = doc.createElement("input"), folder = doc.createElement("select");
+    const button = (name: string, label: string): HTMLButtonElement => { const element = doc.createElement("button"); element.type = "button"; element.textContent = label; element.setAttribute("data-trash-recovery-" + name, ""); return element; };
+    const refresh = button("refresh", "Refresh trash"), review = button("review", "Review destinations"), confirm = button("confirm", "Restore items"), cancel = button("cancel", "Close"), download = button("download", "Download copy");
+    confirm.type = "submit"; confirm.className = "mod-cta";
+    search.type = "search"; search.placeholder = "Filter trash items…"; search.setAttribute("aria-label", "Filter trash items"); search.dataset.trashRecoverySearch = "";
+    folder.dataset.trashRecoveryFolder = ""; folder.setAttribute("aria-label", "Restore into existing folder");
+    const sourceTitle = doc.createElement("h3"), detailTitle = doc.createElement("h3"); sourceTitle.textContent = "Trash items"; detailTitle.textContent = "Saved contents and destinations";
+    list.dataset.trashRecoveryEntries = ""; list.className = "trash-recovery-entries";
+    preview.dataset.trashRecoveryPreview = ""; preview.className = "trash-recovery-preview"; preview.tabIndex = 0;
+    reviewList.dataset.trashRecoveryDestinations = ""; reviewList.className = "trash-recovery-destinations";
+    status.dataset.trashRecoveryStatus = ""; status.className = "trash-recovery-status"; status.setAttribute("role", "status");
+    filters.append(search, refresh); sources.append(sourceTitle, list); details.append(detailTitle, folder, preview, download, reviewList); body.append(sources, details); footer.append(review, confirm, cancel);
+    form.append(description, capability, filters, body, status, footer); this.contentEl.append(form);
+    let entries: VaultTrashItem[] = [], selected = new Set<string>(), inspection: VaultTrashItemInspection | null = null, inspecting = 0, canRestore = false, maxCopy = 0, reviewing = false, loading = false, consumed = false;
+    const owned = (): boolean => this.isOpen && this.containerEl.isConnected && root === app.vault.rootPath && !app.vault.readOnly && current()
+      && [...doc.querySelectorAll(".modal-container")].at(-1) === this.containerEl;
+    const selectedEntries = (): VaultTrashItem[] => entries.filter(entry => selected.has(entry.path));
+    const selectionKey = (): string => JSON.stringify([folder.value, selectedEntries().map(e => [e.path, e.token])]);
+    const invalidate = (): void => { ++this.generation; disposeTrashItemsPlan(this.plan); this.plan = null; reviewList.replaceChildren(); };
+    const controls = (): void => {
+      const available = owned(), blocked = this.busy || loading;
+      search.disabled = refresh.disabled = blocked;
+      folder.disabled = blocked || !canRestore || consumed || !available;
+      review.disabled = blocked || reviewing || !available || !canRestore || consumed || !selected.size || selected.size > 20;
+      confirm.disabled = blocked || !available || !canRestore || !this.plan || consumed;
+      download.disabled = blocked || !available || !inspection || inspection.entry.kind !== "file" || inspection.entry.size! > maxCopy || consumed;
+      cancel.disabled = this.busy;
+      for (const check of list.querySelectorAll<HTMLInputElement>("input")) check.disabled = blocked || !canRestore || consumed || !available;
+      for (const inspect of list.querySelectorAll<HTMLButtonElement>("button")) inspect.disabled = blocked || consumed || !available;
+    };
+    const usable = (): boolean => { if (owned()) return true; invalidate(); status.textContent = "The source Files pane or vault changed. Close this review and open recovery again."; controls(); return false; };
+    const showInspection = (value: VaultTrashItemInspection): void => {
+      if (value.content !== null) preview.textContent = value.content;
+      else if (value.entry.kind === "file") preview.textContent = value.entry.name + "\n" + value.files[0].size + " saved bytes\nSHA-256 " + value.version + "\nBinary or non-previewable text; exact bytes are retained.";
+      else preview.textContent = value.entry.name + "\n" + value.files.length + " files · " + value.folders.length + " descendant folders\n" + value.files.reduce((sum,f) => sum + f.size,0) + " saved bytes\n\n" + [
+        ...value.folders.map(path => "Folder  " + path.slice(value.entry.path.length + 1)),
+        ...value.files.map(file => "File    " + file.path.slice(value.entry.path.length + 1) + " (" + file.size + " bytes)")
+      ].join("\n") + (!value.files.length && !value.folders.length ? "Empty folder" : "");
+    };
     const draw = (): void => {
-      list.replaceChildren(); const term = search.value.toLocaleLowerCase();
-      for (const entry of entries.filter(entry => entry.name.toLocaleLowerCase().includes(term))) {
-        const row = document.createElement("div"), label = document.createElement("label"), check = document.createElement("input"), inspect = document.createElement("button");
-        check.type = "checkbox"; check.checked = selected.has(entry.path); check.disabled = !canRestore; check.dataset.trashRecoveryEntry = entry.path; check.setAttribute("aria-label", "Select " + entry.name);
-        label.append(check, document.createTextNode(" " + entry.name + " (" + entry.size + " bytes)"));
-        inspect.type = "button"; inspect.textContent = "Preview"; inspect.dataset.trashRecoveryInspect = entry.path;
-        check.addEventListener("change", () => { if (this.busy || !owned() || !canRestore) return; invalidate(); check.checked ? selected.add(entry.path) : selected.delete(entry.path); status.textContent = selected.size + " trash notes selected."; controls(); });
-        inspect.addEventListener("click", () => { if (this.busy || !owned()) return; previewed = null; controls(); const generation = this.generation, revision = ++previewRevision; void app.vault.previewTrash(entry).then(value => { if (generation === this.generation && revision === previewRevision && owned()) { previewed = value; preview.textContent = value.content; status.textContent = entry.name + ": exact saved UTF-8 preview" + (value.hasBom ? " with BOM." : "."); controls(); } }).catch(error => { if (generation === this.generation && revision ===previewRevision && owned()) { status.textContent = error instanceof Error ? error.message : String(error); controls(); } }); });
+      list.replaceChildren(); const needle = search.value.toLocaleLowerCase();
+      for (const entry of entries.filter(e => e.name.toLocaleLowerCase().includes(needle))) {
+        const row = doc.createElement("div"), label = doc.createElement("label"), check = doc.createElement("input"), name = doc.createElement("span"), inspect = button("inspect", "Inspect");
+        row.className = "trash-recovery-entry"; check.type = "checkbox"; check.checked = selected.has(entry.path); check.dataset.trashRecoveryEntry = entry.path; check.setAttribute("aria-label", "Select " + entry.name);
+        name.textContent = entry.name; name.title = entry.path;
+        const badge = doc.createElement("small"); badge.textContent = entry.kind === "folder" ? "Folder" : entry.size + " bytes";
+        label.append(check, icon(entry.kind === "folder" ? "folder" : "file"), name, badge); inspect.dataset.trashRecoveryInspect = entry.path;
+        check.addEventListener("change", () => { if (this.busy || consumed || !canRestore || !usable()) return; invalidate(); check.checked ? selected.add(entry.path) : selected.delete(entry.path); status.textContent = selected.size + " trash items selected. Review their complete destinations before restoring."; controls(); });
+        inspect.addEventListener("click", () => {
+          if (this.busy || consumed || !usable()) return;
+          inspection = null; const revision = ++inspecting, generation = this.generation; preview.textContent = "Inspecting saved contents…"; controls();
+          void app.vault.inspectTrashItem(entry).then(value => {
+            if (!owned() || revision !== inspecting || generation !== this.generation) return;
+            inspection = value; showInspection(value);
+            status.textContent = entry.name + ": inspected " + value.files.length + " file(s), " + value.folders.length + " descendant folder(s). Originals remain in trash."; controls();
+          }).catch(error => { if (owned() && revision === inspecting && generation === this.generation) { status.textContent = error instanceof Error ? error.message : String(error); preview.textContent = ""; controls(); } });
+        });
         row.append(label, inspect); list.append(row);
       }
       controls();
     };
     const load = async (): Promise<void> => {
-      if (!owned()) return; invalidate(); const generation = this.generation; selected.clear(); previewed = null; preview.textContent = ""; controls(); refresh.disabled = true; search.disabled = true; folder.disabled = true; list.replaceChildren(); status.textContent = "Reading local vault trash…";
+      if (this.busy || !usable()) return;
+      invalidate(); const generation = this.generation; selected.clear(); inspection = null; ++inspecting; preview.textContent = "Select Inspect to see the saved file or complete tree."; list.replaceChildren(); loading = true; consumed = false; controls(); status.textContent = "Reading local vault trash…";
       try {
-        const result = await app.vault.listTrash(); if (!owned() || generation !== this.generation) return;
-        entries = result.entries; canRestore = result.canRestore && app.vault.supportsTrashRestore; folder.replaceChildren();
-        capability.textContent = canRestore ? "Windows desktop: restore 1–20 selected notes after reviewing exact destinations. Existing destinations are refused without overwrite or automatic renaming." : "Browser recovery downloads copies. Restoring into a vault folder requires the Windows desktop host. Downloading keeps every trash entry in place.";
-        const folders = [app.vault.getRoot(), ...app.vault.getAllLoadedFiles().filter((file): file is TFolder => file instanceof TFolder && !file.isRoot())].sort((a, b) => a.path.localeCompare(b.path));
-        for (const target of folders) { const option = document.createElement("option"); option.value = target.path; option.textContent = target.isRoot() ? "Vault root" : target.path; folder.append(option); } folder.value = "/";
-        status.textContent = entries.length + " recoverable Markdown notes. " + result.ignored + " folders, unsupported, unsafe or oversized entries omitted without changes."; draw();
+        const result = await app.vault.listTrashItems(); if (!owned() || generation !== this.generation) return;
+        entries = result.entries; canRestore = result.canRestore && app.vault.supportsTrashRestore; maxCopy = result.maxCopyBytes;
+        capability.textContent = canRestore ? "Windows native · Restore up to 20 reviewed items · No overwrites or folder merging · File-copy limit 16 MiB" : "Browser · Inspect trees and download file copies up to 16 MiB · Direct restore unavailable";
+        capability.title = "Tree limit: " + result.maxReviewBytes / 1024 / 1024 + " MiB, 4096 files and 16384 entries. Restoring needs a fresh complete destination review.";
+        folder.replaceChildren();
+        const folders = [app.vault.getRoot(), ...app.vault.getAllLoadedFiles().filter((file): file is TFolder => file instanceof TFolder && !file.isRoot())].sort((a,b) => a.path.localeCompare(b.path));
+        for (const target of folders) { const option = doc.createElement("option"); option.value = target.path; option.textContent = target.isRoot() ? "Vault root" : target.path; folder.append(option); } folder.value = "/";
+        status.textContent = entries.length + " listed trash items. " + result.ignored + " unsafe, protected or oversized root entries unavailable. Complete tree review is required for restoration.";
+        draw();
       } catch (error) { if (owned() && generation === this.generation) status.textContent = error instanceof Error ? error.message : String(error); }
-      finally { if (owned() && generation === this.generation) { refresh.disabled = search.disabled = false; folder.disabled = !canRestore; controls(); } }
+      finally { if (generation === this.generation) { loading = false; controls(); } }
     };
     this.onOpen = () => { void load(); };
-    search.addEventListener("input", () => { if (this.busy || !owned()) return; invalidate(); selected.clear(); previewed = null; preview.textContent = ""; draw(); status.textContent = canRestore ? "Filter changed. Select notes and review again." : "Filter changed. Preview a note to download an exact copy."; });
-    folder.addEventListener("change", () => { if (this.busy || !owned()) return; invalidate(); controls(); status.textContent = "Destination changed. Review restore destinations again."; });
-    refresh.addEventListener("click", () => { if (!this.busy) void load(); });
+    search.addEventListener("input", () => { if (this.busy || !usable()) return; invalidate(); selected.clear(); inspection = null; ++inspecting; preview.textContent = "Select Inspect to see the saved file or complete tree."; draw(); status.textContent = "Filter changed. Review the current selection again."; });
+    folder.addEventListener("change", () => { if (this.busy || !usable()) return; invalidate(); controls(); status.textContent = "Destination changed. Review every destination again."; });
+    refresh.addEventListener("click", () => { void load(); });
     review.addEventListener("click", () => {
-      if (this.busy || review.disabled || !owned() || !canRestore) return;
-      invalidate(); const generation = this.generation, selection = state(), target = app.vault.getFolderByPath(folder.value); review.disabled = true;
-      if (!target) { status.textContent = "Choose an existing vault folder."; return; }
-      void reviewTrashRecovery(app, selectedEntries(), target, () => owned() && selection === state()).then(value => {
-        if (!owned() || generation !== this.generation || selection !== state()) return; plan = value;
-        for (const item of value.review.items) { const row = document.createElement("li"); row.textContent = item.trashPath + " → " + item.newPath; reviewList.append(row); }
-        status.textContent = value.review.items.length + " saved trash notes reviewed. No files have changed. Restore notes confirms these exact destinations."; controls();
-      }).catch(error => { if (owned() && generation === this.generation) status.textContent = error instanceof Error ? error.message : String(error); }).finally(() => { if (owned() && generation === this.generation) controls(); });
+      if (this.busy || review.disabled || !usable()) return;
+      invalidate(); const generation = this.generation, key = selectionKey(), target = app.vault.getFolderByPath(folder.value); reviewing = true; controls();
+      if (!target) { reviewing = false; status.textContent = "Choose an existing restore folder."; controls(); return; }
+      void reviewTrashItems(app, selectedEntries(), target, () => owned() && key === selectionKey()).then(plan => {
+        if (!owned() || generation !== this.generation || key !== selectionKey()) { disposeTrashItemsPlan(plan); return; }
+        this.plan = plan;
+        for (const item of plan.review.items) {
+          const section = doc.createElement("details"), title = doc.createElement("summary"), paths = doc.createElement("ul"); section.open = true; title.textContent = item.trashPath + " → " + item.newPath;
+          for (const path of item.folders) { const row = doc.createElement("li"); row.textContent = "Folder " + item.newPath + path.slice(item.trashPath.length); paths.append(row); }
+          for (const file of item.files) { const row = doc.createElement("li"); row.textContent = item.newPath + file.path.slice(item.trashPath.length) + " · " + file.size + " bytes"; row.title = "SHA-256 " + file.version; paths.append(row); }
+          if (!item.files.length && !item.folders.length) { const row = doc.createElement("li"); row.textContent = "Empty folder"; paths.append(row); }
+          section.append(title, paths); reviewList.append(section);
+        }
+        status.textContent = plan.review.items.length + " items reviewed. Originals are unchanged. Restore items confirms exactly these saved versions and complete destinations.";
+      }).catch(error => { if (owned() && generation === this.generation) status.textContent = error instanceof Error ? error.message : String(error); }).finally(() => { reviewing = false; controls(); });
     });
     form.addEventListener("submit", event => {
-      event.preventDefault(); if (this.busy || confirm.disabled || !plan || !owned() || !canRestore) return;
-      const accepted = plan, selection = state(); this.busy = true; ++this.generation;
-      for (const control of form.querySelectorAll<HTMLInputElement | HTMLButtonElement | HTMLSelectElement>("input,button,select")) control.disabled = true;
-      void restoreTrashRecovery(app, accepted, () => owned() && selection === state()).then(result => {
-        plan = null; const message = `Confirmed ${result.restored.length} of ${accepted.review.items.length} notes restored.` + (result.error ? " " + result.error : ""); status.textContent = message; finished(message);
-        if (!result.error) this.dispose();
-      }).catch(error => { plan = null; status.textContent = error instanceof Error ? error.message : String(error); finished(status.textContent); }).finally(() => { this.busy = false; cancel.disabled = false; cancel.textContent = "Close"; if (!current()) this.dispose(); });
+      event.preventDefault(); if (this.busy || confirm.disabled || !this.plan || !usable()) return;
+      const accepted = this.plan, key = selectionKey(); this.busy = true; ++this.generation; controls();
+      void restoreTrashItems(app, accepted, () => owned() && key === selectionKey()).then(result => {
+        this.plan = null; consumed = true; selected.clear(); inspection = null;
+        const message = "Acknowledged " + result.restored.length + " of " + accepted.review.items.length + " item(s) restored." + (result.error ? " " + result.error : " Complete saved files and empty folders were retained. Refresh to browse remaining trash.");
+        status.textContent = message; finished(message);
+      }).catch(error => { this.plan = null; consumed = true; status.textContent = error instanceof Error ? error.message : String(error); finished(status.textContent); }).finally(() => { this.busy = false; controls(); });
     });
     download.addEventListener("click", () => {
-      if (this.busy || download.disabled || !previewed || !owned()) return;
-      const accepted = previewed; invalidate(); const generation = this.generation; this.busy = true;
-      for (const control of form.querySelectorAll<HTMLInputElement | HTMLButtonElement | HTMLSelectElement>("input,button,select")) control.disabled = true;
-      void app.vault.readTrashCopy(accepted.entry, accepted.version).then(bytes => {
+      if (this.busy || download.disabled || !inspection || !usable()) return;
+      const accepted = inspection; invalidate(); const generation = this.generation; this.busy = true; controls();
+      void app.vault.readTrashItemCopy(accepted).then(bytes => {
         if (!owned() || generation !== this.generation) return;
-        const url = URL.createObjectURL(new Blob([bytes], { type: "text/markdown;charset=utf-8" }));
-        try { const link = document.createElement("a"); link.href = url; link.download = accepted.entry.name; link.click(); } finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
-        status.textContent = "Download requested for " + accepted.entry.name + ". Exact UTF-8/BOM bytes were checked again; vault trash remains untouched.";
-      }).catch(error => { if (owned() && generation === this.generation) { previewed = null; status.textContent = error instanceof Error ? error.message : String(error); } }).finally(() => {
-        this.busy = false; if (!owned()) return;
-        for (const control of form.querySelectorAll<HTMLInputElement | HTMLButtonElement | HTMLSelectElement>("input,button,select")) control.disabled = false;
-        folder.disabled = !canRestore; for (const control of list.querySelectorAll<HTMLInputElement>("input")) control.disabled = !canRestore; controls();
-      });
+        const url = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
+        try { const link = doc.createElement("a"); link.href = url; link.download = accepted.entry.name; link.click(); }
+        finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+        status.textContent = "Download requested for " + accepted.entry.name + ". Exact saved bytes were checked again; the trash original was kept.";
+      }).catch(error => { if (owned() && generation === this.generation) { inspection = null; status.textContent = error instanceof Error ? error.message : String(error); } }).finally(() => { this.busy = false; controls(); });
     });
-    cancel.addEventListener("click", () => this.close()); confirm.disabled = review.disabled = download.disabled = true;
+    cancel.addEventListener("click", () => this.close()); controls();
   }
-  override close(): void { if (!this.busy) { ++this.generation; super.close(); } }
-  dispose(): void { ++this.generation; super.close(); }
+  override close(): void { if (!this.busy) { ++this.generation; disposeTrashItemsPlan(this.plan); this.plan = null; super.close(); } }
+  dispose(): void { ++this.generation; disposeTrashItemsPlan(this.plan); this.plan = null; super.close(); }
 }

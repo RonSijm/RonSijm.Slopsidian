@@ -83,8 +83,8 @@ async function hostConstruction(args = [], environment = {}) {
       if (name === "../desktop/error-log.cjs") return { createErrorLog: () => ({ path: "memory" }), installRendererDiagnostics: () => calls.push(["diagnostics"]) };
       return nativeRequire(name);
     },
-    process: { argv: ["electron", "web-smoke-host.cjs", "--site=" + origin, "--profile=/fixture/profile", "--fixture=/fixture", ...args], env: environment, pid: 123,
-      stdin: { setEncoding() {}, on(name, handler) { listeners.set(name, handler); } } },
+    process: Object.assign(new EventEmitter(), { argv: ["electron", "web-smoke-host.cjs", "--site=" + origin, "--profile=/fixture/profile", "--fixture=/fixture", ...args], env: environment, pid: 123,
+      stdin: { setEncoding() {}, on(name, handler) { listeners.set(name, handler); } } }),
     URL, console: { log(value) { logs.push(value); }, error() {} }, setTimeout: () => ({ unref() {} }),
   });
   await new Promise(resolve => setImmediate(resolve));

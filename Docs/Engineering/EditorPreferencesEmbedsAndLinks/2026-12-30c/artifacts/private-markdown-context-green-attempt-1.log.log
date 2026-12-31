@@ -1,0 +1,27 @@
+✔ wiki owners include all brackets while native editing selects the body including alias (7.7348ms)
+✔ inline Markdown URL owns its label, title and delimiters but only the destination is edited (1.3544ms)
+✔ external Markdown links normalize URL hosts, Unicode and entities without changing edit offsets (0.749ms)
+✔ escaped balanced destination delimiters are decoded only in their semantic value (1.0886ms)
+✔ bare and angle autolinks support URL and mail tokens with source-specific destinations (1.8259ms)
+✔ explicit, collapsed and shortcut references resolve first mixed-case definition without editing it (1.6071ms)
+✔ relative reference destinations retain native external-ref classification and literal href normalization (0.3729ms)
+✔ reference labels use Unicode case folding and collapsed internal whitespace (0.4514ms)
+✔ unresolved references and malformed percent-encoded internal links remain ordinary text (0.4963ms)
+✔ tags preserve the hashtag owner and select only the editable name (0.7682ms)
+✔ tags and footnote-shaped strings in a real URL belong to the URL token (0.5501ms)
+✔ footrefs find the first case-folded definition and expose only its exact raw definition span (1.0724ms)
+✔ missing footnote definitions do not disable the clicked ref token or borrow another definition (0.424ms)
+✔ block IDs at repeated positions keep the exact clicked marker rather than the cache's last duplicate (0.281ms)
+✔ code, raw HTML, YAML, math and closed or unclosed comments never manufacture clicked links/tags/refs (6.6929ms)
+✔ escaped markup stays plain while valid atoms outside comments and code remain available (0.4733ms)
+✔ wiki-like strings in URL/title and footrefs in inline footnotes cannot retarget another owner (0.4445ms)
+✔ mixed line endings and astral Unicode preserve original UTF-16 owner and edit ranges (0.7782ms)
+✔ adjacent duplicate owners and endpoint offsets select a deterministic exact source occurrence (0.2768ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 220.2978

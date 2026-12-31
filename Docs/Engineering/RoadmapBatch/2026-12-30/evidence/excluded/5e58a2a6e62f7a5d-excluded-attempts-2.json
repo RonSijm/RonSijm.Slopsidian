@@ -1,0 +1,95 @@
+{
+  "status": "excluded-failed-collector-cleanup-run",
+  "report": ".runtime/roadmap-next-2026-12-30/files-main-c2/runs/opfs-parity-1/mixed-copyto-opfs-web-smoke-failed.json",
+  "reportSha256": "6150c3ce0ef0689117c5fcf11cca6357826b86b00a12901e7fed33723cf5d424",
+  "log": ".runtime/roadmap-next-2026-12-30/files-main-c2/opfs-parity-1.log",
+  "logSha256": "721f8e2402e2718e07ff2bd90dd0f7f692f9bba9608707ea6f6736f9b4eabfeb",
+  "featureGroups": 4,
+  "featureStatus": "passed",
+  "normalAcknowledgedExit": true,
+  "errorRecords": 0,
+  "cleanupErrors": [
+    "AssertionError [ERR_ASSERTION]: Recursive cleanup is confined to the exact owned temporary parent\n+ actual - expected\n\n+ 'D:\\\\Source\\\\RonSijm\\\\RonSijm.Slopsidian\\\\Code\\\\.runtime\\\\roadmap-next-2026-12-30\\\\files-main-c2\\\\runs\\\\opfs-parity-1'\n- 'D:\\\\Source\\\\RonSijm\\\\RonSijm.Slopsidian\\\\Code\\\\.runtime'\n"
+  ],
+  "retainedFixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\files-main-c2\\runs\\opfs-parity-1\\fixture-5XgROb",
+  "productionFailure": false,
+  "collectorRevision": {
+    "number": 2,
+    "scope": "Pair relocated browser fixture creation with its exact new cleanup parent and generated prefix; strict dirname/prefix/child-exit assertions unchanged.",
+    "priorManifestSha256": "987c81b4916fe387ea07ea80c70bc776a6b26e415a17d7c4dc3f0b51ed854753",
+    "revisions": [
+      {
+        "path": "parity-opfs-c3.mjs",
+        "beforeSha256": "0215b66c3af47b8133b96cda9f87d9e5986962fa3f33672e96376727b16123f5",
+        "afterSha256": "e87d12844498469c44fcb4e3c365ccc94458a77c49d884d4ea6c69243b56ce8e",
+        "change": {
+          "before": "[fixture, join(root, \".runtime\"), \"document-actions-web-fixture-\"]",
+          "after": "[fixture, output, \"fixture-\"]",
+          "utf8OffsetsInPriorRevision": [
+            88675
+          ],
+          "beforeSha256": "0215b66c3af47b8133b96cda9f87d9e5986962fa3f33672e96376727b16123f5",
+          "afterSha256": "e87d12844498469c44fcb4e3c365ccc94458a77c49d884d4ea6c69243b56ce8e"
+        }
+      },
+      {
+        "path": "copyto-opfs-c3.mjs",
+        "beforeSha256": "39540a4459034d759b3dcb2c1ae286e853401594e5894f001b31bf16932f8de7",
+        "afterSha256": "c5ac7143f1017ecd18fd8019305b6b2a96e425cfd505e06f601863f675bbe983",
+        "change": {
+          "before": "[fixture, join(root, \".runtime\"), \"document-actions-web-fixture-\"]",
+          "after": "[fixture, output, \"fixture-\"]",
+          "utf8OffsetsInPriorRevision": [
+            88675
+          ],
+          "beforeSha256": "39540a4459034d759b3dcb2c1ae286e853401594e5894f001b31bf16932f8de7",
+          "afterSha256": "c5ac7143f1017ecd18fd8019305b6b2a96e425cfd505e06f601863f675bbe983"
+        }
+      },
+      {
+        "path": "parity-readonly-c3-close.mjs",
+        "beforeSha256": "e32807a73f03c36501d5e4da1bec0c7365ce5ff58f7a3cb173a295eb362cac90",
+        "afterSha256": "8439af4b151b2c5dabd622b324322085322ada012af5e496fe7e741a77baa7d2",
+        "change": {
+          "before": "[fixture, join(root, \".runtime\"), \"settings-web-fixture-\"]",
+          "after": "[fixture, output, \"fixture-\"]",
+          "utf8OffsetsInPriorRevision": [
+            46947
+          ],
+          "beforeSha256": "e32807a73f03c36501d5e4da1bec0c7365ce5ff58f7a3cb173a295eb362cac90",
+          "afterSha256": "8439af4b151b2c5dabd622b324322085322ada012af5e496fe7e741a77baa7d2"
+        }
+      },
+      {
+        "path": "copyto-readonly-c2-current.mjs",
+        "beforeSha256": "20339a313d219359ae80ca32908a50e722cdb05a9ee860ebc24c1b06a54cf099",
+        "afterSha256": "fdb90d4ae0ec0bc97d59dd221a51129d9546b7b36b43c9ef4b4dc41dea16dede",
+        "change": {
+          "before": "[fixture, join(root, \".runtime\"), \"settings-web-fixture-\"]",
+          "after": "[fixture, output, \"fixture-\"]",
+          "utf8OffsetsInPriorRevision": [
+            46947
+          ],
+          "beforeSha256": "20339a313d219359ae80ca32908a50e722cdb05a9ee860ebc24c1b06a54cf099",
+          "afterSha256": "fdb90d4ae0ec0bc97d59dd221a51129d9546b7b36b43c9ef4b4dc41dea16dede"
+        }
+      },
+      {
+        "path": "move-readonly-c3-close.mjs",
+        "beforeSha256": "788d9b71641413843fdaad2131eefad0b6ed8248b7600d12c36d1db423493835",
+        "afterSha256": "50e44c0c1e19fe4384654550514cf9d8795170edb5919d8c52b26c0180a9dfd3",
+        "change": {
+          "before": "[fixture, join(root, \".runtime\"), \"settings-web-fixture-\"]",
+          "after": "[fixture, output, \"fixture-\"]",
+          "utf8OffsetsInPriorRevision": [
+            46947
+          ],
+          "beforeSha256": "788d9b71641413843fdaad2131eefad0b6ed8248b7600d12c36d1db423493835",
+          "afterSha256": "50e44c0c1e19fe4384654550514cf9d8795170edb5919d8c52b26c0180a9dfd3"
+        }
+      }
+    ]
+  },
+  "newManifestSha256": "38d809d595ba83140773201a044cff44ddea3763c402680aad84ddc5a0d1d0c5",
+  "limits": "Run remains failed; no unchanged retry, cleanup-success claim or journal suppression. C1 untouched."
+}

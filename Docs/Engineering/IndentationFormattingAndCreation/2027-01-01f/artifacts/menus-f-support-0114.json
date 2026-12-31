@@ -1,0 +1,716 @@
+{
+  "status": "failed",
+  "role": "menus",
+  "child": "Slopsidian-v16.14.24",
+  "sourceFingerprint": "f4325ad867d48527d74060a62d633751d2764a041ace914f173d7a30af7e379a",
+  "sourceInputs": 1419,
+  "driverSha256": "4aaeb5504d7aaa4601d3ad45d199ecba63bf9f035376f9f3ed2a70d034c43167",
+  "runtime": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01e\\runtime-hosts-1.json",
+  "seed": [
+    {
+      "path": "Source.md",
+      "bytes": 187,
+      "sha256": "5e5563e4df67838baf39923578f28fe91b4b586be61c6eee32114aee9188fdb4"
+    },
+    {
+      "path": "Peer.md",
+      "bytes": 51,
+      "sha256": "8aae784fbb9accc0ed2002d28235399ce6bc97b127d547e7631b96648d384a34"
+    },
+    {
+      "path": "Boundaries.md",
+      "bytes": 230,
+      "sha256": "1e965fb351b21c6b4ad0e67e76ca6b851bf574e7010b61f22a21a76f9e460ac7"
+    },
+    {
+      "path": ".obsidian/app.json",
+      "bytes": 273,
+      "sha256": "77e8b830cea96af8f83dd846ecca9a6c92e388df19ae48cb9adca3755c73afba"
+    },
+    {
+      "path": ".obsidian/core-plugins.json",
+      "bytes": 35,
+      "sha256": "5d7f7f205f811aa0e896da8b3a0c79b5a19c499f20e261fe4efa20011056604d"
+    }
+  ],
+  "hosts": {
+    "native": {
+      "status": "failed",
+      "provider": "native",
+      "checks": [
+        {
+          "name": "Actual final native-labelled Format menu and captured source/peer ownership",
+          "details": [
+            {
+              "title": "Add link",
+              "disabled": false,
+              "icons": 1
+            },
+            {
+              "title": "Add external link",
+              "disabled": false,
+              "icons": 1
+            },
+            {
+              "title": "Format",
+              "disabled": false,
+              "icons": 2
+            },
+            {
+              "title": "Paragraph",
+              "disabled": false,
+              "icons": 2
+            },
+            {
+              "title": "Insert",
+              "disabled": false,
+              "icons": 2
+            },
+            {
+              "title": "Cut",
+              "disabled": false,
+              "icons": 1
+            },
+            {
+              "title": "Copy",
+              "disabled": false,
+              "icons": 1
+            },
+            {
+              "title": "Paste",
+              "disabled": false,
+              "icons": 1
+            },
+            {
+              "title": "Select all",
+              "disabled": false,
+              "icons": 1
+            }
+          ]
+        },
+        {
+          "name": "Full selection Clear is one acknowledged draft transaction and one Undo restores exact CRLF source"
+        },
+        {
+          "name": "Inactive Source Clear retains unrelated dirty Peer identity/history/selection and active focus",
+          "details": {
+            "syntheticContextEvent": true,
+            "trustedMenuActivation": true
+          }
+        },
+        {
+          "name": "Partial delimiter-free selection and caret produce no fake Clear; palette selection availability matches native"
+        },
+        {
+          "name": "Insert Table retains selection content, exact native2×2 spelling, anchor-line caret and one Undo"
+        },
+        {
+          "name": "Trusted Source Tab/ShiftTab use native indentation; unindented ShiftTab consumes the key without another edit",
+          "details": {
+            "noOp": {
+              "key": "Tab",
+              "shift": true,
+              "trusted": true,
+              "prevented": true,
+              "preventedAtCapture": false,
+              "inner": false
+            },
+            "noOpBefore": {
+              "doc": "# Synthetic formatting\n\n## **Bold** and *italic*\n\n==mark== %%comment%% $x$\n\nPlain anchor for table insertion.\n\n| H | B |\n| --- | --- |\n| **one** and ==two== | other |\n\nTail.\n",
+              "edits": 8,
+              "keys": 2
+            }
+          }
+        },
+        {
+          "name": "Actual mutation lock disables Clear/Table menus and commands without changing note bytes",
+          "details": [
+            {
+              "title": "Add link",
+              "disabled": true,
+              "icons": 1
+            },
+            {
+              "title": "Add external link",
+              "disabled": true,
+              "icons": 1
+            },
+            {
+              "title": "Format",
+              "disabled": true,
+              "icons": 2
+            },
+            {
+              "title": "Paragraph",
+              "disabled": true,
+              "icons": 2
+            },
+            {
+              "title": "Insert",
+              "disabled": true,
+              "icons": 2
+            },
+            {
+              "title": "Cut",
+              "disabled": true,
+              "icons": 1
+            },
+            {
+              "title": "Copy",
+              "disabled": false,
+              "icons": 1
+            },
+            {
+              "title": "Paste",
+              "disabled": true,
+              "icons": 1
+            },
+            {
+              "title": "Select all",
+              "disabled": false,
+              "icons": 1
+            }
+          ]
+        },
+        {
+          "name": "Actual menu/command consumers refuse a declared readonly-provider flag without modifying saved notes",
+          "details": {
+            "port": "Synthetic readonly flag only; native and genuineOPFS remain the actual providers",
+            "rows": [
+              {
+                "title": "Add link",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Add external link",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Format",
+                "disabled": true,
+                "icons": 2
+              },
+              {
+                "title": "Paragraph",
+                "disabled": true,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": true,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "Actual trusted local table Clear uses checked parent commit and inner ModZ restores exact bytes once",
+          "details": {
+            "edits": 8,
+            "depth": 1
+          }
+        },
+        {
+          "name": "Trusted inner Tab/ShiftTab take precedence over new Source indentation with no parent indent or duplicate commit",
+          "details": {
+            "text": "# Synthetic formatting\r\n\r\n## **Bold** and *italic*\r\n\r\n==mark== %%comment%% $x$\r\n\r\nPlain anchor for table insertion.\r\n\r\n| H | B |\r\n| --- | --- |\r\n| **one** and ==two== | other |\r\n\r\nTail.\r\n",
+            "edits": 10,
+            "depth": 1
+          }
+        },
+        {
+          "name": "Common exact-field menu retains cell focus, disables block writers and commits once",
+          "details": {
+            "syntheticContextEvent": true,
+            "trustedMenuActivation": true,
+            "rows": [
+              {
+                "title": "Add link",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Add external link",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Format",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Paragraph",
+                "disabled": true,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": true,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "Retained stale selection callback refuses before mutation under an explicit bounded callback port",
+          "details": {
+            "refused": true,
+            "textUnchanged": true,
+            "message": "Error: This editor, selection, table context or pane changed. Open its menu again.",
+            "port": "Owned forced retained callback only; no forged physical event or global error delivery"
+          }
+        },
+        {
+          "name": "Actual top-level selection-link rows, Clear/Table groups/commands and passive composition retain document/selection/history",
+          "details": {
+            "rows": [
+              {
+                "title": "Add link",
+                "section": "selection-link",
+                "disabled": false
+              },
+              {
+                "title": "Add external link",
+                "section": "selection-link",
+                "disabled": false
+              },
+              {
+                "title": "Format",
+                "section": "selection.format",
+                "disabled": false
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false
+              },
+              {
+                "title": "Insert",
+                "disabled": false
+              },
+              {
+                "title": "Cut",
+                "section": "clipboard",
+                "disabled": false
+              },
+              {
+                "title": "Copy",
+                "section": "clipboard",
+                "disabled": false
+              },
+              {
+                "title": "Paste",
+                "section": "clipboard",
+                "disabled": false
+              },
+              {
+                "title": "Select all",
+                "section": "clipboard",
+                "disabled": false
+              }
+            ],
+            "all": [
+              {
+                "title": "Format",
+                "section": "selection.format",
+                "disabled": false
+              },
+              {
+                "title": "Bold",
+                "section": "basic",
+                "disabled": false
+              },
+              {
+                "title": "Italic",
+                "section": "basic",
+                "disabled": false
+              },
+              {
+                "title": "Strikethrough",
+                "section": "basic",
+                "disabled": false
+              },
+              {
+                "title": "Highlight",
+                "section": "basic",
+                "disabled": false
+              },
+              {
+                "title": "Code",
+                "section": "basic",
+                "disabled": false
+              },
+              {
+                "title": "Math",
+                "section": "basic",
+                "disabled": false
+              },
+              {
+                "title": "Comment",
+                "section": "basic",
+                "disabled": false
+              },
+              {
+                "title": "Clear formatting",
+                "section": "danger",
+                "disabled": false
+              },
+              {
+                "title": "Bullet list",
+                "section": "selection.paragraph.list",
+                "disabled": false
+              },
+              {
+                "title": "Numbered list",
+                "section": "selection.paragraph.list",
+                "disabled": false
+              },
+              {
+                "title": "Task list",
+                "section": "selection.paragraph.list",
+                "disabled": false
+              },
+              {
+                "title": "Heading 1",
+                "section": "selection.paragraph.heading",
+                "disabled": false
+              },
+              {
+                "title": "Heading 2",
+                "section": "selection.paragraph.heading",
+                "disabled": false
+              },
+              {
+                "title": "Heading 3",
+                "section": "selection.paragraph.heading",
+                "disabled": false
+              },
+              {
+                "title": "Heading 4",
+                "section": "selection.paragraph.heading",
+                "disabled": false
+              },
+              {
+                "title": "Heading 5",
+                "section": "selection.paragraph.heading",
+                "disabled": false
+              },
+              {
+                "title": "Heading 6",
+                "section": "selection.paragraph.heading",
+                "disabled": false
+              },
+              {
+                "title": "Body",
+                "section": "selection.paragraph.heading",
+                "disabled": false
+              },
+              {
+                "title": "Quote",
+                "section": "selection.paragraph.block",
+                "disabled": false
+              },
+              {
+                "title": "Add link",
+                "section": "selection-link",
+                "disabled": false
+              },
+              {
+                "title": "Add external link",
+                "section": "selection-link",
+                "disabled": false
+              },
+              {
+                "title": "Table",
+                "section": "selection.insert.basic",
+                "disabled": false
+              },
+              {
+                "title": "Callout",
+                "section": "selection.insert.basic",
+                "disabled": false
+              },
+              {
+                "title": "Horizontal rule",
+                "section": "selection.insert.basic",
+                "disabled": false
+              },
+              {
+                "title": "Code block",
+                "section": "selection.insert.advanced",
+                "disabled": false
+              },
+              {
+                "title": "Math block",
+                "section": "selection.insert.advanced",
+                "disabled": false
+              },
+              {
+                "title": "Cut",
+                "section": "clipboard",
+                "disabled": false
+              },
+              {
+                "title": "Copy",
+                "section": "clipboard",
+                "disabled": false
+              },
+              {
+                "title": "Paste",
+                "section": "clipboard",
+                "disabled": false
+              },
+              {
+                "title": "Select all",
+                "section": "clipboard",
+                "disabled": false
+              }
+            ],
+            "commands": [
+              {
+                "id": "editor:clear-formatting",
+                "runnable": true
+              },
+              {
+                "id": "editor:insert-table",
+                "runnable": true
+              },
+              {
+                "id": "editor:insert-wikilink",
+                "runnable": true
+              },
+              {
+                "id": "editor:insert-link",
+                "runnable": true
+              }
+            ],
+            "passive": true
+          }
+        }
+      ],
+      "captures": [
+        {
+          "id": "source-format-menu",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-2\\native\\source-format-menu.png",
+          "sha256": "4a50dcbe96774677c4310ad5047311391fbd3d500b8df1d9ba8a9dc0a6bf2619",
+          "bytes": 58408,
+          "caption": "Synthetic local final native: actual Format submenu includes Clear formatting; selected Source and independently dirty Peer are retained.",
+          "reviewed": false
+        },
+        {
+          "id": "source-cleared",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-2\\native\\source-cleared.png",
+          "sha256": "5f8f393be538ccc1f88578945396148d90f4c2e549281af006c4ea9947455a4e",
+          "bytes": 40960,
+          "caption": "Synthetic local final native: Clear removes owned heading/emphasis markers in one real editor transaction without touching unrelated Peer.",
+          "reviewed": false
+        },
+        {
+          "id": "insert-table-menu",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-2\\native\\insert-table-menu.png",
+          "sha256": "d63786f263e42bee886c802fa30889f26aa901c728e58aafe0ced6c8abce6a0c",
+          "bytes": 58294,
+          "caption": "Synthetic local final native: actual native2×2 Table row is available in Insert.",
+          "reviewed": false
+        },
+        {
+          "id": "readonly-port-menu",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-2\\native\\readonly-port-menu.png",
+          "sha256": "eca554a0fc75249869f2175dbe14c4bf5915ef797c1782c955305e66281a3b5e",
+          "bytes": 49104,
+          "caption": "Synthetic local final native: explicit synthetic readonly-provider flag port disables actual formatting controls; this is not a cache-only provider cohort.",
+          "reviewed": false
+        },
+        {
+          "id": "local-table-clear-menu",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-2\\native\\local-table-clear-menu.png",
+          "sha256": "45f43354338fe6d0707cba61da01f4350940f0d7f7a983af5103a8cbe47e6f00",
+          "bytes": 57362,
+          "caption": "Synthetic local final native: trusted renderer CDP opened the real table-controller menu while preserving the exact selected inner editor.",
+          "reviewed": false
+        },
+        {
+          "id": "local-table-cleared",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-2\\native\\local-table-cleared.png",
+          "sha256": "a97def02ff7f48e5c8f48f1d5a37d7c99fcf7411acbdc620574df4842e47db9a",
+          "bytes": 43039,
+          "caption": "Synthetic local final native: real table Clear commits one parent source transaction and retains the owned inner field focus.",
+          "reviewed": false
+        },
+        {
+          "id": "common-table-clear-menu",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-2\\native\\common-table-clear-menu.png",
+          "sha256": "d6ff049ff498c9b85039a773508a2f7bd07cd786e801ba1ce7047cabd66c4115",
+          "bytes": 60792,
+          "caption": "Synthetic local final native: common shared menu on the real captured inner field, with synthetic context event explicitly labelled; block/Insert writers are disabled. Actual menu activation uses trusted CDP.",
+          "reviewed": false
+        },
+        {
+          "id": "source-multiple-clear",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-2\\native\\source-multiple-clear.png",
+          "sha256": "9eca139d5ddad5c491bd668e2007bfaf40cbd9dae4089f57b724bc72ae606ced",
+          "bytes": 40458,
+          "caption": "Synthetic local final native: source multiple/backward Clear actual one-action result and selected ranges; no saved note or dirty peer changed.",
+          "reviewed": false
+        }
+      ],
+      "externalRequests": [],
+      "initial": {
+        "root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-2\\native\\fixture",
+        "configDir": ".obsidian",
+        "readOnly": false,
+        "source": true,
+        "peerDirty": true
+      },
+      "fullContractMatrix": [],
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    main: 0,\n    ranges: [\n      {\n+       anchor: 47,\n+       head: 29\n-       anchor: 48,\n-       head: 24\n      },\n      {\n+       anchor: 52,\n+       head: 73\n-       anchor: 50,\n-       head: 74\n      }\n    ]\n  }\n\n    at roundTrip (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/menu-full-matrix-f-2.mjs:22:139)\n    at async runFullClearTableMatrix (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/menu-full-matrix-f-2.mjs:32:122)\n    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/validation-full-f-2.mjs:81:4",
+      "failureDom": {
+        "menus": [],
+        "active": "<div spellcheck=\"true\" autocorrect=\"off\" autocapitalize=\"off\" writingsuggestions=\"false\" translate=\"no\" contenteditable=\"true\" class=\"cm-content cm-lineWrapping\" role=\"textbox\" aria-multiline=\"true\" aria-label=\"Markdown editor\" tabindex=\"0\" data-language=\"markdown\" data-editor-spellcheck=\"true\" style=\"tab-size: 4;\" aria-autocomplete=\"list\"><div class=\"cm-line HyperMD-header HyperMD-header-1\"><span class=\"cm-header cm-formatting\">#</span><span class=\"cm-header\"> Synthetic formatting</span></div><div class=\"cm-line\"><br></div><div class=\"cm-line cm-activeLine HyperMD-header HyperMD-header-2\"><span class=\"cm-header cm-formatting\">##</span><span class=\"cm-header\"> </span><span class=\"cm-header cm-strong cm-formatting\">**</span><span class=\"cm-header cm-strong\">Bold</span><span class=\"cm-header cm-strong cm-formatting\">**</span><span class=\"cm-header\"> and </span><span class=\"cm-header cm-em cm-formatting\">*</span><span class=\"cm-header cm-em\">italic</span><span class=\"cm-header cm-em cm-formatting\">*</span></div><div class=\"cm-line\"><br></div><div class=\"cm-line cm-activeLine\">==mark== %%comment%% $x$</div><div class=\"cm-line\"><br></div><div class=\"cm-line\">Plain anchor for table insertion.</div><div class=\"cm-line\"><br></div><div class=\"cm-line\"><span class=\"cm-header cm-formatting\">|</span><span class=\"cm-header\"> H </span><span class=\"cm-header cm-formatting\">|</span><span class=\"cm-header\"> B </span><span class=\"cm-header cm-formatting\">|</span></div><div class=\"cm-line\"><span class=\"cm-formatting\">| --- | --- |</span></div><div class=\"cm-line\"><span class=\"cm-formatting\">|</span> <span class=\"cm-strong cm-formatting\">**</span><span class=\"cm-strong\">one</span><span class=\"cm-strong cm-formatting\">**</span> and ==two== <span class=\"cm-formatting\">|</span> other <span class=\"cm-formatting\">|</span></div><div class=\"cm-line\"><br></div><div class=\"cm-line\">Tail.</div><div class=\"cm-line\"><br></div></div>",
+        "fixture": {
+          "source": "# Synthetic formatting\r\n\r\n## **Bold** and *italic*\r\n\r\n==mark== %%comment%% $x$\r\n\r\nPlain anchor for table insertion.\r\n\r\n| H | B |\r\n| --- | --- |\r\n| **one** and ==two== | other |\r\n\r\nTail.\r\n",
+          "mode": "source",
+          "editing": "source",
+          "selection": {
+            "ranges": [
+              {
+                "anchor": 47,
+                "head": 29
+              },
+              {
+                "anchor": 52,
+                "head": 73
+              }
+            ],
+            "main": 0
+          },
+          "activeLeaf": "Source.md",
+          "coreBusy": false,
+          "changingVault": false,
+          "keys": [
+            {
+              "key": "Tab",
+              "shift": false,
+              "trusted": true,
+              "prevented": true,
+              "preventedAtCapture": false,
+              "inner": false
+            },
+            {
+              "key": "Tab",
+              "shift": true,
+              "trusted": true,
+              "prevented": true,
+              "preventedAtCapture": false,
+              "inner": false
+            },
+            {
+              "key": "Tab",
+              "shift": true,
+              "trusted": true,
+              "prevented": true,
+              "preventedAtCapture": false,
+              "inner": false
+            },
+            {
+              "key": "z",
+              "shift": false,
+              "trusted": true,
+              "prevented": true,
+              "preventedAtCapture": false,
+              "inner": true
+            },
+            {
+              "key": "Tab",
+              "shift": false,
+              "trusted": true,
+              "prevented": true,
+              "preventedAtCapture": false,
+              "inner": true
+            },
+            {
+              "key": "Tab",
+              "shift": true,
+              "trusted": true,
+              "prevented": true,
+              "preventedAtCapture": false,
+              "inner": true
+            },
+            {
+              "key": "z",
+              "shift": false,
+              "trusted": true,
+              "prevented": true,
+              "preventedAtCapture": false,
+              "inner": true
+            }
+          ],
+          "liveLastKeyPrevented": true
+        }
+      },
+      "failureCapture": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\ordinary-menus-f-final-2\\native\\failure.png",
+        "sha256": "56f4a660d755db1a1df7e39e60f71aad0e01786a6421b04b456e1d382f2c0adb",
+        "bytes": 45232,
+        "caption": "Failed excluded actual cohort diagnostic, not accepted feature evidence",
+        "reviewed": false
+      },
+      "session": {
+        "host": "native",
+        "status": "failed",
+        "startedAt": "2027-01-01T09:44:20.243Z",
+        "mode": "background",
+        "exceptions": [],
+        "consoleErrors": [],
+        "dialogs": [],
+        "pid": 55856,
+        "shellMs": 1392.7557,
+        "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    main: 0,\n    ranges: [\n      {\n+       anchor: 47,\n+       head: 29\n-       anchor: 48,\n-       head: 24\n      },\n      {\n+       anchor: 52,\n+       head: 73\n-       anchor: 50,\n-       head: 74\n      }\n    ]\n  }\n\n    at roundTrip (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/menu-full-matrix-f-2.mjs:22:139)\n    at async runFullClearTableMatrix (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/menu-full-matrix-f-2.mjs:32:122)\n    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/validation-full-f-2.mjs:81:4"
+      }
+    }
+  },
+  "scope": "Actual final built Slopsidian, owned synthetic native/genuine OPFS fixtures, hidden/unfocused. Local table context and menu/key activations use owned renderer CDP trusted input. Common table projection is explicitly a synthetic DOM context event on its real captured field because the trusted local controller consumes that event first. Readonly flag/forced stale callback are declared bounded ports, not a cached-provider or physical clipboard test. Supplied original1.12.7 selected component evidence remains separate.",
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    main: 0,\n    ranges: [\n      {\n+       anchor: 47,\n+       head: 29\n-       anchor: 48,\n-       head: 24\n      },\n      {\n+       anchor: 52,\n+       head: 73\n-       anchor: 50,\n-       head: 74\n      }\n    ]\n  }\n\n    at roundTrip (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/menu-full-matrix-f-2.mjs:22:139)\n    at async runFullClearTableMatrix (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/menu-full-matrix-f-2.mjs:32:122)\n    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d/.runtime/context-formatting/validation-full-f-2.mjs:81:4"
+}

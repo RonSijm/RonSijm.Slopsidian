@@ -1,0 +1,772 @@
+{
+  "status": "passed",
+  "sourceFingerprint": "87b3fa912b50f3b27dd399b9026705747deb0a4434625a902199567bf8349c04",
+  "sourceInputs": 1157,
+  "beadsIssue": "Slopsidian-v16.14.6",
+  "parent": "Slopsidian-v16.14",
+  "buildSteps": [
+    {
+      "name": "typecheck",
+      "exitCode": 0
+    },
+    {
+      "name": "ui",
+      "exitCode": 0
+    },
+    {
+      "name": "native",
+      "exitCode": 0
+    },
+    {
+      "name": "wasm",
+      "exitCode": 0
+    },
+    {
+      "name": "verify-web",
+      "exitCode": 0
+    }
+  ],
+  "defaultModules": 284,
+  "defaultTests": {
+    "tests": 5610,
+    "pass": 5610,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "githubTests": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "hosts": {
+    "native": {
+      "checks": 61,
+      "copyChecks": 7,
+      "copy": {
+        "host": "desktop",
+        "status": "passed",
+        "checks": [
+          "Pointer Make a copy allocates the next free name, copies stored BOM/CRLF bytes into a new tab beside the dirty source, and its real rename preserves independent dirty editors and their Undo/history owners.",
+          "Keyboard Make a copy preserves a folder's Markdown, binary descendant and empty directory, avoids an existing folder name and renames only the new tree.",
+          "An unregistered binary file copies exact bytes and receives the new entry's rename dialog while retaining the current editor.",
+          "The exact file-explorer:duplicate-file command runs through the actual palette and always opens a new tab, preserving its original source draft.",
+          "Ordinary contextual copying reuses its clean file destination; trusted Mod-click instead retains that owner and opens another tab.",
+          "The current-file copy of a real popup source stays in that window, binds its new editor to the popup document and presents rename there while retaining all dirty owners.",
+          "Stored source/collision bytes, independent editor identities, live drafts, cursor selections, Undo/Redo, pins, groups and navigation histories remain exact; light and 420px menus remain contained."
+        ],
+        "limits": [
+          "Synthetic hidden native, genuine OPFS and cached read-only fixtures. Static retained default Obsidian 1.15.1 reference; no current upstream runtime, OS input or deployment claim.",
+          "Copies use stored bytes. Only known synthetic drafts are typed and undone; no source or peer draft is saved. Browser limits and native limits remain those of their existing folder operations."
+        ],
+        "initial": {
+          "source": "3aa3f8ed-3d40-4190-a446-cb2df168b4af",
+          "peer": "50b426c3-df58-4d9a-9969-b61f5c36bd8f",
+          "explorer": "f404263c-d024-4dec-acb1-1c28bd8ba700",
+          "readOnly": false,
+          "viewport": {
+            "width": 1024,
+            "height": 800
+          }
+        },
+        "fileMenu": {
+          "title": "Make a copy",
+          "disabled": false,
+          "painted": true,
+          "count": 1
+        },
+        "first": {
+          "path": "Copy source 2.md",
+          "source": "Copy source.md",
+          "folder": false,
+          "owner": "75fd3448-d632-4d6d-b121-2457e93e55ba",
+          "view": "Copy source 2.md"
+        },
+        "renamed": {
+          "sourcesAndCollisionsExact": true,
+          "copies": [
+            {
+              "path": "Copy renamed.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            }
+          ]
+        },
+        "folder": {
+          "sourcesAndCollisionsExact": true,
+          "copies": [
+            {
+              "path": "Copy renamed.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy renamed folder",
+              "folder": true,
+              "files": 2,
+              "rawBytesExact": true
+            }
+          ]
+        },
+        "command": {
+          "path": "Copy source 2.md",
+          "source": "Copy source.md",
+          "folder": false,
+          "owner": "9514f669-b056-4585-9b99-d9975f231476",
+          "view": "Copy source 2.md"
+        },
+        "clean": {
+          "path": "Copy source 3.md",
+          "source": "Copy source.md",
+          "folder": false,
+          "owner": "9514f669-b056-4585-9b99-d9975f231476",
+          "view": "Copy source 3.md"
+        },
+        "modified": {
+          "path": "Copy source 4.md",
+          "source": "Copy source.md",
+          "folder": false,
+          "owner": "f305c63b-a6c7-436c-ad06-c4a7c46c9c9a",
+          "view": "Copy source 4.md"
+        },
+        "narrow": {
+          "x": 202,
+          "y": 620,
+          "right": 412,
+          "bottom": 992,
+          "width": 420,
+          "height": 1000
+        },
+        "popup": {
+          "path": "Copy foreign 1.md",
+          "source": "Copy foreign.md",
+          "folder": false,
+          "owner": "afa9510e-c48c-4282-a988-8611161eb588",
+          "view": "Copy foreign 1.md"
+        },
+        "owners": [
+          {
+            "id": "3aa3f8ed-3d40-4190-a446-cb2df168b4af",
+            "path": "Copy source.md",
+            "dirty": true,
+            "text": "# Copy source\r\n\r\nStored source bytes.\r\n\r\nUnwritten copy fixture draft",
+            "exact": true
+          },
+          {
+            "id": "50b426c3-df58-4d9a-9969-b61f5c36bd8f",
+            "path": "Copy peer.md",
+            "dirty": true,
+            "text": "# Independent peer\n\nUnwritten copy fixture draft",
+            "exact": true
+          },
+          {
+            "id": "e96f44ca-5f9c-4105-9c75-5feb08172c69",
+            "path": "Copy foreign.md",
+            "dirty": true,
+            "text": "# Independent popup\n\nUnwritten copy fixture draft",
+            "exact": true
+          }
+        ],
+        "bytes": {
+          "sourcesAndCollisionsExact": true,
+          "copies": [
+            {
+              "path": "Copy renamed.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy renamed folder",
+              "folder": true,
+              "files": 2,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy data 1.bin",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy source 2.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy source 3.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy source 4.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy foreign 1.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            }
+          ]
+        },
+        "beforeDeletion": {
+          "sourcesAndCollisionsExact": true,
+          "copies": [
+            {
+              "path": "Copy renamed.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy renamed folder",
+              "folder": true,
+              "files": 2,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy data 1.bin",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy source 2.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy source 3.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy source 4.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy foreign 1.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            }
+          ]
+        },
+        "deleted": {
+          "deleted": [
+            "Copy foreign 1.md",
+            "Copy source 4.md",
+            "Copy source 3.md",
+            "Copy source 2.md",
+            "Copy data 1.bin",
+            "Copy renamed folder",
+            "Copy renamed.md"
+          ],
+          "knownDraftsClean": true
+        },
+        "sidebarCleanup": {
+          "stableFrames": 3,
+          "removedMaterializedDefault": true,
+          "originalPresenceRestored": true,
+          "events": []
+        },
+        "cleanup": {
+          "originalsExact": true,
+          "sourceContentsExact": true,
+          "layoutExact": true,
+          "recentsExact": true,
+          "activeExact": true,
+          "ownedClosed": true,
+          "themeRestored": true
+        },
+        "realmAudit": {
+          "restored": true,
+          "records": [
+            {
+              "name": "slopsidian-popout-1f6036f7-40c0-4fb9-92d8-3a344b0a7b68",
+              "errors": [],
+              "pageHidden": true
+            }
+          ]
+        }
+      },
+      "windowAudit": {
+        "mode": "background",
+        "offscreenRendering": true,
+        "nativeWindowFocusTested": false,
+        "rendererFocusEmulation": true,
+        "suppressedActivations": 263,
+        "states": [
+          {
+            "id": 1,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-27T21:54:11.291Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 2,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-27T21:54:48.412Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 2,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-27T21:54:50.807Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 1,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-27T21:54:52.286Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          }
+        ]
+      }
+    },
+    "opfs": {
+      "checks": 7,
+      "copyChecks": 7,
+      "copy": {
+        "host": "browser-writable-opfs",
+        "status": "passed",
+        "checks": [
+          "Pointer Make a copy allocates the next free name, copies stored BOM/CRLF bytes into a new tab beside the dirty source, and its real rename preserves independent dirty editors and their Undo/history owners.",
+          "Keyboard Make a copy preserves a folder's Markdown, binary descendant and empty directory, avoids an existing folder name and renames only the new tree.",
+          "An unregistered binary file copies exact bytes and receives the new entry's rename dialog while retaining the current editor.",
+          "The exact file-explorer:duplicate-file command runs through the actual palette and always opens a new tab, preserving its original source draft.",
+          "Ordinary contextual copying reuses its clean file destination; trusted Mod-click instead retains that owner and opens another tab.",
+          "The current-file copy of a real popup source stays in that window, binds its new editor to the popup document and presents rename there while retaining all dirty owners.",
+          "Stored source/collision bytes, independent editor identities, live drafts, cursor selections, Undo/Redo, pins, groups and navigation histories remain exact; light and 420px menus remain contained."
+        ],
+        "limits": [
+          "Synthetic hidden native, genuine OPFS and cached read-only fixtures. Static retained default Obsidian 1.15.1 reference; no current upstream runtime, OS input or deployment claim.",
+          "Copies use stored bytes. Only known synthetic drafts are typed and undone; no source or peer draft is saved. Browser limits and native limits remain those of their existing folder operations."
+        ],
+        "initial": {
+          "source": "07fb05fa-7e50-4a33-96f2-67d3cb6dbca3",
+          "peer": "07ba395c-f749-45f6-bda2-abc84aef4db2",
+          "explorer": "b896c916-32e1-43ce-be56-98716db816f2",
+          "readOnly": false,
+          "viewport": {
+            "width": 1400,
+            "height": 912
+          }
+        },
+        "fileMenu": {
+          "title": "Make a copy",
+          "disabled": false,
+          "painted": true,
+          "count": 1
+        },
+        "first": {
+          "path": "Copy source 2.md",
+          "source": "Copy source.md",
+          "folder": false,
+          "owner": "9050dd33-fc4a-414e-b120-d543b61f6972",
+          "view": "Copy source 2.md"
+        },
+        "renamed": {
+          "sourcesAndCollisionsExact": true,
+          "copies": [
+            {
+              "path": "Copy renamed.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            }
+          ]
+        },
+        "folder": {
+          "sourcesAndCollisionsExact": true,
+          "copies": [
+            {
+              "path": "Copy renamed.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy renamed folder",
+              "folder": true,
+              "files": 2,
+              "rawBytesExact": true
+            }
+          ]
+        },
+        "command": {
+          "path": "Copy source 2.md",
+          "source": "Copy source.md",
+          "folder": false,
+          "owner": "fb328435-05cf-406d-b915-388641fb1f57",
+          "view": "Copy source 2.md"
+        },
+        "clean": {
+          "path": "Copy source 3.md",
+          "source": "Copy source.md",
+          "folder": false,
+          "owner": "fb328435-05cf-406d-b915-388641fb1f57",
+          "view": "Copy source 3.md"
+        },
+        "modified": {
+          "path": "Copy source 4.md",
+          "source": "Copy source.md",
+          "folder": false,
+          "owner": "634810fe-cb66-4498-9ab7-1bf624a16a86",
+          "view": "Copy source 4.md"
+        },
+        "narrow": {
+          "x": 202,
+          "y": 672.4000244140625,
+          "right": 412,
+          "bottom": 992.0000305175781,
+          "width": 420,
+          "height": 1000
+        },
+        "popup": {
+          "path": "Copy foreign 1.md",
+          "source": "Copy foreign.md",
+          "folder": false,
+          "owner": "2b8667f5-76b9-434e-a82c-f5d458a67015",
+          "view": "Copy foreign 1.md"
+        },
+        "owners": [
+          {
+            "id": "07fb05fa-7e50-4a33-96f2-67d3cb6dbca3",
+            "path": "Copy source.md",
+            "dirty": true,
+            "text": "# Copy source\r\n\r\nStored source bytes.\r\n\r\nUnwritten copy fixture draft",
+            "exact": true
+          },
+          {
+            "id": "07ba395c-f749-45f6-bda2-abc84aef4db2",
+            "path": "Copy peer.md",
+            "dirty": true,
+            "text": "# Independent peer\n\nUnwritten copy fixture draft",
+            "exact": true
+          },
+          {
+            "id": "35f9716d-9d03-46a3-9b7f-982a36403b2c",
+            "path": "Copy foreign.md",
+            "dirty": true,
+            "text": "# Independent popup\n\nUnwritten copy fixture draft",
+            "exact": true
+          }
+        ],
+        "bytes": {
+          "sourcesAndCollisionsExact": true,
+          "copies": [
+            {
+              "path": "Copy renamed.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy renamed folder",
+              "folder": true,
+              "files": 2,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy data 1.bin",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy source 2.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy source 3.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy source 4.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy foreign 1.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            }
+          ]
+        },
+        "beforeDeletion": {
+          "sourcesAndCollisionsExact": true,
+          "copies": [
+            {
+              "path": "Copy renamed.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy renamed folder",
+              "folder": true,
+              "files": 2,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy data 1.bin",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy source 2.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy source 3.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy source 4.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            },
+            {
+              "path": "Copy foreign 1.md",
+              "folder": false,
+              "files": 1,
+              "rawBytesExact": true
+            }
+          ]
+        },
+        "deleted": {
+          "deleted": [
+            "Copy foreign 1.md",
+            "Copy source 4.md",
+            "Copy source 3.md",
+            "Copy source 2.md",
+            "Copy data 1.bin",
+            "Copy renamed folder",
+            "Copy renamed.md"
+          ],
+          "knownDraftsClean": true
+        },
+        "sidebarCleanup": {
+          "stableFrames": 3,
+          "removedMaterializedDefault": false,
+          "originalPresenceRestored": true,
+          "events": []
+        },
+        "cleanup": {
+          "originalsExact": true,
+          "sourceContentsExact": true,
+          "layoutExact": true,
+          "recentsExact": true,
+          "activeExact": true,
+          "ownedClosed": true,
+          "themeRestored": true
+        },
+        "realmAudit": {
+          "restored": true,
+          "records": [
+            {
+              "name": "slopsidian-popout-2926c03e-72d4-42f3-8446-c36735b00b4c",
+              "errors": [],
+              "pageHidden": true
+            }
+          ]
+        }
+      },
+      "windowAudit": {
+        "status": "passed",
+        "records": 4,
+        "windows": 2,
+        "show": 0,
+        "focus": 0
+      }
+    },
+    "readonly": {
+      "checks": 2,
+      "copyChecks": 2,
+      "copy": {
+        "host": "browser-cached-readonly",
+        "status": "passed",
+        "checks": [
+          "Cached read-only file and folder menus paint a disabled Make a copy row; the current-file command is unavailable and trusted activation creates nothing.",
+          "Stored source/collision bytes, independent editor identities, live drafts, cursor selections, Undo/Redo, pins, groups and navigation histories remain exact; light and 420px menus remain contained."
+        ],
+        "limits": [
+          "Synthetic hidden native, genuine OPFS and cached read-only fixtures. Static retained default Obsidian 1.15.1 reference; no current upstream runtime, OS input or deployment claim.",
+          "Copies use stored bytes. Only known synthetic drafts are typed and undone; no source or peer draft is saved. Browser limits and native limits remain those of their existing folder operations."
+        ],
+        "initial": {
+          "source": "7d14f698-bafc-4816-8d7e-20d5b91e0144",
+          "peer": "e42790e8-3d9d-4641-a009-fe878bbb11cc",
+          "explorer": "5654648a-94c9-4bac-9316-930d5eb77f59",
+          "readOnly": true,
+          "viewport": {
+            "width": 1400,
+            "height": 912
+          }
+        },
+        "fileMenu": {
+          "title": "Make a copy",
+          "disabled": true,
+          "painted": true,
+          "count": 1
+        },
+        "narrow": {
+          "x": 202,
+          "y": 578,
+          "right": 412,
+          "bottom": 808,
+          "width": 420,
+          "height": 1000
+        },
+        "owners": [
+          {
+            "id": "7d14f698-bafc-4816-8d7e-20d5b91e0144",
+            "path": "Copy source.md",
+            "dirty": false,
+            "text": "# Copy source\r\n\r\nStored source bytes.\r\n",
+            "exact": true
+          },
+          {
+            "id": "e42790e8-3d9d-4641-a009-fe878bbb11cc",
+            "path": "Copy peer.md",
+            "dirty": false,
+            "text": "# Independent peer\n",
+            "exact": true
+          },
+          {
+            "id": "9b16af0d-f957-4d94-8c18-a887ce3967d1",
+            "path": "Copy foreign.md",
+            "dirty": false,
+            "text": "# Independent popup\n",
+            "exact": true
+          }
+        ],
+        "bytes": {
+          "sourcesAndCollisionsExact": true,
+          "copies": []
+        },
+        "beforeDeletion": {
+          "sourcesAndCollisionsExact": true,
+          "copies": []
+        },
+        "deleted": {
+          "deleted": [],
+          "knownDraftsClean": true
+        },
+        "sidebarCleanup": {
+          "stableFrames": 3,
+          "removedMaterializedDefault": false,
+          "originalPresenceRestored": true,
+          "events": []
+        },
+        "cleanup": {
+          "originalsExact": true,
+          "sourceContentsExact": true,
+          "layoutExact": true,
+          "recentsExact": true,
+          "activeExact": true,
+          "ownedClosed": true,
+          "themeRestored": true
+        },
+        "realmAudit": {
+          "restored": true,
+          "records": [
+            {
+              "name": "slopsidian-popout-89e96a08-9bfb-4c11-85a6-d65a1d2cb3ff",
+              "errors": [],
+              "pageHidden": true
+            }
+          ]
+        }
+      },
+      "windowAudit": {
+        "status": "passed",
+        "records": 4,
+        "windows": 2,
+        "show": 0,
+        "focus": 0
+      }
+    }
+  },
+  "screenshots": 27,
+  "receipt": ".runtime/evidence/entry-copies-validated-2026-12-27/receipt.json",
+  "reference": {
+    "version": "1.15.1",
+    "kind": "retained default static local JS",
+    "freshUpstreamRuntime": false
+  },
+  "limits": [
+    "Actual hidden synthetic local native/OPFS/cached-read-only runs, not remote integration or deployment.",
+    "No physical OS input, native picker, exhaustive provider/private API or full mobile presentation acceptance.",
+    "No source or peer draft is saved by copying; known typed fixture drafts are restored with trusted Undo.",
+    "Only an exactly verified fixture-materialized unchanged default sidebar preference can be removed during cleanup."
+  ]
+}

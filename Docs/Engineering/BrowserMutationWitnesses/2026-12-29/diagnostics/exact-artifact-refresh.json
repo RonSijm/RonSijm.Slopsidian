@@ -1,0 +1,237 @@
+{
+  "status": "passed",
+  "kind": "Exact frozen candidate-3 WASM, genuine OPFS and 5000-note data; diagnostic command/queue comparison, not full performance acceptance.",
+  "limit": 64,
+  "observed": true,
+  "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\srp-w3D6pf",
+  "moduleSha256": "d064e32e8148d1bf63daab558a0df7b9fc6f16f80d54597a4771c8e98428bfbf",
+  "runs": [
+    {
+      "done": true,
+      "error": null,
+      "mode": "await",
+      "pendingAtStart": false,
+      "startFiles": 0,
+      "callsStart": 0,
+      "eventsStart": 0,
+      "ms": 3272.100000023842,
+      "files": 5002,
+      "calls": [
+        {
+          "at": 27873.69999998808,
+          "force": true,
+          "pending": false,
+          "requested": false
+        },
+        {
+          "at": 28595,
+          "force": false,
+          "pending": true,
+          "requested": false
+        }
+      ],
+      "events": [
+        {
+          "name": "resolved",
+          "at": 30954.099999964237
+        },
+        {
+          "name": "finished",
+          "at": 30954.099999964237
+        }
+      ],
+      "transportError": null
+    },
+    {
+      "done": true,
+      "error": null,
+      "mode": "poll",
+      "pendingAtStart": false,
+      "startFiles": 5004,
+      "callsStart": 2,
+      "eventsStart": 2,
+      "ms": 3911.399999976158,
+      "files": 5003,
+      "calls": [
+        {
+          "at": 31161.80000001192,
+          "force": true,
+          "pending": false,
+          "requested": false
+        },
+        {
+          "at": 31900.69999998808,
+          "force": false,
+          "pending": true,
+          "requested": false
+        }
+      ],
+      "events": [
+        {
+          "name": "resolved",
+          "at": 34859.80000001192
+        },
+        {
+          "name": "finished",
+          "at": 34859.80000001192
+        }
+      ],
+      "transportError": null
+    },
+    {
+      "done": true,
+      "error": null,
+      "mode": "held-poll",
+      "pendingAtStart": true,
+      "startFiles": 10011,
+      "callsStart": 5,
+      "eventsStart": 4,
+      "ms": 3923.800000011921,
+      "files": 5004,
+      "calls": [
+        {
+          "at": 36338.5,
+          "force": true,
+          "pending": true,
+          "requested": false
+        }
+      ],
+      "events": [
+        {
+          "name": "resolved",
+          "at": 40045.39999997616
+        },
+        {
+          "name": "finished",
+          "at": 40045.39999997616
+        }
+      ],
+      "transportError": null
+    }
+  ],
+  "originals": {
+    "files": 5005,
+    "originalBytesExact": true,
+    "sameDirectory": true
+  },
+  "session": {
+    "host": "browser",
+    "status": "passed",
+    "startedAt": "2026-12-29T08:54:41.273Z",
+    "mode": "background",
+    "exceptions": [],
+    "consoleErrors": [],
+    "dialogs": [],
+    "pid": 44892,
+    "shellMs": 1928.616,
+    "shutdown": {
+      "drain": {
+        "app": true,
+        "lifecycle": [
+          {
+            "name": "workspace",
+            "idle": true
+          },
+          {
+            "name": "configuration",
+            "idle": true
+          }
+        ],
+        "polls": 0,
+        "drained": true,
+        "preparedClose": true
+      },
+      "committed": true,
+      "acknowledged": true,
+      "exited": true,
+      "forced": false,
+      "early": false,
+      "deadlineHit": false,
+      "requestError": null,
+      "deadlineMs": 10000,
+      "timeline": [
+        {
+          "phase": "drain-started",
+          "at": "2026-12-29T08:55:28.471Z",
+          "elapsedMs": 0.03959999999642605
+        },
+        {
+          "phase": "drain-finished",
+          "at": "2026-12-29T08:55:28.471Z",
+          "elapsedMs": 0.06220000000030268,
+          "drained": true
+        },
+        {
+          "phase": "request-dispatched",
+          "at": "2026-12-29T08:55:28.471Z",
+          "elapsedMs": 0.08520000000135042
+        },
+        {
+          "phase": "acknowledged",
+          "at": "2026-12-29T08:55:28.475Z",
+          "elapsedMs": 3.872899999994843
+        },
+        {
+          "phase": "process-exited",
+          "at": "2026-12-29T08:55:28.722Z",
+          "elapsedMs": 250.50739999999496,
+          "exitCode": 0,
+          "signal": null
+        }
+      ]
+    },
+    "windows": {
+      "count": 1,
+      "show": 0,
+      "focus": 0,
+      "states": [
+        {
+          "id": 1,
+          "title": "",
+          "reason": "created",
+          "background": true,
+          "at": "2026-12-29T08:54:41.473Z",
+          "destroyed": false,
+          "isVisible": false,
+          "isFocused": false,
+          "events": {
+            "show": 0,
+            "hide": 0,
+            "focus": 0,
+            "blur": 0
+          },
+          "windowCount": 1
+        },
+        {
+          "id": 1,
+          "title": "",
+          "reason": "closed",
+          "background": true,
+          "at": "2026-12-29T08:55:28.480Z",
+          "destroyed": true,
+          "isVisible": false,
+          "isFocused": false,
+          "events": {
+            "show": 0,
+            "hide": 0,
+            "focus": 0,
+            "blur": 0
+          },
+          "windowCount": 0
+        }
+      ]
+    },
+    "errorLogAudit": {
+      "status": "passed",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\browser-mutation-witnesses-2026-12-29\\exact-artifact-refresh-probe\\session\\browser-performance-errors.jsonl",
+      "nativePaths": [
+        "C:\\Users\\Ron\\AppData\\Local\\Temp\\srp-w3D6pf\\logs\\errors-web-host.jsonl"
+      ],
+      "records": 0,
+      "expected": 0,
+      "unexpected": [],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "includesFinalTeardown": true
+    }
+  }
+}

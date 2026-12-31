@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "kind": "test-only-direct-viewplugins-fixture-delta",
+  "createdAt": "2027-01-01T13:14:38.476Z",
+  "status": "targeted-verified-awaiting-root-promotion-after-current-ui",
+  "sourceEpochFromRoot": "0d81441fb8bedc12765dd9834f0c6a73e8f3bbd3efcc0b140d339b3025746a5c",
+  "sourceInputs": 1423,
+  "entries": [
+    {
+      "path": "tests/live-code-blocks.test.mjs",
+      "before": {
+        "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-presentation/test-fixture-viewplugins-1/preimages/tests/live-code-blocks.test.mjs",
+        "bytes": 15044,
+        "sha256": "f04547291263dcf2f55f9635dec4be50b7fc94ae5cde660c525af3720c8f7910"
+      },
+      "after": {
+        "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-presentation/test-fixture-viewplugins-1/frozen-delta-1/payload/tests/live-code-blocks.test.mjs",
+        "bytes": 15144,
+        "sha256": "282d5a85edc375f3e09c4cfa1c025e617dedbacb8b8be88ffe5e57f4ae0b86cf"
+      }
+    }
+  ],
+  "change": "Construct every actual direct ViewPlugin and destroy every constructed instance during reconfiguration and fixture cleanup, instead of selecting the first plugin by position.",
+  "allOriginalTestsAndAssertionsByteExact": true,
+  "originalEolPreserved": true,
+  "productionChanges": false,
+  "mainUntouched": true,
+  "observedMainInputsUnchanged": [
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/live-code-blocks.test.mjs",
+      "bytes": 15044,
+      "sha256": "f04547291263dcf2f55f9635dec4be50b7fc94ae5cde660c525af3720c8f7910"
+    },
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/error-log-stub.mjs",
+      "bytes": 624,
+      "sha256": "175c6a3f577704a6fcff94edfc5997596a57ad11b87adc3dbbdd51d2cc2f4657"
+    },
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/client/live-preview.ts",
+      "bytes": 74328,
+      "sha256": "5c7de0fb7addcfb9e848bedb3b33e1f69f1e210f51a8e9e203843d5dbb027093"
+    },
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/client/live-code-blocks.ts",
+      "bytes": 2211,
+      "sha256": "3cfbd20b7451ac9173550dc314356737ad959c5c9ee86cb7a653ee62fb81beb9"
+    },
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/client/workspace.ts",
+      "bytes": 211576,
+      "sha256": "fbbb8f25ddbd07c965b24defce57a9667ca311164c2e3ee9a92eba141fd5d2ab"
+    },
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/client/live-callout-fold-state.ts",
+      "bytes": 10920,
+      "sha256": "1c5b2388b931dc3522fe4f10503acad8d064d0f0a93c73e8707e2f75301195f8"
+    },
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/client/fold-state-storage.ts",
+      "bytes": 7757,
+      "sha256": "f7aa12b8e69520714fa5b8afe78aada0a8b1e1bd9adc9d05e801857d5c328d10"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-presentation/test-fixture-viewplugins-1/before.json",
+      "bytes": 1662,
+      "sha256": "1c2d12a1ec0b0ed8a7f813f55cf715f7ddcc3a719b798982e0ec2aa230264093"
+    },
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-presentation/test-fixture-viewplugins-1/exact-fixture-diff.json",
+      "bytes": 1291,
+      "sha256": "6ad24b76a7648a88fca290cdfa2ed6cdf396aaf37384a780d42e66691941e70f"
+    },
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-presentation/test-fixture-viewplugins-1/baseline-red.log",
+      "bytes": 1086,
+      "sha256": "c1708b9df59dcb41c9c722294e6d752665f7076c3fbc1e2946e901f4bde371c5"
+    },
+    {
+      "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-presentation/test-fixture-viewplugins-1/corrected-module-green.log",
+      "bytes": 2115,
+      "sha256": "efd9d37872d8fe6794f45a72f9df240ae5af5802f0c1f1c449ae0ae5d8592c5a"
+    }
+  ],
+  "commands": [
+    {
+      "cwd": "D:/Source/RonSijm/RonSijm.Slopsidian/Code",
+      "executable": "C:/Users/Ron/AppData/Local/Programs/GitNexus/node.exe",
+      "args": [
+        "--test",
+        "--test-name-pattern=moving a live editor to another document",
+        "tests/live-code-blocks.test.mjs"
+      ],
+      "exitCode": 1,
+      "expectedFailure": "0 dispatches instead of1 because the first plugin is the new intent lifecycle"
+    },
+    {
+      "cwd": "D:/Source/RonSijm/RonSijm.Slopsidian/Code",
+      "executable": "C:/Users/Ron/AppData/Local/Programs/GitNexus/node.exe",
+      "args": [
+        "--test",
+        "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01g/callout-presentation/test-fixture-viewplugins-1/source/tests/live-code-blocks.test.mjs"
+      ],
+      "exitCode": 0,
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0
+    }
+  ],
+  "runtimeScope": "CLI tests compiled against current Main production from cwd Code. No app starts, no package/build/production changes, no deadline or assertion changes. Root must preserve the test-only production-identical runtime bridge and promote only after the current source-pinned UI is terminal."
+}

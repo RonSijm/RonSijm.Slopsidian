@@ -33,7 +33,7 @@ function fakeWindow(url = endpoint + "/", zoom = 1, size = [800, 600]) {
 
 function load(t) {
   const handlers = new Map(), views = [];
-  class FakeView { constructor() { this.webContents = fakeContents(); this.bounds = null; this.visible = null; views.push(this); } setBounds(bounds) { this.bounds = bounds; } setVisible(value) { this.visible = value; } setBackgroundColor() {} }
+  class FakeView { constructor(options) { this.options = options; this.webContents = fakeContents(); this.webContents.isOffscreen = () => options.webPreferences.offscreen === true; this.webContents.getBackgroundThrottling = () => options.webPreferences.backgroundThrottling !== false; this.bounds = null; this.visible = null; views.push(this); } setBounds(bounds) { this.bounds = bounds; } setVisible(value) { this.visible = value; } setBackgroundColor() {} }
   const electron = { WebContentsView: FakeView, BrowserWindow: { getAllWindows: () => windows }, ipcMain: { handle: (channel, fn) => handlers.set(channel, fn), removeHandler() {}, on() {} }, shell: {}, nativeImage: {}, app: { getPath: () => "." }, net: {}, session: {} };
   const original = Module._load;
   Module._load = function (request, ...rest) { return request === "electron" ? electron : original.call(this, request, ...rest); };
@@ -45,11 +45,11 @@ function load(t) {
   return { installWebViewer, handlers, views };
 }
 
-async function fixture(t, inspect = false) {
+async function fixture(t, inspect = false, offscreen = false) {
   windows.length = 0;
   const { installWebViewer, handlers, views } = load(t);
   const main = fakeWindow(), pop = fakeWindow(endpoint + "/popout", 1.5, [400, 300]), pops = new Map([["slopsidian-popout-a", pop]]);
-  installWebViewer(main, endpoint, { popouts: { get: name => pops.get(name) }, ...(inspect ? { inspect: true } : {}) });
+  installWebViewer(main, endpoint, { popouts: { get: name => pops.get(name) }, ...(inspect ? { inspect: true } : {}), offscreen });
   const handler = handlers.get("webviewer:request"), event = { sender: main.webContents, senderFrame: main.webContents.mainFrame };
   const request = (action, values = {}) => handler(event, { id, action, ...values });
   await request("create", { url: "https://example.com/", enableAdblocking: false });
@@ -81,6 +81,17 @@ test("inspect reports the physical contentView, not the requested host, when a n
 test("inspect is unavailable unless the desktop smoke harness enabled it", async t => {
   const { request } = await fixture(t);
   await assert.rejects(request("inspect"), /only available to the desktop smoke harness/);
+});
+
+test("offscreen native guest rendering requires both smoke inspection and background mode while keeping guest isolation", async t => {
+  for (const [inspect, background] of [[false, false], [false, true], [true, false], [true, true]]) {
+    const f = await fixture(t, inspect, background), prefs = f.view.options.webPreferences;
+    assert.equal(prefs.sandbox, true); assert.equal(prefs.contextIsolation, true); assert.equal(prefs.nodeIntegration, false); assert.equal(prefs.webSecurity, true);
+    assert.equal(f.view.webContents.isOffscreen(), inspect && background);
+    assert.equal(f.view.webContents.getBackgroundThrottling(), !(inspect && background));
+    if (inspect) { const state = await f.request("inspect"); assert.equal(state.offscreen, background); assert.equal(state.backgroundThrottling, !background); assert.equal(state.zoomFactor, 1); }
+    await f.request("destroy");
+  }
 });
 
 test("a guest follows its popout: owner, bounds and zoom come from the hosting BrowserWindow and it returns to main without a host", async t => {

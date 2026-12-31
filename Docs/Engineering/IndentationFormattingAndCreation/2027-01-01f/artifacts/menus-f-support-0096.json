@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9",
+  "sourceInputs": 1419,
+  "commands": [
+    {
+      "label": "typecheck",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9"
+    },
+    {
+      "label": "ui-build",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/build.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9"
+    },
+    {
+      "label": "debug-build",
+      "exe": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\dotnet\\dotnet.exe",
+      "args": [
+        "build",
+        "src/RonSijm.Slopsidian/RonSijm.Slopsidian.csproj",
+        "--configuration",
+        "Debug",
+        "--no-restore",
+        "--nologo"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9"
+    },
+    {
+      "label": "publish-web",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/publish-web.mjs",
+        "--out",
+        "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\published-web"
+      ],
+      "cwd": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9"
+    },
+    {
+      "label": "verify-web",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/verify-web.mjs",
+        "--out=D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\published-web"
+      ],
+      "cwd": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9"
+    },
+    {
+      "label": "package",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/package-desktop.mjs",
+        "--isolated-work",
+        "--no-installer"
+      ],
+      "cwd": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\build-source",
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9"
+    },
+    {
+      "label": "default-tests",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/test.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9"
+    },
+    {
+      "label": "github-tests",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "--test",
+        "tests/github-vault.test.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "854193bdefc1185fa03cfb4e3ad7c37af2b0ae26b85b39fa68357a9df0a1aad9"
+    }
+  ],
+  "suites": [
+    {
+      "label": "default-tests",
+      "tests": 20333,
+      "pass": 20333,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "label": "github-tests",
+      "tests": 56,
+      "pass": 56,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "totalTests": 20389,
+  "compilerInputsUnchanged": 5,
+  "preservedReceipts": 34,
+  "files": [
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\preflight-commands.json",
+      "bytes": 1039,
+      "sha256": "6fdd354f6fd20b200ddff1921628bbdb8c2cbe3b191524a279b9eea020600b01"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\ui-build.log",
+      "bytes": 220,
+      "sha256": "96367772057f25d7be8c8fa2f70cc5d89840c3ab5fc9842c122ae4c9cae1eaf6"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\debug-build.log",
+      "bytes": 213,
+      "sha256": "259f246909ac03407e1c3eb1dace8ffa0dd0d848d4e7a32ee9a549f5f5044832"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\builds-commands.json",
+      "bytes": 1445,
+      "sha256": "4c9f9bd8e199871d8723ac7f667b4e1d8e20441652887ce2fd43b7213b1e6f0d"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\publish-web.log",
+      "bytes": 1672,
+      "sha256": "142cf273ec9d9c84a04b36f711ad1b79d04fbf8dcef75d01ee76dbbedb66e44a"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\verify-web.log",
+      "bytes": 74,
+      "sha256": "85cb26dd10f3dfddee1501e7f058395f4ef4b7dc141b9aef68cd58264d2995ea"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\package.log",
+      "bytes": 2475,
+      "sha256": "e843d5e56122a445d67bfdf6919c08a6165f1cab2986aefb670b68118b25adb0"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\full-commands.json",
+      "bytes": 609,
+      "sha256": "e0c5a8e2216ba4117e5b462919a164c757f79e02ee43b67db1263cfef4afec62"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\default-tests.log",
+      "bytes": 1813874,
+      "sha256": "bdd63b6e7b20a94615f54e77c06cefce136a926eb411470ac230aa24272d7e23"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01f\\candidate-1\\github-tests.log",
+      "bytes": 6344,
+      "sha256": "3f40f730b4da90e396111aba4e9bb356562440d55a2b77bb5efacb0f9a82b2d6"
+    }
+  ]
+}

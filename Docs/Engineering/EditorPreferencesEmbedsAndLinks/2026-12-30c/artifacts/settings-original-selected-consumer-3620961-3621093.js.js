@@ -1,0 +1,1 @@
+function(t){return t.setValue(e.app.vault.getConfig("focusNewTab")).onChange((function(t){e.app.vault.setConfig("focusNewTab",t)}))}

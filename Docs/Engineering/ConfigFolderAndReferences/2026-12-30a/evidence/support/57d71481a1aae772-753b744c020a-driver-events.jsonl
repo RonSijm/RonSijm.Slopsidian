@@ -1,0 +1,350 @@
+{"id":1,"phase":"boot","command":"send","detail":"Emulation.setDeviceMetricsOverride","status":"started"}
+{"id":1,"command":"send","status":"completed","elapsedMs":11.966700000000856}
+{"id":2,"phase":"boot","command":"evaluate","detail":"document.querySelector(\"#core-settings-stash\")?.dataset.coreVerificationSource","status":"started"}
+{"id":2,"command":"evaluate","status":"completed","elapsedMs":9.489999999997963}
+{"id":3,"phase":"boot","command":"wait","detail":"app.workspace.layoutReady&&!app.changingVault&&!app.core.busy&&!app.metadataCache.pending&&!!app.vault.getFileByPath(\"Large/4999.md\")","status":"started"}
+{"id":3,"command":"wait","status":"completed","elapsedMs":3009.738800000003}
+{"id":4,"phase":"boot","command":"evaluate","detail":"(()=>{const tasks=globalThis.__baseRefTasks??=Object.create(null);if(tasks[\"open-fixture\"])throw Error(\"Duplicate owned operation\");const state=tasks[\"open-fixture\"]={done:false,error:null};void Promise.resolve().then(()=>((async()=>{await app.openFile(\"Peer.md\");globalThis.__baseRefs={peer:app.workspace.activeLeaf};const base=app.workspace.getLeaf(\"tab\");await base.setViewState({type:\"bases\",state:{file:\"Catalog.base\",view:\"Main\"},active:true});__baseRefs.base=base})())).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":4,"command":"evaluate","status":"completed","elapsedMs":97.59010000000126}
+{"id":5,"phase":"boot","command":"wait","detail":"__baseRefTasks[\"open-fixture\"].done","status":"started"}
+{"id":5,"command":"wait","status":"completed","elapsedMs":1050.0829999999987}
+{"id":6,"phase":"boot","command":"evaluate","detail":"__baseRefTasks[\"open-fixture\"]","status":"started"}
+{"id":6,"command":"evaluate","status":"completed","elapsedMs":2.1847000000016124}
+{"id":7,"phase":"boot","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Catalog.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.status.textContent.includes(\"rows\")&&!app.metadataCache.pending&&!app.core.busy})()","status":"started"}
+{"id":7,"command":"wait","status":"completed","elapsedMs":12.791900000000169}
+{"id":8,"phase":"boot","command":"evaluate","detail":"(()=>{const v=app.workspace.activeLeaf.view;return{status:v.status.textContent,issues:[...v.issues.querySelectorAll(\"li\")].map(n=>n.textContent),rows:[...v.table.querySelectorAll(\"[data-bases-row]\")].map(n=>({path:n.dataset.basesRow,values:[...n.querySelectorAll(\"[data-bases-cell]\")].map(c=>({key:c.dataset.basesCell,text:c.textContent}))}))}})()","status":"started"}
+{"id":8,"command":"evaluate","status":"completed","elapsedMs":2.6225000000013097}
+{"id":9,"phase":"boot","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":9,"command":"evaluate","status":"completed","elapsedMs":24.270699999997305}
+{"id":10,"phase":"boot","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":10,"command":"send","status":"completed","elapsedMs":176.67659999999887}
+{"id":11,"phase":"boot","command":"evaluate","detail":"app.workspace.setActiveLeaf(__baseRefs.peer)","status":"started"}
+{"id":11,"command":"evaluate","status":"completed","elapsedMs":112.62909999999829}
+{"id":12,"phase":"boot","command":"evaluate","detail":"__baseRefs.peer.id","status":"started"}
+{"id":12,"command":"evaluate","status":"completed","elapsedMs":8.74170000000231}
+{"id":13,"phase":"boot","command":"click","detail":"[data-leaf-id=\"4b7d0477-9017-421f-843e-cc0fb7cfcb6e\"] .cm-content","status":"started"}
+{"id":13,"command":"click","status":"completed","elapsedMs":178.64700000000084}
+{"id":14,"phase":"boot","command":"press","detail":"End","status":"started"}
+{"id":14,"command":"press","status":"completed","elapsedMs":35.83640000000014}
+{"id":15,"phase":"boot","command":"send","detail":"Input.insertText","status":"started"}
+{"id":15,"command":"send","status":"completed","elapsedMs":32.313500000000204}
+{"id":16,"phase":"boot","command":"wait","detail":"__baseRefs.peer.view.session.dirty===true","status":"started"}
+{"id":16,"command":"wait","status":"completed","elapsedMs":61.92669999999998}
+{"id":17,"phase":"boot","command":"evaluate","detail":"(()=>{const p=__baseRefs.peer,c=app.plugins.modules[\"@codemirror/commands\"],s=p.view.editor.cm.state;__baseRefs.peerTuple={view:p.view,editor:p.view.editor,session:p.view.session,cm:p.view.editor.cm,doc:s.doc,selection:s.selection,saved:p.view.session.document,content:p.view.editor.getValue(),history:s.field(c.historyField)}})()","status":"started"}
+{"id":17,"command":"evaluate","status":"completed","elapsedMs":39.62249999999767}
+{"id":18,"phase":"boot","command":"evaluate","detail":"app.workspace.setActiveLeaf(__baseRefs.base)","status":"started"}
+{"id":18,"command":"evaluate","status":"completed","elapsedMs":155.53240000000005}
+{"id":19,"phase":"boot","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Catalog.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.status.textContent.includes(\"rows\")&&!app.metadataCache.pending&&!app.core.busy})()","status":"started"}
+{"id":19,"command":"wait","status":"completed","elapsedMs":193.1169000000009}
+{"id":20,"phase":"formula rename controls","command":"evaluate","detail":"app.workspace.activeLeaf.id","status":"started"}
+{"id":20,"command":"evaluate","status":"completed","elapsedMs":3.5015999999995984}
+{"id":21,"phase":"formula rename controls","command":"click","detail":"[data-bases-view=\"aa93f746-28f7-484d-a872-d08eafb9a89d\"] [data-bases-toolbar-control=\"properties\"]","status":"started"}
+{"id":21,"command":"click","status":"completed","elapsedMs":255.43990000000122}
+{"id":22,"phase":"formula rename controls","command":"wait","detail":"!!document.querySelector(\"[data-bases-inline-properties]\")","status":"started"}
+{"id":22,"command":"wait","status":"completed","elapsedMs":15.03639999999723}
+{"id":23,"phase":"formula rename controls","command":"click","detail":"[data-bases-inline-edit-property=\"formula.Old\"]","status":"started"}
+{"id":23,"command":"click","status":"completed","elapsedMs":149.34930000000168}
+{"id":24,"phase":"formula rename controls","command":"click","detail":"[data-bases-inline-property-options=\"formula.Old\"]","status":"started"}
+{"id":24,"command":"click","status":"completed","elapsedMs":202.2020999999986}
+{"id":25,"phase":"formula rename controls","command":"click","detail":"[data-bases-inline-rename-formula=\"Old\"]","status":"started"}
+{"id":25,"command":"click","status":"completed","elapsedMs":193.20319999999992}
+{"id":26,"phase":"formula rename controls","command":"wait","detail":"!!document.querySelector(\"[data-bases-inline-reference-name]\")","status":"started"}
+{"id":26,"command":"wait","status":"completed","elapsedMs":11.250400000000809}
+{"id":27,"phase":"formula rename controls","command":"click","detail":"[data-bases-inline-reference-name]","status":"started"}
+{"id":27,"command":"click","status":"completed","elapsedMs":84.81000000000131}
+{"id":28,"phase":"formula rename controls","command":"press","detail":"a","status":"started"}
+{"id":28,"command":"press","status":"completed","elapsedMs":4.961899999998423}
+{"id":29,"phase":"formula rename controls","command":"send","detail":"Input.insertText","status":"started"}
+{"id":29,"command":"send","status":"completed","elapsedMs":7.682400000001508}
+{"id":30,"phase":"formula rename controls","command":"click","detail":"[data-bases-inline-reference-review]","status":"started"}
+{"id":30,"command":"click","status":"completed","elapsedMs":146.19479999999749}
+{"id":31,"phase":"formula rename controls","command":"evaluate","detail":"document.querySelector(\"[data-bases-inline-reference-apply]\").disabled","status":"started"}
+{"id":31,"command":"evaluate","status":"completed","elapsedMs":3.698899999999412}
+{"id":32,"phase":"formula rename controls","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":32,"command":"evaluate","status":"completed","elapsedMs":72.047300000002}
+{"id":33,"phase":"formula rename controls","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":33,"command":"send","status":"completed","elapsedMs":143.96220000000176}
+{"id":34,"phase":"formula rename controls","command":"click","detail":"[data-bases-inline-reference-name]","status":"started"}
+{"id":34,"command":"click","status":"completed","elapsedMs":82.14219999999841}
+{"id":35,"phase":"formula rename controls","command":"press","detail":"a","status":"started"}
+{"id":35,"command":"press","status":"completed","elapsedMs":29.811799999999494}
+{"id":36,"phase":"formula rename controls","command":"send","detail":"Input.insertText","status":"started"}
+{"id":36,"command":"send","status":"completed","elapsedMs":36.65589999999793}
+{"id":37,"phase":"formula rename controls","command":"click","detail":"[data-bases-inline-reference-review]","status":"started"}
+{"id":37,"command":"click","status":"completed","elapsedMs":156.7556999999979}
+{"id":38,"phase":"formula rename controls","command":"evaluate","detail":"document.querySelector(\"[data-bases-inline-reference-preview]\").textContent","status":"started"}
+{"id":38,"command":"evaluate","status":"completed","elapsedMs":59.628600000000006}
+{"id":39,"phase":"formula rename controls","command":"click","detail":"[data-bases-inline-reference-cancel]","status":"started"}
+{"id":39,"command":"click","status":"completed","elapsedMs":106.83100000000195}
+{"id":40,"phase":"formula rename controls","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Catalog.base\");return{path:d.file.path,content:d.content,version:d.version,hasBom:d.hasBom}})()","status":"started"}
+{"id":40,"command":"evaluate","status":"completed","elapsedMs":14.105100000000675}
+{"id":41,"phase":"formula rename controls","command":"click","detail":"[data-bases-inline-property-options=\"formula.Old\"]","status":"started"}
+{"id":41,"command":"click","status":"completed","elapsedMs":99.26910000000134}
+{"id":42,"phase":"formula rename controls","command":"click","detail":"[data-bases-inline-rename-formula=\"Old\"]","status":"started"}
+{"id":42,"command":"click","status":"completed","elapsedMs":162.3708000000006}
+{"id":43,"phase":"formula rename controls","command":"click","detail":"[data-bases-inline-reference-name]","status":"started"}
+{"id":43,"command":"click","status":"completed","elapsedMs":43.57970000000205}
+{"id":44,"phase":"formula rename controls","command":"press","detail":"a","status":"started"}
+{"id":44,"command":"press","status":"completed","elapsedMs":42.90740000000005}
+{"id":45,"phase":"formula rename controls","command":"send","detail":"Input.insertText","status":"started"}
+{"id":45,"command":"send","status":"completed","elapsedMs":9.906999999999243}
+{"id":46,"phase":"formula rename controls","command":"press","detail":"Enter","status":"started"}
+{"id":46,"command":"press","status":"completed","elapsedMs":114.02919999999722}
+{"id":47,"phase":"formula rename controls","command":"wait","detail":"document.querySelector(\"[data-bases-inline-reference-apply]\")?.disabled===false","status":"started"}
+{"id":47,"command":"wait","status":"completed","elapsedMs":67.17559999999867}
+{"id":48,"phase":"formula rename controls","command":"evaluate","detail":"document.querySelector(\"[data-bases-inline-reference-preview]\").textContent","status":"started"}
+{"id":48,"command":"evaluate","status":"completed","elapsedMs":3.5698000000011234}
+{"id":49,"phase":"formula rename controls","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":49,"command":"evaluate","status":"completed","elapsedMs":17.851200000000972}
+{"id":50,"phase":"formula rename controls","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":50,"command":"send","status":"completed","elapsedMs":167.9517999999989}
+{"id":51,"phase":"formula rename controls","command":"send","detail":"Emulation.setDeviceMetricsOverride","status":"started"}
+{"id":51,"command":"send","status":"completed","elapsedMs":158.84879999999976}
+{"id":52,"phase":"formula rename controls","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":52,"command":"evaluate","status":"completed","elapsedMs":26.778300000001764}
+{"id":53,"phase":"formula rename controls","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":53,"command":"send","status":"completed","elapsedMs":128.49820000000182}
+{"id":54,"phase":"formula rename controls","command":"send","detail":"Emulation.setDeviceMetricsOverride","status":"started"}
+{"id":54,"command":"send","status":"completed","elapsedMs":112.98210000000108}
+{"id":55,"phase":"formula rename controls","command":"click","detail":"[data-bases-inline-reference-name]","status":"started"}
+{"id":55,"command":"click","status":"completed","elapsedMs":48.513999999999214}
+{"id":56,"phase":"formula rename controls","command":"press","detail":"Enter","status":"started"}
+{"id":56,"command":"press","status":"completed","elapsedMs":42.78470000000016}
+{"id":57,"phase":"formula rename controls","command":"wait","detail":"!!document.querySelector(\"[data-bases-inline-property-editor=\\\"formula.New name\\\"]\")","status":"started"}
+{"id":57,"command":"wait","status":"completed","elapsedMs":1383.5741000000016}
+{"id":58,"phase":"formula rename controls","command":"click","detail":"[data-bases-inline-close]","status":"started"}
+{"id":58,"command":"click","status":"completed","elapsedMs":137.14280000000144}
+{"id":59,"phase":"formula rename controls","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Catalog.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.status.textContent.includes(\"rows\")&&!app.metadataCache.pending&&!app.core.busy})()","status":"started"}
+{"id":59,"command":"wait","status":"completed","elapsedMs":35.867200000000594}
+{"id":60,"phase":"formula rename controls","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Catalog.base\");return{path:d.file.path,content:d.content,version:d.version,hasBom:d.hasBom}})()","status":"started"}
+{"id":60,"command":"evaluate","status":"completed","elapsedMs":34.39400000000023}
+{"id":61,"phase":"formula rename controls","command":"evaluate","detail":"(()=>{const v=app.workspace.activeLeaf.view;return{status:v.status.textContent,issues:[...v.issues.querySelectorAll(\"li\")].map(n=>n.textContent),rows:[...v.table.querySelectorAll(\"[data-bases-row]\")].map(n=>({path:n.dataset.basesRow,values:[...n.querySelectorAll(\"[data-bases-cell]\")].map(c=>({key:c.dataset.basesCell,text:c.textContent}))}))}})()","status":"started"}
+{"id":61,"command":"evaluate","status":"completed","elapsedMs":2.0428000000028987}
+{"id":62,"phase":"formula rename controls","command":"evaluate","detail":"(()=>{const p=__baseRefs.peer,t=__baseRefs.peerTuple,c=app.plugins.modules[\"@codemirror/commands\"],s=p.view.editor.cm.state;return p.view===t.view&&p.view.editor===t.editor&&p.view.session===t.session&&p.view.editor.cm===t.cm&&s.doc===t.doc&&s.selection===t.selection&&t.session.document===t.saved&&p.view.editor.getValue()===t.content&&t.session.dirty&&s.field(c.historyField)===t.history})()","status":"started"}
+{"id":62,"command":"evaluate","status":"completed","elapsedMs":1.9450999999971827}
+{"id":63,"phase":"formula rename controls","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":63,"command":"evaluate","status":"completed","elapsedMs":19.834600000001956}
+{"id":64,"phase":"formula rename controls","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":64,"command":"send","status":"completed","elapsedMs":111.42120000000432}
+{"id":65,"phase":"saved-note embed","command":"evaluate","detail":"(()=>{const tasks=globalThis.__baseRefTasks??=Object.create(null);if(tasks[\"open-embed\"])throw Error(\"Duplicate owned operation\");const state=tasks[\"open-embed\"]={done:false,error:null};void Promise.resolve().then(()=>((async()=>{const leaf=app.workspace.getLeaf(\"tab\");await leaf.setViewState({type:\"markdown\",state:{file:\"Embed.md\",mode:\"preview\"},active:true});__baseRefs.embed=leaf;leaf.view.setMode(\"preview\")})())).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":65,"command":"evaluate","status":"completed","elapsedMs":100.25419999999576}
+{"id":66,"phase":"saved-note embed","command":"wait","detail":"__baseRefTasks[\"open-embed\"].done","status":"started"}
+{"id":66,"command":"wait","status":"completed","elapsedMs":347.1396999999997}
+{"id":67,"phase":"saved-note embed","command":"evaluate","detail":"__baseRefTasks[\"open-embed\"]","status":"started"}
+{"id":67,"command":"evaluate","status":"completed","elapsedMs":10.08360000000539}
+{"id":68,"phase":"saved-note embed","command":"wait","detail":"(()=>{const leaf=__baseRefs.embed,host=leaf.containerEl;return app.workspace.activeLeaf===leaf&&leaf.view.file?.path==='Embed.md'&&host.querySelectorAll('[data-bases-embed-row]').length===2&&!host.querySelector('.bases-embed [data-bases-inline-reference-rename]')})()","status":"started"}
+{"id":68,"command":"wait","status":"completed","elapsedMs":107.69400000000314}
+{"id":69,"phase":"saved-note embed","command":"evaluate","detail":"(()=>[...__baseRefs.embed.containerEl.querySelectorAll('[data-bases-embed-row] [data-bases-cell=\"formula.Derived\"]')].map(node=>node.textContent))()","status":"started"}
+{"id":69,"command":"evaluate","status":"completed","elapsedMs":2.3104000000021188}
+{"id":70,"phase":"saved-note embed","command":"evaluate","detail":"(()=>{const p=__baseRefs.peer,t=__baseRefs.peerTuple,c=app.plugins.modules[\"@codemirror/commands\"],s=p.view.editor.cm.state;return p.view===t.view&&p.view.editor===t.editor&&p.view.session===t.session&&p.view.editor.cm===t.cm&&s.doc===t.doc&&s.selection===t.selection&&t.session.document===t.saved&&p.view.editor.getValue()===t.content&&t.session.dirty&&s.field(c.historyField)===t.history})()","status":"started"}
+{"id":70,"command":"evaluate","status":"completed","elapsedMs":2.6957000000038533}
+{"id":71,"phase":"saved-note embed","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":71,"command":"evaluate","status":"completed","elapsedMs":21.070700000003853}
+{"id":72,"phase":"saved-note embed","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":72,"command":"send","status":"completed","elapsedMs":171.78199999999924}
+{"id":73,"phase":"affected inline-note draft refusal","command":"evaluate","detail":"(()=>{const tasks=globalThis.__baseRefTasks??=Object.create(null);if(tasks[\"open-inline-source\"])throw Error(\"Duplicate owned operation\");const state=tasks[\"open-inline-source\"]={done:false,error:null};void Promise.resolve().then(()=>((async()=>{const leaf=app.workspace.getLeaf(\"tab\");await leaf.setViewState({type:\"markdown\",state:{file:\"Inline.md\",mode:\"source\"},active:true});__baseRefs.inline=leaf;leaf.view.setMode(\"source\")})())).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":73,"command":"evaluate","status":"completed","elapsedMs":77.26350000000093}
+{"id":74,"phase":"affected inline-note draft refusal","command":"wait","detail":"__baseRefTasks[\"open-inline-source\"].done","status":"started"}
+{"id":74,"command":"wait","status":"completed","elapsedMs":387.69890000000305}
+{"id":75,"phase":"affected inline-note draft refusal","command":"evaluate","detail":"__baseRefTasks[\"open-inline-source\"]","status":"started"}
+{"id":75,"command":"evaluate","status":"completed","elapsedMs":4.416199999999662}
+{"id":76,"phase":"affected inline-note draft refusal","command":"evaluate","detail":"__baseRefs.inline.id","status":"started"}
+{"id":76,"command":"evaluate","status":"completed","elapsedMs":2.1872000000003027}
+{"id":77,"phase":"affected inline-note draft refusal","command":"click","detail":"[data-leaf-id=\"cef161fe-e651-4ff2-8b9b-2b432b62ba39\"] .cm-content","status":"started"}
+{"id":77,"command":"click","status":"completed","elapsedMs":53.05040000000008}
+{"id":78,"phase":"affected inline-note draft refusal","command":"press","detail":"End","status":"started"}
+{"id":78,"command":"press","status":"completed","elapsedMs":69.40660000000207}
+{"id":79,"phase":"affected inline-note draft refusal","command":"send","detail":"Input.insertText","status":"started"}
+{"id":79,"command":"send","status":"completed","elapsedMs":89.0702999999994}
+{"id":80,"phase":"affected inline-note draft refusal","command":"wait","detail":"__baseRefs.inline.view.session.dirty===true","status":"started"}
+{"id":80,"command":"wait","status":"completed","elapsedMs":5.645400000001246}
+{"id":81,"phase":"affected inline-note draft refusal","command":"evaluate","detail":"(()=>{const tasks=globalThis.__baseRefTasks??=Object.create(null);if(tasks[\"dirty-refusal\"])throw Error(\"Duplicate owned operation\");const state=tasks[\"dirty-refusal\"]={done:false,error:null};void Promise.resolve().then(()=>(app.fileManager.renameFile(app.vault.getFileByPath(\"Target.md\"),\"Wrong.md\"))).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":81,"command":"evaluate","status":"completed","elapsedMs":86.07559999999648}
+{"id":82,"phase":"affected inline-note draft refusal","command":"wait","detail":"__baseRefTasks[\"dirty-refusal\"].done","status":"started"}
+{"id":82,"command":"wait","status":"completed","elapsedMs":2701.4839999999967}
+{"id":83,"phase":"affected inline-note draft refusal","command":"evaluate","detail":"__baseRefTasks[\"dirty-refusal\"]","status":"started"}
+{"id":83,"command":"evaluate","status":"completed","elapsedMs":4.181799999998475}
+{"id":84,"phase":"affected inline-note draft refusal","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Target.md\");return{path:d.file.path,content:d.content,version:d.version,hasBom:d.hasBom}})()","status":"started"}
+{"id":84,"command":"evaluate","status":"completed","elapsedMs":6.935600000004342}
+{"id":85,"phase":"affected inline-note draft refusal","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Catalog.base\");return{path:d.file.path,content:d.content,version:d.version,hasBom:d.hasBom}})()","status":"started"}
+{"id":85,"command":"evaluate","status":"completed","elapsedMs":6.612800000002608}
+{"id":86,"phase":"affected inline-note draft refusal","command":"evaluate","detail":"(()=>{const p=__baseRefs.peer,t=__baseRefs.peerTuple,c=app.plugins.modules[\"@codemirror/commands\"],s=p.view.editor.cm.state;return p.view===t.view&&p.view.editor===t.editor&&p.view.session===t.session&&p.view.editor.cm===t.cm&&s.doc===t.doc&&s.selection===t.selection&&t.session.document===t.saved&&p.view.editor.getValue()===t.content&&t.session.dirty&&s.field(c.historyField)===t.history})()","status":"started"}
+{"id":86,"command":"evaluate","status":"completed","elapsedMs":2.8449000000036904}
+{"id":87,"phase":"affected inline-note draft refusal","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":87,"command":"evaluate","status":"completed","elapsedMs":37.91969999999856}
+{"id":88,"phase":"affected inline-note draft refusal","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":88,"command":"send","status":"completed","elapsedMs":135.7401000000027}
+{"id":89,"phase":"affected inline-note draft refusal","command":"click","detail":"[data-leaf-id=\"cef161fe-e651-4ff2-8b9b-2b432b62ba39\"] .cm-content","status":"started"}
+{"id":89,"command":"click","status":"completed","elapsedMs":87.64770000000135}
+{"id":90,"phase":"affected inline-note draft refusal","command":"press","detail":"z","status":"started"}
+{"id":90,"command":"press","status":"completed","elapsedMs":150.092899999996}
+{"id":91,"phase":"affected inline-note draft refusal","command":"wait","detail":"!__baseRefs.inline.view.session.dirty","status":"started"}
+{"id":91,"command":"wait","status":"completed","elapsedMs":73.16059999999561}
+{"id":92,"phase":"affected inline-note draft refusal","command":"evaluate","detail":"__baseRefs.inline.view.editor.getValue()","status":"started"}
+{"id":92,"command":"evaluate","status":"completed","elapsedMs":48.244200000001}
+{"id":93,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"app.workspace.setActiveLeaf(__baseRefs.base)","status":"started"}
+{"id":93,"command":"evaluate","status":"completed","elapsedMs":126.90559999999823}
+{"id":94,"phase":"actual property, file and folder transactions","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Catalog.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.status.textContent.includes(\"rows\")&&!app.metadataCache.pending&&!app.core.busy})()","status":"started"}
+{"id":94,"command":"wait","status":"completed","elapsedMs":75.95819999999367}
+{"id":95,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"(()=>{const tasks=globalThis.__baseRefTasks??=Object.create(null);if(tasks[\"property-rename\"])throw Error(\"Duplicate owned operation\");const state=tasks[\"property-rename\"]={done:false,error:null};void Promise.resolve().then(()=>(app.fileManager.renameProperty(\"amount\",\"points\"))).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":95,"command":"evaluate","status":"completed","elapsedMs":70.78429999999935}
+{"id":96,"phase":"actual property, file and folder transactions","command":"wait","detail":"__baseRefTasks[\"property-rename\"].done","status":"started"}
+{"id":96,"command":"wait","status":"completed","elapsedMs":4785.262500000004}
+{"id":97,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"__baseRefTasks[\"property-rename\"]","status":"started"}
+{"id":97,"command":"evaluate","status":"completed","elapsedMs":26.055399999997462}
+{"id":98,"phase":"actual property, file and folder transactions","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Catalog.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.status.textContent.includes(\"rows\")&&!app.metadataCache.pending&&!app.core.busy})()","status":"started"}
+{"id":98,"command":"wait","status":"completed","elapsedMs":3.201600000000326}
+{"id":99,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"(()=>{const v=app.workspace.activeLeaf.view;return{status:v.status.textContent,issues:[...v.issues.querySelectorAll(\"li\")].map(n=>n.textContent),rows:[...v.table.querySelectorAll(\"[data-bases-row]\")].map(n=>({path:n.dataset.basesRow,values:[...n.querySelectorAll(\"[data-bases-cell]\")].map(c=>({key:c.dataset.basesCell,text:c.textContent}))}))}})()","status":"started"}
+{"id":99,"command":"evaluate","status":"completed","elapsedMs":8.060099999995145}
+{"id":100,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Catalog.base\");return{path:d.file.path,content:d.content,version:d.version,hasBom:d.hasBom}})()","status":"started"}
+{"id":100,"command":"evaluate","status":"completed","elapsedMs":11.07719999999972}
+{"id":101,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Inline.md\");return{path:d.file.path,content:d.content,version:d.version,hasBom:d.hasBom}})()","status":"started"}
+{"id":101,"command":"evaluate","status":"completed","elapsedMs":10.448600000003353}
+{"id":102,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"(()=>{const p=__baseRefs.peer,t=__baseRefs.peerTuple,c=app.plugins.modules[\"@codemirror/commands\"],s=p.view.editor.cm.state;return p.view===t.view&&p.view.editor===t.editor&&p.view.session===t.session&&p.view.editor.cm===t.cm&&s.doc===t.doc&&s.selection===t.selection&&t.session.document===t.saved&&p.view.editor.getValue()===t.content&&t.session.dirty&&s.field(c.historyField)===t.history})()","status":"started"}
+{"id":102,"command":"evaluate","status":"completed","elapsedMs":6.087599999998929}
+{"id":103,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"(()=>{const tasks=globalThis.__baseRefTasks??=Object.create(null);if(tasks[\"file-rename\"])throw Error(\"Duplicate owned operation\");const state=tasks[\"file-rename\"]={done:false,error:null};void Promise.resolve().then(()=>(app.fileManager.renameFile(app.vault.getFileByPath(\"Target.md\"),\"RenamedTarget.md\"))).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":103,"command":"evaluate","status":"completed","elapsedMs":111.58870000000024}
+{"id":104,"phase":"actual property, file and folder transactions","command":"wait","detail":"__baseRefTasks[\"file-rename\"].done","status":"started"}
+{"id":104,"command":"wait","status":"completed","elapsedMs":3497.4035000000003}
+{"id":105,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"__baseRefTasks[\"file-rename\"]","status":"started"}
+{"id":105,"command":"evaluate","status":"completed","elapsedMs":7.8364999999976135}
+{"id":106,"phase":"actual property, file and folder transactions","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Catalog.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.status.textContent.includes(\"rows\")&&!app.metadataCache.pending&&!app.core.busy})()","status":"started"}
+{"id":106,"command":"wait","status":"completed","elapsedMs":75.91320000000269}
+{"id":107,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Catalog.base\");return{path:d.file.path,content:d.content,version:d.version,hasBom:d.hasBom}})()","status":"started"}
+{"id":107,"command":"evaluate","status":"completed","elapsedMs":11.443700000003446}
+{"id":108,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Inline.md\");return{path:d.file.path,content:d.content,version:d.version,hasBom:d.hasBom}})()","status":"started"}
+{"id":108,"command":"evaluate","status":"completed","elapsedMs":53.76079999999638}
+{"id":109,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"(()=>{const p=__baseRefs.peer,t=__baseRefs.peerTuple,c=app.plugins.modules[\"@codemirror/commands\"],s=p.view.editor.cm.state;return p.view===t.view&&p.view.editor===t.editor&&p.view.session===t.session&&p.view.editor.cm===t.cm&&s.doc===t.doc&&s.selection===t.selection&&t.session.document===t.saved&&p.view.editor.getValue()===t.content&&t.session.dirty&&s.field(c.historyField)===t.history})()","status":"started"}
+{"id":109,"command":"evaluate","status":"completed","elapsedMs":2.4976999999998952}
+{"id":110,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"(()=>{const tasks=globalThis.__baseRefTasks??=Object.create(null);if(tasks[\"folder-rename\"])throw Error(\"Duplicate owned operation\");const state=tasks[\"folder-rename\"]={done:false,error:null};void Promise.resolve().then(()=>(app.fileManager.renameFile(app.vault.getFolderByPath(\"Tree\"),\"Moved\"))).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":110,"command":"evaluate","status":"completed","elapsedMs":70.14710000000196}
+{"id":111,"phase":"actual property, file and folder transactions","command":"wait","detail":"__baseRefTasks[\"folder-rename\"].done","status":"started"}
+{"id":111,"command":"wait","status":"completed","elapsedMs":3845.9769000000015}
+{"id":112,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"__baseRefTasks[\"folder-rename\"]","status":"started"}
+{"id":112,"command":"evaluate","status":"completed","elapsedMs":3.0782000000035623}
+{"id":113,"phase":"actual property, file and folder transactions","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Catalog.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.status.textContent.includes(\"rows\")&&!app.metadataCache.pending&&!app.core.busy})()","status":"started"}
+{"id":113,"command":"wait","status":"completed","elapsedMs":70.59730000000127}
+{"id":114,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Catalog.base\");return{path:d.file.path,content:d.content,version:d.version,hasBom:d.hasBom}})()","status":"started"}
+{"id":114,"command":"evaluate","status":"completed","elapsedMs":9.25460000000021}
+{"id":115,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Inline.md\");return{path:d.file.path,content:d.content,version:d.version,hasBom:d.hasBom}})()","status":"started"}
+{"id":115,"command":"evaluate","status":"completed","elapsedMs":9.299700000003213}
+{"id":116,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"(()=>{const p=__baseRefs.peer,t=__baseRefs.peerTuple,c=app.plugins.modules[\"@codemirror/commands\"],s=p.view.editor.cm.state;return p.view===t.view&&p.view.editor===t.editor&&p.view.session===t.session&&p.view.editor.cm===t.cm&&s.doc===t.doc&&s.selection===t.selection&&t.session.document===t.saved&&p.view.editor.getValue()===t.content&&t.session.dirty&&s.field(c.historyField)===t.history})()","status":"started"}
+{"id":116,"command":"evaluate","status":"completed","elapsedMs":3.2414000000062515}
+{"id":117,"phase":"actual property, file and folder transactions","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":117,"command":"evaluate","status":"completed","elapsedMs":54.60960000000341}
+{"id":118,"phase":"actual property, file and folder transactions","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":118,"command":"send","status":"completed","elapsedMs":118.75420000000304}
+{"id":119,"phase":"external metadata update","command":"evaluate","detail":"(()=>{const tasks=globalThis.__baseRefTasks??=Object.create(null);if(tasks[\"external-refresh\"])throw Error(\"Duplicate owned operation\");const state=tasks[\"external-refresh\"]={done:false,error:null};void Promise.resolve().then(()=>((async()=>{await app.vault.refresh();await app.metadataCache.refresh()})())).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":119,"command":"evaluate","status":"completed","elapsedMs":13.458400000003166}
+{"id":120,"phase":"external metadata update","command":"wait","detail":"__baseRefTasks[\"external-refresh\"].done","status":"started"}
+{"id":120,"command":"wait","status":"completed","elapsedMs":1339.4756000000052}
+{"id":121,"phase":"external metadata update","command":"evaluate","detail":"__baseRefTasks[\"external-refresh\"]","status":"started"}
+{"id":121,"command":"evaluate","status":"completed","elapsedMs":2.150000000001455}
+{"id":122,"phase":"external metadata update","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Catalog.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.status.textContent.includes(\"rows\")&&!app.metadataCache.pending&&!app.core.busy})()","status":"started"}
+{"id":122,"command":"wait","status":"completed","elapsedMs":5.565699999999197}
+{"id":123,"phase":"external metadata update","command":"wait","detail":"[...document.querySelectorAll(\"[data-bases-row] [data-bases-cell=\\\"formula.Target\\\"]\")].every(node=>node.textContent===\"19\")","status":"started"}
+{"id":123,"command":"wait","status":"completed","elapsedMs":4.673599999994622}
+{"id":124,"phase":"external metadata update","command":"evaluate","detail":"(()=>{const p=__baseRefs.peer,t=__baseRefs.peerTuple,c=app.plugins.modules[\"@codemirror/commands\"],s=p.view.editor.cm.state;return p.view===t.view&&p.view.editor===t.editor&&p.view.session===t.session&&p.view.editor.cm===t.cm&&s.doc===t.doc&&s.selection===t.selection&&t.session.document===t.saved&&p.view.editor.getValue()===t.content&&t.session.dirty&&s.field(c.historyField)===t.history})()","status":"started"}
+{"id":124,"command":"evaluate","status":"completed","elapsedMs":4.66990000000078}
+{"id":125,"phase":"external metadata update","command":"evaluate","detail":"app.workspace.setActiveLeaf(__baseRefs.embed)","status":"started"}
+{"id":125,"command":"evaluate","status":"completed","elapsedMs":95.78399999999965}
+{"id":126,"phase":"external metadata update","command":"evaluate","detail":"(()=>{const leaf=__baseRefs.embed,host=leaf.containerEl;return{leafId:leaf.id,active:app.workspace.activeLeaf===leaf,path:leaf.view.file?.path,globalRows:document.querySelectorAll('[data-bases-embed-row]').length,globalValues:[...document.querySelectorAll('[data-bases-embed-row] [data-bases-cell=\"formula.Target\"]')].map(node=>node.textContent),ownedRows:host.querySelectorAll('[data-bases-embed-row]').length,values:[...host.querySelectorAll('[data-bases-embed-row] [data-bases-cell=\"formula.Target\"]')].map(node=>node.textContent),perLeaf:[...document.querySelectorAll('[data-leaf-id]')].map(node=","status":"started"}
+{"id":126,"command":"evaluate","status":"completed","elapsedMs":12.17790000000241}
+{"id":127,"phase":"external metadata update","command":"wait","detail":"(()=>{const leaf=__baseRefs.embed,host=leaf.containerEl,cells=[...host.querySelectorAll('[data-bases-embed-row] [data-bases-cell=\"formula.Target\"]')];return app.workspace.activeLeaf===leaf&&leaf.view.file?.path==='Embed.md'&&host.querySelectorAll('[data-bases-embed-row]').length===2&&cells.length===2&&cells.every(node=>node.textContent==='19')})()","status":"started"}
+{"id":127,"command":"wait","status":"completed","elapsedMs":7.910700000000361}
+{"id":128,"phase":"external metadata update","command":"evaluate","detail":"(()=>{const leaf=__baseRefs.embed,host=leaf.containerEl;return{leafId:leaf.id,active:app.workspace.activeLeaf===leaf,path:leaf.view.file?.path,globalRows:document.querySelectorAll('[data-bases-embed-row]').length,globalValues:[...document.querySelectorAll('[data-bases-embed-row] [data-bases-cell=\"formula.Target\"]')].map(node=>node.textContent),ownedRows:host.querySelectorAll('[data-bases-embed-row]').length,values:[...host.querySelectorAll('[data-bases-embed-row] [data-bases-cell=\"formula.Target\"]')].map(node=>node.textContent),perLeaf:[...document.querySelectorAll('[data-leaf-id]')].map(node=","status":"started"}
+{"id":128,"command":"evaluate","status":"completed","elapsedMs":17.719100000002072}
+{"id":129,"phase":"external metadata update","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":129,"command":"evaluate","status":"completed","elapsedMs":72.03070000000298}
+{"id":130,"phase":"external metadata update","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":130,"command":"send","status":"completed","elapsedMs":127.17839999999705}
+{"id":131,"phase":"5000-row formula rewrite","command":"evaluate","detail":"(()=>{const tasks=globalThis.__baseRefTasks??=Object.create(null);if(tasks[\"open-large\"])throw Error(\"Duplicate owned operation\");const state=tasks[\"open-large\"]={done:false,error:null};void Promise.resolve().then(()=>(__baseRefs.base.setViewState({type:\"bases\",state:{file:\"Large.base\",view:\"Main\"},active:true}))).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":131,"command":"evaluate","status":"completed","elapsedMs":32.763700000003155}
+{"id":132,"phase":"5000-row formula rewrite","command":"wait","detail":"__baseRefTasks[\"open-large\"].done","status":"started"}
+{"id":132,"command":"wait","status":"completed","elapsedMs":227.5775999999969}
+{"id":133,"phase":"5000-row formula rewrite","command":"evaluate","detail":"__baseRefTasks[\"open-large\"]","status":"started"}
+{"id":133,"command":"evaluate","status":"completed","elapsedMs":2.719199999999546}
+{"id":134,"phase":"5000-row formula rewrite","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Large.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.status.textContent.includes(\"rows\")&&!app.metadataCache.pending&&!app.core.busy})()","status":"started"}
+{"id":134,"command":"wait","status":"completed","elapsedMs":113.5434000000023}
+{"id":135,"phase":"5000-row formula rewrite","command":"evaluate","detail":"(()=>{const v=app.workspace.activeLeaf.view;return{status:v.status.textContent,issues:[...v.issues.querySelectorAll(\"li\")].map(n=>n.textContent),rows:[...v.table.querySelectorAll(\"[data-bases-row]\")].map(n=>({path:n.dataset.basesRow,values:[...n.querySelectorAll(\"[data-bases-cell]\")].map(c=>({key:c.dataset.basesCell,text:c.textContent}))}))}})()","status":"started"}
+{"id":135,"command":"evaluate","status":"completed","elapsedMs":3.897399999994377}
+{"id":136,"phase":"5000-row formula rewrite","command":"evaluate","detail":"app.workspace.activeLeaf.id","status":"started"}
+{"id":136,"command":"evaluate","status":"completed","elapsedMs":3.317399999999907}
+{"id":137,"phase":"5000-row formula rewrite","command":"click","detail":"[data-bases-view=\"aa93f746-28f7-484d-a872-d08eafb9a89d\"] [data-bases-toolbar-control=\"properties\"]","status":"started"}
+{"id":137,"command":"click","status":"completed","elapsedMs":170.89749999999913}
+{"id":138,"phase":"5000-row formula rewrite","command":"wait","detail":"!!document.querySelector(\"[data-bases-inline-properties]\")","status":"started"}
+{"id":138,"command":"wait","status":"completed","elapsedMs":3.752100000005157}
+{"id":139,"phase":"5000-row formula rewrite","command":"click","detail":"[data-bases-inline-edit-property=\"formula.Old\"]","status":"started"}
+{"id":139,"command":"click","status":"completed","elapsedMs":101.22920000000158}
+{"id":140,"phase":"5000-row formula rewrite","command":"click","detail":"[data-bases-inline-property-options=\"formula.Old\"]","status":"started"}
+{"id":140,"command":"click","status":"completed","elapsedMs":150.00189999999566}
+{"id":141,"phase":"5000-row formula rewrite","command":"click","detail":"[data-bases-inline-rename-formula=\"Old\"]","status":"started"}
+{"id":141,"command":"click","status":"completed","elapsedMs":144.77919999999722}
+{"id":142,"phase":"5000-row formula rewrite","command":"wait","detail":"!!document.querySelector(\"[data-bases-inline-reference-name]\")","status":"started"}
+{"id":142,"command":"wait","status":"completed","elapsedMs":3.2807000000029802}
+{"id":143,"phase":"5000-row formula rewrite","command":"click","detail":"[data-bases-inline-reference-name]","status":"started"}
+{"id":143,"command":"click","status":"completed","elapsedMs":48.048500000004424}
+{"id":144,"phase":"5000-row formula rewrite","command":"press","detail":"a","status":"started"}
+{"id":144,"command":"press","status":"completed","elapsedMs":6.045299999997951}
+{"id":145,"phase":"5000-row formula rewrite","command":"send","detail":"Input.insertText","status":"started"}
+{"id":145,"command":"send","status":"completed","elapsedMs":11.978399999999965}
+{"id":146,"phase":"5000-row formula rewrite","command":"press","detail":"Enter","status":"started"}
+{"id":146,"command":"press","status":"completed","elapsedMs":61.758600000001024}
+{"id":147,"phase":"5000-row formula rewrite","command":"wait","detail":"document.querySelector(\"[data-bases-inline-reference-apply]\")?.disabled===false","status":"started"}
+{"id":147,"command":"wait","status":"completed","elapsedMs":95.04149999999936}
+{"id":148,"phase":"5000-row formula rewrite","command":"evaluate","detail":"document.querySelector(\"[data-bases-inline-reference-preview]\").textContent","status":"started"}
+{"id":148,"command":"evaluate","status":"completed","elapsedMs":3.150999999998021}
+{"id":149,"phase":"5000-row formula rewrite","command":"click","detail":"[data-bases-inline-reference-name]","status":"started"}
+{"id":149,"command":"click","status":"completed","elapsedMs":29.252300000000105}
+{"id":150,"phase":"5000-row formula rewrite","command":"press","detail":"Enter","status":"started"}
+{"id":150,"command":"press","status":"completed","elapsedMs":15.403900000004796}
+{"id":151,"phase":"5000-row formula rewrite","command":"wait","detail":"!!document.querySelector(\"[data-bases-inline-property-editor=\\\"formula.Large renamed\\\"]\")","status":"started"}
+{"id":151,"command":"wait","status":"completed","elapsedMs":1254.9911999999968}
+{"id":152,"phase":"5000-row formula rewrite","command":"click","detail":"[data-bases-inline-close]","status":"started"}
+{"id":152,"command":"click","status":"completed","elapsedMs":145.7213999999949}
+{"id":153,"phase":"5000-row formula rewrite","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Large.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.status.textContent.includes(\"rows\")&&!app.metadataCache.pending&&!app.core.busy})()","status":"started"}
+{"id":153,"command":"wait","status":"completed","elapsedMs":126.92139999999927}
+{"id":154,"phase":"5000-row formula rewrite","command":"evaluate","detail":"(async()=>{const d=await app.vault.readDocument(\"Large.base\");return{path:d.file.path,content:d.content,version:d.version,hasBom:d.hasBom}})()","status":"started"}
+{"id":154,"command":"evaluate","status":"completed","elapsedMs":10.450899999996182}
+{"id":155,"phase":"5000-row formula rewrite","command":"evaluate","detail":"(()=>{const v=app.workspace.activeLeaf.view;return{status:v.status.textContent,issues:[...v.issues.querySelectorAll(\"li\")].map(n=>n.textContent),rows:[...v.table.querySelectorAll(\"[data-bases-row]\")].map(n=>({path:n.dataset.basesRow,values:[...n.querySelectorAll(\"[data-bases-cell]\")].map(c=>({key:c.dataset.basesCell,text:c.textContent}))}))}})()","status":"started"}
+{"id":155,"command":"evaluate","status":"completed","elapsedMs":5.169000000001688}
+{"id":156,"phase":"5000-row formula rewrite","command":"click","detail":"[data-bases-action=\"next-page\"]","status":"started"}
+{"id":156,"command":"click","status":"completed","elapsedMs":149.88709999999992}
+{"id":157,"phase":"5000-row formula rewrite","command":"wait","detail":"(()=>{const v=app.workspace.activeLeaf?.view;return v?.getViewType()===\"bases\"&&v.file?.path===\"Large.base\"&&v.isLoaded&&!v.worker&&!v.debounce&&!v.isSaving&&!v.checkingExternal&&v.status.textContent.includes(\"rows\")&&!app.metadataCache.pending&&!app.core.busy})()","status":"started"}
+{"id":157,"command":"wait","status":"completed","elapsedMs":205.0373000000036}
+{"id":158,"phase":"5000-row formula rewrite","command":"evaluate","detail":"(()=>{const v=app.workspace.activeLeaf.view;return{status:v.status.textContent,issues:[...v.issues.querySelectorAll(\"li\")].map(n=>n.textContent),rows:[...v.table.querySelectorAll(\"[data-bases-row]\")].map(n=>({path:n.dataset.basesRow,values:[...n.querySelectorAll(\"[data-bases-cell]\")].map(c=>({key:c.dataset.basesCell,text:c.textContent}))}))}})()","status":"started"}
+{"id":158,"command":"evaluate","status":"completed","elapsedMs":3.5966999999945983}
+{"id":159,"phase":"5000-row formula rewrite","command":"evaluate","detail":"(()=>{const p=__baseRefs.peer,t=__baseRefs.peerTuple,c=app.plugins.modules[\"@codemirror/commands\"],s=p.view.editor.cm.state;return p.view===t.view&&p.view.editor===t.editor&&p.view.session===t.session&&p.view.editor.cm===t.cm&&s.doc===t.doc&&s.selection===t.selection&&t.session.document===t.saved&&p.view.editor.getValue()===t.content&&t.session.dirty&&s.field(c.historyField)===t.history})()","status":"started"}
+{"id":159,"command":"evaluate","status":"completed","elapsedMs":1.7449999999953434}
+{"id":160,"phase":"5000-row formula rewrite","command":"evaluate","detail":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","status":"started"}
+{"id":160,"command":"evaluate","status":"completed","elapsedMs":14.217300000003888}
+{"id":161,"phase":"5000-row formula rewrite","command":"send","detail":"Page.captureScreenshot","status":"started"}
+{"id":161,"command":"send","status":"completed","elapsedMs":122.60199999999895}
+{"id":162,"phase":"final Undo and raw bytes","command":"evaluate","detail":"app.workspace.setActiveLeaf(__baseRefs.peer)","status":"started"}
+{"id":162,"command":"evaluate","status":"completed","elapsedMs":117.31119999999646}
+{"id":163,"phase":"final Undo and raw bytes","command":"evaluate","detail":"__baseRefs.peer.id","status":"started"}
+{"id":163,"command":"evaluate","status":"completed","elapsedMs":13.603299999995215}
+{"id":164,"phase":"final Undo and raw bytes","command":"click","detail":"[data-leaf-id=\"4b7d0477-9017-421f-843e-cc0fb7cfcb6e\"] .cm-content","status":"started"}
+{"id":164,"command":"click","status":"completed","elapsedMs":135.8393999999971}
+{"id":165,"phase":"final Undo and raw bytes","command":"press","detail":"z","status":"started"}
+{"id":165,"command":"press","status":"completed","elapsedMs":50.35740000000078}
+{"id":166,"phase":"final Undo and raw bytes","command":"wait","detail":"!app.workspace.hasUnsavedChanges","status":"started"}
+{"id":166,"command":"wait","status":"completed","elapsedMs":2.7413000000015018}
+{"id":167,"phase":"final Undo and raw bytes","command":"evaluate","detail":"__baseRefs.peer.view.editor.getValue()","status":"started"}
+{"id":167,"command":"evaluate","status":"completed","elapsedMs":2.0399000000033993}
+{"id":168,"phase":"final Undo and raw bytes","command":"evaluate","detail":"(()=>{const tasks=globalThis.__baseRefTasks??=Object.create(null);if(tasks[\"flush\"])throw Error(\"Duplicate owned operation\");const state=tasks[\"flush\"]={done:false,error:null};void Promise.resolve().then(()=>((async()=>{await app.workspace.flushLayout();await app.configuration.whenIdle();if(app.metadataCache.pending)await app.metadataCache.pending;await app.workspace.whenIdle()})())).then(()=>state.done=true).catch(error=>{state.error=error?.stack??String(error);state.done=true});return true})()","status":"started"}
+{"id":168,"command":"evaluate","status":"completed","elapsedMs":35.677999999999884}
+{"id":169,"phase":"final Undo and raw bytes","command":"wait","detail":"__baseRefTasks[\"flush\"].done","status":"started"}
+{"id":169,"command":"wait","status":"completed","elapsedMs":75.14429999999993}
+{"id":170,"phase":"final Undo and raw bytes","command":"evaluate","detail":"__baseRefTasks[\"flush\"]","status":"started"}
+{"id":170,"command":"evaluate","status":"completed","elapsedMs":47.86149999999907}
+{"id":171,"phase":"final Undo and raw bytes","command":"wait","detail":"!app.workspace.hasUnsavedChanges&&!app.metadataCache.pending&&!app.workspace.tasks.size&&app.workspace.notification===null","status":"started"}
+{"id":171,"command":"wait","status":"completed","elapsedMs":4.738099999995029}
+{"id":172,"phase":"final Undo and raw bytes","command":"evaluate","detail":"slopsidianDiagnostics.flush()","status":"started"}
+{"id":172,"command":"evaluate","status":"completed","elapsedMs":2.1986000000033528}
+{"id":173,"phase":"final Undo and raw bytes","command":"evaluate","detail":"slopsidianDiagnostics.read()","status":"started"}
+{"id":173,"command":"evaluate","status":"completed","elapsedMs":3.9892000000036205}
+{"id":174,"phase":"final Undo and raw bytes","command":"evaluate","detail":"(async function drainFixture() {\n    const result = { app: typeof app !== \"undefined\" && Boolean(app?.workspace), lifecycle: [] };\n    const within = async (promise, name) => {\n      let timer;\n      try {\n        const idle = await Promise.race([Promise.resolve(promise).then(() => true), new Promise(resolve => { timer = setTimeout(() => resolve(false), 5000); })]);\n        result.lifecycle.push({ name, idle });\n      } finally { clearTimeout(timer); }\n    };\n    if (result.app) {\n      await within(app.workspace.whenIdle(), \"workspace\");\n      if (app.configuration?.whenIdle) await within(app","status":"started"}
+{"id":174,"command":"evaluate","status":"completed","elapsedMs":2.4280999999973574}
+{"id":175,"phase":"final Undo and raw bytes","command":"evaluate","detail":"app.workspace.hasUnsavedChanges","status":"started"}
+{"id":175,"command":"evaluate","status":"completed","elapsedMs":3.393400000000838}

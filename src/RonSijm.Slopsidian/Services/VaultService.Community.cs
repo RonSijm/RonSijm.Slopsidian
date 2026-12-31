@@ -18,7 +18,7 @@ public sealed partial class VaultService
         {
             var directory = RequireFileOperationRoot(expectedRoot);
             using var rootLease = OpenCommunityDirectory(directory);
-            var configuration = Path.Combine(directory, ".obsidian");
+            var configuration = ConfigurationDirectoryPath(directory);
             using var configurationLease = Directory.Exists(configuration) ? OpenCommunityDirectory(configuration) : null;
             return (await ReadCommunityConfigurationAsync(cancellationToken)).Configuration;
         }
@@ -36,7 +36,7 @@ public sealed partial class VaultService
         {
             var directory = RequireFileOperationRoot(request.Root);
             using var rootLease = OpenCommunityDirectory(directory);
-            var configuration = Path.Combine(directory, ".obsidian");
+            var configuration = ConfigurationDirectoryPath(directory);
             CreateFileOperationDirectories(configuration, [], cancellationToken);
             using var configurationLease = OpenCommunityDirectory(configuration);
             var before = await ReadCommunityConfigurationAsync(cancellationToken);
@@ -202,7 +202,7 @@ public sealed partial class VaultService
     private string CommunityPluginPath(string id)
     {
         ValidateCommunityId(id);
-        var folder = Path.Combine(RequireRoot(), ".obsidian", "plugins", id);
+        var folder = Path.Combine(ConfigurationDirectoryPath(), "plugins", id);
         ValidateFileOperationDirectory(folder);
         if (Directory.Exists(folder))
         {

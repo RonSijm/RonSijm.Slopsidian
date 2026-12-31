@@ -1,0 +1,139 @@
+{
+  "status": "bounded-source-review-passed",
+  "issue": "Slopsidian-v16.14.24",
+  "scope": "Independent read-only review of final selected rendered-table formatting ownership and Reading/Source/Live Preview boundary. This does not accept the independently discovered Clear classifier work-bound defect.",
+  "reviewedRoot": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-context-menus-2026-12-30d",
+  "sources": [
+    {
+      "path": "client/table-authoring.ts",
+      "sha256": "fad2783b50bf07b7b5fe2830dca29018bf36abd6ec32ea2e99597bb8a1952a99"
+    },
+    {
+      "path": "client/editor-formatting-cell.ts",
+      "sha256": "57959be2841e4b73d3b6f8a76a0bfcde19e1dbb9fe7c04285ac4d2ba3b199898"
+    },
+    {
+      "path": "client/editor-formatting-menu.ts",
+      "sha256": "b362208624dedd6a43d890ebed6425a452d9b496e989de5516bb6b3fb585d3d6"
+    },
+    {
+      "path": "client/editor-formatting.ts",
+      "sha256": "0d99b0b795f1ef7307d37cb8548b6b7146a216c6f558b60d609d42210b0341a9"
+    },
+    {
+      "path": "client/live-preview.ts",
+      "sha256": "0a557eff5672a0882d78d6fc4e03c615c2f2fae4ae745ced3eb3230f2d34bf0f"
+    },
+    {
+      "path": "client/workspace.ts",
+      "sha256": "4e3c4735cc12e0729e1457c659d2a4139d53289bbabf870440a0b30534d8e3cc"
+    },
+    {
+      "path": "tests/table-cell-formatting.test.mjs",
+      "sha256": "1850e33a25381d3d01746a5be017f9a76874c2ad2a76a3c354f2fa787773f2fe"
+    },
+    {
+      "path": "client/editor-formatting-commands.ts",
+      "sha256": "c5a488b7153b371cafa869084af75a060ccbc1190137c86ca3a62d767c336def"
+    }
+  ],
+  "checks": [
+    {
+      "name": "exact-cell-owner",
+      "result": "pass-source-review",
+      "references": [
+        "client/table-authoring.ts:373",
+        "client/editor-formatting-cell.ts:17"
+      ],
+      "detail": "The lease captures the active object, exact EditorView and EditorState, CM Text and selection identity, field/host/cell topology and document realm, parent Text and selection, source snapshot, current/writable/readonly and composition state. It does not choose a later activeElement or replacement field. Registry cleanup removes only the capture that registered it."
+    },
+    {
+      "name": "one-source-writer-and-ack-retention",
+      "result": "pass-source-review",
+      "references": [
+        "client/table-authoring.ts:389",
+        "client/live-preview.ts:470",
+        "client/live-preview.ts:492"
+      ],
+      "detail": "The lease is consumed before planning. filter:false affects only the pure inner formatting plan; the existing outer table plan and checked parent commit are mandatory. The same still-owned inner view accepts a prepared update only after parent acknowledgement. Synchronous disposal or replacement after acknowledgement does not replay, redirect or roll back the source edit."
+    },
+    {
+      "name": "menu-hide-and-structural-teardown",
+      "result": "pass-source-review",
+      "references": [
+        "client/table-authoring.ts:432",
+        "client/table-authoring.ts:443",
+        "client/table-authoring.ts:499",
+        "client/table-authoring.ts:512"
+      ],
+      "detail": "The original inner editor is retained while its menu is offered. Menu hide schedules retirement of this exact lease after its queued callback, never a later editor/menu. Row/Column actions finish only the captured active object and recheck source/owner/no replacement afterward. Disposal drains only recorded timers and leases."
+    },
+    {
+      "name": "reading-mode-does-not-inherit-formatting",
+      "result": "pass-source-review",
+      "references": [
+        "client/table-authoring.ts:66",
+        "client/live-preview.ts:402",
+        "client/live-preview.ts:452",
+        "client/editor-formatting-menu.ts:35"
+      ],
+      "detail": "A focused source search found the sole production RenderedTableAuthoring.capture call in Live Preview. Its current/writable ports require captureTableOwner, including actual owner.getMode() === source and owner.getEditingMode() === live-preview, exact source/session/file/provider/config identities, and retained widget context. Reading is used to render projection DOM, not to install an independent formatting capability. Global menu/command availability additionally requires canFormatMarkdownView(source). Reading mode cannot acquire a formatting writer merely through the shared hidden CM."
+    }
+  ],
+  "testEvidenceRead": {
+    "path": ".runtime/context-formatting/table-cell-current-4.log",
+    "tests": 19,
+    "pass": 19,
+    "fail": 0,
+    "executedByReviewer": false,
+    "declaredPorts": "Tests run actual controller construction/edit-installed state/filter/dispatch, Menu.activate/hide, formatter, table plan/checked parent transaction and Undo. DOM construction/layout are declared ports. The first fixture spelling failure is retained separately and is not a product red claim."
+  },
+  "materialFindings": [],
+  "limits": [
+    "No source edits, tests, builds, hosts, tracker writes or OS actions were performed by this review.",
+    "This is a finite source/handoff review with inspection of the retained focused test output, not original full-app execution or final integrated runtime acceptance.",
+    "A generic future caller of RenderedTableAuthoring must continue supplying genuine current/writable ownership; the reviewed production caller supplies the actual Source/Live Preview boundary."
+  ],
+  "revision": 2,
+  "priorReceipt": {
+    "path": ".runtime\\parent-audit\\table-clear-independent-review.json",
+    "sha256": "e134b11eda6109044d9b74c4eefd5d49d5c062b0ffd9482e7a585107bc954909"
+  },
+  "additionalChecks": [
+    {
+      "name": "registry-replacement",
+      "result": "pass-source-review",
+      "references": [
+        "client/editor-formatting-cell.ts:17",
+        "client/table-authoring.ts:324",
+        "client/table-authoring.ts:379"
+      ],
+      "detail": "Registration exposes exact-identity current/dispose. A later registration invalidates an old field offer, and old cleanup cannot remove the replacement."
+    },
+    {
+      "name": "sticky-observed-owner-revocation",
+      "result": "pass-source-review",
+      "references": [
+        "client/table-authoring.ts:386",
+        "tests/table-cell-formatting.test.mjs:111"
+      ],
+      "detail": "An observed invalid owner permanently retires the captured offer; restoring Source after Reading cannot revive it."
+    },
+    {
+      "name": "actual-command-route",
+      "result": "pass-source-review",
+      "references": [
+        "tests/table-cell-formatting.test.mjs:124",
+        "client/editor-formatting-commands.ts:12"
+      ],
+      "detail": "The real command callback captures the registered table editor after palette focus moves; table insertion remains unavailable and Clear does not focus the parent Source."
+    }
+  ],
+  "separateClassifierDisposition": {
+    "status": "blocked-pending-owner-fix",
+    "sourceSha256": "2f382667811a45aad6b1df99408e5a72e89be4f5a688da2c6fc7f1252132a93f",
+    "finding": "Quadratic unmatched link suffix scans; ownership approval does not accept this model defect.",
+    "report": ".runtime\\parent-audit\\clear-malformed-scan-review.json",
+    "sha256": "2989e018ecd56051279aa974d4b1a6593cb4f220b25ea7a9a01bb9f6e6f20c2e"
+  }
+}

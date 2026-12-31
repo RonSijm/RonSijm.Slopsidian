@@ -1,0 +1,19 @@
+{
+  "status": "prepared-not-run",
+  "before": {
+    "path": "ui-cases-v2.mjs",
+    "sha256": "826d2337ecd144de2202af410d4f7cbaba72a3c51fd58ec676d6e7d77961be7b",
+    "bytes": 34000
+  },
+  "after": {
+    "path": "ui-cases-v3.mjs",
+    "sha256": "cbe6170f680aba411c3e3676ac4a09f3d3649f73771508546c2d76ff74eb4b10",
+    "bytes": 34005
+  },
+  "change": "Append ;true to the existing Object.defineProperty restart-sentinel renderer expression so CDP returnByValue serializes a boolean instead of Window. Exact inverse restores all previous bytes.",
+  "productionChanges": 0,
+  "assertionChanges": 0,
+  "fixtureChanges": 0,
+  "deadlineChanges": 0,
+  "oldRun": "ui-batch-h-2 remains failed/excluded; nine functional groups/ten real images are supplemental only and normal successful teardown was not proved."
+}

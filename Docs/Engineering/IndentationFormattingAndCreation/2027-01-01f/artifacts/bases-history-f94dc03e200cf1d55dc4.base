@@ -1,0 +1,7 @@
+﻿# Synthetic shared New fixture Ω
+newItemFolder: "/Rows"
+filters: "file.inFolder(\"Rows\") && status == this.status && where == file.path && enabled == false && amount == -0"
+views:
+  - type: table
+    name: Main
+    order: [file.name, note.status]

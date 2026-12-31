@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "sourceFingerprint": "90b33c2c45d592267e24b65bc9339612e1dbff4fe133d4c90117fd2d1654784f",
+  "accepted": [
+    {
+      "case": "native-parity",
+      "file": ".runtime/roadmap-next-2026-12-30/files-main-c2/runs/native-parity-2/navigation-controls-smoke.json",
+      "host": "native",
+      "windows": 2,
+      "errorRecords": 0,
+      "finalTeardown": true,
+      "normalUnforcedShutdown": true,
+      "protocol": "files-smoke"
+    },
+    {
+      "case": "opfs-parity",
+      "file": ".runtime/roadmap-next-2026-12-30/files-main-c2/runs/opfs-parity-2/mixed-copyto-opfs-web-smoke.json",
+      "host": "browser",
+      "windows": 2,
+      "errorRecords": 0,
+      "finalTeardown": true,
+      "normalUnforcedShutdown": true,
+      "protocol": "files-smoke"
+    },
+    {
+      "case": "readonly-parity",
+      "file": ".runtime/roadmap-next-2026-12-30/files-main-c2/runs/readonly-parity-1/mixed-copyto-readonly-web-smoke.json",
+      "host": "browser",
+      "windows": 2,
+      "errorRecords": 0,
+      "finalTeardown": true,
+      "normalUnforcedShutdown": true,
+      "protocol": "files-smoke"
+    },
+    {
+      "case": "native-copy",
+      "file": ".runtime/roadmap-next-2026-12-30/files-main-c2/runs/native-copy-2/navigation-controls-smoke.json",
+      "host": "native",
+      "windows": 2,
+      "errorRecords": 0,
+      "finalTeardown": true,
+      "normalUnforcedShutdown": true,
+      "protocol": "files-smoke"
+    },
+    {
+      "case": "opfs-copy",
+      "file": ".runtime/roadmap-next-2026-12-30/files-main-c2/runs/opfs-copy-1/mixed-copyto-opfs-web-smoke.json",
+      "host": "browser",
+      "windows": 2,
+      "errorRecords": 0,
+      "finalTeardown": true,
+      "normalUnforcedShutdown": true,
+      "protocol": "files-smoke"
+    },
+    {
+      "case": "readonly-copy",
+      "file": ".runtime/roadmap-next-2026-12-30/files-main-c2/runs/readonly-copy-1/mixed-copyto-readonly-web-smoke.json",
+      "host": "browser",
+      "windows": 2,
+      "errorRecords": 0,
+      "finalTeardown": true,
+      "normalUnforcedShutdown": true,
+      "protocol": "files-smoke"
+    },
+    {
+      "case": "native-move",
+      "file": ".runtime/roadmap-next-2026-12-30/files-main-c2/runs/native-move-1/navigation-controls-smoke.json",
+      "host": "native",
+      "windows": 2,
+      "errorRecords": 0,
+      "finalTeardown": true,
+      "normalUnforcedShutdown": true,
+      "protocol": "files-smoke"
+    },
+    {
+      "case": "opfs-move",
+      "file": ".runtime/roadmap-next-2026-12-30/files-main-c2/runs/opfs-move-1/file-move-opfs-web-smoke.json",
+      "host": "browser",
+      "windows": 2,
+      "errorRecords": 0,
+      "finalTeardown": true,
+      "normalUnforcedShutdown": true,
+      "protocol": "files-smoke"
+    },
+    {
+      "case": "readonly-move",
+      "file": ".runtime/roadmap-next-2026-12-30/files-main-c2/runs/readonly-move-1/file-move-readonly-web-smoke.json",
+      "host": "browser",
+      "windows": 2,
+      "errorRecords": 0,
+      "finalTeardown": true,
+      "normalUnforcedShutdown": true,
+      "protocol": "files-smoke"
+    }
+  ],
+  "negative": [
+    "missing native source witness",
+    "native exception not hidden by passed label",
+    "native forced deadline",
+    "provider/readOnly mismatch",
+    "wrong owned nonce",
+    "missing acknowledgement",
+    "unrelated request error",
+    "forced browser exit",
+    "missing source/artifact identity",
+    "unclosed native window",
+    "incomplete final error audit"
+  ],
+  "descriptorFields": [
+    "kind",
+    "host",
+    "provider",
+    "case",
+    "sourceFingerprint",
+    "file",
+    "log",
+    "windows",
+    "groups"
+  ],
+  "noSourceHostsGatesDocsOrTrackerActions": true
+}

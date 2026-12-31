@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-additive-current-verifier-binding",
+  "before": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/verify-bases-runtime-v11.mjs",
+    "sha256": "db1101977884d21150898feb45c2096fbf186b9102301b8ddbc2bb837c36b984"
+  },
+  "after": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/verify-bases-runtime-v12.mjs",
+    "sha256": "743989a27010ee1879d5855806cc6637dd5ece1a328519980b4471fa6d744c3d"
+  },
+  "edits": [
+    {
+      "before": "'./verify-ui-action-observations-v10.mjs'",
+      "after": "'./verify-ui-action-observations-v11.mjs'"
+    },
+    {
+      "before": "'./verify-new-note-hitability-v1.mjs'",
+      "after": "'./verify-new-note-hitability-v2.mjs'"
+    },
+    {
+      "before": "driverHash='12d685c32db4243b396c43c9d1a08f60647973020e5c6a5209ae914d141ccca4'",
+      "after": "driverHash='8f3f8900b7e7992a1735390e897dc08509c9dfa5f57ab3d772c644327f57c0ea'"
+    },
+    {
+      "before": "const readinessProof=JSON.parse(",
+      "after": "const timingProof=JSON.parse(await anchor(join(directory,'final-driver-v15-f/readiness.json'))),observerProof=JSON.parse(await anchor(join(directory,'observer-posttask-flush-v5/proof-and-delta.json')));assert.equal(timingProof.driver.sha256,driverHash);let observer5=(await anchor(observerProof.after.path)).toString();assert.equal(sha(observer5),observerProof.after.sha256);for(const edit of [...observerProof.edits].reverse())observer5=observer5.replace(edit.after,()=>edit.before);assert.equal(sha(observer5),observerProof.before.sha256);assert.equal(observerProof.nullWindowBranchByteExact,true);const guard5=(await anchor(timingProof.guard.path)).toString();assert.equal(sha(guard5),timingProof.guard.sha256);assert.equal(sha(guard5.replace('./observe-base-ui-actions-v5.mjs','./observe-base-ui-actions-v4.mjs')),'9b6f64e79ce2590df55e3a51b4ab5c862c18b7a3d9289bc28880b2593baf429f');const stripTiming=text=>{for(const edit of [...timingProof.driverEdits].reverse()){assert.equal(text.split(edit.after).length,2);text=text.replace(edit.after,()=>edit.before)}assert.equal(sha(text),'12d685c32db4243b396c43c9d1a08f60647973020e5c6a5209ae914d141ccca4');return text};\r\nconst readinessProof=JSON.parse("
+    },
+    {
+      "before": "assert.equal(readinessProof.after.sha256,driverHash);",
+      "after": "assert.equal(readinessProof.after.sha256,'12d685c32db4243b396c43c9d1a08f60647973020e5c6a5209ae914d141ccca4');"
+    },
+    {
+      "before": "const stripReadiness=text=>{for(",
+      "after": "const stripReadiness=text=>{text=stripTiming(text);for("
+    }
+  ],
+  "byteExactReversalVerified": true,
+  "actionVerifier": {
+    "beforeSha256": "497762d29a515a5f5cbc775721300001dc7f23ebaf314178173871f7fdbe9ef4",
+    "afterSha256": "a1129be91c6254781c55c93c4ecc3863321b60f5d4ac126dd5ad735911f64008",
+    "addedExactText": "\r\n    if(domless)assert.equal(Object.hasOwn(probe,'posttaskFlush'),false);else{const f=probe.posttaskFlush;assert.ok(f);assert.ok(Array.isArray(f.pendingBefore));assert.deepEqual(f.pendingAfter,probe.pendingPosttasks);assert.deepEqual(f.pendingAfter,[]);assert.equal(f.barriers,f.pendingBefore.length?1:0);assert.ok(f.completedAt>=f.startedAt);if(f.barriers){assert.ok(f.barrierStartedAt>=f.startedAt);assert.ok(f.barrierCompletedAt>=f.barrierStartedAt);assert.ok(f.completedAt>=f.barrierCompletedAt)}else{assert.equal(f.barrierStartedAt,null);assert.equal(f.barrierCompletedAt,null)}}",
+    "allOriginalAssertionsRetained": true
+  },
+  "newReadinessRawBinding": {
+    "before": "assert.equal(state.hit.id,target)",
+    "after": "assert.ok(state.hit&&state.covered===false)",
+    "reason": "Actual New button contains a text label SPAN. The source-bound raw covered=false is exactly !target.contains(hit) negated; a descendant center hit is accepted by the unchanged shared click, so hit node ID need not equal button ID. No collector, gesture or old semantic/action assertion changes."
+  },
+  "scope": "Current driver12 independently reverses exact2import changes to driver11, then exactNotice-readiness2edits to originaldriver10, per host. Observer5 andguard5 raw sources reverse to frozenold sources; all prior exactbytes/query/owner/session/29groups/54actions remain strict. New ownposttask flush metadata is additionally checked; remainingpending stillfails."
+}

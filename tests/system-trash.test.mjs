@@ -40,6 +40,19 @@ async function info(app, path) {
   return response.json();
 }
 
+for(const folder of [false,true])test("adapter system trash preserves checked hidden "+(folder?"folder trees":"binary files")+" in the actual Recycle Bin and restores their exact owned item",{skip:!windows},async t=>{
+  const app=await fixture(t),path=folder?".hidden/Tree":".hidden/Bytes.bin",bytes=Buffer.from([0,255,254,13,10]),payload=folder?path+"/.private.bin":path;
+  await put(app,payload,bytes);if(folder)await mkdir(diskPath(app,path+"/Empty"));await put(app,"Keep.md","Keep\r\n");
+  const prepared=await app.request("/api/adapter/operations/prepare","POST",{root:app.directory,operation:"trash-system",path}),review=await prepared.json();assert.equal(prepared.status,200,JSON.stringify(review));
+  const response=await app.request("/api/adapter/operations/commit","POST",{root:app.directory,token:review.token}),result=await response.json();assert.equal(response.status,200,JSON.stringify(result));assert.ok(result.recycledPath);
+  const original=diskPath(app,path),metadata=await readRecycleInfo(result.recycledPath);assert.equal(metadata.originalPath.toLowerCase(),original.toLowerCase());
+  try{
+    assert.deepEqual(await readFile(folder?join(result.recycledPath,".private.bin"):result.recycledPath),bytes);await assert.rejects(stat(original),{code:"ENOENT"});assert.equal(await readFile(diskPath(app,"Keep.md"),"utf8"),"Keep\r\n");
+    if(folder)assert.equal((await stat(join(result.recycledPath,"Empty"))).isDirectory(),true);
+  }finally{await shellRestore(result.recycledPath,original);}
+  assert.deepEqual(await readFile(diskPath(app,payload)),bytes);
+});
+
 test("system trash moves exactly the versioned file into the real Recycle Bin and retains neighbours", { skip: !windows }, async t => {
   const app = await fixture(t);
   const bytes = Buffer.from([0, 255, 254, 128, 13, 10, 65]);

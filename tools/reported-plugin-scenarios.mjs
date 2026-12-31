@@ -114,7 +114,7 @@ export async function checkReportedPlugins(tools) {
       setting.setVisibility(true);
       if(!setting.settingEl.getClientRects().length||slider.sliderEl.disabled)throw new Error("Settings visibility and disabled state must be reversible.");
       slider.sliderEl.value="3.5";slider.sliderEl.dispatchEvent(new Event("input"));
-      if(changes.slider.length||slider.sliderEl.title!=="3.5")throw new Error("Non-instant sliders must update their tooltip without notifying until change.");
+      if(changes.slider.length||slider.sliderEl.title!=="3.50")throw new Error("Non-instant sliders must update their tooltip without notifying until change.");
       slider.sliderEl.dispatchEvent(new Event("change"));slider.setInstant(true).setValue(4);
       slider.sliderEl.dispatchEvent(new Event("input"));slider.sliderEl.dispatchEvent(new Event("change"));
       setting.addColorPicker(control=>{color=control;control.setValue("rgb(51, 102, 153)").onChange(value=>changes.color.push(value))});
@@ -123,7 +123,7 @@ export async function checkReportedPlugins(tools) {
       setting.addButton(control=>{warning=control;control.setButtonText("Warning").setWarning()});
       const normal=new api.ButtonComponent(host).setButtonText("Normal");
       if(getComputedStyle(warning.buttonEl).color===getComputedStyle(normal.buttonEl).color)throw new Error("Warning buttons must have actual warning presentation.");
-      if(JSON.stringify(changes)!==JSON.stringify({text:["After"],slider:[3.5,4],color:["#abcdef"]}))throw new Error("Real control interactions must invoke callbacks with their edited values.");
+      if(JSON.stringify(changes)!==JSON.stringify({text:["After"],slider:[3.5,4,4],color:["#abcdef"]}))throw new Error("Real control interactions and changed programmatic slider values must invoke callbacks with their requested values.");
       const view=app.markdownView;
       for(const mode of ["source","live-preview","preview","source"]){
         view.setEditingMode(mode,false);

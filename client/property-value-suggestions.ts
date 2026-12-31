@@ -32,7 +32,7 @@ interface PropertyTargetChoice extends PropertyChoiceSource {
   alias?: string;
   linkFormat: string | undefined;
 }
-export interface PropertyLinkChoice extends PropertyTargetChoice { kind: "link" }
+export interface PropertyLinkChoice extends PropertyTargetChoice { kind: "link"; downranked?: boolean }
 export interface PropertySubpathChoice extends PropertyTargetChoice {
   kind: "subpath";
   subpath: string;
@@ -461,7 +461,7 @@ function propertyLinkChoices(app: App, file: TFile, property: string, widget: st
         }
       }
     }
-    candidates.push({ path, aliases }); sources.set(path, { target, targetText });
+    candidates.push({ path, aliases, excluded: app.metadataCache.isUserIgnored(path) }); sources.set(path, { target, targetText });
   }
   return linkCompletions(search, candidates).flatMap(choice => {
     const source = sources.get(choice.path);
@@ -473,7 +473,7 @@ function propertyLinkChoices(app: App, file: TFile, property: string, widget: st
       if (!destination || destination.ambiguous || destination.file !== source.target) { return []; }
       const value = propertyWikiLink(linktext, wiki.displayText ?? choice.alias);
       if (value.length > MAX_COMPLETION_VALUE_LENGTH || existing.includes(value)) { return []; }
-      return [{ kind: "link" as const, ...source, targetPath: source.target.path, value, linktext, alias: choice.alias, displayText: wiki.displayText, linkFormat, sourceText, root, file, sourcePath: file.path, property, query }];
+      return [{ kind: "link" as const, ...source, targetPath: source.target.path, value, linktext, alias: choice.alias, displayText: wiki.displayText, linkFormat, sourceText, root, file, sourcePath: file.path, property, query, ...(choice.downranked ? {downranked: true} : {}) }];
     } catch { return []; }
   }).slice(0, MAX_COMPLETION_RESULTS);
   } catch { return []; }
@@ -642,7 +642,7 @@ export function propertyValueChoices(app: App, file: TFile, property: string, wi
   let parsedCharacters = 0, inspected = 0, candidateCharacters = 0;
   scan: for (const entry of app.metadataCache.getDocuments().slice(0, MAX_COMPLETION_VALUE_DOCUMENTS)) {
     const contributor = app.vault.getFileByPath(entry.document.file.path);
-    if (!contributor || contributor === file || contributor.extension.toLowerCase() !== "md" || entry.missing || contributor.vault !== app.vault) { continue; }
+    if (!contributor || contributor === file || contributor.extension.toLowerCase() !== "md" || entry.missing || contributor.vault !== app.vault || app.metadataCache.isUserIgnored(contributor.path)) { continue; }
     const text = propertySuggestionSource(app, contributor);
     if (text === null) { continue; }
     let cache = entry.cache;
@@ -774,6 +774,7 @@ export class PropertyValueSuggestions {
       const item = this.list.ownerDocument.createElement("button"); item.type = "button";
       item.id = `${this.list.id}-option-${index}`;
       item.className = "suggestion-item"; item.dataset.propertyValueChoice = choice.value;
+      item.classList.toggle("is-downranked", choice.kind === "link" && choice.downranked === true);
       if (choice.displayText !== undefined) { item.dataset.propertyDisplayText = choice.displayText; }
       item.setAttribute("role", "option"); item.setAttribute("aria-selected", "false"); item.tabIndex = -1;
       item.textContent = choice.kind === "create-note" ? "Create note: " + choice.name : choice.kind === "create-heading"

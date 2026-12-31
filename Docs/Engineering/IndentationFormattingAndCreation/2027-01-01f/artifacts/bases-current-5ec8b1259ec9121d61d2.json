@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-held-current-base-runtime-no-actors",
+  "createdAtUtc": "2027-01-01T09:32:51.348Z",
+  "issue": "Slopsidian-dej.22.8",
+  "parent": "Slopsidian-dej.22",
+  "sourceFingerprint": "f4325ad867d48527d74060a62d633751d2764a041ace914f173d7a30af7e379a",
+  "sourceInputs": 1419,
+  "head": "18bd076ba5cb39a49cebc6e6350c417c1cb02061",
+  "wrapper": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\run-final-bases-driver-v11-e.mjs",
+    "bytes": 6634,
+    "sha256": "3c532e536295ca225273dc0afde170fe0c7bfba673b72def369a5287084c407b"
+  },
+  "preimage": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\final-driver-v11-e\\launcher-before.mjs",
+    "sha256": "e4cd038682ea83436fa9ed9275926c116fc7b5947ee14c443634b31d30f68f26",
+    "bytes": 5362
+  },
+  "edits": [
+    {
+      "before": "args.run,'D4-GO'",
+      "after": "args.run,'E-GO'"
+    },
+    {
+      "before": "'bases-creation-native-d4-final-1':'bases-creation-opfs-d4-final-1'",
+      "after": "'bases-creation-native-e-final-1':'bases-creation-opfs-e-final-1'"
+    },
+    {
+      "before": "roadmap-continuation-2026-12-30d/runtime-hosts-4.json",
+      "after": "roadmap-continuation-2027-01-01e/runtime-hosts-1.json"
+    },
+    {
+      "before": "3f640998461cca033103a892c91e6eb5a4989d2e84dfe1f0856c1bee2c066f02",
+      "after": "f4325ad867d48527d74060a62d633751d2764a041ace914f173d7a30af7e379a"
+    },
+    {
+      "before": "assert.equal(config.runtimeReady,true);",
+      "after": "assert.equal(sha(await readFile(configPath)),'02ffab84ca4be313c20426707d3a1d9bb9052c296245cf29341892909945c31a');assert.equal(config.sourceInputs,1419);const packageProofPath='D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01e\\runtime-package-verification-2.json',packageProofBytes=await readFile(packageProofPath);assert.equal(sha(packageProofBytes),'922802318982bf130868048c96f6c3499c58d7b7a0697c4345fb7b35d2ec605f');const packageProof=JSON.parse(packageProofBytes);assert.equal(packageProof.status,'verified');assert.equal(packageProof.sourceFingerprint,config.fingerprint);assert.equal(packageProof.sourceInputs,1419);assert.equal(packageProof.portable.crcVerifiedMembers,1134);assert.equal(packageProof.portable.exactStagedMemberSet,true);const qualityBytes=await readFile('D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01e\\quality-gates.json');assert.equal(sha(qualityBytes),'12cba79c9e6866e5ba56d92cf480adfbebee8e395e87784af867b9bcbd7c8271');const quality=JSON.parse(qualityBytes);assert.equal(quality.status,'passed');assert.equal(quality.sourceFingerprint,config.fingerprint);assert.equal(quality.commands.length,8);assert.ok(quality.commands.every(value=>value.exitCode===0&&value.signal===null));\nassert.equal(config.runtimeReady,true);"
+    }
+  ],
+  "byteExactReversalVerified": true,
+  "bindings": [
+    {
+      "id": "config",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01e\\runtime-hosts-1.json",
+      "bytes": 1425,
+      "sha256": "02ffab84ca4be313c20426707d3a1d9bb9052c296245cf29341892909945c31a"
+    },
+    {
+      "id": "packageProof",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01e\\runtime-package-verification-2.json",
+      "bytes": 983774,
+      "sha256": "922802318982bf130868048c96f6c3499c58d7b7a0697c4345fb7b35d2ec605f"
+    },
+    {
+      "id": "quality",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01e\\quality-gates.json",
+      "bytes": 6691,
+      "sha256": "12cba79c9e6866e5ba56d92cf480adfbebee8e395e87784af867b9bcbd7c8271"
+    }
+  ],
+  "pins": [
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v10.mjs",
+      "bytes": 52321,
+      "sha256": "5f8a3228bc237d7d355899baeb4082ebaa3b592e6d457c59789afcb7f01d5fb6"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observe-base-ui-actions-v4.mjs",
+      "bytes": 22792,
+      "sha256": "af60e5ff9b983998dd15841c6c517c94fc77ef34da1caf9126ef9b5d50ffa51f"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\exercise-unavailable-ui-guard-v4.mjs",
+      "bytes": 13456,
+      "sha256": "9b6f64e79ce2590df55e3a51b4ab5c862c18b7a3d9289bc28880b2593baf429f"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\verify-bases-runtime-v10.mjs",
+      "bytes": 19172,
+      "sha256": "e0232f3d3e68b0aa964e78bd09e7f9de0cd16b1b04aa64711ba27e1975289ad4"
+    },
+    {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\verify-ui-action-observations-v10.mjs",
+      "bytes": 8399,
+      "sha256": "497762d29a515a5f5cbc775721300001dc7f23ebaf314178173871f7fdbe9ef4"
+    }
+  ],
+  "sequence": [
+    {
+      "provider": "native",
+      "output": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-native-e-final-1",
+      "toolArguments": {
+        "cmd": "& 'C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe' 'Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\run-final-bases-driver-v11-e.mjs' '--config=D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01e\\runtime-hosts-1.json' '--host=native' '--out=bases-creation-native-e-final-1' '--run=E-GO'",
+        "workdir": "D:\\Source\\RonSijm\\RonSijm.Slopsidian",
+        "sandbox_permissions": "require_escalated",
+        "login": false,
+        "yield_time_ms": 1000,
+        "max_output_tokens": 4000,
+        "justification": "Run the Root-authorized current Bases native validation using the pinned source/runtime and hidden normal host context."
+      }
+    },
+    {
+      "provider": "opfs",
+      "output": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-opfs-e-final-1",
+      "toolArguments": {
+        "cmd": "& 'C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe' 'Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\run-final-bases-driver-v11-e.mjs' '--config=D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01e\\runtime-hosts-1.json' '--host=opfs' '--out=bases-creation-opfs-e-final-1' '--run=E-GO'",
+        "workdir": "D:\\Source\\RonSijm\\RonSijm.Slopsidian",
+        "sandbox_permissions": "require_escalated",
+        "login": false,
+        "yield_time_ms": 1000,
+        "max_output_tokens": 4000,
+        "justification": "Run the Root-authorized current Bases opfs validation using the pinned source/runtime and hidden normal host context."
+      }
+    }
+  ],
+  "actorAuthorizationReceived": false,
+  "actualInvocations": 0,
+  "parentAcceptance": false,
+  "expectedPerProvider": {
+    "groups": 29,
+    "originalActions": 54,
+    "liveDocumentRecords": 53,
+    "explicitNullWindowDirectMethodRefusal": 1,
+    "acknowledgedCreates": 15,
+    "rawFiles": 48,
+    "originalOwnerWitnesses": 30,
+    "captures": 22,
+    "ackTimeoutMs": 60000,
+    "unforcedNormalShutdownDeadlineMs": 10000
+  },
+  "scope": "Only wrapper source/config/labels/token and immutable proof/gate preconditions updated. Frozen driver10/observer4/guard4 and all finite cases, gestures, strict waits/assertions and host flags remain unchanged. Literal outer plans are not execution or approval; native then OPFS only after Root GO. Historical failures/passes retain exact source labels; closed .25 does not attribute earlier Native4/Base timeout/quit causes."
+}

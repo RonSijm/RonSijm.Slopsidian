@@ -1,11 +1,14 @@
 import DOMPurify from "dompurify";
 import { Marked, Renderer, type Token, type Tokens } from "marked";
 import type { App } from "./app";
-import { getBrowserHost, requestJson, type VaultResource } from "./contracts";
+import { getBrowserHost, getVaultSourceEpoch, requestJson, type VaultResource } from "./contracts";
 import { reportError } from "./dom";
 import { bindPropertyNoteDragSource, capturePropertyNoteDragOwner } from "./property-note-drag";
+import { Menu } from "./menu";
+import { setLinkContextSource } from "./link-context-menu";
 import { icon } from "./icons";
 import { defaultCalloutIcon, observeCalloutStyles } from "./callout-styles";
+import type { CalloutHeader } from "./callout-source";
 import { parseLinktext, resolveLink, resolveSubpath } from "./links";
 import { mediaSubpathKind, parsePdfSubpath, parseVideoSubpath } from "./media-policy";
 import { parseMarkdown, validTag } from "./markdown";
@@ -16,6 +19,7 @@ import { matchBlockMath, matchInlineMath, MAX_MATH_PER_VIEW } from "./math-synta
 import { mountMermaid } from "./mermaid-renderer";
 import { NoteEmbed, newEmbedScope, type EmbedScope } from "./note-embed";
 import { BaseEmbed } from "./base-embed";
+import { sanitizeSvg } from "./svg-sanitizer";
 import { baseCodeBlocks, type BaseCodeBlock } from "./base-code-blocks";
 import { captureCodeHighlightTargets, highlightCodeTargets } from "./code-highlighting";
 import { codeBlockCopySource, mountCodeBlockControl, type CodeBlockControl } from "./code-block-controls";
@@ -31,6 +35,7 @@ import { Component, MarkdownRenderChild } from "./plugin";
 import type { HoverPopover } from "./hover";
 import type { TFile } from "./vault";
 import type { MarkdownView, WorkspaceLeaf } from "./workspace";
+import { observeEditorOptions, readEditorOptions } from "./editor-options";
 
 function imageMarkup(path: string, text: string, wiki = false, title?: string | null): string {
   const image = document.createElement("img");
@@ -256,7 +261,7 @@ export function decorateReadingTaskLabel(input: HTMLInputElement, item: HTMLElem
   }
 }
 
-function sourceMarkup(content: string, startLine: number, baseBlocks = new Map<number, BaseCodeBlock>()): { html: string; anchors: Map<string, number>; diagrams: Map<string, string>; bases: Map<string, BaseCodeBlock>; calloutMetadata: Map<string, string>; noteLinks: Map<string, { href: string; wiki: boolean }> } {
+function sourceMarkup(content: string, startLine: number, baseBlocks = new Map<number, BaseCodeBlock>(), strictLineBreaks = false): { html: string; anchors: Map<string, number>; diagrams: Map<string, string>; bases: Map<string, BaseCodeBlock>; calloutMetadata: Map<string, string>; calloutHeaders: Map<number, CalloutHeader>; noteLinks: Map<string, { href: string; wiki: boolean }> } {
   const positions = new WeakMap<object, number>();
   const lines = (value: string): number => value.split("\n").length - 1;
   const isList = (token: Token): token is Tokens.List => token.type === "list";
@@ -282,12 +287,14 @@ function sourceMarkup(content: string, startLine: number, baseBlocks = new Map<n
       line += lines(token.raw);
     }
   };
-  const tokens = markdown.lexer(content.replace(/\r\n|\r/g, "\n"));
+  const options = { ...markdown.defaults, breaks: !strictLineBreaks };
+  const tokens = markdown.lexer(content.replace(/\r\n|\r/g, "\n"), options);
   locate(tokens, startLine);
   const anchors = new Map<string, number>();
   const diagrams = new Map<string, string>();
   const bases = new Map<string, BaseCodeBlock>();
   const calloutMetadata = new Map<string, string>();
+  const calloutHeaders = new Map<number, CalloutHeader>();
   const noteLinks = new Map<string, { href: string; wiki: boolean }>();
   const noteLink = (html: string, href: string, wiki: boolean): string => {
     const id = crypto.randomUUID(); noteLinks.set(id, { href, wiki });
@@ -336,6 +343,8 @@ function sourceMarkup(content: string, startLine: number, baseBlocks = new Map<n
     const callout = parseCalloutHeader(token.text);
     const heading = /^<blockquote>\n<p(?:\s[^>]*)?>\[![^\]\n]+\][+-]?[ \t]*(.*?)(<br\s*\/?>\n?|\n|<\/p>)/i.exec(html);
     if (!callout || !heading) { return mark(html, token); }
+    const sourceLine = positions.get(token);
+    if (sourceLine !== undefined) { calloutHeaders.set(sourceLine, callout); }
     const escapeAttribute = (value: string): string => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
     const type = callout.type, defaultTitle = type.replaceAll("-", " ");
     const title = heading[1] || escapeAttribute(defaultTitle.slice(0, 1).toUpperCase() + defaultTitle.slice(1));
@@ -354,7 +363,7 @@ function sourceMarkup(content: string, startLine: number, baseBlocks = new Map<n
   renderer.image = ({ href, text, title }) => imageMarkup(href, text, false, title);
   markSource = mark;
   markNoteLink = noteLink;
-  try { return { html: markdown.parser(tokens, { ...markdown.defaults, renderer }), anchors, diagrams, bases, calloutMetadata, noteLinks }; }
+  try { return { html: markdown.parser(tokens, { ...options, renderer }), anchors, diagrams, bases, calloutMetadata, calloutHeaders, noteLinks }; }
   finally { markSource = null; markNoteLink = null; }
 }
 
@@ -374,7 +383,10 @@ export class ReadingView {
   private processors: ReturnType<typeof processRenderedMarkdown> | null = null;
   private unwatchProcessors: (() => void) | null = null;
   private unwatchCalloutColors: (() => void) | null = null;
+  private optionsObserver: (() => void) | null = null;
+  private unwatchOptions: (() => void) | null = null;
   private readonly embeds = new Set<NoteEmbed | BaseEmbed>();
+  private readonly linkMenus = new Set<Menu>();
   private missingWatch: Component | null = null;
   private embedsReady: Promise<void> = Promise.resolve();
   private search: ReadingSearch | null = null;
@@ -535,8 +547,13 @@ export class ReadingView {
 
   render(content: string, sourcePath: string): void {
     const root = this.app.vault.rootPath;
+    const preferences = readEditorOptions(key => this.app.configuration.get("app", key));
+    this.containerEl.classList.toggle("rtl", preferences.rightToLeft);
+    this.containerEl.classList.toggle("show-indentation-guide", preferences.showIndentGuide);
+    this.containerEl.setAttribute("dir", preferences.rightToLeft ? "rtl" : "ltr");
     const taskIntent = this.calloutTaskIntent, calloutInitial = taskIntent?.state(sourcePath, content) ?? undefined;
-    const key = JSON.stringify([root, sourcePath, content, markdownProcessorsVersion()]);
+    const properties = /^\ufeff?---(?:\r\n|\n|\r)/.test(content) ? preferences.propertiesInDocument : null;
+    const key = JSON.stringify([root, sourcePath, content, markdownProcessorsVersion(), preferences.strictLineBreaks, properties]);
     if (this.key === key) {
       if (calloutInitial && this.foldingContext?.source === content && !this.foldingContext.ready) { this.foldingContext.calloutInitial = calloutInitial; }
       queueMicrotask(() => { if (this.key === key && this.leaf) { this.refreshFolding(); } });
@@ -551,13 +568,13 @@ export class ReadingView {
     const start = cache.frontmatterPosition?.end.offset ?? 0;
     const footnotes = planFootnoteRendering(content, cache, crypto.randomUUID());
     const markup = sourceMarkup(footnotes.source.slice(start), content.slice(0, start).split(/\r\n|\n|\r/).length - 1,
-      new Map(baseCodeBlocks(content).map(block => [block.line, block])));
+      new Map(baseCodeBlocks(content).map(block => [block.line, block])), preferences.strictLineBreaks);
     let html = markup.html;
     const { anchors, diagrams, bases, calloutMetadata, noteLinks } = markup;
     if (footnotes.notes.length) {
       html += '<section class="footnotes" role="doc-endnotes" aria-label="Footnotes"><hr><ol>';
       for (const note of footnotes.notes) {
-        const body = sourceMarkup(note.source, note.definition.position.start.line);
+        const body = sourceMarkup(note.source, note.definition.position.start.line, undefined, preferences.strictLineBreaks);
         for (const [key, line] of body.anchors) { anchors.set(key, line); }
         for (const [key, source] of body.diagrams) { diagrams.set(key, source); }
         for (const [key, metadata] of body.calloutMetadata) { calloutMetadata.set(key, metadata); }
@@ -662,6 +679,11 @@ export class ReadingView {
     }
     const section = document.createElement("div");
     section.className = "markdown-preview-sizer markdown-preview-section";
+    if (start && preferences.propertiesInDocument === "source") {
+      const pre = document.createElement("pre"), code = document.createElement("code");
+      pre.className = "metadata-source-block"; pre.dataset.sourceLine = "0"; pre.setAttribute("aria-label", "Properties source");
+      code.className = "language-yaml"; code.textContent = content.slice(0, start); pre.appendChild(code); section.appendChild(pre);
+    }
     section.appendChild(fragment);
     this.containerEl.replaceChildren(section);
     this.unwatchCalloutColors = observeCalloutStyles(section);
@@ -729,10 +751,34 @@ export class ReadingView {
     // possess one of this render's opaque IDs or its retained source binding.
     for (const anchor of section.querySelectorAll<HTMLAnchorElement>("a[data-slopsidian-note-link]")) {
       const record = noteLinks.get(anchor.dataset.slopsidianNoteLink ?? ""); delete anchor.dataset.slopsidianNoteLink;
-      if (!record || !record.wiki && /^(?:https?:|mailto:|\/\/)/i.test(record.href)) { continue; }
+      if (!record) { continue; }
       const href = anchor.getAttribute("href"), wiki = anchor.dataset.slopsidianLink;
       const renderedFile = this.app.vault.getFileByPath?.(sourcePath);
       const renderedSource = this.app.workspace.sessions?.get(sourcePath)?.text ?? this.app.metadataCache.getDocument?.(sourcePath)?.text;
+      const showLinkMenu = (event: MouseEvent): void => {
+        if (event.defaultPrevented || !current() || !this.owns(anchor) || !anchor.isConnected) { return; }
+        const pane = this.leaf ?? this.app.workspace.leaves().find(leaf => leaf.view.containerEl.contains(this.containerEl));
+        const owner = pane ? capturePropertyNoteDragOwner(pane.view) : () => !this.component || this.component.isLoaded;
+        const document = anchor.ownerDocument, sectionOwner = section.parentElement;
+        const sourceCurrent = (): boolean => current() && owner() && this.sourcePath === sourcePath && section.parentElement === sectionOwner && sectionOwner === this.containerEl
+          && anchor.ownerDocument === document && anchor.isConnected && section.contains(anchor) && this.owns(anchor)
+          && anchor.getAttribute("href") === href && anchor.dataset.slopsidianLink === wiki
+          && (!this.component || this.component.isLoaded) && (!renderedFile || this.app.vault.getFileByPath(sourcePath) === renderedFile)
+          && (this.app.workspace.sessions.get(sourcePath)?.text ?? this.app.metadataCache.getDocument(sourcePath)?.text) === renderedSource;
+        if (!sourceCurrent()) { return; }
+        const menu = Menu.forEvent(event).setSourceGuard(sourceCurrent);
+        let destination: { path: string; subpath: string } | undefined;
+        const external = !record.wiki && /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(record.href);
+        if (!external) { try { destination = parseLinktext(record.href, !record.wiki); } catch { return; } }
+        setLinkContextSource(menu, { document, leaf: pane, current: sourceCurrent, destination });
+        menu.dom.dataset.markdownLinkMenu = sourcePath;
+        this.linkMenus.add(menu);menu.onHide(() => { this.linkMenus.delete(menu); });
+        if (external) { this.app.workspace.handleExternalLinkContextMenu(menu, record.href); }
+        else { this.app.workspace.handleLinkContextMenu(menu, record.href, sourcePath, pane); }
+      };
+      anchor.addEventListener("contextmenu", showLinkMenu);
+      this.noteLinkDrags.add(() => anchor.removeEventListener("contextmenu", showLinkMenu));
+      if (!record.wiki && /^(?:https?:|mailto:|\/\/)/i.test(record.href)) { continue; }
       this.noteLinkDrags.add(bindPropertyNoteDragSource(this.app, anchor, "internal-link", () => {
         const pane = this.leaf ?? this.app.workspace.leaves().find(leaf => leaf.view.containerEl.contains(this.containerEl));
         if (!pane || !renderedFile || renderedSource === undefined) { return null; }
@@ -794,7 +840,12 @@ export class ReadingView {
         && (this.keepSourceView || codeView?.currentMode === this && codeView.file === codeFile
           && Boolean(codeFile) && this.app.vault.getFileByPath(sourcePath) === codeFile && codeView.editor.getValue() === content
           && codeView.session === codeSession));
-    const callouts = this.leaf ? captureReadingCallouts(section, content) : { entries: [], message: null };
+    const sourceEpoch = getVaultSourceEpoch();
+    this.optionsObserver = () => {
+      if (getVaultSourceEpoch() === sourceEpoch && codeCurrent() && this.containerEl.isConnected) { this.render(content, sourcePath); }
+    };
+    this.unwatchOptions = observeEditorOptions(this.app, this.optionsObserver);
+    const callouts = this.leaf ? captureReadingCallouts(section, content, { headers: markup.calloutHeaders }) : { entries: [], message: null };
     const localCallouts = captureLocalReadingCallouts(section, localCalloutOriginals);
     if (this.leaf && (cache.headings.length || cache.listItems.length || callouts.entries.length || localCallouts.entries.length)) {
       const leaf = this.leaf, file = this.app.vault.getFileByPath(sourcePath);
@@ -1027,6 +1078,8 @@ export class ReadingView {
   }
 
   clear(): Promise<void> {
+    this.unwatchOptions?.(); this.unwatchOptions = null; this.optionsObserver = null;
+    for (const menu of this.linkMenus) { menu.hide(); } this.linkMenus.clear();
     for (const dispose of this.noteLinkDrags) { dispose(); } this.noteLinkDrags.clear();
     if (!this.calloutTaskIntent?.retain()) { this.calloutTaskIntent?.invalidate(); this.calloutTaskIntent = null; }
     this.closeSearch(false);
@@ -1092,7 +1145,19 @@ export class ReadingView {
       return;
     }
     const bytes = Uint8Array.from(atob(resource.base64), character => character.charCodeAt(0));
-    const url = URL.createObjectURL(new Blob([bytes], { type: resource.contentType }));
+    const vector = resource.contentType.split(";")[0] === "image/svg+xml" ? sanitizeSvg(bytes.buffer) : null;
+    if (vector) {
+      image.dataset.svgSanitized = "true";
+      if (vector.removed.length) {
+        image.dataset.svgBlocked = vector.removed.join(", ");
+        const notice = image.ownerDocument.createElement("span");
+        notice.className = "reading-embed-warning"; notice.setAttribute("role", "status");
+        notice.textContent = file.name + ": removed from display: " + vector.removed.join(", ");
+        image.setAttribute("aria-description", notice.textContent);
+        image.insertAdjacentElement("afterend", notice);
+      }
+    }
+    const url = URL.createObjectURL(new Blob([vector ? vector.markup : bytes], { type: resource.contentType }));
     this.urls.add(url);
     if (resource.contentType.startsWith("audio/")) {
       const player = document.createElement("audio");

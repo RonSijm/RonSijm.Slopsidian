@@ -1,0 +1,133 @@
+{
+  "version": "v5",
+  "originalCalls": 1,
+  "forbiddenCalls": 0,
+  "raw": {
+    "schemaVersion": 3,
+    "action": {
+      "delivery": "method",
+      "kind": "direct-create",
+      "ownerToken": "null-window"
+    },
+    "observationMode": "dom-unavailable-direct-method",
+    "unavailableReason": "captured-document-has-null-defaultView",
+    "initial": {
+      "label": "before-original-direct-method-in-retired-document",
+      "at": 1,
+      "identity": {
+        "modal": 1,
+        "heldReview": 2,
+        "globalModal": 1,
+        "globalReview": 2,
+        "modalReview": 2,
+        "sameGlobalModal": true,
+        "sameModalReview": true,
+        "sameWriterState": true,
+        "sameInstalledWriter": true,
+        "runOwner": null
+      },
+      "modal": {
+        "open": false,
+        "connected": false,
+        "sameCapturedDocument": true,
+        "loading": false,
+        "busy": false,
+        "terminal": false,
+        "stale": false,
+        "pending": 0,
+        "cleanupErrorsCount": 0,
+        "cleanupErrors": [],
+        "status": "retired",
+        "actionText": "Create note"
+      },
+      "review": {
+        "id": 2,
+        "started": false,
+        "closed": true,
+        "creating": false,
+        "receipt": {
+          "path": "Rows/retired.md",
+          "attempted": false,
+          "completed": false,
+          "document": null
+        }
+      },
+      "currentModalReview": null,
+      "writer": {
+        "callsCount": 0,
+        "acksCount": 0
+      },
+      "unavailableReason": "captured-document-has-null-defaultView"
+    },
+    "final": {
+      "label": "after-original-direct-method-and-expected-error-handling",
+      "at": 2,
+      "identity": {
+        "modal": 1,
+        "heldReview": 2,
+        "globalModal": 1,
+        "globalReview": 2,
+        "modalReview": 2,
+        "sameGlobalModal": true,
+        "sameModalReview": true,
+        "sameWriterState": true,
+        "sameInstalledWriter": true,
+        "runOwner": null
+      },
+      "modal": {
+        "open": false,
+        "connected": false,
+        "sameCapturedDocument": true,
+        "loading": false,
+        "busy": false,
+        "terminal": false,
+        "stale": false,
+        "pending": 0,
+        "cleanupErrorsCount": 0,
+        "cleanupErrors": [],
+        "status": "retired",
+        "actionText": "Create note"
+      },
+      "review": {
+        "id": 2,
+        "started": true,
+        "closed": true,
+        "creating": false,
+        "receipt": {
+          "path": "Rows/retired.md",
+          "attempted": false,
+          "completed": false,
+          "document": null
+        }
+      },
+      "currentModalReview": null,
+      "writer": {
+        "callsCount": 0,
+        "acksCount": 0
+      },
+      "unavailableReason": "captured-document-has-null-defaultView"
+    },
+    "events": [],
+    "geometry": [],
+    "probeErrors": [],
+    "droppedEvents": 0,
+    "pendingPosttasks": [],
+    "notice": {
+      "observationMode": "unavailable",
+      "reason": "captured-document-has-null-defaultView",
+      "records": [],
+      "errors": [],
+      "dropped": 0,
+      "errorDropped": 0,
+      "bindings": 0,
+      "bindingDropped": 0,
+      "initialContainerCount": null
+    },
+    "limits": {
+      "events": 0,
+      "geometryFrames": 0,
+      "noticeRecords": 0
+    },
+    "scope": "Retired document has no window. Only passive scalar controller/review/receipt/writer fields are recorded before/after the unchanged original direct method operation. No DOM observation, listeners, timers, rAF, rect/visibility reads or window API is attempted; this is not a fabricated complete DOM observation."
+  }
+}

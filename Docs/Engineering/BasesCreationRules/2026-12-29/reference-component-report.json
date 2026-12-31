@@ -1,0 +1,335 @@
+{
+  "status": "passed",
+  "version": "1.12.7",
+  "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+  "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+  "kind": "Unmodified retained Obsidian New-menu function and original async/path helpers executed against synthetic in-memory Vault, FileManager, query/inference and UI adapters. This tests that component placement/property-precedence control flow; it is not the whole original application, original filter parser/evaluator, native storage or OS UI.",
+  "function": {
+    "at": 2322561,
+    "end": 2324181,
+    "sha256": "fd18682be9be819e0a8ecc8f86b6bcb6e752294ce07e853281e28716376b45ac",
+    "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js"
+  },
+  "helpers": {
+    "y": {
+      "at": 257249,
+      "end": 257542,
+      "sha256": "90e9def6107b0c58217c26e168d44602bb462c03785721bc1bc035bbc2ce6f21"
+    },
+    "b": {
+      "at": 257542,
+      "end": 258625,
+      "sha256": "290e79d8ad70a3ba2e8ed9e02d515ba39aca141332c0d436c6da4263acda9254"
+    },
+    "cu": {
+      "at": 561423,
+      "end": 561472,
+      "sha256": "c35173f1ad4763d91605aaa136c7636821ac8c2a8b26c74f345ab5cfa49140fe"
+    },
+    "uu": {
+      "at": 561472,
+      "end": 561567,
+      "sha256": "f88f0e4d06c61fc93032360af74e8c08cea28399f0a791cfa8f3385c373b2ad2"
+    },
+    "tu": {
+      "at": 560836,
+      "end": 560876,
+      "sha256": "c8bfa3c83c4c7235cd383ece171d6260db4c2cfa01cd2f7fcd398d5f7c543987"
+    },
+    "ou": {
+      "at": 561088,
+      "end": 561188,
+      "sha256": "3ffc80477ea37120fb7f809d5c39768570b07f14417e8ccaa596f63073d09612"
+    },
+    "nu": {
+      "at": 560876,
+      "end": 560944,
+      "sha256": "eeba205ccead4eb66aea89ebbafd7171d2ea7f71f1a447a34d2db67d7a5354b3"
+    }
+  },
+  "cases": [
+    {
+      "fixture": {
+        "name": "explicit folder beats template and inference",
+        "folder": "Chosen",
+        "template": "Templates/Seed.md",
+        "present": true,
+        "inferred": "Rows"
+      },
+      "native": {
+        "creates": [
+          {
+            "path": "Chosen/Created.md",
+            "body": ""
+          }
+        ],
+        "inference": [],
+        "properties": {
+          "status": "from-template",
+          "nested": {
+            "keep": true
+          },
+          "tags": [
+            "alpha",
+            "β"
+          ]
+        },
+        "parents": []
+      },
+      "slopsidianFolder": "Chosen",
+      "expectedPath": "Chosen/Created.md",
+      "matched": true
+    },
+    {
+      "fixture": {
+        "name": "explicit root beats template and inference",
+        "folder": "/",
+        "template": "Templates/Seed.md",
+        "present": true,
+        "inferred": "Rows"
+      },
+      "native": {
+        "creates": [
+          {
+            "path": "Created.md",
+            "body": ""
+          }
+        ],
+        "inference": [],
+        "properties": {
+          "status": "from-template",
+          "nested": {
+            "keep": true
+          },
+          "tags": [
+            "alpha",
+            "β"
+          ]
+        },
+        "parents": []
+      },
+      "slopsidianFolder": "",
+      "expectedPath": "Created.md",
+      "matched": true
+    },
+    {
+      "fixture": {
+        "name": "template parent beats inference",
+        "folder": "",
+        "template": "Templates/Seed.md",
+        "present": true,
+        "inferred": "Rows"
+      },
+      "native": {
+        "creates": [
+          {
+            "path": "Templates/Created.md",
+            "body": ""
+          }
+        ],
+        "inference": [],
+        "properties": {
+          "status": "from-template",
+          "nested": {
+            "keep": true
+          },
+          "tags": [
+            "alpha",
+            "β"
+          ]
+        },
+        "parents": []
+      },
+      "slopsidianFolder": "Templates",
+      "expectedPath": "Templates/Created.md",
+      "matched": true
+    },
+    {
+      "fixture": {
+        "name": "root template falls through to inference",
+        "folder": "",
+        "template": "Seed.md",
+        "present": true,
+        "inferred": "Rows"
+      },
+      "native": {
+        "creates": [
+          {
+            "path": "Rows/Created.md",
+            "body": ""
+          }
+        ],
+        "inference": [
+          false
+        ],
+        "properties": {
+          "status": "from-template",
+          "nested": {
+            "keep": true
+          },
+          "tags": [
+            "alpha",
+            "β"
+          ]
+        },
+        "parents": []
+      },
+      "slopsidianFolder": "Rows",
+      "expectedPath": "Rows/Created.md",
+      "matched": true
+    },
+    {
+      "fixture": {
+        "name": "root template falls through to normal preference",
+        "folder": "",
+        "template": "Seed.md",
+        "present": true,
+        "inferred": ""
+      },
+      "native": {
+        "creates": [
+          {
+            "path": "General/Created.md",
+            "body": ""
+          }
+        ],
+        "inference": [
+          false
+        ],
+        "properties": {
+          "status": "from-template",
+          "nested": {
+            "keep": true
+          },
+          "tags": [
+            "alpha",
+            "β"
+          ]
+        },
+        "parents": [
+          "Bases/Catalog.base"
+        ]
+      },
+      "slopsidianFolder": null,
+      "expectedPath": "General/Created.md",
+      "matched": true
+    },
+    {
+      "fixture": {
+        "name": "missing template falls back to filter properties",
+        "folder": "",
+        "template": "Templates/Missing.md",
+        "present": false,
+        "inferred": "Rows"
+      },
+      "native": {
+        "creates": [
+          {
+            "path": "Rows/Created.md",
+            "body": ""
+          }
+        ],
+        "inference": [
+          false,
+          true
+        ],
+        "properties": {
+          "status": "from-filter",
+          "enabled": false
+        },
+        "parents": []
+      },
+      "slopsidianFolder": "Rows",
+      "expectedPath": "Rows/Created.md",
+      "matched": true
+    },
+    {
+      "fixture": {
+        "name": "configured folder and missing template",
+        "folder": "Chosen",
+        "template": "Templates/Missing.md",
+        "present": false,
+        "inferred": "Rows"
+      },
+      "native": {
+        "creates": [
+          {
+            "path": "Chosen/Created.md",
+            "body": ""
+          }
+        ],
+        "inference": [
+          true
+        ],
+        "properties": {
+          "status": "from-filter",
+          "enabled": false
+        },
+        "parents": []
+      },
+      "slopsidianFolder": "Chosen",
+      "expectedPath": "Chosen/Created.md",
+      "matched": true
+    },
+    {
+      "fixture": {
+        "name": "inferred folder without a template",
+        "folder": "",
+        "template": "",
+        "present": false,
+        "inferred": "Rows"
+      },
+      "native": {
+        "creates": [
+          {
+            "path": "Rows/Created.md",
+            "body": ""
+          }
+        ],
+        "inference": [
+          false,
+          true
+        ],
+        "properties": {
+          "status": "from-filter",
+          "enabled": false
+        },
+        "parents": []
+      },
+      "slopsidianFolder": "Rows",
+      "expectedPath": "Rows/Created.md",
+      "matched": true
+    },
+    {
+      "fixture": {
+        "name": "empty inferred folder uses normal preference",
+        "folder": "",
+        "template": "",
+        "present": false,
+        "inferred": ""
+      },
+      "native": {
+        "creates": [
+          {
+            "path": "General/Created.md",
+            "body": ""
+          }
+        ],
+        "inference": [
+          false,
+          true
+        ],
+        "properties": {
+          "status": "from-filter",
+          "enabled": false
+        },
+        "parents": [
+          "Bases/Catalog.base"
+        ]
+      },
+      "slopsidianFolder": null,
+      "expectedPath": "General/Created.md",
+      "matched": true
+    }
+  ]
+}

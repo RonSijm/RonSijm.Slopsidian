@@ -1,0 +1,29 @@
+{
+  "failed": [
+    {
+      "status": "excluded-before-application-launch",
+      "case": "native-parity-1",
+      "log": ".runtime/roadmap-next-2026-12-30/files-main-c2/native-parity-1.log",
+      "logSha256": "b6c9ff3ce9085ed1d3ffd008da15c9495800dbc6b0fa0797844c06f13132d352",
+      "reason": "Configuration preparation read a nonexistent package-manifest.json; the subsequent wrapper invocation failed at the missing config import before any application code/fixture/host launch.",
+      "outputExists": false,
+      "sourceFingerprint": "90b33c2c45d592267e24b65bc9339612e1dbff4fe133d4c90117fd2d1654784f"
+    }
+  ],
+  "collectorRevision": {
+    "path": ".runtime/roadmap-next-2026-12-30/files-main-c2/files-main-config.mjs",
+    "beforeSha256": "853c3e2233ccba5768a69006600254f301bd9f1b85118db2f071ff0159497c09",
+    "afterSha256": "7ab9cb501f83f19cbd203a4c21af46e5b71935d2426af4ca7d9d0e9adb5cda18",
+    "changes": [
+      {
+        "before": "join(packageWork, 'package-manifest.json')",
+        "after": "join(packageWork, 'out/release-manifest.json')"
+      },
+      {
+        "before": "join(webOutput, 'core-verification.json')",
+        "after": "join(webOutput, 'wwwroot/core-verification.json')"
+      }
+    ],
+    "limits": "Asset locators only; no source/assertion/error/normal-exit changes. Both bytes retained. C1 untouched."
+  }
+}

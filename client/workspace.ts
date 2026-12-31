@@ -2,11 +2,13 @@ import { Transaction, type EditorState, type Extension } from "@codemirror/state
 import { isolateHistory } from "@codemirror/commands";
 import type CodeMirror from "codemirror";
 import type { App } from "./app";
+import { canUseNativeFiles, captureNativeFileAction } from "./native-file-actions";
 import { copyViewData, requestJson, validateViewType, writeJson, type FileEntry, type LeafLayout, type MarkdownEditingMode, type MarkdownMode, type SidebarLayout, type SplitLayout, type TabsLayout, type VaultDocument, type ViewState, type ViewStateResult, type WorkspaceLayout } from "./contracts";
 import { element, reportError } from "./dom";
 import { Editor } from "./editor";
 import { EditorView } from "@codemirror/view";
 import { readEditorDefaultPreferences } from "./editor-defaults";
+import { editorOption } from "./editor-options";
 import { moveFoldPreferences } from "./fold-state-storage";
 import { metadataCollapseState, moveMetadataCollapsePreferences } from "./property-presentation";
 import { Events } from "./events";
@@ -18,18 +20,26 @@ import { mediaSubpathKind, parsePdfSubpath, parseVideoSubpath } from "./media-po
 import { EmptyView, FileView, ItemView, TextFileView, UnavailableView, View, type ViewCreator } from "./views";
 import type { HoverLinkSource } from "./hover";
 import { Menu } from "./menu";
-import { livePreview, refreshLivePreviewMetadata } from "./live-preview";
+import { appendMarkdownFormattingMenu, captureEditorMenuOwner, canFormatMarkdownView } from "./editor-formatting-menu";
+import { appendInternalLinkContextMenu, appendExternalLinkContextMenu } from "./link-context-menu";
+import { appendMarkdownTokenMenu } from "./editor-context-menu";
+import { livePreview, refreshLivePreviewMetadata, refreshLivePreviewPreferences } from "./live-preview";
 import { MetadataEditor } from "./properties";
 import { canExportNote } from "./print-export-availability";
 import { syncWorkspaceChildren } from "./workspace-dom";
 import { WorkspaceTabDrag } from "./workspace-tab-drag";
+import { tabGroupMenuButton } from "./workspace-tab-group";
+import { retireLeafMenuIntent } from "./leaf-menu-intent";
+import { StackedTabsPresentation } from "./workspace-stacked-tabs";
+import { createTabCloseAction, type TabCloseAction, type TabCloseMode } from "./workspace-tab-close";
+import { historyMenuOwner, installHistoryMenu } from "./workspace-history-menu";
 import { WorkspacePaneResize } from "./workspace-pane-resize";
 import { selectLinkedPane } from "./workspace-link-target";
 import { paneDimensions, resizedPaneDimensions } from "./workspace-pane-size";
 import { prepareOriginalWorkspace, readOriginalWorkspace, startupWorkspace } from "./workspace-startup";
 import { Notice } from "./ui";
 import { RecentFiles, type RecentFilesOptions } from "./recent-files";
-import { HISTORY_VIEW_ID, captureEntry, refreshEntry, locationState, parseHistory, pruneEntries, readLocation, recordNavigation, serializeHistory, stepHistory, sameLocation, type NavigationEntry, type ParsedHistory } from "./workspace-history";
+import { HISTORY_VIEW_ID, captureEntry, capturePresentation, refreshEntry, locationState, parseHistory, pruneEntries, readLocation, recordNavigation, serializeHistory, stepHistory, sameLocation, type NavigationEntry, type ParsedHistory } from "./workspace-history";
 import { GROUPS_VIEW_ID, GROUP_ID, groupMembers, newGroupId, parseGroups, planLinkedNavigation, serializeGroups, type GroupMember, type LinkedResult } from "./workspace-groups";
 import { MAX_POPOUTS, PopoutError, WINDOWS_VIEW_ID, collectLeaves, createWindowPopoutHost, desktopPopoutBridge, foldWindowsIntoMain, layoutIds, parseWindows, reconcilePending, type PendingWindow, serializeWindows, validBounds, type DesktopPopoutBridge, type ParsedWindows, type PopoutHost, type PopoutSurface, type WindowBounds, type WindowState } from "./workspace-window";
 
@@ -44,6 +54,22 @@ export interface MarkdownFileInfo {
   readonly editor: Editor;
 }
 
+export interface NavigationSaveReceipt {
+  readonly root: string | null;
+  readonly previous: VaultDocument;
+  readonly document: VaultDocument;
+  readonly text: string;
+}
+export interface NavigationSaveTransition {
+  readonly view: MarkdownView;
+  readonly session: MarkdownView["session"];
+  readonly receipt: NavigationSaveReceipt;
+  readonly editorDocument: Editor["cm"]["state"]["doc"];
+  readonly selection: Editor["cm"]["state"]["selection"];
+}
+type NavigationOwnerGuard = (request?: symbol, transition?: NavigationSaveTransition) => boolean;
+type OpeningViewGuard = (transition?: NavigationSaveTransition) => void;
+
 class DocumentSession {
   readonly leaves = new Set<MarkdownView>();
   readonly originRoot: string | null;
@@ -51,6 +77,7 @@ class DocumentSession {
   dirty = false;
   private saving: Promise<void> | null = null;
   private reloadDepth = 0;
+  private lastSaveReceipt: NavigationSaveReceipt | null = null;
 
   constructor(private readonly workspace: Workspace, public document: VaultDocument) {
     this.originRoot = workspace.app.vault.rootPath;
@@ -74,12 +101,15 @@ class DocumentSession {
     this.workspace.app.markdownAutosave?.changed(this);
   }
 
-  async save(automatic = false): Promise<void> {
+  async save(automatic = false, acknowledged?: (receipt: NavigationSaveReceipt) => void): Promise<void> {
+    const previousReceipt = this.lastSaveReceipt;
+    const report = (): void => { if (this.lastSaveReceipt && this.lastSaveReceipt !== previousReceipt) { acknowledged?.(this.lastSaveReceipt); } };
     this.workspace.app.markdownAutosave?.cancel(this);
     while (this.saving) {
       await this.saving;
     }
     if (!this.dirty) {
+      report();
       return;
     }
     const operation = this.persist(automatic);
@@ -88,6 +118,7 @@ class DocumentSession {
     try {
       await operation;
       this.workspace.app.markdownAutosave?.saved(this);
+      report();
     } catch (error) {
       this.workspace.app.markdownAutosave?.failed(this, error);
       throw error;
@@ -104,9 +135,14 @@ class DocumentSession {
         throw new Error("This note no longer belongs to the selected workspace. Its unsaved text was retained.");
       }
       if (automatic && !this.workspace.app.markdownAutosave?.allows(this)) { return; }
-      const text = this.text;
-      const saved = await this.workspace.app.vault.writeDocument(this.document.file.path, text, this.document.version, false);
-      this.document = { ...saved, hasBom: saved.hasBom ?? this.document.hasBom ?? false };
+      const text = this.text, previous = this.document;
+      const saved = await this.workspace.app.vault.writeDocument(previous.file.path, text, previous.version, false);
+      if (this.document !== previous || this.originRoot !== this.workspace.app.vault.rootPath || this.workspace.sessions.get(previous.file.path) !== this
+        || saved.file.path !== previous.file.path || saved.content !== text) {
+        throw new Error("The note's saved owner changed while saving. The acknowledged file was retained; refresh its current owner before navigating.");
+      }
+      this.document = { ...saved, hasBom: saved.hasBom ?? previous.hasBom ?? false };
+      this.lastSaveReceipt = Object.freeze({ root: this.originRoot, previous, document: this.document, text });
       this.dirty = this.text !== text;
       for (const leaf of this.leaves) {
         leaf.leaf.updateHeader();
@@ -222,18 +258,31 @@ export class MarkdownView extends TextFileView {
       }
     });
     this.registerDomEvent(this.sourceEl, "contextmenu", event => {
-      if (!(event instanceof MouseEvent) || !this.file || this.getMode() !== "source" || this.app.changingVault || this.leaf.workspace.isChangingFiles) { return; }
+      const Mouse = (this.sourceEl.ownerDocument.defaultView as (Window & typeof globalThis) | null)?.MouseEvent;
+      if (event.defaultPrevented || !Mouse || !(event instanceof Mouse) || !this.file || this.getMode() !== "source" || this.app.changingVault || this.leaf.workspace.isChangingFiles) { return; }
       const menu = Menu.forEvent(event);
+      const current = captureEditorMenuOwner(this);
+      menu.setSourceGuard(current);
       this.contextMenus.add(menu);
       menu.onHide(() => { this.contextMenus.delete(menu); });
       menu.dom.dataset.editorMenu = this.file.path;
+      const RealmElement = (this.sourceEl.ownerDocument.defaultView as (Window & typeof globalThis) | null)?.Element;
+      const target = RealmElement && event.target instanceof RealmElement ? event.target : null;
+      const field = target?.closest<HTMLElement>("[data-table-input]") ?? undefined;
+      const tableCell = Boolean(field && field.ownerDocument === this.sourceEl.ownerDocument && this.editor.cm.dom.contains(field));
+      const token = tableCell ? null : appendMarkdownTokenMenu(menu, this, event, current);
+      appendMarkdownFormattingMenu(menu, this, current, { formatting: token === null, tableCell, tableCellField: tableCell ? field : undefined });
       for (const action of ["cut", "copy", "paste"] as const) {
-        menu.addItem(item => item.setTitle(action[0].toUpperCase() + action.slice(1)).setSection("clipboard")
-          .onClick(() => this.editClipboard(action)).setDisabled(action !== "paste" && !this.editor.getSelection()));
+        menu.addItem(item => item.setTitle(action[0].toUpperCase() + action.slice(1)).setIcon(action === "cut" ? "scissors" : action === "copy" ? "copy" : "clipboard-check").setSection("clipboard")
+          .onClick(() => {
+            if (!current()) { throw new Error("This editor or selection changed. Open its menu again."); }
+            return this.editClipboard(action, current);
+          }).setDisabled(action !== "copy" && !this.editor.canReplace() || action !== "paste" && !this.editor.getSelection()));
       }
-      menu.addItem(item => item.setTitle("Select all").setSection("selection").onClick(() => {
+      menu.addItem(item => item.setTitle("Select all").setIcon("box-select").setSection("clipboard").onClick(() => {
+        if (!current()) { throw new Error("This editor or selection changed. Open its menu again."); }
         this.editor.setSelection({ line: 0, ch: 0 }, { line: this.editor.lastLine(), ch: this.editor.getLine(this.editor.lastLine()).length });
-        this.editor.focus();
+        if (this.app.workspace.activeLeaf === this.leaf && this.leaf.view === this) { this.editor.focus(); }
       }));
       this.app.workspace.trigger("editor-menu", menu, this.editor, this);
     });
@@ -247,7 +296,7 @@ export class MarkdownView extends TextFileView {
       this.app.metadataCache.on("changed", file => { if (file === this.file) { this.updateMetadata(); } }),
       this.app.metadataTypeManager.on("changed", () => this.metadataEditor.render(true)),
       this.app.workspace.on("editor-change", (_editor, view) => { if (view === this) { this.updateMetadata(); } }),
-      this.app.core.on("changed", () => this.updateMetadata()),
+      this.app.core.on("changed", () => { this.updateMetadata(); this.refreshEditorPresentation(); }),
     ]) { this.registerEvent(reference); }
     for (const [plugin, extensions] of leaf.workspace.editorExtensions) {
       this.editor.addExtension(plugin, extensions);
@@ -260,7 +309,8 @@ export class MarkdownView extends TextFileView {
     this.contextMenus.clear();
   }
 
-  private async editClipboard(action: "copy" | "cut" | "paste"): Promise<void> {
+  private async editClipboard(action: "copy" | "cut" | "paste", current: () => boolean): Promise<void> {
+    if (!current() || action !== "copy" && !canFormatMarkdownView(this)) { throw new Error("This editor or selection is no longer available for clipboard actions."); }
     if (!this.file || !this.isLoaded || this.getMode() !== "source" || this.app.changingVault || this.leaf.workspace.isChangingFiles
       || !this.leaf.workspace.leaves().some(leaf => leaf.view === this)) {
       throw new Error("This source editor is no longer available for clipboard actions.");
@@ -278,7 +328,7 @@ export class MarkdownView extends TextFileView {
       await clipboard.writeText(this.editor.getSelection());
       if (action === "copy") { return; }
     }
-    if (!this.isLoaded || this.file !== file || this.app.vault.rootPath !== root || this.getMode() !== "source" || this.app.changingVault || this.leaf.workspace.isChangingFiles
+    if (!current() || !canFormatMarkdownView(this) || !this.isLoaded || this.file !== file || this.app.vault.rootPath !== root || this.getMode() !== "source" || this.app.changingVault || this.leaf.workspace.isChangingFiles
       || !this.leaf.workspace.leaves().some(leaf => leaf.view === this) || this.editor.getValue() !== text || !this.editor.cm.state.selection.eq(selection)) {
       throw new Error("The editor or selection changed during clipboard access. No text was replaced.");
     }
@@ -287,7 +337,7 @@ export class MarkdownView extends TextFileView {
         annotations: [Transaction.userEvent.of(action === "paste" ? "input.paste" : "delete.cut"), isolateHistory.of("full")],
       });
     }
-    this.editor.focus();
+    if (this.app.workspace.activeLeaf === this.leaf && this.file === file && canFormatMarkdownView(this)) { this.editor.focus(); }
   }
 
   override get data(): string { return this.session?.text ?? ""; }
@@ -470,15 +520,15 @@ export class MarkdownView extends TextFileView {
       this.refreshReading();
     }
   }
-  revealLine(line: number): void {
+  revealLine(line: number, focus = true): void {
     this.scrollCleanup?.();
     if (this.mode === "preview") { this.editor.releaseReadingSelection(); }
     this.editor.setCursor({ line, ch: 0 });
     if (this.mode === "preview") {
-      this.reading.revealLine(line);
+      this.reading.revealLine(line, focus);
     } else {
       this.editor.scrollIntoView({ from: { line, ch: 0 }, to: { line, ch: 0 } }, true);
-      this.editor.focus();
+      if (focus) { this.editor.focus(); }
     }
   }
   revealHeading(subpath: string): void { this.reading.revealHeading(subpath); }
@@ -509,7 +559,18 @@ export class MarkdownView extends TextFileView {
     this.updateMetadataVisibility();
   }
   private updateMetadataVisibility(): void {
-    this.metadataEditor.contentEl.hidden = !this.file || this.getEditingMode() === "source" || !this.app.core.isEnabled("properties") || !this.metadataEditor.shouldShowInDocument;
+    const visible = editorOption("propertiesInDocument", this.app.configuration.get("app", "propertiesInDocument")).value === "visible";
+    this.metadataEditor.contentEl.hidden = !this.file || !visible || this.getEditingMode() === "source" || !this.app.core.isEnabled("properties") || !this.metadataEditor.shouldShowInDocument;
+  }
+  /** Refresh presentation on the same note/editor owners after an accepted configuration change. */
+  refreshEditorPresentation(): void {
+    const file = this.file, workspace = this.leaf.workspace;
+    if (!file || this.app.changingVault || this.app.workspace !== workspace || this.leaf.view !== this
+      || this.app.vault.getFileByPath(file.path) !== file || !this.containerEl.isConnected) { return; }
+    this.updateMetadataVisibility();
+    this.configureLivePreview();
+    if (!refreshLivePreviewPreferences(this.editor.cm)) { workspace.deferVaultLivePreview(this); }
+    this.refreshReading();
   }
   resetLivePreview(): void {
     this.previewKey = "";
@@ -611,6 +672,7 @@ export class WorkspaceLeaf extends Events {
     });
     this.containerEl.addEventListener("auxclick", event => { if (event.button === 3 || event.button === 4) { event.preventDefault(); } });
     this.tabHeaderEl.className = "workspace-tab-header";
+    this.tabHeaderEl.id = "workspace-tab-" + id;
     this.tabHeaderEl.dataset.tabId = id;
     this.tabHeaderEl.setAttribute("role", "tab");
     this.tabHeaderEl.addEventListener("click", () => workspace.activateLeaf(this).catch(reportError));
@@ -641,6 +703,8 @@ export class WorkspaceLeaf extends Events {
     this.navigation.className = "view-header-nav-buttons";
     this.backButton = iconButton("arrow-left", "Back", () => workspace.navigate(this, -1).catch(reportError));
     this.forwardButton = iconButton("arrow-right", "Forward", () => workspace.navigate(this, 1).catch(reportError));
+    installHistoryMenu(this.backButton, this, -1);
+    installHistoryMenu(this.forwardButton, this, 1);
     for (const [button, label, id] of [[this.backButton, "Back", "workspace:go-back"], [this.forwardButton, "Forward", "workspace:go-forward"]] as const) {
       // Tooltips read the manager's active binding at hover/focus time so overrides and cleared defaults are reflected.
       const refresh = (): void => {
@@ -675,9 +739,9 @@ export class WorkspaceLeaf extends Events {
     return this.parent.getRoot();
   }
 
-  /** A selected tab can remain visible while another split pane is active. */
+  /** Selected or actually exposed stacked panes can remain visible in an inactive group. */
   isVisible(): boolean {
-    return this.parent.children[this.parent.currentTab] === this && this.view.isLoaded
+    return (this.parent.isStacked || this.parent.children[this.parent.currentTab] === this) && !this.containerEl.classList.contains("is-stack-hidden") && this.view.isLoaded
       && this.containerEl.isConnected && this.containerEl.checkVisibility();
   }
 
@@ -707,7 +771,14 @@ export class WorkspaceLeaf extends Events {
   }
 
   async openFile(file: TFile, state?: { active?: boolean; eState?: unknown }): Promise<void> {
-    await this.workspace.openInLeaf(this, file, state?.active !== false);
+    if (file.vault === this.workspace.app.vault && !this.workspace.viewTypeForExtension(file.extension) && canUseNativeFiles(this.workspace.app)
+      && !(this.view instanceof FileView && this.view.canAcceptExtension(file.extension))) {
+      const captured = captureNativeFileAction(this.workspace.app, file, "open", this.view.containerEl.ownerDocument, this);
+      if (!captured) { throw new Error("The requested native file is no longer available."); }
+      await captured.run();
+      return;
+    }
+    await this.workspace.openInLeaf(this, file, state?.active ?? this.workspace.activeLeaf === this);
     if (state?.eState !== undefined) { this.view.setEphemeralState(state.eState); }
   }
 
@@ -717,7 +788,7 @@ export class WorkspaceLeaf extends Events {
   }
 
   async setViewState(state: ViewState, eState?: unknown): Promise<void> {
-    await this.workspace.setLeafState(this, state);
+    await this.workspace.setLeafState(this, state.active === undefined ? { ...state, active: false } : state);
     if (eState !== undefined) { this.view.setEphemeralState(eState); }
   }
   getEphemeralState(): Record<string, unknown> { return this.view.getEphemeralState(); }
@@ -767,19 +838,22 @@ export class WorkspaceLeaf extends Events {
     }
   }
   private homeDocument: Document | null = null;
+  private homeView: View | null = null;
   /** Tell the view when its container moved between the main window and a popout. */
   syncDocument(): void {
     if (!this.view.containerEl.isConnected) { return; }
     const doc = this.view.containerEl.ownerDocument;
-    if (doc === this.homeDocument) { return; }
-    const first = this.homeDocument === null;
+    if (doc === this.homeDocument && this.view === this.homeView) { return; }
+    const firstOrSameDocument = this.homeDocument === null || doc === this.homeDocument;
     this.homeDocument = doc;
-    if (first && doc === document) { return; }
+    this.homeView = this.view;
+    if (firstOrSameDocument && doc === document) { return; }
     try { this.view.onWindowMoved(doc); } catch (error) { reportError(error); }
   }
   togglePinned(): void { this.setPinned(!this.pinned); }
   setPinned(pinned: boolean): void {
     if (typeof pinned !== "boolean") { throw new Error("A tab's pinned state must be Boolean."); }
+    if (this.pinned !== pinned) { retireLeafMenuIntent(this); }
     this.pinned = pinned;
     this.trigger("pinned-change", pinned);
     this.updateHeader();
@@ -838,10 +912,15 @@ export class WorkspaceTabs {
   dimension?: number;
   readonly containerEl = document.createElement("div");
   readonly headerEl = document.createElement("div");
+  private readonly tabHeadersEl = document.createElement("div");
   readonly children: WorkspaceLeaf[] = [];
   currentTab = 0;
+  isStacked = false;
   private readonly contentEl = document.createElement("div");
   private readonly newTabButton: HTMLButtonElement;
+  private readonly menuButton: HTMLButtonElement;
+  private readonly stackedPresentation: StackedTabsPresentation;
+  private revealedTab?: WorkspaceLeaf;
 
   constructor(readonly workspace: Workspace, public parent: WorkspaceSplit, readonly id: string = crypto.randomUUID()) {
     this.containerEl.className = "workspace-tabs";
@@ -849,22 +928,33 @@ export class WorkspaceTabs {
     this.headerEl.className = "workspace-tab-header-container";
     this.headerEl.setAttribute("role", "tablist");
     this.headerEl.setAttribute("aria-label", "Open notes");
+    this.tabHeadersEl.className = "workspace-tab-header-container-inner";
     this.contentEl.className = "workspace-tab-container";
     this.newTabButton = iconButton("plus", "New tab (Ctrl+T)", () => {
       const leaf = workspace.createTab(this);
       workspace.setActiveLeaf(leaf);
     });
     this.newTabButton.dataset.workspaceAction = "new-tab";
+    this.menuButton = tabGroupMenuButton(this);
+    this.stackedPresentation = new StackedTabsPresentation(this, this.contentEl);
     this.containerEl.append(this.headerEl, this.contentEl);
     workspace.tabDrag.installGroup(this);
   }
 
   getRoot(): WorkspaceSplit { return this.parent.getRoot(); }
+  get tabContainerEl(): HTMLElement { return this.contentEl; }
+  get tabHeaderContainerEl(): HTMLElement { return this.tabHeadersEl; }
+  setStacked(stacked: boolean): void { this.workspace.setStackedTabs(this, stacked); }
+  updateStackedTabs(): void { this.stackedPresentation.update(); }
 
   render(): void {
     this.containerEl.dataset.workspaceRegion = this.getRoot() instanceof WorkspaceSidedock ? "sidebar" : "main";
-    syncWorkspaceChildren(this.headerEl, [...this.children.map(leaf => leaf.tabHeaderEl), this.newTabButton]);
-    syncWorkspaceChildren(this.contentEl, this.children.map(leaf => leaf.containerEl));
+    this.containerEl.classList.toggle("mod-stacked", this.isStacked);
+    syncWorkspaceChildren(this.tabHeadersEl, this.isStacked ? [] : this.children.map(leaf => leaf.tabHeaderEl));
+    syncWorkspaceChildren(this.headerEl, [this.tabHeadersEl, this.newTabButton, this.menuButton]);
+    syncWorkspaceChildren(this.contentEl, this.children.flatMap(leaf => this.isStacked ? [leaf.tabHeaderEl, leaf.containerEl] : [leaf.containerEl]));
+    if (this.isStacked) { this.headerEl.setAttribute("aria-owns", this.children.map(leaf => leaf.tabHeaderEl.id ||= "workspace-tab-" + leaf.id).join(" ")); }
+    else { this.headerEl.removeAttribute("aria-owns"); }
     this.select();
   }
 
@@ -873,17 +963,24 @@ export class WorkspaceTabs {
       const selected = index === this.currentTab;
       leaf.tabHeaderEl.draggable = true;
       leaf.tabHeaderEl.setAttribute("aria-keyshortcuts", "Control+Shift+PageUp Control+Shift+PageDown");
-      leaf.containerEl.hidden = !selected;
+      leaf.containerEl.hidden = !this.isStacked && !selected;
       leaf.tabHeaderEl.classList.toggle("is-active", selected);
       leaf.tabHeaderEl.setAttribute("aria-selected", String(selected));
       leaf.tabHeaderEl.tabIndex = selected ? 0 : -1;
-      leaf.onResize();
     }
     this.containerEl.classList.toggle("mod-active", this.children.includes(this.workspace.activeLeaf));
+    this.stackedPresentation?.sync();
+    const current = this.children[this.currentTab];
+    if (this.isStacked) { this.revealedTab = undefined; }
+    else if (current && this.revealedTab !== current) {
+      this.revealedTab = current;
+      queueMicrotask(() => { if (!this.isStacked && this.children[this.currentTab] === current && this.tabHeadersEl?.isConnected) { current.tabHeaderEl.scrollIntoView({ block: "nearest", inline: "nearest" }); } });
+    }
+    this.children.forEach(leaf => leaf.onResize());
   }
 
   serialize(): TabsLayout {
-    return { id: this.id, type: "tabs", ...(this.dimension !== undefined ? { dimension: this.dimension } : {}), children: this.children.map(leaf => leaf.serialize()), currentTab: this.currentTab };
+    return { id: this.id, type: "tabs", ...(this.dimension !== undefined ? { dimension: this.dimension } : {}), ...(this.isStacked ? { stacked: true } : {}), children: this.children.map(leaf => leaf.serialize()), currentTab: this.currentTab };
   }
 }
 
@@ -1041,6 +1138,7 @@ export interface WorkspaceFileMutation {
 }
 
 export class Workspace extends Events {
+  handleXCallback(parameters: Readonly<Record<string, string>>, file: TFile): boolean { return this.app.uriCallbacks.handleXCallback(parameters, file); }
   readonly tabDrag: WorkspaceTabDrag;
   readonly paneResize: WorkspacePaneResize;
   readonly hoverLinkSources: Record<string, HoverLinkSource> = Object.assign(Object.create(null), {
@@ -1077,6 +1175,8 @@ export class Workspace extends Events {
   popoutBridgeError: Error | null = null;
   // View states issued by an automatic linked follow; only those requests skip group intent.
   private followers = new WeakSet<object>();
+  private openingViewGuards?: WeakMap<View, OpeningViewGuard>;
+  private openingRequestViews?: WeakMap<WorkspaceLeaf, { request: symbol; views: Set<View> }>;
   private linkIntent = new Map<string, symbol>();
   private stateRequests?: WeakMap<WorkspaceLeaf, symbol>;
   private cancelLinkSelection?: () => void;
@@ -1100,6 +1200,8 @@ export class Workspace extends Events {
   private changingFiles = false;
   private activationRequest?: symbol;
   get isChangingLayout(): boolean { return this.changingLayout; }
+  /** Startup must not turn a broken saved layout into a writable replacement. */
+  get isReadyForStartup(): boolean { return this.layoutReady && !this.restoring && !this.restorationFailed && !this.changingLayout && !this.changingFiles; }
   /** A live pane that can accept menu actions; a pane awaiting its close hook cannot. */
   canUseLeaf(leaf: WorkspaceLeaf): boolean {
     if (!this.app.vault.rootPath || this.app.changingVault || !this.layoutReady || this.restoring || this.changingLayout || this.changingFiles || this.changingViews
@@ -1107,6 +1209,16 @@ export class Workspace extends Events {
     const root = leaf.getRoot();
     return !(root instanceof WorkspaceWindow && (!root.surface || root.surface.isClosed() || root.releasing || root.closeRequested));
   }
+  /** Closing also accepts the exact unloaded EmptyView used for a freshly created blank tab. */
+  canCloseLeaf(leaf: WorkspaceLeaf): boolean {
+    if (this.canUseLeaf(leaf)) { return true; }
+    if (!(leaf.view instanceof EmptyView) || leaf.view.isLoaded || !this.app.vault.rootPath || this.app.changingVault || !this.layoutReady
+      || this.restoring || this.changingLayout || this.changingFiles || this.changingViews || this.closingLeaves?.has(leaf)
+      || leaf.workspace !== this || this.getLeafById(leaf.id) !== leaf || !leaf.view.containerEl.isConnected) { return false; }
+    const root = leaf.getRoot();
+    return !(root instanceof WorkspaceWindow && (!root.surface || root.surface.isClosed() || root.releasing || root.closeRequested));
+  }
+  getTabCloseAction(leaf: WorkspaceLeaf, mode: TabCloseMode): TabCloseAction | null { return createTabCloseAction(this, leaf, mode); }
   /** Retain a command's actual source across saves and asynchronous view loading. */
   private leafOwner(leaf: WorkspaceLeaf): () => void {
     const app = this.app, vault = app.vault, root = vault.rootPath, vaultRoot = vault.getRoot(), view = leaf.view;
@@ -1145,7 +1257,7 @@ export class Workspace extends Events {
     this.leftSplit = new WorkspaceSidedock(this, "left");
     this.rightSplit = new WorkspaceSidedock(this, "right");
     this.render();
-    this.on("resize", () => this.leaves().forEach(leaf => leaf.onResize()));
+    this.on("resize", () => { this.groups().forEach(group => group.updateStackedTabs()); this.leaves().forEach(leaf => leaf.onResize()); });
     this.app.vault.on("create", file => {
       if (file instanceof TFile && this.canRecordRecentFiles()) { this.addRecentFile(file); }
     });
@@ -1502,6 +1614,43 @@ export class Workspace extends Events {
     this.leaves().forEach(leaf => leaf.updateHeader());
   }
 
+  /** Reviewed removals keep the original clean views alive until storage actually acknowledges removal. */
+  async prepareFileRemoval(file: TFile): Promise<{ current(): boolean; commit(): Promise<void>; rollback(): void }> {
+    const owners = this.leaves().filter(leaf => leaf.view instanceof FileView && leaf.view.file === file
+      || leaf.view instanceof UnavailableView && this.fileViewTypes.has(leaf.view.saved.type) && leaf.view.saved.state?.file === file.path)
+      .map(leaf=>({leaf,view:leaf.view,parent:leaf.parent,tree:leaf.getRoot(),pinned:leaf.pinned,group:this.getGroup(leaf),document:leaf.containerEl.ownerDocument}));
+    const prepared: View[] = [];let released=false;
+    const same=(owner:typeof owners[number]):boolean=>this.getLeafById(owner.leaf.id)===owner.leaf&&owner.leaf.view===owner.view&&owner.leaf.parent===owner.parent
+      &&owner.leaf.getRoot()===owner.tree&&owner.leaf.pinned===owner.pinned&&this.getGroup(owner.leaf)===owner.group&&owner.leaf.containerEl.ownerDocument===owner.document;
+    const rollback=():void=>{released=true;for(const view of prepared)view.cancelPreparedClose()};
+    try{
+      for(const owner of owners){await owner.view.prepareClose();prepared.push(owner.view);if(!owners.every(same))throw new Error("An affected file view changed during removal review. Nothing was removed.")}
+    }catch(error){rollback();throw error}
+    return{
+      current:()=>!released&&owners.every(same),rollback,
+      commit:async()=>{
+        if(released)throw new Error("This file removal view preparation was already released.");released=true;
+        const errors:unknown[]=[];
+        for(const owner of owners){
+          if(!same(owner)){owner.view.cancelPreparedClose();errors.push(new Error("A removed file's view changed; its replacement was retained."));continue}
+          try{await owner.leaf.run(()=>this.applyLeafState(owner.leaf,{type:"empty",active:false},false,false))}catch(error){errors.push(error)}
+        }
+        this.acceptFileRemoval(file);if(errors.length)throw new AggregateError(errors,"The file was removed, but some affected views could not be closed. Inspect their current state.");
+      },
+    };
+  }
+
+  private acceptFileRemoval(file: TFile): void {
+    if (this.lastFile === file.path) { this.lastFile = null; }
+    for (const leaf of this.leaves()) {
+      for (let index = leaf.history.length - 1; index >= 0; index--) {
+        const state = leaf.history[index];
+        if (this.fileViewTypes.has(state.type) && state.state?.file === file.path) { leaf.history.splice(index, 1);if (index <= leaf.historyIndex) { leaf.historyIndex--; } }
+      }
+      leaf.updateHeader();
+    }
+  }
+
   async stageFileTrash(file: TFile): Promise<{ commit(): void; rollback(): Promise<void> }> {
     const closed: { leaf: WorkspaceLeaf; state: ViewState; ephemeral: Record<string, unknown> }[] = [];
     const prepared: View[] = [];
@@ -1533,19 +1682,7 @@ export class Workspace extends Events {
     }
     return {
       rollback,
-      commit: () => {
-        if (this.lastFile === file.path) { this.lastFile = null; }
-        for (const leaf of this.leaves()) {
-          for (let index = leaf.history.length - 1; index >= 0; index--) {
-            const state = leaf.history[index];
-            if (this.fileViewTypes.has(state.type) && state.state?.file === file.path) {
-              leaf.history.splice(index, 1);
-              if (index <= leaf.historyIndex) { leaf.historyIndex--; }
-            }
-          }
-          leaf.updateHeader();
-        }
-      },
+      commit: () => this.acceptFileRemoval(file),
     };
   }
 
@@ -1666,13 +1803,13 @@ export class Workspace extends Events {
   /** Capture the exact live tree (every root, group, selection, size, parent, recents and active leaf); the returned function restores and redraws it. */
   private snapshotTree(): () => void {
     const splits: [WorkspaceSplit, (WorkspaceSplit | WorkspaceTabs)[], WorkspaceSplit | null, SplitDirection, number | undefined][] = [];
-    const groups: [WorkspaceTabs, WorkspaceLeaf[], WorkspaceSplit, number, number | undefined][] = [];
+    const groups: [WorkspaceTabs, WorkspaceLeaf[], WorkspaceSplit, number, number | undefined, boolean][] = [];
     const leaves: [WorkspaceLeaf, WorkspaceTabs][] = [];
     const visit = (split: WorkspaceSplit): void => {
       splits.push([split, [...split.children], split.parent, split.direction, split.dimension]);
       for (const child of split.children) {
         if (child instanceof WorkspaceSplit) { visit(child); continue; }
-        groups.push([child, [...child.children], child.parent, child.currentTab, child.dimension]);
+        groups.push([child, [...child.children], child.parent, child.currentTab, child.dimension, child.isStacked]);
         child.children.forEach(leaf => leaves.push([leaf, child]));
       }
     };
@@ -1683,9 +1820,9 @@ export class Workspace extends Events {
         split.children.splice(0, split.children.length, ...children);
         Object.assign(split, { parent, direction, dimension });
       }
-      for (const [group, children, parent, currentTab, dimension] of groups) {
+      for (const [group, children, parent, currentTab, dimension, isStacked] of groups) {
         group.children.splice(0, group.children.length, ...children);
-        Object.assign(group, { parent, currentTab, dimension });
+        Object.assign(group, { parent, currentTab, dimension, isStacked });
       }
       for (const [leaf, group] of leaves) { leaf.parent = group; }
       this.recentLeaves.splice(0, this.recentLeaves.length, ...recent);
@@ -1792,17 +1929,81 @@ export class Workspace extends Events {
       return this.createLeafBySplit(current, direction);
     }
     if (newLeaf === true || newLeaf === "tab") {
-      return this.createTab();
+      return this.createFocusTab();
     }
     if (!this.closingLeaves?.has(current) && !current.pinned && (current.view.navigation || current.view instanceof EmptyView)) {
       return current;
     }
     const available = [...this.recentLeaves].reverse().find(leaf => !this.closingLeaves?.has(leaf) && leaf.getRoot() === this.rootSplit && this.leaves().includes(leaf) && !leaf.pinned && leaf.view.navigation);
-    return available ?? this.createTab(current.parent);
+    return available ?? this.createFocusTab(current.parent);
+  }
+
+  /** Native creation-stage focus precedes any later explicit openFile active option. */
+  private createFocusTab(parent?: WorkspaceTabs): WorkspaceLeaf {
+    const leaf = parent ? this.createTab(parent) : this.createTab();
+    if (editorOption("focusNewTab", this.app.vault.getConfig("focusNewTab")).value) { this.setActiveLeaf(leaf); }
+    return leaf;
   }
 
   get popouts(): PopoutHost { return this.host ??= createWindowPopoutHost(); }
   set popouts(host: PopoutHost) { this.host = host; }
+
+  /** Reserve a file's own window during the offered action, then load only that current file/provider. */
+  async openFileInNewWindow(file: TFile, current: () => boolean = () => true): Promise<WorkspaceLeaf> {
+    this.requireInteractive();
+    const app = this.app, vault = app.vault, root = vault.rootPath, vaultRoot = vault.getRoot(), adapter = vault.adapter, readOnly = vault.readOnly;
+    const path = file.path, type = this.viewTypeForExtension(file.extension), provider = type ? this.viewCreators.get(type) : undefined;
+    const requireFile = (): void => {
+      const offered = current();
+      if (app.workspace !== this || app.vault !== vault || !root || vault.rootPath !== root || vault.getRoot() !== vaultRoot || vault.adapter !== adapter
+        || vault.readOnly !== readOnly || app.changingVault || app.core.busy || !offered || file.vault !== vault || vault.getFileByPath(path) !== file || file.path !== path
+        || !type || this.viewTypeForExtension(file.extension) !== type || type !== "markdown" && (!provider || provider.closing || this.viewCreators.get(type) !== provider)) {
+        throw new Error("The selected file, view provider or workspace changed before its window could open.");
+      }
+    };
+    requireFile();
+    const previous = this.activeLeaf, created = this.getLeaf("window"), initial = created.view, parent = created.parent, tree = created.getRoot(), document = initial.containerEl.ownerDocument;
+    if (this.activeLeaf === created && this.leaves().includes(previous)) { this.setActiveLeaf(previous, { focus: false }); }
+    const activation = Symbol(); this.activationRequest = activation;
+    const requests = this.stateRequests ??= new WeakMap<WorkspaceLeaf, symbol>(), request = Symbol(); requests.set(created, request);
+    let loaded: View | null = null;
+    const ownsDestination = (): boolean => app.workspace === this && app.vault === vault && vault.rootPath === root && vault.getRoot() === vaultRoot && vault.adapter === adapter
+      && !app.changingVault && this.getLeafById(created.id) === created && created.parent === parent && created.getRoot() === tree
+      && this.stateRequests?.get(created) === request && !created.pinned && this.getGroup(created) === null
+      && !this.closingLeaves?.has(created) && Boolean(document.defaultView) && !document.defaultView?.closed
+      && (!(tree instanceof WorkspaceWindow) || Boolean(tree.surface) && !tree.surface!.isClosed() && !tree.releasing && !tree.closeRequested)
+      && created.view.containerEl.ownerDocument === document && created.view.containerEl.isConnected;
+    const clean = (): boolean => !created.session?.dirty && !(created.view instanceof TextFileView && created.view.hasUnsavedChanges);
+    const requireDestination = (beforeLoad = false): void => {
+      requireFile();
+      // A freshly reserved window's EmptyView has not been loaded yet. Require the exact clean
+      // placeholder before loading, then the ordinary live-view contract after loading.
+      if (!ownsDestination() || !this.layoutReady || this.restoring || this.changingLayout || this.changingFiles || this.changingViews
+        || (beforeLoad ? created.view !== initial || !clean() : !this.canUseLeaf(created))) {
+        throw new Error("The new file window changed before its navigation completed.");
+      }
+    };
+    try {
+      await created.run(async () => {
+        requireDestination(true);
+        try { await this.applyLeafState(created, { type: type!, state: { file: path }, pinned: false, active: false }, false, true, undefined, true, activation); }
+        finally { loaded = created.view; }
+        requireDestination();
+        const refusal = created.view.windowMoveRefusal();
+        if (refusal) { throw new Error(refusal); }
+        if (this.activationRequest === activation) { this.setActiveLeaf(created); }
+        await this.requestSaveLayout();
+      });
+      return created;
+    } catch (error) {
+      // Replaced requests, pin/group changes and dirty content belong to the user.
+      if (ownsDestination() && clean() && !created.isBusy && (created.view === initial || created.view === loaded || created.view instanceof EmptyView)) {
+        try { await this.closeLeaf(created); }
+        catch (cleanup) { throw new AggregateError([error, cleanup], "The file window could not open or retire its unchanged clean pane."); }
+      }
+      throw error;
+    }
+  }
 
   /** Whether a genuine native window can be opened right now, with the reason when it cannot. */
   popoutSupport(): { ok: true } | { ok: false; reason: string } {
@@ -1853,6 +2054,7 @@ export class Workspace extends Events {
         return split;
       }
       const tabs = new WorkspaceTabs(this, parent, fresh(node.id));
+      tabs.isStacked = node.stacked === true;
       if (node.dimension !== undefined) { tabs.dimension = node.dimension; }
       groups.push({ tabs, ids: node.children.map(leaf => leaf.id), selected: node.currentTab });
       return tabs;
@@ -1941,6 +2143,7 @@ export class Workspace extends Events {
     }
     this.lastPopoutIssue = null;
     this.setActiveLeaf(leaf, { focus: false });
+    this.pruneEmptyWindows();
     surface.focus();
     this.layoutChanged();
     return leaf;
@@ -2362,8 +2565,9 @@ export class Workspace extends Events {
     this.setActiveLeaf(leaf);
   }
 
-  async openInLeaf(leaf: WorkspaceLeaf, file: TFile, active = true, automatic = false): Promise<void> {
+  async openInLeaf(leaf: WorkspaceLeaf, file: TFile, active = true, automatic = false, current?: NavigationOwnerGuard): Promise<void> {
     this.requireInteractive();
+    if (current && !current()) { throw new Error("This startup navigation belongs to an inactive owner."); }
     if (file.vault !== this.app.vault || this.app.vault.getAbstractFileByPath(file.path) !== file) {
       throw new Error("Only files in the current vault can be opened in this workspace.");
     }
@@ -2374,16 +2578,39 @@ export class Workspace extends Events {
     const state = { file: file.path, ...(type === "markdown" && leaf.view instanceof MarkdownView ? { mode: leaf.view.getMode(), source: leaf.view.isSourceMode } : {}) };
     const request = { type, state, active };
     if (automatic) { this.followers.add(request); }
-    await leaf.setViewState(request);
+    if (current) { await this.setLeafState(leaf, request, current); }
+    else { await leaf.setViewState(request); }
+  }
+
+  /** An internal request lease also identifies views created or restored by that request. */
+  captureViewRequestOwner(leaf: WorkspaceLeaf): () => boolean {
+    const request = this.stateRequests?.get(leaf), initial = leaf.view, opening = this.openingRequestViews?.get(leaf);
+    return () => this.stateRequests?.get(leaf) === request && (opening && opening.request === request ? opening.views.has(leaf.view) : leaf.view === initial);
   }
 
   async loadMarkdownView(view: MarkdownView, file: TFile): Promise<boolean> {
+    const opening = this.openingViewGuards?.get(view);
+    const oldSession = view.session, oldFile = view.file, oldText = oldSession?.text;
+    let oldDocument = oldSession?.document;
+    const oldEditorDocument = opening ? view.editor.cm.state.doc : undefined, oldSelection = opening ? view.editor.cm.state.selection : undefined;
+    const current = (): void => {
+      if (!opening) { return; }
+      opening();
+      if (view.leaf.view !== view || view.session !== oldSession || view.file !== oldFile || oldSession?.text !== oldText || oldSession?.document !== oldDocument
+        || view.editor.cm.state.doc !== oldEditorDocument || view.editor.cm.state.selection !== oldSelection) {
+        throw new Error("The startup destination changed while its Markdown document was loading; its current draft was retained.");
+      }
+    };
+    current();
     if (view.session?.document.file.path === file.path) {
       return false;
     }
     const existing = this.sessions.get(file.path);
     const document = existing?.document ?? await this.app.vault.readDocument(file.path);
-    await view.session?.save();
+    current();
+    const receipt = await this.saveMarkdownForNavigation(view, opening);
+    if (opening && receipt && receipt.previous === oldDocument) { oldDocument = receipt.document; }
+    current();
     const session = this.sessions.get(file.path) ?? existing ?? new DocumentSession(this, document);
     view.stashEditorState();
     this.releaseMarkdownView(view);
@@ -2397,7 +2624,26 @@ export class Workspace extends Events {
     return true;
   }
 
-  async setLeafState(leaf: WorkspaceLeaf, state: ViewState): Promise<void> {
+  /** Share the ordinary SaveGate acknowledgement with the exact request that saved this source. */
+  private async saveMarkdownForNavigation(view: MarkdownView, opening?: OpeningViewGuard): Promise<NavigationSaveReceipt | undefined> {
+    if (!opening) { await view.session?.save(); return; }
+    opening();
+    const session = view.session, file = view.file, document = session?.document, text = session?.text;
+    const editor = view.editor, cm = editor.cm, editorDocument = cm.state.doc, selection = cm.state.selection;
+    let saved: NavigationSaveReceipt | undefined;
+    await session?.save(false, receipt => { saved = receipt; });
+    const receipt = saved as NavigationSaveReceipt | undefined;
+    if (opening && session && document && receipt && receipt.previous === document && receipt.document === session.document
+      && receipt.root === session.originRoot && receipt.text === text && receipt.document.content === text
+      && view.leaf.view === view && view.session === session && view.file === file && session.text === text
+      && view.editor === editor && editor.cm === cm && cm.state.doc === editorDocument && cm.state.selection === selection) {
+      opening({ view, session, receipt, editorDocument, selection });
+    }
+    opening?.();
+    return receipt;
+  }
+
+  async setLeafState(leaf: WorkspaceLeaf, state: ViewState, current?: NavigationOwnerGuard): Promise<void> {
     this.requireInteractive();
     validateViewType(state.type);
     const linkTo = state.group;
@@ -2408,6 +2654,12 @@ export class Workspace extends Events {
     const snapshot = { type: state.type, state: copyViewData(state.state), active: state.active, pinned: state.pinned };
     const requests = this.stateRequests ??= new WeakMap<WorkspaceLeaf, symbol>(), request = Symbol();
     requests.set(leaf, request);
+    const openingViews = current ? new Set([leaf.view]) : undefined;
+    if (openingViews) { (this.openingRequestViews ??= new WeakMap()).set(leaf, { request, views: openingViews }); }
+    const opening: OpeningViewGuard | undefined = current ? (transition): void => {
+      if (!current(request, transition) || requests.get(leaf) !== request) { throw new Error("The startup navigation owner or its latest view request changed."); }
+    } : undefined;
+    opening?.();
     const root = this.app.vault.rootPath;
     const requireFile = this.fileViewTypes.has(snapshot.type) || [...this.extensions.values()].some(binding => binding.type === snapshot.type);
     const file = requireFile && typeof snapshot.state.file === "string" ? this.app.vault.getFileByPath(snapshot.state.file) : null;
@@ -2418,6 +2670,7 @@ export class Workspace extends Events {
     const activation = snapshot.active === undefined || snapshot.active === true ? Symbol() : undefined;
     if (activation) { this.activationRequest = activation; }
     await leaf.run(async () => {
+      opening?.();
       if (this.app.vault.rootPath !== root || file && this.app.vault.getFileByPath(file.path) !== file) {
         throw new Error("The selected vault or requested file changed before its view could open.");
       }
@@ -2429,7 +2682,7 @@ export class Workspace extends Events {
       if (fence && snapshot.state.file !== before && this.getGroup(leaf) === fence.group && this.groupLinks === fence.links) {
         this.linkIntent.set(fence.group, fence.token);
       }
-      await this.applyLeafState(leaf, snapshot, false, true, undefined, requireFile, activation);
+      await this.applyLeafState(leaf, snapshot, false, true, undefined, requireFile, activation, opening, openingViews);
       if (linkTo !== undefined) {
         linkCurrent!();
         if (leaf.parent !== parent || leaf.getRoot() !== tree || !this.canUseLeaf(leaf)
@@ -2462,6 +2715,7 @@ export class Workspace extends Events {
     if (group !== null && !GROUP_ID.test(group)) { throw new Error("A linked group needs an identifier of 1 to 64 letters, digits, hyphens or underscores."); }
     const previous = this.groupLinks.get(leaf.id);
     if ((previous ?? null) === group) { return; }
+    retireLeafMenuIntent(leaf);
     leaf.setPinned(leaf.pinned || Boolean(group && this.getGroupLeaves(group).some(member => member.pinned)));
     if (previous) { this.linkIntent.set(previous, Symbol()); }
     if (group) { this.linkIntent.set(group, Symbol()); }
@@ -2558,7 +2812,9 @@ export class Workspace extends Events {
   }
 
 
-  private async applyLeafState(leaf: WorkspaceLeaf, state: ViewState, allowUnavailable = false, history = true, unavailableReason?: string, requireFile = false, activation?: symbol): Promise<void> {
+  private async applyLeafState(leaf: WorkspaceLeaf, state: ViewState, allowUnavailable = false, history = true, unavailableReason?: string, requireFile = false, activation?: symbol, opening?: OpeningViewGuard, openingViews?: Set<View>): Promise<void> {
+    opening?.();
+    const openingRoot = opening ? this.app.vault.getRoot() : null;
     if (!this.leaves().includes(leaf)) {
       throw new Error("Cannot change a leaf outside this workspace.");
     }
@@ -2583,20 +2839,25 @@ export class Workspace extends Events {
     const previous = leaf.view;
     const previousState = leaf.getViewState();
     const previousEphemeral = previous.getEphemeralState();
+    const previousPresentation = capturePresentation(previous);
     const result: ViewStateResult = { history: false };
     const replace = Boolean(unavailableReason) || !previous._loaded || previous instanceof UnavailableView || previous.getViewType() !== state.type;
     this.changingViews++;
     try {
       if (previous._loaded && (replace || !(previous instanceof MarkdownView) || state.type !== "markdown" || data.file !== previous.file?.path)) {
-        await leaf.session?.save();
+        if (previous instanceof MarkdownView) { await this.saveMarkdownForNavigation(previous, opening); }
+        else { await leaf.session?.save(); }
+        opening?.();
       }
       if (previous._loaded && previous instanceof TextFileView && !(previous instanceof MarkdownView) && previous.file) {
         await previous.save();
+        opening?.();
       }
       if (replace) {
         let next: View | undefined;
         try {
           await previous.prepareClose();
+          opening?.();
           if (unavailableReason) {
             next = new UnavailableView(leaf, { type: state.type, state: data }, unavailableReason);
           } else if (state.type === "markdown") {
@@ -2621,14 +2882,18 @@ export class Workspace extends Events {
           }
           if (next instanceof FileView) { this.fileViewTypes.add(next.getViewType()); }
           leaf.view = next;
+          openingViews?.add(next);
           leaf.mountView();
           await next.openView();
+          opening?.();
           if (!(next instanceof UnavailableView)) {
-            await next.setState(data, result);
+            if (opening) { await this.setOpeningViewState(next, data, result, opening); }
+            else { await next.setState(data, result); }
           }
           copyViewData(next.getState());
           leaf.updateHeader();
           await previous.closeView();
+          opening?.();
         } catch (error) {
           if (next instanceof View && next !== previous && next.leaf === leaf) {
             try {
@@ -2641,12 +2906,17 @@ export class Workspace extends Events {
           }
           previous.cancelPreparedClose();
           try {
-            if (previous._loaded) {
+            if (opening && (leaf.view !== next || this.app.vault.getRoot() !== openingRoot || !this.leaves().includes(leaf))) {
+              // A newer owner replaced the offered view while its load yielded.
+              // Cleaning our own abandoned view must not replace that new owner.
+            } else if (previous._loaded) {
               leaf.view = previous;
+              openingViews?.add(previous);
               leaf.mountView();
               leaf.updateHeader();
             } else {
               await this.restoreClosedView(leaf, previousState, previousEphemeral);
+              openingViews?.add(leaf.view);
             }
           } catch (restoreError) {
             throw new AggregateError([error, restoreError], "The view transition failed after teardown and its previous saved state could not be restored.");
@@ -2657,17 +2927,21 @@ export class Workspace extends Events {
         if (requireFile && !(previous instanceof FileView)) {
           throw new Error(`The registered ${state.type} view does not extend FileView.`);
         }
-        await previous.setState(data, result);
+        if (opening) { await this.setOpeningViewState(previous, data, result, opening); }
+        else { await previous.setState(data, result); }
         copyViewData(previous.getState());
       }
       if (state.pinned !== undefined) {
         leaf.pinned = state.pinned;
       }
       leaf.updateHeader();
+      // Replacing a view does not necessarily render the tree again. Its DOM may
+      // already live in a popup while its new document-bound resources do not.
+      if (replace) { leaf.syncDocument(); }
       if (history && (replace || result.history || leaf.historyIndex < 0)) {
-        const outgoing = captureEntry(previousState.type, previousState.state, previousEphemeral, historyIssue);
+        const outgoing = captureEntry(previousState.type, previousState.state, previousEphemeral, historyIssue, previousPresentation);
         const current = leaf.getViewState();
-        leaf.historyIndex = recordNavigation(leaf.history, leaf.historyIndex, outgoing, captureEntry(current.type, current.state, undefined, historyIssue));
+        leaf.historyIndex = recordNavigation(leaf.history, leaf.historyIndex, outgoing, captureEntry(current.type, current.state, undefined, historyIssue, capturePresentation(leaf.view)));
         leaf.updateHeader();
       }
       if (state.active !== false && this.activationRequest === activation) {
@@ -2688,7 +2962,25 @@ export class Workspace extends Events {
     await this.app.pluginsChanged();
   }
 
-  async openLinkText(linktext: string, sourcePath: string, mode: PaneType = false): Promise<void> {
+  private async setOpeningViewState(view: View, data: Record<string, unknown>, result: ViewStateResult, opening?: OpeningViewGuard): Promise<void> {
+    if (!opening) { await view.setState(data, result); return; }
+    opening();
+    const guards = this.openingViewGuards ??= new WeakMap(), previous = guards.get(view);
+    guards.set(view, opening);
+    try { await view.setState(data, result); opening(); }
+    finally { if (guards.get(view) === opening) { if (previous) { guards.set(view, previous); } else { guards.delete(view); } } }
+  }
+
+  handleLinkContextMenu(menu: Menu, linktext: string, sourcePath: string, leaf?: WorkspaceLeaf): boolean {
+    return appendInternalLinkContextMenu(this, menu, linktext, sourcePath, leaf);
+  }
+
+  handleExternalLinkContextMenu(menu: Menu, url: string): boolean {
+    return appendExternalLinkContextMenu(this, menu, url);
+  }
+
+  async openLinkText(linktext: string, sourcePath: string, mode: PaneType = false, options: { active?: boolean } = {}): Promise<void> {
+    if (options.active !== undefined && typeof options.active !== "boolean") { throw new Error("A link's active option must be Boolean."); }
     const reference = linktext.replace(/^\[\[|\]\]$/g, "").split(/(?<!\\)\|/)[0];
     const target = parseLinktext(reference);
     let file = resolveLink(this.app.vault.getFiles(), reference, sourcePath)?.file;
@@ -2705,9 +2997,10 @@ export class Workspace extends Events {
       throw new Error(`The linked heading or block does not exist: ${linktext}`);
     }
     const leaf = this.getLeaf(mode);
-    await leaf.openFile(file);
+    const focus = options.active ?? leaf === this.activeLeaf;
+    await leaf.openFile(file, options);
     if (mediaKind && target.subpath) { leaf.view.setEphemeralState({ subpath: target.subpath }); }
-    if (position && leaf.view instanceof MarkdownView) { leaf.view.revealLine(position.start.line); }
+    if (position && leaf.view instanceof MarkdownView) { leaf.view.revealLine(position.start.line, focus); }
   }
 
   private historyTargetExists(entry: NavigationEntry): boolean {
@@ -2721,7 +3014,99 @@ export class Workspace extends Events {
     return stepHistory(leaf.history, leaf.historyIndex, direction, entry => this.historyTargetExists(entry)).target >= 0;
   }
 
-  async navigate(leaf: WorkspaceLeaf, direction: -1 | 1): Promise<void> {
+  canNavigateToHistory(leaf: WorkspaceLeaf, index: number): boolean {
+    return !this.app.changingVault && !this.changingLayout && !this.changingFiles && Number.isInteger(index)
+      && index >= 0 && index < leaf.history.length && index !== leaf.historyIndex && this.historyTargetExists(leaf.history[index]);
+  }
+
+  /** Jump once to an explicitly selected entry; intermediate views are never opened. */
+  navigateToHistory(leaf: WorkspaceLeaf, index: number, current: () => boolean, mode: PaneType = false): Promise<void> {
+    if (mode) { return this.openHistoryCopy(leaf, index, mode, current).then(() => {}); }
+    return this.navigateHistory(leaf, index < leaf.historyIndex ? -1 : 1, { index, entry: leaf.history[index], current });
+  }
+
+  navigate(leaf: WorkspaceLeaf, direction: -1 | 1, mode: PaneType = false, current?: () => boolean): Promise<void> {
+    if (!mode) { return this.navigateHistory(leaf, direction); }
+    const target = stepHistory(leaf.history, leaf.historyIndex, direction, entry => this.historyTargetExists(entry)).target;
+    return target < 0 ? Promise.resolve() : this.navigateToHistory(leaf, target, current ?? historyMenuOwner(leaf), mode);
+  }
+
+  /** Reserve a requested window during user activation, then load one detached history branch. */
+  private async openHistoryCopy(source: WorkspaceLeaf, index: number, mode: PaneType, current: () => boolean): Promise<WorkspaceLeaf> {
+    this.requireInteractive();
+    if (this.app.workspace !== this || source.workspace !== this || !this.canUseLeaf(source)
+      || ![true, "tab", "split", "window"].includes(mode) || !current() || !this.canNavigateToHistory(source, index)) {
+      throw new Error("This pane or its history changed. Reopen its history controls.");
+    }
+    const stable = historyMenuOwner(source, false), app = this.app, vault = app.vault, root = vault.rootPath, vaultRoot = vault.getRoot(), adapter = vault.adapter;
+    const sourceProvider = this.viewCreators.get(source.view.getViewType()), originalIndex = source.historyIndex;
+    const history = structuredClone(source.history), entry = history[index], live = source.getViewState();
+    history[originalIndex] = refreshEntry(history[originalIndex], captureEntry(live.type, live.state, source.view.getEphemeralState(), historyIssue, capturePresentation(source.view)));
+    const provider = this.viewCreators.get(entry.type), builtin = entry.type === "markdown" || entry.type === "empty";
+    const requireFile = this.fileViewTypes.has(entry.type) || [...this.extensions.values()].some(binding => binding.type === entry.type);
+    const file = requireFile && typeof entry.state?.file === "string" ? vault.getFileByPath(entry.state.file) : null;
+    const requireSource = (): void => {
+      if (!stable() || this.viewCreators.get(source.view.getViewType()) !== sourceProvider || !builtin && (!provider || provider.closing || this.viewCreators.get(entry.type) !== provider)
+        || requireFile && (!file || vault.getFileByPath(file.path) !== file)) {
+        throw new Error("The history pane, target or view provider changed before it could open.");
+      }
+    };
+    requireSource();
+    if (mode === "window") {
+      const refusal = source.view.windowMoveRefusal();
+      if (refusal) { throw new Error(refusal); }
+    }
+    requireSource();
+    // Window creation must precede the first await so genuine browser user activation survives.
+    const active = this.activeLeaf;
+    const created = mode === "window" ? this.getLeaf("window") : mode === "split" ? this.createLeafBySplit(source) : this.createTab(source.parent);
+    if (this.activeLeaf === created && this.leaves().includes(active)) { this.setActiveLeaf(active, { focus: false }); }
+    const parent = created.parent, tree = created.getRoot(), initial = created.view, document = initial.containerEl.ownerDocument;
+    const request = this.stateRequests?.get(created), group = this.getGroup(created), activation = Symbol();
+    this.activationRequest = activation;
+    let loaded: View | null = null;
+    const destinationCurrent = (): boolean => app.workspace === this && app.vault === vault && vault.rootPath === root && vault.getRoot() === vaultRoot && vault.adapter === adapter
+      && this.getLeafById(created.id) === created && created.parent === parent && created.getRoot() === tree && !this.closingLeaves?.has(created)
+      && this.stateRequests?.get(created) === request && created.pinned === false && this.getGroup(created) === group
+      && created.view.containerEl.ownerDocument === document && created.view.containerEl.isConnected && !created.session?.dirty
+      && !(created.view instanceof TextFileView && created.view.hasUnsavedChanges);
+    try {
+      await source.run(async () => {
+        requireSource();
+        await source.session?.save();
+        requireSource();
+        if (source.view instanceof TextFileView && !(source.view instanceof MarkdownView) && source.view.file) {
+          await source.view.save(); requireSource();
+        }
+        await created.run(async () => {
+          requireSource();
+          if (!destinationCurrent() || created.view !== initial) { throw new Error("The new history pane changed before it could load."); }
+          await this.applyLeafState(created, { type: entry.type, state: entry.state, active: false, pinned: false }, false, false, undefined, requireFile, activation);
+          loaded = created.view;
+          requireSource();
+          if (!destinationCurrent() || !this.canUseLeaf(created) || created.view.getViewType() !== entry.type
+            || requireFile && (!(created.view instanceof FileView) || created.view.file !== file)) { throw new Error("The new history pane or target changed while loading."); }
+          if (entry.eState) { created.view.setEphemeralState(structuredClone(entry.eState)); }
+          requireSource();
+          if (!destinationCurrent() || created.view !== loaded) { throw new Error("The new history pane changed while restoring its location."); }
+          created.history.splice(0, created.history.length, ...history); created.historyIndex = index; created.updateHeader();
+          if (this.activationRequest === activation) { this.setActiveLeaf(created); }
+          await this.requestSaveLayout();
+        });
+      });
+      return created;
+    } catch (error) {
+      // A newer state request, pin/group change or dirty editor belongs to the user.
+      if (destinationCurrent() && !created.isBusy && !created.session?.dirty
+        && (created.view === initial || created.view === loaded || created.view instanceof EmptyView)) {
+        try { await this.closeLeaf(created); }
+        catch (cleanupError) { throw new AggregateError([error, cleanupError], "The history destination failed and its clean pane could not close."); }
+      }
+      throw error;
+    }
+  }
+
+  private async navigateHistory(leaf: WorkspaceLeaf, direction: -1 | 1, selection?: { index: number; entry: NavigationEntry | undefined; current(): boolean }): Promise<void> {
     this.requireInteractive();
     const root = this.app.vault.rootPath;
     const group = this.getGroup(leaf);
@@ -2730,9 +3115,12 @@ export class Workspace extends Events {
     const activation = Symbol();
     this.activationRequest = activation;
     await leaf.run(async () => {
+      if (selection && (!selection.current() || !this.canNavigateToHistory(leaf, selection.index) || leaf.history[selection.index] !== selection.entry)) {
+        throw new Error("This pane or its history changed. Reopen its history menu.");
+      }
       if (!this.leaves().includes(leaf) || leaf.historyIndex < 0) { return; }
       if (this.app.vault.rootPath !== root || this.app.changingVault) { throw new Error("The vault changed before the navigation could start."); }
-      const step = stepHistory(leaf.history, leaf.historyIndex, direction, entry => this.historyTargetExists(entry));
+      const step = selection ? { target: selection.index, dropped: [] as number[] } : stepHistory(leaf.history, leaf.historyIndex, direction, entry => this.historyTargetExists(entry));
       // Entries whose file was deleted or renamed away are refused and removed so Back/Forward never stalls on them.
       const [index, target] = step.dropped.length ? pruneEntries(leaf.history, step.dropped, leaf.historyIndex, step.target) : [leaf.historyIndex, step.target];
       leaf.historyIndex = index;
@@ -2743,7 +3131,7 @@ export class Workspace extends Events {
       }
       const current = leaf.getViewState();
       const before = leaf.view instanceof FileView ? leaf.view.file?.path ?? null : null;
-      const outgoing = captureEntry(current.type, current.state, leaf.view.getEphemeralState(), historyIssue);
+      const outgoing = captureEntry(current.type, current.state, leaf.view.getEphemeralState(), historyIssue, capturePresentation(leaf.view));
       leaf.history[index] = refreshEntry(leaf.history[index], outgoing);
       const entry = leaf.history[target];
       const previousIntent = fence ? this.linkIntent.get(fence.group) : undefined;
@@ -2788,7 +3176,7 @@ export class Workspace extends Events {
       if (leaf.view instanceof UnavailableView || !this.historyTargetExists(live) || current && !sameLocation(current, live)) {
         return { id: leaf.id, history: leaf.history, historyIndex: leaf.historyIndex };
       }
-      const entry = captureEntry(live.type, live.state, leaf.view.getEphemeralState(), historyIssue);
+      const entry = captureEntry(live.type, live.state, leaf.view.getEphemeralState(), historyIssue, capturePresentation(leaf.view));
       if (!current) { return live.type === "empty" ? { id: leaf.id, history: [], historyIndex: -1 } : { id: leaf.id, history: [entry], historyIndex: 0 }; }
       const history = leaf.history.slice();
       history[leaf.historyIndex] = refreshEntry(current, entry);
@@ -2830,7 +3218,7 @@ export class Workspace extends Events {
     leaf.view.setEphemeralState(ephemeral);
   }
 
-  async closeLeaf(leaf: WorkspaceLeaf): Promise<void> {
+  async closeLeaf(leaf: WorkspaceLeaf, beforeClose?: () => void): Promise<void> {
     const closing = this.closingLeaves ??= new Map<WorkspaceLeaf, number>();
     closing.set(leaf, (closing.get(leaf) ?? 0) + 1);
     try {
@@ -2838,7 +3226,9 @@ export class Workspace extends Events {
         if (!this.leaves().includes(leaf)) {
           return;
         }
+        beforeClose?.();
         await leaf.session?.save();
+        beforeClose?.();
         const group = leaf.parent;
         const rootBefore = leaf.getRoot();
         let index = group.children.indexOf(leaf);
@@ -2846,6 +3236,10 @@ export class Workspace extends Events {
         const recentFile = leaf === this.activeLeaf && previous instanceof FileView && previous.navigation ? previous.file : null;
         const state = leaf.getViewState();
         const ephemeral = previous.getEphemeralState();
+        if (beforeClose) {
+          try { await previous.prepareClose(); beforeClose(); }
+          catch (error) { previous.cancelPreparedClose(); throw error; }
+        }
         // A closed view has no file until the leaf leaves the tree; a concurrent layout save must not serialize that pathless Markdown leaf.
         this.changingViews++;
         try {
@@ -3093,8 +3487,8 @@ export class Workspace extends Events {
     this.requireInteractive();
     const root = this.app.vault.rootPath;
     if (!root) { throw new Error("Open a vault before importing a workspace."); }
-    const source = await readOriginalWorkspace(root), selected = prepareOriginalWorkspace(root, source);
-    if (!selected.layout) { throw new Error("This vault has no .obsidian/workspace.json to import."); }
+    const source = await readOriginalWorkspace(root), selected = prepareOriginalWorkspace(root, source, this.app.vault.configDir);
+    if (!selected.layout) { throw new Error(`This vault has no ${this.app.vault.configDir}/workspace.json to import.`); }
     if (!window.confirm("Save open documents and replace this application's layout with Obsidian's active workspace? The original workspace.json is retained."
       + (selected.warnings.length ? "\n\n" + selected.warnings.join("\n") : ""))) { return; }
     const changed = () => new Error("The vault or original workspace changed after review. No layout was imported; review it again.");
@@ -3129,6 +3523,22 @@ export class Workspace extends Events {
     this.paneResize?.cancel();
   }
 
+  canStackTabs(group: WorkspaceTabs): boolean {
+    if (!(group instanceof WorkspaceTabs) || group.workspace !== this || !this.app.vault.rootPath || this.app.changingVault || this.app.core.busy || !this.layoutReady
+      || this.restoring || this.changingLayout || this.changingFiles || this.changingViews || !this.groups().includes(group) || !group.children.length) { return false; }
+    const root = group.getRoot();
+    return root !== this.leftSplit && root !== this.rightSplit && group.children.every(leaf => !leaf.isBusy && this.canUseLeaf(leaf));
+  }
+
+  setStackedTabs(group: WorkspaceTabs, stacked: boolean): void {
+    if (typeof stacked !== "boolean") { throw new Error("The stacked tab preference must be Boolean."); }
+    if (!this.canStackTabs(group)) { throw new Error("Stack a live main or popup tab group after workspace operations finish."); }
+    if (group.isStacked === stacked) { return; }
+    this.requireInteractive();
+    this.transact(() => { group.isStacked = stacked; group.render(); });
+    this.trigger("resize"); this.layoutChanged();
+  }
+
   private makeLayoutTree(node: SplitLayout | TabsLayout, parent: WorkspaceSplit | null): WorkspaceSplit | WorkspaceTabs {
     if (node.type === "split") {
       const split = new WorkspaceSplit(this, parent, node.direction, node.id);
@@ -3138,6 +3548,7 @@ export class Workspace extends Events {
     }
     if (!parent) { throw new Error("A tab group requires a parent split."); }
     const tabs = new WorkspaceTabs(this, parent, node.id);
+    tabs.isStacked = node.stacked === true;
     if (node.dimension != null) { tabs.dimension = node.dimension; }
     for (const state of node.children) {
       const leaf = new WorkspaceLeaf(this, tabs, state.id);
@@ -3359,7 +3770,7 @@ export class Workspace extends Events {
         return false;
       }
       this.restorationFailed = true;
-      const initial = await startupWorkspace(this.app.vault.rootPath);
+      const initial = await startupWorkspace(this.app.vault.rootPath, undefined, this.app.vault.configDir);
       if (initial.error) { reportError(initial.error); new Notice(initial.error.message, 15000); }
       const layout = initial.layout;
       const empty: WorkspaceLayout = {

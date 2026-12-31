@@ -27,15 +27,16 @@ class Style {
 }
 function fixture(data = {}) {
   const writes = [], events = [], defaults = new Map([["--accent-h", "120"], ["--accent-s", "50%"], ["--accent-l", "40%"]]);
+  const listeners = new Set(), frames = new Map(); let frame = 0;
   const style = new Style(), attributes = new Map(), head = { nodes: [], append(...nodes) { this.nodes.push(...nodes); } }, body = { style, classList: { toggle() {} },
     getAttribute: key => attributes.get(key) ?? null, setAttribute: (key, value) => attributes.set(key, String(value)), removeAttribute: key => attributes.delete(key) };
   const doc = { body, documentElement: { classList: { toggle() {} } }, head, hidden: false, activeElement: null,
     createElement() { return { dataset: {}, textContent: "", hidden: true, setAttribute() {}, remove() { head.nodes = head.nodes.filter(node => node !== this); } }; },
-    defaultView: { getComputedStyle: () => ({ getPropertyValue: key => style.getPropertyValue(key) || defaults.get(key) || "" }) },
+    defaultView: { getComputedStyle: () => ({ getPropertyValue: key => style.getPropertyValue(key) || defaults.get(key) || "" }), requestAnimationFrame(fn) { const id = ++frame; frames.set(id, fn); return id; }, cancelAnimationFrame(id) { frames.delete(id); } },
   };
   globalThis.document = doc;
   const app = { vault: { rootPath: "A", readOnly: false, adapter: { stat: async () => null, list: async () => ({ files: [], folders: [] }) } }, changingVault: false,
-    workspace: { getLeavesOfType: () => [], trigger: event => events.push(event) }, configuration: {
+    workspace: { getLeavesOfType: () => [], on(event, callback) { const ref = {event,callback}; listeners.add(ref); return ref; }, offref(ref) { listeners.delete(ref); }, trigger(event) { events.push(event); for (const ref of listeners) if (ref.event === event) ref.callback(); } }, configuration: {
       async write(previous, next) { const saved = { ...previous, version: String(writes.length + 2), data: next }; writes.push({ previous, saved }); return saved; },
     } };
   const appearance = Object.assign(Object.create(feature.Appearance.prototype), {
@@ -45,7 +46,7 @@ function fixture(data = {}) {
     mode: "obsidian", system: { matches: false }, inventoryFailure: "", failure: "", catalog: null, catalogQuery: "", catalogStatus: "", catalogBusy: false, reviewed: null,
     refreshDomState() {}, update() {},
   });
-  return { appearance, app, doc, style, defaults, writes, events };
+  return { appearance, app, doc, style, defaults, writes, events, listeners, frames, frame() { const callbacks = [...frames.values()]; frames.clear(); callbacks.forEach(fn => fn()); } };
 }
 
 test("accent RGB projection matches native integer HSL and the exact weighted brightness boundary", () => {
@@ -126,4 +127,29 @@ test("the actual Accent row exposes a native color component and a scoped guarde
   await swatch.callback("#ffffff"); assert.equal(attributes.get("aria-disabled"), "false");
   await reset.callback(); assert.equal(attributes.get("aria-disabled"), "true"); assert.equal(swatch.value, "#339933");
   dispose(); await assert.rejects(swatch.callback("#112233"), /inactive page or vault/); assert.equal(f.writes.length, 2);
+});
+
+function accentRow(f) {
+  const messages = [], attributes = new Map(), reset = {extraSettingsEl:{dataset:{},setAttribute:(key,value)=>attributes.set(key,value)},setIcon(){return this;},setTooltip(){return this;},onClick(callback){this.callback=callback;return this;}};
+  const swatch = {colorPickerEl:{dataset:{},setAttribute(){}},setValue(value){this.value=value;return this;},onChange(callback){this.callback=callback;return this;}};
+  const setting = {settingEl:{dataset:{},isConnected:true,ownerDocument:f.doc,classList:{add(){}}},infoEl:{append:node=>messages.push(node)},addExtraButton(callback){callback(reset);},addColorPicker(callback){callback(swatch);}};
+  const dispose = f.appearance.getSettingDefinitions()[0].items.find(row=>row.name==='Accent color').render(setting);
+  return{swatch,reset,setting,messages,dispose,async input(value){swatch.value=value;return swatch.callback(value);}};
+}
+const tick = () => new Promise(resolve=>setImmediate(resolve));
+const gate = () => {let resolve;const promise=new Promise(yes=>{resolve=yes;});return{promise,resolve};};
+test('an unresolved or closed Settings palette falls back to main styles while a ready surface keeps its media-specific palette',()=>{
+  const f=fixture(),surface={body:{},defaultView:{closed:false,getComputedStyle:()=>({getPropertyValue:()=>''})}};f.appearance.containerEl.ownerDocument=surface;assert.equal(f.appearance.getAccentColor(),'#339933');surface.defaultView.getComputedStyle=()=>({getPropertyValue:key=>({'--accent-h':'240','--accent-s':'100%','--accent-l':'50%'}[key]??'')});assert.equal(f.appearance.getAccentColor(),'#0000ff');surface.defaultView.closed=true;assert.equal(f.appearance.getAccentColor(),'#339933');assert.equal(f.writes.length,0);
+});
+test('live palette changes update the mounted default swatch without saving and detach their observer and frames on cleanup',()=>{
+  const f=fixture(),r=accentRow(f);f.defaults.set('--accent-h','240');f.app.workspace.trigger('css-change');f.frame();f.frame();assert.equal(r.swatch.value,'#333399');assert.equal(f.writes.length,0);assert.equal(f.listeners.size,1);f.app.workspace.trigger('css-change');assert.equal(f.frames.size,1);r.dispose();assert.equal(f.frames.size,0);assert.equal(f.listeners.size,0);f.defaults.set('--accent-h','0');f.app.workspace.trigger('css-change');assert.equal(r.swatch.value,'#333399');
+});
+test('an older acknowledgement and intervening CSS changes preserve the latest pending color choice',async()=>{
+  const f=fixture(),r=accentRow(f),first=gate(),second=gate(),write=f.app.configuration.write;let calls=0;f.app.configuration.write=async(...args)=>{await (++calls===1?first:second).promise;return write(...args);};const a=r.input('#ff0000');await tick();const b=r.input('#0000ff');first.resolve();await a;f.app.workspace.trigger('css-change');f.frame();f.frame();assert.equal(f.appearance.document.data.accentColor,'#ff0000');assert.equal(r.swatch.value,'#0000ff');second.resolve();await b;assert.equal(r.swatch.value,'#0000ff');assert.deepEqual(f.writes.map(w=>w.saved.data.accentColor),['#ff0000','#0000ff']);r.dispose();
+});
+test('a failed latest choice stays visible through CSS changes and keeps the existing save-gated close failure',async()=>{
+  const f=fixture({accentColor:'#112233'}),r=accentRow(f);f.app.configuration.write=async()=>{throw new Error('Version conflict');};await assert.rejects(r.input('#ffffff'),/Version conflict/);f.app.workspace.trigger('css-change');f.frame();f.frame();assert.equal(r.swatch.value,'#ffffff');assert.equal(r.messages[0].hidden,false);await assert.rejects(f.appearance.whenIdle(),/Version conflict/);assert.equal(f.appearance.document.data.accentColor,'#112233');r.dispose();
+});
+for(const owner of ['workspace','document','page','vault-transition'])test(`a retired ${owner} accent handler cannot save or refresh`,async()=>{
+  const f=fixture(),r=accentRow(f),workspace=f.app.workspace;if(owner==='workspace')f.app.workspace={...workspace};else if(owner==='document')r.setting.settingEl.ownerDocument={};else if(owner==='page')f.appearance.pageEpoch++;else f.app.changingVault=true;await assert.rejects(r.input('#123456'),/inactive page or vault/);f.defaults.set('--accent-h','0');workspace.trigger('css-change');f.frame();f.frame();assert.equal(r.swatch.value,'#123456');assert.equal(f.writes.length,0);r.dispose();assert.equal(f.listeners.size,0);
 });

@@ -1,0 +1,19 @@
+{"status":"failed","before":true,"sourceFingerprint":"c478732b34dd9999c263936a027524f171ae6ca473fbe823f18b2682ab6b7512","checks":[{"id":"initial-missing","status":"passed"},{"id":"file-recovery","status":"failed"},{"id":"file-owner-reset","status":"failed"},{"id":"getFile-recover","status":"failed"},{"id":"getFile-reset","status":"failed"},{"id":"getFile-missing","status":"passed"},{"id":"getFile-malformed","status":"failed"},{"id":"persistent-snapshot","status":"failed"}],"windows":1,"show":0,"focus":0,"errorAudit":{"status":"passed","path":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\settings-deletion-2026-12-30\\preferences-configuration-runtime-before-2\\session\\browser-performance-errors.jsonl","nativePaths":["C:\\Users\\Ron\\AppData\\Local\\Temp\\config-snapshot-T0jHFK\\logs\\errors-web-host.jsonl"],"records":0,"expected":0,"unexpected":[],"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","includesFinalTeardown":true}}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: One or more actual configuration snapshot requirements failed; original evidence retained.
+
+'failed' !== 'passed'
+
+    at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/settings-deletion-2026-12-30/preferences-configuration-runtime.mjs:65:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'failed',
+  expected: 'passed',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.2

@@ -1,6 +1,8 @@
-const { app, BrowserWindow, session } = require("electron");
+const { app, BrowserWindow, session, webContents } = require("electron");
 const path = require("node:path");
+const { writeSync } = require("node:fs");
 const { ack, acceptQuit, REJECTED } = require("./web-smoke-quit.cjs");
+const { createQuitTrace } = require("./web-smoke-quit-trace.cjs");
 const { createErrorLog, installRendererDiagnostics } = require("../desktop/error-log.cjs");
 
 const option = name => process.argv.find(argument => argument.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -22,10 +24,17 @@ if (!url || !profile || !fixture) {
 const origin = new URL(url).origin;
 const hostErrorLog = createErrorLog(profile, "web-host");
 console.log("ERROR_LOG " + hostErrorLog.path);
+const quitTrace = createQuitTrace({ nonce: quitNonce, write: line => writeSync(1, line), snapshot: () => ({
+  windows: BrowserWindow.getAllWindows().map(window => ({ id: window.id, destroyed: window.isDestroyed(), visible: !window.isDestroyed() && window.isVisible(), focused: !window.isDestroyed() && window.isFocused() })),
+  contents: webContents.getAllWebContents().map(contents => ({ id: contents.id, type: contents.getType() })),
+}) });
+for (const phase of ["before-quit", "will-quit", "quit"]) app.on(phase, (_event, code) => quitTrace.record(phase === "quit" ? "app-quit" : phase, { ...(code === undefined ? {} : { code }) }));
+process.on("exit", code => quitTrace.record("process-exit", { code }));
 const popupPolicy = require("./web-smoke-popup-policy.cjs").createPopupPolicy(origin, process.argv.includes("--allow-app-popouts"), foregroundSmoke, process.argv.includes("--allow-settings-window"));
 let window;
 app.on("browser-window-created", (_event, nativeWindow) => {
   const id = nativeWindow.id, title = nativeWindow.getTitle(), events = { show: 0, hide: 0, focus: 0, blur: 0 };
+  const contentsId = nativeWindow.webContents.id;
   const report = reason => {
     const destroyed = nativeWindow.isDestroyed();
     console.log("WEB_SMOKE_WINDOW_STATE " + JSON.stringify({
@@ -35,7 +44,8 @@ app.on("browser-window-created", (_event, nativeWindow) => {
     }));
   };
   for (const name of Object.keys(events)) nativeWindow.on(name, () => { events[name]++; report(name); });
-  nativeWindow.once("closed", () => report("closed"));
+  nativeWindow.once("closed", () => { report("closed"); quitTrace.record("window-closed", { windowId: id }); });
+  nativeWindow.webContents.once("destroyed", () => quitTrace.record("contents-destroyed", { contentsId }));
   report("created");
 });
 // Only the persistent-draft fixture creates this flag in its disposable profile.
@@ -62,8 +72,14 @@ app.whenReady().then(async () => {
     const verdict = acceptQuit({ nonce: quitNonce, message: event.message, frame: event.frame, mainFrame: window.webContents.mainFrame, frameUrl: event.frame?.url, origin });
     if (verdict.ignore) return;
     if (!verdict.ok) { console.log(REJECTED + verdict.reason); return; }
+    quitTrace.begin();
     // The acknowledgement is flushed to stdout before the process exits.
-    process.stdout.write(ack(quitNonce) + "\n", () => app.exit(0));
+    process.stdout.write(ack(quitNonce) + "\n", () => {
+      quitTrace.record("ack-flushed");
+      quitTrace.record("app-exit-requested", { code: 0 });
+      app.exit(0);
+      quitTrace.record("app-exit-returned", { code: 0 });
+    });
   });
   window.webContents.setWindowOpenHandler(popupPolicy.windowOpenHandler);
   app.on("web-contents-created", (_event, contents) => { if (contents !== window.webContents) { popupPolicy.guardPopup(contents); } });

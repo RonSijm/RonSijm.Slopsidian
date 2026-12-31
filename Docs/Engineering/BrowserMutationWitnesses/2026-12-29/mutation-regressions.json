@@ -1,0 +1,248 @@
+{
+  "status": "passed",
+  "sourceFingerprint": "c04e97714089e5d2c101e38b72630fd9e793cd04e0c1c99470c02fbd95b52cda",
+  "kind": "Actual hidden unsigned native Release and standalone WASM; synthetic local vaults, genuine OPFS and public adapter/FileManager/workspace paths. Local evidence, not deployment or full SDK parity.",
+  "hosts": {
+    "native": {
+      "status": "passed",
+      "checks": [
+        "hidden folder copy creates actual visible files/empty folders while retaining hidden descendant bytes",
+        "raw folder rename preserves the real dirty source editor, session, TFile, document, selection, undo and saved version",
+        "raw adapter rename does not rewrite stored links or save another draft",
+        "copy of a dirty open source uses exact stored BOM/CRLF bytes rather than its live unsaved buffer",
+        "dirty selected descendants veto recursive removal before storage without changing either draft",
+        "raw configuration copy refreshes the actual observed cache before resolving",
+        "raw configuration removal-by-rename refreshes the default cache instead of leaving stale values",
+        "acknowledged recursive removal closes only affected clean views and keeps the unrelated dirty editor alive",
+        "visible-to-hidden rename retires its clean view and inventory entry without saving the unrelated draft",
+        "hidden local folder trash retains exact binary descendants and empty folders in the actual vault trash",
+        "root mutations and nonrecursive deletion of nonempty directories refuse before changing storage",
+        "independent Windows reads confirm exact moved BOM/CRLF and untouched hidden binary bytes"
+      ],
+      "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\sam-Qq7JIs",
+      "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\browser-mutation-witnesses-2026-12-29\\candidate-3\\actual-mutations\\native\\fixture",
+      "originals": {
+        "files": 3,
+        "originalBytesExact": true
+      },
+      "session": {
+        "host": "native",
+        "status": "passed",
+        "startedAt": "2026-12-29T07:37:37.589Z",
+        "mode": "background",
+        "exceptions": [],
+        "consoleErrors": [],
+        "dialogs": [],
+        "pid": 45696,
+        "shellMs": 1321.2389,
+        "exit": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "shutdown": {
+          "exited": true,
+          "forced": false,
+          "elapsedMs": 420.58489999999983,
+          "deadlineMs": 10000
+        },
+        "windows": {
+          "count": 1,
+          "show": 0,
+          "focus": 0,
+          "states": [
+            {
+              "id": 1,
+              "title": "Slopsidian",
+              "reason": "created",
+              "background": true,
+              "at": "2026-12-29T07:37:38.239Z",
+              "destroyed": false,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              }
+            },
+            {
+              "id": 1,
+              "title": "Slopsidian",
+              "reason": "closed",
+              "background": true,
+              "at": "2026-12-29T07:37:41.432Z",
+              "destroyed": true,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              }
+            }
+          ]
+        },
+        "errorLogAudit": {
+          "status": "passed",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\browser-mutation-witnesses-2026-12-29\\candidate-3\\actual-mutations\\native\\session\\native-performance-errors.jsonl",
+          "nativePaths": [
+            "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\browser-mutation-witnesses-2026-12-29\\candidate-3\\actual-mutations\\native\\data\\smoke-profile-budget\\logs\\errors-2026-12-29.jsonl"
+          ],
+          "records": 0,
+          "expected": 0,
+          "unexpected": [],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "includesFinalTeardown": true
+        }
+      }
+    },
+    "browser": {
+      "status": "passed",
+      "checks": [
+        "hidden folder copy creates actual visible files/empty folders while retaining hidden descendant bytes",
+        "raw folder rename preserves the real dirty source editor, session, TFile, document, selection, undo and saved version",
+        "raw adapter rename does not rewrite stored links or save another draft",
+        "copy of a dirty open source uses exact stored BOM/CRLF bytes rather than its live unsaved buffer",
+        "dirty selected descendants veto recursive removal before storage without changing either draft",
+        "raw configuration copy refreshes the actual observed cache before resolving",
+        "raw configuration removal-by-rename refreshes the default cache instead of leaving stale values",
+        "acknowledged recursive removal closes only affected clean views and keeps the unrelated dirty editor alive",
+        "visible-to-hidden rename retires its clean view and inventory entry without saving the unrelated draft",
+        "hidden local folder trash retains exact binary descendants and empty folders in the actual vault trash",
+        "standalone browser reports unsupported system trash without touching the hidden source",
+        "root mutations and nonrecursive deletion of nonempty directories refuse before changing storage",
+        "independent genuine OPFS reads confirm moved bytes rather than a client-side overlay"
+      ],
+      "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\sam-EWleK3",
+      "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\browser-mutation-witnesses-2026-12-29\\candidate-3\\actual-mutations\\browser\\fixture",
+      "originals": {
+        "files": 3,
+        "originalBytesExact": true,
+        "sameDirectory": true
+      },
+      "session": {
+        "host": "browser",
+        "status": "passed",
+        "startedAt": "2026-12-29T07:37:42.353Z",
+        "mode": "background",
+        "exceptions": [],
+        "consoleErrors": [],
+        "dialogs": [],
+        "pid": 6444,
+        "shellMs": 1092.6601,
+        "shutdown": {
+          "drain": {
+            "app": true,
+            "lifecycle": [
+              {
+                "name": "workspace",
+                "idle": true
+              },
+              {
+                "name": "configuration",
+                "idle": true
+              }
+            ],
+            "polls": 0,
+            "drained": true,
+            "preparedClose": true
+          },
+          "committed": true,
+          "acknowledged": true,
+          "exited": true,
+          "forced": false,
+          "early": false,
+          "deadlineHit": false,
+          "requestError": null,
+          "deadlineMs": 10000,
+          "timeline": [
+            {
+              "phase": "drain-started",
+              "at": "2026-12-29T07:37:48.605Z",
+              "elapsedMs": 0.07790000000022701
+            },
+            {
+              "phase": "drain-finished",
+              "at": "2026-12-29T07:37:48.605Z",
+              "elapsedMs": 0.12330000000110886,
+              "drained": true
+            },
+            {
+              "phase": "request-dispatched",
+              "at": "2026-12-29T07:37:48.605Z",
+              "elapsedMs": 0.1845000000012078
+            },
+            {
+              "phase": "acknowledged",
+              "at": "2026-12-29T07:37:48.610Z",
+              "elapsedMs": 5.266700000000128
+            },
+            {
+              "phase": "process-exited",
+              "at": "2026-12-29T07:37:49.063Z",
+              "elapsedMs": 458.51950000000033,
+              "exitCode": 0,
+              "signal": null
+            }
+          ]
+        },
+        "windows": {
+          "count": 1,
+          "show": 0,
+          "focus": 0,
+          "states": [
+            {
+              "id": 1,
+              "title": "",
+              "reason": "created",
+              "background": true,
+              "at": "2026-12-29T07:37:42.509Z",
+              "destroyed": false,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              },
+              "windowCount": 1
+            },
+            {
+              "id": 1,
+              "title": "",
+              "reason": "closed",
+              "background": true,
+              "at": "2026-12-29T07:37:48.613Z",
+              "destroyed": true,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              },
+              "windowCount": 0
+            }
+          ]
+        },
+        "errorLogAudit": {
+          "status": "passed",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\browser-mutation-witnesses-2026-12-29\\candidate-3\\actual-mutations\\browser\\session\\browser-performance-errors.jsonl",
+          "nativePaths": [
+            "C:\\Users\\Ron\\AppData\\Local\\Temp\\sam-EWleK3\\logs\\errors-web-host.jsonl"
+          ],
+          "records": 0,
+          "expected": 0,
+          "unexpected": [],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "includesFinalTeardown": true
+        }
+      }
+    }
+  },
+  "completedAt": "2026-12-29T07:37:49.696Z"
+}

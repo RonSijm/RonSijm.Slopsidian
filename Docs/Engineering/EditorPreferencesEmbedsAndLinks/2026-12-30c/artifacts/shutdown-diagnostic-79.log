@@ -1,0 +1,23 @@
+✔ raw numeric FILETIME remains exact beyond JavaScript safe integer; v2 strings stay identical (1.8081ms)
+✔ an observed successful exit cannot establish a fix or underlying cause (1.593ms)
+✔ the original uninstrumented failure stays unresolved rather than inheriting a later successful discriminator (0.1111ms)
+✔ a slow actual backend kernel exit is distinguished from a missing Node exit event (0.328ms)
+✔ confirmed backend exit and app quit request distinguish a late launcher kernel exit (0.1793ms)
+✔ a still-open prepared window cannot be blamed on backend draining (0.1655ms)
+✔ foreign nonces and reused PIDs with a different creation identity are rejected (1.2176ms)
+✔ force cleanup, incomplete stages or nonzero actual kernel exit cannot become normal success (3.891ms)
+✔ only a confirmed successful owned backend exit is accepted, including a host that exited before the drain request (1.424ms)
+✔ the server and final app quit wait for actual window closure, not merely the close request (2.7557ms)
+✔ a normal synchronous close is accepted and already closed/missing owners do not require a second close (0.2832ms)
+✔ a native close veto restores editing, resets the native close flag and keeps the window and backend alive (0.352ms)
+✔ beforeunload vetoes are honored without overriding them and a corrected retry can close normally (0.4117ms)
+✔ an unconfirmed window close is bounded, never drains/kills the host and retains explicit uncertainty (31.8305ms)
+✔ close or recovery failures never proceed to server shutdown, and a backend exit failure never reports a final quit (0.4816ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 122.8002

@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-verified-bounded-bases-aggregate-writer-delta",
+  "root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bases-writer-working-1",
+  "baseline": {
+    "sourceFingerprint": "985a1b0b5d1e06dd4e22a6e706d99528eac81056365eead6fe75166bd4159ad3",
+    "sourceInputs": 1381,
+    "rawCopyInventory": {
+      "path": ".runtime/baseline-copy.json",
+      "bytes": 233702,
+      "sha256": "9e87ec660ede39b4ff9e92c3f01a118a6d6864c64f6e885272c12e442efeb3b0"
+    }
+  },
+  "normalization": "Exact repository standard: UTF-8 decode then CRLF to LF; raw hashes preserve bytes",
+  "paths": [
+    {
+      "path": "src/RonSijm.Slopsidian/Services/VaultService.Files.cs",
+      "kind": "modified",
+      "baseline": {
+        "bytes": 48589,
+        "rawSha256": "beb810100f856e5df78871097b75f12be41702329e3429ef740db358d33ca417",
+        "normalizedSha256": "beb810100f856e5df78871097b75f12be41702329e3429ef740db358d33ca417"
+      },
+      "final": {
+        "bytes": 48699,
+        "rawSha256": "93253586492347a5666c30a98796b66ba2a01f94e09e61b28559bdfa66033a2b",
+        "normalizedSha256": "93253586492347a5666c30a98796b66ba2a01f94e09e61b28559bdfa66033a2b"
+      }
+    },
+    {
+      "path": "client/browser-vault.ts",
+      "kind": "modified",
+      "baseline": {
+        "bytes": 170549,
+        "rawSha256": "1b0c5fc95464c6785d47a55e7e3cc0e490e238225f32d0dc1a00457e86b6c12c",
+        "normalizedSha256": "1b0c5fc95464c6785d47a55e7e3cc0e490e238225f32d0dc1a00457e86b6c12c"
+      },
+      "final": {
+        "bytes": 170601,
+        "rawSha256": "c41139f744d2d74298a1b2211293b20e0e4bd0d6d68452cbf052b3abe98e916e",
+        "normalizedSha256": "c41139f744d2d74298a1b2211293b20e0e4bd0d6d68452cbf052b3abe98e916e"
+      }
+    },
+    {
+      "path": "tests/bases-reference-aggregate.test.mjs",
+      "kind": "added",
+      "baseline": null,
+      "final": {
+        "bytes": 6303,
+        "rawSha256": "c29bd0354de1cfb1682299154f1d5bed6ea050606cab2a49d40346ef0bf3bdef",
+        "normalizedSha256": "c29bd0354de1cfb1682299154f1d5bed6ea050606cab2a49d40346ef0bf3bdef"
+      }
+    },
+    {
+      "path": "tests/browser-bases-reference-aggregate.test.mjs",
+      "kind": "added",
+      "baseline": null,
+      "final": {
+        "bytes": 8361,
+        "rawSha256": "579891cbad3c0cdf18db90b807c66744167ee8b1e1122420e9b53d9b37796a25",
+        "normalizedSha256": "579891cbad3c0cdf18db90b807c66744167ee8b1e1122420e9b53d9b37796a25"
+      }
+    }
+  ],
+  "source": {
+    "sourceFingerprint": "c540b9434396a8b1c79d791025c41f9f6f75fed7a53830e19510ba5dee39c254",
+    "sourceInputs": 1383,
+    "file": "source.json"
+  },
+  "archive": {
+    "file": "delta.zip",
+    "bytes": 48471,
+    "sha256": "a89c186d7a530bbb25e3489f0b579f7dc680fa8f2794fba3e4ab081f48f13a8e",
+    "entries": 4,
+    "crcVerified": true
+  },
+  "checks": {
+    "focused": {
+      "path": ".runtime/aggregate-after-2.log",
+      "bytes": 1719,
+      "sha256": "9899ab3e39b880e202402e75cac96d7952a7c9caec2f4614b5909a339c3df432",
+      "tests": 15,
+      "pass": 15,
+      "fail": 0
+    },
+    "broader": {
+      "path": ".runtime/focused-regressions.log",
+      "bytes": 1024492,
+      "sha256": "318cedb927a4176cf7eecd808fe4374a7677a53813f3531600abcffcc032ec35",
+      "tests": 12764,
+      "pass": 12764,
+      "fail": 0
+    },
+    "typecheck": {
+      "path": ".runtime/typecheck-after-2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    "debug": {
+      "path": ".runtime/build-after.log",
+      "bytes": 2203,
+      "sha256": "5963de9132bc686fa6c17ec652d8874631c8625eb7e52e0110ddae94b7c860b6",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 2,
+      "warningScope": "Existing CA1416 SystemTrash.IdentityOf Windows-only callsites; no dependency or warning suppression changes"
+    }
+  },
+  "before": {
+    "path": ".runtime/aggregate-before-2.log",
+    "bytes": 9538,
+    "sha256": "87bec600341bc10f19ea4994afb878deda07c08ec693f0971412f9c9d773233f",
+    "tests": 13,
+    "pass": 4,
+    "fail": 9
+  },
+  "scopeProof": {
+    "baselineInputs": 1381,
+    "unchangedRawBaselineInputs": 1379,
+    "modifiedBaselineInputs": 2,
+    "addedTests": 2,
+    "unrelatedBaselineRawBytesUnchanged": true
+  },
+  "behavior": [
+    "Allow .base in the same native shared text-edit preflight and browser aggregate planner as .md/.canvas.",
+    "Retain the existing aggregate writer, root/config/path/owner/version/encoding/rollback checks and creation limits.",
+    "Return the ordinary text/version receipt when an unedited Base source is moved, including uppercase extension.",
+    "Keep folder transport receipt shape: edited old-path documents plus separate exact old/new files mapping, remapped by existing Vault.moveFolder consumer."
+  ],
+  "limitations": [
+    "BrowserVault aggregate tests execute actual implementation with declared in-memory FileSystem handles; they are not genuine OPFS UI evidence.",
+    "Native tests execute the real private Debug HTTP backend, without app windows.",
+    "Combined MAIN build, full default suite and final hidden native/OPFS UI replay remain Root-owned and pending."
+  ],
+  "shutdown": [
+    {
+      "receipt": ".runtime/bases-writer-evidence/after-2/native-88QuCe/receipt.json",
+      "pid": 63136,
+      "pidProbe": "absent",
+      "normalShutdown": "Successful existing startHost.stop enforces closed,exit0,no forced cleanup"
+    },
+    {
+      "receipt": ".runtime/bases-writer-evidence/after-2/native-9KJvsu/receipt.json",
+      "pid": 63552,
+      "pidProbe": "absent",
+      "normalShutdown": "Successful existing startHost.stop enforces closed,exit0,no forced cleanup"
+    },
+    {
+      "receipt": ".runtime/bases-writer-evidence/after-2/native-ASRPzk/receipt.json",
+      "pid": 80580,
+      "pidProbe": "reused-by-later-unrelated-process",
+      "normalShutdown": "Successful existing startHost.stop enforces closed,exit0,no forced cleanup"
+    },
+    {
+      "receipt": ".runtime/bases-writer-evidence/after-2/native-lTYNHG/receipt.json",
+      "pid": 53676,
+      "pidProbe": "absent",
+      "normalShutdown": "Successful existing startHost.stop enforces closed,exit0,no forced cleanup"
+    },
+    {
+      "receipt": ".runtime/bases-writer-evidence/after-2/native-O5AGWb/receipt.json",
+      "pid": 12772,
+      "pidProbe": "absent",
+      "normalShutdown": "Successful existing startHost.stop enforces closed,exit0,no forced cleanup"
+    },
+    {
+      "receipt": ".runtime/bases-writer-evidence/after-2/native-oFHNkr/receipt.json",
+      "pid": 75772,
+      "pidProbe": "absent",
+      "normalShutdown": "Successful existing startHost.stop enforces closed,exit0,no forced cleanup"
+    },
+    {
+      "receipt": ".runtime/bases-writer-evidence/after-2/native-uc4JkS/receipt.json",
+      "pid": 15344,
+      "pidProbe": "absent",
+      "normalShutdown": "Successful existing startHost.stop enforces closed,exit0,no forced cleanup"
+    },
+    {
+      "receipt": ".runtime/bases-writer-evidence/regressions/native-9jh3VC/receipt.json",
+      "pid": 27752,
+      "pidProbe": "absent",
+      "normalShutdown": "Successful existing startHost.stop enforces closed,exit0,no forced cleanup"
+    },
+    {
+      "receipt": ".runtime/bases-writer-evidence/regressions/native-bXHZPM/receipt.json",
+      "pid": 52492,
+      "pidProbe": "absent",
+      "normalShutdown": "Successful existing startHost.stop enforces closed,exit0,no forced cleanup"
+    },
+    {
+      "receipt": ".runtime/bases-writer-evidence/regressions/native-gWlIbo/receipt.json",
+      "pid": 80960,
+      "pidProbe": "absent",
+      "normalShutdown": "Successful existing startHost.stop enforces closed,exit0,no forced cleanup"
+    },
+    {
+      "receipt": ".runtime/bases-writer-evidence/regressions/native-gzR52u/receipt.json",
+      "pid": 44776,
+      "pidProbe": "absent",
+      "normalShutdown": "Successful existing startHost.stop enforces closed,exit0,no forced cleanup"
+    },
+    {
+      "receipt": ".runtime/bases-writer-evidence/regressions/native-i2qZk5/receipt.json",
+      "pid": 48132,
+      "pidProbe": "absent",
+      "normalShutdown": "Successful existing startHost.stop enforces closed,exit0,no forced cleanup"
+    },
+    {
+      "receipt": ".runtime/bases-writer-evidence/regressions/native-nDfKXz/receipt.json",
+      "pid": 31248,
+      "pidProbe": "absent",
+      "normalShutdown": "Successful existing startHost.stop enforces closed,exit0,no forced cleanup"
+    },
+    {
+      "receipt": ".runtime/bases-writer-evidence/regressions/native-QvSY6R/receipt.json",
+      "pid": 82384,
+      "pidProbe": "absent",
+      "normalShutdown": "Successful existing startHost.stop enforces closed,exit0,no forced cleanup"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "reference": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/ui-reading-outline-2026-11-28/reference-1.15.1/app.js",
+    "bytes": 3365654,
+    "sha256": "31c39502ad7ca49b003ea3fb2fef5889b00160c0290e548e3cc5c6506b8c4d31"
+  },
+  "version": "retained1.15.1",
+  "ownerUtf16": 3233119,
+  "methodUtf16": 3236062,
+  "selectionCheckUtf16": {
+    "from": 3236316,
+    "to": 3236396
+  },
+  "source": "let l=n.getCursor(\"from\");if(l.line===0&&l.ch===0){n.replaceSelection(s);return}",
+  "conclusion": "Native getCursor(from), not head. CM main.from===0 is the same zero-line/zero-column boundary.",
+  "controls": "Forward0→6 and backward6→0 retain raw header/comment with zero explicit YAML calls; Undo restores source and original selection direction. No original-app execution."
+}

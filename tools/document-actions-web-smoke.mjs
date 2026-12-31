@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 import { startWebServer } from "./serve-web.mjs";
 import { coreVerificationInputs } from "./core-verification-inputs.mjs";
+import { withOpfsFixtureLock } from "./opfs-fixture-lock.mjs";
 import { createErrorLogAudit } from "./error-log-audit.mjs";
 import { checkLinkedViewActions } from "./linked-view-scenarios.mjs";
 import { checkSettingsDefaults } from "./settings-defaults-scenarios.mjs";
@@ -19,11 +20,62 @@ import { checkBasesControls } from "./bases-controls-scenarios.mjs";
 import { checkFileCopyActions } from "./file-copy-scenarios.mjs";
 import { checkFilePolicyImages } from "./file-policy-image-scenarios.mjs";
 import { connectSettingsTarget } from "./settings-target.mjs";
+import {TAB_CLOSE_INPUTS,checkTabClosing} from "./tab-close-scenarios.mjs";
+import {ENTRY_COPY_INPUTS,ENTRY_COPY_EMPTY,checkEntryCopies} from "./entry-copy-scenarios.mjs";
+import {VIEW_IMAGE_INPUTS,checkViewImageMenus} from "./view-image-menu-scenarios.mjs";
+import { WINDOW_MENU_PATH, WINDOW_MENU_SOURCE, checkWindowMenus } from "./window-menu-scenarios.mjs";
+import { checkHistoryMenus } from "./history-menu-scenarios.mjs";
+import { checkHistoryBranches } from "./history-branch-scenarios.mjs";
+import { BOOKMARK_FILE_ACTIONS_SOURCE, checkBookmarkFileActions } from "./bookmark-file-actions-scenarios.mjs";
+import { checkBookmarkViewActions } from "./bookmark-view-actions-scenarios.mjs";
+import { SEARCH_MENU_INPUTS, checkSearchResultsMenu } from "./search-results-menu-scenarios.mjs";
+import { NATIVE_FILE_INPUTS, checkNativeFileActions } from "./native-file-actions-scenarios.mjs";
+import { FILE_MOVE_INPUTS, checkFileMove } from "./file-move-scenarios.mjs";
+import { checkNoticeLayout } from "./notice-layout-scenarios.mjs";
+import { checkMixedFiles } from "./mixed-files-scenarios.mjs";
+import { checkFilesKeyboard } from "./files-keyboard-scenarios.mjs";
+import { checkMixedCopyTo } from "./mixed-copyto-scenarios.mjs";
+import { checkMixedRename } from "./mixed-rename-scenarios.mjs";
+import { checkMixedRemoval } from "./mixed-removal-scenarios.mjs";
+import { checkMixedTransfers } from "./mixed-transfers-scenarios.mjs";
+import { TAB_GROUP_INPUTS, checkTabGroupMenu, checkTabGroupReload } from "./tab-group-menu-scenarios.mjs";
 
 const { acknowledgedQuit, assertCleanExit, fixtureDrainScript, request: quitRequest, ack: quitAck } = createRequire(import.meta.url)("./web-smoke-quit.cjs");
+const { readQuitTrace } = createRequire(import.meta.url)("./web-smoke-quit-trace.cjs");
 const root = fileURLToPath(new URL("../", import.meta.url));
 const arguments_ = process.argv.slice(2);
-assert.ok(arguments_.every(value => value.startsWith("--output=") || value === "--table-file-controls" || value === "--bases-inline-authoring"), "Usage: node tools/document-actions-web-smoke.mjs [--table-file-controls|--bases-inline-authoring] [--output=<directory>] (background OPFS only)");
+assert.ok(arguments_.every(value => value.startsWith("--output=") || value === "--view-image-menus" || value === "--entry-copy" || value === "--table-file-controls" || value === "--bases-inline-authoring" || value === "--history-menus" || value === "--tab-close-menus" || value === "--window-menus" || value === "--bookmark-file-actions" || value === "--bookmark-view-actions" || value === "--search-results-menu" || value === "--tab-group-menu" || value === "--native-file-actions" || value === "--file-move" || value === "--notice-layout" || value === "--mixed-files" || value === "--mixed-transfers" || value === "--mixed-removal" || value === "--mixed-rename" || value === "--mixed-copyto" || (value === "--files-keyboard" || value === "--files-root-menus" || value === "--mixed-trash-recovery")), "Usage: node tools/document-actions-web-smoke.mjs [--view-image-menus|--entry-copy|--table-file-controls|--bases-inline-authoring|--history-menus|--tab-close-menus|--window-menus|--bookmark-file-actions|--bookmark-view-actions|--search-results-menu|--tab-group-menu|--native-file-actions|--file-move|--notice-layout|--mixed-files|--mixed-transfers|--mixed-removal|--mixed-rename|--mixed-copyto|--files-keyboard|--files-root-menus|--mixed-trash-recovery] [--output=<directory>] (background OPFS only)");
+const viewImageMenus=arguments_.includes("--view-image-menus");
+assert.ok(!viewImageMenus||arguments_.filter(value=>!value.startsWith("--output=")).length===1,"Choose one focused workflow once");
+const entryCopies=arguments_.includes("--entry-copy");
+assert.ok(!entryCopies||arguments_.filter(value=>!value.startsWith("--output=")).length===1,"Choose one focused workflow once");
+const tabClosing=arguments_.includes("--tab-close-menus");
+assert.ok(!tabClosing || arguments_.filter(v=>v==="--tab-close-menus").length===1&&!arguments_.some(v=>["--window-menus","--history-menus","--bookmark-file-actions","--navigation-controls","--table-file-controls","--bases-inline-authoring"].includes(v)),"Choose one focused workflow once");
+const windowMenus = arguments_.includes("--window-menus");
+assert.ok(!windowMenus || arguments_.filter(value=>value==="--window-menus").length===1 && !arguments_.some(value=>["--navigation-controls","--table-file-controls","--bases-inline-authoring","--history-menus","--bookmark-file-actions"].includes(value)),"Choose one focused workflow once");
+const noticeLayout = arguments_.includes("--notice-layout");
+const mixedFiles = arguments_.includes("--mixed-files");
+const mixedTransfers = arguments_.includes("--mixed-transfers");
+const mixedRemoval = arguments_.includes("--mixed-removal");
+const mixedRename = arguments_.includes("--mixed-rename");
+const mixedCopyTo = arguments_.includes("--mixed-copyto");
+const filesRootMenus = arguments_.includes("--files-root-menus");
+const mixedTrashRecovery = arguments_.includes("--mixed-trash-recovery");
+const filesKeyboard = mixedTrashRecovery || filesRootMenus || arguments_.includes("--files-keyboard");
+const fileMove = filesKeyboard || mixedCopyTo || mixedRename || mixedRemoval || mixedTransfers || mixedFiles || noticeLayout || arguments_.includes("--file-move");
+assert.ok(!fileMove||arguments_.filter(value=>!value.startsWith("--output=")).length===1,"Choose one focused workflow once");
+const nativeFileActions = arguments_.includes("--native-file-actions");
+assert.ok(!nativeFileActions||arguments_.filter(value=>!value.startsWith("--output=")).length===1,"Choose one focused workflow once");
+const tabGroupMenu = arguments_.includes("--tab-group-menu");
+assert.ok(!tabGroupMenu||arguments_.filter(value=>!value.startsWith("--output=")).length===1,"Choose one focused workflow once");
+const searchResultsMenu = arguments_.includes("--search-results-menu");
+assert.ok(!searchResultsMenu||arguments_.filter(value=>!value.startsWith("--output=")).length===1,"Choose one focused workflow once");
+const bookmarkViewActions = arguments_.includes("--bookmark-view-actions");
+assert.ok(!bookmarkViewActions||arguments_.filter(value=>!value.startsWith("--output=")).length===1,"Choose one focused workflow once");
+const bookmarkFileActions = fileMove || nativeFileActions || tabGroupMenu || searchResultsMenu || bookmarkViewActions || arguments_.includes("--bookmark-file-actions");
+assert.ok(!bookmarkFileActions || arguments_.filter(value => value === "--bookmark-file-actions" || value === "--bookmark-view-actions" || value === "--search-results-menu" || value === "--tab-group-menu" || value === "--native-file-actions" || value === "--file-move" || value === "--notice-layout" || value === "--mixed-files" || value === "--mixed-transfers" || value === "--mixed-removal" || value === "--mixed-rename" || value === "--mixed-copyto" || (value === "--files-keyboard" || value === "--files-root-menus" || value === "--mixed-trash-recovery")).length === 1 && !arguments_.some(value => ["--table-file-controls", "--bases-inline-authoring", "--history-menus"].includes(value)), "Choose one focused workflow once");
+const historyMenus = arguments_.includes("--history-menus");
+assert.ok(!historyMenus || arguments_.filter(value => value === "--history-menus").length === 1 && !arguments_.includes("--table-file-controls") && !arguments_.includes("--bases-inline-authoring"), "Choose one focused workflow once");
 const basesInlineAuthoring = arguments_.includes("--bases-inline-authoring");
 const tableFileControls = arguments_.includes("--table-file-controls") || basesInlineAuthoring;
 assert.ok(!basesInlineAuthoring || !arguments_.includes("--table-file-controls"), "Choose one focused workflow");
@@ -32,7 +84,7 @@ assert.ok(arguments_.filter(value => value === "--table-file-controls").length <
 const outputArguments = arguments_.filter(value => value.startsWith("--output="));
 assert.ok(outputArguments.length <= 1, "Supply each option at most once");
 const output = resolve(root, outputArguments[0]?.slice("--output=".length) || ".runtime/evidence");
-const published = join(root, ".runtime/web"), name = basesInlineAuthoring ? "bases-inline-authoring-web-smoke" : tableFileControls ? "table-file-controls-web-smoke" : "document-actions-web-smoke";
+const published = join(root, ".runtime/web"), name = viewImageMenus ? "view-image-opfs-web-smoke" : entryCopies ? "entry-copy-opfs-web-smoke" : tabClosing ? "tab-close-opfs-web-smoke" : windowMenus ? "window-menus-opfs-web-smoke" : filesKeyboard ? "files-keyboard-opfs-web-smoke" : mixedCopyTo ? "mixed-copyto-opfs-web-smoke" : mixedRename ? "mixed-rename-opfs-web-smoke" : mixedRemoval ? "mixed-removal-opfs-web-smoke" : mixedTransfers ? "mixed-transfers-opfs-web-smoke" : mixedFiles ? "mixed-files-opfs-web-smoke" : noticeLayout ? "notice-layout-opfs-web-smoke" : fileMove ? "file-move-opfs-web-smoke" : nativeFileActions ? "native-file-actions-opfs-web-smoke" : tabGroupMenu ? "tab-group-menu-opfs-web-smoke" : searchResultsMenu ? "search-results-menu-opfs-web-smoke" : bookmarkViewActions ? "bookmark-view-actions-opfs-web-smoke" : bookmarkFileActions ? "bookmark-file-actions-opfs-web-smoke" : historyMenus ? "history-menus-opfs-web-smoke" : basesInlineAuthoring ? "bases-inline-authoring-web-smoke" : tableFileControls ? "table-file-controls-web-smoke" : "document-actions-web-smoke";
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 const MANAGED_WORKSPACE_PATH = ".obsidian/vault-dotnet-workspace.json";
 await mkdir(output, { recursive: true });
@@ -42,7 +94,7 @@ const shortHome = await mkdtemp(join(tmpdir(), "document-actions-web-"));
 const profile = join(shortHome, "profile");
 await mkdir(profile);
 const report = {
-  schemaVersion: 1, status: "running", scope: basesInlineAuthoring ? "published-WASM writable OPFS inline Bases authoring" : tableFileControls ? "published-WASM writable OPFS table, Bases, Copy path, internal-link policy, embedded images and palette" : "published-WASM writable OPFS document actions, Editor defaults, accent and input", host: "browser", mode: "background",
+  schemaVersion: 1, status: "running", scope: viewImageMenus ? "published-WASM writable OPFS Graph screenshots and Canvas image menus" : tabClosing ? "published-WASM opfs pin-aware bulk tab closing" : windowMenus ? "published-WASM writable-OPFS contextual file and tab windows" : filesKeyboard ? "published-WASM actual Files tree keyboard navigation and type-ahead" : mixedCopyTo ? "published-WASM reviewed destination copies and modifier-copy Files dragging" : mixedRename ? "published-WASM reviewed mixed Files batch renaming" : mixedRemoval ? "published-WASM reviewed mixed Files removal" : mixedTransfers ? "published-WASM actual reviewed mixed Files drag/drop" : mixedFiles ? "published-WASM real mixed Files selections" : noticeLayout ? "published-WASM shared notice placement" : fileMove ? "published-WASM opfs captured file/folder move chooser" : nativeFileActions ? "published-WASM writable OPFS honest native file-action availability" : tabGroupMenu ? "published-WASM writable OPFS tab-group menus and live stacking" : searchResultsMenu ? "published-WASM writable OPFS Search results More, copy review and contextual bookmarks" : bookmarkFileActions ? "published-WASM writable OPFS contextual bookmark actions and indicators" : historyMenus ? "published-WASM writable OPFS history menus" : basesInlineAuthoring ? "published-WASM writable OPFS inline Bases authoring" : tableFileControls ? "published-WASM writable OPFS table, Bases, Copy path, internal-link policy, embedded images and palette" : "published-WASM writable OPFS document actions, Editor defaults, accent and input", host: "browser", mode: "background",
   startedAt: new Date().toISOString(), checks: [], captures: [], fixtureDirectory: fixture, profile,
   rendererNodeIntegration: false, realExternalDirectoryPicker: false, writableOpfs: true, chooserBoundaryFixture: true, physicalClipboardTested: false, osForegroundTested: false,
   limits: [
@@ -165,14 +217,15 @@ async function stopOwned() {
   if (child) await Promise.race([processClosed, delay(5000).then(() => { throw Error("Owned browser did not stop after termination"); })]);
 }
 
-async function installOpfsFixture(name, inputs) {
-  if (globalThis.__documentActionsOpfs || app.vault.rootPath || !isSecureContext || typeof navigator.storage?.getDirectory !== "function") throw Error("A fresh secure published-WASM profile with real OPFS is required");
+async function installOpfsFixture(name, inputs, withFixtureLock, resumeRoot = null) {
+  if (globalThis.__documentActionsOpfs || (resumeRoot ? app.vault.rootPath !== resumeRoot || app.vault.readOnly || inputs.length : app.vault.rootPath) || !isSecureContext || typeof navigator.storage?.getDirectory !== "function") throw Error("A fresh secure profile or the exact acknowledged reloaded OPFS mount is required");
   const storage = await navigator.storage.getDirectory();
-  try { await storage.getDirectoryHandle(name); throw Error("The isolated OPFS name already exists"); } catch (error) { if (error.name !== "NotFoundError") throw error; }
-  const handle = await storage.getDirectoryHandle(name, { create: true });
+  if (!resumeRoot) { try { await storage.getDirectoryHandle(name); throw Error("The isolated OPFS name already exists"); } catch (error) { if (error.name !== "NotFoundError") throw error; } }
+  const handle = await storage.getDirectoryHandle(name, { create: !resumeRoot });
   if (!(handle instanceof FileSystemDirectoryHandle) || handle.kind !== "directory" || typeof handle.queryPermission !== "function" || typeof handle.isSameEntry !== "function" || await handle.queryPermission({ mode: "readwrite" }) !== "granted") throw Error("The genuine OPFS handle cannot satisfy the unchanged BrowserVault API");
   const p = globalThis.__documentActionsOpfs = { name, storage, handle, root: null, calls: [], writes: [], picker: [], queue: Promise.resolve(), mounted: false,
     descriptor: Object.getOwnPropertyDescriptor(window, "showDirectoryPicker"), original: window.showDirectoryPicker, pickerRestored: false };
+  if (resumeRoot) { p.root = resumeRoot; p.mounted = true; p.pickerRestored = true; }
   p.owned = async () => {
     if (__documentActionsOpfs !== p || p.mounted && (app.vault.rootPath !== p.root || app.vault.readOnly || app.changingVault)) throw Error("OPFS port lost its original writable mount");
     if (!await (await storage.getDirectoryHandle(name)).isSameEntry(handle)) throw Error("The original OPFS fixture directory was replaced");
@@ -235,10 +288,10 @@ async function installOpfsFixture(name, inputs) {
         return { ok: false, code: nodeFsErrorCode(error), message: String(error.message ?? error) };
       }
     };
-    const locked = () => p.mounted && operation !== "readFile" && navigator.locks ? navigator.locks.request("vault-dotnet:" + p.root, run) : run();
+    const locked = () => withFixtureLock(p, run);
     const result = p.queue.then(locked, locked); p.queue = result; return result;
   };
-  p.inventory = async () => {
+  p.inventory = () => withFixtureLock(p, async () => {
     await p.owned(); const files = [], folders = [];
     const visit = async (directory, prefix = "") => {
       for await (const [name, entry] of directory.entries()) {
@@ -247,10 +300,15 @@ async function installOpfsFixture(name, inputs) {
       }
     };
     await visit(handle); await p.owned(); return { files: files.sort((a,b)=>a.path.localeCompare(b.path)), folders: folders.sort() };
-  };
+  });
   for (const input of inputs) {
     const segments = parts(input.path); segments.pop(); if (segments.length) { const r = await p.dispatch("mkdir", segments.join("/"), { recursive: true }); if (!r.ok) throw Error(r.message); }
     const r = await p.dispatch("writeFile", input.path, { flag: "wx", base64: input.base64 }); if (!r.ok) throw Error(r.message);
+  }
+  if (resumeRoot) {
+    await p.owned(); const r = indexedDB.open("vault-dotnet:" + new URL(document.baseURI).pathname, 1), db = await new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+    try { const r = db.transaction("vaults").objectStore("vaults").get(resumeRoot), record = await new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); if (!(record?.handle instanceof FileSystemDirectoryHandle) || !await record.handle.isSameEntry(handle)) throw Error("Reloaded OPFS handle differs from the original stored mount"); } finally { db.close(); }
+    return { resumed: true, root: resumeRoot, sameStoredHandle: true, chooserUnchanged: window.showDirectoryPicker === p.original };
   }
   const picker = async options => {
     if (p.picker.length || !options || options.mode !== "readwrite" || options.id !== "vault-dotnet-open") throw Error("Only one actual Open-folder chooser boundary is authorized");
@@ -285,6 +343,14 @@ function opfsFilePorts(directory) {
     async unlink(path) { await run("unlink", path); },
     async rmdir(path, options) { assert.ok(!options || !options.recursive, "Only nonrecursive OPFS fixture cleanup is authorized"); await run("rmdir", path); },
   };
+}
+
+/** Same declared genuine-OPFS chooser boundary as initial mounting; Reconnect must not invoke it. */
+function installReloadChooserBoundary(name) {
+  if (globalThis.__tabGroupReloadChooser || !/^Document-actions-[a-f0-9-]{36}$/.test(name)) throw Error('Invalid owned reload chooser scope');
+  const record = globalThis.__tabGroupReloadChooser = { descriptor: Object.getOwnPropertyDescriptor(window, 'showDirectoryPicker'), original: window.showDirectoryPicker, calls: 0, hook: null };
+  record.hook = async options => { record.calls++; if (options?.mode !== 'readwrite' || options.id !== 'vault-dotnet-open') throw Error('Unexpected reload chooser request'); return (await navigator.storage.getDirectory()).getDirectoryHandle(name); };
+  Object.defineProperty(window, 'showDirectoryPicker', { configurable: true, writable: true, value: record.hook });
 }
 
 function assertOpfsInventory(before, after) {
@@ -463,7 +529,7 @@ try {
   server = await startWebServer({ port: 0, output: published }); report.endpoint = server.endpoint;
   const nonce = randomUUID(); report.quitNonce = nonce;
   child = spawn(join(root, "node_modules/electron/dist/electron.exe"), [join(root, "tools/web-smoke-host.cjs"), "--site=" + server.endpoint,
-    "--profile=" + profile, "--fixture=" + fixture, "--quit-nonce=" + nonce, "--allow-settings-window",
+    "--profile=" + profile, "--fixture=" + fixture, "--quit-nonce=" + nonce, "--allow-settings-window", ...(historyMenus || windowMenus || tabClosing || entryCopies || viewImageMenus || bookmarkViewActions || searchResultsMenu || tabGroupMenu || nativeFileActions || fileMove ? ["--allow-app-popouts"] : []),
     "--disable-features=CalculateNativeWinOcclusion", "--disable-background-timer-throttling", "--disable-renderer-backgrounding"],
   { cwd: root, windowsHide: true, stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, SLOPSIDIAN_SMOKE_FOREGROUND: "0" } });
   report.hostPid = child.pid;
@@ -485,12 +551,25 @@ try {
   assert.equal(report.boot.browser, true); assert.equal(report.boot.node, "undefined"); assert.equal(report.boot.source, sourceBefore.sourceFingerprint);
   assert.ok(report.boot.wasm.length > 0, "The actual published dotnet.native WASM runtime was loaded");
   const coreIds = ["file-explorer", "global-search", "switcher", "command-palette", "graph", "backlink", "outgoing-link", "outline", "bookmarks", "word-count", "properties", "bases"];
+  if(viewImageMenus)coreIds.push("slides");
   const inputs = [["Welcome.md", "\ufeff# Welcome\r\n\r\nReal writable OPFS source.\r\n"], ["CRLF.md", "\ufeff# CRLF note λ😀\r\n\r\nKeep exact original bytes.\r\n"], ["Attachment.bin", Buffer.from([255, 0, 128, 9])],
     [".obsidian/app.json", '{"settingsPopoutWindow":false,"livePreview":true,"autoConvertHtml":true,"opfsUnknown":{"keep":[false,"λ"]}}\n'], [".obsidian/appearance.json", '{"theme":"obsidian","opfsUnknown":{"keep":true}}\n'],
     [".obsidian/community-plugins.json", "[]\n"], [".obsidian/core-plugins.json", JSON.stringify(coreIds) + "\n"]];
+  if(windowMenus){inputs.push([WINDOW_MENU_PATH,WINDOW_MENU_SOURCE]);const config=inputs.find(([path])=>path===".obsidian/app.json");config[1]=JSON.stringify({...JSON.parse(config[1]),markdownAutosave:false})+"\n";}
+  if(tabClosing){inputs.push(...Object.entries(TAB_CLOSE_INPUTS));const config=inputs.find(([path])=>path===".obsidian/app.json");config[1]=JSON.stringify({...JSON.parse(config[1]),markdownAutosave:false})+"\n";}
+  if(entryCopies){inputs.push(...Object.entries(ENTRY_COPY_INPUTS));const config=inputs.find(([path])=>path===".obsidian/app.json");config[1]=JSON.stringify({...JSON.parse(config[1]),markdownAutosave:false})+"\n";}
+  if(viewImageMenus){inputs.push(...Object.entries(VIEW_IMAGE_INPUTS));const config=inputs.find(([path])=>path===".obsidian/app.json");config[1]=JSON.stringify({...JSON.parse(config[1]),markdownAutosave:false})+"\n";}
+  if (historyMenus) { inputs.push(["History destination.md", "# History destination\n\nSynthetic navigation fixture.\n"]); }
+  if(bookmarkViewActions){const config=inputs.find(([path])=>path===".obsidian/app.json");config[1]=JSON.stringify({...JSON.parse(config[1]),markdownAutosave:false})+"\n";inputs.push(["Bookmark view peer.md","# Independent bookmark peer Ω\n\nOriginal stored peer text.\n"]);}
+  if(fileMove){inputs.push(...Object.entries(FILE_MOVE_INPUTS));const config=inputs.find(([path])=>path===".obsidian/app.json");config[1]=JSON.stringify({...JSON.parse(config[1]),markdownAutosave:false})+"\n";}
+  if(nativeFileActions){inputs.push(...Object.entries(NATIVE_FILE_INPUTS));const config=inputs.find(([path])=>path===".obsidian/app.json");config[1]=JSON.stringify({...JSON.parse(config[1]),markdownAutosave:false})+"\n";}
+  if(tabGroupMenu){inputs.push(...Object.entries(TAB_GROUP_INPUTS));const config=inputs.find(([path])=>path===".obsidian/app.json");config[1]=JSON.stringify({...JSON.parse(config[1]),markdownAutosave:false})+"\n";}
+  if(searchResultsMenu){inputs.push(...Object.entries(SEARCH_MENU_INPUTS));const config=inputs.find(([path])=>path===".obsidian/app.json");config[1]=JSON.stringify({...JSON.parse(config[1]),markdownAutosave:false})+"\n";}
+  if (bookmarkFileActions) { inputs.push(["Bookmark folder/Child.md", "# Synthetic folder note\n"], [".obsidian/bookmarks.json", BOOKMARK_FILE_ACTIONS_SOURCE]); }
   const seed = inputs.map(([path, value]) => { const bytes = Buffer.from(value); return { path, bytes: bytes.length, sha256: sha256(bytes), base64: bytes.toString("base64") }; });
   const opfsName = "Document-actions-" + randomUUID();
-  report.opfsApi = await main.evaluate(`(${installOpfsFixture.toString()})(${JSON.stringify(opfsName)},${JSON.stringify(seed)})`);
+  report.opfsApi = await main.evaluate(`(${installOpfsFixture.toString()})(${JSON.stringify(opfsName)},${JSON.stringify(seed)},(${withOpfsFixtureLock.toString()}))`);
+  if(entryCopies)await main.evaluate(`(async()=>{const p=__documentActionsOpfs;await p.owned();let handle=p.handle;for(const part of ${JSON.stringify(ENTRY_COPY_EMPTY)}.split('/'))handle=await handle.getDirectoryHandle(part,{create:true});return true})()`);
   assert.equal(report.opfsApi.queryPermission, "granted"); assert.equal(report.opfsApi.methods, true); assert.equal(report.opfsApi.requestPermissionCalled, false);
   // This is the real chooser/open route. Only its one return value is the declared genuine-OPFS boundary.
   report.startupChooserOpen = await main.evaluate('document.querySelector("#vault-dialog")?.open===true');
@@ -528,7 +607,38 @@ try {
     persistEvidence: async (label, value) => { assert.match(label, /^[a-z0-9_.-]+\.json$/i); const path = join(output, label), bytes = Buffer.from(JSON.stringify(value, null, 2) + "\n"); await writeFile(path, bytes, { flag: "wx" }); return { path, sha256: sha256(bytes), bytes: bytes.length }; },
     connectSettingsTarget: async () => { const remote = await connectSettingsTarget(debugEndpoint, { background: true }); await connect(remote.target, "settings-monitor", false); return remote; },
     pass(message) { report.checks.push(message); console.log("PASS " + message); } };
-  if (basesInlineAuthoring) {
+  if(viewImageMenus){
+    await checkViewImageMenus({host:"browser-writable-opfs",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,outputDirectory:output,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"view-image-monitor-"+name,false);return remote;}});
+    assert.equal(report.viewImageMenus.status,"passed");
+  } else if(entryCopies){
+    await checkEntryCopies({host:"browser-writable-opfs",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"entry-copy-monitor-"+name,false);return remote;}});
+    assert.equal(report.entryCopies.status,"passed");
+  } else if(tabClosing){
+    await checkTabClosing({host:"browser-writable-opfs",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"tab-close-monitor-"+name,false);return remote;}});
+    assert.equal(report.tabClosing.status,"passed");
+  } else if(windowMenus){
+    await checkWindowMenus({...tools,host:"browser-writable-opfs",connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"window-menu-monitor-"+name,false);return remote;}});
+    assert.equal(report.windowMenus.status,"passed");
+  } else if(filesKeyboard){await checkFilesKeyboard({...tools,mixedTrashRecovery,rootMenus:filesRootMenus,host:"browser-writable-opfs",connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"files-keyboard-monitor-"+name,false);return remote;}});assert.equal(report.filesKeyboard.status,"passed");
+  } else if(mixedCopyTo){await checkMixedCopyTo({...tools,host:"browser-writable-opfs",connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"mixed-copyto-monitor-"+name,false);return remote;}});assert.equal(report.mixedCopyTo.status,"passed");
+  } else if(mixedRename){await checkMixedRename({...tools,host:"browser-writable-opfs",connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"mixed-rename-monitor-"+name,false);return remote;}});assert.equal(report.mixedRename.status,"passed");
+  } else if(mixedRemoval){await checkMixedRemoval({...tools,host:"browser-writable-opfs",connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"mixed-removal-monitor-"+name,false);return remote;}});assert.equal(report.mixedRemoval.status,"passed");
+  } else if(mixedTransfers){await checkMixedTransfers({...tools,host:"browser-writable-opfs",connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"mixed-transfers-monitor-"+name,false);return remote;}});assert.equal(report.mixedTransfers.status,"passed");
+  } else if(mixedFiles){await checkMixedFiles({...tools,host:"browser-writable-opfs",connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"mixed-files-monitor-"+name,false);return remote;}});assert.equal(report.mixedFiles.status,"passed");
+  } else if(noticeLayout){await checkNoticeLayout({...tools,host:"browser-writable-opfs",connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"notice-layout-monitor-"+name,false);return remote;}});assert.equal(report.noticeLayout.status,"passed");
+  } else if(fileMove){await checkFileMove({...tools,host:"browser-writable-opfs",connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"file-move-monitor-"+name,false);return remote;}});assert.equal(report.fileMove.status,"passed");
+  } else if(nativeFileActions){await checkNativeFileActions({...tools,host:"browser-writable-opfs",connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"native-file-monitor-"+name,false);return remote;}});assert.equal(report.nativeFileActions.status,"passed");
+  } else if(tabGroupMenu){await checkTabGroupMenu({...tools,host:"browser-writable-opfs",connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"tab-group-monitor-"+name,false);return remote;}});assert.equal(report.tabGroupMenu.status,"passed");
+  } else if(searchResultsMenu){await checkSearchResultsMenu({...tools,host:"browser-writable-opfs",connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"search-results-monitor-"+name,false);return remote;}});assert.equal(report.searchResultsMenu.status,"passed");
+  } else if (bookmarkFileActions) {
+    await checkBookmarkFileActions({ ...tools, host: "browser-writable-opfs" }); assert.equal(report.bookmarkFileActions.status, "passed");
+    if(bookmarkViewActions){await checkBookmarkViewActions({...tools,host:"browser-writable-opfs",connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"bookmark-view-monitor-"+name,false);return remote;}});assert.equal(report.bookmarkViewActions.status,"passed");}
+  } else if (historyMenus) {
+    await checkHistoryMenus({ ...tools, host: "browser-writable-opfs" }); assert.equal(report.historyMenus.status, "passed");
+    await checkHistoryBranches({ ...tools, host: "browser-writable-opfs", connectHistoryWindow: async () => {
+      const remote = await connectSettingsTarget(debugEndpoint, { background: true, targetTitle: "Slopsidian" }); await connect(remote.target, "history-popup-monitor", false); return remote;
+    } }); assert.equal(report.historyBranches.status, "passed");
+  } else if (basesInlineAuthoring) {
     const { checkBasesInlineAuthoring } = await import("./bases-inline-authoring-scenarios.mjs");
     const inline = await checkBasesInlineAuthoring(tools); assert.equal(report.basesInlineAuthoring.status, "passed"); assert.equal(inline.length, 8); report.checks.push(...inline);
     const compact = await checkBasesControls(tools); assert.equal(report.basesControls.status, "passed"); assert.equal(compact.length, 7); report.checks.push(...compact);
@@ -579,6 +689,22 @@ try {
   report.fixture.recentsCleanup.status = "passed"; report.fixture.recentsCleanup.persistedWrapperExact = true;
   report.fixture.protectedBytesUnchanged = true; report.fixture.layoutUnchanged = true; report.fixture.inventoryUnchanged = true; report.fixture.originalOwnersUnchanged = true;
   assert.equal(await main.evaluate('__documentActionsOpfs.pickerRestored'), true);
+  if (tabGroupMenu && process.env.SLOPSIDIAN_TAB_GROUP_BASELINE !== '1') {
+    report.tabGroupPersistence = await checkTabGroupReload({ ...tools, host: 'browser-writable-opfs', connectWindow: async name => { const remote = await connectSettingsTarget(debugEndpoint, { background: true, targetWindowName: name }); await connect(remote.target, 'tab-group-reload-monitor-' + name, false); return remote; },
+      reload: async expectedRoot => {
+        assert.equal(expectedRoot, report.opfsMount.root);
+        const installed = await main.command('Page.addScriptToEvaluateOnNewDocument', { source: `(${installReloadChooserBoundary.toString()})(${JSON.stringify(opfsName)})` });
+        try {
+          await main.command('Page.reload'); const selector = '[data-recent-vault=' + JSON.stringify(expectedRoot) + ']';
+          await main.wait(`typeof globalThis.__tabGroupReloadMarker==='undefined'&&document.querySelector('#vault-dialog')?.open&&document.querySelector(${JSON.stringify(selector)})&&!document.querySelector(${JSON.stringify(selector)}).disabled`, 'actual startup Recent Reconnect button', 60000);
+          await main.click(selector); await main.wait(`globalThis.app?.vault?.rootPath===${JSON.stringify(expectedRoot)}&&!app.changingVault&&app.workspace?.layoutReady&&!app.core?.busy`, 'actual stored-handle Reconnect after reload', 60000);
+          report.opfsReloadChooser = await main.evaluate(`(()=>{const r=__tabGroupReloadChooser;if(window.showDirectoryPicker!==r.hook)throw Error('Reload chooser boundary changed');if(r.descriptor)Object.defineProperty(window,'showDirectoryPicker',r.descriptor);else delete window.showDirectoryPicker;const restored=window.showDirectoryPicker===r.original;if(!restored||r.calls!==0)throw Error('Recent Reconnect used an unexpected chooser');delete globalThis.__tabGroupReloadChooser;return{declaredBoundary:'The same genuine-OPFS picker return boundary enables host chooser initialization; actual Recent Reconnect uses the unchanged stored handle and never invokes the picker.',calls:r.calls,restored}})()`);
+          report.opfsReloadMount = await main.evaluate(`(${installOpfsFixture.toString()})(${JSON.stringify(opfsName)},[],(${withOpfsFixtureLock.toString()}),${JSON.stringify(expectedRoot)})`); assert.equal(report.opfsReloadMount.sameStoredHandle, true);
+        } finally { await main.command('Page.removeScriptToEvaluateOnNewDocument', { identifier: installed.identifier }); }
+      }
+    });
+    const restartedInventory = await main.evaluate('__documentActionsOpfs.inventory()'); assertOpfsInventory(before, restartedInventory); report.tabGroupPersistence.inventoryAfterRestorationExact = true;
+  }
   report.status = "passed";
 } catch (error) {
   report.status = "failed"; report.error = error.stack ?? String(error); console.error(error);
@@ -622,6 +748,14 @@ try {
     rejected: /WEB_QUIT_REJECTED \S+/.exec(stdout)?.[0] ?? null };
   try { assertCleanExit(report.browserShutdown, name); assert.ok(quit?.committed && quit.acknowledged && quit.exited && !report.browserShutdown.rejected, "Owned browser must drain and acknowledge its nonce before clean exit"); }
   catch (error) { report.status = "failed"; report.error ??= error.stack; }
+  try {
+    report.quitLifecycle = readQuitTrace(stdout, report.quitNonce);
+    if (quit?.committed && quit.acknowledged && quit.exited && !quit.forced) {
+      for (const phase of ["request-accepted", "ack-flushed", "app-exit-requested", "process-exit", "app-quit"]) {
+        assert.ok(report.quitLifecycle.records.some(record => record.phase === phase), "Owned quit lifecycle retains " + phase);
+      }
+    }
+  } catch (error) { report.status = "failed"; report.error ??= error.stack; }
   for (const connection of connections) { await errorAudit.drain(connection.socket); connection.disconnect(); }
   report.exceptions = exceptions; report.consoleErrors = consoleErrors; report.badResponses = badResponses; report.failedLoads = failedLoads; report.javascriptDialogs = javascriptDialogs;
   try {
@@ -629,8 +763,8 @@ try {
     assert.deepEqual(failedLoads, [], "No failed resource loads"); assert.deepEqual(javascriptDialogs, [], "No browser/system dialog was used");
     assert.ok(stdout.split(/\r?\n/).includes("WEB_HOST_MODE background"));
     report.nativeWindowStates = stdout.split(/\r?\n/).filter(line => line.startsWith("WEB_SMOKE_WINDOW_STATE ")).map(line => JSON.parse(line.slice("WEB_SMOKE_WINDOW_STATE ".length)));
-    assert.ok(new Set(report.nativeWindowStates.map(item => item.id)).size >= (tableFileControls ? 1 : 2), tableFileControls
-      ? "The native audit includes the actual table/file-controls main window"
+    assert.ok(new Set(report.nativeWindowStates.map(item => item.id)).size >= (tableFileControls || historyMenus || bookmarkFileActions ? 1 : 2), tableFileControls || historyMenus || bookmarkFileActions
+      ? "The native audit includes the actual focused-workflow main window"
       : "The native audit includes main and the actual auxiliary Settings window");
     for (const item of report.nativeWindowStates) { assert.equal(item.background, true); assert.equal(item.isVisible, false); assert.equal(item.isFocused, false); assert.equal(item.events.show, 0); assert.equal(item.events.focus, 0); }
     report.nativeWindowAudit = { status: "passed", records: report.nativeWindowStates.length, windows: new Set(report.nativeWindowStates.map(item => item.id)).size, show: 0, focus: 0 };

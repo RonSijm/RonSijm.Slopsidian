@@ -98,6 +98,133 @@ async function fixture(withConfiguration = false, originalWorkspace, appearanceF
   return { cache, calls, bytes, entries, fetcher, reader, mount: await reader.discover(location) };
 }
 
+async function rawAdapterFixture(oversized = false) {
+  const f = await fixture(true), raw = "\ufeff\ufeffRaw Ω\r\nEmbedded \ufeff marker\n";
+  for (const path of ["Raw.txt", ".obsidian/plugins/portable/raw.txt"]) f.bytes.set("Example/" + path, Buffer.from(raw));
+  f.bytes.set("Example/.obsidian/plugins/portable/binary.bin", Buffer.from([255, 254, 65, 0]));
+  f.bytes.set("Example/.obsidian/plugins/portable/uncached.txt", Buffer.from("Never downloaded"));
+  if (oversized) f.bytes.set("Example/.obsidian/plugins/portable/oversized.bin", Buffer.alloc(16 * 1024 * 1024 + 1));
+  f.mount = await f.reader.discover(location);
+  for (const file of [...f.mount.files, ...f.mount.configurationFiles]) {
+    if (!file.path.endsWith("/uncached.txt") && !file.path.endsWith("/oversized.bin")) await f.reader.read(f.mount, file.path);
+  }
+  let fetches = 0;
+  const reader = new GitHubReader(f.cache, () => { fetches++; throw Error("Cache-only adapter reads must not fetch"); });
+  const host = new GitHubVaultHost(reader), snapshot = await host.open({ url: location.repository, folder: "Example", cached: true }, definitions);
+  host.select(snapshot.root, snapshot.configurationOwner);
+  return { ...f, raw, reader, host, snapshot, get fetches() { return fetches; } };
+}
+
+test("cached public adapter reads preserve raw BOM text and hidden binary acknowledgements without changing logical Vault reads", async () => {
+  const f = await rawAdapterFixture(), { host, snapshot, raw } = f;
+  configureVaultSource(host);
+  try {
+    const vault = new Vault(async () => { throw Error("Readonly reads must not notify a write"); }); vault.setSnapshot(snapshot);
+    for (const path of ["Raw.txt", ".obsidian/plugins/portable/raw.txt"]) {
+      assert.equal(await vault.adapter.read(path), raw);
+      assert.deepEqual(Buffer.from(await vault.adapter.readBinary(path)), Buffer.from(raw));
+      const response = await host.request("/api/adapter/file?" + new URLSearchParams({ root: snapshot.root, path }), "GET", undefined, { configurationOwner: snapshot.configurationOwner });
+      assert.equal(response.status, 200, response.error);
+      assert.equal(response.value.root, snapshot.root); assert.equal(response.value.file.path, path);
+      assert.equal(response.value.file.stat.size, Buffer.byteLength(raw));
+      assert.equal(response.value.version, createHash("sha256").update(raw).digest("hex"));
+      const file = [...f.mount.files, ...f.mount.configurationFiles].find(file => file.path === path);
+      assert.equal(response.value.identity, "git:" + f.mount.commit + ":" + file.sha);
+      assert.deepEqual(Buffer.from(response.value.base64, "base64"), Buffer.from(raw));
+    }
+    assert.equal(await vault.read(vault.getFileByPath("Raw.txt")), raw.slice(1));
+    const binary = ".obsidian/plugins/portable/binary.bin";
+    await assert.rejects(vault.adapter.read(binary), /valid UTF-8/);
+    assert.deepEqual(Buffer.from(await vault.adapter.readBinary(binary)), Buffer.from([255, 254, 65, 0]));
+    assert.equal(vault.getAbstractFileByPath(".obsidian/plugins/portable/raw.txt"), null);
+    assert.equal(f.fetches, 0); assert.equal(f.reader.counters.api, 0); assert.equal(f.reader.counters.raw, 0);
+  } finally { configureVaultSource(null); }
+});
+
+test("cached hidden adapter reads reject retired owners while a verified blob is pending", async () => {
+  const f = await rawAdapterFixture(), path = ".obsidian/plugins/portable/raw.txt";
+  const file = f.mount.configurationFiles.find(file => file.path === path), get = f.cache.get.bind(f.cache);
+  let release, started;
+  const waiting = new Promise(resolve => { started = resolve; });
+  f.cache.get = async key => {
+    if (key === "blob:" + file.sha) { started(); await new Promise(resolve => { release = resolve; }); }
+    return get(key);
+  };
+  const url = "/api/adapter/file?" + new URLSearchParams({ root: f.snapshot.root, path });
+  const pending = f.host.request(url, "GET", undefined, { configurationOwner: f.snapshot.configurationOwner });
+  await Promise.race([waiting, pending.then(response => assert.fail("A hidden adapter read must reach its bound cached blob before completing: " + response.status))]);
+  f.host.select(f.snapshot.root); release();
+  assert.equal((await pending).status, 409);
+  assert.equal((await f.host.request(url, "GET", undefined, { configurationOwner: f.snapshot.configurationOwner })).status, 409);
+  f.cache.get = get;
+  const current = f.host.snapshot(); assert.notEqual(current.configurationOwner, f.snapshot.configurationOwner);
+  assert.equal((await f.host.request(url, "GET", undefined, { configurationOwner: current.configurationOwner })).status, 200);
+  assert.equal(f.fetches, 0); assert.equal(f.reader.counters.raw, 0);
+});
+
+for (const retirement of ["local-owner", "provider", "persisted-owner"]) test("cached adapter SHA acknowledgement rejects " + retirement + " retirement while hashing exact blob bytes", async () => {
+  const f = await rawAdapterFixture(), path = ".obsidian/plugins/portable/raw.txt", url = "/api/adapter/file?" + new URLSearchParams({ root: f.snapshot.root, path });
+  f.cache.compareAndPut = async (key, value, expectedOwner) => {
+    if ((f.cache.values.get(key)?.configurationOwner ?? null) !== expectedOwner) return false;
+    f.cache.values.set(key, structuredClone(value)); return true;
+  };
+  const blobs = [...f.cache.values].filter(([key]) => key.startsWith("blob:"));
+  const descriptor = Object.getOwnPropertyDescriptor(crypto.subtle, "digest"), digest = crypto.subtle.digest;
+  let release, entered, held = false;
+  const started = new Promise(resolve => { entered = resolve; }), gate = new Promise(resolve => { release = resolve; });
+  Object.defineProperty(crypto.subtle, "digest", { configurable: true, writable: true, value: async function(algorithm, bytes) {
+    if (algorithm === "SHA-256" && bytes.byteLength === Buffer.byteLength(f.raw) && !held) { held = true; entered(); await gate; }
+    return digest.call(this, algorithm, bytes);
+  } });
+  let pending;
+  try {
+    pending = f.host.request(url, "GET", undefined, { configurationOwner: f.snapshot.configurationOwner });
+    await Promise.race([started, pending.then(response => assert.fail("Expected held SHA acknowledgement before completion: " + response.status))]);
+    if (retirement === "local-owner") f.host.select(f.snapshot.root);
+    else if (retirement === "provider") f.host.select("browser-vault:replacement", "owned-other-provider");
+    else {
+      const peer = new GitHubVaultHost(new GitHubReader(f.cache, () => { throw Error("A second cache-only tab must not fetch"); }));
+      const snapshot = await peer.open({ url: location.repository, folder: "Example", cached: true }, definitions); peer.select(snapshot.root, snapshot.configurationOwner);
+      assert.notEqual(snapshot.configurationOwner, f.snapshot.configurationOwner);
+    }
+    release();
+    const response = await pending; assert.equal(response.status, 409, "Retired SHA work must not publish an adapter acknowledgement"); assert.equal(response.value, undefined);
+    assert.deepEqual([...f.cache.values].filter(([key]) => key.startsWith("blob:")), blobs); assert.equal(f.fetches, 0);
+    if (retirement === "persisted-owner") {
+      const hits = f.reader.counters.cacheHits;
+      assert.equal((await f.host.request(url, "GET", undefined, { configurationOwner: f.snapshot.configurationOwner })).status, 409, "An already retired tab is refused before a fresh adapter read");
+      assert.equal(f.reader.counters.cacheHits, hits, "Refused retired work must not read another blob");
+    }
+  } finally {
+    release(); if (pending) await pending;
+    if (descriptor) Object.defineProperty(crypto.subtle, "digest", descriptor); else delete crypto.subtle.digest;
+  }
+});
+
+test("cached hidden adapter reads enforce bound inventory, blob verification, size and readonly writes before any fetch", async () => {
+  const f = await rawAdapterFixture(true), base = ".obsidian/plugins/portable/", before = [...f.cache.values];
+  const request = path => f.host.request("/api/adapter/file?" + new URLSearchParams({ root: f.snapshot.root, path }), "GET");
+  assert.equal((await request(base + "oversized.bin")).status, 413);
+  assert.equal((await request(base + "uncached.txt")).status, 503);
+  assert.equal((await request(".private/untrusted/main.js")).status, 404);
+  assert.equal((await request("../Raw.txt")).status, 404);
+  assert.equal((await f.host.request("/api/adapter/file?root=other&path=Raw.txt", "GET")).status, 409);
+  let invoked = false;
+  configureVaultSource(f.host);
+  try {
+    const vault = new Vault(async () => {}); vault.setSnapshot(f.snapshot);
+    for (const action of [() => vault.adapter.write(base + "raw.txt", "blocked"), () => vault.adapter.append(base + "raw.txt", "blocked"), () => vault.adapter.process(base + "raw.txt", () => { invoked = true; return "blocked"; }), () => vault.adapter.writeBinary(base + "binary.bin", new ArrayBuffer(0))]) {
+      await assert.rejects(action(), error => error.name === "ReadOnlyVaultError" && error.code === "VAULT_READ_ONLY");
+    }
+  } finally { configureVaultSource(null); }
+  for (const method of ["PUT", "POST", "DELETE"]) assert.equal((await f.host.request("/api/adapter/file", method, { root: f.snapshot.root, path: base + "raw.txt" })).status, 403);
+  assert.equal(invoked, false); assert.deepEqual([...f.cache.values], before);
+  const file = f.mount.configurationFiles.find(file => file.path === base + "raw.txt");
+  await f.cache.put("blob:" + file.sha, new ArrayBuffer(file.size));
+  assert.equal((await request(file.path)).status, 503);
+  assert.equal(f.fetches, 0); assert.equal(f.reader.counters.api, 0); assert.equal(f.reader.counters.raw, 0);
+});
+
 test("GitHub original workspace remains a read-only repository source beside independent local and cache-only layouts", async () => {
   const original = { main: { id: "main", type: "split", direction: "vertical", children: [{ id: "tabs", type: "tabs", currentTab: 0, children: [{ id: "empty", type: "leaf", state: { type: "empty", state: {} } }] }] }, active: "empty", future: ["retained"] };
   const bytes = Buffer.from("\ufeff" + JSON.stringify(original) + "\r\n"), f = await fixture(true, bytes), host = new GitHubVaultHost(f.reader);
@@ -602,6 +729,20 @@ test("repository app/core settings seed local overlays and version conflicts can
   fresh.select((await fresh.open({ url: location.repository, folder: "Example", cached: true }, definitions)).root);
   assert.equal((await fresh.request("/api/configuration/app", "GET")).value.data.showInlineTitle, true);
   assert.deepEqual(f.bytes.get("Example/.obsidian/app.json"), before);
+});
+
+test("cached app overlays gate switcher fields without changing the plugin version or repository bytes", async () => {
+  const f = await fixture(true), host = new GitHubVaultHost(f.reader), schema = [...definitions, { id: "switcher", name: "Quick switcher", implemented: true, configuredEnabled: true, enabled: true, settingsSupport: "implemented", fields: [{ key: "showAllFileTypes", label: "Show all file types", type: "checkbox", visible: false }], settings: { showAllFileTypes: true, futureTypes: { keep: [true, "λ"] } } }];
+  host.select((await host.open({ url: location.repository, folder: "Example" }, schema)).root);
+  const original = Buffer.from(f.bytes.get("Example/.obsidian/app.json")), state = async () => (await host.request("/api/core", "GET")).value.plugins.find(plugin => plugin.id === "switcher");
+  const first = await state(), reads = f.reader.counters.raw; assert.equal(first.fields[0].visible, false);
+  for (const value of [false, true, null, 0, 1, "", "false", {}, []]) {
+    const app = (await host.request("/api/configuration/app", "GET")).value, data = { ...app.data, showUnsupportedFiles: value, opaque: { keep: "λ" } };
+    const saved = await host.request("/api/configuration/app", "PUT", { root: host.root, version: app.version, data }); assert.equal(saved.status, 200, saved.error);
+    const current = await state(); assert.equal(current.fields[0].visible, Boolean(value)); assert.equal(current.settingsVersion, first.settingsVersion); assert.deepEqual(current.settings, first.settings);
+    assert.deepEqual((await host.request("/api/configuration/app", "GET")).value.data.showUnsupportedFiles, value); assert.deepEqual(f.bytes.get("Example/.obsidian/app.json"), original);
+  }
+  assert.equal(f.reader.counters.raw, reads); assert.equal(schema.at(-1).fields[0].visible, false, "The shared field definition is not mutated");
 });
 
 test("GitHub core settings writes carry the last-read local version and never fall back to unconditional writes", async () => {

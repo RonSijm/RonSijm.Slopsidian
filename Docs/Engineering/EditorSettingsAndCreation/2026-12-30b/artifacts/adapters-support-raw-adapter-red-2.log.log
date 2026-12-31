@@ -1,0 +1,152 @@
+✖ browser public adapter raw text retains leading BOMs while ordinary Vault stays logical (1585.5596ms)
+✖ browser adapter BOM-only append boundaries and process no-op keep exact stored bytes (9.6754ms)
+✖ browser public adapter raw writes retain configuration, stale-version and queued-owner guards (5.5955ms)
+✖ native public adapter raw text retains leading BOMs while ordinary Vault stays logical (1734.9112ms)
+✖ native adapter BOM-only append boundaries and process no-op keep exact stored bytes (60.2842ms)
+✖ native public adapter raw writes retain configuration, stale-version and queued-owner guards (1352.321ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3374.8781
+
+✖ failing tests:
+
+test at tests\browser-vault.test.mjs:142:1
+✖ browser public adapter raw text retains leading BOMs while ordinary Vault stays logical (1585.5596ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '﻿Raw Ω\r\nEmbedded ﻿ marker\n'
+  - '﻿﻿Raw Ω\r\nEmbedded ﻿ marker\n'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-adapters-2026-12-30b/tests/browser-vault.test.mjs:146:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '﻿Raw Ω\r\nEmbedded ﻿ marker\n',
+    expected: '﻿﻿Raw Ω\r\nEmbedded ﻿ marker\n',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-vault.test.mjs:158:1
+✖ browser adapter BOM-only append boundaries and process no-op keep exact stored bytes (9.6754ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Suffix Ω\r\n'
+  - '﻿Suffix Ω\r\n'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-adapters-2026-12-30b/tests/browser-vault.test.mjs:163:46)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Suffix Ω\r\n',
+    expected: '﻿Suffix Ω\r\n',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-vault.test.mjs:168:1
+✖ browser public adapter raw writes retain configuration, stale-version and queued-owner guards (5.5955ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + Uint8Array(59) [
+  +   239,
+  +   187,
+  +   191,
+  - Uint8Array(56) [
+      123,
+      34,
+      114,
+      97,
+      119,
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-adapters-2026-12-30b/tests/browser-vault.test.mjs:173:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Uint8Array(59) [
+      239, 187, 191, 123,  34, 114,  97, 119,  65, 100,
+       97, 112, 116, 101, 114,  34,  58,  34,  97, 102,
+      116, 101, 114,  34,  44,  34, 102, 117, 116, 117,
+      114, 101,  34,  58, 123,  34, 114, 101, 116,  97,
+      105, 110,  34,  58,  91, 116, 114, 117, 101,  44,
+       34, 206, 169,  34,  93, 125, 125,  13,  10
+    ],
+    expected: Uint8Array(56) [
+      123,  34, 114,  97, 119,  65, 100,  97, 112, 116,
+      101, 114,  34,  58,  34,  97, 102, 116, 101, 114,
+       34,  44,  34, 102, 117, 116, 117, 114, 101,  34,
+       58, 123,  34, 114, 101, 116,  97, 105, 110,  34,
+       58,  91, 116, 114, 117, 101,  44,  34, 206, 169,
+       34,  93, 125, 125,  13,  10
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\vault.test.mjs:69:1
+✖ native public adapter raw text retains leading BOMs while ordinary Vault stays logical (1734.9112ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '﻿Raw Ω\r\nEmbedded ﻿ marker\n'
+  - '﻿﻿Raw Ω\r\nEmbedded ﻿ marker\n'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-adapters-2026-12-30b/tests/vault.test.mjs:75:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '﻿Raw Ω\r\nEmbedded ﻿ marker\n',
+    expected: '﻿﻿Raw Ω\r\nEmbedded ﻿ marker\n',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\vault.test.mjs:87:1
+✖ native adapter BOM-only append boundaries and process no-op keep exact stored bytes (60.2842ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Suffix Ω\r\n'
+  - '﻿Suffix Ω\r\n'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-adapters-2026-12-30b/tests/vault.test.mjs:95:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Suffix Ω\r\n',
+    expected: '﻿Suffix Ω\r\n',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\vault.test.mjs:103:1
+✖ native public adapter raw writes retain configuration, stale-version and queued-owner guards (1352.321ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '﻿{"rawAdapter":"after","future":{"retain":[true,"Ω"]}}\r\n'
+  - '{"rawAdapter":"after","future":{"retain":[true,"Ω"]}}\r\n'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-adapters-2026-12-30b/tests/vault.test.mjs:110:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '﻿{"rawAdapter":"after","future":{"retain":[true,"Ω"]}}\r\n',
+    expected: '{"rawAdapter":"after","future":{"retain":[true,"Ω"]}}\r\n',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

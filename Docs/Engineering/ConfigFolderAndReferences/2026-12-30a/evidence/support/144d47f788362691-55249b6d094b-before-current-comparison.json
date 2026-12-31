@@ -1,0 +1,365 @@
+{
+  "status": "verified-declared-port-regression",
+  "issue": "Slopsidian-dej.19",
+  "driverSha256": "f05c370b5f51ae30ca42e7d79f8654eee9d5d8a93ea4f8943710d846d91ec6e9",
+  "fixtureFile": "tests/bases-reference-transaction.test.mjs",
+  "fixtureSha256": "b4e82899b82c1ea83511a980eda705a30c0362e9e4716d74f22c97d6e3438252",
+  "ports": [
+    "Actual legacy public planner, FileManager, Vault and expected-version request contracts run unchanged from each version.",
+    "Real CodeMirror State/history/Undo; declared DOM/workspace/metadata and in-memory atomic transport only.",
+    "No server, full application bootstrap, native/OPFS host or filesystem mutation claimed."
+  ],
+  "beforeExpectedFailures": 7,
+  "currentPassed": 7,
+  "results": [
+    {
+      "version": "before",
+      "sourceFingerprint": "90b33c2c45d592267e24b65bc9339612e1dbff4fe133d4c90117fd2d1654784f",
+      "cases": [
+        {
+          "name": "referenced formula rename preserves static and computed dependency results",
+          "passed": false,
+          "error": "Keep formula “Old” until its references are edited explicitly:\nFormula “derived”: formula.Old + formula[selector]",
+          "state": {
+            "paths": [
+              "Catalog.base",
+              "Old.md",
+              "Peer.md"
+            ],
+            "base": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Old\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n",
+            "writes": [],
+            "saveAll": 0,
+            "receipts": 0
+          }
+        },
+        {
+          "name": "clean file rename includes exact Bases source in its one existing transaction",
+          "passed": false,
+          "error": "Expected values to be strictly equal:\n+ actual - expected\n\n  '﻿# keep Ω\\r\\n' +\n    'formulas:\\r\\n' +\n+   '  target: file(\"Old\").properties.score\\r\\n' +\n-   '  target: file(\"Next.md\").properties.score\\r\\n' +\n    '  value: score * 2\\r\\n' +\n    'views:\\r\\n' +\n    '  - type: table\\r\\n' +\n    '    name: Main\\r\\n' +\n    '    order: [file.name, note.score, formula.target]\\r\\n'\n",
+          "state": {
+            "paths": [
+              "Catalog.base",
+              "Next.md",
+              "Peer.md"
+            ],
+            "base": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Old\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n",
+            "writes": [
+              {
+                "url": "/api/files/rename",
+                "edits": []
+              }
+            ],
+            "saveAll": 1,
+            "receipts": 0
+          }
+        },
+        {
+          "name": "clean property rename includes frontmatter and Bases in one transaction",
+          "passed": false,
+          "error": "The input did not match the regular expression /properties.points/. Input:\n\n'﻿# keep Ω\\r\\n' +\n  'formulas:\\r\\n' +\n  '  target: file(\"Old\").properties.score\\r\\n' +\n  '  value: score * 2\\r\\n' +\n  'views:\\r\\n' +\n  '  - type: table\\r\\n' +\n  '    name: Main\\r\\n' +\n  '    order: [file.name, note.score, formula.target]\\r\\n'\n",
+          "state": {
+            "paths": [
+              "Catalog.base",
+              "Old.md",
+              "Peer.md"
+            ],
+            "base": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Old\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n",
+            "writes": [
+              {
+                "url": "/api/files/edit",
+                "edits": [
+                  {
+                    "path": "Old.md",
+                    "version": "v1:Old.md",
+                    "content": "---\r\npoints: 4\r\n---\r\n# Old\r\n"
+                  }
+                ]
+              }
+            ],
+            "saveAll": 1,
+            "receipts": 1
+          }
+        },
+        {
+          "name": "unrelated dirty CodeMirror identity and Undo survive ordinary file rename",
+          "passed": false,
+          "error": "Saving unrelated peers is forbidden",
+          "state": {
+            "paths": [
+              "Catalog.base",
+              "Old.md",
+              "Peer.md"
+            ],
+            "base": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Old\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n",
+            "writes": [],
+            "saveAll": 1,
+            "receipts": 0
+          }
+        },
+        {
+          "name": "foreign Bases version at atomic writer refuses the source move and retains foreign bytes",
+          "passed": false,
+          "error": "Missing expected rejection.",
+          "state": {
+            "paths": [
+              "Catalog.base",
+              "Next.md",
+              "Peer.md"
+            ],
+            "base": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Old\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n# external",
+            "writes": [
+              {
+                "url": "/api/files/rename",
+                "edits": []
+              }
+            ],
+            "saveAll": 1,
+            "receipts": 0
+          }
+        },
+        {
+          "name": "lost acknowledgement retains committed source and Bases bytes without replay",
+          "passed": false,
+          "error": "Expected values to be strictly equal:\n+ actual - expected\n\n  '﻿# keep Ω\\r\\n' +\n    'formulas:\\r\\n' +\n+   '  target: file(\"Old\").properties.score\\r\\n' +\n-   '  target: file(\"Next.md\").properties.score\\r\\n' +\n    '  value: score * 2\\r\\n' +\n    'views:\\r\\n' +\n    '  - type: table\\r\\n' +\n    '    name: Main\\r\\n' +\n    '    order: [file.name, note.score, formula.target]\\r\\n'\n",
+          "state": {
+            "paths": [
+              "Catalog.base",
+              "Next.md",
+              "Peer.md"
+            ],
+            "base": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Old\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n",
+            "writes": [
+              {
+                "url": "/api/files/rename",
+                "edits": []
+              }
+            ],
+            "saveAll": 1,
+            "receipts": 0
+          }
+        },
+        {
+          "name": "saved inline fence composes with the ordinary Markdown link edit",
+          "passed": false,
+          "error": "Expected values to be strictly equal:\n+ actual - expected\n... Skipped lines\n\n  '---\\r\\n' +\n    'score: 4\\r\\n' +\n    '---\\r\\n' +\n    '# Old\\r\\n' +\n    '\\r\\n' +\n...\n    'formulas:\\r\\n' +\n+   '  target: file(\"Old\").properties.score\\r\\n' +\n-   '  target: file(\"Next.md\").properties.score\\r\\n' +\n    '  value: score * 2\\r\\n' +\n    'views:\\r\\n' +\n    '  - type: table\\r\\n' +\n    '    name: Main\\r\\n' +\n    '    order: [file.name, note.score, formula.target]\\r\\n' +\n",
+          "state": {
+            "paths": [
+              "Catalog.base",
+              "Next.md",
+              "Peer.md"
+            ],
+            "base": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Old\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n",
+            "writes": [
+              {
+                "url": "/api/files/rename",
+                "edits": [
+                  {
+                    "path": "Old.md",
+                    "version": "v1:Old.md",
+                    "content": "---\r\nscore: 4\r\n---\r\n# Old\r\n\r\n![[Next]] outside Ω\r\n```base\r\n# keep Ω\r\nformulas:\r\n  target: file(\"Old\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n```\r\n"
+                  }
+                ]
+              }
+            ],
+            "saveAll": 1,
+            "receipts": 1
+          }
+        }
+      ]
+    },
+    {
+      "version": "current",
+      "sourceFingerprint": "49b43f6a8275c1f3f4ec7d76cda97a399ee309817c885128b12e95cc73df0b1a",
+      "cases": [
+        {
+          "name": "referenced formula rename preserves static and computed dependency results",
+          "passed": true,
+          "error": null,
+          "state": {
+            "paths": [
+              "Catalog.base",
+              "Old.md",
+              "Peer.md"
+            ],
+            "base": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Old\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n",
+            "writes": [],
+            "saveAll": 0,
+            "receipts": 0
+          }
+        },
+        {
+          "name": "clean file rename includes exact Bases source in its one existing transaction",
+          "passed": true,
+          "error": null,
+          "state": {
+            "paths": [
+              "Catalog.base",
+              "Next.md",
+              "Peer.md"
+            ],
+            "base": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Next.md\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n",
+            "writes": [
+              {
+                "url": "/api/files/rename",
+                "edits": [
+                  {
+                    "path": "Catalog.base",
+                    "version": "v1:Catalog.base",
+                    "content": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Next.md\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n"
+                  }
+                ]
+              }
+            ],
+            "saveAll": 0,
+            "receipts": 1
+          }
+        },
+        {
+          "name": "clean property rename includes frontmatter and Bases in one transaction",
+          "passed": true,
+          "error": null,
+          "state": {
+            "paths": [
+              "Catalog.base",
+              "Old.md",
+              "Peer.md"
+            ],
+            "base": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Old\").properties.points\r\n  value: points * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.points, formula.target]\r\n",
+            "writes": [
+              {
+                "url": "/api/files/edit",
+                "edits": [
+                  {
+                    "path": "Old.md",
+                    "version": "v1:Old.md",
+                    "content": "---\r\npoints: 4\r\n---\r\n# Old\r\n"
+                  },
+                  {
+                    "path": "Catalog.base",
+                    "version": "v1:Catalog.base",
+                    "content": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Old\").properties.points\r\n  value: points * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.points, formula.target]\r\n"
+                  }
+                ]
+              }
+            ],
+            "saveAll": 0,
+            "receipts": 2
+          }
+        },
+        {
+          "name": "unrelated dirty CodeMirror identity and Undo survive ordinary file rename",
+          "passed": true,
+          "error": null,
+          "state": {
+            "paths": [
+              "Catalog.base",
+              "Next.md",
+              "Peer.md"
+            ],
+            "base": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Next.md\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n",
+            "writes": [
+              {
+                "url": "/api/files/rename",
+                "edits": [
+                  {
+                    "path": "Catalog.base",
+                    "version": "v1:Catalog.base",
+                    "content": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Next.md\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n"
+                  }
+                ]
+              }
+            ],
+            "saveAll": 0,
+            "receipts": 1
+          }
+        },
+        {
+          "name": "foreign Bases version at atomic writer refuses the source move and retains foreign bytes",
+          "passed": true,
+          "error": null,
+          "state": {
+            "paths": [
+              "Catalog.base",
+              "Old.md",
+              "Peer.md"
+            ],
+            "base": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Old\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n# external",
+            "writes": [
+              {
+                "url": "/api/files/rename",
+                "edits": [
+                  {
+                    "path": "Catalog.base",
+                    "version": "v1:Catalog.base",
+                    "content": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Next.md\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n"
+                  }
+                ]
+              }
+            ],
+            "saveAll": 0,
+            "receipts": 0
+          }
+        },
+        {
+          "name": "lost acknowledgement retains committed source and Bases bytes without replay",
+          "passed": true,
+          "error": null,
+          "state": {
+            "paths": [
+              "Catalog.base",
+              "Next.md",
+              "Peer.md"
+            ],
+            "base": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Next.md\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n",
+            "writes": [
+              {
+                "url": "/api/files/rename",
+                "edits": [
+                  {
+                    "path": "Catalog.base",
+                    "version": "v1:Catalog.base",
+                    "content": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Next.md\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n"
+                  }
+                ]
+              }
+            ],
+            "saveAll": 0,
+            "receipts": 0
+          }
+        },
+        {
+          "name": "saved inline fence composes with the ordinary Markdown link edit",
+          "passed": true,
+          "error": null,
+          "state": {
+            "paths": [
+              "Catalog.base",
+              "Next.md",
+              "Peer.md"
+            ],
+            "base": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Next.md\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n",
+            "writes": [
+              {
+                "url": "/api/files/rename",
+                "edits": [
+                  {
+                    "path": "Old.md",
+                    "version": "v1:Old.md",
+                    "content": "---\r\nscore: 4\r\n---\r\n# Old\r\n\r\n![[Next]] outside Ω\r\n```base\r\n# keep Ω\r\nformulas:\r\n  target: file(\"Next.md\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n```\r\n"
+                  },
+                  {
+                    "path": "Catalog.base",
+                    "version": "v1:Catalog.base",
+                    "content": "﻿# keep Ω\r\nformulas:\r\n  target: file(\"Next.md\").properties.score\r\n  value: score * 2\r\nviews:\r\n  - type: table\r\n    name: Main\r\n    order: [file.name, note.score, formula.target]\r\n"
+                  }
+                ]
+              }
+            ],
+            "saveAll": 0,
+            "receipts": 2
+          }
+        }
+      ]
+    }
+  ]
+}

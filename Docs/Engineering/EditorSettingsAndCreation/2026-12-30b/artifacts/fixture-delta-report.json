@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "verified-staged-fixture-fix",
+  "sourceFingerprint": "91560f21fd8605fed5c50deee8870e7d4b8089d087dc9f21ccd5c08a04b5c583",
+  "sourceInputs": 1389,
+  "mainCoreUnchanged": true,
+  "mainRawFilesUnchanged": 1389,
+  "mainTestUnchanged": true,
+  "changedPaths": [
+    {
+      "path": "tests/editor-spellcheck.test.mjs",
+      "before": {
+        "file": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\spellcheck-fixture-fix-1\\before\\tests\\editor-spellcheck.test.mjs",
+        "bytes": 44259,
+        "sha256": "f88eda5f52e993e1bc903fde3a3b802e8a35212fe809a5f622c6851a4679eb41",
+        "normalizedSha256": "f88eda5f52e993e1bc903fde3a3b802e8a35212fe809a5f622c6851a4679eb41"
+      },
+      "after": {
+        "file": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\spellcheck-fixture-fix-1\\after\\tests\\editor-spellcheck.test.mjs",
+        "bytes": 44298,
+        "sha256": "34e6811294e0b7d33d285f43af202b5e319e598d914eb4b046902168c43cb182",
+        "normalizedSha256": "34e6811294e0b7d33d285f43af202b5e319e598d914eb4b046902168c43cb182"
+      },
+      "line": 101,
+      "patch": {
+        "file": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\spellcheck-fixture-fix-1\\fixture.patch",
+        "bytes": 479,
+        "sha256": "f7e6bc86c62e42407bcd4b4dca9fb1da783afe222777b20257ef58c0a347e7f1"
+      }
+    }
+  ],
+  "logs": {
+    "before": {
+      "file": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\spellcheck-fixture-fix-1\\before-tests.log",
+      "bytes": 5228,
+      "sha256": "7abb8daefcd0366229fa677a86fee68d57fa8c9551ee5bc6329f50fd8f7f3f8c",
+      "exitCode": 1,
+      "total": 33,
+      "pass": 32,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "after": {
+      "file": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\spellcheck-fixture-fix-1\\after-tests.log",
+      "bytes": 4142,
+      "sha256": "5561bc3c8fd9d2f0142fbfd35327b91d1801cda3c290554f57e6ff033f24a527",
+      "exitCode": 0,
+      "total": 33,
+      "pass": 33,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "assertionsChanged": false,
+  "fixtureOnly": true,
+  "method": "The red run executes the unchanged MAIN test module. The green run uses Node registerHooks to load only the staged test bytes at that exact original module URL; all imports, esbuild resolveDir, actual production source and substantive assertions remain unchanged. No MAIN production/test file was overwritten.",
+  "commands": {
+    "before": "node --test --test-concurrency=1 tests/editor-spellcheck.test.mjs",
+    "after": "node --import=<stage>/staged-fixture-hook.mjs --test --test-concurrency=1 tests/editor-spellcheck.test.mjs"
+  },
+  "recommendation": "Add queries:new Map() and queryRoutes:null only to settingsFixture at line101, matching the real SettingTab initializers that Object.create intentionally bypasses. No production fallback or assertion change is warranted.",
+  "limits": "Scoped headless module proof only; MAIN remains the frozen C3 source. Root owns promotion, any new whole-source candidate, full default/builds and native diagnostic acceptance."
+}

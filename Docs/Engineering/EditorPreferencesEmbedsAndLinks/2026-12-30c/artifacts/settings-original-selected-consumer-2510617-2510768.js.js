@@ -1,0 +1,1 @@
+function(){return!this.subpath&&(("source"!==this.getMode()||!this.editMode.sourceMode)&&"visible"===this.app.vault.getConfig("propertiesInDocument"))}

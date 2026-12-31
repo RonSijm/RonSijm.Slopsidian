@@ -109,7 +109,7 @@ function explorer(f, selected) {
   const view = Object.assign(Object.create(api.FileExplorerView.prototype), { app: f.app, leaf, sourceRoot: f.vault.rootPath, containerEl: f.sourceView.containerEl, tree, fileItems: Object.create(null), refreshing: false, openingSelection: null, mutatingSelection: null, noteDrag: null, linkDrag: null, noteDragHover: null, selectionMode: selected, selection }); Object.defineProperty(view, "isLoaded", { value: true, writable: true }); leaf.view = view;
   for (const file of [f.sourceFile, f.targetFile]) { const row = f.document.createElement("button"); row.dataset.explorerPath = file.path; tree.append(row); rows.push(row); view.fileItems[file.path] = { file, titleEl: row }; }
   view.rows = () => rows; view.say = message => { view.message = message; };
-  if (selected) for (const file of [f.sourceFile, f.targetFile]) selection.choose(view.visibleNotes(), { path: file.path, file }, true);
+  if (selected) for (const file of [f.sourceFile, f.targetFile]) selection.choose(view.visibleEntries(), { path: file.path, file }, true);
   f.extra.push(() => view.clearNoteDrag()); return { view, rows };
 }
 test("actual Files single-row source needs no selection mode and selected-note copy retains its move channel", async () => {

@@ -1,0 +1,36 @@
+✔ Native literal forms retain decimal tails, empty expressions and the supported string escapes (3.4664ms)
+✔ Native Unicode identifier boundaries include symbols and continuation spaces while rejecting unpaired surrogates (2.061ms)
+✔ Computed and parenthesized call targets stay unavailable while grouped receivers retain named methods (3.2325ms)
+✔ Lists use numeric negative indices and strings use native character indexing (1.0887ms)
+✔ Maps require string computed keys and missing built-in properties are explicit errors (2.2725ms)
+✔ Null receivers and typed Null arguments short circuit before unused expressions or later arity checks (0.889ms)
+✔ Typed calls enforce required, optional and variadic parameters without coercing argument types (0.7271ms)
+✔ Ordinary registered calls resolve case insensitively and unregistered functions stay unavailable (0.945ms)
+✔ Lowercase lazy forms and ordinary registry spellings retain their different native evaluation rules (0.7961ms)
+✔ Map iteration binds key/value and retains outer list, index and accumulator scopes (0.9528ms)
+✔ Non-lazy map registry spellings retain the original value or value-list result (0.4739ms)
+✔ Nested iteration restores every lexical binding after failure (0.5039ms)
+✔ Derived metadata maps with internal-looking keys remain ordinary source data (0.4551ms)
+✔ Collection concatenation and recursive flattening preserve input objects and duplicate arrays (0.5032ms)
+✔ Flattening, concatenation and object iteration retain size, cycle, depth and query-work limits (15.7009ms)
+✔ String title, reversal, repetition and limited splitting use the native rules (1.4594ms)
+✔ Native numeric rounding and fixed precision remain separate from decimal parsing (0.5721ms)
+✔ List sorting keeps native case-equivalent stability and numeric text ordering (0.6299ms)
+✔ Date casts preserve typed dates, invalid dates return Null and relative dates retain Date behavior (4.609ms)
+✔ Markdown short names, full names, other extensions and root folders follow original file access (0.4015ms)
+✔ The fullname column keeps a live file link independently of the shorter name label (20.6024ms)
+✔ The same native arithmetic and call rules apply to custom summaries without leaking scope (0.4791ms)
+✔ Inferred defaults retain native collection results and saved-context dependencies (11.3877ms)
+✔ A root-folder filter and native short/full filenames supply prospective reviewed defaults (3.5211ms)
+✔ Static Unicode/bracket formula references remain visible and reviewed renames keep their source guard (10.4819ms)
+✔ A 1,500-row saved query uses the new forms consistently through filtering, sorting and pagination (75.4631ms)
+✔ Random remains a typed zero-argument call and cannot bypass ordinary argument validation (0.34ms)
+✔ New syntax cannot reach constructors, prototypes, globals or arbitrary JavaScript call targets (0.5111ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 577.2679

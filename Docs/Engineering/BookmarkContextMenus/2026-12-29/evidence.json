@@ -1,0 +1,5730 @@
+{
+  "status": "verified",
+  "issue": "Slopsidian-v16.14.21",
+  "sourceFingerprint": "23ccbbb41b565f802d674d3e291b1b3b393e5d969ba33b8309faa0840c85b270",
+  "changed": [
+    "client/bookmark-context-menu.ts",
+    "client/bookmark-file-actions.ts",
+    "client/bookmarks.ts",
+    "src/RonSijm.Slopsidian/wwwroot/app.css",
+    "tests/bookmark-context-menu.test.mjs",
+    "tests/bookmark-file-actions.test.mjs",
+    "tools/default-test-files.mjs"
+  ],
+  "tests": {
+    "default": {
+      "tests": 6633,
+      "pass": 6633,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "log": ".runtime/bookmark-context-menus-2026-12-29/candidate-5/full-tests.log"
+    },
+    "github": {
+      "tests": 49,
+      "pass": 49,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "log": ".runtime/bookmark-context-menus-2026-12-29/candidate-5/github-tests.log"
+    },
+    "focused": {
+      "tests": 84,
+      "pass": 84,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "log": ".runtime/bookmark-context-menus-2026-12-29/focused-sixth.log"
+    }
+  },
+  "actualUiChecks": 71,
+  "beforeUiChecks": 6,
+  "hiddenWindows": 9,
+  "actualReport": {
+    "status": "passed",
+    "before": false,
+    "sourceFingerprint": "23ccbbb41b565f802d674d3e291b1b3b393e5d969ba33b8309faa0840c85b270",
+    "scope": "Actual hidden unsigned native Release, standalone WASM/genuine OPFS and cached read-only repository fixtures. Synthetic local data, controlled picker/setup and trusted CDP product gestures. No foreground UI, OS clipboard/picker/external URI or original full-app/latest-upstream equivalence.",
+    "hosts": {
+      "native": {
+        "status": "passed",
+        "phase": "physical final data",
+        "checks": [
+          "Compact painted rows and the actual inactive-pane right-click menu preserve the peer and configuration; Escape restores row focus",
+          "Actual Shift+F10 opens the focused bookmark menu and Escape dismisses it without navigation or writes",
+          "F2 selects the actual inline name and Enter acknowledges only that display-name change, retaining unknown item/configuration data and the dirty peer",
+          "Inline Escape restores the original label without saving or creating a view",
+          "The pointer Rename action reaches the same captured inline editor and Escape cancels without a write",
+          "A real pin/unpin intent cycle retires the captured edit dialog; Save retains its draft and shows an inline refusal without a write or application error",
+          "Fresh Edit saves the reviewed title after refusal, and a real inline-editor blur acknowledges its new display name while preserving the original target and peer draft",
+          "A group context creates its reviewed child in the offered group through the ordinary configuration acknowledgement",
+          "Remove retains the existing review and removes only its captured newly added group",
+          "The real Move submenu preserves ordering controls and moves the full unchanged bookmark into the selected group",
+          "The current-parent choice is checked/disabled and a fresh Top level move uses the same guarded mutation",
+          "Actual group menus expose creation and open actions while omitting the irrelevant Edit action",
+          "Group Open in new tab creates its direct file/graph children in one source-window group, excludes nested/other targets and preserves every independent dirty editor",
+          "The actual Open to the right pointer action creates a separate group in the offered window and closes only its clean owned test tab, preserving independent drafts",
+          "Actual Reveal in Files reuses the already mounted Files pane and reveals the captured file without saving or replacing the unrelated dirty peer",
+          "Unknown bookmark types retain their stored opaque data and edit/order/remove controls without inventing a navigation target",
+          "The ordinary pane menu composes existing split controls with Add/group/fold/reload actions; folding changes only view state",
+          "The actual tree background supports the Context Menu key and its root menu has no row rename/removal target",
+          "The actual new-window row creates the bookmarked file in a hidden native popup and retains the independent dirty peer",
+          "An actual visible nonactive popup composes its own row menu without activating the unrelated main pane",
+          "Popup Edit opens and cancels in its captured document, with no main-window modal or saved-data changes",
+          "Popup F2 edits the actual popup row, and Escape preserves the current saved name and peer editor",
+          "A popup bookmark creates its new tab in that popup parent/document, even while the main peer was active at the offer",
+          "Moving the live popup Bookmarks view dismisses its old menu and rebinds the unchanged tree and new menu to the actual main document",
+          "An explicitly mounted actual sidebar uses the same compact tree; its read-only header writers are disabled, and real filter/Tab/Context Menu/Escape input reaches an empty background menu without a bookmark target. Fixture mounting is setup, not proof of ribbon destination policy.",
+          "Actual light 420px menus remain readable within their measured viewport; this desktop sizing check does not claim mobile acceptance",
+          "Actual persisted bookmark configuration matches the acknowledged model, retains all unknown root/item data, and every original saved note remains byte-exact"
+        ],
+        "screenshots": [
+          {
+            "name": "overview",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\overview.png"
+          },
+          {
+            "name": "file-context-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\file-context-menu.png"
+          },
+          {
+            "name": "keyboard-context-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\keyboard-context-menu.png"
+          },
+          {
+            "name": "inline-rename",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\inline-rename.png"
+          },
+          {
+            "name": "renamed-inline",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\renamed-inline.png"
+          },
+          {
+            "name": "edit-menu-before-click",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\edit-menu-before-click.png"
+          },
+          {
+            "name": "stale-edit-dialog-refused",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\stale-edit-dialog-refused.png"
+          },
+          {
+            "name": "fresh-edit-and-blur-rename",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\fresh-edit-and-blur-rename.png"
+          },
+          {
+            "name": "group-scoped-create-dialog",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\group-scoped-create-dialog.png"
+          },
+          {
+            "name": "group-remove-confirmation",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\group-remove-confirmation.png"
+          },
+          {
+            "name": "move-submenu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\move-submenu.png"
+          },
+          {
+            "name": "group-context-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\group-context-menu.png"
+          },
+          {
+            "name": "group-opened-tabs",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\group-opened-tabs.png"
+          },
+          {
+            "name": "opened-to-the-right",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\opened-to-the-right.png"
+          },
+          {
+            "name": "revealed-in-existing-files",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\revealed-in-existing-files.png"
+          },
+          {
+            "name": "unknown-target-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\unknown-target-menu.png"
+          },
+          {
+            "name": "pane-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\pane-menu.png"
+          },
+          {
+            "name": "background-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\background-menu.png"
+          },
+          {
+            "name": "file-opened-new-window",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\file-opened-new-window.png"
+          },
+          {
+            "name": "popup-file-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\popup-file-menu.png"
+          },
+          {
+            "name": "popup-edit-dialog",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\popup-edit-dialog.png"
+          },
+          {
+            "name": "popup-inline-rename",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\popup-inline-rename.png"
+          },
+          {
+            "name": "popup-opened-tab",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\popup-opened-tab.png"
+          },
+          {
+            "name": "moved-popup-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\moved-popup-menu.png"
+          },
+          {
+            "name": "sidebar-row-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\sidebar-row-menu.png"
+          },
+          {
+            "name": "sidebar-empty-keyboard-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\sidebar-empty-keyboard-menu.png"
+          },
+          {
+            "name": "narrow-light-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\narrow-light-menu.png"
+          }
+        ],
+        "seed": [
+          {
+            "path": "Notes/One.md",
+            "bytes": 104,
+            "sha256": "2b1e1fc075dd18b01dfe6e32729cfd9f9e21d9c517a48ed561aa97a611fee938"
+          },
+          {
+            "path": "Notes/Two.md",
+            "bytes": 43,
+            "sha256": "a13a22bbba232e48085a88bb26d4ebbdfa9eeda6aa089d142ed777a5373dd162"
+          },
+          {
+            "path": "Notes/Deep/Greek λ.md",
+            "bytes": 49,
+            "sha256": "5c27acb0bf0e30c3e6bec384eb2e952cdb22486381ec2e2380176f6af47142c9"
+          },
+          {
+            "path": ".obsidian/bookmarks.json",
+            "bytes": 1897,
+            "sha256": "ea6c532c0d2af03a195093e4fe58105cbbf2e7f656a5c02ca3e2b582f4379640"
+          },
+          {
+            "path": ".obsidian/app.json",
+            "bytes": 70,
+            "sha256": "71749675f8534f11f73684e53b9d0407b9273d31e0e5343e0be87e097ca9b10c"
+          },
+          {
+            "path": ".obsidian/appearance.json",
+            "bytes": 20,
+            "sha256": "0fcd3c67dc832afe78eef18d46bbdbe71a207d617caf4402fcd260fcdd11f356"
+          },
+          {
+            "path": ".obsidian/core-plugins.json",
+            "bytes": 84,
+            "sha256": "de0dedf9567f208a2b0a158b6dc78613c70e31cad7232b8641d06704c0b54f83"
+          }
+        ],
+        "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\sbm-4pDNuK",
+        "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\fixture",
+        "ownedTabs": [
+          "ae6082ed-de8d-4598-81a5-a6f533afeb5c",
+          "d7320844-0d65-4c28-b2e4-027c15322754",
+          "69630ba4-7e84-4e17-b624-0e87ac31cdd0",
+          "324243fb-c246-4216-a1ff-a957467a259b",
+          "3451010a-739f-482f-a339-d9beb9d9dcd8",
+          "524b1ec0-32ae-49ad-9597-fcc91f1933bf",
+          "d534f75f-d97f-422f-9321-99e137fec2d1"
+        ],
+        "source": "e7ab8a9d-d13f-45a4-a3b9-7acd18c5c5c2",
+        "peer": "904261c8-10e9-4a96-8939-235f3c73fc2b",
+        "rows": [
+          {
+            "address": "0",
+            "level": "1",
+            "name": "Work Ω",
+            "height": 28,
+            "buttons": [
+              "fold"
+            ],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "0.0",
+            "level": "2",
+            "name": "First note Ω",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "0.1",
+            "level": "2",
+            "name": "Saved graph",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "0.2",
+            "level": "2",
+            "name": "Nested",
+            "height": 28,
+            "buttons": [
+              "fold"
+            ],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "0.2.0",
+            "level": "3",
+            "name": "Section λ",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "1",
+            "level": "1",
+            "name": "Second note",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "2",
+            "level": "1",
+            "name": "Notes folder",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "3",
+            "level": "1",
+            "name": "Saved search",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "4",
+            "level": "1",
+            "name": "Reference URL",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "5",
+            "level": "1",
+            "name": "Preserved future target",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "6",
+            "level": "1",
+            "name": "Empty group",
+            "height": 28,
+            "buttons": [
+              "fold"
+            ],
+            "selects": 0,
+            "icons": 1
+          }
+        ],
+        "fileMenu": [
+          {
+            "title": "Open in new tab",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Open to the right",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Open in new window",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Rename",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Edit...",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Reveal in Files",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Move",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Remove",
+            "disabled": false,
+            "icon": true
+          }
+        ],
+        "editDebug": {
+          "current": true,
+          "revision": 2,
+          "version": "4c96570ce0ca9323cacb402a45e54450843f8a47608c4dc2512f574271086264",
+          "connected": true,
+          "active": "904261c8-10e9-4a96-8939-235f3c73fc2b",
+          "visible": true,
+          "parent": "024ecec9-fed6-402d-ba8e-2ebb2ef0ea81"
+        },
+        "groupMenu": [
+          {
+            "title": "Open in new tab",
+            "disabled": false
+          },
+          {
+            "title": "Open to the right",
+            "disabled": false
+          },
+          {
+            "title": "Open in new window",
+            "disabled": false
+          },
+          {
+            "title": "New bookmark",
+            "disabled": false
+          },
+          {
+            "title": "New bookmark group",
+            "disabled": false
+          },
+          {
+            "title": "Rename",
+            "disabled": false
+          },
+          {
+            "title": "Move",
+            "disabled": false
+          },
+          {
+            "title": "Remove",
+            "disabled": false
+          }
+        ],
+        "groupTabs": [
+          {
+            "id": "ae6082ed-de8d-4598-81a5-a6f533afeb5c",
+            "type": "markdown",
+            "file": "Notes/One.md",
+            "parent": "024ecec9-fed6-402d-ba8e-2ebb2ef0ea81"
+          },
+          {
+            "id": "d7320844-0d65-4c28-b2e4-027c15322754",
+            "type": "graph",
+            "file": null,
+            "parent": "024ecec9-fed6-402d-ba8e-2ebb2ef0ea81"
+          }
+        ],
+        "popupErrors": [
+          {
+            "exceptions": [],
+            "console": [],
+            "dialogs": []
+          },
+          {
+            "exceptions": [],
+            "console": [],
+            "dialogs": []
+          }
+        ],
+        "narrow": {
+          "left": 202,
+          "right": 412,
+          "top": 180,
+          "bottom": 447.20001220703125,
+          "width": 420,
+          "height": 900
+        },
+        "finalData": {
+          "future": {
+            "keep": [
+              true,
+              "λ",
+              9001
+            ]
+          },
+          "items": [
+            {
+              "type": "group",
+              "title": "Work Ω",
+              "ctime": 100,
+              "opaque": {
+                "keep": "group"
+              },
+              "items": [
+                {
+                  "type": "file",
+                  "path": "Notes/One.md",
+                  "title": "Renamed inline Ω",
+                  "ctime": 101,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "type": "graph",
+                  "title": "Saved graph",
+                  "ctime": 102,
+                  "options": {
+                    "search": "path:Notes",
+                    "showTags": true
+                  },
+                  "opaque": "graph"
+                },
+                {
+                  "type": "group",
+                  "title": "Nested",
+                  "ctime": 103,
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/Deep/Greek λ.md",
+                      "subpath": "#Section",
+                      "title": "Section λ",
+                      "ctime": 104
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "folder",
+              "path": "Notes",
+              "title": "Notes folder",
+              "ctime": 120
+            },
+            {
+              "type": "search",
+              "query": "path:Notes",
+              "title": "Saved search",
+              "ctime": 130
+            },
+            {
+              "type": "url",
+              "url": "https://example.invalid/reference",
+              "title": "Reference URL",
+              "ctime": 140
+            },
+            {
+              "type": "future-target",
+              "title": "Preserved future target",
+              "ctime": 150,
+              "opaque": {
+                "keep": [
+                  false,
+                  "中"
+                ]
+              }
+            },
+            {
+              "type": "group",
+              "title": "Empty group",
+              "ctime": 160,
+              "items": []
+            },
+            {
+              "type": "file",
+              "path": "Notes/Two.md",
+              "title": "Second note",
+              "ctime": 110,
+              "opaque": {
+                "keep": "two"
+              }
+            }
+          ]
+        },
+        "configurationWrites": [
+          {
+            "version": "4c96570ce0ca9323cacb402a45e54450843f8a47608c4dc2512f574271086264",
+            "data": {
+              "future": {
+                "keep": [
+                  true,
+                  "λ",
+                  9001
+                ]
+              },
+              "items": [
+                {
+                  "type": "group",
+                  "title": "Work Ω",
+                  "ctime": 100,
+                  "opaque": {
+                    "keep": "group"
+                  },
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/One.md",
+                      "title": "Renamed inline Ω",
+                      "ctime": 101,
+                      "opaque": {
+                        "keep": [
+                          false,
+                          1
+                        ]
+                      }
+                    },
+                    {
+                      "type": "graph",
+                      "title": "Saved graph",
+                      "ctime": 102,
+                      "options": {
+                        "search": "path:Notes",
+                        "showTags": true
+                      },
+                      "opaque": "graph"
+                    },
+                    {
+                      "type": "group",
+                      "title": "Nested",
+                      "ctime": 103,
+                      "items": [
+                        {
+                          "type": "file",
+                          "path": "Notes/Deep/Greek λ.md",
+                          "subpath": "#Section",
+                          "title": "Section λ",
+                          "ctime": 104
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "file",
+                  "path": "Notes/Two.md",
+                  "title": "Second note",
+                  "ctime": 110,
+                  "opaque": {
+                    "keep": "two"
+                  }
+                },
+                {
+                  "type": "folder",
+                  "path": "Notes",
+                  "title": "Notes folder",
+                  "ctime": 120
+                },
+                {
+                  "type": "search",
+                  "query": "path:Notes",
+                  "title": "Saved search",
+                  "ctime": 130
+                },
+                {
+                  "type": "url",
+                  "url": "https://example.invalid/reference",
+                  "title": "Reference URL",
+                  "ctime": 140
+                },
+                {
+                  "type": "future-target",
+                  "title": "Preserved future target",
+                  "ctime": 150,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      "中"
+                    ]
+                  }
+                },
+                {
+                  "type": "group",
+                  "title": "Empty group",
+                  "ctime": 160,
+                  "items": []
+                }
+              ]
+            }
+          },
+          {
+            "version": "8fc0f4b27d09d4812d57cfb87c7120cd6e14a01c3fac95bd2681035f25782fc6",
+            "data": {
+              "future": {
+                "keep": [
+                  true,
+                  "λ",
+                  9001
+                ]
+              },
+              "items": [
+                {
+                  "type": "group",
+                  "title": "Work Ω",
+                  "ctime": 100,
+                  "opaque": {
+                    "keep": "group"
+                  },
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/One.md",
+                      "title": "Edited from menu Ω",
+                      "ctime": 101,
+                      "opaque": {
+                        "keep": [
+                          false,
+                          1
+                        ]
+                      }
+                    },
+                    {
+                      "type": "graph",
+                      "title": "Saved graph",
+                      "ctime": 102,
+                      "options": {
+                        "search": "path:Notes",
+                        "showTags": true
+                      },
+                      "opaque": "graph"
+                    },
+                    {
+                      "type": "group",
+                      "title": "Nested",
+                      "ctime": 103,
+                      "items": [
+                        {
+                          "type": "file",
+                          "path": "Notes/Deep/Greek λ.md",
+                          "subpath": "#Section",
+                          "title": "Section λ",
+                          "ctime": 104
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "file",
+                  "path": "Notes/Two.md",
+                  "title": "Second note",
+                  "ctime": 110,
+                  "opaque": {
+                    "keep": "two"
+                  }
+                },
+                {
+                  "type": "folder",
+                  "path": "Notes",
+                  "title": "Notes folder",
+                  "ctime": 120
+                },
+                {
+                  "type": "search",
+                  "query": "path:Notes",
+                  "title": "Saved search",
+                  "ctime": 130
+                },
+                {
+                  "type": "url",
+                  "url": "https://example.invalid/reference",
+                  "title": "Reference URL",
+                  "ctime": 140
+                },
+                {
+                  "type": "future-target",
+                  "title": "Preserved future target",
+                  "ctime": 150,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      "中"
+                    ]
+                  }
+                },
+                {
+                  "type": "group",
+                  "title": "Empty group",
+                  "ctime": 160,
+                  "items": []
+                }
+              ]
+            }
+          },
+          {
+            "version": "4c96570ce0ca9323cacb402a45e54450843f8a47608c4dc2512f574271086264",
+            "data": {
+              "future": {
+                "keep": [
+                  true,
+                  "λ",
+                  9001
+                ]
+              },
+              "items": [
+                {
+                  "type": "group",
+                  "title": "Work Ω",
+                  "ctime": 100,
+                  "opaque": {
+                    "keep": "group"
+                  },
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/One.md",
+                      "title": "Renamed inline Ω",
+                      "ctime": 101,
+                      "opaque": {
+                        "keep": [
+                          false,
+                          1
+                        ]
+                      }
+                    },
+                    {
+                      "type": "graph",
+                      "title": "Saved graph",
+                      "ctime": 102,
+                      "options": {
+                        "search": "path:Notes",
+                        "showTags": true
+                      },
+                      "opaque": "graph"
+                    },
+                    {
+                      "type": "group",
+                      "title": "Nested",
+                      "ctime": 103,
+                      "items": [
+                        {
+                          "type": "file",
+                          "path": "Notes/Deep/Greek λ.md",
+                          "subpath": "#Section",
+                          "title": "Section λ",
+                          "ctime": 104
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "file",
+                  "path": "Notes/Two.md",
+                  "title": "Second note",
+                  "ctime": 110,
+                  "opaque": {
+                    "keep": "two"
+                  }
+                },
+                {
+                  "type": "folder",
+                  "path": "Notes",
+                  "title": "Notes folder",
+                  "ctime": 120
+                },
+                {
+                  "type": "search",
+                  "query": "path:Notes",
+                  "title": "Saved search",
+                  "ctime": 130
+                },
+                {
+                  "type": "url",
+                  "url": "https://example.invalid/reference",
+                  "title": "Reference URL",
+                  "ctime": 140
+                },
+                {
+                  "type": "future-target",
+                  "title": "Preserved future target",
+                  "ctime": 150,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      "中"
+                    ]
+                  }
+                },
+                {
+                  "type": "group",
+                  "title": "Empty group",
+                  "ctime": 160,
+                  "items": []
+                }
+              ]
+            }
+          },
+          {
+            "version": "0d34dbd894bbb9aedc053dabe28cddc4dd9ca5436907ee0df7678ad45e9e9755",
+            "data": {
+              "future": {
+                "keep": [
+                  true,
+                  "λ",
+                  9001
+                ]
+              },
+              "items": [
+                {
+                  "type": "group",
+                  "title": "Work Ω",
+                  "ctime": 100,
+                  "opaque": {
+                    "keep": "group"
+                  },
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/One.md",
+                      "title": "Renamed inline Ω",
+                      "ctime": 101,
+                      "opaque": {
+                        "keep": [
+                          false,
+                          1
+                        ]
+                      }
+                    },
+                    {
+                      "type": "graph",
+                      "title": "Saved graph",
+                      "ctime": 102,
+                      "options": {
+                        "search": "path:Notes",
+                        "showTags": true
+                      },
+                      "opaque": "graph"
+                    },
+                    {
+                      "type": "group",
+                      "title": "Nested",
+                      "ctime": 103,
+                      "items": [
+                        {
+                          "type": "file",
+                          "path": "Notes/Deep/Greek λ.md",
+                          "subpath": "#Section",
+                          "title": "Section λ",
+                          "ctime": 104
+                        }
+                      ]
+                    },
+                    {
+                      "type": "group",
+                      "ctime": 1798579168384,
+                      "items": [],
+                      "title": "Created group λ"
+                    }
+                  ]
+                },
+                {
+                  "type": "file",
+                  "path": "Notes/Two.md",
+                  "title": "Second note",
+                  "ctime": 110,
+                  "opaque": {
+                    "keep": "two"
+                  }
+                },
+                {
+                  "type": "folder",
+                  "path": "Notes",
+                  "title": "Notes folder",
+                  "ctime": 120
+                },
+                {
+                  "type": "search",
+                  "query": "path:Notes",
+                  "title": "Saved search",
+                  "ctime": 130
+                },
+                {
+                  "type": "url",
+                  "url": "https://example.invalid/reference",
+                  "title": "Reference URL",
+                  "ctime": 140
+                },
+                {
+                  "type": "future-target",
+                  "title": "Preserved future target",
+                  "ctime": 150,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      "中"
+                    ]
+                  }
+                },
+                {
+                  "type": "group",
+                  "title": "Empty group",
+                  "ctime": 160,
+                  "items": []
+                }
+              ]
+            }
+          },
+          {
+            "version": "4c96570ce0ca9323cacb402a45e54450843f8a47608c4dc2512f574271086264",
+            "data": {
+              "future": {
+                "keep": [
+                  true,
+                  "λ",
+                  9001
+                ]
+              },
+              "items": [
+                {
+                  "type": "group",
+                  "title": "Work Ω",
+                  "ctime": 100,
+                  "opaque": {
+                    "keep": "group"
+                  },
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/One.md",
+                      "title": "Renamed inline Ω",
+                      "ctime": 101,
+                      "opaque": {
+                        "keep": [
+                          false,
+                          1
+                        ]
+                      }
+                    },
+                    {
+                      "type": "graph",
+                      "title": "Saved graph",
+                      "ctime": 102,
+                      "options": {
+                        "search": "path:Notes",
+                        "showTags": true
+                      },
+                      "opaque": "graph"
+                    },
+                    {
+                      "type": "group",
+                      "title": "Nested",
+                      "ctime": 103,
+                      "items": [
+                        {
+                          "type": "file",
+                          "path": "Notes/Deep/Greek λ.md",
+                          "subpath": "#Section",
+                          "title": "Section λ",
+                          "ctime": 104
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "file",
+                  "path": "Notes/Two.md",
+                  "title": "Second note",
+                  "ctime": 110,
+                  "opaque": {
+                    "keep": "two"
+                  }
+                },
+                {
+                  "type": "folder",
+                  "path": "Notes",
+                  "title": "Notes folder",
+                  "ctime": 120
+                },
+                {
+                  "type": "search",
+                  "query": "path:Notes",
+                  "title": "Saved search",
+                  "ctime": 130
+                },
+                {
+                  "type": "url",
+                  "url": "https://example.invalid/reference",
+                  "title": "Reference URL",
+                  "ctime": 140
+                },
+                {
+                  "type": "future-target",
+                  "title": "Preserved future target",
+                  "ctime": 150,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      "中"
+                    ]
+                  }
+                },
+                {
+                  "type": "group",
+                  "title": "Empty group",
+                  "ctime": 160,
+                  "items": []
+                }
+              ]
+            }
+          },
+          {
+            "version": "37585c6f18caac2cf28c4fac4506fcfc2e10f2df041bcdef3f404df95a2e9a4e",
+            "data": {
+              "future": {
+                "keep": [
+                  true,
+                  "λ",
+                  9001
+                ]
+              },
+              "items": [
+                {
+                  "type": "group",
+                  "title": "Work Ω",
+                  "ctime": 100,
+                  "opaque": {
+                    "keep": "group"
+                  },
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/One.md",
+                      "title": "Renamed inline Ω",
+                      "ctime": 101,
+                      "opaque": {
+                        "keep": [
+                          false,
+                          1
+                        ]
+                      }
+                    },
+                    {
+                      "type": "graph",
+                      "title": "Saved graph",
+                      "ctime": 102,
+                      "options": {
+                        "search": "path:Notes",
+                        "showTags": true
+                      },
+                      "opaque": "graph"
+                    },
+                    {
+                      "type": "group",
+                      "title": "Nested",
+                      "ctime": 103,
+                      "items": [
+                        {
+                          "type": "file",
+                          "path": "Notes/Deep/Greek λ.md",
+                          "subpath": "#Section",
+                          "title": "Section λ",
+                          "ctime": 104
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "folder",
+                  "path": "Notes",
+                  "title": "Notes folder",
+                  "ctime": 120
+                },
+                {
+                  "type": "search",
+                  "query": "path:Notes",
+                  "title": "Saved search",
+                  "ctime": 130
+                },
+                {
+                  "type": "url",
+                  "url": "https://example.invalid/reference",
+                  "title": "Reference URL",
+                  "ctime": 140
+                },
+                {
+                  "type": "future-target",
+                  "title": "Preserved future target",
+                  "ctime": 150,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      "中"
+                    ]
+                  }
+                },
+                {
+                  "type": "group",
+                  "title": "Empty group",
+                  "ctime": 160,
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/Two.md",
+                      "title": "Second note",
+                      "ctime": 110,
+                      "opaque": {
+                        "keep": "two"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "version": "573c27f204b311bafec24f0d8619677aa0a2b589349d0d97272784c95813d876",
+            "data": {
+              "future": {
+                "keep": [
+                  true,
+                  "λ",
+                  9001
+                ]
+              },
+              "items": [
+                {
+                  "type": "group",
+                  "title": "Work Ω",
+                  "ctime": 100,
+                  "opaque": {
+                    "keep": "group"
+                  },
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/One.md",
+                      "title": "Renamed inline Ω",
+                      "ctime": 101,
+                      "opaque": {
+                        "keep": [
+                          false,
+                          1
+                        ]
+                      }
+                    },
+                    {
+                      "type": "graph",
+                      "title": "Saved graph",
+                      "ctime": 102,
+                      "options": {
+                        "search": "path:Notes",
+                        "showTags": true
+                      },
+                      "opaque": "graph"
+                    },
+                    {
+                      "type": "group",
+                      "title": "Nested",
+                      "ctime": 103,
+                      "items": [
+                        {
+                          "type": "file",
+                          "path": "Notes/Deep/Greek λ.md",
+                          "subpath": "#Section",
+                          "title": "Section λ",
+                          "ctime": 104
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "folder",
+                  "path": "Notes",
+                  "title": "Notes folder",
+                  "ctime": 120
+                },
+                {
+                  "type": "search",
+                  "query": "path:Notes",
+                  "title": "Saved search",
+                  "ctime": 130
+                },
+                {
+                  "type": "url",
+                  "url": "https://example.invalid/reference",
+                  "title": "Reference URL",
+                  "ctime": 140
+                },
+                {
+                  "type": "future-target",
+                  "title": "Preserved future target",
+                  "ctime": 150,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      "中"
+                    ]
+                  }
+                },
+                {
+                  "type": "group",
+                  "title": "Empty group",
+                  "ctime": 160,
+                  "items": []
+                },
+                {
+                  "type": "file",
+                  "path": "Notes/Two.md",
+                  "title": "Second note",
+                  "ctime": 110,
+                  "opaque": {
+                    "keep": "two"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "finalConfiguration": {
+          "bytes": 2022,
+          "sha256": "573c27f204b311bafec24f0d8619677aa0a2b589349d0d97272784c95813d876"
+        },
+        "session": {
+          "host": "native",
+          "status": "passed",
+          "startedAt": "2026-12-29T21:19:21.061Z",
+          "mode": "background",
+          "exceptions": [],
+          "consoleErrors": [],
+          "dialogs": [],
+          "pid": 47952,
+          "shellMs": 2821.0400999999997,
+          "exit": {
+            "exitCode": 0,
+            "signal": null
+          },
+          "shutdown": {
+            "exited": true,
+            "forced": false,
+            "elapsedMs": 613.8627000000015,
+            "deadlineMs": 10000
+          },
+          "windows": {
+            "count": 3,
+            "show": 0,
+            "focus": 0,
+            "states": [
+              {
+                "id": 1,
+                "title": "Slopsidian",
+                "reason": "created",
+                "background": true,
+                "at": "2026-12-29T21:19:22.545Z",
+                "destroyed": false,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                }
+              },
+              {
+                "id": 2,
+                "title": "Slopsidian",
+                "reason": "created",
+                "background": true,
+                "at": "2026-12-29T21:19:33.241Z",
+                "destroyed": false,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                }
+              },
+              {
+                "id": 3,
+                "title": "Slopsidian",
+                "reason": "created",
+                "background": true,
+                "at": "2026-12-29T21:19:33.738Z",
+                "destroyed": false,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                }
+              },
+              {
+                "id": 2,
+                "title": "Slopsidian",
+                "reason": "closed",
+                "background": true,
+                "at": "2026-12-29T21:19:37.699Z",
+                "destroyed": true,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                }
+              },
+              {
+                "id": 3,
+                "title": "Slopsidian",
+                "reason": "closed",
+                "background": true,
+                "at": "2026-12-29T21:19:37.767Z",
+                "destroyed": true,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                }
+              },
+              {
+                "id": 1,
+                "title": "Slopsidian",
+                "reason": "closed",
+                "background": true,
+                "at": "2026-12-29T21:19:37.957Z",
+                "destroyed": true,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                }
+              }
+            ]
+          },
+          "errorLogAudit": {
+            "status": "passed",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\session\\native-performance-errors.jsonl",
+            "nativePaths": [
+              "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\native\\data\\smoke-profile-budget\\logs\\errors-2026-12-29.jsonl"
+            ],
+            "records": 0,
+            "expected": 0,
+            "unexpected": [],
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "includesFinalTeardown": true
+          }
+        }
+      },
+      "opfs": {
+        "status": "passed",
+        "phase": "physical final data",
+        "checks": [
+          "Compact painted rows and the actual inactive-pane right-click menu preserve the peer and configuration; Escape restores row focus",
+          "Actual Shift+F10 opens the focused bookmark menu and Escape dismisses it without navigation or writes",
+          "F2 selects the actual inline name and Enter acknowledges only that display-name change, retaining unknown item/configuration data and the dirty peer",
+          "Inline Escape restores the original label without saving or creating a view",
+          "The pointer Rename action reaches the same captured inline editor and Escape cancels without a write",
+          "A real pin/unpin intent cycle retires the captured edit dialog; Save retains its draft and shows an inline refusal without a write or application error",
+          "Fresh Edit saves the reviewed title after refusal, and a real inline-editor blur acknowledges its new display name while preserving the original target and peer draft",
+          "A group context creates its reviewed child in the offered group through the ordinary configuration acknowledgement",
+          "Remove retains the existing review and removes only its captured newly added group",
+          "The real Move submenu preserves ordering controls and moves the full unchanged bookmark into the selected group",
+          "The current-parent choice is checked/disabled and a fresh Top level move uses the same guarded mutation",
+          "Actual group menus expose creation and open actions while omitting the irrelevant Edit action",
+          "Group Open in new tab creates its direct file/graph children in one source-window group, excludes nested/other targets and preserves every independent dirty editor",
+          "The actual Open to the right pointer action creates a separate group in the offered window and closes only its clean owned test tab, preserving independent drafts",
+          "Actual Reveal in Files reuses the already mounted Files pane and reveals the captured file without saving or replacing the unrelated dirty peer",
+          "Unknown bookmark types retain their stored opaque data and edit/order/remove controls without inventing a navigation target",
+          "The ordinary pane menu composes existing split controls with Add/group/fold/reload actions; folding changes only view state",
+          "The actual tree background supports the Context Menu key and its root menu has no row rename/removal target",
+          "The actual new-window row creates the bookmarked file in a hidden native popup and retains the independent dirty peer",
+          "An actual visible nonactive popup composes its own row menu without activating the unrelated main pane",
+          "Popup Edit opens and cancels in its captured document, with no main-window modal or saved-data changes",
+          "Popup F2 edits the actual popup row, and Escape preserves the current saved name and peer editor",
+          "A popup bookmark creates its new tab in that popup parent/document, even while the main peer was active at the offer",
+          "Moving the live popup Bookmarks view dismisses its old menu and rebinds the unchanged tree and new menu to the actual main document",
+          "An explicitly mounted actual sidebar uses the same compact tree; its read-only header writers are disabled, and real filter/Tab/Context Menu/Escape input reaches an empty background menu without a bookmark target. Fixture mounting is setup, not proof of ribbon destination policy.",
+          "Actual light 420px menus remain readable within their measured viewport; this desktop sizing check does not claim mobile acceptance",
+          "Actual persisted bookmark configuration matches the acknowledged model, retains all unknown root/item data, and every original saved note remains byte-exact"
+        ],
+        "screenshots": [
+          {
+            "name": "overview",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\overview.png"
+          },
+          {
+            "name": "file-context-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\file-context-menu.png"
+          },
+          {
+            "name": "keyboard-context-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\keyboard-context-menu.png"
+          },
+          {
+            "name": "inline-rename",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\inline-rename.png"
+          },
+          {
+            "name": "renamed-inline",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\renamed-inline.png"
+          },
+          {
+            "name": "edit-menu-before-click",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\edit-menu-before-click.png"
+          },
+          {
+            "name": "stale-edit-dialog-refused",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\stale-edit-dialog-refused.png"
+          },
+          {
+            "name": "fresh-edit-and-blur-rename",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\fresh-edit-and-blur-rename.png"
+          },
+          {
+            "name": "group-scoped-create-dialog",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\group-scoped-create-dialog.png"
+          },
+          {
+            "name": "group-remove-confirmation",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\group-remove-confirmation.png"
+          },
+          {
+            "name": "move-submenu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\move-submenu.png"
+          },
+          {
+            "name": "group-context-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\group-context-menu.png"
+          },
+          {
+            "name": "group-opened-tabs",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\group-opened-tabs.png"
+          },
+          {
+            "name": "opened-to-the-right",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\opened-to-the-right.png"
+          },
+          {
+            "name": "revealed-in-existing-files",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\revealed-in-existing-files.png"
+          },
+          {
+            "name": "unknown-target-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\unknown-target-menu.png"
+          },
+          {
+            "name": "pane-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\pane-menu.png"
+          },
+          {
+            "name": "background-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\background-menu.png"
+          },
+          {
+            "name": "file-opened-new-window",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\file-opened-new-window.png"
+          },
+          {
+            "name": "popup-file-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\popup-file-menu.png"
+          },
+          {
+            "name": "popup-edit-dialog",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\popup-edit-dialog.png"
+          },
+          {
+            "name": "popup-inline-rename",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\popup-inline-rename.png"
+          },
+          {
+            "name": "popup-opened-tab",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\popup-opened-tab.png"
+          },
+          {
+            "name": "moved-popup-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\moved-popup-menu.png"
+          },
+          {
+            "name": "sidebar-row-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\sidebar-row-menu.png"
+          },
+          {
+            "name": "sidebar-empty-keyboard-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\sidebar-empty-keyboard-menu.png"
+          },
+          {
+            "name": "narrow-light-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\narrow-light-menu.png"
+          }
+        ],
+        "seed": [
+          {
+            "path": "Notes/One.md",
+            "bytes": 104,
+            "sha256": "2b1e1fc075dd18b01dfe6e32729cfd9f9e21d9c517a48ed561aa97a611fee938"
+          },
+          {
+            "path": "Notes/Two.md",
+            "bytes": 43,
+            "sha256": "a13a22bbba232e48085a88bb26d4ebbdfa9eeda6aa089d142ed777a5373dd162"
+          },
+          {
+            "path": "Notes/Deep/Greek λ.md",
+            "bytes": 49,
+            "sha256": "5c27acb0bf0e30c3e6bec384eb2e952cdb22486381ec2e2380176f6af47142c9"
+          },
+          {
+            "path": ".obsidian/bookmarks.json",
+            "bytes": 1897,
+            "sha256": "ea6c532c0d2af03a195093e4fe58105cbbf2e7f656a5c02ca3e2b582f4379640"
+          },
+          {
+            "path": ".obsidian/app.json",
+            "bytes": 70,
+            "sha256": "71749675f8534f11f73684e53b9d0407b9273d31e0e5343e0be87e097ca9b10c"
+          },
+          {
+            "path": ".obsidian/appearance.json",
+            "bytes": 21,
+            "sha256": "f8e7f5c5e046fc780e63d42463019aeb82a06ed7ce1ea6a39b57fcf36fe5ea8a"
+          },
+          {
+            "path": ".obsidian/core-plugins.json",
+            "bytes": 84,
+            "sha256": "de0dedf9567f208a2b0a158b6dc78613c70e31cad7232b8641d06704c0b54f83"
+          }
+        ],
+        "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\sbm-gXzt85",
+        "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\fixture",
+        "ownedTabs": [
+          "d78f7076-0757-4390-a9d0-999130f1ac64",
+          "4c66f79c-f940-4217-bd64-dc82dc5f4e79",
+          "52b37bc5-1804-4d91-ab38-4042d0c00287",
+          "8030aaae-cbb9-461c-9a22-1858b6210d99",
+          "3a2cf25a-6c73-4978-8959-3fd3aa643995",
+          "cafd2afd-6056-41c0-a77c-31edf69237f3",
+          "0569345f-719b-41fa-ba26-9f03c8e08de3"
+        ],
+        "source": "ca28b302-07f3-473a-a235-e13836e85372",
+        "peer": "4a95ffa1-5868-4263-b65d-a1541063e76d",
+        "rows": [
+          {
+            "address": "0",
+            "level": "1",
+            "name": "Work Ω",
+            "height": 28,
+            "buttons": [
+              "fold"
+            ],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "0.0",
+            "level": "2",
+            "name": "First note Ω",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "0.1",
+            "level": "2",
+            "name": "Saved graph",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "0.2",
+            "level": "2",
+            "name": "Nested",
+            "height": 28,
+            "buttons": [
+              "fold"
+            ],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "0.2.0",
+            "level": "3",
+            "name": "Section λ",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "1",
+            "level": "1",
+            "name": "Second note",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "2",
+            "level": "1",
+            "name": "Notes folder",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "3",
+            "level": "1",
+            "name": "Saved search",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "4",
+            "level": "1",
+            "name": "Reference URL",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "5",
+            "level": "1",
+            "name": "Preserved future target",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "6",
+            "level": "1",
+            "name": "Empty group",
+            "height": 28,
+            "buttons": [
+              "fold"
+            ],
+            "selects": 0,
+            "icons": 1
+          }
+        ],
+        "fileMenu": [
+          {
+            "title": "Open in new tab",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Open to the right",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Open in new window",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Rename",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Edit...",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Reveal in Files",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Move",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Remove",
+            "disabled": false,
+            "icon": true
+          }
+        ],
+        "editDebug": {
+          "current": true,
+          "revision": 2,
+          "version": "e521ef56bfee470b127a58ac63c54a6363b3645258b96555a3beea9a92a04bcc",
+          "connected": true,
+          "active": "4a95ffa1-5868-4263-b65d-a1541063e76d",
+          "visible": true,
+          "parent": "52711334-c332-4b76-950f-e5df30c3226a"
+        },
+        "groupMenu": [
+          {
+            "title": "Open in new tab",
+            "disabled": false
+          },
+          {
+            "title": "Open to the right",
+            "disabled": false
+          },
+          {
+            "title": "Open in new window",
+            "disabled": false
+          },
+          {
+            "title": "New bookmark",
+            "disabled": false
+          },
+          {
+            "title": "New bookmark group",
+            "disabled": false
+          },
+          {
+            "title": "Rename",
+            "disabled": false
+          },
+          {
+            "title": "Move",
+            "disabled": false
+          },
+          {
+            "title": "Remove",
+            "disabled": false
+          }
+        ],
+        "groupTabs": [
+          {
+            "id": "d78f7076-0757-4390-a9d0-999130f1ac64",
+            "type": "markdown",
+            "file": "Notes/One.md",
+            "parent": "52711334-c332-4b76-950f-e5df30c3226a"
+          },
+          {
+            "id": "4c66f79c-f940-4217-bd64-dc82dc5f4e79",
+            "type": "graph",
+            "file": null,
+            "parent": "52711334-c332-4b76-950f-e5df30c3226a"
+          }
+        ],
+        "popupErrors": [
+          {
+            "exceptions": [],
+            "console": [],
+            "dialogs": []
+          },
+          {
+            "exceptions": [],
+            "console": [],
+            "dialogs": []
+          }
+        ],
+        "narrow": {
+          "left": 202,
+          "right": 412,
+          "top": 180,
+          "bottom": 447.20001220703125,
+          "width": 420,
+          "height": 900
+        },
+        "finalData": {
+          "future": {
+            "keep": [
+              true,
+              "λ",
+              9001
+            ]
+          },
+          "items": [
+            {
+              "type": "group",
+              "title": "Work Ω",
+              "ctime": 100,
+              "opaque": {
+                "keep": "group"
+              },
+              "items": [
+                {
+                  "type": "file",
+                  "path": "Notes/One.md",
+                  "title": "Renamed inline Ω",
+                  "ctime": 101,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "type": "graph",
+                  "title": "Saved graph",
+                  "ctime": 102,
+                  "options": {
+                    "search": "path:Notes",
+                    "showTags": true
+                  },
+                  "opaque": "graph"
+                },
+                {
+                  "type": "group",
+                  "title": "Nested",
+                  "ctime": 103,
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/Deep/Greek λ.md",
+                      "subpath": "#Section",
+                      "title": "Section λ",
+                      "ctime": 104
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "folder",
+              "path": "Notes",
+              "title": "Notes folder",
+              "ctime": 120
+            },
+            {
+              "type": "search",
+              "query": "path:Notes",
+              "title": "Saved search",
+              "ctime": 130
+            },
+            {
+              "type": "url",
+              "url": "https://example.invalid/reference",
+              "title": "Reference URL",
+              "ctime": 140
+            },
+            {
+              "type": "future-target",
+              "title": "Preserved future target",
+              "ctime": 150,
+              "opaque": {
+                "keep": [
+                  false,
+                  "中"
+                ]
+              }
+            },
+            {
+              "type": "group",
+              "title": "Empty group",
+              "ctime": 160,
+              "items": []
+            },
+            {
+              "type": "file",
+              "path": "Notes/Two.md",
+              "title": "Second note",
+              "ctime": 110,
+              "opaque": {
+                "keep": "two"
+              }
+            }
+          ]
+        },
+        "configurationWrites": [
+          {
+            "version": "e521ef56bfee470b127a58ac63c54a6363b3645258b96555a3beea9a92a04bcc",
+            "data": {
+              "future": {
+                "keep": [
+                  true,
+                  "λ",
+                  9001
+                ]
+              },
+              "items": [
+                {
+                  "type": "group",
+                  "title": "Work Ω",
+                  "ctime": 100,
+                  "opaque": {
+                    "keep": "group"
+                  },
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/One.md",
+                      "title": "Renamed inline Ω",
+                      "ctime": 101,
+                      "opaque": {
+                        "keep": [
+                          false,
+                          1
+                        ]
+                      }
+                    },
+                    {
+                      "type": "graph",
+                      "title": "Saved graph",
+                      "ctime": 102,
+                      "options": {
+                        "search": "path:Notes",
+                        "showTags": true
+                      },
+                      "opaque": "graph"
+                    },
+                    {
+                      "type": "group",
+                      "title": "Nested",
+                      "ctime": 103,
+                      "items": [
+                        {
+                          "type": "file",
+                          "path": "Notes/Deep/Greek λ.md",
+                          "subpath": "#Section",
+                          "title": "Section λ",
+                          "ctime": 104
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "file",
+                  "path": "Notes/Two.md",
+                  "title": "Second note",
+                  "ctime": 110,
+                  "opaque": {
+                    "keep": "two"
+                  }
+                },
+                {
+                  "type": "folder",
+                  "path": "Notes",
+                  "title": "Notes folder",
+                  "ctime": 120
+                },
+                {
+                  "type": "search",
+                  "query": "path:Notes",
+                  "title": "Saved search",
+                  "ctime": 130
+                },
+                {
+                  "type": "url",
+                  "url": "https://example.invalid/reference",
+                  "title": "Reference URL",
+                  "ctime": 140
+                },
+                {
+                  "type": "future-target",
+                  "title": "Preserved future target",
+                  "ctime": 150,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      "中"
+                    ]
+                  }
+                },
+                {
+                  "type": "group",
+                  "title": "Empty group",
+                  "ctime": 160,
+                  "items": []
+                }
+              ]
+            }
+          },
+          {
+            "version": "0d7dae7bebf6dde100ece6c8db6a0b4a1befc1beb5f5ad169275fe15a0a13e26",
+            "data": {
+              "future": {
+                "keep": [
+                  true,
+                  "λ",
+                  9001
+                ]
+              },
+              "items": [
+                {
+                  "type": "group",
+                  "title": "Work Ω",
+                  "ctime": 100,
+                  "opaque": {
+                    "keep": "group"
+                  },
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/One.md",
+                      "title": "Edited from menu Ω",
+                      "ctime": 101,
+                      "opaque": {
+                        "keep": [
+                          false,
+                          1
+                        ]
+                      }
+                    },
+                    {
+                      "type": "graph",
+                      "title": "Saved graph",
+                      "ctime": 102,
+                      "options": {
+                        "search": "path:Notes",
+                        "showTags": true
+                      },
+                      "opaque": "graph"
+                    },
+                    {
+                      "type": "group",
+                      "title": "Nested",
+                      "ctime": 103,
+                      "items": [
+                        {
+                          "type": "file",
+                          "path": "Notes/Deep/Greek λ.md",
+                          "subpath": "#Section",
+                          "title": "Section λ",
+                          "ctime": 104
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "file",
+                  "path": "Notes/Two.md",
+                  "title": "Second note",
+                  "ctime": 110,
+                  "opaque": {
+                    "keep": "two"
+                  }
+                },
+                {
+                  "type": "folder",
+                  "path": "Notes",
+                  "title": "Notes folder",
+                  "ctime": 120
+                },
+                {
+                  "type": "search",
+                  "query": "path:Notes",
+                  "title": "Saved search",
+                  "ctime": 130
+                },
+                {
+                  "type": "url",
+                  "url": "https://example.invalid/reference",
+                  "title": "Reference URL",
+                  "ctime": 140
+                },
+                {
+                  "type": "future-target",
+                  "title": "Preserved future target",
+                  "ctime": 150,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      "中"
+                    ]
+                  }
+                },
+                {
+                  "type": "group",
+                  "title": "Empty group",
+                  "ctime": 160,
+                  "items": []
+                }
+              ]
+            }
+          },
+          {
+            "version": "e521ef56bfee470b127a58ac63c54a6363b3645258b96555a3beea9a92a04bcc",
+            "data": {
+              "future": {
+                "keep": [
+                  true,
+                  "λ",
+                  9001
+                ]
+              },
+              "items": [
+                {
+                  "type": "group",
+                  "title": "Work Ω",
+                  "ctime": 100,
+                  "opaque": {
+                    "keep": "group"
+                  },
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/One.md",
+                      "title": "Renamed inline Ω",
+                      "ctime": 101,
+                      "opaque": {
+                        "keep": [
+                          false,
+                          1
+                        ]
+                      }
+                    },
+                    {
+                      "type": "graph",
+                      "title": "Saved graph",
+                      "ctime": 102,
+                      "options": {
+                        "search": "path:Notes",
+                        "showTags": true
+                      },
+                      "opaque": "graph"
+                    },
+                    {
+                      "type": "group",
+                      "title": "Nested",
+                      "ctime": 103,
+                      "items": [
+                        {
+                          "type": "file",
+                          "path": "Notes/Deep/Greek λ.md",
+                          "subpath": "#Section",
+                          "title": "Section λ",
+                          "ctime": 104
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "file",
+                  "path": "Notes/Two.md",
+                  "title": "Second note",
+                  "ctime": 110,
+                  "opaque": {
+                    "keep": "two"
+                  }
+                },
+                {
+                  "type": "folder",
+                  "path": "Notes",
+                  "title": "Notes folder",
+                  "ctime": 120
+                },
+                {
+                  "type": "search",
+                  "query": "path:Notes",
+                  "title": "Saved search",
+                  "ctime": 130
+                },
+                {
+                  "type": "url",
+                  "url": "https://example.invalid/reference",
+                  "title": "Reference URL",
+                  "ctime": 140
+                },
+                {
+                  "type": "future-target",
+                  "title": "Preserved future target",
+                  "ctime": 150,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      "中"
+                    ]
+                  }
+                },
+                {
+                  "type": "group",
+                  "title": "Empty group",
+                  "ctime": 160,
+                  "items": []
+                }
+              ]
+            }
+          },
+          {
+            "version": "1b9b797db6f92604b92f5cd40897ee71adbea7f9406ae319857b0be66ba8f169",
+            "data": {
+              "future": {
+                "keep": [
+                  true,
+                  "λ",
+                  9001
+                ]
+              },
+              "items": [
+                {
+                  "type": "group",
+                  "title": "Work Ω",
+                  "ctime": 100,
+                  "opaque": {
+                    "keep": "group"
+                  },
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/One.md",
+                      "title": "Renamed inline Ω",
+                      "ctime": 101,
+                      "opaque": {
+                        "keep": [
+                          false,
+                          1
+                        ]
+                      }
+                    },
+                    {
+                      "type": "graph",
+                      "title": "Saved graph",
+                      "ctime": 102,
+                      "options": {
+                        "search": "path:Notes",
+                        "showTags": true
+                      },
+                      "opaque": "graph"
+                    },
+                    {
+                      "type": "group",
+                      "title": "Nested",
+                      "ctime": 103,
+                      "items": [
+                        {
+                          "type": "file",
+                          "path": "Notes/Deep/Greek λ.md",
+                          "subpath": "#Section",
+                          "title": "Section λ",
+                          "ctime": 104
+                        }
+                      ]
+                    },
+                    {
+                      "type": "group",
+                      "ctime": 1798579186515,
+                      "items": [],
+                      "title": "Created group λ"
+                    }
+                  ]
+                },
+                {
+                  "type": "file",
+                  "path": "Notes/Two.md",
+                  "title": "Second note",
+                  "ctime": 110,
+                  "opaque": {
+                    "keep": "two"
+                  }
+                },
+                {
+                  "type": "folder",
+                  "path": "Notes",
+                  "title": "Notes folder",
+                  "ctime": 120
+                },
+                {
+                  "type": "search",
+                  "query": "path:Notes",
+                  "title": "Saved search",
+                  "ctime": 130
+                },
+                {
+                  "type": "url",
+                  "url": "https://example.invalid/reference",
+                  "title": "Reference URL",
+                  "ctime": 140
+                },
+                {
+                  "type": "future-target",
+                  "title": "Preserved future target",
+                  "ctime": 150,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      "中"
+                    ]
+                  }
+                },
+                {
+                  "type": "group",
+                  "title": "Empty group",
+                  "ctime": 160,
+                  "items": []
+                }
+              ]
+            }
+          },
+          {
+            "version": "e521ef56bfee470b127a58ac63c54a6363b3645258b96555a3beea9a92a04bcc",
+            "data": {
+              "future": {
+                "keep": [
+                  true,
+                  "λ",
+                  9001
+                ]
+              },
+              "items": [
+                {
+                  "type": "group",
+                  "title": "Work Ω",
+                  "ctime": 100,
+                  "opaque": {
+                    "keep": "group"
+                  },
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/One.md",
+                      "title": "Renamed inline Ω",
+                      "ctime": 101,
+                      "opaque": {
+                        "keep": [
+                          false,
+                          1
+                        ]
+                      }
+                    },
+                    {
+                      "type": "graph",
+                      "title": "Saved graph",
+                      "ctime": 102,
+                      "options": {
+                        "search": "path:Notes",
+                        "showTags": true
+                      },
+                      "opaque": "graph"
+                    },
+                    {
+                      "type": "group",
+                      "title": "Nested",
+                      "ctime": 103,
+                      "items": [
+                        {
+                          "type": "file",
+                          "path": "Notes/Deep/Greek λ.md",
+                          "subpath": "#Section",
+                          "title": "Section λ",
+                          "ctime": 104
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "file",
+                  "path": "Notes/Two.md",
+                  "title": "Second note",
+                  "ctime": 110,
+                  "opaque": {
+                    "keep": "two"
+                  }
+                },
+                {
+                  "type": "folder",
+                  "path": "Notes",
+                  "title": "Notes folder",
+                  "ctime": 120
+                },
+                {
+                  "type": "search",
+                  "query": "path:Notes",
+                  "title": "Saved search",
+                  "ctime": 130
+                },
+                {
+                  "type": "url",
+                  "url": "https://example.invalid/reference",
+                  "title": "Reference URL",
+                  "ctime": 140
+                },
+                {
+                  "type": "future-target",
+                  "title": "Preserved future target",
+                  "ctime": 150,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      "中"
+                    ]
+                  }
+                },
+                {
+                  "type": "group",
+                  "title": "Empty group",
+                  "ctime": 160,
+                  "items": []
+                }
+              ]
+            }
+          },
+          {
+            "version": "28a54c6f9b08080cd052c7877eca099c5677ab99a7533fa7fcdcd81171c2a82c",
+            "data": {
+              "future": {
+                "keep": [
+                  true,
+                  "λ",
+                  9001
+                ]
+              },
+              "items": [
+                {
+                  "type": "group",
+                  "title": "Work Ω",
+                  "ctime": 100,
+                  "opaque": {
+                    "keep": "group"
+                  },
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/One.md",
+                      "title": "Renamed inline Ω",
+                      "ctime": 101,
+                      "opaque": {
+                        "keep": [
+                          false,
+                          1
+                        ]
+                      }
+                    },
+                    {
+                      "type": "graph",
+                      "title": "Saved graph",
+                      "ctime": 102,
+                      "options": {
+                        "search": "path:Notes",
+                        "showTags": true
+                      },
+                      "opaque": "graph"
+                    },
+                    {
+                      "type": "group",
+                      "title": "Nested",
+                      "ctime": 103,
+                      "items": [
+                        {
+                          "type": "file",
+                          "path": "Notes/Deep/Greek λ.md",
+                          "subpath": "#Section",
+                          "title": "Section λ",
+                          "ctime": 104
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "folder",
+                  "path": "Notes",
+                  "title": "Notes folder",
+                  "ctime": 120
+                },
+                {
+                  "type": "search",
+                  "query": "path:Notes",
+                  "title": "Saved search",
+                  "ctime": 130
+                },
+                {
+                  "type": "url",
+                  "url": "https://example.invalid/reference",
+                  "title": "Reference URL",
+                  "ctime": 140
+                },
+                {
+                  "type": "future-target",
+                  "title": "Preserved future target",
+                  "ctime": 150,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      "中"
+                    ]
+                  }
+                },
+                {
+                  "type": "group",
+                  "title": "Empty group",
+                  "ctime": 160,
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/Two.md",
+                      "title": "Second note",
+                      "ctime": 110,
+                      "opaque": {
+                        "keep": "two"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "version": "ff0e5e46d6fd8e4c977127afcbb0c8c66630151d21ddc0857978c38c763227d2",
+            "data": {
+              "future": {
+                "keep": [
+                  true,
+                  "λ",
+                  9001
+                ]
+              },
+              "items": [
+                {
+                  "type": "group",
+                  "title": "Work Ω",
+                  "ctime": 100,
+                  "opaque": {
+                    "keep": "group"
+                  },
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/One.md",
+                      "title": "Renamed inline Ω",
+                      "ctime": 101,
+                      "opaque": {
+                        "keep": [
+                          false,
+                          1
+                        ]
+                      }
+                    },
+                    {
+                      "type": "graph",
+                      "title": "Saved graph",
+                      "ctime": 102,
+                      "options": {
+                        "search": "path:Notes",
+                        "showTags": true
+                      },
+                      "opaque": "graph"
+                    },
+                    {
+                      "type": "group",
+                      "title": "Nested",
+                      "ctime": 103,
+                      "items": [
+                        {
+                          "type": "file",
+                          "path": "Notes/Deep/Greek λ.md",
+                          "subpath": "#Section",
+                          "title": "Section λ",
+                          "ctime": 104
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "folder",
+                  "path": "Notes",
+                  "title": "Notes folder",
+                  "ctime": 120
+                },
+                {
+                  "type": "search",
+                  "query": "path:Notes",
+                  "title": "Saved search",
+                  "ctime": 130
+                },
+                {
+                  "type": "url",
+                  "url": "https://example.invalid/reference",
+                  "title": "Reference URL",
+                  "ctime": 140
+                },
+                {
+                  "type": "future-target",
+                  "title": "Preserved future target",
+                  "ctime": 150,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      "中"
+                    ]
+                  }
+                },
+                {
+                  "type": "group",
+                  "title": "Empty group",
+                  "ctime": 160,
+                  "items": []
+                },
+                {
+                  "type": "file",
+                  "path": "Notes/Two.md",
+                  "title": "Second note",
+                  "ctime": 110,
+                  "opaque": {
+                    "keep": "two"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "finalConfiguration": {
+          "bytes": 1899,
+          "sha256": "ff0e5e46d6fd8e4c977127afcbb0c8c66630151d21ddc0857978c38c763227d2"
+        },
+        "session": {
+          "host": "browser",
+          "status": "passed",
+          "startedAt": "2026-12-29T21:19:38.954Z",
+          "mode": "background",
+          "exceptions": [],
+          "consoleErrors": [],
+          "dialogs": [],
+          "pid": 60644,
+          "shellMs": 2323.314299999998,
+          "shutdown": {
+            "drain": {
+              "app": true,
+              "lifecycle": [
+                {
+                  "name": "workspace",
+                  "idle": true
+                },
+                {
+                  "name": "configuration",
+                  "idle": true
+                }
+              ],
+              "polls": 0,
+              "drained": true,
+              "preparedClose": true
+            },
+            "committed": true,
+            "acknowledged": true,
+            "exited": true,
+            "forced": false,
+            "early": false,
+            "deadlineHit": false,
+            "requestError": "Owned CDP target closed: Runtime.evaluate; owned expression: console.log(\"SLOPSIDIAN_QUIT 6d6bf4c5-01c1-4214-9934-bf31f1847cac\")",
+            "deadlineMs": 10000,
+            "timeline": [
+              {
+                "phase": "drain-started",
+                "at": "2026-12-29T21:19:56.357Z",
+                "elapsedMs": 0.05399999999644933
+              },
+              {
+                "phase": "drain-finished",
+                "at": "2026-12-29T21:19:56.357Z",
+                "elapsedMs": 0.23109999999724096,
+                "drained": true
+              },
+              {
+                "phase": "request-dispatched",
+                "at": "2026-12-29T21:19:56.357Z",
+                "elapsedMs": 0.2635000000009313
+              },
+              {
+                "phase": "acknowledged",
+                "at": "2026-12-29T21:19:56.361Z",
+                "elapsedMs": 3.899299999997311
+              },
+              {
+                "phase": "process-exited",
+                "at": "2026-12-29T21:19:56.755Z",
+                "elapsedMs": 397.87569999999687,
+                "exitCode": 0,
+                "signal": null
+              }
+            ]
+          },
+          "windows": {
+            "count": 3,
+            "show": 0,
+            "focus": 0,
+            "states": [
+              {
+                "id": 1,
+                "title": "",
+                "reason": "created",
+                "background": true,
+                "at": "2026-12-29T21:19:39.264Z",
+                "destroyed": false,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 1
+              },
+              {
+                "id": 2,
+                "title": "",
+                "reason": "created",
+                "background": true,
+                "at": "2026-12-29T21:19:51.248Z",
+                "destroyed": false,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 2
+              },
+              {
+                "id": 3,
+                "title": "",
+                "reason": "created",
+                "background": true,
+                "at": "2026-12-29T21:19:51.662Z",
+                "destroyed": false,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 3
+              },
+              {
+                "id": 2,
+                "title": "",
+                "reason": "closed",
+                "background": true,
+                "at": "2026-12-29T21:19:55.496Z",
+                "destroyed": true,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 2
+              },
+              {
+                "id": 3,
+                "title": "",
+                "reason": "closed",
+                "background": true,
+                "at": "2026-12-29T21:19:55.530Z",
+                "destroyed": true,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 1
+              },
+              {
+                "id": 1,
+                "title": "",
+                "reason": "closed",
+                "background": true,
+                "at": "2026-12-29T21:19:56.363Z",
+                "destroyed": true,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 0
+              }
+            ]
+          },
+          "errorLogAudit": {
+            "status": "passed",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\opfs\\session\\browser-performance-errors.jsonl",
+            "nativePaths": [
+              "C:\\Users\\Ron\\AppData\\Local\\Temp\\sbm-gXzt85\\logs\\errors-web-host.jsonl"
+            ],
+            "records": 0,
+            "expected": 0,
+            "unexpected": [],
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "includesFinalTeardown": true
+          }
+        }
+      },
+      "readonly": {
+        "status": "passed",
+        "phase": "physical final data",
+        "checks": [
+          "Compact painted rows and the actual inactive-pane right-click menu preserve the peer and configuration; Escape restores row focus",
+          "Actual Shift+F10 opens the focused bookmark menu and Escape dismisses it without navigation or writes",
+          "Actual cached read-only F2 and a controlled forced rename cannot open a configuration writer",
+          "Actual group menus expose creation and open actions while omitting the irrelevant Edit action",
+          "Group Open in new tab creates its direct file/graph children in one source-window group, excludes nested/other targets and preserves every independent dirty editor",
+          "The actual Open to the right pointer action creates a separate group in the offered window and closes only its clean owned test tab, preserving independent drafts",
+          "Actual Reveal in Files reuses the already mounted Files pane and reveals the captured file without saving or replacing the unrelated dirty peer",
+          "Unknown bookmark types retain their stored opaque data and edit/order/remove controls without inventing a navigation target",
+          "The ordinary pane menu composes existing split controls with Add/group/fold/reload actions; folding changes only view state",
+          "The actual tree background supports the Context Menu key and its root menu has no row rename/removal target",
+          "The actual new-window row creates the bookmarked file in a hidden native popup and retains the independent dirty peer",
+          "An actual visible nonactive popup composes its own row menu without activating the unrelated main pane",
+          "A popup bookmark creates its new tab in that popup parent/document, even while the main peer was active at the offer",
+          "Moving the live popup Bookmarks view dismisses its old menu and rebinds the unchanged tree and new menu to the actual main document",
+          "An explicitly mounted actual sidebar uses the same compact tree; its read-only header writers are disabled, and real filter/Tab/Context Menu/Escape input reaches an empty background menu without a bookmark target. Fixture mounting is setup, not proof of ribbon destination policy.",
+          "Actual light 420px menus remain readable within their measured viewport; this desktop sizing check does not claim mobile acceptance",
+          "Actual persisted bookmark configuration matches the acknowledged model, retains all unknown root/item data, and every original saved note remains byte-exact"
+        ],
+        "screenshots": [
+          {
+            "name": "overview",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\overview.png"
+          },
+          {
+            "name": "file-context-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\file-context-menu.png"
+          },
+          {
+            "name": "keyboard-context-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\keyboard-context-menu.png"
+          },
+          {
+            "name": "group-context-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\group-context-menu.png"
+          },
+          {
+            "name": "group-opened-tabs",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\group-opened-tabs.png"
+          },
+          {
+            "name": "opened-to-the-right",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\opened-to-the-right.png"
+          },
+          {
+            "name": "revealed-in-existing-files",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\revealed-in-existing-files.png"
+          },
+          {
+            "name": "unknown-target-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\unknown-target-menu.png"
+          },
+          {
+            "name": "pane-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\pane-menu.png"
+          },
+          {
+            "name": "background-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\background-menu.png"
+          },
+          {
+            "name": "file-opened-new-window",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\file-opened-new-window.png"
+          },
+          {
+            "name": "popup-file-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\popup-file-menu.png"
+          },
+          {
+            "name": "popup-opened-tab",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\popup-opened-tab.png"
+          },
+          {
+            "name": "moved-popup-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\moved-popup-menu.png"
+          },
+          {
+            "name": "sidebar-row-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\sidebar-row-menu.png"
+          },
+          {
+            "name": "sidebar-empty-keyboard-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\sidebar-empty-keyboard-menu.png"
+          },
+          {
+            "name": "narrow-light-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\narrow-light-menu.png"
+          }
+        ],
+        "seed": [
+          {
+            "path": "Notes/One.md",
+            "bytes": 104,
+            "sha256": "2b1e1fc075dd18b01dfe6e32729cfd9f9e21d9c517a48ed561aa97a611fee938"
+          },
+          {
+            "path": "Notes/Two.md",
+            "bytes": 43,
+            "sha256": "a13a22bbba232e48085a88bb26d4ebbdfa9eeda6aa089d142ed777a5373dd162"
+          },
+          {
+            "path": "Notes/Deep/Greek λ.md",
+            "bytes": 49,
+            "sha256": "5c27acb0bf0e30c3e6bec384eb2e952cdb22486381ec2e2380176f6af47142c9"
+          },
+          {
+            "path": ".obsidian/bookmarks.json",
+            "bytes": 1897,
+            "sha256": "ea6c532c0d2af03a195093e4fe58105cbbf2e7f656a5c02ca3e2b582f4379640"
+          },
+          {
+            "path": ".obsidian/app.json",
+            "bytes": 70,
+            "sha256": "71749675f8534f11f73684e53b9d0407b9273d31e0e5343e0be87e097ca9b10c"
+          },
+          {
+            "path": ".obsidian/appearance.json",
+            "bytes": 20,
+            "sha256": "0fcd3c67dc832afe78eef18d46bbdbe71a207d617caf4402fcd260fcdd11f356"
+          },
+          {
+            "path": ".obsidian/core-plugins.json",
+            "bytes": 84,
+            "sha256": "de0dedf9567f208a2b0a158b6dc78613c70e31cad7232b8641d06704c0b54f83"
+          }
+        ],
+        "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\sbm-5kRtDA",
+        "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\fixture",
+        "ownedTabs": [
+          "7c8cb6dc-64ba-4bf9-86c7-e8df7fcc1c3f",
+          "7a95303f-f687-4402-8628-e50b0df59c1e",
+          "59a2e122-0982-41dc-ba5f-9c867f8767b9",
+          "6c083aa5-0f94-454c-9141-33f5359eb298",
+          "152e7f16-1cf4-475d-b5b6-eb9109d93ab2",
+          "ca2e2710-2e2c-4c20-8b87-b4266f6d22cc",
+          "20d4a0ac-ec2f-4a27-8333-bb33aa11a82e"
+        ],
+        "source": "fb801d8c-003f-49d5-ac3e-40a03f440e94",
+        "peer": "5fe0eedb-0322-4f64-80b5-e450cc1817d1",
+        "rows": [
+          {
+            "address": "0",
+            "level": "1",
+            "name": "Work Ω",
+            "height": 28,
+            "buttons": [
+              "fold"
+            ],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "0.0",
+            "level": "2",
+            "name": "First note Ω",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "0.1",
+            "level": "2",
+            "name": "Saved graph",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "0.2",
+            "level": "2",
+            "name": "Nested",
+            "height": 28,
+            "buttons": [
+              "fold"
+            ],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "0.2.0",
+            "level": "3",
+            "name": "Section λ",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "1",
+            "level": "1",
+            "name": "Second note",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "2",
+            "level": "1",
+            "name": "Notes folder",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "3",
+            "level": "1",
+            "name": "Saved search",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "4",
+            "level": "1",
+            "name": "Reference URL",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "5",
+            "level": "1",
+            "name": "Preserved future target",
+            "height": 28,
+            "buttons": [],
+            "selects": 0,
+            "icons": 1
+          },
+          {
+            "address": "6",
+            "level": "1",
+            "name": "Empty group",
+            "height": 28,
+            "buttons": [
+              "fold"
+            ],
+            "selects": 0,
+            "icons": 1
+          }
+        ],
+        "fileMenu": [
+          {
+            "title": "Open in new tab",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Open to the right",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Open in new window",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Rename",
+            "disabled": true,
+            "icon": true
+          },
+          {
+            "title": "Edit...",
+            "disabled": true,
+            "icon": true
+          },
+          {
+            "title": "Reveal in Files",
+            "disabled": false,
+            "icon": true
+          },
+          {
+            "title": "Move",
+            "disabled": true,
+            "icon": true
+          },
+          {
+            "title": "Remove",
+            "disabled": true,
+            "icon": true
+          }
+        ],
+        "groupMenu": [
+          {
+            "title": "Open in new tab",
+            "disabled": false
+          },
+          {
+            "title": "Open to the right",
+            "disabled": false
+          },
+          {
+            "title": "Open in new window",
+            "disabled": false
+          },
+          {
+            "title": "New bookmark",
+            "disabled": true
+          },
+          {
+            "title": "New bookmark group",
+            "disabled": true
+          },
+          {
+            "title": "Rename",
+            "disabled": true
+          },
+          {
+            "title": "Move",
+            "disabled": true
+          },
+          {
+            "title": "Remove",
+            "disabled": true
+          }
+        ],
+        "groupTabs": [
+          {
+            "id": "7c8cb6dc-64ba-4bf9-86c7-e8df7fcc1c3f",
+            "type": "markdown",
+            "file": "Notes/One.md",
+            "parent": "0820762e-e1e4-4105-a309-57b5d1f54573"
+          },
+          {
+            "id": "7a95303f-f687-4402-8628-e50b0df59c1e",
+            "type": "graph",
+            "file": null,
+            "parent": "0820762e-e1e4-4105-a309-57b5d1f54573"
+          }
+        ],
+        "popupErrors": [
+          {
+            "exceptions": [],
+            "console": [],
+            "dialogs": []
+          },
+          {
+            "exceptions": [],
+            "console": [],
+            "dialogs": []
+          }
+        ],
+        "narrow": {
+          "left": 202,
+          "right": 412,
+          "top": 180,
+          "bottom": 447.20001220703125,
+          "width": 420,
+          "height": 900
+        },
+        "finalData": {
+          "future": {
+            "keep": [
+              true,
+              "λ",
+              9001
+            ]
+          },
+          "items": [
+            {
+              "type": "group",
+              "title": "Work Ω",
+              "ctime": 100,
+              "opaque": {
+                "keep": "group"
+              },
+              "items": [
+                {
+                  "type": "file",
+                  "path": "Notes/One.md",
+                  "title": "First note Ω",
+                  "ctime": 101,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "type": "graph",
+                  "title": "Saved graph",
+                  "ctime": 102,
+                  "options": {
+                    "search": "path:Notes",
+                    "showTags": true
+                  },
+                  "opaque": "graph"
+                },
+                {
+                  "type": "group",
+                  "title": "Nested",
+                  "ctime": 103,
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/Deep/Greek λ.md",
+                      "subpath": "#Section",
+                      "title": "Section λ",
+                      "ctime": 104
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "file",
+              "path": "Notes/Two.md",
+              "title": "Second note",
+              "ctime": 110,
+              "opaque": {
+                "keep": "two"
+              }
+            },
+            {
+              "type": "folder",
+              "path": "Notes",
+              "title": "Notes folder",
+              "ctime": 120
+            },
+            {
+              "type": "search",
+              "query": "path:Notes",
+              "title": "Saved search",
+              "ctime": 130
+            },
+            {
+              "type": "url",
+              "url": "https://example.invalid/reference",
+              "title": "Reference URL",
+              "ctime": 140
+            },
+            {
+              "type": "future-target",
+              "title": "Preserved future target",
+              "ctime": 150,
+              "opaque": {
+                "keep": [
+                  false,
+                  "中"
+                ]
+              }
+            },
+            {
+              "type": "group",
+              "title": "Empty group",
+              "ctime": 160,
+              "items": []
+            }
+          ]
+        },
+        "configurationWrites": [],
+        "cachedBlobsExact": true,
+        "session": {
+          "host": "browser",
+          "status": "passed",
+          "startedAt": "2026-12-29T21:19:57.249Z",
+          "mode": "background",
+          "exceptions": [],
+          "consoleErrors": [],
+          "dialogs": [],
+          "pid": 38748,
+          "shellMs": 1943.087099999997,
+          "shutdown": {
+            "drain": {
+              "app": true,
+              "lifecycle": [
+                {
+                  "name": "workspace",
+                  "idle": true
+                },
+                {
+                  "name": "configuration",
+                  "idle": true
+                }
+              ],
+              "polls": 0,
+              "drained": true,
+              "preparedClose": true
+            },
+            "committed": true,
+            "acknowledged": true,
+            "exited": true,
+            "forced": false,
+            "early": false,
+            "deadlineHit": false,
+            "requestError": null,
+            "deadlineMs": 10000,
+            "timeline": [
+              {
+                "phase": "drain-started",
+                "at": "2026-12-29T21:20:06.781Z",
+                "elapsedMs": 0.04069999999774154
+              },
+              {
+                "phase": "drain-finished",
+                "at": "2026-12-29T21:20:06.781Z",
+                "elapsedMs": 0.056399999994027894,
+                "drained": true
+              },
+              {
+                "phase": "request-dispatched",
+                "at": "2026-12-29T21:20:06.781Z",
+                "elapsedMs": 0.08039999999891734
+              },
+              {
+                "phase": "acknowledged",
+                "at": "2026-12-29T21:20:06.786Z",
+                "elapsedMs": 4.391299999995681
+              },
+              {
+                "phase": "process-exited",
+                "at": "2026-12-29T21:20:07.059Z",
+                "elapsedMs": 278.2783999999956,
+                "exitCode": 0,
+                "signal": null
+              }
+            ]
+          },
+          "windows": {
+            "count": 3,
+            "show": 0,
+            "focus": 0,
+            "states": [
+              {
+                "id": 1,
+                "title": "",
+                "reason": "created",
+                "background": true,
+                "at": "2026-12-29T21:19:57.526Z",
+                "destroyed": false,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 1
+              },
+              {
+                "id": 2,
+                "title": "",
+                "reason": "created",
+                "background": true,
+                "at": "2026-12-29T21:20:03.546Z",
+                "destroyed": false,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 2
+              },
+              {
+                "id": 3,
+                "title": "",
+                "reason": "created",
+                "background": true,
+                "at": "2026-12-29T21:20:03.922Z",
+                "destroyed": false,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 3
+              },
+              {
+                "id": 2,
+                "title": "",
+                "reason": "closed",
+                "background": true,
+                "at": "2026-12-29T21:20:06.586Z",
+                "destroyed": true,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 2
+              },
+              {
+                "id": 3,
+                "title": "",
+                "reason": "closed",
+                "background": true,
+                "at": "2026-12-29T21:20:06.629Z",
+                "destroyed": true,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 1
+              },
+              {
+                "id": 1,
+                "title": "",
+                "reason": "closed",
+                "background": true,
+                "at": "2026-12-29T21:20:06.788Z",
+                "destroyed": true,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 0
+              }
+            ]
+          },
+          "errorLogAudit": {
+            "status": "passed",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\actual-apps-8\\readonly\\session\\browser-performance-errors.jsonl",
+            "nativePaths": [
+              "C:\\Users\\Ron\\AppData\\Local\\Temp\\sbm-5kRtDA\\logs\\errors-web-host.jsonl"
+            ],
+            "records": 0,
+            "expected": 0,
+            "unexpected": [],
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "includesFinalTeardown": true
+          }
+        }
+      }
+    },
+    "completedAt": "2026-12-29T21:20:07.413Z"
+  },
+  "beforeReport": {
+    "status": "passed",
+    "before": true,
+    "sourceFingerprint": "f151d4ed132932efe5d0b761c1a096fefe4b348da9b4f4c6bf4b743b0ab951b7",
+    "scope": "Actual hidden unsigned native Release, standalone WASM/genuine OPFS and cached read-only repository fixtures. Synthetic local data, controlled picker/setup and trusted CDP product gestures. No foreground UI, OS clipboard/picker/external URI or original full-app/latest-upstream equivalence.",
+    "hosts": {
+      "native": {
+        "status": "passed",
+        "phase": "physical final data",
+        "checks": [
+          "The unchanged accepted source renders inline edit/reorder/remove/select controls and has no bookmark row context menu; right click writes no configuration and preserves the peer",
+          "Actual persisted bookmark configuration matches the acknowledged model, retains all unknown root/item data, and every original saved note remains byte-exact"
+        ],
+        "screenshots": [
+          {
+            "name": "before-overview",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\before-apps-2\\native\\before-overview.png"
+          },
+          {
+            "name": "before-no-context-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\before-apps-2\\native\\before-no-context-menu.png"
+          }
+        ],
+        "seed": [
+          {
+            "path": "Notes/One.md",
+            "bytes": 104,
+            "sha256": "2b1e1fc075dd18b01dfe6e32729cfd9f9e21d9c517a48ed561aa97a611fee938"
+          },
+          {
+            "path": "Notes/Two.md",
+            "bytes": 43,
+            "sha256": "a13a22bbba232e48085a88bb26d4ebbdfa9eeda6aa089d142ed777a5373dd162"
+          },
+          {
+            "path": "Notes/Deep/Greek λ.md",
+            "bytes": 49,
+            "sha256": "5c27acb0bf0e30c3e6bec384eb2e952cdb22486381ec2e2380176f6af47142c9"
+          },
+          {
+            "path": ".obsidian/bookmarks.json",
+            "bytes": 1897,
+            "sha256": "ea6c532c0d2af03a195093e4fe58105cbbf2e7f656a5c02ca3e2b582f4379640"
+          },
+          {
+            "path": ".obsidian/app.json",
+            "bytes": 70,
+            "sha256": "71749675f8534f11f73684e53b9d0407b9273d31e0e5343e0be87e097ca9b10c"
+          },
+          {
+            "path": ".obsidian/appearance.json",
+            "bytes": 20,
+            "sha256": "0fcd3c67dc832afe78eef18d46bbdbe71a207d617caf4402fcd260fcdd11f356"
+          },
+          {
+            "path": ".obsidian/core-plugins.json",
+            "bytes": 84,
+            "sha256": "de0dedf9567f208a2b0a158b6dc78613c70e31cad7232b8641d06704c0b54f83"
+          }
+        ],
+        "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\sbm-paGnRr",
+        "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\before-apps-2\\native\\fixture",
+        "source": "3adc9c42-fa42-4679-990d-0589626bd05a",
+        "peer": "8a15a73a-9fdf-4e84-be9a-7bd3981e383e",
+        "rows": [
+          {
+            "address": "0",
+            "level": "1",
+            "name": null,
+            "height": 99.20000457763672,
+            "buttons": [
+              "fold",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 1
+          },
+          {
+            "address": "0.0",
+            "level": "2",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "0.1",
+            "level": "2",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "0.2",
+            "level": "2",
+            "name": null,
+            "height": 99.20000457763672,
+            "buttons": [
+              "fold",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 1
+          },
+          {
+            "address": "0.2.0",
+            "level": "3",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "1",
+            "level": "1",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "2",
+            "level": "1",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "3",
+            "level": "1",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "4",
+            "level": "1",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "5",
+            "level": "1",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "6",
+            "level": "1",
+            "name": null,
+            "height": 99.20000457763672,
+            "buttons": [
+              "fold",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 1
+          }
+        ],
+        "finalData": {
+          "future": {
+            "keep": [
+              true,
+              "λ",
+              9001
+            ]
+          },
+          "items": [
+            {
+              "type": "group",
+              "title": "Work Ω",
+              "ctime": 100,
+              "opaque": {
+                "keep": "group"
+              },
+              "items": [
+                {
+                  "type": "file",
+                  "path": "Notes/One.md",
+                  "title": "First note Ω",
+                  "ctime": 101,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "type": "graph",
+                  "title": "Saved graph",
+                  "ctime": 102,
+                  "options": {
+                    "search": "path:Notes",
+                    "showTags": true
+                  },
+                  "opaque": "graph"
+                },
+                {
+                  "type": "group",
+                  "title": "Nested",
+                  "ctime": 103,
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/Deep/Greek λ.md",
+                      "subpath": "#Section",
+                      "title": "Section λ",
+                      "ctime": 104
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "file",
+              "path": "Notes/Two.md",
+              "title": "Second note",
+              "ctime": 110,
+              "opaque": {
+                "keep": "two"
+              }
+            },
+            {
+              "type": "folder",
+              "path": "Notes",
+              "title": "Notes folder",
+              "ctime": 120
+            },
+            {
+              "type": "search",
+              "query": "path:Notes",
+              "title": "Saved search",
+              "ctime": 130
+            },
+            {
+              "type": "url",
+              "url": "https://example.invalid/reference",
+              "title": "Reference URL",
+              "ctime": 140
+            },
+            {
+              "type": "future-target",
+              "title": "Preserved future target",
+              "ctime": 150,
+              "opaque": {
+                "keep": [
+                  false,
+                  "中"
+                ]
+              }
+            },
+            {
+              "type": "group",
+              "title": "Empty group",
+              "ctime": 160,
+              "items": []
+            }
+          ]
+        },
+        "finalConfiguration": {
+          "bytes": 1897,
+          "sha256": "ea6c532c0d2af03a195093e4fe58105cbbf2e7f656a5c02ca3e2b582f4379640"
+        },
+        "session": {
+          "host": "native",
+          "status": "passed",
+          "startedAt": "2026-12-29T20:49:39.695Z",
+          "mode": "background",
+          "exceptions": [],
+          "consoleErrors": [],
+          "dialogs": [],
+          "pid": 56568,
+          "shellMs": 3956.0968,
+          "exit": {
+            "exitCode": 0,
+            "signal": null
+          },
+          "shutdown": {
+            "exited": true,
+            "forced": false,
+            "elapsedMs": 496.4431999999997,
+            "deadlineMs": 10000
+          },
+          "windows": {
+            "count": 1,
+            "show": 0,
+            "focus": 0,
+            "states": [
+              {
+                "id": 1,
+                "title": "Slopsidian",
+                "reason": "created",
+                "background": true,
+                "at": "2026-12-29T20:49:42.139Z",
+                "destroyed": false,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                }
+              },
+              {
+                "id": 1,
+                "title": "Slopsidian",
+                "reason": "closed",
+                "background": true,
+                "at": "2026-12-29T20:49:45.769Z",
+                "destroyed": true,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                }
+              }
+            ]
+          },
+          "errorLogAudit": {
+            "status": "passed",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\before-apps-2\\native\\session\\native-performance-errors.jsonl",
+            "nativePaths": [
+              "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\before-apps-2\\native\\data\\smoke-profile-budget\\logs\\errors-2026-12-29.jsonl"
+            ],
+            "records": 0,
+            "expected": 0,
+            "unexpected": [],
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "includesFinalTeardown": true
+          }
+        }
+      },
+      "opfs": {
+        "status": "passed",
+        "phase": "physical final data",
+        "checks": [
+          "The unchanged accepted source renders inline edit/reorder/remove/select controls and has no bookmark row context menu; right click writes no configuration and preserves the peer",
+          "Actual persisted bookmark configuration matches the acknowledged model, retains all unknown root/item data, and every original saved note remains byte-exact"
+        ],
+        "screenshots": [
+          {
+            "name": "before-overview",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\before-apps-2\\opfs\\before-overview.png"
+          },
+          {
+            "name": "before-no-context-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\before-apps-2\\opfs\\before-no-context-menu.png"
+          }
+        ],
+        "seed": [
+          {
+            "path": "Notes/One.md",
+            "bytes": 104,
+            "sha256": "2b1e1fc075dd18b01dfe6e32729cfd9f9e21d9c517a48ed561aa97a611fee938"
+          },
+          {
+            "path": "Notes/Two.md",
+            "bytes": 43,
+            "sha256": "a13a22bbba232e48085a88bb26d4ebbdfa9eeda6aa089d142ed777a5373dd162"
+          },
+          {
+            "path": "Notes/Deep/Greek λ.md",
+            "bytes": 49,
+            "sha256": "5c27acb0bf0e30c3e6bec384eb2e952cdb22486381ec2e2380176f6af47142c9"
+          },
+          {
+            "path": ".obsidian/bookmarks.json",
+            "bytes": 1897,
+            "sha256": "ea6c532c0d2af03a195093e4fe58105cbbf2e7f656a5c02ca3e2b582f4379640"
+          },
+          {
+            "path": ".obsidian/app.json",
+            "bytes": 70,
+            "sha256": "71749675f8534f11f73684e53b9d0407b9273d31e0e5343e0be87e097ca9b10c"
+          },
+          {
+            "path": ".obsidian/appearance.json",
+            "bytes": 21,
+            "sha256": "f8e7f5c5e046fc780e63d42463019aeb82a06ed7ce1ea6a39b57fcf36fe5ea8a"
+          },
+          {
+            "path": ".obsidian/core-plugins.json",
+            "bytes": 84,
+            "sha256": "de0dedf9567f208a2b0a158b6dc78613c70e31cad7232b8641d06704c0b54f83"
+          }
+        ],
+        "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\sbm-WWae7M",
+        "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\before-apps-2\\opfs\\fixture",
+        "source": "5737b398-1a23-457b-a817-52a57471758d",
+        "peer": "268a79ce-00c3-4726-bfc3-ce1657cfd1cd",
+        "rows": [
+          {
+            "address": "0",
+            "level": "1",
+            "name": null,
+            "height": 99.20000457763672,
+            "buttons": [
+              "fold",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 1
+          },
+          {
+            "address": "0.0",
+            "level": "2",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "0.1",
+            "level": "2",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "0.2",
+            "level": "2",
+            "name": null,
+            "height": 99.20000457763672,
+            "buttons": [
+              "fold",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 1
+          },
+          {
+            "address": "0.2.0",
+            "level": "3",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "1",
+            "level": "1",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "2",
+            "level": "1",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "3",
+            "level": "1",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "4",
+            "level": "1",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "5",
+            "level": "1",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "6",
+            "level": "1",
+            "name": null,
+            "height": 99.20000457763672,
+            "buttons": [
+              "fold",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 1
+          }
+        ],
+        "finalData": {
+          "future": {
+            "keep": [
+              true,
+              "λ",
+              9001
+            ]
+          },
+          "items": [
+            {
+              "type": "group",
+              "title": "Work Ω",
+              "ctime": 100,
+              "opaque": {
+                "keep": "group"
+              },
+              "items": [
+                {
+                  "type": "file",
+                  "path": "Notes/One.md",
+                  "title": "First note Ω",
+                  "ctime": 101,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "type": "graph",
+                  "title": "Saved graph",
+                  "ctime": 102,
+                  "options": {
+                    "search": "path:Notes",
+                    "showTags": true
+                  },
+                  "opaque": "graph"
+                },
+                {
+                  "type": "group",
+                  "title": "Nested",
+                  "ctime": 103,
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/Deep/Greek λ.md",
+                      "subpath": "#Section",
+                      "title": "Section λ",
+                      "ctime": 104
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "file",
+              "path": "Notes/Two.md",
+              "title": "Second note",
+              "ctime": 110,
+              "opaque": {
+                "keep": "two"
+              }
+            },
+            {
+              "type": "folder",
+              "path": "Notes",
+              "title": "Notes folder",
+              "ctime": 120
+            },
+            {
+              "type": "search",
+              "query": "path:Notes",
+              "title": "Saved search",
+              "ctime": 130
+            },
+            {
+              "type": "url",
+              "url": "https://example.invalid/reference",
+              "title": "Reference URL",
+              "ctime": 140
+            },
+            {
+              "type": "future-target",
+              "title": "Preserved future target",
+              "ctime": 150,
+              "opaque": {
+                "keep": [
+                  false,
+                  "中"
+                ]
+              }
+            },
+            {
+              "type": "group",
+              "title": "Empty group",
+              "ctime": 160,
+              "items": []
+            }
+          ]
+        },
+        "finalConfiguration": {
+          "bytes": 1897,
+          "sha256": "ea6c532c0d2af03a195093e4fe58105cbbf2e7f656a5c02ca3e2b582f4379640"
+        },
+        "session": {
+          "host": "browser",
+          "status": "passed",
+          "startedAt": "2026-12-29T20:49:46.188Z",
+          "mode": "background",
+          "exceptions": [],
+          "consoleErrors": [],
+          "dialogs": [],
+          "pid": 42016,
+          "shellMs": 1723.5015000000003,
+          "shutdown": {
+            "drain": {
+              "app": true,
+              "lifecycle": [
+                {
+                  "name": "workspace",
+                  "idle": true
+                },
+                {
+                  "name": "configuration",
+                  "idle": true
+                }
+              ],
+              "polls": 0,
+              "drained": true,
+              "preparedClose": true
+            },
+            "committed": true,
+            "acknowledged": true,
+            "exited": true,
+            "forced": false,
+            "early": false,
+            "deadlineHit": false,
+            "requestError": null,
+            "deadlineMs": 10000,
+            "timeline": [
+              {
+                "phase": "drain-started",
+                "at": "2026-12-29T20:49:49.969Z",
+                "elapsedMs": 0.05140000000028522
+              },
+              {
+                "phase": "drain-finished",
+                "at": "2026-12-29T20:49:49.969Z",
+                "elapsedMs": 0.07839999999850988,
+                "drained": true
+              },
+              {
+                "phase": "request-dispatched",
+                "at": "2026-12-29T20:49:49.969Z",
+                "elapsedMs": 0.1047999999991589
+              },
+              {
+                "phase": "acknowledged",
+                "at": "2026-12-29T20:49:49.972Z",
+                "elapsedMs": 3.605099999998856
+              },
+              {
+                "phase": "process-exited",
+                "at": "2026-12-29T20:49:50.529Z",
+                "elapsedMs": 560.6207999999988,
+                "exitCode": 0,
+                "signal": null
+              }
+            ]
+          },
+          "windows": {
+            "count": 1,
+            "show": 0,
+            "focus": 0,
+            "states": [
+              {
+                "id": 1,
+                "title": "",
+                "reason": "created",
+                "background": true,
+                "at": "2026-12-29T20:49:46.453Z",
+                "destroyed": false,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 1
+              },
+              {
+                "id": 1,
+                "title": "",
+                "reason": "closed",
+                "background": true,
+                "at": "2026-12-29T20:49:49.974Z",
+                "destroyed": true,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 0
+              }
+            ]
+          },
+          "errorLogAudit": {
+            "status": "passed",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\before-apps-2\\opfs\\session\\browser-performance-errors.jsonl",
+            "nativePaths": [
+              "C:\\Users\\Ron\\AppData\\Local\\Temp\\sbm-WWae7M\\logs\\errors-web-host.jsonl"
+            ],
+            "records": 0,
+            "expected": 0,
+            "unexpected": [],
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "includesFinalTeardown": true
+          }
+        }
+      },
+      "readonly": {
+        "status": "passed",
+        "phase": "physical final data",
+        "checks": [
+          "The unchanged accepted source renders inline edit/reorder/remove/select controls and has no bookmark row context menu; right click writes no configuration and preserves the peer",
+          "Actual persisted bookmark configuration matches the acknowledged model, retains all unknown root/item data, and every original saved note remains byte-exact"
+        ],
+        "screenshots": [
+          {
+            "name": "before-overview",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\before-apps-2\\readonly\\before-overview.png"
+          },
+          {
+            "name": "before-no-context-menu",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\before-apps-2\\readonly\\before-no-context-menu.png"
+          }
+        ],
+        "seed": [
+          {
+            "path": "Notes/One.md",
+            "bytes": 104,
+            "sha256": "2b1e1fc075dd18b01dfe6e32729cfd9f9e21d9c517a48ed561aa97a611fee938"
+          },
+          {
+            "path": "Notes/Two.md",
+            "bytes": 43,
+            "sha256": "a13a22bbba232e48085a88bb26d4ebbdfa9eeda6aa089d142ed777a5373dd162"
+          },
+          {
+            "path": "Notes/Deep/Greek λ.md",
+            "bytes": 49,
+            "sha256": "5c27acb0bf0e30c3e6bec384eb2e952cdb22486381ec2e2380176f6af47142c9"
+          },
+          {
+            "path": ".obsidian/bookmarks.json",
+            "bytes": 1897,
+            "sha256": "ea6c532c0d2af03a195093e4fe58105cbbf2e7f656a5c02ca3e2b582f4379640"
+          },
+          {
+            "path": ".obsidian/app.json",
+            "bytes": 70,
+            "sha256": "71749675f8534f11f73684e53b9d0407b9273d31e0e5343e0be87e097ca9b10c"
+          },
+          {
+            "path": ".obsidian/appearance.json",
+            "bytes": 20,
+            "sha256": "0fcd3c67dc832afe78eef18d46bbdbe71a207d617caf4402fcd260fcdd11f356"
+          },
+          {
+            "path": ".obsidian/core-plugins.json",
+            "bytes": 84,
+            "sha256": "de0dedf9567f208a2b0a158b6dc78613c70e31cad7232b8641d06704c0b54f83"
+          }
+        ],
+        "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\sbm-JedDAU",
+        "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\before-apps-2\\readonly\\fixture",
+        "source": "eb99b264-3a45-4ff5-a0ad-2b5ffae59c6a",
+        "peer": "cce47abe-c450-4822-a977-0cb07bbe6836",
+        "rows": [
+          {
+            "address": "0",
+            "level": "1",
+            "name": null,
+            "height": 99.20000457763672,
+            "buttons": [
+              "fold",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 1
+          },
+          {
+            "address": "0.0",
+            "level": "2",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "0.1",
+            "level": "2",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "0.2",
+            "level": "2",
+            "name": null,
+            "height": 99.20000457763672,
+            "buttons": [
+              "fold",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 1
+          },
+          {
+            "address": "0.2.0",
+            "level": "3",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "1",
+            "level": "1",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "2",
+            "level": "1",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "3",
+            "level": "1",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "4",
+            "level": "1",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "5",
+            "level": "1",
+            "name": null,
+            "height": 94,
+            "buttons": [
+              "open",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 0
+          },
+          {
+            "address": "6",
+            "level": "1",
+            "name": null,
+            "height": 99.20000457763672,
+            "buttons": [
+              "fold",
+              "edit",
+              "up",
+              "down",
+              "remove"
+            ],
+            "selects": 1,
+            "icons": 1
+          }
+        ],
+        "finalData": {
+          "future": {
+            "keep": [
+              true,
+              "λ",
+              9001
+            ]
+          },
+          "items": [
+            {
+              "type": "group",
+              "title": "Work Ω",
+              "ctime": 100,
+              "opaque": {
+                "keep": "group"
+              },
+              "items": [
+                {
+                  "type": "file",
+                  "path": "Notes/One.md",
+                  "title": "First note Ω",
+                  "ctime": 101,
+                  "opaque": {
+                    "keep": [
+                      false,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "type": "graph",
+                  "title": "Saved graph",
+                  "ctime": 102,
+                  "options": {
+                    "search": "path:Notes",
+                    "showTags": true
+                  },
+                  "opaque": "graph"
+                },
+                {
+                  "type": "group",
+                  "title": "Nested",
+                  "ctime": 103,
+                  "items": [
+                    {
+                      "type": "file",
+                      "path": "Notes/Deep/Greek λ.md",
+                      "subpath": "#Section",
+                      "title": "Section λ",
+                      "ctime": 104
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "file",
+              "path": "Notes/Two.md",
+              "title": "Second note",
+              "ctime": 110,
+              "opaque": {
+                "keep": "two"
+              }
+            },
+            {
+              "type": "folder",
+              "path": "Notes",
+              "title": "Notes folder",
+              "ctime": 120
+            },
+            {
+              "type": "search",
+              "query": "path:Notes",
+              "title": "Saved search",
+              "ctime": 130
+            },
+            {
+              "type": "url",
+              "url": "https://example.invalid/reference",
+              "title": "Reference URL",
+              "ctime": 140
+            },
+            {
+              "type": "future-target",
+              "title": "Preserved future target",
+              "ctime": 150,
+              "opaque": {
+                "keep": [
+                  false,
+                  "中"
+                ]
+              }
+            },
+            {
+              "type": "group",
+              "title": "Empty group",
+              "ctime": 160,
+              "items": []
+            }
+          ]
+        },
+        "cachedBlobsExact": true,
+        "session": {
+          "host": "browser",
+          "status": "passed",
+          "startedAt": "2026-12-29T20:49:50.536Z",
+          "mode": "background",
+          "exceptions": [],
+          "consoleErrors": [],
+          "dialogs": [],
+          "pid": 52548,
+          "shellMs": 1788.4071999999996,
+          "shutdown": {
+            "drain": {
+              "app": true,
+              "lifecycle": [
+                {
+                  "name": "workspace",
+                  "idle": true
+                },
+                {
+                  "name": "configuration",
+                  "idle": true
+                }
+              ],
+              "polls": 0,
+              "drained": true,
+              "preparedClose": true
+            },
+            "committed": true,
+            "acknowledged": true,
+            "exited": true,
+            "forced": false,
+            "early": false,
+            "deadlineHit": false,
+            "requestError": null,
+            "deadlineMs": 10000,
+            "timeline": [
+              {
+                "phase": "drain-started",
+                "at": "2026-12-29T20:49:53.906Z",
+                "elapsedMs": 0.01900000000023283
+              },
+              {
+                "phase": "drain-finished",
+                "at": "2026-12-29T20:49:53.906Z",
+                "elapsedMs": 0.02809999999954016,
+                "drained": true
+              },
+              {
+                "phase": "request-dispatched",
+                "at": "2026-12-29T20:49:53.906Z",
+                "elapsedMs": 0.04099999999925785
+              },
+              {
+                "phase": "acknowledged",
+                "at": "2026-12-29T20:49:53.910Z",
+                "elapsedMs": 3.9012000000002445
+              },
+              {
+                "phase": "process-exited",
+                "at": "2026-12-29T20:49:54.315Z",
+                "elapsedMs": 409.51590000000033,
+                "exitCode": 0,
+                "signal": null
+              }
+            ]
+          },
+          "windows": {
+            "count": 1,
+            "show": 0,
+            "focus": 0,
+            "states": [
+              {
+                "id": 1,
+                "title": "",
+                "reason": "created",
+                "background": true,
+                "at": "2026-12-29T20:49:50.796Z",
+                "destroyed": false,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 1
+              },
+              {
+                "id": 1,
+                "title": "",
+                "reason": "closed",
+                "background": true,
+                "at": "2026-12-29T20:49:53.912Z",
+                "destroyed": true,
+                "isVisible": false,
+                "isFocused": false,
+                "events": {
+                  "show": 0,
+                  "hide": 0,
+                  "focus": 0,
+                  "blur": 0
+                },
+                "windowCount": 0
+              }
+            ]
+          },
+          "errorLogAudit": {
+            "status": "passed",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\bookmark-context-menus-2026-12-29\\before-apps-2\\readonly\\session\\browser-performance-errors.jsonl",
+            "nativePaths": [
+              "C:\\Users\\Ron\\AppData\\Local\\Temp\\sbm-JedDAU\\logs\\errors-web-host.jsonl"
+            ],
+            "records": 0,
+            "expected": 0,
+            "unexpected": [],
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "includesFinalTeardown": true
+          }
+        }
+      }
+    },
+    "completedAt": "2026-12-29T20:49:54.318Z"
+  },
+  "referenceMatrix": {
+    "status": "passed",
+    "sourceFingerprint": "23ccbbb41b565f802d674d3e291b1b3b393e5d969ba33b8309faa0840c85b270",
+    "scope": "Unmodified original i3.onContextMenu assembly and selected callbacks executed in a VM with labelled menu/tree/translation/provider adapters, compared to the current production menu composer. English labels map the invoked original translation keys; this is component evidence, not original application rendering or latest-version equivalence.",
+    "reference": {
+      "version": "1.12.7",
+      "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+      "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+      "definitions": [
+        {
+          "name": "i3",
+          "kind": "variable",
+          "at": 3003325,
+          "end": 3008881,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "sha256": "d129af51b0eec5fe38fee659a3338e90e0c8c370ba8d5c2dcbf66cb5cc942ddf",
+          "file": "reference/canonical/variable-69-33.js"
+        },
+        {
+          "name": "a3",
+          "kind": "variable",
+          "at": 3011720,
+          "end": 3019098,
+          "offsetUnit": "UTF-16 code units in UTF-8-decoded app.js",
+          "sha256": "0e64d9f8af1f97f4de3817051ae720b31567ffc1a08776f050e5eb2d5b3bf1d9",
+          "file": "reference/canonical/variable-61-33.js"
+        }
+      ]
+    },
+    "cases": [
+      {
+        "type": "file",
+        "popout": false,
+        "native": [
+          "Rename",
+          "Remove",
+          "Open in new tab",
+          "Open to the right",
+          "Edit...",
+          "Reveal in Files"
+        ],
+        "current": [
+          "Open in new tab",
+          "Open to the right",
+          "Rename",
+          "Edit...",
+          "Reveal in Files",
+          "Move",
+          "Remove"
+        ],
+        "extensions": [
+          "Move"
+        ],
+        "matched": true,
+        "hookActualItem": true
+      },
+      {
+        "type": "folder",
+        "popout": false,
+        "native": [
+          "Rename",
+          "Remove",
+          "Edit...",
+          "Reveal in Files"
+        ],
+        "current": [
+          "Rename",
+          "Edit...",
+          "Reveal in Files",
+          "Move",
+          "Remove"
+        ],
+        "extensions": [
+          "Move"
+        ],
+        "matched": true,
+        "hookActualItem": true
+      },
+      {
+        "type": "search",
+        "popout": false,
+        "native": [
+          "Rename",
+          "Remove",
+          "Edit..."
+        ],
+        "current": [
+          "Rename",
+          "Edit...",
+          "Move",
+          "Remove"
+        ],
+        "extensions": [
+          "Move"
+        ],
+        "matched": true,
+        "hookActualItem": true
+      },
+      {
+        "type": "url",
+        "popout": false,
+        "native": [
+          "Rename",
+          "Remove",
+          "Edit..."
+        ],
+        "current": [
+          "Rename",
+          "Edit...",
+          "Move",
+          "Remove"
+        ],
+        "extensions": [
+          "Move"
+        ],
+        "matched": true,
+        "hookActualItem": true
+      },
+      {
+        "type": "graph",
+        "popout": false,
+        "native": [
+          "Rename",
+          "Remove",
+          "Open in new tab",
+          "Open to the right",
+          "Edit..."
+        ],
+        "current": [
+          "Open in new tab",
+          "Open to the right",
+          "Rename",
+          "Edit...",
+          "Move",
+          "Remove"
+        ],
+        "extensions": [
+          "Move"
+        ],
+        "matched": true,
+        "hookActualItem": true
+      },
+      {
+        "type": "group",
+        "popout": false,
+        "native": [
+          "Rename",
+          "Remove",
+          "New bookmark",
+          "New bookmark group",
+          "Open in new tab",
+          "Open to the right"
+        ],
+        "current": [
+          "New bookmark",
+          "New bookmark group",
+          "Open in new tab",
+          "Open to the right",
+          "Rename",
+          "Move",
+          "Remove"
+        ],
+        "extensions": [
+          "Move"
+        ],
+        "matched": true,
+        "hookActualItem": true
+      },
+      {
+        "type": "future-target",
+        "popout": false,
+        "native": [
+          "Rename",
+          "Remove",
+          "Edit..."
+        ],
+        "current": [
+          "Rename",
+          "Edit...",
+          "Move",
+          "Remove"
+        ],
+        "extensions": [
+          "Move"
+        ],
+        "matched": true,
+        "hookActualItem": true
+      },
+      {
+        "type": "file",
+        "popout": true,
+        "native": [
+          "Rename",
+          "Remove",
+          "Open in new tab",
+          "Open to the right",
+          "Open in new window",
+          "Edit...",
+          "Reveal in Files"
+        ],
+        "current": [
+          "Open in new tab",
+          "Open to the right",
+          "Open in new window",
+          "Rename",
+          "Edit...",
+          "Reveal in Files",
+          "Move",
+          "Remove"
+        ],
+        "extensions": [
+          "Move"
+        ],
+        "matched": true,
+        "hookActualItem": true
+      },
+      {
+        "type": "folder",
+        "popout": true,
+        "native": [
+          "Rename",
+          "Remove",
+          "Edit...",
+          "Reveal in Files"
+        ],
+        "current": [
+          "Rename",
+          "Edit...",
+          "Reveal in Files",
+          "Move",
+          "Remove"
+        ],
+        "extensions": [
+          "Move"
+        ],
+        "matched": true,
+        "hookActualItem": true
+      },
+      {
+        "type": "search",
+        "popout": true,
+        "native": [
+          "Rename",
+          "Remove",
+          "Edit..."
+        ],
+        "current": [
+          "Rename",
+          "Edit...",
+          "Move",
+          "Remove"
+        ],
+        "extensions": [
+          "Move"
+        ],
+        "matched": true,
+        "hookActualItem": true
+      },
+      {
+        "type": "url",
+        "popout": true,
+        "native": [
+          "Rename",
+          "Remove",
+          "Edit..."
+        ],
+        "current": [
+          "Rename",
+          "Edit...",
+          "Move",
+          "Remove"
+        ],
+        "extensions": [
+          "Move"
+        ],
+        "matched": true,
+        "hookActualItem": true
+      },
+      {
+        "type": "graph",
+        "popout": true,
+        "native": [
+          "Rename",
+          "Remove",
+          "Open in new tab",
+          "Open to the right",
+          "Open in new window",
+          "Edit..."
+        ],
+        "current": [
+          "Open in new tab",
+          "Open to the right",
+          "Open in new window",
+          "Rename",
+          "Edit...",
+          "Move",
+          "Remove"
+        ],
+        "extensions": [
+          "Move"
+        ],
+        "matched": true,
+        "hookActualItem": true
+      },
+      {
+        "type": "group",
+        "popout": true,
+        "native": [
+          "Rename",
+          "Remove",
+          "New bookmark",
+          "New bookmark group",
+          "Open in new tab",
+          "Open to the right",
+          "Open in new window"
+        ],
+        "current": [
+          "New bookmark",
+          "New bookmark group",
+          "Open in new tab",
+          "Open to the right",
+          "Open in new window",
+          "Rename",
+          "Move",
+          "Remove"
+        ],
+        "extensions": [
+          "Move"
+        ],
+        "matched": true,
+        "hookActualItem": true
+      },
+      {
+        "type": "future-target",
+        "popout": true,
+        "native": [
+          "Rename",
+          "Remove",
+          "Edit..."
+        ],
+        "current": [
+          "Rename",
+          "Edit...",
+          "Move",
+          "Remove"
+        ],
+        "extensions": [
+          "Move"
+        ],
+        "matched": true,
+        "hookActualItem": true
+      }
+    ],
+    "casesMatched": 14,
+    "callbackDispatches": 43,
+    "backgroundReference": "Original a3.onContextMenu exposes New bookmark group; current New bookmark/Collapse/Expand and pane controls are explicit retained application extensions."
+  },
+  "revealRegression": {
+    "status": "passed",
+    "scope": "Exact archived candidate-4 Bookmarks source versus current production module; the workspace activation boundary records its unconditional legacy save. This component counterexample supplements actual hidden dirty-peer UI acceptance.",
+    "beforeArchive": "c37e08ed127a2e7c52536699bea036a7620ca7eb1aa802dc63848a809d2447b4",
+    "results": [
+      {
+        "epoch": "before",
+        "unrelatedSaveCalls": 1,
+        "actualFilesViewReused": true,
+        "sourceFingerprint": "e978cc76bae82a080ad1c1fe30d6b331ce58d43e4eb48f4ae95ce894f61a773e"
+      },
+      {
+        "epoch": "current",
+        "unrelatedSaveCalls": 0,
+        "actualFilesViewReused": true,
+        "sourceFingerprint": "23ccbbb41b565f802d674d3e291b1b3b393e5d969ba33b8309faa0840c85b270"
+      }
+    ]
+  },
+  "images": [
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-before-before-overview.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/before-apps-2/native/before-overview.png",
+      "host": "native",
+      "epoch": "before",
+      "name": "before-overview",
+      "bytes": 64105,
+      "sha256": "932267ba606dc86a3ff1013056cc04179105636d9e81e15149ed2961d3347637",
+      "caption": "Before: full-width targets followed by per-row Edit/Up/Down/Remove and group selectors.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-overview.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/overview.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "overview",
+      "bytes": 48069,
+      "sha256": "aa77eb042aed5dd0452a6ea5e870165b54eb40ada73c3cdf50ed3fe404de1ead",
+      "caption": "Compact icon/name rows in the actual Bookmarks pane, with a retained independent note.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-file-context-menu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/file-context-menu.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "file-context-menu",
+      "bytes": 51053,
+      "sha256": "d25f4c8a7c5db3319869fa10b84286837a8591e7c92cd9e1fecc5fde8399d939",
+      "caption": "Painted per-file context menu; writers are disabled in the cached read-only fixture.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-inline-rename.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/inline-rename.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "inline-rename",
+      "bytes": 49639,
+      "sha256": "7b911605b5d203b01bcaef7292fdc08be056052db0a2b1c6ae5ba2a4fbf59a0d",
+      "caption": "F2 selects the actual inline name; Enter/blur commit and Escape cancellation are separately checked.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-stale-edit-dialog-refused.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/stale-edit-dialog-refused.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "stale-edit-dialog-refused",
+      "bytes": 49638,
+      "sha256": "801e66d7aef7733ce3336f82b05e6bcb0d4783ce846265cee303357f4ac5a242",
+      "caption": "A real pin/unpin intent cycle retires the captured dialog; its draft remains with an inline refusal. Existing light error-color contrast remains under the theme roadmap.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-fresh-edit-and-blur-rename.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/fresh-edit-and-blur-rename.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "fresh-edit-and-blur-rename",
+      "bytes": 47255,
+      "sha256": "f95bcb3b9e6f229815b92ad57c7bd23778f16b3265b14d2c0199b9522755540d",
+      "caption": "Fresh Edit succeeds after refusal; a real inline-editor blur acknowledges the display name.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-group-scoped-create-dialog.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/group-scoped-create-dialog.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "group-scoped-create-dialog",
+      "bytes": 48474,
+      "sha256": "c31481b436d9f5790ccd9ad8e53b1ca151e8d6e30c4646b05955f389015c280f",
+      "caption": "Existing reviewed group creation starts in the offered bookmark group.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-group-remove-confirmation.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/group-remove-confirmation.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "group-remove-confirmation",
+      "bytes": 49760,
+      "sha256": "dc610cc4ad59f4f174739ece039110fe0fb0965d3ed14f7fa59ab6242f0ad2ea",
+      "caption": "Existing removal confirmation names the captured owned test group.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-move-submenu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/move-submenu.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "move-submenu",
+      "bytes": 59958,
+      "sha256": "fb2a68e114e62b922456303bbbf500e38431cd9a4603543035eec2239786da7d",
+      "caption": "Explicit ordering/group moves remain available in a submenu with current destination checks.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-group-opened-tabs.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/group-opened-tabs.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "group-opened-tabs",
+      "bytes": 43082,
+      "sha256": "201621ad5878d1cbdf05549f285e6ca246ee752444df58d70b61714a327ac48b",
+      "caption": "Direct file/graph group children open in one offered window group; nested/other targets are excluded like the pinned reference.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-pane-menu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/pane-menu.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "pane-menu",
+      "bytes": 60043,
+      "sha256": "aeaba745b3f9b6c50ed8fdc96b62503e941a9e0c717ea8039460130ad7edad56",
+      "caption": "Actual pane menu composes existing splits with creation/fold/reload controls.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-background-menu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/background-menu.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "background-menu",
+      "bytes": 54908,
+      "sha256": "175bd1212fbb583ff079d176d1af5bcc3d31394fe3a702ae4434b5b216d5e113",
+      "caption": "The tree background menu has no row rename/removal target.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-opened-to-the-right.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/opened-to-the-right.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "opened-to-the-right",
+      "bytes": 53375,
+      "sha256": "946e0a071c120d958ca92a9bf023e97dea7a627583b12baa0b6f99f1129be7c4",
+      "caption": "Actual Open to the right creates a separate group without replacing or saving the independent draft.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-revealed-in-existing-files.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/revealed-in-existing-files.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "revealed-in-existing-files",
+      "bytes": 49848,
+      "sha256": "b8e7d4ab678c0f9db7097643c829a2c4fe3dc67073ef43ca37fbd7db30ca1e31",
+      "caption": "Actual Reveal reuses the already mounted Files pane; saved note bytes and the independent draft are checked.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-file-opened-new-window.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/file-opened-new-window.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "file-opened-new-window",
+      "bytes": 17326,
+      "sha256": "50ab56634517861ca07967565178224f084fe75a2af595b8dcd34ef170b4fc77",
+      "caption": "An actual hidden application popup displays the bookmarked file; no desktop window was shown or focused.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-popup-file-menu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/popup-file-menu.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "popup-file-menu",
+      "bytes": 23179,
+      "sha256": "d9e724f2b0f15cfe04a6d532acf409147d60d200e32e2b45dc7bb139bb8db6c4",
+      "caption": "The visible nonactive popup offers its own row menu without activating the unrelated main pane.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-popup-edit-dialog.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/popup-edit-dialog.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "popup-edit-dialog",
+      "bytes": 32773,
+      "sha256": "ba8761b76f8be7b05845afac2bf51993134db20387d9b074748053110e1d3451",
+      "caption": "Edit opens and cancels in the offering popup document.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-popup-inline-rename.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/popup-inline-rename.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "popup-inline-rename",
+      "bytes": 20874,
+      "sha256": "36619c8ea165e725b9af2698a3b99ab5fb0c46abd96ff06c352086ad3d151c03",
+      "caption": "Popup F2 edits its own row; Escape preserves the saved name.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-popup-opened-tab.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/popup-opened-tab.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "popup-opened-tab",
+      "bytes": 18386,
+      "sha256": "d5b3981f951ebf7cbcc35d4ed2b4bf1c231b6354d8363ba4913316fefb558e23",
+      "caption": "The popup creates the requested tab in its own parent/document.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-moved-popup-menu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/moved-popup-menu.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "moved-popup-menu",
+      "bytes": 54143,
+      "sha256": "58c253fbf551c588f4c941281b1b0a1fe3695e203e1d678f7227c4009a078f2b",
+      "caption": "Moving the live popup view dismisses the old menu and rebinds its tree/actions to the main document.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-sidebar-row-menu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/sidebar-row-menu.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "sidebar-row-menu",
+      "bytes": 62779,
+      "sha256": "dd12cea0ff989b1e2e850de59ce588ac825f0a17024553ee39a660d2c416968d",
+      "caption": "An explicitly mounted actual sidebar uses the same captured tree/menu; fixture mounting is labelled setup.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-sidebar-empty-keyboard-menu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/sidebar-empty-keyboard-menu.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "sidebar-empty-keyboard-menu",
+      "bytes": 54406,
+      "sha256": "363b1e970037533d96bf13c5519d868f3766b99ca9010c1fb499c4d2aa18b857",
+      "caption": "Real filter/Tab/Context Menu/Escape input reaches the empty sidebar background.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/native-current-narrow-light-menu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/native/narrow-light-menu.png",
+      "host": "native",
+      "epoch": "current",
+      "name": "narrow-light-menu",
+      "bytes": 41729,
+      "sha256": "e626fa3f785d5d61d4ae6d63a9f0632223956bbce29c0e1868fe80f5eaad6d10",
+      "caption": "The light menu fits the measured 420px viewport. The surrounding split desktop workspace is compressed; responsive/mobile layout is not accepted.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/opfs-before-before-overview.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/before-apps-2/opfs/before-overview.png",
+      "host": "opfs",
+      "epoch": "before",
+      "name": "before-overview",
+      "bytes": 71948,
+      "sha256": "f5f3295ed8970cdaf6e72349842ae466d9333b90ff649db71b88cd78070f9f2e",
+      "caption": "Before: full-width targets followed by per-row Edit/Up/Down/Remove and group selectors.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/readonly-before-before-overview.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/before-apps-2/readonly/before-overview.png",
+      "host": "readonly",
+      "epoch": "before",
+      "name": "before-overview",
+      "bytes": 74991,
+      "sha256": "fa9dfc2dbf53a6ee19c78f933a3ed1f605c1d49c73827581afd05c828172809a",
+      "caption": "Before: full-width targets followed by per-row Edit/Up/Down/Remove and group selectors.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/opfs-current-overview.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/opfs/overview.png",
+      "host": "opfs",
+      "epoch": "current",
+      "name": "overview",
+      "bytes": 55419,
+      "sha256": "e68cb5efe6e7a1d8b3dab621e0cb007c35748fac440a2dbe16e8447618293eb1",
+      "caption": "Compact icon/name rows in the actual Bookmarks pane, with a retained independent note.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/opfs-current-file-context-menu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/opfs/file-context-menu.png",
+      "host": "opfs",
+      "epoch": "current",
+      "name": "file-context-menu",
+      "bytes": 59489,
+      "sha256": "dba310696d6572130a4740157e2adfbd5109475cd46fc2be64f5812b76ba79a9",
+      "caption": "Painted per-file context menu; writers are disabled in the cached read-only fixture.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/opfs-current-stale-edit-dialog-refused.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/opfs/stale-edit-dialog-refused.png",
+      "host": "opfs",
+      "epoch": "current",
+      "name": "stale-edit-dialog-refused",
+      "bytes": 55894,
+      "sha256": "481643ca1fc196c92235b329da12702eef3f9648ca027d879882ff68a7a81235",
+      "caption": "A real pin/unpin intent cycle retires the captured dialog; its draft remains with an inline refusal. Existing light error-color contrast remains under the theme roadmap.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/opfs-current-fresh-edit-and-blur-rename.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/opfs/fresh-edit-and-blur-rename.png",
+      "host": "opfs",
+      "epoch": "current",
+      "name": "fresh-edit-and-blur-rename",
+      "bytes": 54533,
+      "sha256": "ef6802ad4b8ad735422c5c78493b4bc1f83e793e1baa913e33df0468fc421e4e",
+      "caption": "Fresh Edit succeeds after refusal; a real inline-editor blur acknowledges the display name.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/opfs-current-opened-to-the-right.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/opfs/opened-to-the-right.png",
+      "host": "opfs",
+      "epoch": "current",
+      "name": "opened-to-the-right",
+      "bytes": 60982,
+      "sha256": "7c7911448ee07cd027a8a57ee67f8f02f8ec7cc7313324567c47f8323ab93822",
+      "caption": "Actual Open to the right creates a separate group without replacing or saving the independent draft.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/opfs-current-revealed-in-existing-files.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/opfs/revealed-in-existing-files.png",
+      "host": "opfs",
+      "epoch": "current",
+      "name": "revealed-in-existing-files",
+      "bytes": 57869,
+      "sha256": "6af3883938459341f14bc8f2a9699e434f7ea00bc6fe133b17f540075e033081",
+      "caption": "Actual Reveal reuses the already mounted Files pane; saved note bytes and the independent draft are checked.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/opfs-current-popup-file-menu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/opfs/popup-file-menu.png",
+      "host": "opfs",
+      "epoch": "current",
+      "name": "popup-file-menu",
+      "bytes": 25265,
+      "sha256": "fdbdcb2b4ae28cec1352c2958119f71bfaede723a146a0642cd85b541df82c41",
+      "caption": "The visible nonactive popup offers its own row menu without activating the unrelated main pane.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/opfs-current-narrow-light-menu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/opfs/narrow-light-menu.png",
+      "host": "opfs",
+      "epoch": "current",
+      "name": "narrow-light-menu",
+      "bytes": 47181,
+      "sha256": "a53cd4241e23b779b0a870887069d068e88c9f89b9cd516f7df01afe20d3797f",
+      "caption": "The light menu fits the measured 420px viewport. The surrounding split desktop workspace is compressed; responsive/mobile layout is not accepted.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/readonly-current-overview.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/readonly/overview.png",
+      "host": "readonly",
+      "epoch": "current",
+      "name": "overview",
+      "bytes": 57468,
+      "sha256": "9b8437747cb73236da37ec208db585c1997ce4d2b80d704a341aa9a1da864668",
+      "caption": "Compact icon/name rows in the actual Bookmarks pane, with a retained independent note.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/readonly-current-file-context-menu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/readonly/file-context-menu.png",
+      "host": "readonly",
+      "epoch": "current",
+      "name": "file-context-menu",
+      "bytes": 58088,
+      "sha256": "8d90f0197a03607c44588ab4fd518cbefb7c5b5d0d75d7e38b667b23cf2cb22c",
+      "caption": "Painted per-file context menu; writers are disabled in the cached read-only fixture.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/readonly-current-group-context-menu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/readonly/group-context-menu.png",
+      "host": "readonly",
+      "epoch": "current",
+      "name": "group-context-menu",
+      "bytes": 58661,
+      "sha256": "5f76168f4070cb514dfc3312f2b48b78aa7a55eaed48213c54b9c2d111541bf0",
+      "caption": "Group menus retain direct-child opening while disabling writers in the cached read-only fixture.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/readonly-current-pane-menu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/readonly/pane-menu.png",
+      "host": "readonly",
+      "epoch": "current",
+      "name": "pane-menu",
+      "bytes": 69269,
+      "sha256": "084ff7f41387ddb091f4ea558cc46af609e516cdf4c15471d3442cd65aded9ae",
+      "caption": "Actual pane menu composes existing splits with creation/fold/reload controls.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/readonly-current-opened-to-the-right.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/readonly/opened-to-the-right.png",
+      "host": "readonly",
+      "epoch": "current",
+      "name": "opened-to-the-right",
+      "bytes": 62549,
+      "sha256": "76dfa664e3ade9f92f7a28144080c1bfb339031c570120017709454152c053f9",
+      "caption": "Actual Open to the right creates a separate group without replacing or saving the independent draft.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/readonly-current-revealed-in-existing-files.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/readonly/revealed-in-existing-files.png",
+      "host": "readonly",
+      "epoch": "current",
+      "name": "revealed-in-existing-files",
+      "bytes": 60090,
+      "sha256": "933367de593e68f3d7ec0867b9c985d67028e6c2be6bd623a255b663d3549d43",
+      "caption": "Actual Reveal reuses the already mounted Files pane; saved note bytes and the independent draft are checked.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/readonly-current-popup-file-menu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/readonly/popup-file-menu.png",
+      "host": "readonly",
+      "epoch": "current",
+      "name": "popup-file-menu",
+      "bytes": 22613,
+      "sha256": "b91e6f3da6453a16476a7ea2ad543a3cd5002e89d7f49601ca52145445a758ff",
+      "caption": "The visible nonactive popup offers its own row menu without activating the unrelated main pane.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/readonly-current-popup-opened-tab.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/readonly/popup-opened-tab.png",
+      "host": "readonly",
+      "epoch": "current",
+      "name": "popup-opened-tab",
+      "bytes": 15725,
+      "sha256": "61c144135ff6c6f3ca9a3b65a937fe2a691e294adb9311907cc9875f71bf74ce",
+      "caption": "The popup creates the requested tab in its own parent/document.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/readonly-current-sidebar-empty-keyboard-menu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/readonly/sidebar-empty-keyboard-menu.png",
+      "host": "readonly",
+      "epoch": "current",
+      "name": "sidebar-empty-keyboard-menu",
+      "bytes": 62631,
+      "sha256": "b59bffc0e68a36c79fe54b7f49b140dfb11ba64452dfa6a507642900386b8554",
+      "caption": "Real filter/Tab/Context Menu/Escape input reaches the empty sidebar background.",
+      "inspected": true
+    },
+    {
+      "path": "Docs/Engineering/BookmarkContextMenus/2026-12-29/images/readonly-current-narrow-light-menu.png",
+      "origin": ".runtime/bookmark-context-menus-2026-12-29/actual-apps-8/readonly/narrow-light-menu.png",
+      "host": "readonly",
+      "epoch": "current",
+      "name": "narrow-light-menu",
+      "bytes": 50172,
+      "sha256": "aae7f4a9afa9d4f082217b6b341783339629812ee188be8f7b081efc41b56bf6",
+      "caption": "The light menu fits the measured 420px viewport. The surrounding split desktop workspace is compressed; responsive/mobile layout is not accepted.",
+      "inspected": true
+    }
+  ],
+  "remainingWork": {
+    "parent": "Slopsidian-v16.14",
+    "status": "in_progress",
+    "related": [
+      "Slopsidian-tyv.21",
+      "Slopsidian-v16.16",
+      "Slopsidian-7re.8"
+    ],
+    "scope": "Broader contextual inventories, bookmark multi-selection/physical drag ordering and identity, wider/private/latest-upstream equivalence, theme contrast, full narrow/mobile/DPI/physical-input acceptance remain open. Existing reviewed additions/removal confirmations and explicit Move controls are intentional application extensions."
+  },
+  "limits": [
+    "Principal menu labels/icons and dialog actions are readable and unclipped in the selected main/sidebar/popup captures.",
+    "The 420px menus fit their measured viewport; surrounding split desktop workspace remains visibly compressed and is not accepted as a responsive/mobile layout.",
+    "Light inline feedback retains the existing plugin-error palette; broader color/contrast equivalence remains under Slopsidian-v16.16.",
+    "All captures use representative synthetic local data; cached GitHub fixtures do not establish live GitHub integration."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-source-copy-only-builds-not-executed",
+  "cwd": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01e\\build-source",
+  "environment": {
+    "GIT_DIR": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.git",
+    "GIT_WORK_TREE": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01e\\build-source",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "DOTNET_ROOT": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\dotnet",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+  },
+  "prependPath": [
+    "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\dotnet",
+    "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus"
+  ],
+  "node": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+  "nodeModulesJunction": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01e\\build-source\\node_modules",
+    "target": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\node_modules"
+  },
+  "packageWork": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01e\\build-source\\.runtime\\package",
+  "commands": {
+    "ui": [
+      "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "tools/build.mjs"
+    ],
+    "native": [
+      "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "tools/package-desktop.mjs",
+      "--isolated-work",
+      "--no-installer"
+    ],
+    "web": [
+      "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "tools/publish-web.mjs",
+      "--out=.runtime/published-web"
+    ],
+    "verifyWeb": [
+      "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "tools/verify-web.mjs",
+      "--out=.runtime/published-web"
+    ]
+  },
+  "scope": "Use only per-process environment; do not persist Git config or alter Main index. Git reads the existing Main object database/index while GIT_WORK_TREE points to this exact subset. The release manifest full-file fingerprint will describe the subset and may differ from Main; its coreVerificationInputs must equal the pinned1419-input candidate."
+}

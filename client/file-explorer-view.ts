@@ -4,15 +4,21 @@ import { ExplorerSelection, MAX_EXPLORER_OPEN, MAX_EXPLORER_SELECTION, explorerS
 import { icon, iconButton } from "./icons";
 import { fileToolbarActions, setFoldButtonState, setToolbarToggleState } from "./navigation-controls";
 import { Menu } from "./menu";
+import { canUseNativeFiles } from "./native-file-actions";
+import { selectedFilesMenu } from "./file-selection-menu";
+import { fileTreeEditableTarget, fileTreeKeyAction, fileTreeTypeaheadKey, FileTreeTypeahead } from "./file-tree-keyboard";
 import { ExplorerMoveModal } from "./explorer-move-modal";
 import { ExplorerRenameModal } from "./explorer-rename-modal";
 import { ExplorerTrashModal } from "./explorer-trash-modal";
 import { ExplorerTrashRecoveryModal } from "./explorer-trash-recovery-modal";
-import { currentExplorerNoteDrag, publishExplorerNoteDrag, retireExplorerNoteDrag, type ExplorerNoteDrag } from "./explorer-note-drag";
+import { EXPLORER_FILE_DRAG, currentExplorerNoteDrag, publishExplorerNoteDrag, retireExplorerNoteDrag, type ExplorerNoteDrag } from "./explorer-note-drag";
+import { beginMixedExplorerDrag, captureExplorerDropTarget, eligibleExplorerDropFolder, explorerFileDropAction } from "./explorer-file-drag";
 import { beginPropertyNoteDrag, capturePropertyNoteDragOwner } from "./property-note-drag";
 import { TAbstractFile, TFile, TFolder } from "./vault";
 import { ItemView } from "./views";
 import type { WorkspaceLeaf } from "./workspace";
+import { captureFileMenuSource } from "./file-menu-source";
+import { supportedFileType } from "./file-type-policy";
 
 interface ExplorerItem { file: TAbstractFile; titleEl: HTMLButtonElement; titleInnerEl: HTMLSpanElement; selfEl: HTMLButtonElement; innerEl: HTMLSpanElement; }
 export const EXPLORER_NOTE_DRAG = "application/x-slopsidian-selected-notes";
@@ -32,13 +38,16 @@ export class FileExplorerView extends ItemView {
   private readonly buttons = new Map<string, HTMLButtonElement>();
   private readonly filteredCollapsed = new Set<string>();
   private focusPath = "";
+  private typeahead?: FileTreeTypeahead<TAbstractFile>;
   private queued = false;
   private settlingLayout: object | null = null;
   private refreshing = false;
   private message = "";
   private context: Menu | null = null;
   private selectionMode = false;
-  private readonly selection = new ExplorerSelection<TFile>();
+  private nativeSelection = false;
+  private readonly selection = new ExplorerSelection<TAbstractFile>({ singular: "file or folder", plural: "files and folders" });
+  private selectionEpoch = 0;
   private openingSelection: object | null = null;
   private mutatingSelection: object | null = null;
   private selectionModal: ExplorerMoveModal | ExplorerRenameModal | ExplorerTrashModal | ExplorerTrashRecoveryModal | null = null;
@@ -55,11 +64,11 @@ export class FileExplorerView extends ItemView {
     this.toolbar.className = "file-explorer-controls";
     this.selectionControls.className = "file-explorer-selection-controls";
     this.selectionControls.setAttribute("role", "group");
-    this.selectionControls.setAttribute("aria-label", "Selected note actions");
+    this.selectionControls.setAttribute("aria-label", "Selected file actions");
     const primary = new Set(fileToolbarActions.map(action => action.id));
     for (const [action, title, glyph] of [
       ...fileToolbarActions.map(action => [action.id, action.label, action.icon]),
-      ["open-selected", "Open selected notes", "files"], ["move-selected", "Move selected notes", "folder"], ["rename-selected", "Rename selected notes", "edit"], ["trash-selected", "Remove selected notes", "trash"], ["clear-selection", "Clear note selection", "close"],
+      ["actions-selected", "Selected file actions", "more"], ["open-selected", "Open selected notes", "files"], ["move-selected", "Move selected notes", "folder"], ["rename-selected", "Rename selected notes", "edit"], ["trash-selected", "Remove selected notes", "trash"], ["clear-selection", "Clear file selection", "close"],
     ]) {
       const activate = (event: MouseEvent): void => {
         if (this.buttons.get(action) !== button) { return; }
@@ -84,13 +93,16 @@ export class FileExplorerView extends ItemView {
     this.tree.setAttribute("role", "tree"); this.tree.setAttribute("aria-label", "Vault files");
     this.status.className = "file-explorer-status"; this.status.setAttribute("role", "status");
     this.contentEl.append(this.toolbar, this.search, this.selectionControls, this.tree, this.status);
-    this.registerDomEvent(this.search, "input", () => this.run(() => { this.options.searchQuery = this.search.value; this.filteredCollapsed.clear(); this.save(); this.render(); }));
+    this.registerDomEvent(this.search, "input", () => this.run(() => { this.retireSelectionOffers(); this.options.searchQuery = this.search.value; this.filteredCollapsed.clear(); this.save(); this.render(); }));
     this.registerDomEvent(this.tree, "click", event => {
       const row = this.row(event.target);
       if (row && event instanceof MouseEvent) {
         this.run(() => {
           if (this.rowFile(row)) {
-            return this.selectionMode ? this.selectRow(row, event.ctrlKey || event.metaKey, event.shiftKey) : this.activate(row.dataset.explorerPath!, event.ctrlKey || event.metaKey);
+            if (this.rowFile(row) instanceof TFolder && event.target instanceof Element && event.target.closest(".file-explorer-chevron")) {
+              this.toggle(row.dataset.explorerPath!);return;
+            }
+            return this.pointerRow(row, event);
           }
         });
       }
@@ -107,30 +119,32 @@ export class FileExplorerView extends ItemView {
     });
     this.registerDomEvent(this.tree, "dragover", event => {
       const transfer = (event as DragEvent).dataTransfer;
-      if (!transfer?.types.includes(EXPLORER_NOTE_DRAG)) { return; }
+      if (!transfer?.types.some(type => type === EXPLORER_NOTE_DRAG || type === EXPLORER_FILE_DRAG)) { return; }
       event.preventDefault();
-      const row = this.row(event.target), folder = row && this.noteDropFolder(row);
-      transfer.dropEffect = folder ? "move" : "none";
+      const row = this.row(event.target) ?? (event.target === this.tree ? this.tree : null), folder = row && this.noteDropFolder(row);
+      transfer.dropEffect = folder ? transfer.types.includes(EXPLORER_FILE_DRAG) ? explorerFileDropAction(event as DragEvent) : "move" : "none";
       if (folder && row) { this.hoverNoteDropFolder(row, folder); } else { this.clearNoteDropTarget(); }
     });
     this.registerDomEvent(this.tree, "dragleave", event => {
-      const row = this.row(event.target), related = (event as DragEvent).relatedTarget;
+      const row = this.row(event.target) ?? (event.target === this.tree ? this.tree : null), related = (event as DragEvent).relatedTarget;
       if (row && (!(related instanceof Node) || !row.contains(related))) { this.clearNoteDropTarget(); }
     });
     this.registerDomEvent(this.tree, "drop", event => {
       const transfer = (event as DragEvent).dataTransfer;
-      if (!transfer?.types.includes(EXPLORER_NOTE_DRAG)) { return; }
+      if (!transfer?.types.some(type => type === EXPLORER_NOTE_DRAG || type === EXPLORER_FILE_DRAG)) { return; }
       event.preventDefault(); event.stopPropagation();
-      const row = this.row(event.target); if (row) { this.dropNotes(row, transfer); } else { retireExplorerNoteDrag(this.app); this.clearNoteDropTarget(); }
+      const row = this.row(event.target) ?? (event.target === this.tree ? this.tree : null); if (row) { this.dropNotes(row, transfer, explorerFileDropAction(event as DragEvent)); } else { retireExplorerNoteDrag(this.app); this.clearNoteDropTarget(); }
     });
     this.registerDomEvent(this.tree, "dragend", () => this.clearNoteDrag());
     this.registerDomEvent(this.containerEl.ownerDocument, "keydown", event => {
       if (event instanceof KeyboardEvent && this.cancelNoteDragKey(event)) { event.stopPropagation(); }
     }, true);
     const ownerWindow = this.containerEl.ownerDocument.defaultView;
-    if (ownerWindow) { this.registerDomEvent(ownerWindow, "blur", () => this.clearNoteDrag()); }
-    this.registerDomEvent(this.containerEl.ownerDocument, "visibilitychange", () => { if (this.containerEl.ownerDocument.hidden) { this.clearNoteDrag(); } });
+    if (ownerWindow) { this.registerDomEvent(ownerWindow, "blur", () => { this.clearNoteDrag(); this.typeahead?.reset(); }); }
+    this.registerDomEvent(this.containerEl.ownerDocument, "visibilitychange", () => { if (this.containerEl.ownerDocument.hidden) { this.clearNoteDrag(); this.typeahead?.reset(); } });
     this.registerDomEvent(this.tree, "focusin", event => { const row = this.row(event.target); if (row) { this.focusPath = row.dataset.explorerPath!; this.roving(); } });
+    this.registerDomEvent(this.tree, "focusout", event => { const related = (event as FocusEvent).relatedTarget; if (!(related instanceof Node) || !this.tree.contains(related)) this.typeahead?.reset(); });
+    this.registerDomEvent(this.tree, "compositionstart", () => this.typeahead?.reset());
     this.registerDomEvent(this.tree, "contextmenu", event => { if (event instanceof MouseEvent) { this.menu(event); } });
     for (const name of ["snapshot-changed", "create", "modify"] as const) { this.registerEvent(this.app.vault.on(name, () => this.schedule())); }
     this.registerEvent(this.app.vault.on("rename", (file, old) => {
@@ -142,6 +156,7 @@ export class FileExplorerView extends ItemView {
     }));
     this.registerEvent(this.app.vault.on("delete", () => this.schedule()));
     this.registerEvent(this.app.workspace.on("extensions-changed", () => this.schedule()));
+    this.register(this.app.configuration.watch("app", () => this.schedule(), reportError));
     this.registerEvent(this.app.workspace.on("layout-ready", () => this.schedule()));
     this.registerEvent(this.app.workspace.on("layout-change", () => {
       // Activating a pane happens on pointer-down. Keep its rows in place until
@@ -154,7 +169,7 @@ export class FileExplorerView extends ItemView {
       if (this.options.autoReveal && file) { this.expandParents(file); }
       this.schedule();
     }));
-    this.register(() => { this.clearNoteDrag(); this.context?.hide(); this.context = null; this.settlingLayout = null; this.selection.clear(); this.selectionMode = false; this.openingSelection = null; this.mutatingSelection = null; this.selectionModal?.dispose(); this.selectionModal = null; for (const path of Object.keys(this.fileItems)) { delete this.fileItems[path]; } });
+    this.register(() => { this.clearNoteDrag(); this.context?.hide(); this.context = null; this.settlingLayout = null; this.clearSelection(); this.selectionMode = false; this.openingSelection = null; this.mutatingSelection = null; this.selectionModal?.dispose(); this.selectionModal = null; for (const path of Object.keys(this.fileItems)) { delete this.fileItems[path]; } });
   }
 
   override onPaneMenu(menu: Menu, source: string): void {
@@ -171,8 +186,8 @@ export class FileExplorerView extends ItemView {
       ["expand", "Expand all folders", "chevrons-up-down", null],
       ["file-actions", "Current file actions", "more", null],
       ["refresh", "Refresh files", "refresh", null],
-      ["select-notes", "Select notes", "check", this.selectionMode],
-      ["recover-trash", "Recover trash notes", "trash", null],
+      ["select-notes", "Select files", "check", this.selectionMode],
+      ["recover-trash", "Recover vault trash", "trash", null],
     ] as const) {
       menu.addItem(item => {
         item.setTitle(label).setIcon(glyph).setSection("view").setChecked(checked)
@@ -195,7 +210,7 @@ export class FileExplorerView extends ItemView {
     this.clearNoteDrag();
     this.mutatingSelection = null; this.selectionModal?.dispose(); this.selectionModal = null;
     const state = copyViewData(value), options = explorerState(state);
-    await super.setState(state, result); this.options = options; this.filteredCollapsed.clear(); this.selection.clear(); this.selectionMode = false; this.render();
+    await super.setState(state, result); this.options = options; this.filteredCollapsed.clear(); this.clearSelection(); this.selectionMode = false; this.render();
   }
   protected override async onOpen(): Promise<void> {
     const file = this.app.workspace.getActiveFile();
@@ -247,29 +262,64 @@ export class FileExplorerView extends ItemView {
   private rows(): HTMLElement[] { return Array.from(this.tree.querySelectorAll<HTMLElement>("[data-explorer-path]")); }
   private rowFile(row: HTMLElement): TAbstractFile | null {
     const path = row.dataset.explorerPath!, item = this.fileItems[path];
-    return row.parentElement === this.tree && item?.titleEl === row && this.app.vault.getAbstractFileByPath(path) === item.file ? item.file : null;
+    return row.parentElement === this.tree && item?.titleEl === row && this.app.vault.getAbstractFileByPath(path) === item.file && this.shown(item.file) ? item.file : null;
+  }
+  private shown(file: TAbstractFile): boolean {
+    return !(file instanceof TFile) || supportedFileType(file.extension, this.app.vault.getConfig("showUnsupportedFiles"), extension => this.app.workspace.viewTypeForExtension(extension));
   }
   private selectable(file: TAbstractFile): file is TFile {
     return file instanceof TFile && file.vault === this.app.vault && file.extension.toLowerCase() === "md" && this.app.workspace.viewTypeForExtension(file.extension) === "markdown";
   }
-  private visibleNotes(): ExplorerSelectionItem<TFile>[] {
-    return this.rows().flatMap(row => { const file = this.rowFile(row); return file && this.selectable(file) ? [{ path: file.path, file }] : []; });
+  private visibleEntries(): ExplorerSelectionItem<TAbstractFile>[] {
+    return this.rows().flatMap(row => { const file = this.rowFile(row); return file && !(file instanceof TFolder && file.isRoot()) ? [{ path: file.path, file }] : []; });
+  }
+  private retireSelectionOffers(): void { this.selectionEpoch = (this.selectionEpoch ?? 0) + 1; }
+  private clearSelection(): void { this.retireSelectionOffers();this.selection.clear();if(this.nativeSelection){this.nativeSelection=false;this.selectionMode=false;} }
+  private pointerRow(row: HTMLElement, event: MouseEvent): void | Promise<void> {
+    if (!this.interactive()) { return; }
+    const file = this.rowFile(row); if (!file) { return; }
+    if (this.selectionMode && !this.nativeSelection) { this.selectRow(row,event.ctrlKey||event.metaKey,event.shiftKey);return; }
+    this.retireSelectionOffers();
+    const result = this.selection.pointer(this.visibleEntries(),{path:file.path,file},{altKey:event.altKey,shiftKey:event.shiftKey,ctrlKey:event.ctrlKey,metaKey:event.metaKey,active:this.app.workspace.getActiveFile()===file});
+    this.message=result.message??"";this.focusPath=file.path;
+    if(result.handled){this.nativeSelection=this.selectionMode=this.selection.size>0;this.render();this.fileItems[file.path]?.titleEl.focus();return;}
+    this.nativeSelection=false;this.selectionMode=false;this.render();
+    return this.activate(file.path,event.ctrlKey||event.metaKey);
+  }
+  private selectedNotesPlan(): ExplorerOpenSelection<TFile> | string {
+    const plan = this.selection.plan(this.visibleEntries());if(typeof plan === "string")return plan;
+    const items: ExplorerSelectionItem<TFile>[] = [];
+    for (const item of plan.items) {
+      if (!this.selectable(item.file)) { return "Open, rename, remove and note-drag actions require only Markdown notes. Use Selected file actions to copy, move, rename or review removal of mixed files and folders."; }
+      items.push({path:item.path,file:item.file});
+    }
+    return {revision:plan.revision,items};
+  }
+  private showSelectedActions(event?: MouseEvent, anchor?: HTMLElement): void {
+    if (!this.interactive() || !this.selectionMode) { return; }
+    const plan = this.selection.snapshot(this.visibleEntries());if(typeof plan === "string"){this.say(plan);return}
+    const deletionPlan = this.selection.orderedSnapshot(this.visibleEntries()); if (typeof deletionPlan === "string") { this.say(deletionPlan); return; }
+    event?.preventDefault();event?.stopPropagation();this.retireSelectionOffers();
+    const epoch=this.selectionEpoch,doc=this.containerEl.ownerDocument,provider=this.app.workspace.registeredViewCreators["file-explorer"];
+    this.context?.hide();const menu=this.context=selectedFilesMenu(this.app,plan.items.map(item=>item.file),doc,
+      ()=>this.owned()&&this.selectionMode&&this.selectionEpoch===epoch&&!this.refreshing&&this.app.core.isEnabled("file-explorer")&&this.app.workspace.registeredViewCreators["file-explorer"]===provider,this.leaf,deletionPlan.items.map(item => item.file));
+    if(event)menu.showAtMouseEvent(event);else{const bounds=(anchor??this.buttons.get("actions-selected")!).getBoundingClientRect();menu.showAtPosition({x:bounds.left,y:bounds.bottom},doc)}
   }
   private selectRow(row: HTMLElement, toggle = false, range = false): void {
     if (!this.interactive() || !this.selectionMode) { return; }
     const file = this.rowFile(row); if (!file) { return; }
-    if (file instanceof TFolder) { if (file.children.length) { this.toggle(file.path); } return; }
-    if (!this.selectable(file)) { this.say("Select Markdown notes; folders and attachments keep their ordinary browsing controls."); return; }
+    if (file instanceof TFolder && file.isRoot()) { return; }
+    this.retireSelectionOffers();
     this.focusPath = file.path;
-    const message = this.selection.choose(this.visibleNotes(), { path: file.path, file }, toggle, range);
+    const message = this.selection.choose(this.visibleEntries(), { path: file.path, file }, toggle, range);
     this.message = message ?? ""; this.render();
   }
   private selectionCurrent(token: object, plan: ExplorerOpenSelection<TFile>): boolean {
-    return this.available() && this.openingSelection === token && this.selectionMode && this.selection.current(plan, this.visibleNotes());
+    return this.available() && this.openingSelection === token && this.selectionMode && this.selection.current(plan, this.visibleEntries());
   }
   private async openSelected(): Promise<void> {
     if (!this.interactive() || !this.selectionMode) { return; }
-    const plan = this.selection.plan(this.visibleNotes());
+    const plan = this.selectedNotesPlan();
     if (typeof plan === "string") { this.message = plan; this.render(); return; }
     const token = {}; this.openingSelection = token; this.render();
     let opened = 0;
@@ -281,7 +331,7 @@ export class FileExplorerView extends ItemView {
         await this.app.workspace.getLeaf("tab").openFile(item.file);
         opened++;
       }
-      this.selection.clear(); this.say(`Opened ${opened} Markdown notes in new tabs.`);
+      this.clearSelection(); this.say(`Opened ${opened} Markdown notes in new tabs.`);
     } catch (error) {
       this.say(`Opened ${opened} notes; the remaining notes were not opened. ${error instanceof Error ? error.message : String(error)}`);
       reportError(error);
@@ -292,6 +342,7 @@ export class FileExplorerView extends ItemView {
   private clearNoteDropTarget(): void {
     const hover = this.noteDragHover; this.noteDragHover = null;
     if (hover) { if (hover.timer !== null) { clearTimeout(hover.timer); } hover.drag.cleanups.delete(hover.cleanup); }
+    if (hover?.row === this.tree) { this.tree.classList.remove("is-note-drop-target", "is-root-drop-target"); }
     for (const row of this.rows()) { row.classList.remove("is-note-drop-target"); }
   }
   private cancelNoteDragKey(event: KeyboardEvent): boolean {
@@ -306,18 +357,38 @@ export class FileExplorerView extends ItemView {
     this.clearNoteDropTarget();
     for (const row of this.rows()) { row.classList.remove("is-note-dragging"); }
   }
-  private draggedSelectionCurrent(plan: ExplorerOpenSelection<TFile>): boolean {
-    return this.interactive() && this.selectionMode && !this.app.vault.readOnly && this.selection.current(plan, this.visibleNotes());
+  private draggedSelectionCurrent(plan: ExplorerOpenSelection<TAbstractFile>): boolean {
+    return this.interactive() && this.selectionMode && !this.app.vault.readOnly && this.selection.current(plan, this.visibleEntries());
   }
   private currentNoteDrag(): boolean {
-    return Boolean(this.noteDrag && this.draggedSelectionCurrent(this.noteDrag.plan));
+    return Boolean(this.noteDrag && (this.selectionMode ? this.draggedSelectionCurrent(this.noteDrag.plan) : this.noteDrag.mime===EXPLORER_FILE_DRAG&&this.noteDrag.current()));
   }
   private beginNoteDrag(row: HTMLElement, transfer: DataTransfer): boolean {
     this.clearNoteDrag();
     const file = this.rowFile(row);
-    if (!this.interactive() || this.app.vault.readOnly || !this.selectionMode || !file || !this.selectable(file) || !this.selection.has(file.path, file)) { return false; }
-    const plan = this.selection.plan(this.visibleNotes());
-    if (typeof plan === "string") { this.say(plan); return false; }
+    if (!this.interactive() || this.app.vault.readOnly || !file) { return false; }
+    if (!this.selectionMode) {
+      if (!(file instanceof TFolder) || file.isRoot()) { return false; }
+      const owner=capturePropertyNoteDragOwner(this,"file-explorer"),epoch=this.selectionEpoch,plan={revision:epoch,items:[{path:file.path,file}]};let drag:ExplorerNoteDrag|null=null;
+      const current=():boolean=>owner()&&!this.selectionMode&&this.selectionEpoch===epoch&&this.rowFile(row)===file;
+      drag=beginMixedExplorerDrag(this.app,transfer,{source:this,plan,document:this.containerEl.ownerDocument,leaf:this.leaf,
+        gestureCurrent:()=>this.noteDrag===drag&&this.interactive()&&current()&&this.tree.contains(row),leaseCurrent:current,
+        refused:message=>{if(owner()&&this.selectionEpoch===epoch)this.say(message)}});
+      if(!drag)return false;this.noteDrag=drag;row.classList.add("is-note-dragging");drag.cleanups.add(()=>{if(this.noteDrag===drag)this.clearNoteDrag()});return true;
+    }
+    if (!this.selection.has(file.path, file)) { return false; }
+    const snapshot = this.selection.snapshot(this.visibleEntries());if (typeof snapshot === "string") { this.say(snapshot);return false; }
+    const plan = this.selectedNotesPlan();
+    if (typeof plan === "string") {
+      const epoch = this.selectionEpoch,owner = capturePropertyNoteDragOwner(this, "file-explorer");let drag: ExplorerNoteDrag | null = null;
+      drag = beginMixedExplorerDrag(this.app, transfer, {source:this,plan:snapshot,document:this.containerEl.ownerDocument,leaf:this.leaf,
+        gestureCurrent:()=>this.noteDrag === drag && this.draggedSelectionCurrent(snapshot),
+        leaseCurrent:()=>owner() && this.selectionMode && this.selectionEpoch === epoch,
+        refused:message=>{if(owner()&&this.selectionEpoch===epoch)this.say(message)}});
+      if (!drag) { return false; }
+      drag.cleanups.add(()=>{if(this.noteDrag === drag)this.clearNoteDrag()});this.noteDrag = drag;
+      for (const item of snapshot.items) { this.fileItems[item.path]?.titleEl.classList.add("is-note-dragging"); }return true;
+    }
     const token = crypto.randomUUID();
     transfer.effectAllowed = "all"; transfer.setData(EXPLORER_NOTE_DRAG, token);
     const drag: ExplorerNoteDrag = { source: this, root: this.sourceRoot!, plan, token, cleanups: new Set(),
@@ -330,7 +401,7 @@ export class FileExplorerView extends ItemView {
     const owned = capturePropertyNoteDragOwner(this, "file-explorer");
     const copy = beginPropertyNoteDrag(this.app, transfer, plan.items.map(item => ({ file: item.file })), {
       source: row, current: () => this.noteDrag === drag && this.currentNoteDrag(),
-      leaseCurrent: () => owned() && this.selectionMode && this.selection.current(plan, this.visibleNotes()),
+      leaseCurrent: () => owned() && this.selectionMode && this.selection.current(plan, this.visibleEntries()),
       onRetire: () => { if (this.noteDrag === drag) { this.clearNoteDrag(); } },
     });
     if (copy) { drag.cleanups.add(copy); }
@@ -349,9 +420,9 @@ export class FileExplorerView extends ItemView {
     this.linkDrag = copy; row.classList.add("is-note-dragging"); return true;
   }
   private noteDropFolder(row: HTMLElement): TFolder | null {
-    const drag = currentExplorerNoteDrag(this.app), file = this.rowFile(row);
+    const drag = currentExplorerNoteDrag(this.app), file = row === this.tree ? this.app.vault.getRoot() : this.rowFile(row);
     return drag && drag.root === this.sourceRoot && this.interactive() && !this.app.vault.readOnly
-      && file instanceof TFolder && file.vault === this.app.vault && !file.isRoot() ? file : null;
+      && file instanceof TFolder && file.vault === this.app.vault && (drag.acceptDrop ? eligibleExplorerDropFolder(this.app,drag,file) : !file.isRoot() || row === this.tree) ? file : null;
   }
   private hoverNoteDropFolder(row: HTMLElement, folder: TFolder): void {
     const drag = currentExplorerNoteDrag(this.app);
@@ -360,6 +431,7 @@ export class FileExplorerView extends ItemView {
     this.clearNoteDropTarget();
     const hover = { drag, row, folder, timer: null as ReturnType<typeof setTimeout> | null, cleanup: () => { if (this.noteDragHover === hover) { this.clearNoteDropTarget(); } } };
     this.noteDragHover = hover; drag.cleanups.add(hover.cleanup); row.classList.add("is-note-drop-target");
+    if (row === this.tree) { row.classList.add("is-root-drop-target");return; }
     if (!this.collapsed(folder.path) || !folder.children.length) { return; }
     hover.timer = setTimeout(() => {
       hover.timer = null;
@@ -372,33 +444,34 @@ export class FileExplorerView extends ItemView {
       if (currentExplorerNoteDrag(this.app) === drag && this.noteDropFolder(row) === folder) { row.classList.add("is-note-drop-target"); }
     }, EXPLORER_DRAG_EXPAND_DELAY);
   }
-  private dropNotes(row: HTMLElement, transfer: DataTransfer): boolean {
+  private dropNotes(row: HTMLElement, transfer: DataTransfer, action: "move" | "copy" = "move"): boolean {
     const drag = currentExplorerNoteDrag(this.app), folder = this.noteDropFolder(row), revision = this.renderRevision;
-    const accepted = Boolean(drag && folder && transfer.getData(EXPLORER_NOTE_DRAG) === drag.token);
+    const destinationCurrent = folder && drag?.acceptDrop ? captureExplorerDropTarget(this.app,folder,this.containerEl,()=>this.owned(),this.leaf) : () => this.owned() && !this.app.changingVault && !this.app.workspace.isChangingLayout && !this.app.core.busy
+      && this.app.core.isEnabled("file-explorer") && !this.app.vault.readOnly && Boolean(folder) && this.app.vault.getFolderByPath(folder!.path) === folder;
+    const accepted = Boolean(drag && folder && transfer.getData(drag.mime ?? EXPLORER_NOTE_DRAG) === drag.token && (!drag.acceptDrop || drag.acceptDrop(folder,destinationCurrent,action)));
     retireExplorerNoteDrag(this.app); this.clearNoteDropTarget();
     if (!accepted || !drag || !folder) { return false; }
     // A drop selects a review destination. It never directly moves a file.
     this.run(() => {
-      if (revision !== this.renderRevision || this.rowFile(row) !== folder || this.app.vault.getFolderByPath(folder.path) !== folder) {
+      if (revision !== this.renderRevision || (row === this.tree ? this.app.vault.getRoot() : this.rowFile(row)) !== folder || this.app.vault.getFolderByPath(folder.path) !== folder) {
         this.say("The dragged notes or destination changed. Select the notes and review the move again."); return;
       }
-      drag.review(folder, () => this.owned() && !this.app.changingVault && !this.app.workspace.isChangingLayout && !this.app.core.busy
-        && this.app.core.isEnabled("file-explorer") && !this.app.vault.readOnly && this.app.vault.getFolderByPath(folder.path) === folder);
+      drag.review(folder, destinationCurrent);
     });
     return true;
   }
   private mutateSelected(kind: "move" | "rename" | "trash", initialFolder?: TFolder, dragged?: ExplorerOpenSelection<TFile>, dropOwner: () => boolean = () => true): void {
     if (!this.interactive() || !this.selectionMode || this.app.vault.readOnly) { return; }
-    if (dragged && !this.selection.current(dragged, this.visibleNotes())) { this.say("The dragged selection changed. Select the notes and review the move again."); return; }
+    if (dragged && !this.selection.current(dragged, this.visibleEntries())) { this.say("The dragged selection changed. Select the notes and review the move again."); return; }
     if (initialFolder && (initialFolder.vault !== this.app.vault || this.app.vault.getFolderByPath(initialFolder.path) !== initialFolder)) {
       this.say("The dropped folder changed. Select the notes and review the move again."); return;
     }
-    const plan = this.selection.plan(this.visibleNotes());
+    const plan = this.selectedNotesPlan();
     if (typeof plan === "string") { this.say(plan); return; }
     const token = {}; this.mutatingSelection = token;
     const current = (): boolean => dropOwner() && this.owned() && this.mutatingSelection === token && this.selectionMode
       && !this.app.changingVault && !this.app.workspace.isChangingLayout && !this.app.core.busy && this.app.core.isEnabled("file-explorer");
-    const finished = (message: string): void => { if (this.mutatingSelection === token && this.owned()) { this.selection.clear(); this.say(message); } };
+    const finished = (message: string): void => { if (this.mutatingSelection === token && this.owned()) { this.clearSelection(); this.say(message); } };
     const files = plan.items.map(item => item.file);
     try {
       const modal = this.selectionModal = kind === "move" ? new ExplorerMoveModal(this.app, files, current, finished, initialFolder)
@@ -413,7 +486,7 @@ export class FileExplorerView extends ItemView {
   }
   private collapsed(path: string): boolean { return this.options.showSearch && this.options.searchQuery.trim() ? this.filteredCollapsed.has(path) : this.options.collapsedFolders.includes(path); }
   private allCollapsed(): boolean {
-    const folders = this.app.vault.getAllLoadedFiles().filter(file => file instanceof TFolder && !file.isRoot() && file.children.length);
+    const folders = this.app.vault.getAllLoadedFiles().filter(file => file instanceof TFolder && !file.isRoot() && file.children.some(child => this.shown(child)));
     return folders.length > 0 && folders.every(file => this.collapsed(file.path));
   }
   private showSort(event: MouseEvent): void {
@@ -429,13 +502,14 @@ export class FileExplorerView extends ItemView {
       menu.addItem(item => {
         item.setTitle(label).setChecked(order === this.options.sortOrder).setDisabled(!this.interactive()).onClick(this.paneMenuAction(() => {
           if (!this.interactive()) { throw new Error("This Files sort menu is no longer available. Open it again."); }
-          this.options.sortOrder = explorerState({ sortOrder: order }).sortOrder; this.save(); this.render();
+          this.retireSelectionOffers();this.options.sortOrder = explorerState({ sortOrder: order }).sortOrder; this.save(); this.render();
         }));
         item.dom.dataset.explorerSort = order;
       });
     }
   }
   private toggle(path: string): void {
+    this.retireSelectionOffers();
     if (this.options.showSearch && this.options.searchQuery.trim()) {
       this.filteredCollapsed.has(path) ? this.filteredCollapsed.delete(path) : this.filteredCollapsed.add(path);
     } else {
@@ -458,14 +532,16 @@ export class FileExplorerView extends ItemView {
   }
   revealInFolder(file: TAbstractFile): void {
     if (!this.interactive() || this.app.vault.getAbstractFileByPath(file.path) !== file) { throw new Error("Reveal requires a live Files pane and an entry in the selected vault."); }
+    if (!this.shown(file)) { throw new Error("Enable Show all file types to reveal this unsupported file in Files."); }
     this.options.searchQuery = ""; this.search.value = ""; this.expandParents(file); this.save(); this.render();
     const row = this.rows().find(row => row.dataset.explorerPath === file.path); row?.scrollIntoView({ block: "nearest" }); (row ?? this.tree).focus();
   }
   private async activate(path: string, newTab = false): Promise<void> {
     const file = this.app.vault.getAbstractFileByPath(path);
-    if (!file || file.vault !== this.app.vault) { return; }
+    if (!file || file.vault !== this.app.vault || !this.shown(file)) { return; }
     if (file instanceof TFolder) { if (file.children.length) { this.toggle(path); } return; }
     if (!(file instanceof TFile) || !this.app.workspace.viewTypeForExtension(file.extension)) {
+      if (file instanceof TFile && canUseNativeFiles(this.app)) { await this.app.openFile(path, newTab ? "tab" : false); return; }
       this.say("Enable a compatible view plugin to open this file type."); return;
     }
     this.focusPath = path;
@@ -473,16 +549,20 @@ export class FileExplorerView extends ItemView {
   }
   private async action(action: string): Promise<void> {
     if (!this.interactive()) { return; }
+    this.retireSelectionOffers();
+    if(action === "actions-selected"){this.showSelectedActions();return}
     if (action === "recover-trash") {
       if (this.app.vault.readOnly) return;
       const token = {}; this.mutatingSelection = token;
-      const current = (): boolean => this.owned() && this.mutatingSelection === token && !this.app.changingVault && !this.app.workspace.isChangingLayout && !this.app.core.busy && this.app.core.isEnabled("file-explorer");
-      const modal = this.selectionModal = new ExplorerTrashRecoveryModal(this.app, current, message => { if (current()) this.say(message); });
+      const source = captureFileMenuSource(this.app, this.tree, this.leaf, () => this.owned() && this.mutatingSelection === token);
+      const current = (): boolean => source.current();
+      const ownerDocument = this.tree.ownerDocument;
+      const modal = this.selectionModal = new ExplorerTrashRecoveryModal(this.app, current, message => { if (current()) this.say(message); }, ownerDocument);
       modal.onClose = () => { if (this.selectionModal === modal) this.selectionModal = null; if (this.mutatingSelection === token) { this.mutatingSelection = null; if (this.owned()) this.render(); } };
-      this.render(); modal.open(); return;
+      this.render(); modal.open(ownerDocument); return;
     }
-    if (action === "select-notes") { this.selectionMode = !this.selectionMode; this.selection.clear(); this.render(); return; }
-    if (action === "clear-selection") { this.selection.clear(); this.render(); return; }
+    if (action === "select-notes") { const enabled=!this.selectionMode;this.nativeSelection=false;this.clearSelection();this.selectionMode=enabled;this.render();return; }
+    if (action === "clear-selection") { this.clearSelection(); this.render(); return; }
     if (action === "open-selected") { await this.openSelected(); return; }
     if (action === "move-selected" || action === "rename-selected" || action === "trash-selected") { this.mutateSelected(action === "move-selected" ? "move" : action === "rename-selected" ? "rename" : "trash"); return; }
     if (action === "new-note") { if (!this.app.vault.readOnly) { await this.app.commands.execute("file-explorer:new-file"); } return; }
@@ -516,43 +596,65 @@ export class FileExplorerView extends ItemView {
     this.save(); this.render(); if (action === "search" && this.options.showSearch) { this.search.focus(); }
   }
   private key(event: KeyboardEvent): void {
-    if (!this.interactive() || event.altKey || event.isComposing || event.keyCode === 229 || !this.selectionMode && (event.metaKey || event.ctrlKey)) { return; }
-    const row = this.row(event.target), rows = this.rows(), index = row ? rows.indexOf(row) : -1;
+    if (!this.interactive() || event.defaultPrevented || event.altKey || event.isComposing || event.keyCode === 229 || fileTreeEditableTarget(event.target)) { this.typeahead?.reset(); return; }
+    const row = this.row(event.target), rows = this.rows();
+    if (fileTreeTypeaheadKey(event)) {
+      const entries = rows.flatMap(element => { const file = this.rowFile(element); return file ? [{ file, path: file.path, label: this.fileItems[file.path]?.titleInnerEl.textContent ?? file.name }] : []; });
+      const match = (this.typeahead ??= new FileTreeTypeahead()).search(event.key, entries, row?.dataset.explorerPath ?? null);
+      event.preventDefault();
+      if (match) { const target = rows.find(element => this.rowFile(element) === match.file && element.dataset.explorerPath === match.path); target?.focus(); target?.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+      return;
+    }
+    this.typeahead?.reset();
+    if (event.key === "Delete" && !event.ctrlKey && !event.metaKey && !event.shiftKey && !this.app.vault.readOnly) {
+      const doc = this.containerEl.ownerDocument, provider = this.app.workspace.registeredViewCreators["file-explorer"], epoch = this.selectionEpoch;
+      const selection = this.selectionMode && this.selection.size ? this.selection.orderedSnapshot(this.visibleEntries()) : null;
+      const focused = row && this.rowFile(row), files = selection && typeof selection !== "string" ? selection.items.map(item => item.file) : focused ? [focused] : [];
+      if (!files.length) { return; }
+      event.preventDefault();
+      this.run(() => this.app.fileManager.promptForDeletionSelection(files, { document: doc, leaf: this.leaf,
+        current: () => this.owned() && this.selectionEpoch === epoch && !this.refreshing && this.app.core.isEnabled("file-explorer") && this.app.workspace.registeredViewCreators["file-explorer"] === provider }));
+      return;
+    }
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="a"){
+      event.preventDefault();this.retireSelectionOffers();if(!this.selectionMode)this.nativeSelection=true;this.selectionMode=true;this.message=this.selection.chooseAll(this.visibleEntries())??"";this.render();return;
+    }
+    if (!this.selectionMode && (event.metaKey || event.ctrlKey)) return;
     let target: HTMLElement | undefined;
-    if (event.key === "ArrowDown") { target = rows[Math.min(index + 1, rows.length - 1)]; }
-    else if (event.key === "ArrowUp") { target = rows[Math.max(0, index - 1)]; }
-    else if (event.key === "Home") { target = rows[0]; } else if (event.key === "End") { target = rows.at(-1); }
-    else if (row && event.key === "ArrowRight") {
-      if (row.getAttribute("aria-expanded") === "false") { this.toggle(row.dataset.explorerPath!); }
-      else if (row.getAttribute("aria-expanded") === "true" && Number(rows[index + 1]?.getAttribute("aria-level")) > Number(row.getAttribute("aria-level"))) { target = rows[index + 1]; }
-    } else if (row && event.key === "ArrowLeft") {
-      if (row.getAttribute("aria-expanded") === "true") { this.toggle(row.dataset.explorerPath!); }
-      else { const path = row.dataset.explorerPath!, slash = path.lastIndexOf("/"); if (slash >= 0) { target = rows.find(row => row.dataset.explorerPath === path.slice(0, slash)); } }
+    const navigation = fileTreeKeyAction(rows.map(element => ({ path: element.dataset.explorerPath!, level: Number(element.getAttribute("aria-level")), ...(element.getAttribute("aria-expanded") !== null ? { expanded: element.getAttribute("aria-expanded") === "true" } : {}) })), row?.dataset.explorerPath ?? null, event.key);
+    if (navigation) {
+      if (navigation.action === "focus") target = rows.find(element => element.dataset.explorerPath === navigation.path);
+      else if (navigation.action === "expand" || navigation.action === "collapse") this.toggle(navigation.path);
     } else if (row && (event.key === "Enter" || event.key === " ")) {
       event.preventDefault(); this.run(() => this.selectionMode ? this.selectRow(row, event.ctrlKey || event.metaKey || event.key === " " && !event.shiftKey, event.shiftKey) : this.activate(row.dataset.explorerPath!)); return;
     }
     else if (this.selectionMode && event.key === "Escape") {
-      event.preventDefault(); if (this.selection.size) { this.selection.clear(); } else { this.selectionMode = false; } this.message = ""; this.render(); return;
+      event.preventDefault(); if (this.selection.size) { this.clearSelection(); } else { this.selectionMode = false; } this.message = ""; this.render(); return;
     }
-    else if (row && event.key === "F10" && event.shiftKey) { event.preventDefault(); this.menu(new MouseEvent("contextmenu", { bubbles: true, clientX: row.getBoundingClientRect().left, clientY: row.getBoundingClientRect().bottom }), row); return; }
+    else if ((row || event.target === this.tree) && (event.key === "ContextMenu" || event.key === "F10" && event.shiftKey)) { const anchor = row ?? this.tree, box = anchor.getBoundingClientRect(); event.preventDefault(); this.menu(new MouseEvent("contextmenu", { bubbles: true, clientX: box.left, clientY: box.bottom }), row); return; }
     else { return; }
     event.preventDefault();
-    if (target && this.selectionMode && event.shiftKey && this.rowFile(target) instanceof TFile) { this.selectRow(target, event.ctrlKey || event.metaKey, true); }
+    if (target && this.selectionMode && event.shiftKey && this.rowFile(target)) { this.selectRow(target, event.ctrlKey || event.metaKey, true); }
     target?.focus();
   }
   private menu(event: MouseEvent, row = this.row(event.target)): void {
-    if (!this.interactive() || !row) { return; }
-    const file = this.app.vault.getAbstractFileByPath(row.dataset.explorerPath!); if (!file) { return; }
+    if (!this.interactive()) { return; }
+    if(row && this.selectionMode){const file=this.rowFile(row);if(!file)return;if(!this.selection.has(file.path,file))this.selectRow(row);this.showSelectedActions(event);return}
+    const file = row ? this.app.vault.getAbstractFileByPath(row.dataset.explorerPath!) : this.app.vault.getRoot(); if (!file) { return; }
     this.focusPath = file.path; const menu = Menu.forEvent(event); this.context = menu;
+    const origin = captureFileMenuSource(this.app, this.tree, this.leaf, () => this.owned() && !this.openingSelection && !this.mutatingSelection);
+    if (!origin.current()) return;
+    menu.dom.dataset.explorerRootMenu = String(!row);
     const path = file.path;
     this.app.fileManager.addFileNavigationActions(menu, file, {
       isCurrent: () => this.interactive(),
+      isOwned: () => this.owned() && this.app.core.isEnabled("file-explorer"),
       ...(file instanceof TFile ? { openHere: () => this.activate(path) } : {}),
     });
-    if (!this.app.vault.readOnly) { this.app.fileManager.openContextMenu(file.path, event); }
-    else { this.app.workspace.trigger("file-menu", menu, file, "file-explorer"); }
+    this.app.fileManager.openContextMenu(file.path, event, origin);
   }
   private render(preserveDrag?: ExplorerNoteDrag): void {
+    this.typeahead?.reset();
     if (!preserveDrag || currentExplorerNoteDrag(this.app) !== preserveDrag) {
       if (this.noteDragHover) { retireExplorerNoteDrag(this.app, this.noteDragHover.drag); }
       this.clearNoteDrag(); this.clearNoteDropTarget();
@@ -565,8 +667,10 @@ export class FileExplorerView extends ItemView {
     setToolbarToggleState(this.buttons.get("auto-reveal")!, this.options.autoReveal);
     setFoldButtonState(this.buttons.get("collapse")!, this.allCollapsed(), "folders");
     this.tree.setAttribute("aria-multiselectable", String(this.selectionMode));
-    const focus = this.tree.contains(document.activeElement), active = this.app.workspace.getActiveFile()?.path;
-    const model = explorerTree(this.app.vault.getAllLoadedFiles().map(file => ({ path: file.path, folder: file instanceof TFolder,
+    this.tree.dataset.filesSelectionMode=String(this.selectionMode);
+    const focus = this.tree.contains(this.containerEl.ownerDocument.activeElement), active = this.app.workspace.getActiveFile()?.path;
+    const showUnsupportedFiles = this.app.vault.getConfig("showUnsupportedFiles");
+    const model = explorerTree(this.app.vault.getAllLoadedFiles().filter(file => !(file instanceof TFile) || supportedFileType(file.extension, showUnsupportedFiles, extension => this.app.workspace.viewTypeForExtension(extension))).map(file => ({ path: file.path, folder: file instanceof TFolder,
       ...(file instanceof TFile ? { mtime: file.stat.mtime, ctime: file.stat.ctime } : {}) })), this.options.sortOrder, this.options.showSearch ? this.options.searchQuery : "");
     const fragment = document.createDocumentFragment(), rendered: HTMLElement[] = [], pending: { node: ExplorerNode; depth: number; position: number; size: number }[] = [];
     const materialized = new Set<string>();
@@ -598,7 +702,7 @@ export class FileExplorerView extends ItemView {
         row.style.setProperty("--explorer-depth", String(current.depth - 1));
         const chevron = row.querySelector<SVGSVGElement>(".file-explorer-chevron"); if (chevron) { chevron.style.visibility = node.children.some(child => child.visible) ? "" : "hidden"; }
         item.titleInnerEl.textContent = file instanceof TFile && file.extension.toLowerCase() === "md" ? file.basename : node.name;
-        const unavailable = file instanceof TFile && !this.app.workspace.viewTypeForExtension(file.extension);
+        const unavailable = !this.selectionMode && file instanceof TFile && !this.app.workspace.viewTypeForExtension(file.extension) && !canUseNativeFiles(this.app);
         row.classList.toggle("is-unavailable", unavailable); if (unavailable) { row.setAttribute("aria-disabled", "true"); } else { row.removeAttribute("aria-disabled"); }
         if (preserveDrag) { rendered.push(row); } else { fragment.append(row); }
         if (node.folder && !this.collapsed(node.path) && node.children.some(child => child.visible)) {
@@ -616,23 +720,27 @@ export class FileExplorerView extends ItemView {
       }
       while (cursor) { const next = cursor.nextSibling; this.tree.removeChild(cursor); cursor = next; }
     } else { this.tree.replaceChildren(fragment); }
-    this.selection.reconcile(this.visibleNotes());
+    this.selection.reconcile(this.visibleEntries());
+    const noteActions=typeof this.selectedNotesPlan()!=="string";
+    const transferable=typeof this.selection.snapshot(this.visibleEntries())!=="string";
     for (const row of this.rows()) {
-      const file = this.rowFile(row), selected = this.selectionMode ? file instanceof TFile && this.selection.has(file.path, file) : row.dataset.explorerPath === active;
-      row.draggable = enabled && !this.app.vault.readOnly && file instanceof TFile && (!this.selectionMode
-        || this.selection.size > 0 && this.selection.size <= MAX_EXPLORER_OPEN && this.selectable(file) && this.selection.has(file.path, file));
-      if (row.draggable) { row.dataset.propertyNoteDragSource = "file"; } else { delete row.dataset.propertyNoteDragSource; }
-      row.setAttribute("aria-selected", String(selected)); row.classList.toggle("is-active", selected);
+      const file = this.rowFile(row), selected = this.selectionMode ? Boolean(file&&this.selection.has(file.path, file)) : row.dataset.explorerPath === active;
+      row.draggable = enabled && !this.app.vault.readOnly && Boolean(file) && (this.selectionMode ? transferable && this.selection.has(file!.path, file!) : true);
+      if (row.draggable && file instanceof TFile && (!this.selectionMode || noteActions)) { row.dataset.propertyNoteDragSource = "file"; } else { delete row.dataset.propertyNoteDragSource; }
+      row.setAttribute("aria-selected", String(selected)); row.classList.toggle("is-active", this.nativeSelection ? row.dataset.explorerPath===active : selected);
       row.classList.toggle("is-selected", this.selectionMode && selected); row.dataset.explorerSelected = String(this.selectionMode && selected);
     }
-    this.buttons.get("open-selected")!.disabled = !enabled || !this.selectionMode || !this.selection.size || this.selection.size > MAX_EXPLORER_OPEN;
+    this.buttons.get("actions-selected")!.disabled=!enabled||!this.selectionMode||!this.selection.size;
+    this.buttons.get("actions-selected")!.hidden=!this.selectionMode;
+    this.buttons.get("open-selected")!.disabled = !enabled || !this.selectionMode || !noteActions;
     for (const action of ["move-selected", "rename-selected", "trash-selected"]) {
-      this.buttons.get(action)!.disabled = !enabled || this.app.vault.readOnly || !this.selectionMode || !this.selection.size || this.selection.size > MAX_EXPLORER_OPEN;
+      this.buttons.get(action)!.disabled = !enabled || this.app.vault.readOnly || !this.selectionMode || !noteActions;
       this.buttons.get(action)!.hidden = !this.selectionMode;
     }
     this.buttons.get("clear-selection")!.disabled = !enabled || !this.selectionMode || !this.selection.size;
     this.buttons.get("open-selected")!.hidden = !this.selectionMode; this.buttons.get("clear-selection")!.hidden = !this.selectionMode;
-    this.status.textContent = this.message || (this.selectionMode ? `${this.selection.size} Markdown ${this.selection.size === 1 ? "note" : "notes"} selected (up to ${MAX_EXPLORER_SELECTION}). Click selects; Ctrl/⌘ or Space toggles; Shift selects a visible range. Open selected notes opens 1–${MAX_EXPLORER_OPEN} in new tabs; move, rename and removal each require a separate review. Removal defaults to vault trash; permanent deletion requires acknowledgement. Drag selected notes onto a visible folder in any Files pane to review a move; pause over a folded folder to expand it.` : `${model.files} ${model.files === 1 ? "file" : "files"}, ${model.folders} ${model.folders === 1 ? "folder" : "folders"}` + (count >= 5000 ? ". Showing the first 5,000 entries; filter to narrow the list." : "."));
+    const gestures=this.nativeSelection?"Alt toggles; Shift adds a visible range. Click another entry to browse; Ctrl/⌘ opens a file in a new tab.":"Click selects; Ctrl/⌘ or Space toggles; Shift selects a visible range.";
+    this.status.textContent = this.message || (this.selectionMode ? `${this.selection.size} ${this.selection.size === 1 ? "file or folder" : "files and folders"} selected (up to ${MAX_EXPLORER_SELECTION}). ${gestures} Ctrl/⌘ A selects the visible tree. Use Selected file actions or right-click to copy, move, rename or remove the selection. Delete follows Files and links preferences; Remove items… opens its separate review. Drag selected files onto a folder or empty tree space to review a move; hold Ctrl to review copies (Option on macOS). Empty space targets the vault root. Folder arrows still expand and collapse. The labelled note-only controls require 1–${MAX_EXPLORER_OPEN} Markdown notes.` : `${model.files} ${model.files === 1 ? "file" : "files"}, ${model.folders} ${model.folders === 1 ? "folder" : "folders"}` + (count >= 5000 ? ". Showing the first 5,000 entries; filter to narrow the list." : "."));
     if (preserveDrag && currentExplorerNoteDrag(this.app) !== preserveDrag) { this.clearNoteDropTarget(); }
     this.roving(); if (focus) { this.focus(); }
   }

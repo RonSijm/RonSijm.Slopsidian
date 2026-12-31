@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
+const evidence=import.meta.dirname,baseline=JSON.parse(await readFile(join(evidence,'baseline.json'),'utf8')),reference=await import(pathToFileURL(join(baseline.root,'.runtime/roadmap-next-2026-12-30/native-files-reference.mjs')).href),source=reference.source,tree=reference.tree,sha=b=>createHash('sha256').update(b).digest('hex');
+const matches=[...source.matchAll(/\bOV=/g)].filter(match=>match.index>245015);assert.equal(matches.length,1);
+const at=matches[0].index,node=tree.resolveInner(at+1),siblings=[];for(let value=node;value&&siblings.length<4;value=value.nextSibling)siblings.push({name:value.name,from:value.from,to:value.to,length:value.to-value.from,prefix:source.slice(value.from,Math.min(value.to,value.from+120))});
+let rhs=node.nextSibling;assert.equal(source.slice(rhs.from,rhs.to),'=');rhs=rhs.nextSibling;assert.ok(rhs.to-rhs.from<15000);const text=source.slice(rhs.from,rhs.to);await writeFile(join(evidence,'reference-1/native-indent-extension.js'),text,{flag:'wx'});
+const report={schemaVersion:1,status:'selected-indent-extension',version:'1.12.7',appJsSha256:'cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851',at:rhs.from,end:rhs.to,node:rhs.name,bytes:Buffer.byteLength(text),sha256:sha(text),file:'reference-1/native-indent-extension.js',siblings,scope:'Exact native CM6 showIndentGuide extension value selected through its proven getDynamicExtensions consumer; helper dependencies still require explicit interpretation.'};await writeFile(join(evidence,'indent-boundary.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({status:report.status,at:report.at,end:report.end,node:report.node,bytes:report.bytes,source:text.slice(0,3500)}));

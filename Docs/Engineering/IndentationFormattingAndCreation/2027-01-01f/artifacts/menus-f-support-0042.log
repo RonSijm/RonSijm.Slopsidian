@@ -1,0 +1,33 @@
+✔ native method packets retain the supplied exact source identity and declared tokenizer boundary (297.0684ms)
+✔ Clear formatting matches228 native text/selection outcomes over76 original grammar vectors (117.4622ms)
+✔ Table insertion matches the actual native anchor-line rule and first-cell caret across occupied/empty/backwards/multiple selections (8.4738ms)
+✔ Clear formatting removes syntax markers rather than selected content or destination/title text (1.2148ms)
+✔ an empty caret and punctuation-only plain text do not acquire a fake Clear transaction (0.55ms)
+✔ Clear formatting respects native delimiter endpoint inclusion while leaving unrelated markers outside a partial selection (0.7406ms)
+✔ Clear uses one transaction for independent backwards/multiple ranges and supports exact Undo (0.4858ms)
+✔ frontmatter, raw HTML and code bodies retain literal Markdown while owned code delimiters clear (2.7722ms)
+✔ supported highlight/math/comment wrappers clear without scanning escaped or code-contained punctuation (0.9599ms)
+✔ Clear/Table retain serialized uniform CRLF and mixed literal CR bytes through edits and Undo (3.382ms)
+✔ readonly, composition and an unrelated active grammar refuse Clear/Table without publishing changes (1.5897ms)
+✔ real formatting inventory adds Clear/Table and keeps existing link IDs in native selection-link rows (2.2742ms)
+✔ a table marker without a registered exact cell capability cannot format the parent source (1.0862ms)
+✔ held Clear/Table callbacks retire a same-root adapter-epoch change (1.2628ms)
+✔ held Clear/Table callbacks retire a same-root configuration-owner change (1.1539ms)
+✔ held Clear/Table callbacks retire a same-root configuration-directory change (0.4696ms)
+✔ Clear command requires a selection while its native caret context-menu offer remains harmless (0.8493ms)
+✔ long malformed link/wiki prefixes still clear owned markers and retain exact one-step Undo (3351.68ms)
+✔ Clear consumes an already ready editor tree without calling full metadata parsing again (0.5293ms)
+✔ pending grammar leaves the exact document/selection/history unchanged and can clear after syntax-only readiness publication (38.6871ms)
+✔ Table history facts retain exact native method/island identity and whole-range/main-index outcomes (0.2465ms)
+✔ public Table publishes one consecutive native-sequence batch, one Doc change and exact first Undo/Redo (4.8691ms)
+✔ Table refuses rejected or rewritten native change/selection preparation without publishing a partial document (1.5823ms)
+✔ Table respects preparation reentrancy and cannot restore a retired state or selection (0.5317ms)
+✔ Table final-publication callback sees final cell state and its replacement selection is never overwritten (0.4967ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4094.9083

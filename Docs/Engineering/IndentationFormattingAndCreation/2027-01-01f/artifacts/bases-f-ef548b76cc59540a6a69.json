@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-independent-verifier-binding-only",
+  "before": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/verify-bases-runtime-v10.mjs",
+    "sha256": "e0232f3d3e68b0aa964e78bd09e7f9de0cd16b1b04aa64711ba27e1975289ad4"
+  },
+  "after": {
+    "path": "D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/verify-bases-runtime-v11.mjs",
+    "sha256": "db1101977884d21150898feb45c2096fbf186b9102301b8ddbc2bb837c36b984"
+  },
+  "edits": [
+    {
+      "before": "import {verifyUiActionObservations} from './verify-ui-action-observations-v10.mjs';",
+      "after": "import {verifyUiActionObservations} from './verify-ui-action-observations-v10.mjs';\r\nimport {verifyNewNoteHitability} from './verify-new-note-hitability-v1.mjs';"
+    },
+    {
+      "before": "driverHash='5f8a3228bc237d7d355899baeb4082ebaa3b592e6d457c59789afcb7f01d5fb6'",
+      "after": "driverHash='12d685c32db4243b396c43c9d1a08f60647973020e5c6a5209ae914d141ccca4'"
+    },
+    {
+      "before": "for(const[host,dir]of[['native',options.native],['opfs',options.opfs]]){",
+      "after": "const readinessProof=JSON.parse(await anchor(join(directory,'notice-new-readiness-v1/proof-and-delta.json')));assert.equal(readinessProof.after.sha256,driverHash);assert.equal(sha(await anchor(readinessProof.helper.path)),readinessProof.helper.sha256);const stripReadiness=text=>{for(const edit of [...readinessProof.edits].reverse()){assert.equal(text.split(edit.after).length,2);text=text.replace(edit.after,()=>edit.before)}assert.equal(sha(text),'5f8a3228bc237d7d355899baeb4082ebaa3b592e6d457c59789afcb7f01d5fb6');return text};\r\nfor(const[host,dir]of[['native',options.native],['opfs',options.opfs]]){"
+    },
+    {
+      "before": "assert.equal(sha(executed),driverHash);",
+      "after": "assert.equal(sha(executed),driverHash);stripReadiness(executed);const newNoteHitabilityVerification=await verifyNewNoteHitability({report:r,reportPath:path,source,anchor});"
+    },
+    {
+      "before": "normalShutdown:true,actionObservationVerification,",
+      "after": "normalShutdown:true,actionObservationVerification,newNoteHitabilityVerification,"
+    },
+    {
+      "before": "let reversed=(await anchor(join(options.opfs,'executed-collector.mjs'))).toString().replace",
+      "after": "let reversed=stripReadiness((await anchor(join(options.opfs,'executed-collector.mjs'))).toString()).replace"
+    }
+  ],
+  "byteExactReversalVerified": true,
+  "scope": "All original exact-byte/query/owner/session/29groups/54action assertions are retained unchanged. New driver hash binds to exact2edit reversal to driver10 per host, and17 embedded New readiness raw records are additionally checked. Original action verifier v10 remains byte-exact and demands all53 live records complete plus explicit null-window refusal."
+}

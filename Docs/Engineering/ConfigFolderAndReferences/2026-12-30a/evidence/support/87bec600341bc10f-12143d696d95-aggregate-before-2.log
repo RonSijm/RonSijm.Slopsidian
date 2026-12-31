@@ -1,0 +1,184 @@
+✖ native one mixed Markdown/Canvas/Base aggregate acknowledges exact BOM/CRLF bytes and stored versions (983.9576ms)
+✖ native stale Base in a mixed aggregate rejects every note/canvas/base write (728.0477ms)
+✔ native reference aggregate still refuses unsupported/protected path Other.txt (739.4941ms)
+✔ native reference aggregate still refuses unsupported/protected path .obsidian/Secret.base (874.139ms)
+✖ native file rename and mixed references share the ordinary versioned writer (855.9305ms)
+✖ native folder move applies inside Base and outside Canvas references in the same manifest transaction (781.2718ms)
+✖ browser actual aggregate implementation acknowledges one mixed Markdown/Canvas/Base batch with exact BOM/CRLF/version (71.465ms)
+✖ browser stale Base rejects every member of its mixed aggregate before writes (4.6595ms)
+✔ browser mixed aggregate retains unsupported/protected refusal Other.txt (2.5367ms)
+✔ browser mixed aggregate retains unsupported/protected refusal .obsidian/Secret.base (1.3879ms)
+✖ browser mixed aggregate rolls acknowledged Markdown bytes back when the later Base write fails (1.5913ms)
+✖ browser file rename shares mixed Base references and returned source versions (4.0171ms)
+✖ browser folder manifest and inside Base/outside Canvas edits use the same aggregate path (4.9897ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 4
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5071.4138
+
+✖ failing tests:
+
+test at tests\bases-reference-aggregate.test.mjs:12:1
+✖ native one mixed Markdown/Canvas/Base aggregate acknowledges exact BOM/CRLF bytes and stored versions (983.9576ms)
+  AssertionError [ERR_ASSERTION]: {"error":"Reference content edits are only supported for Markdown notes and Canvas files."}
+  
+  400 !== 200
+  
+      at response (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:10:72)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:12:152)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-reference-aggregate.test.mjs:13:1
+✖ native stale Base in a mixed aggregate rejects every note/canvas/base write (728.0477ms)
+  AssertionError [ERR_ASSERTION]: {"error":"Reference content edits are only supported for Markdown notes and Canvas files."}
+  
+  400 !== 409
+  
+      at response (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:10:72)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:13:211)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-reference-aggregate.test.mjs:15:1
+✖ native file rename and mixed references share the ordinary versioned writer (855.9305ms)
+  AssertionError [ERR_ASSERTION]: {"error":"Reference content edits are only supported for Markdown notes and Canvas files."}
+  
+  400 !== 200
+  
+      at response (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:10:72)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:15:126)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bases-reference-aggregate.test.mjs:16:1
+✖ native folder move applies inside Base and outside Canvas references in the same manifest transaction (781.2718ms)
+  AssertionError [ERR_ASSERTION]: {"error":"Reference content edits are only supported for Markdown notes and Canvas files."}
+  
+  400 !== 200
+  
+      at response (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:10:72)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:16:344)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-bases-reference-aggregate.test.mjs:9:1
+✖ browser actual aggregate implementation acknowledges one mixed Markdown/Canvas/Base batch with exact BOM/CRLF/version (71.465ms)
+  AssertionError [ERR_ASSERTION]: Edit batches need distinct Markdown/Canvas file paths.
+  
+  400 !== 200
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/browser-bases-reference-aggregate.test.mjs:9:220)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-bases-reference-aggregate.test.mjs:10:1
+✖ browser stale Base rejects every member of its mixed aggregate before writes (4.6595ms)
+  AssertionError [ERR_ASSERTION]: Edit batches need distinct Markdown/Canvas file paths.
+  
+  400 !== 409
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/browser-bases-reference-aggregate.test.mjs:10:262)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-bases-reference-aggregate.test.mjs:12:1
+✖ browser mixed aggregate rolls acknowledged Markdown bytes back when the later Base write fails (1.5913ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Declared storage refusal/. Input:
+  
+  'Edit batches need distinct Markdown/Canvas file paths.'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/browser-bases-reference-aggregate.test.mjs:12:322)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Edit batches need distinct Markdown/Canvas file paths.',
+    expected: /Declared storage refusal/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\browser-bases-reference-aggregate.test.mjs:13:1
+✖ browser file rename shares mixed Base references and returned source versions (4.0171ms)
+  AssertionError [ERR_ASSERTION]: Edit batches need distinct Markdown/Canvas file paths.
+  
+  400 !== 200
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/browser-bases-reference-aggregate.test.mjs:13:251)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-bases-reference-aggregate.test.mjs:14:1
+✖ browser folder manifest and inside Base/outside Canvas edits use the same aggregate path (4.9897ms)
+  AssertionError [ERR_ASSERTION]: Edit batches need distinct Markdown/Canvas file paths.
+  
+  400 !== 200
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/browser-bases-reference-aggregate.test.mjs:14:582)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

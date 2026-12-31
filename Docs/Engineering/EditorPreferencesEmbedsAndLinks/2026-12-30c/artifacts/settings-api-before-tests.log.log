@@ -1,0 +1,328 @@
+✖ actual Vault/App async route accepts focusNewTab=false and preserves the full acknowledged document (88.6768ms)
+✖ actual Vault/App async route accepts focusNewTab=true and preserves the full acknowledged document (1.0857ms)
+✖ actual Vault/App async route accepts strictLineBreaks=false and preserves the full acknowledged document (0.2592ms)
+✖ actual Vault/App async route accepts strictLineBreaks=true and preserves the full acknowledged document (0.2532ms)
+✖ actual Vault/App async route accepts propertiesInDocument="visible" and preserves the full acknowledged document (0.3225ms)
+✖ actual Vault/App async route accepts propertiesInDocument="hidden" and preserves the full acknowledged document (0.2647ms)
+✖ actual Vault/App async route accepts propertiesInDocument="source" and preserves the full acknowledged document (0.1958ms)
+✖ actual Vault/App async route accepts showIndentGuide=false and preserves the full acknowledged document (0.1742ms)
+✖ actual Vault/App async route accepts showIndentGuide=true and preserves the full acknowledged document (0.4536ms)
+✖ actual Vault/App async route accepts rightToLeft=false and preserves the full acknowledged document (0.2456ms)
+✖ actual Vault/App async route accepts rightToLeft=true and preserves the full acknowledged document (0.1412ms)
+✖ actual App route validates focusNewTab before any configuration IO (0.6402ms)
+✖ actual App route validates strictLineBreaks before any configuration IO (0.1682ms)
+✖ actual App route validates propertiesInDocument before any configuration IO (0.2418ms)
+✖ actual App route validates showIndentGuide before any configuration IO (0.1533ms)
+✖ actual App route validates rightToLeft before any configuration IO (0.1645ms)
+✔ the actual async API retains unknown-key refusal rather than an arbitrary private setter (0.7867ms)
+✖ new Editor keys share the actual held versioned configuration queue with no lost independent field (0.3647ms)
+✖ actual async Editor writes held across same-root owner replacement cannot adopt or queue into the new owner (0.258ms)
+✖ actual async Editor writes held across foreign-root selection cannot adopt or queue into the new owner (0.1375ms)
+✖ an actual Editor async update held on its initial read refuses before writing after owner replacement (0.153ms)
+✔ existing Editor-default and Files async routes retain their accepted behavior (0.6949ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 2
+ℹ fail 20
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 178.1407
+
+✖ failing tests:
+
+test at tests\editor-config-api.test.mjs:49:76
+✖ actual Vault/App async route accepts focusNewTab=false and preserves the full acknowledged document (88.6768ms)
+  Error: This Files and links setting is not supported: focusNewTab
+      at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+      at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+      at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:51:30)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests\editor-config-api.test.mjs:49:76
+✖ actual Vault/App async route accepts focusNewTab=true and preserves the full acknowledged document (1.0857ms)
+  Error: This Files and links setting is not supported: focusNewTab
+      at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+      at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+      at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:51:30)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\editor-config-api.test.mjs:49:76
+✖ actual Vault/App async route accepts strictLineBreaks=false and preserves the full acknowledged document (0.2592ms)
+  Error: This Files and links setting is not supported: strictLineBreaks
+      at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+      at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+      at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:51:30)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\editor-config-api.test.mjs:49:76
+✖ actual Vault/App async route accepts strictLineBreaks=true and preserves the full acknowledged document (0.2532ms)
+  Error: This Files and links setting is not supported: strictLineBreaks
+      at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+      at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+      at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:51:30)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\editor-config-api.test.mjs:49:76
+✖ actual Vault/App async route accepts propertiesInDocument="visible" and preserves the full acknowledged document (0.3225ms)
+  Error: This Files and links setting is not supported: propertiesInDocument
+      at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+      at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+      at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:51:30)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\editor-config-api.test.mjs:49:76
+✖ actual Vault/App async route accepts propertiesInDocument="hidden" and preserves the full acknowledged document (0.2647ms)
+  Error: This Files and links setting is not supported: propertiesInDocument
+      at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+      at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+      at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:51:30)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\editor-config-api.test.mjs:49:76
+✖ actual Vault/App async route accepts propertiesInDocument="source" and preserves the full acknowledged document (0.1958ms)
+  Error: This Files and links setting is not supported: propertiesInDocument
+      at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+      at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+      at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:51:30)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\editor-config-api.test.mjs:49:76
+✖ actual Vault/App async route accepts showIndentGuide=false and preserves the full acknowledged document (0.1742ms)
+  Error: This Files and links setting is not supported: showIndentGuide
+      at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+      at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+      at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:51:30)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\editor-config-api.test.mjs:49:76
+✖ actual Vault/App async route accepts showIndentGuide=true and preserves the full acknowledged document (0.4536ms)
+  Error: This Files and links setting is not supported: showIndentGuide
+      at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+      at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+      at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:51:30)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\editor-config-api.test.mjs:49:76
+✖ actual Vault/App async route accepts rightToLeft=false and preserves the full acknowledged document (0.2456ms)
+  Error: This Files and links setting is not supported: rightToLeft
+      at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+      at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+      at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:51:30)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\editor-config-api.test.mjs:49:76
+✖ actual Vault/App async route accepts rightToLeft=true and preserves the full acknowledged document (0.1412ms)
+  Error: This Files and links setting is not supported: rightToLeft
+      at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+      at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+      at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:51:30)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\editor-config-api.test.mjs:53:40
+✖ actual App route validates focusNewTab before any configuration IO (0.6402ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /must be Boolean/. Input:
+  
+  'Error: This Files and links setting is not supported: focusNewTab'
+  
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:55:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: This Files and links setting is not supported: focusNewTab
+        at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+        at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+        at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+        at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:55:58)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1402:25)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    expected: /must be Boolean/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\editor-config-api.test.mjs:53:40
+✖ actual App route validates strictLineBreaks before any configuration IO (0.1682ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /must be Boolean/. Input:
+  
+  'Error: This Files and links setting is not supported: strictLineBreaks'
+  
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:55:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: This Files and links setting is not supported: strictLineBreaks
+        at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+        at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+        at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+        at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:55:58)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1402:25)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    expected: /must be Boolean/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\editor-config-api.test.mjs:53:40
+✖ actual App route validates propertiesInDocument before any configuration IO (0.2418ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Choose Visible, Hidden or Source/. Input:
+  
+  'Error: This Files and links setting is not supported: propertiesInDocument'
+  
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:55:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: This Files and links setting is not supported: propertiesInDocument
+        at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+        at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+        at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+        at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:55:58)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1402:25)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    expected: /Choose Visible, Hidden or Source/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\editor-config-api.test.mjs:53:40
+✖ actual App route validates showIndentGuide before any configuration IO (0.1533ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /must be Boolean/. Input:
+  
+  'Error: This Files and links setting is not supported: showIndentGuide'
+  
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:55:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: This Files and links setting is not supported: showIndentGuide
+        at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+        at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+        at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+        at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:55:58)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1402:25)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    expected: /must be Boolean/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\editor-config-api.test.mjs:53:40
+✖ actual App route validates rightToLeft before any configuration IO (0.1645ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /must be Boolean/. Input:
+  
+  'Error: This Files and links setting is not supported: rightToLeft'
+  
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:55:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: This Files and links setting is not supported: rightToLeft
+        at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+        at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+        at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+        at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:55:58)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1402:25)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    expected: /must be Boolean/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\editor-config-api.test.mjs:61:1
+✖ new Editor keys share the actual held versioned configuration queue with no lost independent field (0.3647ms)
+  Error: This Files and links setting is not supported: focusNewTab
+      at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+      at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+      at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:62:96)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\editor-config-api.test.mjs:68:36
+✖ actual async Editor writes held across same-root owner replacement cannot adopt or queue into the new owner (0.258ms)
+  Error: This Files and links setting is not supported: focusNewTab
+      at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+      at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+      at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:69:96)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\editor-config-api.test.mjs:68:36
+✖ actual async Editor writes held across foreign-root selection cannot adopt or queue into the new owner (0.1375ms)
+  Error: This Files and links setting is not supported: focusNewTab
+      at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+      at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+      at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:69:96)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\editor-config-api.test.mjs:75:1
+✖ an actual Editor async update held on its initial read refuses before writing after owner replacement (0.153ms)
+  Error: This Files and links setting is not supported: strictLineBreaks
+      at validateFileSetting (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2275:11)
+      at _Vault.writeConfiguration (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:2530:7)
+      at _Vault.setConfigAsync (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-tffz5k/actual-route.mjs:1359:16)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:76:56)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

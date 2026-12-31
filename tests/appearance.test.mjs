@@ -27,7 +27,7 @@ test("appearance reads native-shaped modes and literal installed names without m
   const original = structuredClone(data);
   assert.deepEqual(appearanceOptions(data), { theme: "system", accentColor: "", cssTheme: "Theme café", enabledCssSnippets: ["One", "Two"], interfaceFontFamily: "", textFontFamily: "", monospaceFontFamily: "", baseFontSize: 16, allowLocalResources: false });
   assert.deepEqual(data, original);
-  assert.deepEqual(appearanceOptions({}), { theme: "obsidian", accentColor: "", cssTheme: "", enabledCssSnippets: [], interfaceFontFamily: "", textFontFamily: "", monospaceFontFamily: "", baseFontSize: 16, allowLocalResources: false });
+  assert.deepEqual(appearanceOptions({}), { theme: "system", accentColor: "", cssTheme: "", enabledCssSnippets: [], interfaceFontFamily: "", textFontFamily: "", monospaceFontFamily: "", baseFontSize: 16, allowLocalResources: false });
   for (const invalid of [
     { theme: null }, { theme: "dark" }, { cssTheme: null }, { cssTheme: "../foreign" },
     { enabledCssSnippets: null }, { enabledCssSnippets: ["Valid", "CON"] },
@@ -65,10 +65,10 @@ test("appearance fonts quote literal local names, retain generic fallbacks and r
 });
 
 test("appearance refuses invalid imported text sizes even when custom fonts and styles are disabled", () => {
-  for (const baseFontSize of [null, false, "20", NaN, Infinity, 11, 33, 16.5]) {
-    assert.throws(() => appearanceOptions({ baseFontSize }), /12 to 32 whole pixels/);
+  for (const baseFontSize of [null, false, "20", NaN, Infinity, 9, 33, 16.5]) {
+    assert.throws(() => appearanceOptions({ baseFontSize }), /10 to 32 whole pixels/);
   }
-  for (const baseFontSize of [12, 32]) { assert.equal(appearanceOptions({ baseFontSize }).baseFontSize, baseFontSize); }
+  for (const baseFontSize of [10, 11, 12, 30, 31, 32]) { assert.equal(appearanceOptions({ baseFontSize }).baseFontSize, baseFontSize); }
 });
 
 test("appearance paths allow only real top-level snippets and installed theme CSS with safe literal names", () => {
@@ -95,6 +95,14 @@ test("self-contained CSS permits literal content/comments but refuses escaped im
     '@font-face { src: src("https://example.invalid/font"); }',
     'body { background: url("data:image/png;base64,AAAA"); }',
   ]) { assert.throws(() => validateAppearanceCss(css), /self-contained/, css); }
+});
+test("appearance paths bind to the selected config folder without accepting another folder", () => {
+  for (const path of [".alternate/themes/T/theme.css", ".alternate/snippets/One.css"]) {
+    assert.equal(appearanceCssPath(path, ".alternate"), path);
+    assert.throws(() => appearanceCssPath(path));
+  }
+  assert.throws(() => appearanceCssPath(".obsidian/themes/T/theme.css", ".alternate"));
+  assert.throws(() => appearanceCssPath("../themes/T/theme.css", ".."));
 });
 
 test("invalid and oversized CSS refuses before insertion, including byte-sized Unicode and incomplete lexical input", () => {
@@ -131,6 +139,9 @@ test("trusted local resources inline only checked relative fonts/images and refu
     "@import 'x.css';", "a{background:image-set(url(a.png) 1x)}", "a{background:src(\"a.png\")}", "a{background:url(bad.png)}", "a{background:url(img/b.png",
   ]) { await refuse(text); }
   assert.throws(() => resolveAppearanceResource(".obsidian/snippets/s.css", "../themes/T/a.png"));
+  assert.equal(resolveAppearanceResource(".alternate/themes/T/theme.css", "a/b.woff2", ".alternate"), ".alternate/themes/T/a/b.woff2");
+  assert.throws(() => resolveAppearanceResource(".obsidian/themes/T/theme.css", "a/b.woff2", ".alternate"));
+  assert.equal(appearanceAssetPath(".alternate/themes/T/img/b.png", ".alternate"), ".alternate/themes/T/img/b.png");
   assert.equal(resolveAppearanceResource(".obsidian/themes/T/theme.css", "a/b.woff2"), ".obsidian/themes/T/a/b.woff2");
   for (const path of [".obsidian/themes/T/theme.css", ".obsidian/plugins/x/a.png", ".obsidian/themes/T/a.svg", ".obsidian/themes/T", "a/b.png"]) { assert.throws(() => appearanceAssetPath(path)); }
   await assert.rejects(inlineAppearanceResources("a{background:url(img/b.png)}", ".obsidian/themes/T/theme.css", async path => ({ ...(await read(path)), size: 3 }), newAppearanceAssetBudget()));

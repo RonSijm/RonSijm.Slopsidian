@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "status": "authorized-final-d3-serial-host-invocations-before-launch",
+  "sourceFingerprint": "df29818860c3ac7605e39927785969b1549d9136b118160c2c05f3d358a3ec4f",
+  "sourceInputs": 1417,
+  "launcherSha256": "50d8e7e3ab5392b76422525c6a403e0aa465419f785ffa7ffdce9aedc039e37c",
+  "driverSha256": "43c973497b6fe0682d5ef30e19fdaaab7d609fff7c1e323f3e2d07843e820aa3",
+  "guardSha256": "67ba65389474ff61ca843906327ffd8d7e75e5bbd5884dc1869a56893863ba13",
+  "observerSha256": "845d20f00c1b4a8ea5be506ccf4b14baf2e6db0af963cd96f449dc159bbed21e",
+  "createdAt": "2026-12-31T08:43:58.6358376Z",
+  "sequence": [
+    {
+      "provider": "native",
+      "cmd": "& 'C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe' 'Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\run-final-bases-driver-v8.mjs' '--config=D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30d\\runtime-hosts-3.json' '--host=native' '--out=bases-creation-native-final-1' '--run=D2-GO'",
+      "workdir": "D:\\Source\\RonSijm\\RonSijm.Slopsidian",
+      "sandbox_permissions": "require_escalated",
+      "login": false,
+      "yield_time_ms": 1000,
+      "max_output_tokens": 4000,
+      "justification": "Run the authorized final D3 Bases native validation using the pinned driver and hidden normal host context."
+    },
+    {
+      "provider": "opfs",
+      "cmd": "& 'C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe' 'Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\run-final-bases-driver-v8.mjs' '--config=D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30d\\runtime-hosts-3.json' '--host=opfs' '--out=bases-creation-opfs-final-1' '--run=D2-GO'",
+      "workdir": "D:\\Source\\RonSijm\\RonSijm.Slopsidian",
+      "sandbox_permissions": "require_escalated",
+      "login": false,
+      "yield_time_ms": 1000,
+      "max_output_tokens": 4000,
+      "justification": "Run the authorized final D3 Bases genuine OPFS validation after native completes, using the same pinned source and hidden normal host context."
+    }
+  ],
+  "scope": "Root D3 GO after six build gates and independent pre-actor package proof4; full suite gates remain separate. Native then genuine OPFS,29groups/15ACK/48files each. D1/allD2 retained historical and excluded. Literal --run=D2-GO is the unchanged launcher authorization token; selected source/config/pins are explicitly D3."
+}

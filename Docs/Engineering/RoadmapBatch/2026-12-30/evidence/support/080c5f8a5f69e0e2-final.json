@@ -1,0 +1,296 @@
+{
+  "status": "frozen-affected-tests-green",
+  "scope": "Only nine root-assigned non-Bases tests; settings-controller remains root-owned",
+  "sourceFiles": [
+    {
+      "path": "tests/multiline-properties.test.mjs",
+      "before": {
+        "path": "tests/multiline-properties.test.mjs",
+        "bytes": 38676,
+        "raw": "40881ffbbf344917936a494d09f69960ef4c9a0a40a237fc3db6ac6eeb285060",
+        "normalized": "40881ffbbf344917936a494d09f69960ef4c9a0a40a237fc3db6ac6eeb285060"
+      },
+      "after": {
+        "bytes": 38704,
+        "raw": "8a7093a312cd8bb7bd7299eded17dd33ee49e0be92e96fc18a57278b0ffe67e0",
+        "normalized": "8a7093a312cd8bb7bd7299eded17dd33ee49e0be92e96fc18a57278b0ffe67e0"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tests/nested-property-links.test.mjs",
+      "before": {
+        "path": "tests/nested-property-links.test.mjs",
+        "bytes": 33373,
+        "raw": "b17321c2b2bcb8d048c66035aca7942879654afd6517f467b943b328b37355eb",
+        "normalized": "b17321c2b2bcb8d048c66035aca7942879654afd6517f467b943b328b37355eb"
+      },
+      "after": {
+        "bytes": 33401,
+        "raw": "762cd28e4f13ff15bc0707be76dd5ef5d6ee3ea0d76944a335745374ff8ff046",
+        "normalized": "762cd28e4f13ff15bc0707be76dd5ef5d6ee3ea0d76944a335745374ff8ff046"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tests/outgoing-visible-authoring.test.mjs",
+      "before": {
+        "path": "tests/outgoing-visible-authoring.test.mjs",
+        "bytes": 42563,
+        "raw": "798bfd0b23f12891e85c9b4df4d0b106bfec4865d8d40812170c4422b836f4ad",
+        "normalized": "798bfd0b23f12891e85c9b4df4d0b106bfec4865d8d40812170c4422b836f4ad"
+      },
+      "after": {
+        "bytes": 42686,
+        "raw": "02ac4d1f72072d6d45f9d2de2bd0b1302386529d138b867f8248574fefc60ba9",
+        "normalized": "02ac4d1f72072d6d45f9d2de2bd0b1302386529d138b867f8248574fefc60ba9"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        },
+        {
+          "before": "const events = new api.Events(); Object.assign(f.app.vault, { on:",
+          "after": "const events = new api.Events(), adapterOwner = Object.freeze({}); Object.assign(f.app.vault, { configDir: \".obsidian\", getAdapterOwner: () => adapterOwner, on:",
+          "count": 1,
+          "meaning": "One stable opaque adapter lease per realMetadata fixture; actual MetadataCache remains intact."
+        }
+      ]
+    },
+    {
+      "path": "tests/property-heading-creation.test.mjs",
+      "before": {
+        "path": "tests/property-heading-creation.test.mjs",
+        "bytes": 32757,
+        "raw": "7b9c824399cd86dbcf6cda243ca93c78206b1fc4038ea80b50968ba77d60e45a",
+        "normalized": "7b9c824399cd86dbcf6cda243ca93c78206b1fc4038ea80b50968ba77d60e45a"
+      },
+      "after": {
+        "bytes": 32785,
+        "raw": "e4d98f3f22d7a5663d5bdf87b0a9c09a127a815ec22bde7455838a0a07f24465",
+        "normalized": "e4d98f3f22d7a5663d5bdf87b0a9c09a127a815ec22bde7455838a0a07f24465"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tests/property-link-authoring.test.mjs",
+      "before": {
+        "path": "tests/property-link-authoring.test.mjs",
+        "bytes": 23498,
+        "raw": "64069202d926ca4ac7ed0bff80f996ab859b81f650f3341d7dc16deb4c0a3de5",
+        "normalized": "64069202d926ca4ac7ed0bff80f996ab859b81f650f3341d7dc16deb4c0a3de5"
+      },
+      "after": {
+        "bytes": 23526,
+        "raw": "87066fb262a5fe924a66b672f1ee4817803dc134c1f8e25bdc51a0a1d168144b",
+        "normalized": "87066fb262a5fe924a66b672f1ee4817803dc134c1f8e25bdc51a0a1d168144b"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tests/property-list-controls.test.mjs",
+      "before": {
+        "path": "tests/property-list-controls.test.mjs",
+        "bytes": 46637,
+        "raw": "ffc7f6f9fe73033bee683c56bbf5e0944d38b94cdcd68ce9978cb5c6f68f0201",
+        "normalized": "ffc7f6f9fe73033bee683c56bbf5e0944d38b94cdcd68ce9978cb5c6f68f0201"
+      },
+      "after": {
+        "bytes": 46665,
+        "raw": "8918d838b2b454b4751ef1c76358db039c84a5b8363437348f3046bcdde7187e",
+        "normalized": "8918d838b2b454b4751ef1c76358db039c84a5b8363437348f3046bcdde7187e"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tests/property-note-creation.test.mjs",
+      "before": {
+        "path": "tests/property-note-creation.test.mjs",
+        "bytes": 61033,
+        "raw": "01c49105d15034b6dd6ded143a37475f397044f42e353702f91023bd541c680c",
+        "normalized": "01c49105d15034b6dd6ded143a37475f397044f42e353702f91023bd541c680c"
+      },
+      "after": {
+        "bytes": 61061,
+        "raw": "594558589b33de71ea14ff8bf9ef366783a8c3167718dc8d1fb5e7763cbc2f19",
+        "normalized": "594558589b33de71ea14ff8bf9ef366783a8c3167718dc8d1fb5e7763cbc2f19"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tests/property-value-widgets.test.mjs",
+      "before": {
+        "path": "tests/property-value-widgets.test.mjs",
+        "bytes": 60607,
+        "raw": "8e9a2ba4902bd40f733aa1a63a7a7f5fdeea1d2b3455b8c84404428974567937",
+        "normalized": "8e9a2ba4902bd40f733aa1a63a7a7f5fdeea1d2b3455b8c84404428974567937"
+      },
+      "after": {
+        "bytes": 60635,
+        "raw": "1c3c431363ad43a2d4eab769075bd5d474dc113fb5516cf56ac1944c8f1ec827",
+        "normalized": "1c3c431363ad43a2d4eab769075bd5d474dc113fb5516cf56ac1944c8f1ec827"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tests/structured-properties.test.mjs",
+      "before": {
+        "path": "tests/structured-properties.test.mjs",
+        "bytes": 93680,
+        "raw": "bd56a4ea9bf610d87e0d2a811506dd4ca00a555f48eb1b917f9a60d3a89fef8a",
+        "normalized": "bd56a4ea9bf610d87e0d2a811506dd4ca00a555f48eb1b917f9a60d3a89fef8a"
+      },
+      "after": {
+        "bytes": 93708,
+        "raw": "ce66f07d6886d9ceff263330f0a6e27c2444ad049109aa12316602908fdbfb01",
+        "normalized": "ce66f07d6886d9ceff263330f0a6e27c2444ad049109aa12316602908fdbfb01"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "reversePatchVerification": "Every final file reconstructs the exact original bytes by reversing only the declared fixture-port additions; all assertions preserved.",
+  "originalDefault": {
+    "path": ".runtime/roadmap-next-2026-12-30/candidate-1/default-tests.log",
+    "sha256": "c95ba0d40a6ad90ba79cfd1b0a50185291b49300e655ae0d5474c286de9ffcce",
+    "tests": 19022,
+    "passed": 18938,
+    "failed": 84,
+    "ownedFailures": 44,
+    "rootOwnedSettingsFailures": 40
+  },
+  "failureMap": [
+    {
+      "path": "tests/multiline-properties.test.mjs",
+      "owner": "deletion_preferences",
+      "failures": 13,
+      "diagnostic": "Plain metadataCache fixture lacked explicit isUserIgnored; includes getTags prototype receiver and missing-choice cascades"
+    },
+    {
+      "path": "tests/nested-property-links.test.mjs",
+      "owner": "deletion_preferences",
+      "failures": 2,
+      "diagnostic": "Plain metadataCache fixture lacked explicit isUserIgnored; includes getTags prototype receiver and missing-choice cascades"
+    },
+    {
+      "path": "tests/outgoing-visible-authoring.test.mjs",
+      "owner": "deletion_preferences",
+      "failures": 5,
+      "diagnostic": "Real MetadataCache fixture lacked a stable adapter owner/configDir"
+    },
+    {
+      "path": "tests/property-heading-creation.test.mjs",
+      "owner": "deletion_preferences",
+      "failures": 4,
+      "diagnostic": "Plain metadataCache fixture lacked explicit isUserIgnored; includes getTags prototype receiver and missing-choice cascades"
+    },
+    {
+      "path": "tests/property-link-authoring.test.mjs",
+      "owner": "deletion_preferences",
+      "failures": 4,
+      "diagnostic": "Plain metadataCache fixture lacked explicit isUserIgnored; includes getTags prototype receiver and missing-choice cascades"
+    },
+    {
+      "path": "tests/property-list-controls.test.mjs",
+      "owner": "deletion_preferences",
+      "failures": 7,
+      "diagnostic": "Plain metadataCache fixture lacked explicit isUserIgnored; includes getTags prototype receiver and missing-choice cascades"
+    },
+    {
+      "path": "tests/property-note-creation.test.mjs",
+      "owner": "deletion_preferences",
+      "failures": 3,
+      "diagnostic": "Plain metadataCache fixture lacked explicit isUserIgnored; includes getTags prototype receiver and missing-choice cascades"
+    },
+    {
+      "path": "tests/property-value-widgets.test.mjs",
+      "owner": "deletion_preferences",
+      "failures": 5,
+      "diagnostic": "Plain metadataCache fixture lacked explicit isUserIgnored; includes getTags prototype receiver and missing-choice cascades"
+    },
+    {
+      "path": "tests/settings-controller.test.mjs",
+      "owner": "root",
+      "failures": 40,
+      "diagnostic": "Root-owned missing virtual UriCallbacks export"
+    },
+    {
+      "path": "tests/structured-properties.test.mjs",
+      "owner": "deletion_preferences",
+      "failures": 1,
+      "diagnostic": "Plain metadataCache fixture lacked explicit isUserIgnored; includes getTags prototype receiver and missing-choice cascades"
+    }
+  ],
+  "focused": {
+    "path": ".runtime\\roadmap-next-2026-12-30\\test-fixtures-c1\\focused-final-1.log",
+    "bytes": 33960,
+    "sha256": "a41f5b0fb4535e8aa9078ffc32f68e11cbd28e669aa921da53d879d314247be6",
+    "summary": [
+      "ℹ tests 275",
+      "ℹ pass 275",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 8900.6482"
+    ],
+    "tests": 275,
+    "passed": 275,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "concreteProductionFailuresRemaining": [],
+  "operations": "No production, assertions, actual MetadataCache instances, hosts/builds/Beads, existing C1 Files preparation, root-owned settings fixture or prior evidence changed. No always-new owner object; outgoing realMetadata closes over one opaque frozen owner.",
+  "next": "Root may include these frozen tests in candidate2; prepare a new Files replay binding after root supplies that new source hash, preserving C1 preparation."
+}

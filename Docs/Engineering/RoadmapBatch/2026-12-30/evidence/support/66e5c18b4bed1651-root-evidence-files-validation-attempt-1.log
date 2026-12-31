@@ -1,0 +1,16 @@
+node:internal/fs/promises:1345
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open 'C:\Users\Ron\AppData\Local\Temp\document-actions-web-MjkQHR\profile\logs\errors-web-host.jsonl'
+    at async open (node:internal/fs/promises:1345:25)
+    at async readFile (node:internal/fs/promises:2003:14)
+    at async auditFilesSession (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-next-2026-12-30/root-evidence-files-audit.mjs:72:60)
+    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-next-2026-12-30/root-evidence-files-selftest.mjs:13:41 {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Ron\\AppData\\Local\\Temp\\document-actions-web-MjkQHR\\profile\\logs\\errors-web-host.jsonl'
+}
+
+Node.js v24.22.2

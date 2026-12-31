@@ -1,0 +1,50 @@
+
+PACKAGED_HOST {"portable":true,"dataDirectory":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\parallel-roadmap-2026-12-30c\\files-batches\\.runtime\\files-batches-2026-12-30\\candidate-2\\native-copyto-current-1-data"}
+ERROR_LOG D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\parallel-roadmap-2026-12-30c\files-batches\.runtime\files-batches-2026-12-30\candidate-2\native-copyto-current-1-data\smoke-profile-navigation-controls-1798634412427\logs\errors-smoke-4aa65a16-75c2-429b-8433-9926db2ebc4a.jsonl
+(node:68408) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `Slopsidian --trace-warnings ...` to show where the warning was created)
+
+DevTools listening on ws://127.0.0.1:60682/devtools/browser/39a29430-a3b8-43e2-b00e-88eefeb1defe
+ELECTRON_HOST_PID 68408
+DOTNET_HOST_PID 60644
+info: RonSijm.Slopsidian.Services.VaultService[0]
+      Opened vault D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\parallel-roadmap-2026-12-30c\files-batches\.runtime\smoke-vault-OJ8sIT
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:49167
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\parallel-roadmap-2026-12-30c\files-batches\.runtime\package\run-ue3mrB\stage\Slopsidian\resources\app\src\RonSijm.Slopsidian
+VAULT_READY http://127.0.0.1:49167
+SMOKE_WINDOW_STATE {"id":1,"title":"Slopsidian","reason":"created","background":true,"at":"2026-12-30T12:40:13.783Z","destroyed":false,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+SMOKE_DEADLINE {"milliseconds":300000,"defaultMilliseconds":90000,"configured":true,"scheduledAt":"2026-12-30T12:40:14.506Z"}
+[68408:1230/134015.132:ERROR:net\disk_cache\simple\simple_index_file.cc:310] Could not create a directory to hold the index file
+[68408:1230/134035.147:ERROR:net\disk_cache\simple\simple_index_file.cc:310] Could not create a directory to hold the index file
+SMOKE_WINDOW_STATE {"id":2,"title":"Slopsidian","reason":"created","background":true,"at":"2026-12-30T12:40:39.588Z","destroyed":false,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/files/copy
+      RonSijm.Slopsidian.Services.VaultException: The reviewed copy source changed. Review copies again; nothing was copied.
+         at RonSijm.Slopsidian.Services.VaultService.CopyEntryAsync(CopyVaultEntryRequest request, CancellationToken cancellationToken)
+         at RonSijm.Slopsidian.Services.VaultService.CopyEntryAsync(CopyVaultEntryRequest request, CancellationToken cancellationToken)
+         at RonSijm.Slopsidian.Services.VaultService.CopyEntryAsync(CopyVaultEntryRequest request, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<>c__DisplayClass102_2.<<HandleRequestBodyAndCompileRequestDelegateForJson>b__2>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/files/copy
+      RonSijm.Slopsidian.Services.VaultException: The descendant folders, including empty folders, changed after copy was reviewed. Nothing was copied; refresh and review again.
+         at RonSijm.Slopsidian.Services.VaultService.CompareRemovalDirectories(FolderTree tree, String folder, IReadOnlyList`1 expected, String operation)
+         at RonSijm.Slopsidian.Services.VaultService.CopyEntryAsync(CopyVaultEntryRequest request, CancellationToken cancellationToken)
+         at RonSijm.Slopsidian.Services.VaultService.CopyEntryAsync(CopyVaultEntryRequest request, CancellationToken cancellationToken)
+         at RonSijm.Slopsidian.Services.VaultService.CopyEntryAsync(CopyVaultEntryRequest request, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<>c__DisplayClass102_2.<<HandleRequestBodyAndCompileRequestDelegateForJson>b__2>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+SMOKE_WINDOW_STATE {"id":2,"title":"Slopsidian","reason":"closed","background":true,"at":"2026-12-30T12:42:22.007Z","destroyed":true,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+SMOKE_WINDOW_STATE {"id":1,"title":"Slopsidian","reason":"closed","background":true,"at":"2026-12-30T12:42:22.443Z","destroyed":true,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...

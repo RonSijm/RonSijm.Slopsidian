@@ -107,8 +107,14 @@ export class MetadataTypeManager extends Events {
 
   getAllProperties(): Record<string, PropertyInfo> {
     const result: Record<string, PropertyInfo> = Object.create(null);
+    if (this.document?.root === this.app.vault.rootPath) {
+      for (const [name, widget] of Object.entries(registry(this.document.data))) {
+        const key = name.toLowerCase();
+        result[key] ??= { name, widget: this.getAssignedWidget(name) ?? widget, occurrences: 0 };
+      }
+    }
     for (const entry of this.app.metadataCache.getDocuments()) {
-      if (entry.document.file.extension.toLowerCase() !== "md") { continue; }
+      if (entry.document.file.extension.toLowerCase() !== "md" || this.app.metadataCache.isUserIgnored(entry.document.file.path)) { continue; }
       const seen = new Set<string>();
       for (const [name, value] of Object.entries(entry.cache.frontmatter ?? {})) {
         const key = name.toLowerCase();

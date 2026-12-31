@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-observation-only-not-launched",
+  "sourceFingerprint": "4f5c6c6e8f502a09f4e676bf5faf5084a8802c1798d87b2620790d23ee3076c6",
+  "sourceInputs": 1417,
+  "before": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v5.mjs",
+    "preimage": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observed-driver-v6\\before.mjs",
+    "bytes": 50338,
+    "sha256": "ccf4824884d933cb15c16f481dbff49e7dd0be1678290664f65f19c3367d8bf2"
+  },
+  "after": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v6-observations.mjs",
+    "bytes": 50812,
+    "sha256": "ff790152f6a78e07fd699c5aa144aa2f311024cc1f8e9001ca3ab31c5de25c11"
+  },
+  "helper": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observe-retained-ack-v1.mjs",
+    "bytes": 14884,
+    "sha256": "48875698084d10bf8c12a613655f3bee5256c9bd6b918ec45bf2117f3e3b31fa"
+  },
+  "exactDiff": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\observed-driver-v6\\exact-diff.json",
+  "byteExactReversalVerified": true,
+  "allOriginalAssertionsRetained": true,
+  "fixtures": [
+    {
+      "host": "native",
+      "files": 30,
+      "exactOriginalStrings": true,
+      "manifestSha256": "b5226d6b622653fdcc16103ff0863d59a970db505a96637c57776d728e07403e"
+    },
+    {
+      "host": "opfs",
+      "files": 30,
+      "exactOriginalStrings": true,
+      "manifestSha256": "0c41297f7bc2854134e8eae3fd25514a1e58c8518b0c98e97c014fd6a0355e0a"
+    }
+  ],
+  "addedProductionGuardCalls": 0,
+  "addedGestures": 0,
+  "addedReadinessWaits": 0,
+  "originalClickAndStrictWaitExact": true,
+  "original60000MsAckTimeoutUnchanged": true,
+  "original10000MsNormalShutdownUnchanged": true,
+  "scope": "One finite observer on the existing Retained ACK phase. All original fixtures, phases, checks, guards, clicks, waits, receipt/ACK/byte assertions and shutdown remain byte-exact under reversible added observer import/wrapper. No host launched, no pass or causal attribution. Native3 startup and native4 timeout remain retained failures.",
+  "observationEffects": [
+    "Two added owned CDP evaluations install and flush the recorder; these add transport/serialization work and can perturb timing.",
+    "Owned Node WebSocket.send is temporarily shadowed only to record actual Input.dispatchMouseEvent parameters; it immediately delegates identical this/arguments and returns the original return value. Original descriptor is restored only if still owned. No app guard/function is wrapped or called additionally.",
+    "Passive owned-document capture/bubble listeners and unawaited setTimeout0 posttask reads record at most24events; a capped96frame rAF ring reads layout without imposing a stability/readiness wait. DOM layout reads/serialization cost can perturb timing.",
+    "Raw component snapshots use Map/Set reads and scalar identity comparisons. Production source.current/authority.current/modal.current and getAdapterOwner are never called by the observer.",
+    "Recorder snapshots and actual transport requests flush to retained-ack-observations.json in finally before global failure capture/abort. Original failure remains primary if observation output also fails."
+  ],
+  "unobserved": [
+    "Raw predicates do not expose inaccessible original closure captures or directly prove the target callback entry in every early-return case.",
+    "No zero-observer-effect or original-timeout causality claim. Any diagnostic outcome must be interpreted with the observer effects and preserved native4 failure."
+  ]
+}

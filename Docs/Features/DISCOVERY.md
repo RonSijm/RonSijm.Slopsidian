@@ -1,5 +1,7 @@
 # Discovery implementation and remaining gaps
 
+**2026-12-28 — Search results menus and copy review:** actual default-sidebar/workspace/popup More menus now offer full-result editable Copy (24 formatting choices and remembered writable preferences) and captured-query Bookmark. Read-only copy remains usable and Bookmark is disabled. Five build/check steps, 5748 default +49 GitHub tests, 80 hidden UI checks, 20 reviewed originals and actual configuration/clipboard transcripts support this bounded delivery. Broader parity remains in Beads. [Behavior, captures and validation](../Engineering/CONTEXT-MENU-INVENTORY.md#search-results-menu-and-copy-review-2026-12-28).
+
 [Feature-parity index](../FEATURE-PARITY.md)
 
 **Last reviewed:** 2026-11-20

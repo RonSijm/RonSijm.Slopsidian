@@ -1,0 +1,19 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import crypto from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+const here=path.dirname(fileURLToPath(import.meta.url)),file=path.join(here,'ui-cases.mjs'),text=fs.readFileSync(file,'utf8');
+const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex'),anchor=file=>{const bytes=fs.readFileSync(file);return{path:file.replaceAll('\\','/'),bytes:bytes.length,sha256:sha(bytes)}};
+execFileSync(process.execPath,['--check',file],{encoding:'utf8'});
+const module=await import(pathToFileURL(file).href);assert.equal(typeof module.runCases,'function');assert.equal(module.inputs.length,10);assert.equal(new Set(module.inputs.map(([name])=>name)).size,10);
+for(const[name,content]of module.inputs){assert.ok(name.startsWith(module.requirements.namespace+'/'));assert.equal(typeof content,'string');assert.equal(name.includes('.obsidian'),false);}
+assert.deepEqual(module.requirements.appSettings,{markdownAutosave:false});assert.equal(module.requirements.writableCases.length,10);assert.equal(module.requirements.readonlyCases.length,3);assert.equal(new Set(module.requirements.corePlugins).size,4);
+const functions=[...text.matchAll(/^(?:async )?function (\w+)\(/gm)],serialized=[];
+for(let index=0;index<functions.length;index++){const match=functions[index],end=functions[index+1]?.index??text.indexOf('export async function runCases',match.index),body=text.slice(match.index,end).trim(),fn=new vm.Script('('+body+')',{filename:match[1]}).runInNewContext();assert.equal(typeof fn,'function');new vm.Script('('+fn.toString()+')(...[])',{filename:'serialized-'+match[1]});serialized.push({name:match[1],sha256:sha(body),compiled:true,bodyExecuted:false});}
+assert.equal(serialized.length,10);
+const literals=[];for(const match of text.matchAll(/page\.(evaluate|wait)\(('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")\s*(?=[,)])/g)){const source=new vm.Script(match[2]).runInNewContext();new vm.Script(source);literals.push({method:match[1],sha256:sha(source)});}
+const record={schemaVersion:1,status:'prepared-no-actors',module:anchor(file),integration:anchor(path.join(here,'UI-INTEGRATION.md')),checks:{nodeSyntaxExitCode:0,moduleImport:true,fixtureFiles:module.inputs.map(([name,content])=>({name,bytes:Buffer.byteLength(content),sha256:sha(content)})),globalSeedFilesSupplied:false,requirements:module.requirements,serializedFunctions:serialized,literalRendererScripts:literals},interface:{runCases:'Returns awaiting-shared-restart scalar summary plus expectedFiles, expectedConfigFields and afterRestart callback.',afterRestart:'Root performs one shared same-fixture restart and calls callback with fresh page/session/capture; no lane restart is launched.',providerNames:['native','opfs','cached-readonly'],writable:{beforeRestartCases:9,finalCases:10,principalCaptures:11,popouts:1},cachedReadonly:{beforeRestartCases:2,finalCases:3,principalCaptures:2,popouts:0}},limits:['Only syntax/import, literal scripts and serialization compile checks ran; no application, rendering, screenshot, provider or original-app result claimed.','The Root driver owns actual hidden actor permission/start/cache fixture/audits, zero-error/show/focus/API/raw gates, strict normal10s exit, one shared restart and expected combined fixture verification.','Runtime-created paths/contents are computed from fixed fixtures and actual public Moment, independently checked against the command outputs; full shared Random eligibility is retained.']};
+const output=path.join(here,'ui-static-checks-1.json');fs.writeFileSync(output,JSON.stringify(record,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({module:record.module,integration:record.integration,checks:anchor(output),serializedFunctions:serialized.length,literalScripts:literals.length,actors:0}));

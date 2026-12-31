@@ -34,7 +34,7 @@ public sealed partial class VaultService
             }
 
             var snapshot = Scan(directory);
-            var transactionBase = Path.Combine(directory, ".obsidian", "vault-dotnet-transactions");
+            var transactionBase = Path.Combine(ConfigurationDirectoryPath(directory), "vault-dotnet-transactions");
             CreateFileOperationDirectories(transactionBase, [], cancellationToken);
             using var baseLease = OpenCommunityDirectory(transactionBase);
             var transaction = NewCommunityTransaction(transactionBase, cancellationToken);

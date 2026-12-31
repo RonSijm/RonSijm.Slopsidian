@@ -496,12 +496,12 @@ test("service worker serves only the adopted manifest set inside its own scope a
     assert.equal(await (await harness.dispatch(BASE)).text(), '<base href="/app/" />index');
     assert.equal(await (await harness.dispatch(BASE + "remote-vault/github.com/o/r/tree/main/Example", { mode: "navigate" })).text(), '<base href="/app/" />index');
     harness.fetched.length = 0;
-    assert.equal(await (await harness.dispatch(BASE + "api/token?secret=1")).text(), "network", "Non-shell paths are not cached or rewritten.");
-    assert.deepEqual(harness.fetched, [BASE + "api/token?secret=1"]);
+    assert.equal(await harness.dispatch(BASE + "api/token?secret=1"), null, "Native API requests bypass the shell worker entirely, including the adopted manifest lookup.");
+    assert.deepEqual(harness.fetched, []);
     await (await storage.open(cacheName(BASE, manifest.version))).delete(BASE + "js/a.js");
     const evicted = await harness.dispatch(BASE + "js/a.js");
     assert.equal(evicted.status, 503); assert.match(await evicted.text(), /removed by the browser/);
-    assert.deepEqual(harness.fetched, [BASE + "api/token?secret=1"], "An evicted file never falls through to a different network version.");
+    assert.deepEqual(harness.fetched, [], "An evicted file never falls through to a different network version.");
     assert.equal(await harness.dispatch(BASE + "js/a.js", { headers: { "X-Slopsidian-Shell-Prepare": "1" } }), null, "Preparation downloads bypass the adopted set so repair and update reach the network.");
     for (const cache of storage.caches.values()) for (const url of cache.entries.keys()) assert.ok(!/token|api\.github|raw\.githubusercontent/.test(url), "No vault or API traffic is stored: " + url);
   } finally { await rm(directory, { recursive: true, force: true }); }

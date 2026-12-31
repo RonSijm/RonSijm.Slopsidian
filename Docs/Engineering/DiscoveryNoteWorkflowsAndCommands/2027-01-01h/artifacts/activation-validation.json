@@ -1,0 +1,128 @@
+{
+  "status": "affected-and-current-build-gates-passed-ui-pending",
+  "sourceFingerprint": "2abde61dd4df3eec50dd3df770831f5d5fdda80dfe1083d70656f1347f26e8e8",
+  "sourceInputs": 1443,
+  "priorFull": {
+    "sourceFingerprint": "e4976e18196190ac386590227caba81bdfcfe2179e9375134e8722baa41ba234",
+    "defaultTests": 20511,
+    "githubTests": 56,
+    "exitCode": 0,
+    "currentSourceFullSuiteClaimed": false
+  },
+  "currentAffected": {
+    "tests": 388,
+    "passed": 388,
+    "failed": 0,
+    "command": {
+      "label": "activation-main-1",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "--test",
+        "tests/editor-display-preferences.test.mjs",
+        "tests/picker-modal-polish.test.mjs",
+        "tests/discovery-controllers.test.mjs",
+        "tests/quick-switcher-model.test.mjs"
+      ],
+      "cwd": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+      "sourceFingerprint": "2abde61dd4df3eec50dd3df770831f5d5fdda80dfe1083d70656f1347f26e8e8",
+      "code": 0,
+      "signal": null,
+      "scope": "Affected modules only during larger-batch development. No full-suite/build/package/UI operation."
+    }
+  },
+  "currentPreflightAndBuilds": [
+    {
+      "label": "typecheck",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "2abde61dd4df3eec50dd3df770831f5d5fdda80dfe1083d70656f1347f26e8e8"
+    },
+    {
+      "label": "ui-build",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/build.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "2abde61dd4df3eec50dd3df770831f5d5fdda80dfe1083d70656f1347f26e8e8"
+    },
+    {
+      "label": "debug-build",
+      "exe": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\dotnet\\dotnet.exe",
+      "args": [
+        "build",
+        "src/RonSijm.Slopsidian/RonSijm.Slopsidian.csproj",
+        "--configuration",
+        "Debug",
+        "--no-restore",
+        "--nologo"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "2abde61dd4df3eec50dd3df770831f5d5fdda80dfe1083d70656f1347f26e8e8"
+    },
+    {
+      "label": "publish-web",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/publish-web.mjs",
+        "--out",
+        "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\candidate-3\\published-web"
+      ],
+      "cwd": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "2abde61dd4df3eec50dd3df770831f5d5fdda80dfe1083d70656f1347f26e8e8"
+    },
+    {
+      "label": "verify-web",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/verify-web.mjs",
+        "--out=D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\candidate-3\\published-web"
+      ],
+      "cwd": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "2abde61dd4df3eec50dd3df770831f5d5fdda80dfe1083d70656f1347f26e8e8"
+    },
+    {
+      "label": "package",
+      "exe": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+      "args": [
+        "tools/package-desktop.mjs",
+        "--isolated-work",
+        "--no-installer"
+      ],
+      "cwd": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2027-01-01h\\build-source-3",
+      "exitCode": 0,
+      "signal": null,
+      "sourceFingerprint": "2abde61dd4df3eec50dd3df770831f5d5fdda80dfe1083d70656f1347f26e8e8"
+    }
+  ],
+  "previousCancellationValidation": {
+    "path": "amendment-validation.json",
+    "sourceFingerprint": "962c94d32c05f259ea352d18d8b21b6c6bac38a7070726350080107ba4334367",
+    "affectedTests": 25,
+    "scope": "Those two cancellation inputs remain byte-exact in this final source; their prior affected validation is retained rather than repeated."
+  },
+  "rawSourceBridge": {
+    "changed": [
+      "client/app.ts",
+      "client/desktop-ui.ts",
+      "client/format-converter.ts",
+      "tests/editor-display-preferences.test.mjs",
+      "tests/format-converter-workflow.test.mjs"
+    ],
+    "unchangedRawInputs": 1438,
+    "proof": "activation-source-bridge.json"
+  },
+  "fullSuiteRepeats": 0,
+  "scope": "One full eight-Bead run at candidate1 plus narrowly tested cancellation and QuickSwitcher activation corrections. Fresh actual candidate3 UI remains required; no current-source full-suite invocation is claimed."
+}

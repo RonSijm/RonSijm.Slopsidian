@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "finalSourceManifest": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\candidate-4\\source.json",
+  "runtimeSourceManifest": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\candidate-3\\source.json",
+  "epochProof": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\two-epoch-raw-proof.json",
+  "baseline": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\baseline.json",
+  "packageVerification": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\runtime-package-verification-4.json",
+  "authorizedBaselineChanges": [
+    "client/adapter-native.ts",
+    "client/adapter-storage.ts",
+    "client/adapter-text.ts",
+    "client/app.ts",
+    "client/bases-expression.ts",
+    "client/bases-note-creation-modal.ts",
+    "client/bases-note-defaults.ts",
+    "client/bases-note-inference-binding.ts",
+    "client/browser-vault.ts",
+    "client/builtin-hotkeys.ts",
+    "client/editor-formatting-commands.ts",
+    "client/editor-formatting-menu.ts",
+    "client/editor-formatting.ts",
+    "client/github-vault.ts",
+    "client/settings-controller.ts",
+    "client/settings.ts",
+    "client/vault.ts",
+    "client/workspace.ts",
+    "src/RonSijm.Slopsidian/Services/VaultService.AdapterText.cs",
+    "src/RonSijm.Slopsidian/wwwroot/app.css",
+    "tests/adapter-native.test.mjs",
+    "tests/bases-creation-frame.test.mjs",
+    "tests/browser-vault.test.mjs",
+    "tests/editor-formatting.test.mjs",
+    "tests/editor-spellcheck.test.mjs",
+    "tests/fixtures/bases-creation-frames.json",
+    "tests/github-config-directory.test.mjs",
+    "tests/github-vault.test.mjs",
+    "tests/settings-controller.test.mjs",
+    "tests/settings-routes.test.mjs",
+    "tests/vault.test.mjs",
+    "tools/default-test-files.mjs"
+  ],
+  "roles": [
+    {
+      "id": "editor",
+      "status": "verified",
+      "runtimeEpoch": "C4",
+      "fragment": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\editor-evidence-fragment.json"
+    },
+    {
+      "id": "settings",
+      "status": "verified",
+      "runtimeEpoch": "C3",
+      "fragment": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\settings-evidence-fragment.json"
+    },
+    {
+      "id": "bases",
+      "status": "verified",
+      "runtimeEpoch": "C3",
+      "fragment": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\bases-collection-fragment.json"
+    },
+    {
+      "id": "adapters",
+      "status": "unresolved",
+      "runtimeEpoch": "C3",
+      "child": "Slopsidian-6rz.5.2.5",
+      "failure": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\apps-3\\report.json",
+      "diagnostic": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-adapters-2026-12-30b\\.runtime\\native-exit-diagnostic-2\\report.json",
+      "trackingSnapshot": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30b\\native-shutdown-bead-created.json",
+      "reason": "Original C3 native adapter restart exceeded strict10s normal-exit gate. Instrumented unmodified-source repeat passed after observer delay; original cause remains unknown and no demonstrated fix exists."
+    }
+  ]
+}

@@ -19,16 +19,67 @@ import { EDITOR_SYNTAX_SOURCE } from "./editor-syntax-scenarios.mjs";
 import { CODE_CONTROLS_PATH, CODE_CONTROLS_SOURCE } from "./ribbon-code-scenarios.mjs";
 import { checkReadOnlyDocumentControls, READONLY_DOCUMENT_CONTROLS_PATH, READONLY_DOCUMENT_CONTROLS_SOURCE } from "./document-controls-browser-scenarios.mjs";
 import { checkReadOnlyBasesInline, READONLY_BASES_INLINE_PATH, READONLY_BASES_INLINE_SOURCE } from "./bases-inline-readonly-scenarios.mjs";
+import {TAB_CLOSE_INPUTS,checkTabClosing} from "./tab-close-scenarios.mjs";
+import {ENTRY_COPY_INPUTS,checkEntryCopies} from "./entry-copy-scenarios.mjs";
+import {VIEW_IMAGE_INPUTS,checkViewImageMenus} from "./view-image-menu-scenarios.mjs";
+import { WINDOW_MENU_PATH, WINDOW_MENU_SOURCE, checkWindowMenus } from "./window-menu-scenarios.mjs";
+import { checkHistoryMenus } from "./history-menu-scenarios.mjs";
+import { checkHistoryBranches } from "./history-branch-scenarios.mjs";
+import { BOOKMARK_FILE_ACTIONS_SOURCE, checkBookmarkFileActions } from "./bookmark-file-actions-scenarios.mjs";
+import { checkBookmarkViewActions } from "./bookmark-view-actions-scenarios.mjs";
+import { SEARCH_MENU_INPUTS, checkSearchResultsMenu } from "./search-results-menu-scenarios.mjs";
+import { NATIVE_FILE_INPUTS, checkNativeFileActions } from "./native-file-actions-scenarios.mjs";
+import { FILE_MOVE_INPUTS, checkFileMove } from "./file-move-scenarios.mjs";
+import { checkNoticeLayout } from "./notice-layout-scenarios.mjs";
+import { checkMixedFiles } from "./mixed-files-scenarios.mjs";
+import { checkFilesKeyboard } from "./files-keyboard-scenarios.mjs";
+import { checkMixedCopyTo } from "./mixed-copyto-scenarios.mjs";
+import { checkMixedRename } from "./mixed-rename-scenarios.mjs";
+import { checkMixedRemoval } from "./mixed-removal-scenarios.mjs";
+import { checkMixedTransfers } from "./mixed-transfers-scenarios.mjs";
+import { TAB_GROUP_INPUTS, checkTabGroupMenu } from "./tab-group-menu-scenarios.mjs";
 
 const { acknowledgedQuit, assertCleanExit, fixtureDrainScript, request: quitRequest, ack: quitAck } = createRequire(import.meta.url)("./web-smoke-quit.cjs");
+const { readQuitTrace } = createRequire(import.meta.url)("./web-smoke-quit-trace.cjs");
 const root = fileURLToPath(new URL("../", import.meta.url));
 const arguments_ = process.argv.slice(2);
-assert.ok(arguments_.every(value => value.startsWith("--output=") || value === "--navigation-controls"), "Usage: node tools/settings-web-smoke.mjs [--navigation-controls] [--output=<directory>] (background only)");
+assert.ok(arguments_.every(value => value.startsWith("--output=") || value === "--view-image-menus" || value === "--entry-copy" || value === "--navigation-controls" || value === "--history-menus" || value === "--tab-close-menus" || value === "--window-menus" || value === "--bookmark-file-actions" || value === "--bookmark-view-actions" || value === "--search-results-menu" || value === "--tab-group-menu" || value === "--native-file-actions" || value === "--file-move" || value === "--notice-layout" || value === "--mixed-files" || value === "--mixed-transfers" || value === "--mixed-removal" || value === "--mixed-rename" || value === "--mixed-copyto" || (value === "--files-keyboard" || value === "--files-root-menus" || value === "--mixed-trash-recovery")), "Usage: node tools/settings-web-smoke.mjs [--view-image-menus|--entry-copy|--navigation-controls|--history-menus|--tab-close-menus|--window-menus|--bookmark-file-actions|--bookmark-view-actions|--search-results-menu|--tab-group-menu|--native-file-actions|--file-move|--notice-layout|--mixed-files|--mixed-transfers|--mixed-removal|--mixed-rename|--mixed-copyto|--files-keyboard|--files-root-menus|--mixed-trash-recovery] [--output=<directory>] (background only)");
+const viewImageMenus=arguments_.includes("--view-image-menus");
+assert.ok(!viewImageMenus||arguments_.filter(value=>!value.startsWith("--output=")).length===1,"Choose one focused workflow once");
+const entryCopies=arguments_.includes("--entry-copy");
+assert.ok(!entryCopies||arguments_.filter(value=>!value.startsWith("--output=")).length===1,"Choose one focused workflow once");
+const tabClosing=arguments_.includes("--tab-close-menus");
+assert.ok(!tabClosing || arguments_.filter(v=>v==="--tab-close-menus").length===1&&!arguments_.some(v=>["--window-menus","--history-menus","--bookmark-file-actions","--navigation-controls","--table-file-controls","--bases-inline-authoring"].includes(v)),"Choose one focused workflow once");
+const windowMenus = arguments_.includes("--window-menus");
+assert.ok(!windowMenus || arguments_.filter(value=>value==="--window-menus").length===1 && !arguments_.some(value=>["--navigation-controls","--table-file-controls","--bases-inline-authoring","--history-menus","--bookmark-file-actions"].includes(value)),"Choose one focused workflow once");
+const noticeLayout = arguments_.includes("--notice-layout");
+const mixedFiles = arguments_.includes("--mixed-files");
+const mixedTransfers = arguments_.includes("--mixed-transfers");
+const mixedRemoval = arguments_.includes("--mixed-removal");
+const mixedRename = arguments_.includes("--mixed-rename");
+const mixedCopyTo = arguments_.includes("--mixed-copyto");
+const filesRootMenus = arguments_.includes("--files-root-menus");
+const mixedTrashRecovery = arguments_.includes("--mixed-trash-recovery");
+const filesKeyboard = mixedTrashRecovery || filesRootMenus || arguments_.includes("--files-keyboard");
+const fileMove = filesKeyboard || mixedCopyTo || mixedRename || mixedRemoval || mixedTransfers || mixedFiles || noticeLayout || arguments_.includes("--file-move");
+assert.ok(!fileMove||arguments_.filter(value=>!value.startsWith("--output=")).length===1,"Choose one focused workflow once");
+const nativeFileActions = arguments_.includes("--native-file-actions");
+assert.ok(!nativeFileActions||arguments_.filter(value=>!value.startsWith("--output=")).length===1,"Choose one focused workflow once");
+const tabGroupMenu = arguments_.includes("--tab-group-menu");
+assert.ok(!tabGroupMenu||arguments_.filter(value=>!value.startsWith("--output=")).length===1,"Choose one focused workflow once");
+const searchResultsMenu = arguments_.includes("--search-results-menu");
+assert.ok(!searchResultsMenu||arguments_.filter(value=>!value.startsWith("--output=")).length===1,"Choose one focused workflow once");
+const bookmarkViewActions = arguments_.includes("--bookmark-view-actions");
+assert.ok(!bookmarkViewActions||arguments_.filter(value=>!value.startsWith("--output=")).length===1,"Choose one focused workflow once");
+const bookmarkFileActions = fileMove || nativeFileActions || tabGroupMenu || searchResultsMenu || bookmarkViewActions || arguments_.includes("--bookmark-file-actions");
+assert.ok(!bookmarkFileActions || arguments_.filter(value => value === "--bookmark-file-actions" || value === "--bookmark-view-actions" || value === "--search-results-menu" || value === "--tab-group-menu" || value === "--native-file-actions" || value === "--file-move" || value === "--notice-layout" || value === "--mixed-files" || value === "--mixed-transfers" || value === "--mixed-removal" || value === "--mixed-rename" || value === "--mixed-copyto" || (value === "--files-keyboard" || value === "--files-root-menus" || value === "--mixed-trash-recovery")).length === 1 && !arguments_.some(value => ["--navigation-controls", "--history-menus"].includes(value)), "Choose one focused workflow once");
 const outputArguments = arguments_.filter(value => value.startsWith("--output="));
 assert.ok(outputArguments.length <= 1 && arguments_.filter(value => value === "--navigation-controls").length <= 1, "Supply each option at most once");
-const navigationMode = arguments_.includes("--navigation-controls");
+const historyMenus = arguments_.includes("--history-menus");
+assert.ok(!historyMenus || arguments_.filter(value => value === "--history-menus").length === 1 && !arguments_.includes("--navigation-controls"), "Choose one focused workflow once");
+const navigationMode = arguments_.includes("--navigation-controls") || historyMenus || bookmarkFileActions || windowMenus || tabClosing || entryCopies || viewImageMenus;
 const output = resolve(root, outputArguments[0]?.slice("--output=".length) || ".runtime/evidence");
-const published = join(root, ".runtime/web"), name = navigationMode ? "navigation-web-smoke" : "settings-web-smoke";
+const published = join(root, ".runtime/web"), name = viewImageMenus ? "view-image-readonly-web-smoke" : entryCopies ? "entry-copy-readonly-web-smoke" : tabClosing ? "tab-close-readonly-web-smoke" : windowMenus ? "window-menus-readonly-web-smoke" : filesKeyboard ? "files-keyboard-readonly-web-smoke" : mixedCopyTo ? "mixed-copyto-readonly-web-smoke" : mixedRename ? "mixed-rename-readonly-web-smoke" : mixedRemoval ? "mixed-removal-readonly-web-smoke" : mixedTransfers ? "mixed-transfers-readonly-web-smoke" : mixedFiles ? "mixed-files-readonly-web-smoke" : noticeLayout ? "notice-layout-readonly-web-smoke" : fileMove ? "file-move-readonly-web-smoke" : nativeFileActions ? "native-file-actions-readonly-web-smoke" : tabGroupMenu ? "tab-group-menu-readonly-web-smoke" : searchResultsMenu ? "search-results-menu-readonly-web-smoke" : bookmarkViewActions ? "bookmark-view-actions-readonly-web-smoke" : bookmarkFileActions ? "bookmark-file-actions-readonly-web-smoke" : historyMenus ? "history-menus-readonly-web-smoke" : navigationMode ? "navigation-web-smoke" : "settings-web-smoke";
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 await mkdir(output, { recursive: true });
 await mkdir(join(root, ".runtime"), { recursive: true });
@@ -37,7 +88,7 @@ const shortHome = await mkdtemp(join(tmpdir(), "settings-web-"));
 const profile = join(shortHome, "profile");
 await mkdir(profile);
 const report = {
-  schemaVersion: 1, status: "running", scope: navigationMode ? "published-WASM cached-GitHub navigation and read-only document controls" : "published-WASM cached-GitHub Settings and local preferences", host: "browser", mode: "background",
+  schemaVersion: 1, status: "running", scope: viewImageMenus ? "published-WASM cached-read-only Graph screenshots and Canvas image menus" : tabClosing ? "published-WASM readonly pin-aware bulk tab closing" : windowMenus ? "published-WASM cached-read-only contextual file and tab windows" : filesKeyboard ? "published-WASM actual Files tree keyboard navigation and type-ahead" : mixedCopyTo ? "published-WASM reviewed destination copies and modifier-copy Files dragging" : mixedRename ? "published-WASM reviewed mixed Files batch renaming" : mixedRemoval ? "published-WASM reviewed mixed Files removal" : mixedTransfers ? "published-WASM actual reviewed mixed Files drag/drop" : mixedFiles ? "published-WASM real mixed Files selections" : noticeLayout ? "published-WASM shared notice placement" : fileMove ? "published-WASM readonly captured file/folder move chooser" : nativeFileActions ? "published-WASM cached-read-only honest native file-action availability" : tabGroupMenu ? "published-WASM cached-read-only tab-group menus and live stacking" : searchResultsMenu ? "published-WASM cached-read-only Search results More, copy review and contextual bookmarks" : bookmarkFileActions ? "published-WASM cached-GitHub read-only contextual bookmarks" : historyMenus ? "published-WASM cached-GitHub read-only history menus" : navigationMode ? "published-WASM cached-GitHub navigation and read-only document controls" : "published-WASM cached-GitHub Settings and local preferences", host: "browser", mode: "background",
   startedAt: new Date().toISOString(), checks: [], captures: [], fixtureDirectory: fixture, profile,
   rendererNodeIntegration: false, realExternalDirectoryPicker: false, physicalClipboardTested: false, osForegroundTested: false,
   limits: [
@@ -170,7 +221,7 @@ try {
   server = await startWebServer({ port: 0, output: published }); report.endpoint = server.endpoint;
   const nonce = randomUUID(); report.quitNonce = nonce;
   child = spawn(join(root, "node_modules/electron/dist/electron.exe"), [join(root, "tools/web-smoke-host.cjs"), "--site=" + server.endpoint,
-    "--profile=" + profile, "--fixture=" + fixture, "--quit-nonce=" + nonce, "--allow-settings-window",
+    "--profile=" + profile, "--fixture=" + fixture, "--quit-nonce=" + nonce, "--allow-settings-window", ...(historyMenus || windowMenus || tabClosing || entryCopies || viewImageMenus || bookmarkViewActions || searchResultsMenu || tabGroupMenu || nativeFileActions || fileMove ? ["--allow-app-popouts"] : []),
     "--disable-features=CalculateNativeWinOcclusion", "--disable-background-timer-throttling", "--disable-renderer-backgrounding"],
   { cwd: root, windowsHide: true, stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, SLOPSIDIAN_SMOKE_FOREGROUND: "0" } });
   report.hostPid = child.pid;
@@ -194,6 +245,23 @@ try {
   const inputs = [["Welcome.md", "# Welcome\n\nA vault on the real filesystem.\n"], ["CRLF.md", Buffer.concat([Buffer.from([239, 187, 191]), Buffer.from("# CRLF note\r\n\r\nKeep the original bytes.\r\n")])],
     ["Attachment.bin", Buffer.from([255, 0, 128, 9])], [".obsidian/app.json", navigationMode ? '{"settingsPopoutWindow":false}\n' : "{}\n"], [".obsidian/community-plugins.json", "[]\n"], [".obsidian/core-plugins.json", navigationMode ? '["file-explorer","switcher","command-palette","outline","word-count","canvas","bases","properties"]\n' : '["file-explorer","command-palette","outline","word-count"]\n'],
     ...(navigationMode ? [["Navigation 2.md", "# Two\n"], ["Navigation 10.md", "# Ten\n"], ["Łódź.md", "# Łódź\n"], ["Folder/Nested.md", "# Root\n\n## Café\n\n### Straße\n\n## Other\n"], ["Syntax.md", Buffer.from("\ufeff" + EDITOR_SYNTAX_SOURCE)], [CODE_CONTROLS_PATH, Buffer.from("\ufeff" + CODE_CONTROLS_SOURCE)], [READONLY_DOCUMENT_CONTROLS_PATH, Buffer.from("\ufeff" + READONLY_DOCUMENT_CONTROLS_SOURCE)]] : [])];
+  if(bookmarkViewActions){const core=inputs.find(([path])=>path===".obsidian/core-plugins.json");core[1]=JSON.stringify([...new Set([...JSON.parse(core[1]),"graph"])])+"\n";inputs.push(["Bookmark view peer.md","# Independent bookmark peer Ω\n\nOriginal stored peer text.\n"]);}
+  if(fileMove){inputs.push(...Object.entries(FILE_MOVE_INPUTS));}
+  if(nativeFileActions){inputs.push(...Object.entries(NATIVE_FILE_INPUTS));}
+  if(tabGroupMenu){inputs.push(...Object.entries(TAB_GROUP_INPUTS));const core=inputs.find(([path])=>path===".obsidian/core-plugins.json");core[1]=JSON.stringify([...new Set([...JSON.parse(core[1]),"graph","global-search"])])+"\n";}
+  if(searchResultsMenu){inputs.push(...Object.entries(SEARCH_MENU_INPUTS));const core=inputs.find(([path])=>path===".obsidian/core-plugins.json");core[1]=JSON.stringify([...new Set([...JSON.parse(core[1]),"global-search"])])+"\n";}
+  if (bookmarkFileActions) {
+    inputs.push(["Bookmark folder/Child.md", "# Synthetic folder note\n"], [".obsidian/bookmarks.json", BOOKMARK_FILE_ACTIONS_SOURCE]);
+    const core = inputs.find(([path]) => path === ".obsidian/core-plugins.json"); core[1] = JSON.stringify([...JSON.parse(core[1]), "bookmarks"]) + "\n";
+  }
+  if(windowMenus){inputs.push([WINDOW_MENU_PATH,WINDOW_MENU_SOURCE]);const config=inputs.find(([path])=>path===".obsidian/app.json");config[1]=JSON.stringify({...JSON.parse(config[1]),markdownAutosave:false})+"\n";}
+  if(tabClosing){inputs.push(...Object.entries(TAB_CLOSE_INPUTS));const config=inputs.find(([path])=>path===".obsidian/app.json");config[1]=JSON.stringify({...JSON.parse(config[1]),markdownAutosave:false})+"\n";}
+  if(entryCopies){inputs.push(...Object.entries(ENTRY_COPY_INPUTS));const config=inputs.find(([path])=>path===".obsidian/app.json");config[1]=JSON.stringify({...JSON.parse(config[1]),markdownAutosave:false})+"\n";}
+  if(viewImageMenus){inputs.push(...Object.entries(VIEW_IMAGE_INPUTS));const config=inputs.find(([path])=>path===".obsidian/app.json");config[1]=JSON.stringify({...JSON.parse(config[1]),markdownAutosave:false})+"\n";const core=inputs.find(([path])=>path===".obsidian/core-plugins.json");core[1]=JSON.stringify([...new Set([...JSON.parse(core[1]),"graph","canvas","slides"])])+"\n";}
+  if (historyMenus) {
+    inputs.push([".obsidian/graph.json", '{"historyFixture":{"keep":true}}\n']);
+    const core = inputs.find(([path]) => path === ".obsidian/core-plugins.json"); core[1] = JSON.stringify([...JSON.parse(core[1]), "graph"]) + "\n";
+  }
   if (navigationMode && !inputs.some(([path]) => /\.base$/i.test(path))) inputs.push([READONLY_BASES_INLINE_PATH, Buffer.from(READONLY_BASES_INLINE_SOURCE)]);
   seeded = await mountCachedGitHub(main.evaluate, navigationMode ? "navigation-controls" : "settings-workflow", inputs);
   report.fixture = { mount: seeded.mount, inputs: inputs.map(([path, value]) => { const bytes = Buffer.from(value); return { path, bytes: bytes.length, sha256: sha256(bytes), base64: bytes.toString("base64") }; }) };
@@ -206,7 +274,40 @@ try {
   report.cachedMount = await main.evaluate('({cached:app.githubVaults.state().cached,counters:app.githubVaults.state().counters,root:app.vault.rootPath,readOnly:app.vault.readOnly})');
   assert.equal(report.cachedMount.counters.raw + report.cachedMount.counters.api, 0, "Cached fixture must not fall back to GitHub network reads");
   await assertCachedBlobsUnchanged(main.evaluate, seeded.blobs);
-  if (navigationMode) {
+  if(viewImageMenus){
+    await checkViewImageMenus({host:"browser-cached-readonly",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,outputDirectory:output,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"view-image-monitor-"+name,false);return remote;}});
+    assert.equal(report.viewImageMenus.status,"passed");
+  } else if(entryCopies){
+    await checkEntryCopies({host:"browser-cached-readonly",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"entry-copy-monitor-"+name,false);return remote;}});
+    assert.equal(report.entryCopies.status,"passed");
+  } else if(tabClosing){
+    await checkTabClosing({host:"browser-cached-readonly",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"tab-close-monitor-"+name,false);return remote;}});
+    assert.equal(report.tabClosing.status,"passed");
+  } else if(windowMenus){
+    await checkWindowMenus({host:"browser-cached-readonly",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"window-menu-monitor-"+name,false);return remote;}});
+    assert.equal(report.windowMenus.status,"passed");
+  } else if(filesKeyboard){await checkFilesKeyboard({mixedTrashRecovery,rootMenus:filesRootMenus,host:"browser-cached-readonly",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"files-keyboard-monitor-"+name,false);return remote;}});assert.equal(report.filesKeyboard.status,"passed");
+  } else if(mixedCopyTo){await checkMixedCopyTo({host:"browser-cached-readonly",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"mixed-copyto-monitor-"+name,false);return remote;}});assert.equal(report.mixedCopyTo.status,"passed");
+  } else if(mixedRename){await checkMixedRename({host:"browser-cached-readonly",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"mixed-rename-monitor-"+name,false);return remote;}});assert.equal(report.mixedRename.status,"passed");
+  } else if(mixedRemoval){await checkMixedRemoval({host:"browser-cached-readonly",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"mixed-removal-monitor-"+name,false);return remote;}});assert.equal(report.mixedRemoval.status,"passed");
+  } else if(mixedTransfers){await checkMixedTransfers({host:"browser-cached-readonly",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"mixed-transfers-monitor-"+name,false);return remote;}});assert.equal(report.mixedTransfers.status,"passed");
+  } else if(mixedFiles){await checkMixedFiles({host:"browser-cached-readonly",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"mixed-files-monitor-"+name,false);return remote;}});assert.equal(report.mixedFiles.status,"passed");
+  } else if(noticeLayout){await checkNoticeLayout({host:"browser-cached-readonly",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"notice-layout-monitor-"+name,false);return remote;}});assert.equal(report.noticeLayout.status,"passed");
+  } else if(fileMove){await checkFileMove({host:"browser-cached-readonly",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"file-move-monitor-"+name,false);return remote;}});assert.equal(report.fileMove.status,"passed");
+  } else if(nativeFileActions){await checkNativeFileActions({host:"browser-cached-readonly",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"native-file-monitor-"+name,false);return remote;}});assert.equal(report.nativeFileActions.status,"passed");
+  } else if(tabGroupMenu){await checkTabGroupMenu({host:"browser-cached-readonly",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"tab-group-monitor-"+name,false);return remote;}});assert.equal(report.tabGroupMenu.status,"passed");
+  } else if(searchResultsMenu){await checkSearchResultsMenu({host:"browser-cached-readonly",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"search-results-monitor-"+name,false);return remote;}});assert.equal(report.searchResultsMenu.status,"passed");
+  } else if (bookmarkFileActions) {
+    await checkBookmarkFileActions({ host: "browser-cached-readonly", report, evaluate: main.evaluate, command: main.command, click: main.click, press: main.press, wait: main.wait, capture });
+    assert.equal(report.bookmarkFileActions.status, "passed");
+    if(bookmarkViewActions){await checkBookmarkViewActions({host:"browser-cached-readonly",report,evaluate:main.evaluate,command:main.command,press:main.press,wait:main.wait,capture,connectWindow:async name=>{const remote=await connectSettingsTarget(debugEndpoint,{background:true,targetWindowName:name});await connect(remote.target,"bookmark-view-monitor-"+name,false);return remote;}});assert.equal(report.bookmarkViewActions.status,"passed");}
+  } else if (historyMenus) {
+    await checkHistoryMenus({ host: "browser-cached-readonly", report, evaluate: main.evaluate, command: main.command, click: main.click, press: main.press, wait: main.wait, capture });
+    assert.equal(report.historyMenus.status, "passed");
+    await checkHistoryBranches({ host: "browser-cached-readonly", report, evaluate: main.evaluate, command: main.command, click: main.click, press: main.press, wait: main.wait, capture,
+      connectHistoryWindow: async () => { const remote = await connectSettingsTarget(debugEndpoint, { background: true, targetTitle: "Slopsidian" }); await connect(remote.target, "history-popup-monitor", false); return remote; } });
+    assert.equal(report.historyBranches.status, "passed");
+  } else if (navigationMode) {
     await checkBrowserNavigation({ report, evaluate: main.evaluate, command: main.command, click: main.click, press: main.press, wait: main.wait, capture });
     assert.equal(report.navigationConsistency.status, "passed");
     await checkReadOnlyDocumentControls({ report, evaluate: main.evaluate, command: main.command, click: main.click, press: main.press, wait: main.wait, capture });
@@ -249,6 +350,14 @@ try {
     rejected: /WEB_QUIT_REJECTED \S+/.exec(stdout)?.[0] ?? null };
   try { assertCleanExit(report.browserShutdown, name); assert.ok(quit?.committed && quit.acknowledged && quit.exited && !report.browserShutdown.rejected, "Owned browser must drain and acknowledge its nonce before clean exit"); }
   catch (error) { report.status = "failed"; report.error ??= error.stack; }
+  try {
+    report.quitLifecycle = readQuitTrace(stdout, report.quitNonce);
+    if (quit?.committed && quit.acknowledged && quit.exited && !quit.forced) {
+      for (const phase of ["request-accepted", "ack-flushed", "app-exit-requested", "process-exit", "app-quit"]) {
+        assert.ok(report.quitLifecycle.records.some(record => record.phase === phase), "Owned quit lifecycle retains " + phase);
+      }
+    }
+  } catch (error) { report.status = "failed"; report.error ??= error.stack; }
   for (const connection of connections) { await errorAudit.drain(connection.socket); connection.disconnect(); }
   report.exceptions = exceptions; report.consoleErrors = consoleErrors; report.badResponses = badResponses; report.failedLoads = failedLoads; report.javascriptDialogs = javascriptDialogs;
   try {

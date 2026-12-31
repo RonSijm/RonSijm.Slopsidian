@@ -388,7 +388,7 @@ class RecoveryModal extends Modal {
     this.contentEl.dataset.recovery = "";
     const description = document.createElement("p");
     description.className = "muted";
-    description.textContent = "Snapshots contain saved Markdown, Canvas and Bases text. Unsaved editor text is not captured. History is stored in .obsidian/vault-dotnet-recovery.json inside this vault.";
+    description.textContent = `Snapshots contain saved Markdown, Canvas and Bases text. Unsaved editor text is not captured. History is stored in ${this.app.vault.configDir}/vault-dotnet-recovery.json inside this vault.`;
     const toolbar = document.createElement("div");
     toolbar.className = "recovery-toolbar";
     this.search.type = "search";

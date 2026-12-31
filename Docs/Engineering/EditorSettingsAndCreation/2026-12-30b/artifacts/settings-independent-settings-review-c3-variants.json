@@ -1,0 +1,106 @@
+{
+  "status": "material-finding",
+  "sourceFingerprint": "f877cd8df391731313f471ba6579e0a7bffe42fee286e76e1b764d3b428cfa4e",
+  "sourceInputs": 1383,
+  "sourceEvidence": {
+    "path": ".runtime/roadmap-continuation-2026-12-30b/independent-settings-review-c3.json",
+    "sha256": "639882cff6121ddf277775fc2b86d76103f506f4e4e303be228196de571455db"
+  },
+  "scope": "Additional exact frozen C3 method replay from retained proof, not an assertion about private edits made since that freeze; no UI host/source edits",
+  "finding": "A fix limited to the final numeric fallback is insufficient: a retained higher Outer A can incorrectly claim removed A's occurrence when the nearest unique A owner was removed completely. The strongest offered ancestor identity must not be bypassed by a looser higher match.",
+  "results": [
+    {
+      "cached": "both",
+      "operation": "Remove unique nearest page A; move retained B into same retained Outer A, leave Outer B empty",
+      "oldQueries": [
+        [
+          "0/0/0",
+          "A query"
+        ],
+        [
+          "1/0/0",
+          "B query"
+        ]
+      ],
+      "oldARouteResolved": [
+        0,
+        0,
+        0
+      ],
+      "oldBRouteResolved": [
+        0,
+        0,
+        0
+      ],
+      "actual": [],
+      "expected": [
+        [
+          "0/0/0",
+          "B query"
+        ]
+      ],
+      "matches": false
+    },
+    {
+      "cached": "removed-only",
+      "operation": "Remove unique nearest page A; move retained B into same retained Outer A, leave Outer B empty",
+      "oldQueries": [
+        [
+          "0/0/0",
+          "A query"
+        ]
+      ],
+      "oldARouteResolved": [
+        0,
+        0,
+        0
+      ],
+      "oldBRouteResolved": [
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        [
+          "0/0/0",
+          "A query"
+        ]
+      ],
+      "expected": [],
+      "matches": false
+    },
+    {
+      "cached": "retained-only",
+      "operation": "Remove unique nearest page A; move retained B into same retained Outer A, leave Outer B empty",
+      "oldQueries": [
+        [
+          "1/0/0",
+          "B query"
+        ]
+      ],
+      "oldARouteResolved": [
+        0,
+        0,
+        0
+      ],
+      "oldBRouteResolved": [
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        [
+          "0/0/0",
+          "B query"
+        ]
+      ],
+      "expected": [
+        [
+          "0/0/0",
+          "B query"
+        ]
+      ],
+      "matches": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+MEASURE native-cold-0 notes=5000
+MEASURE native-cold-1 notes=5000
+MEASURE native-cold-2 notes=5000
+MEASURE native-warm-3 notes=5000
+MEASURE native-warm-4 notes=5000
+MEASURE native-warm-5 notes=5000
+MEASURE browser-cold-0 notes=5000
+Error: CDP timed out: Runtime.evaluate; owned expression: (async()=>{const t=performance.now();await app.metadataCache.refresh(true);if(app.metadataCache.getDocuments().length!==5000)throw Error('Incomplete refreshed index');return performance.now()-t})()
+    at Timeout._onTimeout (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tools/performance/cdp.mjs:13:209)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7)
+{"status":"failed","source":"8d09d09405fd75259d6b4ba7a0e3f0349c8cae18266d2a51114752d25ad5cc91","output":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\browser-mutation-witnesses-2026-12-29\\candidate-2\\performance"}

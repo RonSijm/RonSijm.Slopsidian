@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "status": "process-observations-persisted",
+  "sourceFingerprint": "df29818860c3ac7605e39927785969b1549d9136b118160c2c05f3d358a3ec4f",
+  "sourceInputs": 1417,
+  "provider": "opfs",
+  "config": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30d\\runtime-hosts-3.json",
+  "driver": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v9.mjs",
+  "driverSha256": "03e144b2f1ecbc09d8f5e31c201b51e14fb8f3417627f3bf52458b640c39c06a",
+  "executable": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+  "launcherPid": 48564,
+  "arguments": [
+    "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\validate-inferred-root-creation-v9.mjs",
+    "--config=D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30d\\runtime-hosts-3.json",
+    "--host=opfs",
+    "--out=bases-creation-opfs-observed-final-1",
+    "--run"
+  ],
+  "output": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-opfs-observed-final-1",
+  "eventsPath": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-opfs-observed-final-1-launch-events.jsonl",
+  "logPath": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-opfs-observed-final-1.log",
+  "startedAt": "2026-12-31T09:11:29.196Z",
+  "pid": 51648,
+  "observations": [
+    {
+      "at": "2026-12-31T09:11:29.198Z",
+      "type": "spawn-requested",
+      "pid": 51648,
+      "windowsHide": true
+    },
+    {
+      "at": "2026-12-31T09:11:29.199Z",
+      "type": "spawned",
+      "pid": 51648
+    },
+    {
+      "at": "2026-12-31T09:13:58.208Z",
+      "type": "exit",
+      "pid": 51648,
+      "exitCode": 1,
+      "signal": null
+    },
+    {
+      "at": "2026-12-31T09:13:58.208Z",
+      "type": "close",
+      "pid": 51648,
+      "exitCode": 1,
+      "signal": null
+    }
+  ],
+  "scope": "Owned frozen collector launched without a console window; all child exit/close/error observations are persisted before final success/failure assertions. Application actors use the frozen hidden/unfocused session helper. No OS input or profile/fixture deletion.",
+  "exit": {
+    "exitCode": 1,
+    "signal": null
+  },
+  "close": {
+    "exitCode": 1,
+    "signal": null
+  },
+  "spawnError": null,
+  "finishedAt": "2026-12-31T09:13:58.221Z"
+}

@@ -16,6 +16,7 @@ class NodeFixture {
  insertBefore(n,next){n.remove();const i=next?this.childNodes.indexOf(next):this.childNodes.length;if(i<0)throw Error('Unknown sibling');this.childNodes.splice(i,0,n);n.parentElement=this;return n}
  removeChild(n){const i=this.childNodes.indexOf(n);if(i<0)throw Error('Unknown child');this.childNodes.splice(i,1);n.parentElement=null;return n}
  remove(){if(this.parentElement)this.parentElement.removeChild(this)}replaceChildren(...nodes){for(const n of[...this.childNodes])n.remove();this.append(...nodes)}replaceWith(n){const p=this.parentElement;if(!p)throw Error('Detached replacement');p.insertBefore(n,this);this.remove()}
+ scrollIntoView(options){this.lastScrollIntoView=options}
  cloneNode(deep){const n=this instanceof SvgFixture?new SvgFixture():new NodeFixture(this.tagName,this.markup);n.className=this.className;n.textContent=this.textContent;for(const[k,v]of this.attrs)n.setAttribute(k,v);if(deep)n.append(...this.childNodes.map(child=>child.cloneNode(true)));return n}
  querySelector(selector){if(selector===':scope > .workspace-leaf-content')return this.childNodes.find(n=>n.classList.contains('workspace-leaf-content'))??null;return this.querySelectorAll(selector)[0]??null}
  querySelectorAll(selector){const nodes=this.childNodes.flatMap(n=>[n,...n.querySelectorAll('*')]);if(selector==='*')return nodes;if(selector==='symbol[id]')return nodes.filter(n=>n.tagName==='SYMBOL'&&n.id);if(selector==='parsererror')return[];return nodes.filter(n=>selector.startsWith('.')&&n.classList.contains(selector.slice(1)))}

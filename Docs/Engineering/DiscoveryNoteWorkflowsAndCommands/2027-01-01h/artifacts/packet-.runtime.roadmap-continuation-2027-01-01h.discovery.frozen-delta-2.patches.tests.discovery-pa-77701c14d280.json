@@ -1,0 +1,11 @@
+{
+  "path": "tests/discovery-panes.test.mjs",
+  "exactForward": true,
+  "exactReverse": true,
+  "edits": [
+    {
+      "before": "test(\"four tag sorts apply",
+      "after": "\ntest(\"Tags chooses the strongest authored case while preserving canonical count totals and stable ties\", () => {\n  const result = tags({ \"#mixed\": 1, \"#MIXED\": 4, \"#Mixed\": 4, \"#mixed/child\": 2, \"#MIXED/Child\": 7 }, { sortOrder: \"alphabetical\" });\n  assert.deepEqual(result.map(node => [node.key, node.tag, node.count]), [[\"#mixed\", \"#MIXED\", 9], [\"#mixed/child\", \"#MIXED/Child\", 9]]);\n});\n\ntest(\"Tags literal boolean filters retain only matching branches and their ancestors\", () => {\n  const counts = { \"#work\": 4, \"#work/urgent\": 2, \"#work/archive\": 2, \"#home/urgent\": 1, \"#other\": 1 };\n  assert.deepEqual(tags(counts, { searchQuery: \"work -archive\" }).filter(node => node.visible).map(node => node.key), [\"#work\", \"#work/urgent\"]);\n  assert.deepEqual(tags(counts, { searchQuery: 'tag:#home OR \"work/urgent\"' }).filter(node => node.visible).map(node => node.key), [\"#work\", \"#work/urgent\", \"#home\", \"#home/urgent\"]);\n});\ntest(\"four tag sorts apply"
+    }
+  ]
+}

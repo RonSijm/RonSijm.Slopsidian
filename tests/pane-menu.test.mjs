@@ -81,9 +81,10 @@ test("optional commands are offered only when registered and cannot be rebound u
 });
 
 test("the real leaf visibility method distinguishes an inactive tab from a visible nonactive split",()=>{
-  const f=fixture(),leaf=Object.assign(Object.create(WorkspaceLeaf.prototype),f.leaf),container=leaf.containerEl={isConnected:true,checkVisibility:()=>true};
+  const f=fixture(),leaf=Object.assign(Object.create(WorkspaceLeaf.prototype),f.leaf),classes=new Set(),container=leaf.containerEl={isConnected:true,classList:{contains:name=>classes.has(name)},checkVisibility:()=>true};
   f.parent.children=[leaf];f.workspace.activeLeaf={id:"active-peer"};assert.equal(leaf.isVisible(),true);
   f.parent.currentTab=1;assert.equal(leaf.isVisible(),false);f.parent.currentTab=0;
+  f.parent.currentTab=1;f.parent.isStacked=true;assert.equal(leaf.isVisible(),true);classes.add('is-stack-hidden');assert.equal(leaf.isVisible(),false);classes.clear();f.parent.isStacked=false;f.parent.currentTab=0;
   container.checkVisibility=()=>false;assert.equal(leaf.isVisible(),false);container.checkVisibility=()=>true;
   container.isConnected=false;assert.equal(leaf.isVisible(),false);container.isConnected=true;
   f.view.isLoaded=false;assert.equal(leaf.isVisible(),false);
@@ -149,7 +150,7 @@ function navigationPane(Type){
 }
 
 test("real Files and Outline menu methods compose splits with their checked view choices",()=>{
-  const files=navigationPane(FileExplorerView),menu=files.open();assert.ok(menu.row("Split right"));assert.equal(menu.row("Filter files").checked,false);assert.equal(menu.row("Auto-reveal active file").checked,false);assert.equal(menu.row("Select notes").checked,false);assert.equal(menu.row("Current file actions").disabled,false);
+  const files=navigationPane(FileExplorerView),menu=files.open();assert.ok(menu.row("Split right"));assert.equal(menu.row("Filter files").checked,false);assert.equal(menu.row("Auto-reveal active file").checked,false);assert.equal(menu.row("Select files").checked,false);assert.equal(menu.row("Current file actions").disabled,false);
   assert.equal(menu.row("Sort files").submenu.items.length,6);
   const outline=navigationPane(OutlineView),rows=outline.open();assert.ok(rows.row("Split down"));assert.equal(rows.row("Follow active note").checked,true);assert.equal(rows.row("Follow cursor").checked,false);assert.equal(rows.row("Filter headings").checked,false);assert.equal(typeof View.prototype.onTabMenu,"function");
 });
@@ -162,8 +163,8 @@ test("navigation pane menu actions retain the actual shared ownership guard befo
 });
 
 test("read-only Files keeps filtering/selection/sorting while recovery refuses before action dispatch",()=>{
-  const f=navigationPane(FileExplorerView);f.vault.readOnly=true;const menu=f.open();assert.equal(menu.row("Recover trash notes").disabled,true);for(const title of ["Filter files","Select notes","Sort files"])assert.equal(menu.row(title).disabled,false);
-  assert.throws(()=>menu.row("Recover trash notes").callback(),/no longer available/);assert.equal(f.calls.some(c=>c[0]==="pane-action"),false);
+  const f=navigationPane(FileExplorerView);f.vault.readOnly=true;const menu=f.open();assert.equal(menu.row("Recover vault trash").disabled,true);for(const title of ["Filter files","Select files","Sort files"])assert.equal(menu.row(title).disabled,false);
+  assert.throws(()=>menu.row("Recover vault trash").callback(),/no longer available/);assert.equal(f.calls.some(c=>c[0]==="pane-action"),false);
 });
 
 test("Files current-file menu callbacks refuse changed identities and paths",()=>{

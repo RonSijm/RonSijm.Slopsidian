@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {coreVerificationInputs} from '../../tools/core-verification-inputs.mjs';
+const root=resolve(import.meta.dirname,'../..'),name=process.argv[2];assert.match(name,/^candidate-[1-9][0-9]*$/);const dir=join(import.meta.dirname,name),source=JSON.parse(await readFile(join(dir,'source.json'),'utf8'));
+assert.deepEqual(await coreVerificationInputs(root),source);const packageWork=(await readFile(join(dir,'package.log'),'utf8')).match(/^PACKAGE_WORK (.+)\r?$/m)?.[1]?.trim();assert.ok(packageWork);
+const release=JSON.parse(await readFile(join(packageWork,'out/release-manifest.json'),'utf8'));assert.equal(release.source.coreVerificationInputs,source.sourceFingerprint);assert.equal(release.sourceUnchangedDuringBuild,true);
+const webOutput=join(dir,'published-web');assert.equal(JSON.parse(await readFile(join(webOutput,'wwwroot/core-verification.json'),'utf8')).sourceFingerprint,source.sourceFingerprint);
+const target={sourceRoot:root,sourceFingerprint:source.sourceFingerprint,sourceInputs:source.sources.length,packageWork,webOutput,beforeSourceFingerprint:'a30d390eaed979d75d9599660e994cc8cee4634777cc9a158e7ae3461f3d852a',beforePackageWork:join(root,'.runtime/package/run-XuPBCv'),beforeWebOutput:join(root,'.runtime/settings-deletion-2026-12-30/candidate-5/published-web')};
+await writeFile(join(import.meta.dirname,'bookmarks-target.json'),JSON.stringify(target,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({candidate:name,source:target.sourceFingerprint,packageWork,webOutput}));

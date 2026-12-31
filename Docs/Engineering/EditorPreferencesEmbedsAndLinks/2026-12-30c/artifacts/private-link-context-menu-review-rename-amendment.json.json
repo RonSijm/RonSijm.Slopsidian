@@ -1,0 +1,73 @@
+{
+  "status": "frozen-test-amendment-verified",
+  "issue": "Slopsidian-v16.14.23",
+  "files": [
+    {
+      "path": "tests/link-context-menu.test.mjs",
+      "sha256": "37f403ce3085d9625df4f73f202d3eac8e69443f9750e36cd6d6f3cc64037171",
+      "normalizedSha256": "37f403ce3085d9625df4f73f202d3eac8e69443f9750e36cd6d6f3cc64037171",
+      "bytes": 43567
+    },
+    {
+      "path": "tests/fixtures/link-context-native.json",
+      "sha256": "46a6aae4443e25cf5d76d721bc22bd891779d001f5b9f7fdbcff8a3be39a6528",
+      "normalizedSha256": "46a6aae4443e25cf5d76d721bc22bd891779d001f5b9f7fdbcff8a3be39a6528",
+      "bytes": 12220
+    }
+  ],
+  "sourceFingerprint": "61eacbf679be5bb13e4f8e4a4b5ca4acc68f0b34e737d9d98f93f6a96ed3f35a",
+  "sourceInputs": 1403,
+  "source": [
+    {
+      "path": "client/link-context-menu.ts",
+      "sha256": "e116719ff2843970483e33e6401b6b02096288dc916d3047fe062a161d1e5248"
+    },
+    {
+      "path": "client/file-manager.ts",
+      "sha256": "4ecf29e2206d209963ebbd5a30213d933e5ba81550d40649d907a8b4bd9c720a"
+    },
+    {
+      "path": "client/workspace.ts",
+      "sha256": "c14680cc4e96bfc462634bfd3b2021e393d73b62c3a0a1ef8d7f8d73e1cd1089"
+    },
+    {
+      "path": "client/editor-context-menu.ts",
+      "sha256": "d560b086471f139e58f904b839479ed30859b08ff6673a68903d9597f4dd1f24"
+    },
+    {
+      "path": "client/markdown-context.ts",
+      "sha256": "017fd7c12f1651142394b7ad0fad5f3876da98af8935a1a21f2cef7657b17b3a"
+    },
+    {
+      "path": "client/ui.ts",
+      "sha256": "eb7724b2ec6c8bdec6adb42d51f7cdc11aaafb0a72eea0d129625e7568b27b2c"
+    }
+  ],
+  "priorFreeze": {
+    "path": ".runtime/link-context-menu-review/freeze.json",
+    "sha256": "ae76c9bc886211bad0ace4308fe70f8be45d017e5bf590bd6263ff897bad8fe4",
+    "reviewPath": ".runtime/link-context-menu-review/final-review.json",
+    "reviewSha256": "1a5a79bcd442314f14971a8447739e82fc3bf7bf29c32d0d13a56b01914da9ad"
+  },
+  "tests": {
+    "count": 70,
+    "pass": 70,
+    "fail": 0,
+    "log": ".runtime/link-context-menu-review/tests-rename-final.log",
+    "sha256": "a0e9cbd75edfcbde84305452014a3ad817405af2b6b22e4f687e7e10b828f898"
+  },
+  "addedCoverage": [
+    "Actual FileManager.editDialog submit flows through its actual renameFileWithDecision/mutate/ref planning and versioned moveFile recording transport. The dialog remains source-guarded while its own mutation lock is held.",
+    "One successful clean-target rename with update-links explicitly off and four held file-info refusals: source selection, checkbox off→on/on→off, and path changes. The accepted version and exact move acknowledgement are measured; Source and dirty peer saves remain zero.",
+    "Existing always-update preference is enabled only in the Rename fixture so update-links-on refusal tests do not require a separate Update links presentation. Existing dedicated FileLinkUpdatePrompt tests own that UI."
+  ],
+  "beforeLimits": {
+    "path": ".runtime/link-context-menu-review/rename-before-disposition.json",
+    "sha256": "d1c84b9f89250caf88ead3ff9191854449a310b99a143d38535d0ae8a641bfef",
+    "reason": "The earlier source snapshot already contained the two Rename fixes; its5/5 run is a repeated current observation and is explicitly excluded as red-before evidence. Initial four menu failures retain their separate source hashes/logs."
+  },
+  "limits": [
+    "Generic Modal presentation uses an explicit synthetic DOM port; actual UI/rename persistence/restoration must still be verified by Root hidden apps.",
+    "No production/MAIN/Docs/tracker/Git/OS/host changes or deliveries by this reviewer."
+  ]
+}

@@ -1,0 +1,43 @@
+✔ held commit success retains a foreign root without adopting, resuming, locking or replaying (165.9687ms)
+✔ held commit success retains a new same-root owner without adopting, resuming, locking or replaying (0.6815ms)
+✔ held commit success retains a same-provider epoch without adopting, resuming, locking or replaying (0.262ms)
+✔ held commit error retains a foreign root without adopting, resuming, locking or replaying (0.2312ms)
+✔ held commit error retains a new same-root owner without adopting, resuming, locking or replaying (0.386ms)
+✔ held commit error retains a same-provider epoch without adopting, resuming, locking or replaying (0.1661ms)
+✔ held reconciliation success cannot affect a foreign root (0.5743ms)
+✔ held reconciliation success cannot affect a new same-root owner (0.1798ms)
+✔ held reconciliation success cannot affect a same-provider epoch (0.2491ms)
+✔ held reconciliation error cannot affect a foreign root (0.4348ms)
+✔ held reconciliation error cannot affect a new same-root owner (0.2217ms)
+✔ held reconciliation error cannot affect a same-provider epoch (0.2072ms)
+✔ malformed preparation foreign root never closes or commits (0.4181ms)
+✔ malformed preparation wrong selected folder never closes or commits (0.178ms)
+✔ malformed preparation foreign owner never closes or commits (0.1049ms)
+✔ malformed preparation missing token never closes or commits (0.1288ms)
+✔ malformed preparation unsupported existence never closes or commits (0.1851ms)
+✔ malformed commit object owner is reconciled before any adoption (0.3929ms)
+✔ malformed commit numeric owner is reconciled before any adoption (0.1342ms)
+✔ malformed commit unchanged owner is reconciled before any adoption (0.1089ms)
+✔ malformed commit missing files is reconciled before any adoption (0.3559ms)
+✔ malformed commit invalid folder is reconciled before any adoption (0.1552ms)
+✔ malformed commit foreign root is reconciled before any adoption (0.0864ms)
+✔ malformed authoritative object owner keeps editing locked without adopting (0.3054ms)
+✔ malformed authoritative numeric owner keeps editing locked without adopting (0.1093ms)
+✔ malformed authoritative missing files keeps editing locked without adopting (0.1145ms)
+✔ malformed authoritative invalid folder keeps editing locked without adopting (0.1057ms)
+✔ malformed authoritative foreign root keeps editing locked without adopting (0.0932ms)
+✔ an unconfirmed restart lock survives actual close-veto, public resume and close-preflight functions (2.2594ms)
+✔ failed App restoration cannot clear the durable lock; a complete confirmed restoration can (1.6117ms)
+✔ the actual host drain saves before the one commit and sends only the agreed preparation wire fields (1.1869ms)
+✔ a failed owned switch retains the real row draft and offers a fresh direct retry without replaying commit (2.283ms)
+✔ a closed old row cannot restart and its late failure cannot replace a newer vault's draft or message (1.2483ms)
+✔ the row keeps a failed draft across a same-selection reopen and clears it for a new same-root configuration owner (0.9865ms)
+✔ transport fences late transition acknowledgements while bootstrap remains readable under the old owner (0.9444ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 458.6467

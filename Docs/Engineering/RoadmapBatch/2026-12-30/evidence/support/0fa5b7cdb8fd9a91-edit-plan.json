@@ -1,0 +1,201 @@
+{
+  "status": "explicit-fixture-ports-updated-tests-pending",
+  "files": [
+    {
+      "path": "tests/multiline-properties.test.mjs",
+      "before": {
+        "path": "tests/multiline-properties.test.mjs",
+        "bytes": 38676,
+        "raw": "40881ffbbf344917936a494d09f69960ef4c9a0a40a237fc3db6ac6eeb285060",
+        "normalized": "40881ffbbf344917936a494d09f69960ef4c9a0a40a237fc3db6ac6eeb285060"
+      },
+      "after": {
+        "bytes": 38704,
+        "raw": "8a7093a312cd8bb7bd7299eded17dd33ee49e0be92e96fc18a57278b0ffe67e0",
+        "normalized": "8a7093a312cd8bb7bd7299eded17dd33ee49e0be92e96fc18a57278b0ffe67e0"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tests/nested-property-links.test.mjs",
+      "before": {
+        "path": "tests/nested-property-links.test.mjs",
+        "bytes": 33373,
+        "raw": "b17321c2b2bcb8d048c66035aca7942879654afd6517f467b943b328b37355eb",
+        "normalized": "b17321c2b2bcb8d048c66035aca7942879654afd6517f467b943b328b37355eb"
+      },
+      "after": {
+        "bytes": 33401,
+        "raw": "762cd28e4f13ff15bc0707be76dd5ef5d6ee3ea0d76944a335745374ff8ff046",
+        "normalized": "762cd28e4f13ff15bc0707be76dd5ef5d6ee3ea0d76944a335745374ff8ff046"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tests/outgoing-visible-authoring.test.mjs",
+      "before": {
+        "path": "tests/outgoing-visible-authoring.test.mjs",
+        "bytes": 42563,
+        "raw": "798bfd0b23f12891e85c9b4df4d0b106bfec4865d8d40812170c4422b836f4ad",
+        "normalized": "798bfd0b23f12891e85c9b4df4d0b106bfec4865d8d40812170c4422b836f4ad"
+      },
+      "after": {
+        "bytes": 42686,
+        "raw": "02ac4d1f72072d6d45f9d2de2bd0b1302386529d138b867f8248574fefc60ba9",
+        "normalized": "02ac4d1f72072d6d45f9d2de2bd0b1302386529d138b867f8248574fefc60ba9"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        },
+        {
+          "before": "const events = new api.Events(); Object.assign(f.app.vault, { on:",
+          "after": "const events = new api.Events(), adapterOwner = Object.freeze({}); Object.assign(f.app.vault, { configDir: \".obsidian\", getAdapterOwner: () => adapterOwner, on:",
+          "count": 1,
+          "meaning": "One stable opaque adapter lease per realMetadata fixture; actual MetadataCache remains intact."
+        }
+      ]
+    },
+    {
+      "path": "tests/property-heading-creation.test.mjs",
+      "before": {
+        "path": "tests/property-heading-creation.test.mjs",
+        "bytes": 32757,
+        "raw": "7b9c824399cd86dbcf6cda243ca93c78206b1fc4038ea80b50968ba77d60e45a",
+        "normalized": "7b9c824399cd86dbcf6cda243ca93c78206b1fc4038ea80b50968ba77d60e45a"
+      },
+      "after": {
+        "bytes": 32785,
+        "raw": "e4d98f3f22d7a5663d5bdf87b0a9c09a127a815ec22bde7455838a0a07f24465",
+        "normalized": "e4d98f3f22d7a5663d5bdf87b0a9c09a127a815ec22bde7455838a0a07f24465"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tests/property-link-authoring.test.mjs",
+      "before": {
+        "path": "tests/property-link-authoring.test.mjs",
+        "bytes": 23498,
+        "raw": "64069202d926ca4ac7ed0bff80f996ab859b81f650f3341d7dc16deb4c0a3de5",
+        "normalized": "64069202d926ca4ac7ed0bff80f996ab859b81f650f3341d7dc16deb4c0a3de5"
+      },
+      "after": {
+        "bytes": 23526,
+        "raw": "87066fb262a5fe924a66b672f1ee4817803dc134c1f8e25bdc51a0a1d168144b",
+        "normalized": "87066fb262a5fe924a66b672f1ee4817803dc134c1f8e25bdc51a0a1d168144b"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tests/property-list-controls.test.mjs",
+      "before": {
+        "path": "tests/property-list-controls.test.mjs",
+        "bytes": 46637,
+        "raw": "ffc7f6f9fe73033bee683c56bbf5e0944d38b94cdcd68ce9978cb5c6f68f0201",
+        "normalized": "ffc7f6f9fe73033bee683c56bbf5e0944d38b94cdcd68ce9978cb5c6f68f0201"
+      },
+      "after": {
+        "bytes": 46665,
+        "raw": "8918d838b2b454b4751ef1c76358db039c84a5b8363437348f3046bcdde7187e",
+        "normalized": "8918d838b2b454b4751ef1c76358db039c84a5b8363437348f3046bcdde7187e"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tests/property-note-creation.test.mjs",
+      "before": {
+        "path": "tests/property-note-creation.test.mjs",
+        "bytes": 61033,
+        "raw": "01c49105d15034b6dd6ded143a37475f397044f42e353702f91023bd541c680c",
+        "normalized": "01c49105d15034b6dd6ded143a37475f397044f42e353702f91023bd541c680c"
+      },
+      "after": {
+        "bytes": 61061,
+        "raw": "594558589b33de71ea14ff8bf9ef366783a8c3167718dc8d1fb5e7763cbc2f19",
+        "normalized": "594558589b33de71ea14ff8bf9ef366783a8c3167718dc8d1fb5e7763cbc2f19"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tests/property-value-widgets.test.mjs",
+      "before": {
+        "path": "tests/property-value-widgets.test.mjs",
+        "bytes": 60607,
+        "raw": "8e9a2ba4902bd40f733aa1a63a7a7f5fdeea1d2b3455b8c84404428974567937",
+        "normalized": "8e9a2ba4902bd40f733aa1a63a7a7f5fdeea1d2b3455b8c84404428974567937"
+      },
+      "after": {
+        "bytes": 60635,
+        "raw": "1c3c431363ad43a2d4eab769075bd5d474dc113fb5516cf56ac1944c8f1ec827",
+        "normalized": "1c3c431363ad43a2d4eab769075bd5d474dc113fb5516cf56ac1944c8f1ec827"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tests/structured-properties.test.mjs",
+      "before": {
+        "path": "tests/structured-properties.test.mjs",
+        "bytes": 93680,
+        "raw": "bd56a4ea9bf610d87e0d2a811506dd4ca00a555f48eb1b917f9a60d3a89fef8a",
+        "normalized": "bd56a4ea9bf610d87e0d2a811506dd4ca00a555f48eb1b917f9a60d3a89fef8a"
+      },
+      "after": {
+        "bytes": 93708,
+        "raw": "ce66f07d6886d9ceff263330f0a6e27c2444ad049109aa12316602908fdbfb01",
+        "normalized": "ce66f07d6886d9ceff263330f0a6e27c2444ad049109aa12316602908fdbfb01"
+      },
+      "changes": [
+        {
+          "before": "app.metadataCache = { getDocument:",
+          "after": "app.metadataCache = { isUserIgnored: () => false, getDocument:",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "policy": "No assertions altered, no production fallback, actual MetadataCache instances retained; no always-new owner object."
+}

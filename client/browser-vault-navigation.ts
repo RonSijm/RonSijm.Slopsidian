@@ -65,13 +65,19 @@ export class BrowserVaultNavigation {
   private generation = 0;
   private pending: Promise<void> = Promise.resolve();
   constructor(private readonly host: NavigationHost) {}
+  /** Inspect the new mount's explicit request before ready() replaces the previous mount. */
+  hasPendingFile(vault: LinkedVault | null): boolean {
+    const url = this.host.url();
+    return Boolean(vault && matchesVault(url, this.host.baseUrl, vault) && url.searchParams.has("file"));
+  }
   matchesCurrentVault(): boolean {
     const url = this.host.url();
     return Boolean(this.vault && matchesVault(url, this.host.baseUrl, this.vault) && matchesCacheMode(url, this.vault));
   }
   suspend(): void { this.paused = true; this.generation++; }
   async whenIdle(): Promise<void> { await this.pending; }
-  async ready(vault: LinkedVault | null): Promise<void> {
+  /** After drained config restart, retain its restored workspace instead of replaying the old tracked file. */
+  async ready(vault: LinkedVault | null, options: { adoptWorkspace?: boolean } = {}): Promise<void> {
     const previous = this.vault;
     this.suspend(); this.vault = vault;
     if (!vault) {
@@ -82,6 +88,10 @@ export class BrowserVaultNavigation {
       return;
     }
     this.paused = false;
+    if (options.adoptWorkspace && previous && githubMountId(previous) === githubMountId(vault)) {
+      this.update(true);
+      return;
+    }
     const url = this.host.url();
     if (matchesVault(url, this.host.baseUrl, vault)) {
       if (!matchesCacheMode(url, vault)) {

@@ -1,0 +1,17 @@
+file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/files-batches/.runtime/files-batches-2026-12-30/reference-cases.mjs:68
+  let start,registrations=0,updates=0;const file=kind==="file"?new File():new Folder(),group={type:"files"},manager={handleDrag(_element,callback){registrations++;start=callback},updateSource(){updates++},dragFile(_event,value){return{type:"file",file:value}},dragFolder(_event,value){return{type:"folder",file:value}};
+                                                                                                                                                                                                                                                                                                                              ^
+
+SyntaxError: Unexpected token ';'
+    at compileSourceTextModule (node:internal/modules/esm/utils:319:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+    at #translate (node:internal/modules/esm/loader:438:20)
+    at afterLoad (node:internal/modules/esm/loader:506:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+    at afterResolve (node:internal/modules/esm/loader:611:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12)
+    at node:internal/modules/esm/loader:636:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:370:14)
+
+Node.js v24.22.2

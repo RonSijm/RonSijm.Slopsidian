@@ -1,0 +1,354 @@
+✔ an initially missing configuration retains empty/null semantics and never creates a preference file (58.1981ms)
+✖ a post-presence NotFoundError at getFile recovers the complete fresh configuration and exact byte version (1.3985ms)
+✖ a post-presence NotFoundError at arrayBuffer recovers the complete fresh configuration and exact byte version (0.8382ms)
+✖ a post-presence NotReadableError at getFile recovers the complete fresh configuration and exact byte version (0.5086ms)
+✖ a post-presence NotReadableError at arrayBuffer recovers the complete fresh configuration and exact byte version (0.6413ms)
+✔ persistent disappearance after a present handle fails instead of publishing an empty default document (5.4276ms)
+✖ persistent NotFoundError has a finite fresh-read budget and preserves an explicit failure (0.582ms)
+✖ persistent NotReadableError has a finite fresh-read budget and preserves an explicit failure (0.4032ms)
+✔ NotAllowedError is preserved without retrying a configuration read (0.5795ms)
+✔ SecurityError is preserved without retrying a configuration read (0.2915ms)
+✔ AbortError is preserved without retrying a configuration read (0.2375ms)
+✔ a generic error named like a stale DOM exception is not retried or replaced (0.3536ms)
+✔ a stale-read-looking error before any file handle was observed is not given a post-presence retry (0.3699ms)
+✔ malformed or non-object configuration {broken json is not normalized or retried (4.4983ms)
+✔ malformed or non-object configuration [] is not normalized or retried (1.7728ms)
+✔ malformed or non-object configuration null is not normalized or retried (0.8261ms)
+✖ a malformed complete replacement remains a parse failure after recovery, retaining its exact bytes (0.5221ms)
+✖ replacement with a directory remains an explicit wrong-kind error rather than absence (0.3505ms)
+✔ unsupported configuration IDs stay rejected before file lookup (0.2312ms)
+✖ same-root configuration clear cannot accept a recovered old configuration request (1.7448ms)
+✖ root change cannot accept a recovered old configuration request (1.2715ms)
+✖ adapter reselection with lifecycle reset cannot accept a recovered old configuration request (0.9045ms)
+✖ configuration-directory switch with lifecycle reset cannot accept a recovered old configuration request (0.884ms)
+✖ configuration owner replacement cannot accept a recovered old configuration request (0.9994ms)
+✖ a held earlier recovered response cannot replace a newer accepted read (1.0625ms)
+✖ a held recovered response cannot roll back a newer acknowledged preference write (3.8659ms)
+✖ a recovered PUT baseline still rejects an older client version without writing over the replacement (0.9951ms)
+✖ configuration polling recovers a transient snapshot without error callbacks or accidental writes (25.0286ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 11
+ℹ fail 17
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1203.2391
+
+✖ failing tests:
+
+test at tests\browser-configuration-snapshot.test.mjs:109:5
+✖ a post-presence NotFoundError at getFile recovers the complete fresh configuration and exact byte version (1.3985ms)
+  AssertionError [ERR_ASSERTION]: Browser filesystem NotFoundError: Declared stale configuration getFile. Reconnect the folder if access was revoked.
+  
+  404 !== 200
+  
+      at value (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:72:35)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:116:24)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-configuration-snapshot.test.mjs:109:5
+✖ a post-presence NotFoundError at arrayBuffer recovers the complete fresh configuration and exact byte version (0.8382ms)
+  AssertionError [ERR_ASSERTION]: Browser filesystem NotFoundError: Declared stale configuration arrayBuffer. Reconnect the folder if access was revoked.
+  
+  404 !== 200
+  
+      at value (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:72:35)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:116:24)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-configuration-snapshot.test.mjs:109:5
+✖ a post-presence NotReadableError at getFile recovers the complete fresh configuration and exact byte version (0.5086ms)
+  AssertionError [ERR_ASSERTION]: Browser filesystem NotReadableError: Declared stale configuration getFile. Reconnect the folder if access was revoked.
+  
+  409 !== 200
+  
+      at value (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:72:35)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:116:24)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-configuration-snapshot.test.mjs:109:5
+✖ a post-presence NotReadableError at arrayBuffer recovers the complete fresh configuration and exact byte version (0.6413ms)
+  AssertionError [ERR_ASSERTION]: Browser filesystem NotReadableError: Declared stale configuration arrayBuffer. Reconnect the folder if access was revoked.
+  
+  409 !== 200
+  
+      at value (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:72:35)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:116:24)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-configuration-snapshot.test.mjs:137:59
+✖ persistent NotFoundError has a finite fresh-read budget and preserves an explicit failure (0.582ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:143:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-configuration-snapshot.test.mjs:137:59
+✖ persistent NotReadableError has a finite fresh-read budget and preserves an explicit failure (0.4032ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:143:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-configuration-snapshot.test.mjs:187:1
+✖ a malformed complete replacement remains a parse failure after recovery, retaining its exact bytes (0.5221ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  409 !== 422
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:191:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-configuration-snapshot.test.mjs:198:1
+✖ replacement with a directory remains an explicit wrong-kind error rather than absence (0.3505ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 409
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:202:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-configuration-snapshot.test.mjs:223:4
+✖ same-root configuration clear cannot accept a recovered old configuration request (1.7448ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /vault changed while reading/i. Input:
+  
+  'Error: Host 409: Browser filesystem NotReadableError: Held stale snapshot. Reconnect the folder if access was revoked.'
+  
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:229:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Host 409: Browser filesystem NotReadableError: Held stale snapshot. Reconnect the folder if access was revoked.
+        at browserRequest (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:65:11)
+        at async requestJson (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:76:23)
+        at async VaultConfiguration.read (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:4319:22),
+    expected: /vault changed while reading/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\browser-configuration-snapshot.test.mjs:223:4
+✖ root change cannot accept a recovered old configuration request (1.2715ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /vault changed while reading/i. Input:
+  
+  'Error: Host 409: Browser filesystem NotReadableError: Held stale snapshot. Reconnect the folder if access was revoked.'
+  
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:229:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Host 409: Browser filesystem NotReadableError: Held stale snapshot. Reconnect the folder if access was revoked.
+        at browserRequest (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:65:11)
+        at async requestJson (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:76:23)
+        at async VaultConfiguration.read (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:4319:22),
+    expected: /vault changed while reading/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\browser-configuration-snapshot.test.mjs:223:4
+✖ adapter reselection with lifecycle reset cannot accept a recovered old configuration request (0.9045ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /vault changed while reading/i. Input:
+  
+  'Error: Host 409: Browser filesystem NotReadableError: Held stale snapshot. Reconnect the folder if access was revoked.'
+  
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:229:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Host 409: Browser filesystem NotReadableError: Held stale snapshot. Reconnect the folder if access was revoked.
+        at browserRequest (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:65:11)
+        at async requestJson (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:76:23)
+        at async VaultConfiguration.read (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:4319:22),
+    expected: /vault changed while reading/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\browser-configuration-snapshot.test.mjs:223:4
+✖ configuration-directory switch with lifecycle reset cannot accept a recovered old configuration request (0.884ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /vault changed while reading/i. Input:
+  
+  'Error: Host 409: Browser filesystem NotReadableError: Held stale snapshot. Reconnect the folder if access was revoked.'
+  
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:229:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Host 409: Browser filesystem NotReadableError: Held stale snapshot. Reconnect the folder if access was revoked.
+        at browserRequest (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:65:11)
+        at async requestJson (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:76:23)
+        at async VaultConfiguration.read (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:4319:22),
+    expected: /vault changed while reading/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\browser-configuration-snapshot.test.mjs:223:4
+✖ configuration owner replacement cannot accept a recovered old configuration request (0.9994ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /vault changed while reading/i. Input:
+  
+  'Error: Host 409: Browser filesystem NotReadableError: Held stale snapshot. Reconnect the folder if access was revoked.'
+  
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:229:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Host 409: Browser filesystem NotReadableError: Held stale snapshot. Reconnect the folder if access was revoked.
+        at browserRequest (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:65:11)
+        at async requestJson (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:76:23)
+        at async VaultConfiguration.read (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:4319:22),
+    expected: /vault changed while reading/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\browser-configuration-snapshot.test.mjs:235:1
+✖ a held earlier recovered response cannot replace a newer accepted read (1.0625ms)
+  Error: Host 404: Browser filesystem NotFoundError: Old snapshot replaced. Reconnect the folder if access was revoked.
+      at browserRequest (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:65:11)
+      at async requestJson (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:76:23)
+      at async VaultConfiguration.read (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:4319:22)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:243:21)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 404
+  }
+
+test at tests\browser-configuration-snapshot.test.mjs:249:1
+✖ a held recovered response cannot roll back a newer acknowledged preference write (3.8659ms)
+  Error: Host 409: Browser filesystem NotReadableError: Old snapshot replaced. Reconnect the folder if access was revoked.
+      at browserRequest (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:65:11)
+      at async requestJson (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:76:23)
+      at async VaultConfiguration.read (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:4319:22)
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:258:21)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 409
+  }
+
+test at tests\browser-configuration-snapshot.test.mjs:263:1
+✖ a recovered PUT baseline still rejects an older client version without writing over the replacement (0.9951ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 409
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:267:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\browser-configuration-snapshot.test.mjs:273:1
+✖ configuration polling recovers a transient snapshot without error callbacks or accidental writes (25.0286ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   HostError: Host 409: Browser filesystem NotReadableError: Polling snapshot replaced. Reconnect the folder if access was revoked.
+  +       at browserRequest (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:65:11)
+  +       at async requestJson (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:76:23)
+  +       at async VaultConfiguration.read (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:4319:22) {
+  +     status: 409
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/browser-configuration-snapshot.test.mjs:281:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      Error: Host 409: Browser filesystem NotReadableError: Polling snapshot replaced. Reconnect the folder if access was revoked.
+          at browserRequest (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:65:11)
+          at async requestJson (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:76:23)
+          at async VaultConfiguration.read (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/browser-configuration-snapshot-tests-sFcjYs/configuration.mjs:4319:22)
+    ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

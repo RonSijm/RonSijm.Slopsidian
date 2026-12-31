@@ -1,0 +1,208 @@
+{
+  "scope": "Original-preimage palette/converter-only edits; use composed payload for the current Discovery-integrated Main. Main is not written.",
+  "files": [
+    {
+      "path": "client/app.ts",
+      "beforeSha256": "1ea10ae939d0646472ecf891cb53e09b55bb64b2c4b46d8177ff93db6e3ce18a",
+      "afterSha256": "63c1627cd9b6da5ea7e4325fb66f6fb2716a7a030e74e76912be19c6d8e89ecf",
+      "edits": [
+        {
+          "from": 4022,
+          "before": "",
+          "after": "export interface ReviewedCommandExecution {\n  readonly command: Command;\n  readonly current: () => boolean;\n}\n\n",
+          "to": 4022,
+          "prefix": "editor: Editor, view: MarkdownFileInfo) => boolean | void;\n  editorCallback?: (editor: Editor, view: MarkdownFileInfo) => unknown;\n  hotkeys?: Hotkey[];\n  repeatable?: boolean;\n}\n\n",
+          "suffix": "export class Commands {\n  readonly commands: Record<string, Command> = Object.create(null);\n  private readonly registry = new Map<string, Command>();\n  constructor(private readonly"
+        },
+        {
+          "from": 6426,
+          "before": "  async execute(id: string): Promise<void> {\n",
+          "after": "  async execute(id: string, review?: ReviewedCommandExecution): Promise<void> {\n    if (review) { return this.executeReviewed(id, review); }\n",
+          "to": 6471,
+          "prefix": "oolean(view && command.editorCheckCallback(true, view.editor, view));\n      } catch (error) {\n        reportError(error);\n        return false;\n      }\n    }\n    return true;\n  }\n\n",
+          "suffix": "    if (this.app.changingVault) {\n      throw new Error(\"Wait for the vault change to finish before running commands.\");\n    }\n    const command = this.registry.get(id);\n    if (!c"
+        },
+        {
+          "from": 7587,
+          "before": "",
+          "after": "  private async executeReviewed(id: string, review: ReviewedCommandExecution): Promise<void> {\n    const command = review.command, vault = this.app.vault, readOnly = vault?.readOnly, view = this.app.workspace.activeEditor, editor = view?.editor, file = view?.file;\n    const { callback, checkCallback, editorCallback, editorCheckCallback, name, requiresFile } = command;\n    const same = (): boolean => this.app.vault === vault && vault?.readOnly === readOnly && this.registry.get(id) === command && this.commands[id] === command && command.id === id && command.name === name\n      && command.requiresFile === requiresFile && command.callback === callback && command.checkCallback === checkCallback\n      && command.editorCallback === editorCallback && command.editorCheckCallback === editorCheckCallback\n      && this.app.workspace.activeEditor === view && (!view || view.editor === editor && view.file === file);\n    const requireCurrent = (): void => {\n      if (this.app.changingVault || !same()) { throw new Error(\"This reviewed command belongs to a changed context.\"); }\n      const current = review.current();\n      if (current !== true || this.app.changingVault || !same()) { throw new Error(\"This reviewed command belongs to a changed context.\"); }\n    };\n    requireCurrent();\n    if (!this.available(command)) { throw new Error(`Command is unavailable: ${id}`); }\n    requireCurrent();\n    // Use the functions and editor captured before availability callbacks ran.\n    if (checkCallback) {\n      if (checkCallback.call(command, false) === false) { throw new Error(`Command declined execution: ${id}`); }\n    } else if (editorCheckCallback) {\n      if (!view || !editor || editorCheckCallback.call(command, false, editor, view) === false) { throw new Error(`Editor command declined execution: ${id}`); }\n    } else if (editorCallback) {\n      if (!view || !editor) { throw new Error(\"Open a Markdown note before running this editor command.\"); }\n      await editorCallback.call(command, editor, view);\n    } else if (callback) {\n      await callback.call(command);\n    } else { throw new Error(`Command has no implemented callback: ${id}`); }\n  }\n\n",
+          "to": 7587,
+          "prefix": "view.editor, view);\n    } else if (command.callback) {\n      await command.callback();\n    } else {\n      throw new Error(`Command has no implemented callback: ${id}`);\n    }\n  }\n\n",
+          "suffix": "  isRunnable(id: string): boolean {\n    const command = this.registry.get(id);\n    return Boolean(command && !this.app.changingVault && this.available(command));\n  }\n\n  executeComm"
+        }
+      ]
+    },
+    {
+      "path": "client/file-manager.ts",
+      "beforeSha256": "4ecf29e2206d209963ebbd5a30213d933e5ba81550d40649d907a8b4bd9c720a",
+      "afterSha256": "5d54f80f07518ad01020dff94e9e3cd34ef50adb5a5769414bf051a4a829c40d",
+      "edits": [
+        {
+          "from": 521,
+          "before": "import { copyViewData, type VaultConfigurationDocument, type VaultDocument, type VaultFileEdit } from \"./contracts\";\n",
+          "after": "import { copyViewData, getBrowserHost, type VaultConfigurationDocument, type VaultDocument, type VaultFileEdit } from \"./contracts\";\nimport { captureWriteOptions, type DataWriteOptions } from \"./write-options\";\n",
+          "to": 638,
+          "prefix": "mposerTemplate, insertMarkdown, parseMarkdown, renameFrontmatterProperty, updateFrontmatter, type SourceRange } from \"./markdown\";\nimport { propertyName } from \"./property-types\";\n",
+          "suffix": "import { normalizePath, TAbstractFile, TFile, TFolder, type FolderManifestEntry } from \"./vault\";\nimport { FileView, TextFileView } from \"./views\";\nimport { MarkdownView, type Work"
+        },
+        {
+          "from": 28400,
+          "before": "",
+          "after": "  /** One reviewed existing note; an ACK is retained before inventory/view refresh. */\n  applyMarkdownEdit(root: string, edit: VaultFileEdit, options?: DataWriteOptions, review?: {\n    current: () => boolean;\n    acknowledged: (document: VaultDocument) => void;\n  }): Promise<VaultDocument> {\n    const vault = this.app.vault, workspace = this.app.workspace, owner = vault.getAdapterOwner();\n    const path = edit.path, content = edit.content, version = edit.version, file = vault.getFileByPath(path);\n    let captured: DataWriteOptions | undefined;\n    const sameOwner = (): boolean => vault.getAdapterOwner() === owner && this.app.vault === vault && this.app.workspace === workspace\n      && root === vault.rootPath && !this.app.changingVault && file instanceof TFile && file.vault === vault && file.path === path && vault.getFileByPath(path) === file;\n    try {\n      captured = captureWriteOptions(options, !getBrowserHost());\n      if (edit.create || typeof version !== \"string\" || !version || typeof content !== \"string\" || !(file instanceof TFile) || file.extension.toLowerCase() !== \"md\") {\n        throw new Error(\"A reviewed conversion updates an existing Markdown note with its exact saved version.\");\n      }\n      if (!sameOwner() || review && review.current() !== true || !sameOwner()) { throw new Error(\"The reviewed conversion source changed. No note was written.\"); }\n    } catch (error) { return Promise.reject(error); }\n    return this.mutate(async () => {\n      if (!sameOwner() || review && review.current() !== true || !sameOwner()) { throw new Error(\"The reviewed conversion source changed before writing. No note was written.\"); }\n      if (workspace.hasUnsavedChanges) { throw new Error(\"An open view changed before the reviewed conversion write. Its text was retained; no note was written.\"); }\n      const document = await vault.writeDocument(path, content, version, false, value => review?.acknowledged(value), captured);\n      if (!sameOwner()) { throw new Error(\"The conversion was saved in its original vault, but its context changed before the view could refresh.\"); }\n      if (workspace.hasUnsavedChanges) { throw new Error(\"The conversion was saved, but an open view now has unsaved changes. Its draft was retained; reload or save it before continuing.\"); }\n      workspace.acceptExternalDocuments([document]);\n      if (!sameOwner()) { throw new Error(\"The conversion was saved, but its context changed while its view refreshed.\"); }\n      return document;\n    }, false);\n  }\n\n",
+          "to": 28400,
+          "prefix": "\n      const documents = await this.app.vault.editDocuments(edits, documents => this.app.workspace.acceptExternalDocuments(documents));\n      return documents;\n    }, false);\n  }\n\n",
+          "suffix": "  generateMarkdownLink(file: TFile, sourcePath: string, subpath = \"\", alias?: string): string {\n    if (!(file instanceof TFile) || file.vault !== this.app.vault || this.app.vault."
+        }
+      ]
+    },
+    {
+      "path": "client/desktop-ui.ts",
+      "beforeSha256": "72a65bc4001daeb2511a0add6ec6bd01ac0d3a7995ba3e41699a8a0d07a53c89",
+      "afterSha256": "b30f53e373247570c6b5f879b07c193e0400bd20a7ef5d555c58b9306f8a617e",
+      "edits": [
+        {
+          "from": 1793,
+          "before": "",
+          "after": "import { commandChoiceUnchanged, commandMatches, commandPaletteOrder, rememberCommandChoice } from \"./command-palette-model\";\n",
+          "to": 1793,
+          "prefix": "./help\";\nimport { canUseNativeFiles, captureNativeFileAction, nativeRevealTitle, showNativeVaultMenu } from \"./native-file-actions\";\nimport { captureFileMove } from \"./file-move\";\n",
+          "suffix": "\ninterface PickerItem {\n  id: string;\n  name: string;\n  detail: string;\n  pinned?: boolean;\n  create?: boolean;\n  unresolved?: string;\n  path?: string;\n  alias?: string;\n  recent?:"
+        },
+        {
+          "from": 2027,
+          "before": "",
+          "after": "  commandMatches?: readonly (readonly [number, number])[];\n",
+          "to": 2027,
+          "prefix": "  detail: string;\n  pinned?: boolean;\n  create?: boolean;\n  unresolved?: string;\n  path?: string;\n  alias?: string;\n  recent?: number;\n  bookmark?: string;\n  downranked?: boolean;\n",
+          "suffix": "  action: (newTab: boolean) => Promise<void>;\n}\n\nfunction switcherOptions(app: App): { showExistingOnly: boolean; showAttachments: boolean; showAllFileTypes: boolean } {\n  const { "
+        },
+        {
+          "from": 39103,
+          "before": "",
+          "after": "    if (event.key === \"Tab\" && this.picker.dataset.picker === \"commands\") { event.preventDefault(); return; }\n",
+          "to": 39103,
+          "prefix": ", origin);\n    });\n    update();\n  }\n\n  private onPickerKeyDown(event: KeyboardEvent): void {\n    if (!this.picker.open || event.defaultPrevented || event.isComposing) { return; }\n",
+          "suffix": "    if (event.key === \"ArrowDown\" || event.key === \"ArrowUp\") {\n      event.preventDefault();\n      this.selection += event.key === \"ArrowDown\" ? 1 : -1;\n      if (this.visible.len"
+        },
+        {
+          "from": 41567,
+          "before": "",
+          "after": "    const vault = this.app.vault, root = vault.rootPath, owner = kind === \"files\" ? null : vault.getAdapterOwner(), leaf = kind === \"files\" ? null : this.app.workspace.activeLeaf, view = leaf?.view;\n    const sourceEditor = kind === \"files\" ? null : this.app.workspace.activeEditor, sourceState = sourceEditor?.editor.cm.state, sourceFile = sourceEditor?.file, sourcePath = sourceFile?.path;\n",
+          "to": 41567,
+          "prefix": "o-/, \"move-tab-to-\").replace(/^dock-/, \"dock-tab-\"))]);\n    for (const { id } of tabCloseCommands) { paneCommands.add(id); }\n    paneCommands.add(\"workspace:toggle-stacked-tabs\");\n",
+          "suffix": "    this.items = kind === \"files\"\n      ? this.switcherItems()\n      : this.app.commands.status().filter(command => command.enabled && (kind !== \"pane\" || paneCommands.has(command."
+        },
+        {
+          "from": 41630,
+          "before": "      : this.app.commands.status().filter(command => command.enabled && (kind !== \"pane\" || paneCommands.has(command.id))).map(command => ({\n        id: command.id, name: command.name, detail: pickerShortcutLabels(this.app.hotkeyManager, command.id).join(\" / \"),\n        action: async () => { await this.app.commands.execute(command.id); },\n      }));\n",
+          "after": "      : this.app.commands.status().filter(command => command.enabled && (kind !== \"pane\" || paneCommands.has(command.id))).flatMap(command => {\n        const registered = this.app.commands.commands[command.id], editor = sourceEditor;\n        if (!registered) { return []; }\n        const commandCurrent = commandChoiceUnchanged(registered);\n        const current = (): boolean => this.app.vault === vault && vault.rootPath === root && vault.getAdapterOwner() === owner && !this.app.changingVault && this.app.workspace.activeLeaf === leaf\n          && leaf?.view === view && commandCurrent() && this.app.commands.commands[command.id] === registered && Boolean(doc.defaultView && !doc.defaultView.closed)\n          && (kind !== \"commands\" || this.app.core.isEnabled(\"command-palette\"))\n          && this.app.workspace.activeEditor === editor && (!editor || editor.file === sourceFile && sourceFile?.path === sourcePath && (!sourcePath || vault.getFileByPath(sourcePath) === sourceFile)\n            && editor.editor.cm.state.doc === sourceState?.doc && editor.editor.cm.state.selection === sourceState?.selection);\n        return [{ id: command.id, name: command.name, detail: pickerShortcutLabels(this.app.hotkeyManager, command.id).join(\" / \"), action: async () => {\n          if (!current()) { throw new Error(\"This command result belongs to a changed context. Open the palette again.\"); }\n          if (kind === \"commands\" && root) { rememberCommandChoice(this.app, command.id); }\n          if (!current()) { throw new Error(\"The command context changed before execution. Open the palette again.\"); }\n          await this.app.commands.execute(command.id, { command: registered, current });\n        } }];\n      });\n",
+          "to": 41982,
+          "prefix": " (const { id } of tabCloseCommands) { paneCommands.add(id); }\n    paneCommands.add(\"workspace:toggle-stacked-tabs\");\n    this.items = kind === \"files\"\n      ? this.switcherItems()\n",
+          "suffix": "    if (kind === \"commands\") {\n      const pinned = this.app.core.state(\"command-palette\").settings.pinned;\n      if (pinned !== null && (!Array.isArray(pinned) || !pinned.every(id"
+        },
+        {
+          "from": 42090,
+          "before": "      if (pinned !== null && (!Array.isArray(pinned) || !pinned.every(id => typeof id === \"string\"))) {\n        throw new Error(\"Pinned commands must be an array of command identifiers or null.\");\n      }\n      const order = new Map<string, number>((pinned ?? []).map((id, index) => [id, index]));\n      this.items.forEach(item => { item.pinned = order.has(item.id); });\n      this.items.sort((left, right) => (order.get(left.id) ?? Infinity) - (order.get(right.id) ?? Infinity) || left.name.localeCompare(right.name));\n",
+          "after": "      this.items = commandPaletteOrder(this.items, pinned, root ? this.app.loadLocalStorage(\"recent-commands\") : null);\n      this.items.forEach(item => { item.pinned = Array.isArray(pinned) && pinned.includes(item.id); });\n",
+          "to": 42610,
+          "prefix": "sync () => { await this.app.commands.execute(command.id); },\n      }));\n    if (kind === \"commands\") {\n      const pinned = this.app.core.state(\"command-palette\").settings.pinned;\n",
+          "suffix": "    }\n    this.renderResults();\n    this.picker.showModal();\n    this.input.focus();\n  }\n\n  private switcherItems(): PickerItem[] {\n    const root = this.app.vault.rootPath;\n    if"
+        },
+        {
+          "from": 48382,
+          "before": "",
+          "after": "    const commands = this.picker.dataset.picker === \"commands\";\n",
+          "to": 48382,
+          "prefix": "tError(error);\n    }\n  }\n\n  private renderResults(selectedId?: string): void {\n    const query = this.input.value.trim();\n    const files = this.picker.dataset.picker === \"files\";\n",
+          "suffix": "    if (!files) {\n      for (const item of this.items) { item.detail = pickerShortcutLabels(this.app.hotkeyManager, item.id).join(\" / \"); }\n    }\n    const recentOnly = this.picker"
+        },
+        {
+          "from": 48601,
+          "before": "    const scored = this.items.filter(item => recentOnly ? item.recent !== undefined && !item.downranked : query.length > 0 || item.alias === undefined && item.bookmark === undefined)\n",
+          "after": "    const scored = commands ? commandMatches(this.items, query).map(({ item, match }, index) => {\n      item.commandMatches = match.matches;\n      return { item, index, score: -match.score };\n    }) : this.items.filter(item => recentOnly ? item.recent !== undefined && !item.downranked : query.length > 0 || item.alias === undefined && item.bookmark === undefined)\n",
+          "to": 48784,
+          "prefix": " of this.items) { item.detail = pickerShortcutLabels(this.app.hotkeyManager, item.id).join(\" / \"); }\n    }\n    const recentOnly = this.picker.dataset.picker === \"files\" && !query;\n",
+          "suffix": "      .map((item, index) => ({ item, index, score: recentOnly ? item.recent ?? null : matchScore(item.alias === undefined && item.bookmark === undefined ? `${item.name} ${item.deta"
+        },
+        {
+          "from": 51332,
+          "before": "      const ranges = pickerMatchRanges(ordinary ? `${item.name} ${item.detail}` : item.name, query);\n      appendPickerText(name, item.name, ranges);\n",
+          "after": "      const ranges = commands ? item.commandMatches ?? [] : pickerMatchRanges(ordinary ? `${item.name} ${item.detail}` : item.name, query);\n      const colon = commands ? item.name.indexOf(\": \") : -1;\n      if (colon >= 0) {\n        const prefix = document.createElement(\"span\"); prefix.className = \"suggestion-prefix\";\n        appendPickerText(prefix, item.name.slice(0, colon + 2), ranges); name.append(prefix);\n        appendPickerText(name, item.name.slice(colon + 2), ranges, colon + 2);\n      } else { appendPickerText(name, item.name, ranges); }\n",
+          "to": 51482,
+          "prefix": "ent.createElement(\"span\");\n      name.className = \"suggestion-title\";\n      name.title = item.name;\n      const ordinary = item.alias === undefined && item.bookmark === undefined;\n",
+          "suffix": "      const detail = document.createElement(\"span\");\n      detail.className = \"suggestion-note\";\n      detail.title = item.detail;\n      if (files) { appendPickerText(detail, item."
+        },
+        {
+          "from": 52787,
+          "before": "        pinned.textContent = \"Pinned\";\n",
+          "after": "        if (commands) { pinned.classList.add(\"suggestion-flair\"); pinned.setAttribute(\"aria-label\", \"Pinned\"); pinned.append(icon(\"pin\")); }\n        else { pinned.textContent = \"Pinned\"; }\n",
+          "to": 52826,
+          "prefix": "Bookmark\";\n        row.appendChild(bookmark);\n      }\n      if (item.pinned) {\n        const pinned = document.createElement(\"span\");\n        pinned.className = \"suggestion-note\";\n",
+          "suffix": "        row.appendChild(pinned);\n      }\n      const owned = (): boolean => this.picker.open && row.isConnected && row.parentElement === this.results && this.visible[index] === ite"
+        }
+      ]
+    },
+    {
+      "path": "client/markdown.ts",
+      "beforeSha256": "908902428745fe2fafb99e061c65d55bd6a64d3d9ddcb871db49b59002b400af",
+      "afterSha256": "acbcabf31c9b4e7456d23925b1350194b6a0c3a78078f47084ae55de4cf433bb",
+      "edits": [
+        {
+          "from": 22243,
+          "before": "export function convertMarkdownFormats(content: string, formats: readonly MarkdownFormatConversion[], resolve: (id: string) => { link: string; title: string } | null = () => null): { content: string; replacements: number } {\n",
+          "after": "export function convertMarkdownFormats(content: string, formats: readonly MarkdownFormatConversion[], resolve: (id: string) => { link: string; title: string; format?: (alias?: string) => string } | null = () => null): { content: string; replacements: number } {\n",
+          "to": 22468,
+          "prefix": "s\", \"bear-highlights\",\n  \"zettelkasten-links\", \"zettelkasten-aliases\", \"frontmatter\",\n] as const;\nexport type MarkdownFormatConversion = typeof markdownFormatConversions[number];\n\n",
+          "suffix": "  if (formats.some(format => !markdownFormatConversions.includes(format))) {\n    throw new Error(\"An unknown Markdown conversion was selected.\");\n  }\n  const selected = new Set(for"
+        },
+        {
+          "from": 24538,
+          "before": "",
+          "after": "      if (destination.format) {\n        const link = destination.format(format === \"zettelkasten-aliases\" ? alias : undefined);\n        if (typeof link !== \"string\" || !link || /[\\r\\n]/.test(link)) { throw new Error(\"The numeric-link formatter must return one nonempty link.\"); }\n        return replacement(original, link);\n      }\n",
+          "to": 24538,
+          "prefix": "riginal: string, id: string) => {\n      const destination = resolve(id);\n      if (!destination) { return original; }\n      const alias = destination.title.replace(id, \"\").trim();\n",
+          "suffix": "      if (!destination.link || /[#^[\\]|\\r\\n]/.test(destination.link) || format === \"zettelkasten-aliases\" && /[[\\]|\\r\\n]/.test(alias)) {\n        throw new Error(\"The numeric-link d"
+        }
+      ]
+    },
+    {
+      "path": "tests/picker-modal-polish.test.mjs",
+      "beforeSha256": "67f8d967c5ddf5ffa405dcbda1b5e311178319f3ff467b640dc6471881e1c37d",
+      "afterSha256": "01934cdf65177c0ab1d1198d53b97bbd523c43d687bf30dc7cb548dca1bfedcb",
+      "edits": [
+        {
+          "from": 11041,
+          "before": "",
+          "after": "  const owner = {};\n",
+          "to": 11041,
+          "prefix": "ented = true; }, stopPropagation() { this.stopped = true; }, ...options }; }\nfunction pickerFixture(commands = []) {\n  const document = environment(), executed = [], created = [];\n",
+          "suffix": "  const hotkeyManager = new HotkeyManager({ dispatch: () => false });\n  const picker = Object.create(DesktopUI.prototype);\n  Object.assign(picker, {\n    app: { hotkeyManager, comma"
+        },
+        {
+          "from": 11190,
+          "before": "    app: { hotkeyManager, commands: { status: () => commands.map(command => ({ enabled: true, ...command })), execute: async id => executed.push(id) }, core: { state: () => ({ settings: { pinned: [] } }) } },\n",
+          "after": "    app: { hotkeyManager, vault: {rootPath: null, getAdapterOwner: () => owner}, workspace: {activeLeaf: {view: {}}}, commands: { commands: Object.fromEntries(commands.map(command => [command.id, command])), status: () => commands.map(command => ({ enabled: true, ...command })), execute: async id => executed.push(id) }, core: { isEnabled: () => true, state: () => ({ settings: { pinned: [] } }) } },\n",
+          "to": 11399,
+          "prefix": ", executed = [], created = [];\n  const hotkeyManager = new HotkeyManager({ dispatch: () => false });\n  const picker = Object.create(DesktopUI.prototype);\n  Object.assign(picker, {\n",
+          "suffix": "    picker: document.createElement(\"dialog\"), input: document.createElement(\"input\"), results: document.createElement(\"div\"), caption: document.createElement(\"h2\"), instructions: d"
+        },
+        {
+          "from": 20284,
+          "before": "  assert.deepEqual(f.picker.results.querySelectorAll(\".suggestion-highlight\").map(node => node.textContent), [\"Shift\"]);\n",
+          "after": "  assert.equal(f.picker.visible.length, 0, \"Shortcut labels remain auxiliary; the native palette matches command names.\");\n",
+          "to": 20405,
+          "prefix": "ers: [\"Alt\"], key: \"Q\" }]); f.picker.renderResults();\n  assert.deepEqual(labels(\"command\"), [\"Ctrl+Shift+L\", \"Alt+Q\"]);\n  f.picker.input.value = \"shift\"; f.picker.renderResults();\n",
+          "suffix": "  f.picker.input.value = \"\";\n  f.hotkeyManager.disableHotkeys(\"command\"); f.picker.renderResults(); assert.deepEqual(labels(\"command\"), []);\n  f.hotkeyManager.removeHotkeys(\"comman"
+        },
+        {
+          "from": 31830,
+          "before": "",
+          "after": "\ntest(\"palette inventory, native name matching and pin/recent precedence retain current shortcut auxiliaries\", async () => {\n  const commands = [{id: \"z\", name: \"Zed\"}, {id: \"r\", name: \"Recent\"}, {id: \"short\", name: \"Open note\"}, {id: \"long\", name: \"Open daily note\"}, {id: \"disabled\", name: \"Disabled\", enabled: false}];\n  const f = pickerFixture(commands), app = f.picker.app; app.vault.rootPath = \"palette\";\n  app.core.state = () => ({settings: {pinned: [\"z\", \"long\"]}}); let recent = [\"r\"]; app.loadLocalStorage = () => recent; app.saveLocalStorage = (_key, value) => {recent = value;};\n  f.hotkeyManager.addDefaultHotkeys(\"short\", [{modifiers: [\"Ctrl\"], key: \"Q\"}]);\n  f.picker.openPicker(\"commands\"); assert.deepEqual(f.picker.visible.map(item => item.id), [\"z\", \"long\", \"r\", \"short\"]);\n  assert.equal(f.picker.results.children[0].dataset.pinned, \"true\");\n  f.picker.input.value = \"open note\"; f.picker.renderResults(); assert.deepEqual(f.picker.visible.map(item => item.id), [\"short\", \"long\"]);\n  f.picker.input.value = \"Ctrl+Q\"; f.picker.renderResults(); assert.equal(f.picker.visible.length, 0);\n  f.picker.input.value = \"open note\"; f.picker.renderResults(); await f.picker.choose(0, false); assert.deepEqual(f.executed, [\"short\"]); assert.deepEqual(recent, [\"short\", \"r\"]);\n});\ntest(\"palette retained results refuse replacement command, source owner, active view and persistence reentrancy\", async () => {\n  for (const change of [\n    f => {f.picker.app.commands.commands.run = {id: \"run\", name: \"Replacement\"};},\n    f => {f.picker.app.vault.getAdapterOwner = () => ({});},\n    f => {f.picker.app.workspace.activeLeaf.view = {};},\n    f => {f.picker.app.vault.rootPath = \"different\";},\n    f => {f.document.defaultView.closed = true;},\n  ]) {\n    const f = pickerFixture([{id: \"run\", name: \"Run\"}]); f.picker.openPicker(\"commands\"); const offered = f.picker.items[0]; change(f);\n    await assert.rejects(offered.action(false), /changed context/); assert.deepEqual(f.executed, []);\n  }\n  const f = pickerFixture([{id: \"run\", name: \"Run\"}]); f.picker.app.vault.rootPath = \"palette\";\n  f.picker.app.loadLocalStorage = () => []; f.picker.app.saveLocalStorage = () => {f.picker.app.workspace.activeLeaf.view = {};};\n  f.picker.openPicker(\"commands\"); await assert.rejects(f.picker.items[0].action(false), /context changed/); assert.deepEqual(f.executed, []);\n});\ntest(\"palette editor result retains exact source, selection and file identity through public execution\", async () => {\n  for (const change of [editor => {editor.editor.cm.state = {...editor.editor.cm.state, doc: {}};}, editor => {editor.editor.cm.state = {...editor.editor.cm.state, selection: {}};}, editor => {editor.file = {path: \"Replacement.md\"};}]) {\n    const f = pickerFixture([{id: \"edit\", name: \"Editor action\", editorCallback() {}}]), file = {path: \"Source.md\"};\n    const editor = {editor: {cm: {state: {doc: {}, selection: {}}}}, file}; f.picker.app.workspace.activeEditor = editor;\n    f.picker.app.vault.getFileByPath = path => path === file.path ? file : null; f.picker.openPicker(\"commands\"); const offered = f.picker.items[0]; change(editor);\n    await assert.rejects(offered.action(false), /changed context/); assert.deepEqual(f.executed, []);\n  }\n});\ntest(\"palette Tab is contained while composed/default-handled keys retain their existing policy\", () => {\n  const f = pickerFixture([{id: \"run\", name: \"Run\"}]); f.picker.openPicker(\"commands\");\n  const tab = key(\"Tab\"); f.picker.onPickerKeyDown(tab); assert.equal(tab.defaultPrevented, true); assert.equal(f.document.activeElement, f.picker.input);\n  const composed = key(\"Tab\", {isComposing: true}); f.picker.onPickerKeyDown(composed); assert.equal(composed.defaultPrevented, false);\n});\r\ntest(\"palette category prefixes retain the complete literal label and original match offsets\", () => {\n  const f = pickerFixture([{id: \"format\", name: \"Editor: Bold Ω\"}]); f.picker.openPicker(\"commands\");\n  f.picker.input.value = \"bold\"; f.picker.renderResults();\n  const title = f.picker.results.querySelector(\".suggestion-title\");\n  assert.equal(title.textContent, \"Editor: Bold Ω\"); assert.equal(title.querySelector(\".suggestion-prefix\").textContent, \"Editor: \");\n  assert.deepEqual(title.querySelectorAll(\".suggestion-highlight\").map(node => node.textContent), [\"Bold\"]);\n});\n\ntest(\"generic palette actions retain the pre-inventory document and selection lease\", async () => {\n  for (const phase of [\"during-inventory\", \"after-offer\"]) {\n    const f = pickerFixture([{id: \"format\", name: \"Format\", checkCallback: () => true}]), file = {path: \"Source.md\"};\n    const editor = {editor: {cm: {state: {doc: {}, selection: {}}}}, file}; f.picker.app.workspace.activeEditor = editor;\n    f.picker.app.vault.getFileByPath = path => path === file.path ? file : null;\n    const status = f.picker.app.commands.status;\n    if (phase === \"during-inventory\") f.picker.app.commands.status = () => {editor.editor.cm.state = {...editor.editor.cm.state, doc: {}}; return status();};\n    f.picker.openPicker(\"commands\"); const offered = f.picker.items[0];\n    if (phase === \"after-offer\") editor.editor.cm.state = {...editor.editor.cm.state, selection: {}};\n    let error; try {await offered.action(false);} catch (issue) {error = issue;}\n    assert.deepEqual(f.executed, [], phase + \" must not retarget a generic editor command\"); assert.match(error?.message ?? \"\", /changed context/);\n  }\n});\r\n",
+          "to": 31830,
+          "prefix": ".modal-close-button\"));\n  modal.close(); assert.equal(active.activeElement, before); assert.ok([...active.defaultView.listeners.values()].every(listeners => !listeners.size));\n});\n",
+          "suffix": ""
+        }
+      ]
+    }
+  ]
+}

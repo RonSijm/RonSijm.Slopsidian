@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-pure-model-delta",
+  "issue": "Slopsidian-v16.14.23",
+  "privateRoot": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c",
+  "baseline": {
+    "sourceFingerprint": "48b2424b9cc48a7c04bdbdf1df695185be31225a275928753f886e83bb110429",
+    "sourceInputs": 1389
+  },
+  "changedFiles": [
+    {
+      "path": "client/markdown-context.ts",
+      "baseline": {
+        "exists": false,
+        "raw": null,
+        "normalized": null
+      },
+      "final": {
+        "bytes": 13947,
+        "raw": "017fd7c12f1651142394b7ad0fad5f3876da98af8935a1a21f2cef7657b17b3a",
+        "normalized": "017fd7c12f1651142394b7ad0fad5f3876da98af8935a1a21f2cef7657b17b3a"
+      }
+    },
+    {
+      "path": "tests/markdown-context.test.mjs",
+      "baseline": {
+        "exists": false,
+        "raw": null,
+        "normalized": null
+      },
+      "final": {
+        "bytes": 15399,
+        "raw": "7b921b92739532178e3e487a256f4db1b0f64d9ad84bf7509eed19009c670e75",
+        "normalized": "7b921b92739532178e3e487a256f4db1b0f64d9ad84bf7509eed19009c670e75"
+      }
+    }
+  ],
+  "API": "markdownContextAt(text:string,offset:number):MarkdownContextToken|null. Raw UTF-16 full-owner and native edit spans; optional wiki, href, semantic target:{path,subpath}, exact footnote definition span. Native pointer endpoints prefer the left owner; caller receives detached copies.",
+  "implementation": [
+    "Actual GFM Lezer syntax plus scoped wiki grammar; shared metadata supplies tags, references, footnotes and exclusions",
+    "Full/collapsed/shortcut reference labels resolve the first accepted case-folded/space-normalized definition; original label text preserved; reference edit ranges never jump into definitions",
+    "Canonical structured internal target uses existing parseLinktext before independent native display decoding, preserving encoded reserved characters and literal percents",
+    "Comments are parsed through equal-width non-syntax views, and grammar-owned code/HTML-attribute/YAML comment openers cannot hide later links",
+    "No UI/controller/shared-file/default-test-list changes"
+  ],
+  "validation": {
+    "focusedTests": 46,
+    "pass": 46,
+    "fail": 0,
+    "dedicatedModelTests": 28,
+    "existingCRLFStructureTests": 18,
+    "typecheckExit": 0,
+    "nativeDeclaredPortCases": 18,
+    "selectedNativeMethods": 2,
+    "exactNativeHelpers": 6,
+    "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+    "hostsLaunched": 0
+  },
+  "retainedAttempts": [
+    "First test-file parse failed due a fixture string delimiter; exact preimage and raw log retained",
+    "Stub feature baseline had 19 groups, 17 failed and 2 passed; it is not claimed to be an old-app runtime comparison",
+    "Additional tests expanded the final dedicated suite to 28 groups",
+    "One intermediate comment-mask counterexample failed and was corrected without deleting its raw log",
+    "First TSC reported the generic Parser.configure type error and dependent callback typing; final TSC is clean",
+    "Native ports1 passed on an intermediate model; only ports2 is bound to the final model SHA",
+    "Inline HTML-comment investigation passed; it is not labelled a reproduced product bug"
+  ],
+  "registration": [
+    "tests/markdown-context.test.mjs"
+  ],
+  "limits": [
+    "Native comparison executes source-bound selected methods with explicitly declared grammar/cache ports, not the original full lexer or full application",
+    "Full Source/Live Preview/Reading bindings, menu actions, lifecycle/target leases and actual hidden runtime acceptance remain Root-owned",
+    "Original native reference links retain external-ref-link type even for relative destinations; no external delivery occurs in this pure model",
+    "Graph coverage remains unknown; exact worktree is unindexed and allowed-root policy rejected indexing. Focused source reads were used without policy changes."
+  ],
+  "files": [
+    {
+      "path": "red-tests.log",
+      "bytes": 1315,
+      "sha256": "4020d8479e64bce36d83ace9dc4486f7ea455513b6b258f8b0822b84ced6c4c2"
+    },
+    {
+      "path": "test-before-syntax-correction.mjs",
+      "bytes": 10335,
+      "sha256": "4f53b420853d1924bed726bc2e461e205c5be68f3a8e711e6f8c7b71471af499"
+    },
+    {
+      "path": "red-tests-2.log",
+      "bytes": 21072,
+      "sha256": "c4ce61ae82661248a2d2fa3904a84d0ef8237936d33340819aef28e918ace11a"
+    },
+    {
+      "path": "grammar-probe.mjs",
+      "bytes": 997,
+      "sha256": "a0d1df2ddd93dcbe45e59d707413481a97c679af0a8a50a4a4a4ae4f88d599dd"
+    },
+    {
+      "path": "grammar-probe.log",
+      "bytes": 3382,
+      "sha256": "357028e9aff2c6ee69bdd0be3c52d84534d3add1c0b5b8bc568007dbfe8d158c"
+    },
+    {
+      "path": "green-attempt-1.log",
+      "bytes": 2123,
+      "sha256": "1fe79110025ad8b28603edeb6ba06aec144b01a90990b0430919ec1c7fe893b0"
+    },
+    {
+      "path": "green-attempt-2.log",
+      "bytes": 3753,
+      "sha256": "0f1c0e19e8900cb3d5a3955766e7d3428319c737db7e510d0d21854170441e13"
+    },
+    {
+      "path": "green-attempt-3.log",
+      "bytes": 2720,
+      "sha256": "8b8a3f8a6ec52339dfeb6c93c33702689458553827e363601388393341f2a266"
+    },
+    {
+      "path": "green-attempt-4.log",
+      "bytes": 2829,
+      "sha256": "ebef63be69c76ede70825e8c3cb9f96d69d92c6e5906558441926c4e9e63c83c"
+    },
+    {
+      "path": "green-attempt-5.log",
+      "bytes": 3138,
+      "sha256": "13e438a000edcfc9e7f569e86b9420db197bf8989264ce3e736dad61e27fef7e"
+    },
+    {
+      "path": "inline-html-comment-counterexample.log",
+      "bytes": 3142,
+      "sha256": "7a4587514218c3edd6b647eb6b76375d4cd0a3c71870eff843c7c474031e86da"
+    },
+    {
+      "path": "typecheck-1.log",
+      "bytes": 201,
+      "sha256": "3c230c12648642a586decdb5b025a10e1080753c994034f5b9dd59a592c84adc"
+    },
+    {
+      "path": "typecheck-2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "typecheck-3.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "typecheck-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "focused-final.log",
+      "bytes": 4991,
+      "sha256": "9d067c9c6ddbbd9d853a5ac36cf98651352f1d43d2b12c3021c769e80186962c"
+    },
+    {
+      "path": "native-comparison.mjs",
+      "bytes": 9533,
+      "sha256": "d19e8ef341dfe79f8e9a429a2c3f789fb852408ed71bd1b075c953c2639bf753"
+    },
+    {
+      "path": "native-comparison-v1.mjs",
+      "bytes": 9494,
+      "sha256": "42b115d3608281bf89ef2bf88414210a1290480461ed340425cf6de606cd0d75"
+    },
+    {
+      "path": "native-ports-1.log",
+      "bytes": 160,
+      "sha256": "22cff9c5c320944404ca87b38dca2bdd9193684cf1dbcee56dd22f4097633525"
+    },
+    {
+      "path": "native-ports-1/report.json",
+      "bytes": 14272,
+      "sha256": "a8b8a5004c811bdbf46115531e07493edde19fce83042974c59b861fc5cf48ce"
+    },
+    {
+      "path": "native-ports-1/selected-reference.json",
+      "bytes": 4453,
+      "sha256": "f433279d2a1da22259fa5b62e2381212ac09617652437063e9abf6be07de04a8"
+    },
+    {
+      "path": "native-ports-1/executed-native-comparison.mjs",
+      "bytes": 9494,
+      "sha256": "42b115d3608281bf89ef2bf88414210a1290480461ed340425cf6de606cd0d75"
+    },
+    {
+      "path": "native-ports-2.log",
+      "bytes": 160,
+      "sha256": "e11e970573ac06e47d43b5e54c540d7807cadb34daf2f6416392badf10cb3879"
+    },
+    {
+      "path": "native-ports-2/report.json",
+      "bytes": 15110,
+      "sha256": "8a36d1297d1b7e1529cb42320fc4f3aa7eaef324a9017a6eb36b0b117f6cfc86"
+    },
+    {
+      "path": "native-ports-2/selected-reference.json",
+      "bytes": 4453,
+      "sha256": "f433279d2a1da22259fa5b62e2381212ac09617652437063e9abf6be07de04a8"
+    },
+    {
+      "path": "native-ports-2/executed-native-comparison.mjs",
+      "bytes": 9533,
+      "sha256": "d19e8ef341dfe79f8e9a429a2c3f789fb852408ed71bd1b075c953c2639bf753"
+    },
+    {
+      "path": "native-ports-2/subject.mjs",
+      "bytes": 41801,
+      "sha256": "eeb92309cd061cd8c41cb24356dba77490519b00c412693f8a311addfb7015d3"
+    },
+    {
+      "path": "freeze.mjs",
+      "bytes": 5564,
+      "sha256": "0349e92585a0bc738cb49027c0dac9122d0c5875be4b5518b8473681f44072e8"
+    }
+  ]
+}

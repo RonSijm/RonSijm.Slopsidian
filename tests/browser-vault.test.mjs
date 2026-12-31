@@ -14,12 +14,17 @@ let definitions;
 let legacyIds;
 let parsePropertyValue;
 let inferPropertyType;
+let Vault;
+let VaultConfiguration;
+let clientHost;
 before(async () => {
   await mkdir(join(root, ".runtime"), { recursive: true });
   directory = await mkdtemp(join(root, ".runtime", "browser-tests-"));
   const entry = join(directory, "browser-vault.mjs");
-  await build({ stdin: { contents: 'export { BrowserVault } from "./client/browser-vault"; export { parsePropertyValue, inferPropertyType } from "./client/property-types";', resolveDir: root }, outfile: entry, bundle: true, platform: "node", format: "esm", packages: "external", logLevel: "silent" });
-  ({ BrowserVault, parsePropertyValue, inferPropertyType } = await import(pathToFileURL(entry).href));
+  await build({ stdin: { contents: 'export { BrowserVault } from "./client/browser-vault"; export { Vault } from "./client/vault"; export { VaultConfiguration } from "./client/configuration"; export { configureBrowserHost } from "./client/contracts"; export { parsePropertyValue, inferPropertyType } from "./client/property-types";', resolveDir: root }, outfile: entry, bundle: true, platform: "node", format: "esm", packages: "external", logLevel: "silent" });
+  const module = await import(pathToFileURL(entry).href);
+  ({ BrowserVault, Vault, VaultConfiguration, parsePropertyValue, inferPropertyType } = module);
+  module.configureBrowserHost({ request: (path, method, body) => clientHost.request(path, method, body) });
   const host = await startHost();
   try {
     const snapshot = await (await host.request("/api/core")).json();
@@ -122,6 +127,549 @@ async function fixture() {
 }
 function data(response) { assert.equal(response.status, 200, response.error); return response.value; }
 
+function locatorAlias(file, folder) {
+  file.isSameEntry = async function(other) { return this.root === other.root && this.name === other.name; };
+  file.getFile = () => DiskFile.prototype.getFile.call(folder.children.get(file.name));
+  return file;
+}
+
+function recreateSameBytes(folder,name) {
+  const previous = folder.children.get(name), replacement = new DiskFile(name,folder.root);
+  replacement.set(previous.bytes); replacement.modified = previous.modified + 100;
+  folder.children.set(name,locatorAlias(replacement,folder)); return replacement;
+}
+
+test("browser public adapter raw text retains leading BOMs while ordinary Vault stays logical", async () => {
+  const { host, folder } = await fixture(); clientHost = host; const vault = new Vault(async () => {}); vault.setSnapshot(data(await host.request("/api/vault")));
+  for (const path of ["Raw.md", ".adapter-raw/Raw.txt"]) {
+    const original = "\ufeff\ufeffRaw Ω\r\nEmbedded \ufeff marker\n", stored = await put(folder, path, original); await vault.refresh();
+    assert.equal(await vault.adapter.read(path), original);
+    const file = vault.getFileByPath(path); if (file) assert.equal(await vault.read(file), original.slice(1));
+    let seen; const expected = original.replace("Raw", "Processed");
+    assert.equal(await vault.adapter.process(path, text => { seen = text; return text.replace("Raw", "Processed"); }), expected);
+    assert.equal(seen, original); assert.deepEqual(stored.bytes, new TextEncoder().encode(expected));
+    await vault.adapter.write(path, "Exact replacement Ω\r\n");
+    assert.deepEqual(stored.bytes, new TextEncoder().encode("Exact replacement Ω\r\n"), "an explicit adapter write may remove every old leading BOM");
+    await vault.adapter.write(path, "\ufeff\ufeffExplicit markers Ω\n");
+    assert.deepEqual(stored.bytes, new TextEncoder().encode("\ufeff\ufeffExplicit markers Ω\n"));
+  }
+});
+
+test("browser adapter BOM-only append boundaries and process no-op keep exact stored bytes", async () => {
+  const { host, folder } = await fixture(); clientHost = host; const vault = new Vault(async () => {}); vault.setSnapshot(data(await host.request("/api/vault"))); const path = ".adapter-raw/Boundaries.txt";
+  for (const original of ["", "\ufeff", "\ufeff\ufeff", "\ufeffText\r\n"]) for (const addition of ["", "\ufeffSuffix Ω\r\n", "\ufeff\ufeff"]) {
+    const stored = await put(folder, path, original); await vault.adapter.append(path, addition);
+    assert.deepEqual(stored.bytes, new TextEncoder().encode(original + addition), "append must not coalesce an old BOM with a BOM supplied as new data");
+    const modified = stored.modified; assert.equal(await vault.adapter.process(path, text => text), original + addition); assert.equal(stored.modified, modified, "raw identity callback is a no-op");
+  }
+  const stored = await put(folder, path, "\ufeff"); assert.equal(await vault.adapter.process(path, text => text.slice(1)), ""); assert.equal(stored.bytes.length, 0, "callback may remove the final marker");
+});
+
+test("browser public adapter raw writes retain configuration, stale-version and queued-owner guards", async () => {
+  const { host, folder } = await fixture(); clientHost = host;
+  const vault = new Vault(async () => {}, undefined, key => configuration.get("app", key), undefined, (root, path) => configuration.adapterChanged(root, path)), configuration = new VaultConfiguration({ vault }); vault.setSnapshot(data(await host.request("/api/vault")));
+  const preferences = { rawAdapter: "before", future: { retain: [true, "Ω"] } }, storedApp = await put(folder, ".obsidian/app.json", "\ufeff" + JSON.stringify(preferences)); await configuration.read("app");
+  const replacement = JSON.stringify({ ...preferences, rawAdapter: "after" }) + "\r\n"; await vault.adapter.write(".obsidian/app.json", replacement);
+  assert.deepEqual(storedApp.bytes, new TextEncoder().encode(replacement)); assert.deepEqual(configuration.get("app", "future"), preferences.future); assert.equal(configuration.get("app", "rawAdapter"), "after");
+  const original = "\ufeffStored Ω\r\n", newer = "\ufeffExternal replacement Ω\n", stored = await put(folder, "Raw-owner.txt", original); await vault.refresh();
+  await assert.rejects(vault.adapter.process("Raw-owner.txt", text => { assert.equal(text, original); stored.set(newer); return text + "blocked"; }), /changed|conflict|version|replaced/i); assert.deepEqual(stored.bytes, new TextEncoder().encode(newer));
+  let release, entered, called = false; const started = new Promise(resolve => { entered = resolve; }), gate = new Promise(resolve => { release = resolve; });
+  const holding = vault.enqueueFileOperation("Raw-owner.txt", () => { entered(); return gate; }); await started;
+  const queued = vault.adapter.process("Raw-owner.txt", text => { called = true; return text + "blocked"; }); vault.beginSelection(); release(); await holding;
+  await assert.rejects(queued, /selected vault changed/i); assert.equal(called, false); assert.deepEqual(stored.bytes, new TextEncoder().encode(newer));
+});
+
+test("browser raw adapter counts every leading BOM byte at the hidden text limit without partial writes", { timeout: 30000 }, async () => {
+  const { host, folder } = await fixture(); clientHost = host;
+  const vault = new Vault(async () => {}); vault.setSnapshot(data(await host.request("/api/vault")));
+  const path = ".adapter-limit.txt", raw = "\ufeff\ufeff" + "x".repeat(16 * 1024 * 1024 - 6), stored = await put(folder, path, raw);
+  assert.equal(await vault.adapter.read(path), raw);
+  const modified = stored.modified; let observed;
+  assert.equal(await vault.adapter.process(path, value => { observed = value; return value; }), raw); assert.equal(observed, raw); assert.equal(stored.modified, modified);
+  await assert.rejects(vault.adapter.append(path, "\ufeff"), /16 MiB/);
+  assert.equal(stored.modified, modified); assert.deepEqual(stored.bytes, new TextEncoder().encode(raw));
+  const oversized = await put(folder, path + ".oversized", raw + "\ufeff"); let called = false;
+  await assert.rejects(vault.adapter.process(path + ".oversized", () => { called = true; return "blocked"; }), /16 MiB/);
+  assert.equal(called, false); assert.equal(oversized.bytes.length, stored.bytes.length + 3);
+});
+
+test("browser ordinary save rejects an aliased same-byte replacement before closing its stream", async () => {
+  const {host,folder} = await fixture(), original = locatorAlias(await put(folder,"Save.md","Original"),folder), writable = original.createWritable.bind(original);
+  original.createWritable = async () => { const stream = await writable(); return {...stream,write:async bytes=>{await stream.write(bytes);recreateSameBytes(folder,"Save.md");}}; };
+  const response = await host.request("/api/file","PUT",{path:"Save.md",content:"Must not publish",version:createHash("sha256").update("Original").digest("hex")});
+  assert.equal(response.status,409); assert.equal(await (await folder.getFileHandle("Save.md")).getFile().then(f=>f.text()),"Original");
+});
+
+test("browser permanent deletion retains an aliased same-byte replacement during inventory refresh", async () => {
+  const {host,folder,id} = await fixture(); locatorAlias(await put(folder,"Delete.md","Keep replacement"),folder);
+  const entries = folder.entries.bind(folder); let armed = true;
+  folder.entries = async function*(){if(armed){armed=false;recreateSameBytes(folder,"Delete.md");}yield* entries();};
+  const response = await host.request("/api/files/delete","POST",{root:id,path:"Delete.md",version:createHash("sha256").update("Keep replacement").digest("hex")});
+  assert.equal(response.status,409); assert.equal(await (await folder.getFileHandle("Delete.md")).getFile().then(f=>f.text()),"Keep replacement");
+});
+
+test("browser folder move retains a same-byte source replacement and reports its verified destination", async () => {
+  const {host,folder,id} = await fixture(), source = await folder.getDirectoryHandle("From",{create:true}), original = locatorAlias(await put(source,"Child.bin",new Uint8Array([0,255,42])),source), lookup = folder.getDirectoryHandle.bind(folder);
+  folder.getDirectoryHandle = async (name,options)=>{const dir=await lookup(name,options); if(name==="To"&&!dir.injected){dir.injected=true;const get=dir.getFileHandle.bind(dir);dir.getFileHandle=async(name,options)=>{const file=await get(name,options);if(options?.create&&!file.injected){file.injected=true;const writable=file.createWritable.bind(file);file.createWritable=async()=>{const stream=await writable();return{...stream,close:async()=>{await stream.close();recreateSameBytes(source,"Child.bin");}};};}return file;};}return dir;};
+  const hash=createHash("sha256").update(original.bytes).digest("hex"),response=await host.request("/api/files/folders/rename","POST",{root:id,path:"From",newPath:"To",manifest:[{path:"From/Child.bin",version:hash}],folders:[],edits:[]});
+  assert.equal(response.status,500);assert.match(response.error,/copied to 'To'.*source could not be fully removed/);
+  assert.deepEqual((await source.getFileHandle("Child.bin")).bytes,original.bytes);assert.deepEqual((await (await lookup("To")).getFileHandle("Child.bin")).bytes,original.bytes);
+});
+
+test("browser folder copy rollback retains a recreated same-byte output after a later copy fails", async () => {
+  const {host,folder,id}=await fixture(),source=await folder.getDirectoryHandle("From",{create:true});await put(source,"A.bin",new Uint8Array([0,1]));await put(source,"B.bin",new Uint8Array([2,3]));
+  const lookup=folder.getDirectoryHandle.bind(folder);
+  folder.getDirectoryHandle=async(name,options)=>{const dir=await lookup(name,options);if(name==="To"&&!dir.injected){dir.injected=true;const get=dir.getFileHandle.bind(dir);dir.getFileHandle=async(name,options)=>{const file=await get(name,options);locatorAlias(file,dir);if(name==="B.bin"&&options?.create){file.createWritable=async()=>({write:async()=>{recreateSameBytes(dir,"A.bin");},close:async()=>{throw new DOMException("Later copy failed","QuotaExceededError");},abort:async()=>{}});}return file;};}return dir;};
+  const response=await host.request("/api/files/copy","POST",{root:id,path:"From",newPath:"To",kind:"folder"});
+  assert.equal(response.status,500);assert.match(response.error,/changed or unremovable copies were retained/);const target=await lookup("To");assert.deepEqual((await target.getFileHandle("A.bin")).bytes,new Uint8Array([0,1]));assert.ok(!target.children.has("B.bin"));assert.equal(source.children.size,2);
+});
+
+test("browser theme rollback preserves a recreated same-byte acknowledged stylesheet", async () => {
+  const {host,folder,id}=await fixture(),base=".obsidian/themes/Witness",oldCss="body{color:red}",newCss="body{color:blue}",manifest='{"name":"Witness","version":"1"}',sha=text=>createHash("sha256").update(text).digest("hex");
+  const css=await put(folder,base+"/theme.css",oldCss),file=await put(folder,base+"/manifest.json",manifest),theme=await directoryHandle(folder,base);locatorAlias(css,theme);
+  file.createWritable=async()=>({write:async()=>{recreateSameBytes(theme,"theme.css");},close:async()=>{throw new DOMException("Manifest publication failed","QuotaExceededError");},abort:async()=>{}});
+  const response=await host.request("/api/appearance/theme","PUT",{root:id,name:"Witness",cssBase64:Buffer.from(newCss).toString("base64"),manifestBase64:Buffer.from('{"name":"Witness","version":"2"}').toString("base64"),expectedVersion:sha(oldCss),expectedManifestVersion:sha(manifest)});
+  assert.equal(response.status,500);assert.match(response.error,/Rollback is incomplete/);assert.equal(await (await theme.getFileHandle("theme.css")).getFile().then(f=>f.text()),newCss);assert.equal(await file.getFile().then(f=>f.text()),manifest);
+});
+
+test("browser plugin update rollback preserves a recreated same-byte acknowledged script", async () => {
+  const {host,folder,id}=await fixture(),name="witness-plugin",api="/api/community-plugins/"+name,before=browserCommunityBundle(name),after=browserCommunityBundle(name,"2.0.0");
+  data(await host.request(api,"POST",{root:id,...before.request}));const installed=data(await host.request(api+"?"+new URLSearchParams({root:id}))),plugin=await directoryHandle(folder,".obsidian/plugins/"+name),main=await plugin.getFileHandle("main.js"),manifest=await plugin.getFileHandle("manifest.json");locatorAlias(main,plugin);
+  manifest.createWritable=async()=>({write:async()=>{recreateSameBytes(plugin,"main.js");},close:async()=>{throw new DOMException("Manifest publication failed","QuotaExceededError");},abort:async()=>{}});
+  const response=await host.request(api,"POST",{root:id,...after.request,version:installed.version});assert.equal(response.status,500);assert.match(response.error,/rollback\/cleanup is incomplete/);assert.deepEqual((await plugin.getFileHandle("main.js")).bytes,new Uint8Array(after.code));assert.deepEqual(manifest.bytes,new Uint8Array(before.manifest));
+});
+
+test("browser configuration writes reject same-byte locator replacement after their request baseline is read", async () => {
+  const {host,folder,id}=await fixture(),file=await put(folder,".obsidian/app.json",'{"future":true}'),parent=await directoryHandle(folder,".obsidian");locatorAlias(file,parent);const sha=createHash("sha256").update(file.bytes).digest("hex");
+  const values={get future(){recreateSameBytes(parent,"app.json");return false;}};
+  const response=await host.request("/api/configuration/app","PUT",{root:id,version:sha,data:values});assert.equal(response.status,409);assert.equal(await (await parent.getFileHandle("app.json")).getFile().then(f=>f.text()),'{"future":true}');
+});
+
+test("browser trash preview and copy reject a same-byte replacement during their final read", async () => {
+  for(const kind of["preview","copy"]){const {host,folder,id}=await fixture(),file=await put(folder,".trash/Note.md","# Retain\r\n"),trash=await directoryHandle(folder,".trash");locatorAlias(file,trash);const mixed=kind==="copy",listing=data(await host.request((mixed?"/api/files/trash/items/list?":"/api/files/trash/list?")+new URLSearchParams({root:id}))),entry=listing.entries[0];
+    let remaining=mixed?2:1;const read=file.getFile.bind(file);file.getFile=async()=>{const observed=await read(),arrayBuffer=observed.arrayBuffer.bind(observed);observed.arrayBuffer=async()=>{const bytes=await arrayBuffer();if(--remaining===0)recreateSameBytes(trash,"Note.md");return bytes;};return observed;};
+    const query=new URLSearchParams({root:id,path:entry.path,token:entry.token,version:createHash("sha256").update(file.bytes).digest("hex")}),response=await host.request((mixed?"/api/files/trash/items/copy?":"/api/files/trash/preview?")+query);assert.equal(response.status,409);assert.equal(await (await trash.getFileHandle("Note.md")).getFile().then(f=>f.text()),"# Retain\r\n");
+  }
+});
+
+test("browser trash reviews retire on successful same-root reopen while cancelled opens keep the selection", async () => {
+  const {host,folder,id}=await fixture();await put(folder,".trash/Note.md","# Retain");const query=entry=>new URLSearchParams({root:id,path:entry.path,token:entry.token}),single=data(await host.request("/api/files/trash/list?"+new URLSearchParams({root:id}))).entries[0],mixed=data(await host.request("/api/files/trash/items/list?"+new URLSearchParams({root:id}))).entries[0];
+  data(await host.request("/api/vault/open","POST",{path:id}));assert.equal((await host.request("/api/files/trash/preview?"+query(single))).status,409);assert.equal((await host.request("/api/files/trash/items/inspect?"+query(mixed))).status,409);
+  const fresh=data(await host.request("/api/files/trash/list?"+new URLSearchParams({root:id}))).entries[0];assert.notEqual((await host.request("/api/vault/open","POST",{path:"not-a-vault"})).status,200);assert.equal((await host.request("/api/files/trash/preview?"+query(fresh))).status,200);
+});
+
+test("browser FileManager move retains a same-byte source recreated after its destination copy", async () => {
+  const { host, folder, id } = await fixture(), text = "Stored source\r\n";
+  const original = locatorAlias(await put(folder, "Source.md", text), folder), lookup = folder.getFileHandle.bind(folder);
+  folder.getFileHandle = async (name, options) => {
+    const file = await lookup(name, options);
+    if (name === "Moved.md" && options?.create && !file.injected) {
+      file.injected = true; const create = file.createWritable.bind(file);
+      file.createWritable = async () => { const stream = await create(); return { ...stream, close: async () => {
+        await stream.close(); const replacement = locatorAlias(new DiskFile("Source.md", folder), folder); replacement.set(text); replacement.modified = original.modified + 100; folder.children.set("Source.md", replacement);
+      } }; };
+    }
+    return file;
+  };
+  const result = await host.request("/api/files/rename", "POST", { root: id, path: "Source.md", newPath: "Moved.md", version: createHash("sha256").update(text).digest("hex"), edits: [] });
+  assert.equal(result.status, 409, result.error);
+  assert.equal(await (await (await folder.getFileHandle("Source.md")).getFile()).text(), text);
+  assert.equal(folder.children.has("Moved.md"), false, "only the acknowledged own copy may be cleaned up");
+});
+
+test("browser edit rollback preserves a same-byte acknowledged output recreated before a later edit fails", async () => {
+  const { host, folder, id } = await fixture();
+  locatorAlias(await put(folder, "First.md", "Before first"), folder);
+  const second = await put(folder, "Second.md", "Before second");
+  second.createWritable = async () => ({ write: async () => {
+    const replacement = locatorAlias(new DiskFile("First.md", folder), folder); replacement.set("After first"); replacement.modified += 100; folder.children.set("First.md", replacement);
+  }, close: async () => { throw new DOMException("Owned fixture write failure", "QuotaExceededError"); }, abort: async () => {} });
+  const hash = text => createHash("sha256").update(text).digest("hex");
+  const result = await host.request("/api/files/edit", "POST", { root: id, edits: [{ path: "First.md", version: hash("Before first"), content: "After first" }, { path: "Second.md", version: hash("Before second"), content: "After second" }] });
+  assert.equal(result.status, 500); assert.match(result.error, /rollback.*incomplete|newer.*retained/i);
+  assert.equal(await (await (await folder.getFileHandle("First.md")).getFile()).text(), "After first");
+  assert.equal(await (await second.getFile()).text(), "Before second");
+});
+
+test("browser visible adapter process rejects an identical-byte replacement after its callback read", async () => {
+  const { host, folder } = await fixture(); clientHost = host;
+  const original = await put(folder, "State.txt", "Stored source Ω\r\n"), vault = new Vault(async () => {});
+  vault.setSnapshot(data(await host.request("/api/vault")));
+  await assert.rejects(vault.adapter.process("State.txt", text => {
+    const replacement = new DiskFile("State.txt", folder); replacement.set("Stored source Ω\r\n"); folder.children.set("State.txt", replacement);
+    return text + "Must not overwrite a replacement";
+  }), /changed|replaced|identity|ancestor|conflict/i);
+  assert.equal(await (await (await folder.getFileHandle("State.txt")).getFile()).text(), "Stored source Ω\r\n");
+  assert.equal(await (await original.getFile()).text(), "Stored source Ω\r\n");
+});
+
+test("browser visible adapter write can explicitly replace invalid text bytes without decoding the previous file", async () => {
+  const { host, folder } = await fixture(); clientHost = host;
+  await put(folder, "Repair.txt", Uint8Array.of(255, 254, 65, 0));
+  const vault = new Vault(async () => {}); vault.setSnapshot(data(await host.request("/api/vault")));
+  await assert.rejects(vault.adapter.read("Repair.txt"));
+  await vault.adapter.write("Repair.txt", "Explicit replacement Ω 😀\r\n");
+  assert.equal(await (await (await folder.getFileHandle("Repair.txt")).getFile()).text(), "Explicit replacement Ω 😀\r\n");
+  assert.equal(await vault.adapter.read("Repair.txt"), "Explicit replacement Ω 😀\r\n");
+});
+
+test("browser adapter text, binary and mutation witnesses reject changed metadata when handles alias a recreated path", async () => {
+  const {host,folder,id}=await fixture(),path="Aliased.txt",text="Same stored bytes\r\n";
+  const original=await put(folder,path,text),samePath=async function(other){return this.root===other.root&&this.name===other.name;};
+  original.isSameEntry=samePath;original.getFile=()=>DiskFile.prototype.getFile.call(folder.children.get(path));
+  const inspected=data(await host.request("/api/adapter/text?"+new URLSearchParams({root:id,path,inspect:"true"}))),binary=data(await host.request("/api/adapter/file?"+new URLSearchParams({root:id,path}))),review=data(await host.request("/api/adapter/operations/prepare","POST",{root:id,path,operation:"remove"}));
+  const replacement=new DiskFile(path,folder);replacement.set(text);replacement.modified=original.modified+100;replacement.isSameEntry=samePath;folder.children.set(path,replacement);
+  assert.equal(await replacement.isSameEntry(original),true,"model the actual OPFS locator-equivalence observation");
+  assert.equal((await host.request("/api/adapter/text","PUT",{root:id,path,content:"blocked",version:inspected.version,identity:inspected.identity})).status,409);
+  assert.equal((await host.request("/api/adapter/file","PUT",{root:id,path,base64:"AA==",version:binary.version,identity:binary.identity})).status,409);
+  assert.equal((await host.request("/api/adapter/operations/commit","POST",{root:id,token:review.token})).status,409);
+  assert.equal(await(await replacement.getFile()).text(),text);
+});
+
+test("browser adapter rechecks metadata after writing the staged stream and aborts an unchanged-byte external modification", async () => {
+  const{host,folder}=await fixture();clientHost=host;const file=await put(folder,"State.txt","Same source"),create=file.createWritable.bind(file);let closed=false,aborted=false;
+  file.createWritable=async()=>{const stream=await create();return{write:async bytes=>{await stream.write(bytes);file.set("Same source");},close:async()=>{closed=true;await stream.close();},abort:async()=>{aborted=true;await stream.abort();}}};
+  const vault=new Vault(async()=>{});vault.setSnapshot(data(await host.request("/api/vault")));
+  await assert.rejects(vault.adapter.process("State.txt",text=>text+"must not write"),/metadata changed/);
+  assert.equal(closed,false);assert.equal(aborted,true);assert.equal(await(await file.getFile()).text(),"Same source");
+});
+
+test("browser adapter encoding and file-kind matrix preserves exact UTF-8/BOM bytes and refuses malformed processing", async () => {
+  const{host,folder}=await fixture();clientHost=host;const vault=new Vault(async()=>{});vault.setSnapshot(data(await host.request("/api/vault")));
+  const content="Ω 😀\r\nNUL:\0\nEmbedded \ufeff marker\r\n";
+  for(const[index,extension]of["md","txt","json","csv","svg","canvas","bin",""].entries()){
+    const path="State"+(extension?"."+extension:""),bom=index%2===0;await put(folder,path,(bom?"\ufeff":"")+content);if(index%2===0)await vault.refresh();
+    assert.equal(await vault.adapter.read(path),(bom?"\ufeff":"")+content);await vault.adapter.append(path,"Added\r\n");assert.equal(await vault.adapter.process(path,text=>text+"Processed\n"),(bom?"\ufeff":"")+content+"Added\r\nProcessed\n");
+    assert.deepEqual(Buffer.from(await vault.adapter.readBinary(path)),Buffer.from((bom?"\ufeff":"")+content+"Added\r\nProcessed\n"));await vault.adapter.write(path,"\ufeffExplicit BOM Ω\r\n");assert.deepEqual(Buffer.from(await vault.adapter.readBinary(path)),Buffer.from("\ufeffExplicit BOM Ω\r\n"));
+  }
+  for(const[index,values]of[[255,254,65,0],[254,255,0,65],[0,0,254,255],[192,175],[237,160,128],[244,144,128,128],[226,130],[147,65,148]].entries()){
+    const path="Invalid-"+index+".txt",bytes=Uint8Array.from(values);await put(folder,path,bytes);await vault.refresh();let invoked=false;
+    await assert.rejects(vault.adapter.read(path),/UTF-8/);await assert.rejects(vault.adapter.process(path,()=>{invoked=true;return"must not write";}),/UTF-8/);assert.equal(invoked,false);assert.deepEqual(new Uint8Array(await vault.adapter.readBinary(path)),bytes);
+  }
+});
+
+test("browser adapter root, folder and selection contracts reject file operations without mutating storage", async () => {
+  const{host,folder,id}=await fixture();clientHost=host;const vault=new Vault(async()=>{});vault.setSnapshot(data(await host.request("/api/vault")));await vault.adapter.mkdir("Empty");
+  for(const root of["","/","\\"]){assert.equal(await vault.adapter.exists(root,true),true);assert.equal((await vault.adapter.stat(root)).type,"folder");assert.ok((await vault.adapter.list(root)).folders.includes("Empty"));}
+  for(const path of["","/","Empty"]){let invoked=false;for(const action of[()=>vault.adapter.read(path),()=>vault.adapter.readBinary(path),()=>vault.adapter.write(path,"blocked"),()=>vault.adapter.writeBinary(path,new ArrayBuffer(0)),()=>vault.adapter.append(path,"blocked"),()=>vault.adapter.appendBinary(path,new ArrayBuffer(0)),()=>vault.adapter.process(path,()=>{invoked=true;return"blocked";})])await assert.rejects(action,/requires a file|folder/);assert.equal(invoked,false);}
+  for(const path of["../Escape","a/../Escape","C:/Escape","Bad\ud800.txt"]){await assert.rejects(vault.adapter.read(path));await assert.rejects(vault.adapter.write(path,"blocked"));}
+  await vault.adapter.write("Epoch.txt","retained");const text=data(await host.request("/api/adapter/text?"+new URLSearchParams({root:id,path:"Epoch.txt",inspect:"true"}))),binary=data(await host.request("/api/adapter/file?"+new URLSearchParams({root:id,path:"Epoch.txt"})));
+  data(await host.request("/api/vault/open","POST",{path:id}));assert.equal((await host.request("/api/adapter/text","PUT",{root:id,path:"Epoch.txt",content:"blocked",version:text.version,identity:text.identity})).status,409);assert.equal((await host.request("/api/adapter/file","PUT",{root:id,path:"Epoch.txt",base64:"AA==",version:binary.version,identity:binary.identity})).status,409);assert.equal(await(await(await folder.getFileHandle("Epoch.txt")).getFile()).text(),"retained");
+});
+
+test("browser adapter visible text larger than 16 MiB retains checked read, process, append and overwrite support", {timeout:30000}, async () => {
+  const{host,folder}=await fixture();clientHost=host;const text="x".repeat(17*1024*1024)+"Ω 😀\r\n";await put(folder,"Large.txt","\ufeff"+text);const vault=new Vault(async()=>{});vault.setSnapshot(data(await host.request("/api/vault")));
+  assert.equal(await vault.adapter.read("Large.txt"),"\ufeff"+text);assert.equal(await vault.adapter.process("Large.txt",value=>value+"Processed"),"\ufeff"+text+"Processed");await vault.adapter.append("Large.txt","Appended");assert.equal(Buffer.from(await(await(await folder.getFileHandle("Large.txt")).getFile()).arrayBuffer()).toString("utf8"),"\ufeff"+text+"ProcessedAppended");
+  await vault.adapter.write("Large.txt","Small replacement Ω");assert.deepEqual(Buffer.from(await vault.adapter.readBinary("Large.txt")),Buffer.from("Small replacement Ω"));
+});
+
+test("browser adapter mutation reviews execute hidden binary/file/folder copy, rename, recursive removal and local trash", async () => {
+  const { host, folder, id } = await fixture();
+  const bytes = Uint8Array.of(0,255,254,13,10); await put(folder, ".hidden/Input.bin", bytes); await put(folder, ".hidden/Tree/.raw", "\ufeffΩ\r\n");
+  await (await folder.getDirectoryHandle(".hidden")).getDirectoryHandle("Tree").then(handle=>handle.getDirectoryHandle("Empty",{create:true}));
+  const run = async (operation,path,newPath,recursive=false) => {const review=data(await host.request("/api/adapter/operations/prepare","POST",{root:id,operation,path,newPath,recursive}));return data(await host.request("/api/adapter/operations/commit","POST",{root:id,token:review.token}));};
+  await run("copy",".hidden/Input.bin",".copied/Nested/New.bin");
+  assert.deepEqual(new Uint8Array(await(await(await(await folder.getDirectoryHandle(".copied")).getDirectoryHandle("Nested")).getFileHandle("New.bin")).getFile().then(file=>file.arrayBuffer())),bytes);
+  await run("rename",".hidden/Input.bin","Visible.bin"); await run("remove","Visible.bin"); assert.equal(folder.children.has("Visible.bin"),false);
+  await run("copy",".hidden/Tree",".copied/Tree"); await run("rename",".copied/Tree","Moved"); await run("rmdir","Moved",undefined,true); assert.equal(folder.children.has("Moved"),false);
+  const trash=await run("trash-local",".hidden/Tree");assert.match(trash.newPath,/^\.trash\//);assert.equal((await host.request("/api/adapter/stat?"+new URLSearchParams({root:id,path:trash.newPath+"/.raw"}))).value.type,"file");
+});
+
+test("browser public adapters expose hidden folder mutations, stable visible TFiles, raw configuration coherence and unsupported system trash", async () => {
+  const{host,folder}=await fixture();clientHost=host;const vault=new Vault(async()=>{},undefined,key=>configuration.get("app",key),undefined,(root,path)=>configuration.adapterChanged(root,path)),configuration=new VaultConfiguration({vault});vault.setSnapshot(data(await host.request("/api/vault")));await configuration.read("app");
+  await vault.adapter.mkdir(".hidden/Tree/Empty");await vault.adapter.writeBinary(".hidden/Tree/.raw",Uint8Array.of(0,255,42).buffer);await vault.adapter.copy(".hidden/Tree",".hidden/Copied");
+  assert.deepEqual(new Uint8Array(await vault.adapter.readBinary(".hidden/Copied/.raw")),Uint8Array.of(0,255,42));
+  await vault.adapter.rename(".hidden/Copied/.raw","Visible.bin");const file=vault.getFileByPath("Visible.bin");await vault.adapter.rename("Visible.bin","Moved.bin");assert.equal(vault.getFileByPath("Moved.bin"),file);
+  await vault.adapter.write(".hidden/Settings.json",'\ufeff{"adapterValue":"Ω"}\r\n');await vault.adapter.copy(".hidden/Settings.json",".obsidian/app.json");assert.equal(vault.getConfig("adapterValue"),"Ω");
+  assert.equal(await vault.adapter.trashSystem(".hidden/Tree"),false);assert.equal(folder.children.get(".hidden").children.has("Tree"),true);
+  await vault.adapter.remove("Moved.bin");await vault.adapter.trashLocal(".hidden/Tree");assert.equal(folder.children.get(".hidden").children.has("Tree"),false);assert.equal((await vault.adapter.list(".trash")).folders.length,1);
+  await vault.adapter.rmdir(".hidden",true);assert.equal(await vault.adapter.exists(".hidden"),false);
+});
+
+test("browser adapter case-only file and folder renames retain payloads and selection retirement rejects queued stale reads", async () => {
+  const{host,folder}=await fixture();folder.caseInsensitive=true;clientHost=host;const vault=new Vault(async()=>{});vault.setSnapshot(data(await host.request("/api/vault")));
+  await vault.adapter.write(".hidden/Tree/File.bin","kept");await vault.adapter.rename(".hidden/Tree/File.bin",".hidden/Tree/FILE.BIN");assert.equal(await vault.adapter.read(".hidden/Tree/FILE.BIN"),"kept");
+  await vault.adapter.rename(".hidden/Tree",".hidden/TREE");assert.equal(await vault.adapter.read(".hidden/TREE/FILE.BIN"),"kept");
+  const forwarding=clientHost;let release;const gate=new Promise(resolve=>{release=resolve});clientHost={request:async(...args)=>{const value=await forwarding.request(...args);if(args[0].startsWith("/api/adapter/stat?")){await gate;}return value;}};
+  const reading=vault.adapter.stat(".hidden/TREE/FILE.BIN");await new Promise(resolve=>setTimeout(resolve,0));vault.beginSelection();vault.resources.resume();release();await assert.rejects(reading,/vault changed/);clientHost=forwarding;
+});
+
+test("browser adapter reviews reject changed bytes, identical replacements, replaced ancestors, new entries and replay", async () => {
+  const { host, folder, id } = await fixture();
+  const prepare=async(path=".hidden/File.bin",operation="remove",newPath)=>data(await host.request("/api/adapter/operations/prepare","POST",{root:id,operation,path,newPath,recursive:true}));
+  const commit=review=>host.request("/api/adapter/operations/commit","POST",{root:id,token:review.token});
+  let file=await put(folder,".hidden/File.bin","original"),review=await prepare();file.set("external");assert.equal((await commit(review)).status,409);assert.equal((await commit(review)).status,428);
+  review=await prepare();const replacement=new DiskFile("File.bin",folder);replacement.set("external");folder.children.get(".hidden").children.set("File.bin",replacement);assert.equal((await commit(review)).status,409);
+  review=await prepare();const parent=new Folder(".hidden",folder);parent.children.set("File.bin",replacement);folder.children.set(".hidden",parent);assert.equal((await commit(review)).status,409);assert.equal(parent.children.has("File.bin"),true);
+  await put(folder,".hidden/Tree/A.bin","A");review=await prepare(".hidden/Tree","rmdir");await put(folder,".hidden/Tree/.new","new");assert.equal((await commit(review)).status,409);assert.equal(parent.children.get("Tree").children.size,2);
+  review=await prepare();data(await host.request("/api/vault/open","POST",{path:id}));assert.equal((await commit(review)).status,428);
+});
+
+test("browser adapter mutations refuse roots, traversal, collisions, overlaps, nonempty nonrecursive rmdir and wrong kinds", async () => {
+  const {host,folder,id}=await fixture();await put(folder,".hidden/File.bin","kept");await put(folder,"Target.bin","occupied");
+  for(const [operation,path,newPath,recursive,status] of [["remove","/",undefined,false,403],["remove","../escape",undefined,false,400],["remove",".hidden",undefined,false,400],["rmdir",".hidden/File.bin",undefined,true,400],["rmdir",".hidden",undefined,false,409],["copy",".hidden/File.bin","Target.bin",false,409],["rename",".hidden",".hidden/Nested",false,409],["trash-system",".hidden/File.bin",undefined,false,501]]){
+    const response=await host.request("/api/adapter/operations/prepare","POST",{root:id,operation,path,newPath,recursive});assert.equal(response.status,status,operation+":"+path+":"+response.error);
+  }
+  assert.equal(new TextDecoder().decode(folder.children.get(".hidden").children.get("File.bin").bytes),"kept");assert.equal(new TextDecoder().decode(folder.children.get("Target.bin").bytes),"occupied");
+});
+
+test("browser partial adapter deletion retains an original file moved into a replacement ancestor and reports the changed subset", async () => {
+  const {host,folder,id}=await fixture();await put(folder,".hidden/Tree/A.bin","A");const second=await put(folder,".hidden/Tree/B.bin","B"),parent=folder.children.get(".hidden"),original=parent.children.get("Tree");
+  const review=data(await host.request("/api/adapter/operations/prepare","POST",{root:id,operation:"rmdir",path:".hidden/Tree",recursive:true}));
+  const remove=original.removeEntry.bind(original);original.removeEntry=async(name,...args)=>{await remove(name,...args);if(name==="A.bin"){const replacement=new Folder("Tree",folder);replacement.children.set("B.bin",second);parent.children.set("Tree",replacement);}};
+  const result=await host.request("/api/adapter/operations/commit","POST",{root:id,token:review.token});assert.equal(result.status,500);assert.match(result.error,/changed storage/);assert.match(result.error,/A\.bin/);assert.equal(parent.children.get("Tree").children.get("B.bin"),second);assert.equal(new TextDecoder().decode(second.bytes),"B");
+});
+
+test("browser hidden adapter files support text, captured binary FIFO, invalid UTF-8 refusal and append creation without TFiles", async () => {
+  const { host, folder } = await fixture(); clientHost = host;
+  const vault = new Vault(async () => {}); vault.setSnapshot(data(await host.request("/api/vault")));
+  const path = ".obsidian/Adapter/State Ω.json", initial = "\ufeff{\"state\":\"Ω 😀\"}\r\n";
+  await vault.adapter.write(path, initial);
+  assert.equal(await vault.adapter.read(path), initial); assert.equal(vault.getAbstractFileByPath(path), null);
+  const addition = new TextEncoder().encode("Binary\r\n");
+  const first = vault.adapter.append(path, "Text\r\n"), second = vault.adapter.appendBinary(path, addition.buffer);
+  addition.fill(42);
+  const third = vault.adapter.process(path, text => text + "Process\r\n");
+  await Promise.all([first, second, third]);
+  assert.deepEqual(Buffer.from(await vault.adapter.readBinary(path)), Buffer.from(initial + "Text\r\nBinary\r\nProcess\r\n"));
+  await assert.rejects(vault.adapter.process(path, () => { throw new Error("Recover hidden FIFO"); }), /Recover hidden FIFO/);
+  await vault.adapter.append(path, "Recovered\r\n");
+  await vault.adapter.append(".obsidian/Adapter/New.txt", "Created\r\n");
+  assert.equal(await vault.adapter.read(".obsidian/Adapter/New.txt"), "Created\r\n");
+  const binary = ".obsidian/Adapter/Raw.bin", bytes = Uint8Array.from([0, 255, 254, 128]);
+  await vault.adapter.writeBinary(binary, bytes.buffer); assert.deepEqual(new Uint8Array(await vault.adapter.readBinary(binary)), bytes);
+  await assert.rejects(vault.adapter.read(binary), /not valid UTF-8/);
+  let callbacks = 0;
+  await assert.rejects(vault.adapter.process(binary, () => { callbacks++; return "Lost"; }), /not valid UTF-8/);
+  assert.equal(callbacks, 0); assert.deepEqual(new Uint8Array(await vault.adapter.readBinary(binary)), bytes);
+});
+
+test("browser adapter writes reject identical-byte file replacements and ancestor replacement with the same retained file handle", async () => {
+  const { host, folder, id } = await fixture(), path = ".obsidian/Identity/State.bin", original = Uint8Array.from([0, 255, 42]);
+  const firstFile = await put(folder, path, original);
+  const read = async () => data(await host.request("/api/adapter/file?" + new URLSearchParams({ root: id, path })));
+  const write = receipt => host.request("/api/adapter/file", "PUT", { root: id, path, base64: "AQ==", identity: receipt.identity, version: receipt.version });
+  const first = await read(), parent = folder.children.get(".obsidian").children.get("Identity");
+  const replacement = new DiskFile("State.bin", folder); replacement.set(original); parent.children.set("State.bin", replacement);
+  assert.equal((await write(first)).status, 409); assert.deepEqual(replacement.bytes, original);
+  const second = await read(), newParent = new Folder("Identity", folder); newParent.children.set("State.bin", replacement);
+  folder.children.get(".obsidian").children.set("Identity", newParent);
+  assert.equal((await write(second)).status, 409); assert.deepEqual(replacement.bytes, original);
+  assert.equal((await write(await read())).status, 200); assert.deepEqual(replacement.bytes, Uint8Array.of(1));
+});
+
+test("browser raw adapter configuration writes refresh watched values, retain original JSON and invalidate stale/invalid cached data", async () => {
+  const { host, id } = await fixture(); clientHost = host;
+  const vault = new Vault(async () => {}, undefined, key => configuration.get("app", key), undefined, (root, path) => configuration.adapterChanged(root, path));
+  const configuration = new VaultConfiguration({ vault }); vault.setSnapshot(data(await host.request("/api/vault")));
+  const before = await configuration.write(await configuration.read("app"), { initial: true }), values = { initial: true, adapterConfiguration: { keep: [true, "Ω"] } };
+  const changes = [], stop = configuration.watch("app", document => changes.push(document.version));
+  try {
+    await vault.adapter.write(".obsidian/app.json", "\ufeff" + JSON.stringify(values) + "\r\n");
+    assert.deepEqual(vault.getConfig("adapterConfiguration"), values.adapterConfiguration); assert.equal(changes.length, 1);
+    await assert.rejects(configuration.write(before, { stale: true }), /changed on disk/);
+  } finally { stop(); }
+  await assert.rejects(vault.adapter.write(".obsidian/app.json", "{invalid JSON"), /bytes were saved/);
+  assert.equal(await vault.adapter.read(".obsidian/app.json"), "{invalid JSON");
+  assert.throws(() => vault.getConfig("adapterConfiguration"), /Load the selected vault/);
+  await vault.adapter.write(".obsidian/app.json", JSON.stringify(values));
+  assert.deepEqual(vault.getConfig("adapterConfiguration"), values.adapterConfiguration);
+});
+
+test("browser adapter parent guards abort before close when an identical file handle is moved into a replaced ancestor", async () => {
+  const { host, folder, id } = await fixture(), path = ".obsidian/Swap/State.bin", original = Uint8Array.from([0, 255, 254]);
+  const file = await put(folder, path, original), receipt = data(await host.request("/api/adapter/file?" + new URLSearchParams({ root: id, path })));
+  const createWritable = file.createWritable.bind(file); let closed = false, aborted = false;
+  file.createWritable = async () => {
+    const stream = await createWritable();
+    return { write: async bytes => { await stream.write(bytes); const parent = new Folder("Swap", folder); parent.children.set("State.bin", file); folder.children.get(".obsidian").children.set("Swap", parent); },
+      close: async () => { closed = true; await stream.close(); }, abort: async () => { aborted = true; await stream.abort(); } };
+  };
+  const response = await host.request("/api/adapter/file", "PUT", { root: id, path, version: receipt.version, identity: receipt.identity, base64: "AQ==" });
+  assert.equal(response.status, 409); assert.equal(closed, false); assert.equal(aborted, true); assert.deepEqual(file.bytes, original);
+});
+
+test("browser adapter sensitive existence is physical and per-segment, while malformed Unicode cannot alias a different filename", async () => {
+  const { host, folder, id } = await fixture(); clientHost = host; folder.caseInsensitive = true;
+  await put(folder, ".obsidian/Exact Parent/Exact Child/File Ω.json", "{}");
+  const vault = new Vault(async () => {}); vault.setSnapshot(data(await host.request("/api/vault")));
+  const exact = ".obsidian/Exact Parent/Exact Child/File Ω.json";
+  assert.equal(await vault.adapter.exists(exact, true), true);
+  for (const other of [exact.replace("Exact Parent", "exact parent"), exact.replace("Exact Child", "EXACT CHILD"), exact.replace("File Ω", "file Ω")]) { assert.equal(await vault.adapter.exists(other), true); assert.equal(await vault.adapter.exists(other, true), false); }
+  assert.equal(await vault.adapter.exists("/", true), true); assert.equal(await vault.adapter.exists("", true), true);
+  await put(folder, ".obsidian/Replacement �.txt", "Retained\r\n");
+  await assert.rejects(vault.adapter.write(".obsidian/Replacement \ud800.txt", "Must not alias"), /valid Unicode/);
+  const bad = await host.request("/api/adapter/file", "POST", { root: id, path: ".obsidian/Replacement \ud800.txt", version: null, identity: null, base64: "AQ==" });
+  assert.equal(bad.status, 400); assert.equal(await vault.adapter.read(".obsidian/Replacement �.txt"), "Retained\r\n");
+});
+
+test("browser delayed configuration acknowledgements cannot overwrite newer raw adapter cache state", async () => {
+  const { host } = await fixture(); clientHost = host;
+  const vault = new Vault(async () => {}, undefined, key => configuration.get("app", key), undefined, (root, path) => configuration.adapterChanged(root, path));
+  const configuration = new VaultConfiguration({ vault }); vault.setSnapshot(data(await host.request("/api/vault")));
+  const before = await configuration.write(await configuration.read("app"), { initial: true });
+  let release, entered, held = false; const gate = new Promise(resolve => release = resolve), started = new Promise(resolve => entered = resolve);
+  clientHost = { request: async (path, method, body) => {
+    const response = await host.request(path, method, body);
+    if (!held && path === "/api/configuration/app" && method === "PUT") { held = true; entered(); await gate; }
+    return response;
+  } };
+  const pending = configuration.write(before, { adapterRace: "earlier configuration write" });
+  try {
+    await started; await vault.adapter.write(".obsidian/app.json", JSON.stringify({ adapterRace: "newer adapter write" }));
+    const latest = await configuration.read("app"); release(); const completed = await pending;
+    assert.equal(completed.version, latest.version); assert.equal(completed.data.adapterRace, "newer adapter write"); assert.equal(vault.getConfig("adapterRace"), "newer adapter write");
+  } finally { release(); await pending.catch(() => {}); clientHost = host; }
+});
+
+test("browser public append/process and appendBinary share FIFO queues, preserve BOM/Unicode bytes and recover from callback failure", async () => {
+  const { host, folder } = await fixture(); clientHost = host;
+  const vault = new Vault(async () => {}); vault.setSnapshot(data(await host.request("/api/vault")));
+  const file = await vault.create("Append Ω.md", "\ufeffStart 😀\r\n", {});
+  const events = []; vault.on("modify", changed => events.push(changed.path));
+  const addition = new TextEncoder().encode("Binary\r\n");
+  const first = vault.append(file, "Text\r\n");
+  const second = vault.adapter.appendBinary(file.path, addition.buffer);
+  addition.fill(42);
+  const failed = vault.process(file, () => { throw new Error("Recover queue"); });
+  const third = vault.adapter.process(file.path, text => text + "Process\r\n");
+  await assert.rejects(failed, /Recover queue/);
+  await Promise.all([first, second, third]);
+  const expected = Buffer.from("\ufeffStart 😀\r\nText\r\nBinary\r\nProcess\r\n");
+  assert.deepEqual(Buffer.from(folder.children.get(file.path).bytes), expected);
+  assert.deepEqual(events, [file.path, file.path, file.path]);
+  await vault.append(file, "", { mtime: undefined });
+  await vault.appendBinary(file, new ArrayBuffer(0), {});
+  assert.equal(events.length, 3);
+  assert.equal(file.stat.ctime, 0, "Browser creation time remains an explicit host limitation");
+  const binary = await vault.createBinary("Append.bin", new Uint8Array([0, 255, 254]).buffer);
+  await Promise.all([vault.appendBinary(binary, new Uint8Array([128]).buffer), vault.adapter.appendBinary(binary.path, new Uint8Array([13, 10, 0]).buffer)]);
+  assert.deepEqual(Buffer.from(folder.children.get(binary.path).bytes), Buffer.from([0, 255, 254, 128, 13, 10, 0]));
+});
+
+test("browser timestamp options fail before public callbacks/transport and raw routes leave original files and missing parents unchanged", async () => {
+  const { host, folder, id } = await fixture(); clientHost = host;
+  const original = await put(folder, "Original.md", "\ufeffRetained Ω\r\n"), before = original.bytes.slice();
+  const vault = new Vault(async () => {}); vault.setSnapshot(data(await host.request("/api/vault")));
+  const file = vault.getFileByPath("Original.md"), document = data(await host.request("/api/file?" + new URLSearchParams({ root: id, path: file.path })));
+  let requests = 0;
+  clientHost = { request: (...args) => { requests++; return host.request(...args); } };
+  for (const options of [{ ctime: 0 }, { mtime: 1609459200456 }]) {
+    let callbacks = 0;
+    for (const action of [
+      () => vault.process(file, value => { callbacks++; return value + "Changed"; }, options),
+      () => vault.create("Forbidden/Child.md", "Changed", options),
+      () => vault.modify(file, "Changed", options), () => vault.append(file, "Changed", options),
+      () => vault.createBinary("Forbidden/Child.bin", new ArrayBuffer(0), options),
+      () => vault.modifyBinary(file, new ArrayBuffer(0), options), () => vault.appendBinary(file, new ArrayBuffer(0), options),
+      () => vault.adapter.write("Forbidden/Child.md", "Changed", options),
+      () => vault.adapter.writeBinary("Forbidden/Child.bin", new ArrayBuffer(0), options),
+    ]) { await assert.rejects(action(), /cannot set physical file timestamps/); }
+    assert.equal(callbacks, 0); assert.equal(requests, 0);
+  }
+  for (const options of [{ mtime: 0 }, { ctime: 1577836800123 }, null, { encoding: "utf16" }, { mtime: 1.5 }]) {
+    for (const endpoint of ["/api/file", "/api/binary"]) for (const method of ["POST", "PUT"]) {
+      const response = await host.request(endpoint, method, { root: id, path: method === "PUT" ? file.path : "Forbidden/Child.md", content: "Changed", base64: "AA==", version: document.version, options });
+      assert.equal(response.status, options && (options.mtime === 0 || options.ctime) ? 501 : 400);
+    }
+  }
+  assert.deepEqual(original.bytes, before); assert.equal(folder.children.has("Forbidden"), false);
+});
+
+test("bounded browser inventory/metadata reads overlap while retaining sorted exact-byte versions and errors",async()=>{
+  const {host,folder,id}=await fixture();
+  const expected=new Map();let active=0,maximum=0;
+  for(let i=63;i>=0;i--){
+    const path=`Group/Note ${String(i).padStart(3,"0")}.md`;
+    const bytes=Buffer.from((i===0?"\ufeff":"")+`# ${i} é 中 😀\r\n[[Other]]\r\n`);
+    expected.set(path,bytes);const file=await put(folder,path,bytes),original=file.getFile.bind(file);
+    file.getFile=async()=>{active++;maximum=Math.max(maximum,active);try{await new Promise(r=>setTimeout(r,1));return await original()}finally{active--}};
+  }
+  await put(folder,"Group/Bad.md",new Uint8Array([0xc3,0x28]));
+  const first=data(await host.request("/api/metadata/documents?root="+encodeURIComponent(id)));
+  assert.ok(maximum>1&&maximum<=32,"Real BrowserVault read operations must overlap within the fixed bound");assert.equal(active,0);
+  assert.deepEqual(first.documents.map(d=>d.file.path),[...expected.keys()].sort((a,b)=>a.localeCompare(b)));
+  for(const document of first.documents){const bytes=expected.get(document.file.path);assert.equal(document.version,createHash("sha256").update(bytes).digest("hex"));assert.equal(document.content,bytes.toString("utf8").replace(/^\ufeff/,""));assert.equal(document.hasBom,bytes[0]===0xef)}
+  assert.deepEqual(first.errors.map(e=>e.path),["Group/Bad.md"]);
+  const again=data(await host.request("/api/metadata/documents?root="+encodeURIComponent(id)));
+  assert.deepEqual(again,first,"Completion order must not alter metadata ordering, errors, versions or revision");
+});
+
+test("a fatal browser metadata read stops new work and drains in-flight readers before queued writes",{timeout:10000},async()=>{
+  const {host,folder,id}=await fixture();
+  let release,startedAll;const hold=new Promise(r=>release=r),entered=new Promise(r=>startedAll=r);
+  let active=0,started=0,settled=false;
+  for(let i=0;i<40;i++){
+    const file=await put(folder,`Note ${String(i).padStart(3,"0")}.md`,"original "+i),original=file.getFile.bind(file);
+    file.getFile=async()=>{
+      const observed=await original(),read=observed.arrayBuffer.bind(observed);
+      observed.arrayBuffer=async()=>{
+        started++;active++;if(started===32)startedAll();
+        try{await entered;if(i===0)throw new DOMException("Injected read permission loss","NotAllowedError");await hold;return await read()}finally{active--}
+      };
+      return observed;
+    };
+  }
+  const metadata=host.request("/api/metadata/documents?root="+encodeURIComponent(id)).then(response=>{settled=true;return response});
+  await entered;
+  const write=host.request("/api/file","POST",{root:id,path:"After.md",content:"queued after the failed read"});
+  await new Promise(r=>setTimeout(r,20));
+  assert.equal(settled,false,"Failure cannot leave the serial request queue before its readers drain");
+  assert.equal(folder.children.has("After.md"),false);assert.equal(active,31);assert.equal(started,32);
+  release();assert.equal((await metadata).status,403);assert.equal((await write).status,200);assert.equal(active,0);assert.equal(started,32);
+  assert.equal(new TextDecoder().decode((await folder.getFileHandle("Note 000.md")).bytes),"original 0");
+});
+
+test("metadata refuses a cached parent replaced during its reads and refreshes the actual replacement",async()=>{
+  const {host,folder,id}=await fixture(),file=await put(folder,"Notes/Item.md","old directory bytes");
+  const replacement=new Folder("Notes",folder);await put(replacement,"Item.md","actual replacement bytes");
+  const original=file.getFile.bind(file);let calls=0;
+  file.getFile=async()=>{if(++calls===1)folder.children.set("Notes",replacement);return original()};
+  const response=await host.request("/api/metadata/documents?root="+encodeURIComponent(id));
+  assert.equal(response.status,409);assert.match(response.error,/folder changed while indexing/);
+  const current=data(await host.request("/api/metadata/documents?root="+encodeURIComponent(id)));
+  assert.equal(current.documents.length,1);assert.equal(current.documents[0].file.path,"Notes/Item.md");
+  assert.equal(current.documents[0].content,"actual replacement bytes");
+  assert.equal(current.documents[0].version,createHash("sha256").update("actual replacement bytes").digest("hex"));
+});
+
+async function heldRevisionFixture(t,fail=false){
+  const {host,folder,id}=await fixture(),slow=await put(folder,"Slow.md","# Slow\n"),canvas=await put(folder,"Budget.canvas",'{"nodes":[],"edges":[]}\n');
+  let releaseScan,signalScan,releaseRead,signalRead;
+  const scanHold=new Promise(r=>releaseScan=r),scanEntered=new Promise(r=>signalScan=r),readHold=new Promise(r=>releaseRead=r),readEntered=new Promise(r=>signalRead=r);
+  let held=false,readCalls=0,activeReads=0,maximumReads=0,afterExistedAtRead=false;
+  const slowOriginal=slow.getFile.bind(slow);slow.getFile=async()=>{if(!held){held=true;signalScan();await scanHold;if(fail)throw new DOMException("Injected polling read failure","NotAllowedError")}return slowOriginal()};
+  const canvasOriginal=canvas.getFile.bind(canvas);canvas.getFile=async()=>{const file=await canvasOriginal(),read=file.arrayBuffer.bind(file);file.arrayBuffer=async()=>{readCalls++;activeReads++;maximumReads=Math.max(maximumReads,activeReads);afterExistedAtRead=folder.children.has("After.md");signalRead();try{await readHold;return await read()}finally{activeReads--}};return file};
+  t.after(()=>{releaseScan();releaseRead()});t.signal.addEventListener("abort",()=>{releaseScan();releaseRead()},{once:true});
+  const revision=host.request("/api/vault/revision?root="+encodeURIComponent(id));await scanEntered;
+  return{host,folder,id,revision,readEntered,releaseScan,releaseRead,state:()=>({readCalls,activeReads,maximumReads,afterExistedAtRead}),read:()=>host.request("/api/file?root="+encodeURIComponent(id)+"&path=Budget.canvas")};
+}
+for(const fail of[false,true])test(`foreground file reads cancel a polling scan (${fail?"failure":"success"}) and drain before later writes`,{timeout:10000},async t=>{
+  const f=await heldRevisionFixture(t,fail),read=f.read();
+  let wrote=false;const write=f.host.request("/api/file","POST",{root:f.id,path:"After.md",content:"after both readers"}).then(r=>{wrote=true;return r});
+  await new Promise(r=>setTimeout(r,20));assert.equal(f.state().readCalls,0,"Started polling I/O must drain before the foreground read starts");
+  f.releaseScan();assert.equal((await f.revision).status,fail?403:200);
+  await f.readEntered;
+  assert.equal(wrote,false);assert.equal(f.folder.children.has("After.md"),false,"A later write must wait for the foreground reader even after the polling request completes");
+  f.releaseRead();assert.equal((await read).value.content,'{"nodes":[],"edges":[]}\n');assert.equal((await write).status,200);assert.equal(f.state().activeReads,0);
+});
+test("foreground reads cannot jump an earlier queued mutation",{timeout:10000},async t=>{
+  const f=await heldRevisionFixture(t),write=f.host.request("/api/file","POST",{root:f.id,path:"After.md",content:"first"}),read=f.read();f.releaseRead();
+  await new Promise(r=>setTimeout(r,20));assert.equal(f.state().readCalls,0);assert.equal(f.folder.children.has("After.md"),false);
+  f.releaseScan();assert.equal((await f.revision).status,200);assert.equal((await write).status,200);assert.equal((await read).status,200);assert.equal(f.state().afterExistedAtRead,true);
+});
+test("foreground mutation cancels a polling scan at its bounded batch without publishing a partial revision",{timeout:10000},async t=>{
+  const {host,folder,id}=await fixture();let release,signal;const gate=new Promise(r=>release=r),entered=new Promise(r=>signal=r);let reads=0,beforeWrite;
+  t.after(()=>release());t.signal.addEventListener("abort",()=>release(),{once:true});
+  for(let i=0;i<100;i++){const file=await put(folder,`Note ${String(i).padStart(3,"0")}.md`,"# Exact "+i),original=file.getFile.bind(file);file.getFile=async()=>{if(++reads===32)signal();await gate;return original()}}
+  const get=folder.getFileHandle.bind(folder);folder.getFileHandle=async(name,options)=>{if(name==="After.md"&&options?.create)beforeWrite=reads;return get(name,options)};
+  const revision=host.request("/api/vault/revision?root="+encodeURIComponent(id));await entered;
+  const write=host.request("/api/file","POST",{root:id,path:"After.md",content:"# After\n"});release();
+  const cancelled=await revision;assert.equal(cancelled.status,200);assert.equal(cancelled.value.revision,1,"The incomplete scan must not advance the prior open-vault revision");
+  assert.equal((await write).status,200);assert.equal(beforeWrite,32,"No second batch starts after cancellation; all first-batch readers drain before writing");
+  const complete=data(await host.request("/api/metadata/documents?root="+encodeURIComponent(id)));assert.equal(complete.documents.length,101);assert.equal(complete.errors.length,0);
+});
+
 function browserCommunityBundle(id, pluginVersion = "1.0.0", styles = "\ufeff.fixture { color: red; }\r\n") {
   const manifest = Buffer.from("\ufeff" + JSON.stringify({ id, name: "Browser community fixture", version: pluginVersion, description: "Management never evaluates code", author: "Fixture author", authorUrl: "https://example.invalid/author", minAppVersion: "1.0.0", future: { exact: true } }, null, 2).replaceAll("\n", "\r\n") + "\r\n");
   const code = Buffer.from(`\ufeffthrow new Error("Management must not execute ${pluginVersion}");\r\n`);
@@ -211,8 +759,9 @@ test("browser community enabled IDs retain exact existing BOM bytes and absent p
     if (failMetadata) { failMetadata = false; throw new DOMException("Expected configuration acknowledgement failure", "NotReadableError"); }
     return getFile();
   };
-  assert.equal((await host.request("/api/community-plugins", "PUT", { root: id, version: saved.version, enabled: ["must-roll-back"] })).status, 409);
-  assert.deepEqual(file.bytes, bytes, "A failed post-commit acknowledgement restores the exact prior BOM/configuration bytes");
+  const unconfirmed = await host.request("/api/community-plugins", "PUT", { root: id, version: saved.version, enabled: ["must-roll-back"] });
+  assert.equal(unconfirmed.status, 500); assert.match(unconfirmed.error,/rollback is incomplete|not acknowledged/);
+  assert.deepEqual(file.bytes, new TextEncoder().encode('\ufeff[\n  "must-roll-back"\n]'), "An unconfirmed commit is retained for inspection rather than adopting later observations as ownership");
   file.getFile = getFile; file.createWritable = writable;
   for (const invalid of [Buffer.from("\ufeff{}\r\n"), Buffer.from('["valid", 1]'), Buffer.from("[invalid"), Buffer.from([0xef, 0xbb, 0xbf, 0xc3, 0x28])]) {
     file.set(invalid);
@@ -590,7 +1139,7 @@ test("browser move rollback restores written references and keeps newer external
   }
 });
 
-test("browser moves undo committed copies when their metadata acknowledgement fails", async () => {
+test("browser moves retain unconfirmed committed copies when their metadata acknowledgement fails", async () => {
   for (const caseOnly of [false, true]) {
     const { host, folder, id } = await fixture();
     folder.caseInsensitive = caseOnly;
@@ -619,14 +1168,14 @@ test("browser moves undo committed copies when their metadata acknowledgement fa
       return file;
     };
     const result = await host.request("/api/files/rename", "POST", { root: id, path: "Source.md", newPath: destination, version: info.version });
-    assert.notEqual(result.status, 200);
+    assert.equal(result.status, 500);
     assert.match(result.error, /metadata acknowledgement failure/);
-    assert.ok(folder.children.has("Source.md"), "The original physical filename is restored");
-    assert.ok(!folder.children.has(destination), "The acknowledged or unacknowledged destination copy is removed");
+    assert.equal(folder.children.has("Source.md"), !caseOnly, "The source is retained until removal, and an unconfirmed case-only destination is not overwritten");
+    assert.ok(folder.children.has(destination), "An unconfirmed destination copy is retained");
     assert.deepEqual((await getFileHandle("Source.md")).bytes, original);
     if (caseOnly) {
       const transactions = await (await folder.getDirectoryHandle(".obsidian")).getDirectoryHandle("vault-dotnet-transactions");
-      assert.equal(transactions.children.size, 0);
+      assert.ok(transactions.children.size > 0, "The acknowledged staging copy remains available when source restoration cannot be confirmed");
     }
   }
 });
@@ -1042,7 +1591,7 @@ test("browser repeated saves report and retain exact BOM, line endings and Unico
   }
 });
 
-test("browser save acknowledgements describe the committed bytes, not a subsequent external edit", async () => {
+test("browser save refuses to acknowledge bytes changed before post-commit inspection", async () => {
   const { host, folder } = await fixture();
   const file = await put(folder, "Concurrent.md", "Original.\n");
   const original = data(await host.request("/api/file?path=Concurrent.md"));
@@ -1051,12 +1600,12 @@ test("browser save acknowledgements describe the committed bytes, not a subseque
     const stream = await writable();
     return { ...stream, close: async () => { await stream.close(); file.set("External edit after commit.\n"); } };
   };
-  const saved = data(await host.request("/api/file", "PUT", { path: "Concurrent.md", content: "Committed by this save.\n", version: original.version }));
+  const saved = await host.request("/api/file", "PUT", { path: "Concurrent.md", content: "Committed by this save.\n", version: original.version });
   const current = data(await host.request("/api/file?path=Concurrent.md"));
-  assert.equal(saved.content, "Committed by this save.\n");
+  assert.equal(saved.status,500); assert.match(saved.error,/could not be acknowledged.*retained/);
   assert.equal(current.content, "External edit after commit.\n");
-  assert.notEqual(saved.version, current.version);
-  assert.equal((await host.request("/api/file", "PUT", { path: "Concurrent.md", content: "Must not overwrite", version: saved.version })).status, 409);
+  assert.notEqual(createHash("sha256").update("Committed by this save.\n").digest("hex"), current.version);
+  assert.equal((await host.request("/api/file", "PUT", { path: "Concurrent.md", content: "Must not overwrite", version: original.version })).status, 409);
   assert.equal(new TextDecoder().decode(file.bytes), "External edit after commit.\n");
 });
 
@@ -1145,9 +1694,14 @@ test("browser Quick switcher options preserve opaque data and conditional contro
   assert.equal((await state(host)).fields.find(field => field.key === "showAllFileTypes").visible, false);
   assert.equal((await requestWithVersion(host, "/api/core/switcher/settings", "PUT", { root: id, values: { showExistingOnly: true } })).status, 409);
   assert.deepEqual(file.bytes, bytes);
-  appFile.set('{"showUnsupportedFiles":"invalid"}');
-  assert.equal((await reconnected.request("/api/core")).status, 400);
-  assert.deepEqual(file.bytes, bytes);
+  const switcherVersion = (await state(reconnected)).settingsVersion;
+  for (const value of [false, true, null, 0, 1, "", "false", {}, []]) {
+    const raw = "\ufeff" + JSON.stringify({ showUnsupportedFiles: value, future: { keep: "λ" } }) + "\r\n";
+    appFile.set(raw); const current = await state(reconnected);
+    assert.equal(current.fields.find(field => field.key === "showAllFileTypes").visible, Boolean(value));
+    assert.equal(current.settingsVersion, switcherVersion, "App visibility does not rewrite the plugin document");
+    assert.deepEqual(appFile.bytes, new TextEncoder().encode(raw)); assert.deepEqual(file.bytes, bytes);
+  }
 });
 
 test("browser hover settings preserve extensible Boolean source overrides and reject lossy configuration without rewriting it", async () => {
@@ -1251,6 +1805,35 @@ test("browser Canvas settings enforce enum/path/checkbox/zoom values without dis
   assert.equal(JSON.parse(new TextDecoder().decode(configuration.bytes)).zoomBreakpoint, 2.4);
 });
 
+test("browser metadata handles a bulk inventory without a second path-lookup per note while reading every version afresh", async () => {
+  const {host,folder,id}=await fixture(), notes=await folder.getDirectoryHandle("Bulk",{create:true});
+  for(let i=0;i<100;i++)await put(notes,`Note ${i}.md`,`# Stored ${i}\r\n`);
+  let lookups=0,observations=0;const get=notes.getFileHandle.bind(notes);notes.getFileHandle=async(...args)=>{lookups++;return get(...args)};
+  for(const file of notes.children.values()){const getFile=file.getFile.bind(file);file.getFile=async()=>{observations++;return getFile()};}
+  const query="/api/metadata/documents?"+new URLSearchParams({root:id}),first=data(await host.request(query));assert.equal(first.documents.length,100);assert.ok(lookups<10,"Bulk metadata must use the handles supplied by enumeration rather than one extra IPC per note");assert.ok(observations<110,"Each document and inventory stat should share one File observation, with no second observation per note");
+  const file=notes.children.get("Note 42.md"),before=file.bytes.slice(),mtime=file.modified;file.set("# Latest 42\r\n");assert.equal(file.bytes.length,before.length);file.modified=mtime;
+  const second=data(await host.request(query)),document=second.documents.find(d=>d.file.path==="Bulk/Note 42.md");assert.equal(document.content,"# Latest 42\r\n");assert.notEqual(document.version,first.documents.find(d=>d.file.path===document.file.path).version);assert.ok(second.revision>first.revision);
+});
+
+test("browser metadata inventory handles observe actual-style same-path replacement before the fresh document read", async () => {
+  const {host,folder,id}=await fixture(),file=locatorAlias(await put(folder,"Late.md","# Before"),folder),get=file.getFile.bind(file);let reads=0;
+  file.getFile=async()=>{if(++reads===1){const next=recreateSameBytes(folder,"Late.md");next.set("# After")}return get()};
+  const result=data(await host.request("/api/metadata/documents?"+new URLSearchParams({root:id})));assert.equal(result.documents[0].content,"# After");assert.equal(result.documents[0].version,createHash("sha256").update("# After").digest("hex"));
+});
+
+test("browser metadata never publishes a scan whose containing directory was replaced after file enumeration", async () => {
+  const {host,folder,id}=await fixture(),parent=await folder.getDirectoryHandle("Tree",{create:true}),file=await put(parent,"Note.md","# Retain"),get=file.getFile.bind(file);
+  file.getFile=async()=>{const observed=await get(),read=observed.arrayBuffer.bind(observed);observed.arrayBuffer=async()=>{folder.children.set("Tree",new Folder("Tree",folder));return read()};return observed};
+  const result=await host.request("/api/metadata/documents?"+new URLSearchParams({root:id}));assert.equal(result.status,409);assert.match(result.error,/folder changed while indexing/);
+});
+
+test("browser metadata keeps document bytes and inventory stats coherent through a concurrent change and observes it on the next scan", async () => {
+  const {host,folder,id}=await fixture(),file=await put(folder,"Consistent.md","# Before"),get=file.getFile.bind(file);let changed=false;
+  file.getFile=async()=>{const observed=await get();if(!changed){changed=true;file.set("# After and longer")}return observed};
+  const query="/api/metadata/documents?"+new URLSearchParams({root:id}),first=data(await host.request(query)),document=first.documents[0];assert.deepEqual(document.file.stat,first.snapshot.files.find(f=>f.path===document.file.path).stat);assert.equal(document.file.stat.size,new TextEncoder().encode(document.content).length);
+  const next=data(await host.request(query));assert.equal(next.documents[0].content,"# After and longer");assert.notEqual(next.documents[0].version,document.version);
+});
+
 test("browser metadata detects external content and empty folders without decoding binary attachments", async () => {
   const { host, folder, id } = await fixture();
   const note = await put(folder, "Note.md", "# Metadata\r\n");
@@ -1282,9 +1865,22 @@ test("browser reading-view images return exact local bytes with vault and format
   assert.equal((await host.request("/api/resource?root=old-vault&path=Image.png")).status, 409);
   assert.equal((await host.request(query("../Image.png"))).status, 400);
   assert.equal((await host.request(query(".obsidian/workspace.json"))).status, 400);
-  assert.equal((await host.request(query("Active.svg"))).status, 415);
+  const vector = data(await host.request(query("Active.svg")));
+  assert.equal(vector.contentType, "image/svg+xml");
+  assert.equal(Buffer.from(vector.base64, "base64").toString("utf8"), "<svg><script>throw 1</script></svg>", "Transport preserves raw bytes; the actual renderer sanitizes before creating an image URL");
   assert.equal((await host.request(query("Unsupported.constructor"))).status, 415);
   assert.equal((await host.request(query("Missing.png"))).status, 404);
+});
+
+test("browser SVG resources enforce the binary byte limit before and after read", async () => {
+  const { host, folder, id } = await fixture();
+  const file = await put(folder, "Too large.svg", new Uint8Array(16 * 1024 * 1024 + 1));
+  const query = "/api/resource?root=" + encodeURIComponent(id) + "&path=Too%20large.svg";
+  assert.equal((await host.request(query)).status, 413);
+  file.set('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>');
+  const original = file.getFile.bind(file);
+  file.getFile = async () => { const result = await original(); return { size: result.size, lastModified: result.lastModified, name: result.name, arrayBuffer: async () => new Uint8Array(16 * 1024 * 1024 + 1).buffer }; };
+  assert.equal((await host.request(query)).status, 413, "A growing read is bounded independently of its earlier size");
 });
 
 test("browser configuration distinguishes missing files from invalid JSON/null and protects valid layouts", async () => {
@@ -1294,6 +1890,7 @@ test("browser configuration distinguishes missing files from invalid JSON/null a
   assert.equal((await host.request("/api/workspace")).status, 422);
   const layout = { version: 1, active: "leaf", main: { id: "root", type: "split", direction: "vertical", children: [{ id: "tabs", type: "tabs", currentTab: 0, children: [{ id: "leaf", type: "leaf", state: { type: "markdown", pinned: true, state: { file: "Note.md", mode: "preview", source: false } } }] }] }, views: { sidebars: { left: "file-explorer" } } };
   layout.main.children[0].dimension = 100;
+  layout.main.children[0].stacked = true;
   const root = data(await host.request("/api/vault")).root;
   assert.deepEqual(data(await host.request("/api/workspace/validate?root=" + encodeURIComponent(root), "POST", layout)), layout);
   assert.equal(await (await stored.getFile()).text(), "null");
@@ -1303,6 +1900,11 @@ test("browser configuration distinguishes missing files from invalid JSON/null a
   assert.equal((await host.request("/api/workspace", "PUT", layout)).status, 204);
   assert.deepEqual(data(await host.request("/api/workspace")), layout);
   const before = stored.bytes.slice();
+  for (const change of [l => l.main.stacked = true, l => l.main.children[0].children[0].stacked = true, l => l.main.children[0].stacked = 'true', l => l.main.children[0].stacked = 1, l => l.main.children[0].stacked = null,
+    l => l.left = { width: 300, collapsed: false, root: { id: 'side-root', type: 'split', direction: 'horizontal', children: [{ id: 'side-tabs', type: 'tabs', stacked: true, currentTab: 0, children: [{ id: 'side-note', type: 'leaf', state: { type: 'empty', state: {} } }] }] } }]) {
+    const invalid = structuredClone(layout); change(invalid); assert.equal((await host.request('/api/workspace/validate?root=' + encodeURIComponent(root), 'POST', invalid)).status, 422); assert.equal((await host.request('/api/workspace', 'PUT', invalid)).status, 422); assert.deepEqual(stored.bytes, before);
+  }
+  for (const preference of [true, false, undefined]) { const valid = structuredClone(layout); if (preference === undefined) delete valid.main.children[0].stacked; else valid.main.children[0].stacked = preference; assert.deepEqual(data(await host.request('/api/workspace/validate?root=' + encodeURIComponent(root), 'POST', valid)), valid); assert.deepEqual(stored.bytes, before); }
   for (const dimension of [0, -1, 101, "50", NaN]) {
     const invalid = structuredClone(layout); invalid.main.children[0].dimension = dimension;
     assert.equal((await host.request("/api/workspace/validate?root=" + encodeURIComponent(root), "POST", invalid)).status, 422);

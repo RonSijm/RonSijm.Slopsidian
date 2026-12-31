@@ -1,14 +1,33 @@
 import assert from "node:assert/strict";
 import { setTimeout as delay } from "node:timers/promises";
 
+/** Read identity on an owned host without enabling input, emulation, or native focus on candidate pages. */
+async function popoutName(target) {
+  const socket = new WebSocket(target.webSocketDebuggerUrl);
+  return new Promise(resolve => {
+    let settled = false;
+    const finish = value => { if (settled) return; settled = true; clearTimeout(timer); socket.close(); resolve(value); };
+    const timer = setTimeout(() => finish(null), 2000);
+    socket.addEventListener("open", () => { try { socket.send(JSON.stringify({id:1,method:"Runtime.evaluate",params:{expression:"window.name",returnByValue:true}})); } catch { finish(null); } });
+    socket.addEventListener("message", event => { const result=JSON.parse(event.data); if(result.id===1)finish(result.error||result.result?.exceptionDetails?null:result.result?.result?.value); });
+    socket.addEventListener("close", () => finish(null)); socket.addEventListener("error", () => finish(null));
+  });
+}
+
 /** Connect only the owned host's fixed Settings page; never activate its native window. */
-export async function connectSettingsTarget(endpoint, { background = true, targetTitle = "Settings", origin = null, width = 900, height = 700 } = {}) {
+export async function connectSettingsTarget(endpoint, { background = true, targetTitle = "Settings", targetWindowName = null, origin = null, width = 900, height = 700 } = {}) {
   assert.ok(["Settings", "Slopsidian Help", "Slopsidian"].includes(targetTitle), "Only a known owned application surface can be selected");
+  if (targetWindowName !== null) { assert.match(targetWindowName, /^slopsidian-popout-[A-Za-z0-9_-]{1,80}$/); assert.equal(origin, null, "Named application windows must remain about:blank"); }
   if (origin !== null) { const url = new URL(origin); assert.equal(url.protocol, "http:"); assert.equal(url.hostname, "127.0.0.1"); assert.equal(url.username + url.password, ""); origin = url.origin; }
   assert.ok(Number.isInteger(width) && width >= 200 && width <= 4096 && Number.isInteger(height) && height >= 200 && height <= 4096);
   let target;
   for (let attempt = 0; attempt < 100; attempt++) {
-    const pages = (await (await fetch(endpoint + "/json/list")).json()).filter(page => page.type === "page" && (origin === null ? page.url === "about:blank" && page.title === targetTitle : page.url.startsWith(origin + "/")));
+    let pages = (await (await fetch(endpoint + "/json/list")).json()).filter(page => page.type === "page" && (origin === null ? page.url === "about:blank" && (targetWindowName !== null || page.title === targetTitle) : page.url.startsWith(origin + "/")));
+    if (targetWindowName !== null) {
+      const named = [];
+      for (const page of pages) { if (await popoutName(page) === targetWindowName) { named.push(page); } }
+      pages = named;
+    }
     assert.ok(pages.length <= 1, "Only one matching application surface may belong to this owned host");
     if (pages.length) { target = pages[0]; break; }
     await delay(100);
@@ -86,6 +105,7 @@ export async function connectSettingsTarget(endpoint, { background = true, targe
     socket.addEventListener("error", unavailableBeforeOpen);
   });
   await command("Runtime.enable"); await command("Page.enable");
+  if (targetWindowName !== null) { assert.equal(await evaluate("window.name"), targetWindowName, "The selected application window retained its exact owner name"); }
   if (background) {
     // Electron's inherited, hidden about:blank child initially has a zero-sized
     // offscreen viewport. Initialize only this disposable renderer; never show

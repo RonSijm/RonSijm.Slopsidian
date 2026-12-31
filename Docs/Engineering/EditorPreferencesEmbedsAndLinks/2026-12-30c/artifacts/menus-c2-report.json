@@ -1,0 +1,3001 @@
+{
+  "status": "passed",
+  "mode": "current",
+  "sourceFingerprint": "b8487c4d600d116df411153efee9f30e9930a9ce89d64cc897c09d6aeeea2f7b",
+  "sourceInputs": 1404,
+  "driverSha256": "676cc9b5d7b29bc40be214e6c85568a4f8448c2ca994f4ea3becb8efaf941c70",
+  "runtime": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\runtime-hosts-2.json",
+  "labels": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30c\\.runtime\\creation-surfaces\\native-menu-labels.json",
+    "sha256": "973432b623e5cb098484e9ddb5305018b1568cdaeec70b89d59fcf2c02f85973",
+    "memberSha256": "d21c841f151b6b3696b8e940c6afebe605d328f8c1ad8d60359574c7afb6ace9",
+    "values": [
+      "Open in new tab",
+      "Open to the right",
+      "Create this file",
+      "Copy URL",
+      "Rename...",
+      "Open link in default browser",
+      "Edit link",
+      "Edit tag",
+      "Delete footnote and reference"
+    ]
+  },
+  "seed": [
+    {
+      "path": "Owner.md",
+      "bytes": 544,
+      "sha256": "249fbb7e3c681d73f32f323ae496377321a042293c57cf0383e1406d7cf894bc"
+    },
+    {
+      "path": "Target.md",
+      "bytes": 72,
+      "sha256": "7d02c05d694946e82076bcd837ed3d5ecdf9572cf3599acb7138db040271c5db"
+    },
+    {
+      "path": "Peer.md",
+      "bytes": 45,
+      "sha256": "6cca75ab44ce0aac8be7e8d39c41cd0e6864483f386c724af78b6e6337a012f8"
+    },
+    {
+      "path": "A#B.md",
+      "bytes": 25,
+      "sha256": "e48cce533ef6ad909e3ba9c8ec961a50a3888a6f9868f88b69f19862244f5d87"
+    },
+    {
+      "path": "A%20.md",
+      "bytes": 28,
+      "sha256": "a53fdf2773640be9796ba0c8a8c1de4ce18c94d81b03a5d01af4b6998d147afc"
+    },
+    {
+      "path": ".obsidian/app.json",
+      "bytes": 259,
+      "sha256": "a07a62037026d35208160aa21a76e500a50cd03f3503363e0417a7bafc4c2217"
+    },
+    {
+      "path": ".obsidian/core-plugins.json",
+      "bytes": 35,
+      "sha256": "5d7f7f205f811aa0e896da8b3a0c79b5a19c499f20e261fe4efa20011056604d"
+    },
+    {
+      "path": ".obsidian/appearance.json",
+      "bytes": 20,
+      "sha256": "0fcd3c67dc832afe78eef18d46bbdbe71a207d617caf4402fcd260fcdd11f356"
+    }
+  ],
+  "hosts": {
+    "native": {
+      "status": "passed",
+      "checks": [
+        {
+          "name": "source wiki clicked owner menu",
+          "details": {
+            "point": {
+              "needle": "[[Target#Section|Existing target]]",
+              "mode": "source",
+              "rawFrom": 32,
+              "rawTo": 66,
+              "logicalOwner": {
+                "from": 30,
+                "to": 64
+              },
+              "logicalPosition": 33,
+              "observedPosition": 33,
+              "point": {
+                "x": 514.7750244140625,
+                "y": 222.8687515258789
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-link",
+                "text": "Target#Section|Existing target"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Open in new tab",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open to the right",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open in new window",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Edit link",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Rename...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Move file to...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Bookmark...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Copy path",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Fixture file contribution",
+                "disabled": false,
+                "icons": 0
+              },
+              {
+                "title": "Open in default app",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Show in system explorer",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "source external clicked owner menu",
+          "details": {
+            "point": {
+              "needle": "[External Ω](https://EXAMPLE.invalid/path?q=1)",
+              "mode": "source",
+              "rawFrom": 153,
+              "rawTo": 199,
+              "logicalOwner": {
+                "from": 148,
+                "to": 194
+              },
+              "logicalPosition": 150,
+              "observedPosition": 150,
+              "point": {
+                "x": 536.6687622070312,
+                "y": 294.86875915527344
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-link",
+                "text": "External Ω"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Open link in default browser",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Edit link",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Copy URL",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Fixture URL contribution",
+                "disabled": false,
+                "icons": 0
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "source tag clicked owner menu",
+          "details": {
+            "point": {
+              "needle": "#Menu/Ω",
+              "mode": "source",
+              "rawFrom": 206,
+              "rawTo": 213,
+              "logicalOwner": {
+                "from": 200,
+                "to": 207
+              },
+              "logicalPosition": 202,
+              "observedPosition": 202,
+              "point": {
+                "x": 521.9750366210938,
+                "y": 319.66876220703125
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-hashtag cm-hashtag-end cm-meta cm-tag-Menu",
+                "text": "Menu/Ω"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Edit tag",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "source footref clicked owner menu",
+          "details": {
+            "point": {
+              "needle": "[^menu]",
+              "mode": "source",
+              "rawFrom": 224,
+              "rawTo": 231,
+              "logicalOwner": {
+                "from": 217,
+                "to": 224
+              },
+              "logicalPosition": 220,
+              "observedPosition": 220,
+              "point": {
+                "x": 561.6437377929688,
+                "y": 342.86875915527344
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-link",
+                "text": "^menu"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Delete footnote and reference",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "live-preview wiki clicked owner menu",
+          "details": {
+            "point": {
+              "needle": "[[Target#Section|Existing target]]",
+              "mode": "live-preview",
+              "rawFrom": 32,
+              "rawTo": 66,
+              "logicalOwner": {
+                "from": 30,
+                "to": 64
+              },
+              "logicalPosition": 33,
+              "observedPosition": 47,
+              "point": {
+                "x": 498.53125,
+                "y": 238.8687515258789
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-link",
+                "text": "Existing target"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Open in new tab",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open to the right",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open in new window",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Edit link",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Rename...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Move file to...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Bookmark...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Copy path",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Fixture file contribution",
+                "disabled": false,
+                "icons": 0
+              },
+              {
+                "title": "Open in default app",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Show in system explorer",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "live-preview external clicked owner menu",
+          "details": {
+            "point": {
+              "needle": "[External Ω](https://EXAMPLE.invalid/path?q=1)",
+              "mode": "live-preview",
+              "rawFrom": 153,
+              "rawTo": 199,
+              "logicalOwner": {
+                "from": 148,
+                "to": 194
+              },
+              "logicalPosition": 150,
+              "observedPosition": 150,
+              "point": {
+                "x": 531.8375244140625,
+                "y": 310.86875915527344
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-link",
+                "text": "External Ω"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Open link in default browser",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Edit link",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Copy URL",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Fixture URL contribution",
+                "disabled": false,
+                "icons": 0
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "live-preview tag clicked owner menu",
+          "details": {
+            "point": {
+              "needle": "#Menu/Ω",
+              "mode": "live-preview",
+              "rawFrom": 206,
+              "rawTo": 213,
+              "logicalOwner": {
+                "from": 200,
+                "to": 207
+              },
+              "logicalPosition": 202,
+              "observedPosition": 202,
+              "point": {
+                "x": 521.9750366210938,
+                "y": 335.66876220703125
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-hashtag cm-hashtag-end cm-meta cm-tag-Menu",
+                "text": "Menu/Ω"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Edit tag",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "live-preview footref clicked owner menu",
+          "details": {
+            "point": {
+              "needle": "[^menu]",
+              "mode": "live-preview",
+              "rawFrom": 224,
+              "rawTo": 231,
+              "logicalOwner": {
+                "from": 217,
+                "to": 224
+              },
+              "logicalPosition": 220,
+              "observedPosition": 220,
+              "point": {
+                "x": 561.6437377929688,
+                "y": 358.86875915527344
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-link",
+                "text": "^menu"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Delete footnote and reference",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "Edit link/tag selects native content spans without changing CRLF bytes"
+        },
+        {
+          "name": "Actual shared file-menu/url-menu contributions and owned clipboard/default-browser recording ports",
+          "details": {
+            "events": [
+              {
+                "kind": "file-menu",
+                "path": "Target.md",
+                "origin": "link-context-menu",
+                "sourceLeaf": "500d16c0-9c86-4624-bd23-52388fb0126b"
+              },
+              {
+                "kind": "url-menu",
+                "url": "https://example.invalid/path?q=1"
+              },
+              {
+                "kind": "file-menu",
+                "path": "Target.md",
+                "origin": "link-context-menu",
+                "sourceLeaf": "500d16c0-9c86-4624-bd23-52388fb0126b"
+              },
+              {
+                "kind": "url-menu",
+                "url": "https://example.invalid/path?q=1"
+              },
+              {
+                "kind": "file-menu",
+                "path": "Target.md",
+                "origin": "link-context-menu",
+                "sourceLeaf": "500d16c0-9c86-4624-bd23-52388fb0126b"
+              },
+              {
+                "kind": "url-menu",
+                "url": "https://example.invalid/path?q=1"
+              },
+              {
+                "kind": "url-menu",
+                "url": "https://example.invalid/path?q=1"
+              },
+              {
+                "kind": "url-menu",
+                "url": "https://example.invalid/path?q=1"
+              },
+              {
+                "kind": "file-menu",
+                "path": "Target.md",
+                "origin": "link-context-menu",
+                "sourceLeaf": "500d16c0-9c86-4624-bd23-52388fb0126b"
+              },
+              {
+                "kind": "url-menu",
+                "url": "https://example.invalid/path?q=1"
+              }
+            ],
+            "boundary": {
+              "clipboard": [
+                "https://example.invalid/path?q=1"
+              ],
+              "opens": [
+                {
+                  "url": "https://example.invalid/path?q=1",
+                  "name": "_external"
+                }
+              ],
+              "forbidden": [],
+              "internalSettings": [],
+              "externalFetches": []
+            }
+          }
+        },
+        {
+          "name": "Rename dialog Cancel and Open to the right act on the exact clicked target"
+        },
+        {
+          "name": "Real checked Rename commit+reverse restores exact Target/Owner bytes and refuses affected dirty Source while preserving unrelated dirty Peer",
+          "details": {
+            "updateLinksFromStartup": true,
+            "firstOwnerSha256": "c8ed3e6e2944b80f29631dfd02f81eb366f25b6c55e1e1e5a16d6360637566a3",
+            "restoredOwnerSha256": "249fbb7e3c681d73f32f323ae496377321a042293c57cf0383e1406d7cf894bc",
+            "refusedRename": "The copy's rename would affect unsaved drafts. Save or reload these notes, or turn link updates off for independent notes: Owner.md"
+          }
+        },
+        {
+          "name": "Inactive source footnote deletion is one actual Undo and retains dirty peer state/history/focus"
+        },
+        {
+          "name": "Existing heading/block and encoded reserved/literal-percent targets open exact files in background tabs"
+        },
+        {
+          "name": "Reference URLs have no definition edit offer and invalid question-mark target creation stays disabled"
+        },
+        {
+          "name": "Actual creation-stage focus preference and explicit opening-stage focus retain the measured native quirk",
+          "details": {
+            "stages": [
+              {
+                "preference": false,
+                "prior": "500d16c0-9c86-4624-bd23-52388fb0126b",
+                "created": "2ba58553-50b8-45d4-8010-f1355eb4dbd3",
+                "creationActive": false,
+                "afterExplicitFalse": false,
+                "afterExplicitTrue": true
+              },
+              {
+                "preference": true,
+                "prior": "500d16c0-9c86-4624-bd23-52388fb0126b",
+                "created": "74ae151a-9fdd-4be8-bc29-c9490fc94c6e",
+                "creationActive": true,
+                "afterExplicitFalse": true,
+                "afterExplicitTrue": true
+              }
+            ],
+            "quirk": "active:false does not undo creation-stage activation when focusNewTab:true; active:true can focus an initially background new tab",
+            "configuration": "Ordinary acknowledged setters, then exact original opaque app.json bytes restored through the public adapter"
+          }
+        },
+        {
+          "name": "Real editor mutation lock and declared selected-vault readOnly flag port disable mutations",
+          "details": {
+            "locked": [
+              {
+                "title": "Delete footnote and reference",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paragraph",
+                "disabled": true,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": true,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ],
+            "readOnly": [
+              {
+                "title": "Create this file",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Edit link",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Paragraph",
+                "disabled": true,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": true,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ],
+            "scope": "readOnly flag guard on the owned provider; not a cache-only provider integration claim"
+          }
+        },
+        {
+          "name": "Retained real callback rejects changed source ownership before navigation",
+          "details": {
+            "error": "The clicked link, note, pane or selected vault changed. Open its menu again.",
+            "current": false,
+            "text": "# Synthetic token menus\r\n\r\nWiki [[Target#Section|Existing target]].\r\nMissing [[Missing note|New note]].\r\nBlock [[Target#^block|Block target]].\r\nExternal [External Ω](https://EXAMPLE.invalid/path?q=1).\r\nTag #Menu/Ω\r\nFootnote [^menu] and retained body.\r\nReference [Reference][url].\r\nEncoded [Hash target](A%23B.md) and [Percent target](A%2520.md).\r\nInvalid [Question target](A%3FB.md).\r\n\r\n<a href=\"Target.md\">Raw HTML anchor</a>\r\n\r\n[url]: https://example.invalid/reference\r\n\r\n[^menu]: Retained footnote Ω\r\n    Continued synthetic definition.\r\n"
+          }
+        },
+        {
+          "name": "Background navigation preserves dirty Source; acknowledged missing creation uses ordinary same-pane SaveGate, then exact original bytes are restored",
+          "details": {
+            "backgroundSavedSource": false,
+            "samePaneSavedSource": true,
+            "navigationSavedSha256": "a14a1d7cdfe7ec60a9ffaec6c5b133764ff5361b7b8fbaed3f1e5bc73639b6da",
+            "restoredSha256": "249fbb7e3c681d73f32f323ae496377321a042293c57cf0383e1406d7cf894bc"
+          }
+        },
+        {
+          "name": "Reading Existing target opaque-owner control",
+          "details": {
+            "point": {
+              "label": "Existing target",
+              "href": "#",
+              "point": {
+                "x": 505.25,
+                "y": 214.8687515258789
+              },
+              "tag": "A",
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Open in default app",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Show in system explorer",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Rename...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Move file to...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Bookmark...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open in new tab",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open to the right",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open in new window",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Copy path",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Fixture file contribution",
+                "disabled": false,
+                "icons": 0
+              }
+            ]
+          }
+        },
+        {
+          "name": "Reading External Ω opaque-owner control",
+          "details": {
+            "point": {
+              "label": "External Ω",
+              "href": "https://EXAMPLE.invalid/path?q=1",
+              "point": {
+                "x": 530.4625244140625,
+                "y": 286.86875915527344
+              },
+              "tag": "A",
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Copy URL",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Fixture URL contribution",
+                "disabled": false,
+                "icons": 0
+              },
+              {
+                "title": "Open link in default browser",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "Reading Raw HTML anchor opaque-owner control",
+          "details": {
+            "point": {
+              "label": "Raw HTML anchor",
+              "href": "Target.md",
+              "point": {
+                "x": 471.3562469482422,
+                "y": 446.86875915527344
+              },
+              "tag": "A",
+              "syntheticContextEvent": true,
+              "defaultPrevented": false
+            },
+            "rows": []
+          }
+        },
+        {
+          "name": "Reading Processor clone opaque-owner control",
+          "details": {
+            "point": {
+              "label": "Processor clone",
+              "href": "#",
+              "point": {
+                "x": 469.7624969482422,
+                "y": 597.8187561035156
+              },
+              "tag": "A",
+              "syntheticContextEvent": true,
+              "defaultPrevented": false
+            },
+            "rows": []
+          }
+        },
+        {
+          "name": "Narrow actual menu geometry",
+          "details": {
+            "point": {
+              "needle": "[[Target#Section|Existing target]]",
+              "mode": "source",
+              "rawFrom": 32,
+              "rawTo": 66,
+              "logicalOwner": {
+                "from": 30,
+                "to": 64
+              },
+              "logicalPosition": 33,
+              "observedPosition": 33,
+              "point": {
+                "x": 112.2750015258789,
+                "y": 222.8687515258789
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-link",
+                "text": "Target#Section|Existing target"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Open in new tab",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open to the right",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open in new window",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Edit link",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Rename...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Move file to...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Bookmark...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Copy path",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Fixture file contribution",
+                "disabled": false,
+                "icons": 0
+              },
+              {
+                "title": "Open in default app",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Show in system explorer",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        }
+      ],
+      "captures": [
+        {
+          "id": "source-wiki",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\source-wiki.png",
+          "sha256": "e897ff3949f6fb92122b183f19382051c106eb34ca77be8ebcb85ba96710a865",
+          "bytes": 62172,
+          "geometry": [
+            {
+              "x": 514,
+              "y": 222,
+              "right": 724,
+              "bottom": 769,
+              "width": 210,
+              "height": 547,
+              "viewport": {
+                "width": 1280,
+                "height": 900
+              }
+            }
+          ],
+          "reviewed": false,
+          "caption": "Synthetic local native current: actual token-specific menu at wiki glyph in source."
+        },
+        {
+          "id": "source-external",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\source-external.png",
+          "sha256": "f914a042079f864c8129de6881b589ef37658f7a611c5cbbc3b936bdc23f80b2",
+          "bytes": 61547,
+          "geometry": [
+            {
+              "x": 536,
+              "y": 294,
+              "right": 752.125,
+              "bottom": 624.6000061035156,
+              "width": 216.125,
+              "height": 330.6000061035156,
+              "viewport": {
+                "width": 1280,
+                "height": 900
+              }
+            }
+          ],
+          "reviewed": false,
+          "caption": "Synthetic local native current: actual token-specific menu at external glyph in source."
+        },
+        {
+          "id": "live-preview-tag",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\live-preview-tag.png",
+          "sha256": "7169ed52b25916e74c035784d08400cb525a36332a08fad2114d2bc2544b0f4b",
+          "bytes": 52326,
+          "geometry": [
+            {
+              "x": 521,
+              "y": 335,
+              "right": 731,
+              "bottom": 565,
+              "width": 210,
+              "height": 230,
+              "viewport": {
+                "width": 1280,
+                "height": 900
+              }
+            }
+          ],
+          "reviewed": false,
+          "caption": "Synthetic local native current: actual token-specific menu at tag glyph in live-preview."
+        },
+        {
+          "id": "live-preview-footref",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\live-preview-footref.png",
+          "sha256": "c802397e56aa38bd6f68fde9260d3b145e6e9585d7ff243f08f45f439496f456",
+          "bytes": 54471,
+          "geometry": [
+            {
+              "x": 561,
+              "y": 358,
+              "right": 787.5250091552734,
+              "bottom": 588,
+              "width": 226.52500915527344,
+              "height": 230,
+              "viewport": {
+                "width": 1280,
+                "height": 900
+              }
+            }
+          ],
+          "reviewed": false,
+          "caption": "Synthetic local native current: actual token-specific menu at footref glyph in live-preview."
+        },
+        {
+          "id": "edit-tag-selection",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\edit-tag-selection.png",
+          "sha256": "a8404178d29012f45ba6a213e84d9547b4a5c43347c397fef23e7822f6fcbfb0",
+          "bytes": 59734,
+          "geometry": [],
+          "reviewed": false,
+          "caption": "Synthetic local native current: actual Edit tag selection excludes the hashtag while saved CRLF source stays exact."
+        },
+        {
+          "id": "copy-url-feedback",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\copy-url-feedback.png",
+          "sha256": "90d2b24c7ff75895f228683c59a4159af7e648461baf6cfc6b75fc7109a017bb",
+          "bytes": 61300,
+          "geometry": [],
+          "reviewed": false,
+          "caption": "Synthetic local native current: actual native success text after Copy URL writes only the owned recording clipboard; no OS clipboard delivery."
+        },
+        {
+          "id": "rename-dialog-cancel",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\rename-dialog-cancel.png",
+          "sha256": "ee74e959eaefc8387d26a989e78a3c979438bcdca47225b52dfb5892c2e2b4cd",
+          "bytes": 45502,
+          "geometry": [],
+          "reviewed": false,
+          "caption": "Synthetic local native current: actual Rename... row opens the guarded target-file dialog; Cancel preserves every saved fixture byte."
+        },
+        {
+          "id": "renamed-target-incoming-links",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\renamed-target-incoming-links.png",
+          "sha256": "973a8a7002fcfff91ba337fb92941cd2b3a5eee2b87bb046e9982ecd9dfc9172",
+          "bytes": 68042,
+          "geometry": [],
+          "reviewed": false,
+          "caption": "Synthetic local native current: real Rename commit updates the two incoming Source wiki links while the unrelated dirty Peer keeps its independent editor/session/selection/Undo history."
+        },
+        {
+          "id": "rename-refused-dirty-source",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\rename-refused-dirty-source.png",
+          "sha256": "db931aa3f8401e2188ff332d3a26e1138936143516b52ff0bb62c1d76a8c40fb",
+          "bytes": 59833,
+          "geometry": [],
+          "reviewed": false,
+          "caption": "Synthetic local native current: real rename refuses an affected unsaved Source locally, retaining both saved bytes and the unrelated dirty Peer; this is the expected clean-reference guard."
+        },
+        {
+          "id": "footnote-deleted-source",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\footnote-deleted-source.png",
+          "sha256": "bf6b5ab3aee9ec8753c6d5fd4438c5f1324af453ba72a46e029efbae4ab6a18a",
+          "bytes": 62280,
+          "geometry": [],
+          "reviewed": false,
+          "caption": "Synthetic local native current: one real inactive-source transaction removed the clicked footref and first definition; independent dirty peer remains active and focused."
+        },
+        {
+          "id": "footnote-one-undo",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\footnote-one-undo.png",
+          "sha256": "4bb043d710916dce02141ae7265757ccfbf8215420447d7d453a24a1cbc74249",
+          "bytes": 66373,
+          "geometry": [],
+          "reviewed": false,
+          "caption": "Synthetic local native current: one actual Undo restored the complete original CRLF source and definition, retaining the independent dirty peer."
+        },
+        {
+          "id": "reading-original-anchor",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\reading-original-anchor.png",
+          "sha256": "9ea72bc6cf2f81e9f9f827909b542c4770f0e8aaafe394069c70bc01889a486f",
+          "bytes": 54597,
+          "geometry": [
+            {
+              "x": 505,
+              "y": 214,
+              "right": 715,
+              "bottom": 533.6000061035156,
+              "width": 210,
+              "height": 319.6000061035156,
+              "viewport": {
+                "width": 1280,
+                "height": 900
+              }
+            }
+          ],
+          "reviewed": false,
+          "caption": "Synthetic local native current: shared file menu on the retained original Markdown anchor; processor clone and raw HTML are separate negative controls."
+        },
+        {
+          "id": "narrow-token-menu",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\narrow-token-menu.png",
+          "sha256": "901b7604379396c537b7efd0cc7237243609ad5a9f69c68eea694ae497a6370d",
+          "bytes": 48729,
+          "geometry": [
+            {
+              "x": 112,
+              "y": 222,
+              "right": 322,
+              "bottom": 769,
+              "width": 210,
+              "height": 547,
+              "viewport": {
+                "width": 420,
+                "height": 900
+              }
+            }
+          ],
+          "reviewed": false,
+          "caption": "Synthetic local native current: 420px dark token menu at an actual glyph."
+        }
+      ],
+      "provider": "native",
+      "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\fixture",
+      "profile": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\profile",
+      "externalRequests": [],
+      "initial": {
+        "owner": "500d16c0-9c86-4624-bd23-52388fb0126b",
+        "root": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\fixture",
+        "readOnly": false,
+        "configDir": ".obsidian"
+      },
+      "focusStages": [
+        {
+          "preference": false,
+          "prior": "500d16c0-9c86-4624-bd23-52388fb0126b",
+          "created": "2ba58553-50b8-45d4-8010-f1355eb4dbd3",
+          "creationActive": false,
+          "afterExplicitFalse": false,
+          "afterExplicitTrue": true
+        },
+        {
+          "preference": true,
+          "prior": "500d16c0-9c86-4624-bd23-52388fb0126b",
+          "created": "74ae151a-9fdd-4be8-bc29-c9490fc94c6e",
+          "creationActive": true,
+          "afterExplicitFalse": true,
+          "afterExplicitTrue": true
+        }
+      ],
+      "boundary": {
+        "clipboard": [
+          "https://example.invalid/path?q=1",
+          "https://example.invalid/reference"
+        ],
+        "opens": [
+          {
+            "url": "https://example.invalid/path?q=1",
+            "name": "_external"
+          }
+        ],
+        "forbidden": [],
+        "internalSettings": [],
+        "externalFetches": []
+      },
+      "saved": [
+        {
+          "path": "Owner.md",
+          "bytes": 544,
+          "sha256": "249fbb7e3c681d73f32f323ae496377321a042293c57cf0383e1406d7cf894bc"
+        },
+        {
+          "path": "Target.md",
+          "bytes": 72,
+          "sha256": "7d02c05d694946e82076bcd837ed3d5ecdf9572cf3599acb7138db040271c5db"
+        },
+        {
+          "path": "Peer.md",
+          "bytes": 45,
+          "sha256": "6cca75ab44ce0aac8be7e8d39c41cd0e6864483f386c724af78b6e6337a012f8"
+        },
+        {
+          "path": "A#B.md",
+          "bytes": 25,
+          "sha256": "e48cce533ef6ad909e3ba9c8ec961a50a3888a6f9868f88b69f19862244f5d87"
+        },
+        {
+          "path": "A%20.md",
+          "bytes": 28,
+          "sha256": "a53fdf2773640be9796ba0c8a8c1de4ce18c94d81b03a5d01af4b6998d147afc"
+        },
+        {
+          "path": ".obsidian/app.json",
+          "bytes": 259,
+          "sha256": "a07a62037026d35208160aa21a76e500a50cd03f3503363e0417a7bafc4c2217"
+        },
+        {
+          "path": ".obsidian/core-plugins.json",
+          "bytes": 35,
+          "sha256": "5d7f7f205f811aa0e896da8b3a0c79b5a19c499f20e261fe4efa20011056604d"
+        },
+        {
+          "path": ".obsidian/appearance.json",
+          "bytes": 20,
+          "sha256": "0fcd3c67dc832afe78eef18d46bbdbe71a207d617caf4402fcd260fcdd11f356"
+        }
+      ],
+      "finalSourceMarker": "b8487c4d600d116df411153efee9f30e9930a9ce89d64cc897c09d6aeeea2f7b",
+      "session": {
+        "host": "native",
+        "status": "passed",
+        "startedAt": "2026-12-30T23:00:55.968Z",
+        "mode": "background",
+        "exceptions": [],
+        "consoleErrors": [],
+        "dialogs": [],
+        "pid": 74856,
+        "shellMs": 2042.6138999999998,
+        "exit": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "shutdown": {
+          "exited": true,
+          "forced": false,
+          "elapsedMs": 463.4419000000016,
+          "deadlineMs": 10000
+        },
+        "windows": {
+          "count": 1,
+          "show": 0,
+          "focus": 0,
+          "states": [
+            {
+              "id": 1,
+              "title": "Slopsidian",
+              "reason": "created",
+              "background": true,
+              "at": "2026-12-30T23:00:57.070Z",
+              "destroyed": false,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              }
+            },
+            {
+              "id": 1,
+              "title": "Slopsidian",
+              "reason": "closed",
+              "background": true,
+              "at": "2026-12-30T23:01:18.465Z",
+              "destroyed": true,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              }
+            }
+          ]
+        },
+        "errorLogAudit": {
+          "status": "passed",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\session\\native-performance-errors.jsonl",
+          "nativePaths": [
+            "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\native\\data\\smoke-profile-budget\\logs\\errors-2026-12-30.jsonl"
+          ],
+          "records": 0,
+          "expected": 0,
+          "unexpected": [],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "includesFinalTeardown": true
+        }
+      }
+    },
+    "opfs": {
+      "status": "passed",
+      "checks": [
+        {
+          "name": "source wiki clicked owner menu",
+          "details": {
+            "point": {
+              "needle": "[[Target#Section|Existing target]]",
+              "mode": "source",
+              "rawFrom": 32,
+              "rawTo": 66,
+              "logicalOwner": {
+                "from": 30,
+                "to": 64
+              },
+              "logicalPosition": 33,
+              "observedPosition": 33,
+              "point": {
+                "x": 514.7750244140625,
+                "y": 222.8687515258789
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-link",
+                "text": "Target#Section|Existing target"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Open in new tab",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open to the right",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open in new window",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Edit link",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Rename...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Move file to...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Bookmark...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Copy path",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Fixture file contribution",
+                "disabled": false,
+                "icons": 0
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "source external clicked owner menu",
+          "details": {
+            "point": {
+              "needle": "[External Ω](https://EXAMPLE.invalid/path?q=1)",
+              "mode": "source",
+              "rawFrom": 153,
+              "rawTo": 199,
+              "logicalOwner": {
+                "from": 148,
+                "to": 194
+              },
+              "logicalPosition": 150,
+              "observedPosition": 150,
+              "point": {
+                "x": 536.6687622070312,
+                "y": 294.86875915527344
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-link",
+                "text": "External Ω"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Open link in default browser",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Edit link",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Copy URL",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Fixture URL contribution",
+                "disabled": false,
+                "icons": 0
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "source tag clicked owner menu",
+          "details": {
+            "point": {
+              "needle": "#Menu/Ω",
+              "mode": "source",
+              "rawFrom": 206,
+              "rawTo": 213,
+              "logicalOwner": {
+                "from": 200,
+                "to": 207
+              },
+              "logicalPosition": 202,
+              "observedPosition": 202,
+              "point": {
+                "x": 521.9750366210938,
+                "y": 319.66876220703125
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-hashtag cm-hashtag-end cm-meta cm-tag-Menu",
+                "text": "Menu/Ω"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Edit tag",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "source footref clicked owner menu",
+          "details": {
+            "point": {
+              "needle": "[^menu]",
+              "mode": "source",
+              "rawFrom": 224,
+              "rawTo": 231,
+              "logicalOwner": {
+                "from": 217,
+                "to": 224
+              },
+              "logicalPosition": 220,
+              "observedPosition": 220,
+              "point": {
+                "x": 561.6437377929688,
+                "y": 342.86875915527344
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-link",
+                "text": "^menu"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Delete footnote and reference",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "live-preview wiki clicked owner menu",
+          "details": {
+            "point": {
+              "needle": "[[Target#Section|Existing target]]",
+              "mode": "live-preview",
+              "rawFrom": 32,
+              "rawTo": 66,
+              "logicalOwner": {
+                "from": 30,
+                "to": 64
+              },
+              "logicalPosition": 33,
+              "observedPosition": 47,
+              "point": {
+                "x": 498.53125,
+                "y": 238.8687515258789
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-link",
+                "text": "Existing target"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Open in new tab",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open to the right",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open in new window",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Edit link",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Rename...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Move file to...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Bookmark...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Copy path",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Fixture file contribution",
+                "disabled": false,
+                "icons": 0
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "live-preview external clicked owner menu",
+          "details": {
+            "point": {
+              "needle": "[External Ω](https://EXAMPLE.invalid/path?q=1)",
+              "mode": "live-preview",
+              "rawFrom": 153,
+              "rawTo": 199,
+              "logicalOwner": {
+                "from": 148,
+                "to": 194
+              },
+              "logicalPosition": 150,
+              "observedPosition": 150,
+              "point": {
+                "x": 531.8375244140625,
+                "y": 310.86875915527344
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-link",
+                "text": "External Ω"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Open link in default browser",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Edit link",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Copy URL",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Fixture URL contribution",
+                "disabled": false,
+                "icons": 0
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "live-preview tag clicked owner menu",
+          "details": {
+            "point": {
+              "needle": "#Menu/Ω",
+              "mode": "live-preview",
+              "rawFrom": 206,
+              "rawTo": 213,
+              "logicalOwner": {
+                "from": 200,
+                "to": 207
+              },
+              "logicalPosition": 202,
+              "observedPosition": 202,
+              "point": {
+                "x": 521.9750366210938,
+                "y": 335.66876220703125
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-hashtag cm-hashtag-end cm-meta cm-tag-Menu",
+                "text": "Menu/Ω"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Edit tag",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "live-preview footref clicked owner menu",
+          "details": {
+            "point": {
+              "needle": "[^menu]",
+              "mode": "live-preview",
+              "rawFrom": 224,
+              "rawTo": 231,
+              "logicalOwner": {
+                "from": 217,
+                "to": 224
+              },
+              "logicalPosition": 220,
+              "observedPosition": 220,
+              "point": {
+                "x": 561.6437377929688,
+                "y": 358.86875915527344
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-link",
+                "text": "^menu"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Delete footnote and reference",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "Edit link/tag selects native content spans without changing CRLF bytes"
+        },
+        {
+          "name": "Actual shared file-menu/url-menu contributions and owned clipboard/default-browser recording ports",
+          "details": {
+            "events": [
+              {
+                "kind": "file-menu",
+                "path": "Target.md",
+                "origin": "link-context-menu",
+                "sourceLeaf": "d11a8dad-fa5a-4bda-89c9-c4cddd47cbbf"
+              },
+              {
+                "kind": "url-menu",
+                "url": "https://example.invalid/path?q=1"
+              },
+              {
+                "kind": "file-menu",
+                "path": "Target.md",
+                "origin": "link-context-menu",
+                "sourceLeaf": "d11a8dad-fa5a-4bda-89c9-c4cddd47cbbf"
+              },
+              {
+                "kind": "url-menu",
+                "url": "https://example.invalid/path?q=1"
+              },
+              {
+                "kind": "file-menu",
+                "path": "Target.md",
+                "origin": "link-context-menu",
+                "sourceLeaf": "d11a8dad-fa5a-4bda-89c9-c4cddd47cbbf"
+              },
+              {
+                "kind": "url-menu",
+                "url": "https://example.invalid/path?q=1"
+              },
+              {
+                "kind": "url-menu",
+                "url": "https://example.invalid/path?q=1"
+              },
+              {
+                "kind": "url-menu",
+                "url": "https://example.invalid/path?q=1"
+              },
+              {
+                "kind": "file-menu",
+                "path": "Target.md",
+                "origin": "link-context-menu",
+                "sourceLeaf": "d11a8dad-fa5a-4bda-89c9-c4cddd47cbbf"
+              },
+              {
+                "kind": "url-menu",
+                "url": "https://example.invalid/path?q=1"
+              }
+            ],
+            "boundary": {
+              "clipboard": [
+                "https://example.invalid/path?q=1"
+              ],
+              "opens": [
+                {
+                  "url": "https://example.invalid/path?q=1",
+                  "name": "_external"
+                }
+              ],
+              "forbidden": [],
+              "internalSettings": [],
+              "externalFetches": []
+            }
+          }
+        },
+        {
+          "name": "Rename dialog Cancel and Open to the right act on the exact clicked target"
+        },
+        {
+          "name": "Real checked Rename commit+reverse restores exact Target/Owner bytes and refuses affected dirty Source while preserving unrelated dirty Peer",
+          "details": {
+            "updateLinksFromStartup": true,
+            "firstOwnerSha256": "c8ed3e6e2944b80f29631dfd02f81eb366f25b6c55e1e1e5a16d6360637566a3",
+            "restoredOwnerSha256": "249fbb7e3c681d73f32f323ae496377321a042293c57cf0383e1406d7cf894bc",
+            "refusedRename": "The copy's rename would affect unsaved drafts. Save or reload these notes, or turn link updates off for independent notes: Owner.md"
+          }
+        },
+        {
+          "name": "Inactive source footnote deletion is one actual Undo and retains dirty peer state/history/focus"
+        },
+        {
+          "name": "Existing heading/block and encoded reserved/literal-percent targets open exact files in background tabs"
+        },
+        {
+          "name": "Reference URLs have no definition edit offer and invalid question-mark target creation stays disabled"
+        },
+        {
+          "name": "Actual creation-stage focus preference and explicit opening-stage focus retain the measured native quirk",
+          "details": {
+            "stages": [
+              {
+                "preference": false,
+                "prior": "d11a8dad-fa5a-4bda-89c9-c4cddd47cbbf",
+                "created": "89d7702b-9677-42ac-a505-06b4f4ff8eb2",
+                "creationActive": false,
+                "afterExplicitFalse": false,
+                "afterExplicitTrue": true
+              },
+              {
+                "preference": true,
+                "prior": "d11a8dad-fa5a-4bda-89c9-c4cddd47cbbf",
+                "created": "e9cb9cb3-28f9-4684-88af-b0a933e2901b",
+                "creationActive": true,
+                "afterExplicitFalse": true,
+                "afterExplicitTrue": true
+              }
+            ],
+            "quirk": "active:false does not undo creation-stage activation when focusNewTab:true; active:true can focus an initially background new tab",
+            "configuration": "Ordinary acknowledged setters, then exact original opaque app.json bytes restored through the public adapter"
+          }
+        },
+        {
+          "name": "Real editor mutation lock and declared selected-vault readOnly flag port disable mutations",
+          "details": {
+            "locked": [
+              {
+                "title": "Delete footnote and reference",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paragraph",
+                "disabled": true,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": true,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ],
+            "readOnly": [
+              {
+                "title": "Create this file",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Edit link",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Paragraph",
+                "disabled": true,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": true,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ],
+            "scope": "readOnly flag guard on the owned provider; not a cache-only provider integration claim"
+          }
+        },
+        {
+          "name": "Retained real callback rejects changed source ownership before navigation",
+          "details": {
+            "error": "The clicked link, note, pane or selected vault changed. Open its menu again.",
+            "current": false,
+            "text": "# Synthetic token menus\r\n\r\nWiki [[Target#Section|Existing target]].\r\nMissing [[Missing note|New note]].\r\nBlock [[Target#^block|Block target]].\r\nExternal [External Ω](https://EXAMPLE.invalid/path?q=1).\r\nTag #Menu/Ω\r\nFootnote [^menu] and retained body.\r\nReference [Reference][url].\r\nEncoded [Hash target](A%23B.md) and [Percent target](A%2520.md).\r\nInvalid [Question target](A%3FB.md).\r\n\r\n<a href=\"Target.md\">Raw HTML anchor</a>\r\n\r\n[url]: https://example.invalid/reference\r\n\r\n[^menu]: Retained footnote Ω\r\n    Continued synthetic definition.\r\n"
+          }
+        },
+        {
+          "name": "Background navigation preserves dirty Source; acknowledged missing creation uses ordinary same-pane SaveGate, then exact original bytes are restored",
+          "details": {
+            "backgroundSavedSource": false,
+            "samePaneSavedSource": true,
+            "navigationSavedSha256": "a14a1d7cdfe7ec60a9ffaec6c5b133764ff5361b7b8fbaed3f1e5bc73639b6da",
+            "restoredSha256": "249fbb7e3c681d73f32f323ae496377321a042293c57cf0383e1406d7cf894bc"
+          }
+        },
+        {
+          "name": "Reading Existing target opaque-owner control",
+          "details": {
+            "point": {
+              "label": "Existing target",
+              "href": "#",
+              "point": {
+                "x": 505.25,
+                "y": 214.8687515258789
+              },
+              "tag": "A",
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Rename...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Move file to...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Bookmark...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open in new tab",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open to the right",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open in new window",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Copy path",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Fixture file contribution",
+                "disabled": false,
+                "icons": 0
+              }
+            ]
+          }
+        },
+        {
+          "name": "Reading External Ω opaque-owner control",
+          "details": {
+            "point": {
+              "label": "External Ω",
+              "href": "https://EXAMPLE.invalid/path?q=1",
+              "point": {
+                "x": 530.4625244140625,
+                "y": 286.86875915527344
+              },
+              "tag": "A",
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Copy URL",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Fixture URL contribution",
+                "disabled": false,
+                "icons": 0
+              },
+              {
+                "title": "Open link in default browser",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "Reading Raw HTML anchor opaque-owner control",
+          "details": {
+            "point": {
+              "label": "Raw HTML anchor",
+              "href": "Target.md",
+              "point": {
+                "x": 471.3562469482422,
+                "y": 446.86875915527344
+              },
+              "tag": "A",
+              "syntheticContextEvent": true,
+              "defaultPrevented": false
+            },
+            "rows": []
+          }
+        },
+        {
+          "name": "Reading Processor clone opaque-owner control",
+          "details": {
+            "point": {
+              "label": "Processor clone",
+              "href": "#",
+              "point": {
+                "x": 469.7624969482422,
+                "y": 597.8187561035156
+              },
+              "tag": "A",
+              "syntheticContextEvent": true,
+              "defaultPrevented": false
+            },
+            "rows": []
+          }
+        },
+        {
+          "name": "Narrow actual menu geometry",
+          "details": {
+            "point": {
+              "needle": "[[Target#Section|Existing target]]",
+              "mode": "source",
+              "rawFrom": 32,
+              "rawTo": 66,
+              "logicalOwner": {
+                "from": 30,
+                "to": 64
+              },
+              "logicalPosition": 33,
+              "observedPosition": 33,
+              "point": {
+                "x": 112.2750015258789,
+                "y": 222.8687515258789
+              },
+              "target": {
+                "tag": "SPAN",
+                "className": "cm-link",
+                "text": "Target#Section|Existing target"
+              },
+              "syntheticContextEvent": true,
+              "defaultPrevented": true
+            },
+            "rows": [
+              {
+                "title": "Open in new tab",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open to the right",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Open in new window",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Edit link",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Rename...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Move file to...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Bookmark...",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Copy path",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Fixture file contribution",
+                "disabled": false,
+                "icons": 0
+              },
+              {
+                "title": "Paragraph",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Insert",
+                "disabled": false,
+                "icons": 2
+              },
+              {
+                "title": "Cut",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Copy",
+                "disabled": true,
+                "icons": 1
+              },
+              {
+                "title": "Paste",
+                "disabled": false,
+                "icons": 1
+              },
+              {
+                "title": "Select all",
+                "disabled": false,
+                "icons": 1
+              }
+            ]
+          }
+        }
+      ],
+      "captures": [
+        {
+          "id": "source-wiki",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\opfs\\source-wiki.png",
+          "sha256": "5173fe185c67521493a44806e8fae74a931d218a73197df5527594dc8f4dd113",
+          "bytes": 67370,
+          "geometry": [
+            {
+              "x": 514,
+              "y": 222,
+              "right": 724,
+              "bottom": 705.6000061035156,
+              "width": 210,
+              "height": 483.6000061035156,
+              "viewport": {
+                "width": 1280,
+                "height": 900
+              }
+            }
+          ],
+          "reviewed": false,
+          "caption": "Synthetic local opfs current: actual token-specific menu at wiki glyph in source."
+        },
+        {
+          "id": "source-external",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\opfs\\source-external.png",
+          "sha256": "27fb32546d5a5b1c9b7be7ea34d8e5846ace44bb73f2ed2f41d743bf7e29e0ac",
+          "bytes": 69978,
+          "geometry": [
+            {
+              "x": 536,
+              "y": 294,
+              "right": 752.125,
+              "bottom": 624.6000061035156,
+              "width": 216.125,
+              "height": 330.6000061035156,
+              "viewport": {
+                "width": 1280,
+                "height": 900
+              }
+            }
+          ],
+          "reviewed": false,
+          "caption": "Synthetic local opfs current: actual token-specific menu at external glyph in source."
+        },
+        {
+          "id": "live-preview-tag",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\opfs\\live-preview-tag.png",
+          "sha256": "607069e061aca89252c1e60349a77b2e39615e9dfb26d12fbf7956a6c77803db",
+          "bytes": 60615,
+          "geometry": [
+            {
+              "x": 521,
+              "y": 335,
+              "right": 731,
+              "bottom": 565,
+              "width": 210,
+              "height": 230,
+              "viewport": {
+                "width": 1280,
+                "height": 900
+              }
+            }
+          ],
+          "reviewed": false,
+          "caption": "Synthetic local opfs current: actual token-specific menu at tag glyph in live-preview."
+        },
+        {
+          "id": "live-preview-footref",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\opfs\\live-preview-footref.png",
+          "sha256": "5db92c7afcd1c5a674d6c989c3ef97de0332e2bcef8f8729e7aeb8fd26a701ee",
+          "bytes": 63109,
+          "geometry": [
+            {
+              "x": 561,
+              "y": 358,
+              "right": 787.5250091552734,
+              "bottom": 588,
+              "width": 226.52500915527344,
+              "height": 230,
+              "viewport": {
+                "width": 1280,
+                "height": 900
+              }
+            }
+          ],
+          "reviewed": false,
+          "caption": "Synthetic local opfs current: actual token-specific menu at footref glyph in live-preview."
+        },
+        {
+          "id": "edit-tag-selection",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\opfs\\edit-tag-selection.png",
+          "sha256": "77d1c672932ac87f36347d3973cecfcb040e846d6c1666104470e99f3c594fee",
+          "bytes": 67839,
+          "geometry": [],
+          "reviewed": false,
+          "caption": "Synthetic local opfs current: actual Edit tag selection excludes the hashtag while saved CRLF source stays exact."
+        },
+        {
+          "id": "copy-url-feedback",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\opfs\\copy-url-feedback.png",
+          "sha256": "2f7a40c807dc5a74bbecd29fa6cdb4c52bd9917ccf4759170e073c55ba800be1",
+          "bytes": 69071,
+          "geometry": [],
+          "reviewed": false,
+          "caption": "Synthetic local opfs current: actual native success text after Copy URL writes only the owned recording clipboard; no OS clipboard delivery."
+        },
+        {
+          "id": "rename-dialog-cancel",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\opfs\\rename-dialog-cancel.png",
+          "sha256": "b1a4f2018c539d829d1d199c8b1d9d3e22f6dd1342031bc09cd9dc8b281b4417",
+          "bytes": 53017,
+          "geometry": [],
+          "reviewed": false,
+          "caption": "Synthetic local opfs current: actual Rename... row opens the guarded target-file dialog; Cancel preserves every saved fixture byte."
+        },
+        {
+          "id": "renamed-target-incoming-links",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\opfs\\renamed-target-incoming-links.png",
+          "sha256": "91332f91c0dacd95eef122a1296110ab0a419075108688e05a4dc87b47e6c503",
+          "bytes": 76265,
+          "geometry": [],
+          "reviewed": false,
+          "caption": "Synthetic local opfs current: real Rename commit updates the two incoming Source wiki links while the unrelated dirty Peer keeps its independent editor/session/selection/Undo history."
+        },
+        {
+          "id": "rename-refused-dirty-source",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\opfs\\rename-refused-dirty-source.png",
+          "sha256": "965d7410b4d377307d2f646c45f7b4a004f89a26fbca09586ae2ea89fea97009",
+          "bytes": 68957,
+          "geometry": [],
+          "reviewed": false,
+          "caption": "Synthetic local opfs current: real rename refuses an affected unsaved Source locally, retaining both saved bytes and the unrelated dirty Peer; this is the expected clean-reference guard."
+        },
+        {
+          "id": "footnote-deleted-source",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\opfs\\footnote-deleted-source.png",
+          "sha256": "102870d3e2b9ade10b6c8baee437104471020f5f9a3d46ae30c8582074d79629",
+          "bytes": 70298,
+          "geometry": [],
+          "reviewed": false,
+          "caption": "Synthetic local opfs current: one real inactive-source transaction removed the clicked footref and first definition; independent dirty peer remains active and focused."
+        },
+        {
+          "id": "footnote-one-undo",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\opfs\\footnote-one-undo.png",
+          "sha256": "87d52f4120c513df18acda5bb78e1dae6643b3a3f2e91447ba570fb80251397c",
+          "bytes": 74789,
+          "geometry": [],
+          "reviewed": false,
+          "caption": "Synthetic local opfs current: one actual Undo restored the complete original CRLF source and definition, retaining the independent dirty peer."
+        },
+        {
+          "id": "reading-original-anchor",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\opfs\\reading-original-anchor.png",
+          "sha256": "896978413c2e665944697752cb9e6b6a9f5305fbadcd98b7d6bc4aff13ab9cc2",
+          "bytes": 59229,
+          "geometry": [
+            {
+              "x": 505,
+              "y": 214,
+              "right": 715,
+              "bottom": 470.20001220703125,
+              "width": 210,
+              "height": 256.20001220703125,
+              "viewport": {
+                "width": 1280,
+                "height": 900
+              }
+            }
+          ],
+          "reviewed": false,
+          "caption": "Synthetic local opfs current: shared file menu on the retained original Markdown anchor; processor clone and raw HTML are separate negative controls."
+        },
+        {
+          "id": "narrow-token-menu",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\opfs\\narrow-token-menu.png",
+          "sha256": "3f799f7fdc0f4619b8df1a2716be6eef788d51977c290923a21df1e6e4c74625",
+          "bytes": 51734,
+          "geometry": [
+            {
+              "x": 112,
+              "y": 222,
+              "right": 322,
+              "bottom": 705.6000061035156,
+              "width": 210,
+              "height": 483.6000061035156,
+              "viewport": {
+                "width": 420,
+                "height": 900
+              }
+            }
+          ],
+          "reviewed": false,
+          "caption": "Synthetic local opfs current: 420px light token menu at an actual glyph."
+        }
+      ],
+      "provider": "opfs",
+      "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\opfs\\fixture",
+      "profile": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\opfs\\profile",
+      "externalRequests": [],
+      "initial": {
+        "owner": "d11a8dad-fa5a-4bda-89c9-c4cddd47cbbf",
+        "root": "browser-vault:0f8e53d5-0b69-47fe-9379-04cd4028aec4",
+        "readOnly": false,
+        "configDir": ".obsidian"
+      },
+      "focusStages": [
+        {
+          "preference": false,
+          "prior": "d11a8dad-fa5a-4bda-89c9-c4cddd47cbbf",
+          "created": "89d7702b-9677-42ac-a505-06b4f4ff8eb2",
+          "creationActive": false,
+          "afterExplicitFalse": false,
+          "afterExplicitTrue": true
+        },
+        {
+          "preference": true,
+          "prior": "d11a8dad-fa5a-4bda-89c9-c4cddd47cbbf",
+          "created": "e9cb9cb3-28f9-4684-88af-b0a933e2901b",
+          "creationActive": true,
+          "afterExplicitFalse": true,
+          "afterExplicitTrue": true
+        }
+      ],
+      "boundary": {
+        "clipboard": [
+          "https://example.invalid/path?q=1",
+          "https://example.invalid/reference"
+        ],
+        "opens": [
+          {
+            "url": "https://example.invalid/path?q=1",
+            "name": "_external"
+          }
+        ],
+        "forbidden": [],
+        "internalSettings": [],
+        "externalFetches": []
+      },
+      "saved": [],
+      "opfs": {
+        "files": 8,
+        "originalBytesExact": true,
+        "sameDirectory": true
+      },
+      "finalSourceMarker": "b8487c4d600d116df411153efee9f30e9930a9ce89d64cc897c09d6aeeea2f7b",
+      "session": {
+        "host": "browser",
+        "status": "passed",
+        "startedAt": "2026-12-30T23:01:20.786Z",
+        "mode": "background",
+        "exceptions": [],
+        "consoleErrors": [],
+        "dialogs": [],
+        "pid": 76652,
+        "shellMs": 2000.4493000000002,
+        "shutdown": {
+          "drain": {
+            "app": true,
+            "lifecycle": [
+              {
+                "name": "workspace",
+                "idle": true
+              },
+              {
+                "name": "configuration",
+                "idle": true
+              }
+            ],
+            "polls": 0,
+            "drained": true,
+            "preparedClose": true
+          },
+          "committed": true,
+          "acknowledged": true,
+          "exited": true,
+          "forced": false,
+          "early": false,
+          "deadlineHit": false,
+          "requestError": null,
+          "deadlineMs": 10000,
+          "timeline": [
+            {
+              "phase": "drain-started",
+              "at": "2026-12-30T23:01:44.830Z",
+              "elapsedMs": 0.13470000000233995
+            },
+            {
+              "phase": "drain-finished",
+              "at": "2026-12-30T23:01:44.830Z",
+              "elapsedMs": 0.2260999999998603,
+              "drained": true
+            },
+            {
+              "phase": "request-dispatched",
+              "at": "2026-12-30T23:01:44.830Z",
+              "elapsedMs": 0.3269000000000233
+            },
+            {
+              "phase": "acknowledged",
+              "at": "2026-12-30T23:01:44.839Z",
+              "elapsedMs": 9.319999999999709
+            },
+            {
+              "phase": "process-exited",
+              "at": "2026-12-30T23:01:45.163Z",
+              "elapsedMs": 333.2399000000005,
+              "exitCode": 0,
+              "signal": null
+            }
+          ]
+        },
+        "windows": {
+          "count": 1,
+          "show": 0,
+          "focus": 0,
+          "states": [
+            {
+              "id": 1,
+              "title": "",
+              "reason": "created",
+              "background": true,
+              "at": "2026-12-30T23:01:21.144Z",
+              "destroyed": false,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              },
+              "windowCount": 1
+            },
+            {
+              "id": 1,
+              "title": "",
+              "reason": "closed",
+              "background": true,
+              "at": "2026-12-30T23:01:44.846Z",
+              "destroyed": true,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              },
+              "windowCount": 0
+            }
+          ]
+        },
+        "errorLogAudit": {
+          "status": "passed",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\opfs\\session\\browser-performance-errors.jsonl",
+          "nativePaths": [
+            "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-continuation-2026-12-30c\\menu-current-4\\opfs\\profile\\logs\\errors-web-host.jsonl"
+          ],
+          "records": 0,
+          "expected": 0,
+          "unexpected": [],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "includesFinalTeardown": true
+        }
+      }
+    }
+  },
+  "scope": "Actual local synthetic hidden native/WASM genuine OPFS. Context events are explicitly synthetic DOM events dispatched on the actual glyph obtained from CodeMirror/text DOM geometry; menu activation uses owned CDP input. Clipboard/URL/picker/network boundaries are recording/refusal ports, with no physical OS input or external delivery. Original1.12.7 selected component evidence is separate, not latest/full original UI parity."
+}

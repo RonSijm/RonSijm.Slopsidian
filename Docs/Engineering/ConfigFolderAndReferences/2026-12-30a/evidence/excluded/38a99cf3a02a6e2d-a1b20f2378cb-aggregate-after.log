@@ -1,0 +1,57 @@
+✔ native one mixed Markdown/Canvas/Base aggregate acknowledges exact BOM/CRLF bytes and stored versions (973.0935ms)
+✔ native stale Base in a mixed aggregate rejects every note/canvas/base write (815.5427ms)
+✔ native reference aggregate still refuses unsupported/protected path Other.txt (822.4701ms)
+✔ native reference aggregate still refuses unsupported/protected path .obsidian/Secret.base (848.1947ms)
+✔ native file rename and mixed references share the ordinary versioned writer (848.0935ms)
+✖ native folder move applies inside Base and outside Canvas references in the same manifest transaction (925.4952ms)
+✔ browser actual aggregate implementation acknowledges one mixed Markdown/Canvas/Base batch with exact BOM/CRLF/version (110.323ms)
+✔ browser stale Base rejects every member of its mixed aggregate before writes (2.882ms)
+✔ browser mixed aggregate retains unsupported/protected refusal Other.txt (1.8541ms)
+✔ browser mixed aggregate retains unsupported/protected refusal .obsidian/Secret.base (1.4211ms)
+✔ browser mixed aggregate rolls acknowledged Markdown bytes back when the later Base write fails (4.0981ms)
+✔ browser file rename shares mixed Base references and returned source versions (5.8263ms)
+✖ browser folder manifest and inside Base/outside Canvas edits use the same aggregate path (11.6874ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 11
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5347.233
+
+✖ failing tests:
+
+test at tests\bases-reference-aggregate.test.mjs:16:1
+✖ native folder move applies inside Base and outside Canvas references in the same manifest transaction (925.4952ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(result.documents.some(doc=>doc.file.path==='Moved/Inside.base'))
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/bases-reference-aggregate.test.mjs:16:959)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\browser-bases-reference-aggregate.test.mjs:14:1
+✖ browser folder manifest and inside Base/outside Canvas edits use the same aggregate path (11.6874ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(r.value.documents.some(doc=>doc.file.path==='Moved/Inside.base'))
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/bases-writer-working-1/tests/browser-bases-reference-aggregate.test.mjs:14:855)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

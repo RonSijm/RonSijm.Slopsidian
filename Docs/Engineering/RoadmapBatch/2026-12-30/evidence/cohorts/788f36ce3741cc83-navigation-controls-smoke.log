@@ -1,0 +1,48 @@
+
+PACKAGED_HOST {"portable":true,"dataDirectory":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\package\\run-k0zLfV\\stage\\Slopsidian\\Data"}
+ERROR_LOG D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\package\run-k0zLfV\stage\Slopsidian\Data\smoke-profile-navigation-controls-1798640154375\logs\errors-smoke-21d9ad7f-d4dd-453b-80c9-02f20eb49313.jsonl
+(node:72344) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `Slopsidian --trace-warnings ...` to show where the warning was created)
+
+DevTools listening on ws://127.0.0.1:58537/devtools/browser/9f35cad6-be64-4b5e-a4ad-249a9fc56a13
+ELECTRON_HOST_PID 72344
+DOTNET_HOST_PID 82400
+info: RonSijm.Slopsidian.Services.VaultService[0]
+      Opened vault D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\roadmap-next-2026-12-30\files-main-c2\runs\native-copy-2\fixture-lhJtUk
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:55354
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\package\run-k0zLfV\stage\Slopsidian\resources\app\src\RonSijm.Slopsidian
+VAULT_READY http://127.0.0.1:55354
+SMOKE_WINDOW_STATE {"id":1,"title":"Slopsidian","reason":"created","background":true,"at":"2026-12-30T14:15:56.852Z","destroyed":false,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+SMOKE_DEADLINE {"milliseconds":300000,"defaultMilliseconds":90000,"configured":true,"scheduledAt":"2026-12-30T14:15:58.040Z"}
+SMOKE_WINDOW_STATE {"id":2,"title":"Slopsidian","reason":"created","background":true,"at":"2026-12-30T14:16:23.492Z","destroyed":false,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/files/copy
+      RonSijm.Slopsidian.Services.VaultException: The reviewed copy source changed. Review copies again; nothing was copied.
+         at RonSijm.Slopsidian.Services.VaultService.CopyEntryAsync(CopyVaultEntryRequest request, CancellationToken cancellationToken)
+         at RonSijm.Slopsidian.Services.VaultService.CopyEntryAsync(CopyVaultEntryRequest request, CancellationToken cancellationToken)
+         at RonSijm.Slopsidian.Services.VaultService.CopyEntryAsync(CopyVaultEntryRequest request, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<>c__DisplayClass102_2.<<HandleRequestBodyAndCompileRequestDelegateForJson>b__2>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+warn: RonSijm.Slopsidian[0]
+      Rejected vault request /api/files/copy
+      RonSijm.Slopsidian.Services.VaultException: The descendant folders, including empty folders, changed after copy was reviewed. Nothing was copied; refresh and review again.
+         at RonSijm.Slopsidian.Services.VaultService.CompareRemovalDirectories(FolderTree tree, String folder, IReadOnlyList`1 expected, String operation)
+         at RonSijm.Slopsidian.Services.VaultService.CopyEntryAsync(CopyVaultEntryRequest request, CancellationToken cancellationToken)
+         at RonSijm.Slopsidian.Services.VaultService.CopyEntryAsync(CopyVaultEntryRequest request, CancellationToken cancellationToken)
+         at RonSijm.Slopsidian.Services.VaultService.CopyEntryAsync(CopyVaultEntryRequest request, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteTaskOfTFast>g__ExecuteAwaited|133_0[T](Task`1 task, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<>c__DisplayClass102_2.<<HandleRequestBodyAndCompileRequestDelegateForJson>b__2>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Program.<>c__DisplayClass0_0.<<<Main>$>b__6>d.MoveNext()
+SMOKE_WINDOW_STATE {"id":2,"title":"Slopsidian","reason":"closed","background":true,"at":"2026-12-30T14:17:06.024Z","destroyed":true,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+SMOKE_WINDOW_STATE {"id":1,"title":"Slopsidian","reason":"closed","background":true,"at":"2026-12-30T14:17:06.357Z","destroyed":true,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...

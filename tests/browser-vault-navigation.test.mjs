@@ -49,6 +49,32 @@ function fixture(url = route, active = null, open = async () => {}) {
   };
 }
 
+test("startup pending-file detection reads the newly selected route while paused without writing history or opening", async () => {
+  for (const suffix of ["?file=30%20Projects%2FGarden", "?file=", "?file=Missing", "?file=one&file=two", "?cached=true&file=Upper"]) {
+    const state = fixture(route + suffix);
+    assert.equal(state.navigation.hasPendingFile(vault), true);
+    assert.equal(state.navigation.matchesCurrentVault(), false);
+    assert.deepEqual(state.writes, []); assert.deepEqual(state.opens, []);
+    state.navigation.suspend(); assert.equal(state.navigation.hasPendingFile(vault), true);
+  }
+});
+
+test("startup pending-file detection does not suppress null, local, foreign or query-free mounts", () => {
+  for (const url of [baseUrl + "?file=Home", route, route.replace("/main/", "/other/") + "?file=Home", "https://elsewhere.test/remote-vault/github.com/RonSijm/RonSijm.Slopsidian/tree/main/Example?file=Home"]) {
+    const state = fixture(url); assert.equal(state.navigation.hasPendingFile(vault), false);
+    assert.equal(state.navigation.hasPendingFile(null), false); assert.deepEqual(state.writes, []); assert.deepEqual(state.opens, []);
+  }
+});
+
+test("a new mount's pending file is independent of the previous mounted vault and cache mode", async () => {
+  const state = fixture(route), previous = { ...vault, ref: "previous" };
+  await state.navigation.ready(previous); const before = state.writes.length;
+  state.entries[state.entries.length - 1] = link("Upper") + "&cached=true";
+  state.navigation.suspend(); assert.equal(state.navigation.hasPendingFile(vault), true);
+  assert.equal(state.navigation.hasPendingFile(previous), false);
+  assert.equal(state.writes.length, before); assert.deepEqual(state.opens, []);
+});
+
 test("remote file links resolve vault-relative Markdown with or without its extension and decode special characters once", () => {
   for (const path of paths) {
     assert.equal(resolveBrowserFile(new URL(link(path)), vault.files), path);
@@ -205,4 +231,60 @@ test("a changed cache-mode link cannot be rewritten by old file events before it
   assert.equal(state.active(), paths[1]);
   assert.equal(new URL(state.url()).searchParams.has("cached"), false);
   assert.equal(state.navigation.matchesCurrentVault(), true);
+});
+
+test("an explicit same-vault configuration restart adopts its restored workspace rather than replaying the tracked old file", async () => {
+  const files = ["Default.md", "Alternate.md"].map(path => ({ path })), selected = { ...vault, files, cacheOnly: true };
+  const state = fixture(route + "?cached=true&file=Default&view=reading#workspace", "Default.md");
+  await state.navigation.ready(selected);
+  state.navigation.suspend(); state.click("Alternate.md");
+  assert.equal(new URL(state.url()).searchParams.get("file"), "Default", "Restoration while suspended must not publish the new workspace early");
+  await state.navigation.ready({ ...selected, configDir: ".alternate" }, { adoptWorkspace: true });
+  assert.equal(state.active(), "Alternate.md"); assert.deepEqual(state.opens, []);
+  assert.equal(new URL(state.url()).searchParams.get("file"), "Alternate");
+  assert.equal(new URL(state.url()).searchParams.get("cached"), "true");
+  assert.equal(new URL(state.url()).searchParams.get("view"), "reading"); assert.equal(new URL(state.url()).hash, "#workspace");
+  assert.equal(state.entries.length, 1); assert.equal(state.writes.length, 1); assert.equal(state.writes[0].replace, true);
+});
+
+test("configuration workspace adoption retires queued old history navigation before it can open or rewrite the restored file", async () => {
+  const cached = { ...vault, cacheOnly: true }, state = fixture(route, paths[0]);
+  await state.navigation.ready(cached);
+  state.entries[state.entries.length - 1] = link(paths[1]) + "&cached=true";
+  const queued = state.navigation.navigate();
+  state.navigation.suspend(); state.click(paths[2]);
+  await state.navigation.ready({ ...cached, configDir: ".alternate" }, { adoptWorkspace: true });
+  await queued; await state.navigation.whenIdle();
+  assert.deepEqual(state.opens, []); assert.equal(state.active(), paths[2]);
+  assert.equal(new URL(state.url()).searchParams.get("file"), paths[2].slice(0, -3));
+  assert.equal(new URL(state.url()).searchParams.get("cached"), "true");
+  assert.equal(state.entries.length, 1); assert.equal(state.writes.every(write => write.replace), true);
+});
+
+test("an empty restored config workspace removes only its old file request by replacement", async () => {
+  const cached = { ...vault, cacheOnly: true }, state = fixture(link(paths[0]) + "&cached=true&view=source#kept", paths[0]);
+  await state.navigation.ready(cached); const initialWrites = state.writes.length; state.navigation.suspend(); state.click(null);
+  await state.navigation.ready(cached, { adoptWorkspace: true });
+  assert.equal(state.active(), null); assert.deepEqual(state.opens, []); assert.equal(new URL(state.url()).searchParams.has("file"), false);
+  assert.equal(new URL(state.url()).searchParams.get("view"), "source"); assert.equal(new URL(state.url()).searchParams.get("cached"), "true"); assert.equal(new URL(state.url()).hash, "#kept");
+  assert.equal(state.entries.length, 1); assert.deepEqual(state.writes.slice(initialWrites).map(write => write.replace), [true]);
+});
+
+test("initial and foreign-vault explicit deep links retain precedence even if workspace adoption is requested", async () => {
+  const fresh = fixture(link(paths[0]), paths[1]);
+  await fresh.navigation.ready(vault, { adoptWorkspace: true }); assert.equal(fresh.active(), paths[0]); assert.deepEqual(fresh.opens, [paths[0]]); assert.equal(fresh.entries.length, 1);
+  const previous = fixture(route, paths[1]); await previous.navigation.ready({ ...vault, ref: "previous" });
+  previous.entries[previous.entries.length - 1] = link(paths[0]);
+  await previous.navigation.ready(vault, { adoptWorkspace: true });
+  assert.equal(previous.active(), paths[0]); assert.deepEqual(previous.opens, [paths[0]]); assert.equal(previous.entries.length, 1);
+});
+
+test("same-vault configuration adoption preserves cache-mode transitions without additional file opens or history pushes", async () => {
+  const state = fixture(link(paths[0]) + "&view=reading", paths[0]); await state.navigation.ready(vault);
+  state.navigation.suspend(); state.click(paths[1]);
+  await state.navigation.ready({ ...vault, cacheOnly: true }, { adoptWorkspace: true });
+  assert.equal(state.active(), paths[1]); assert.equal(new URL(state.url()).searchParams.get("cached"), "true"); assert.equal(new URL(state.url()).searchParams.get("view"), "reading");
+  state.navigation.suspend(); state.click(paths[2]); await state.navigation.ready(vault, { adoptWorkspace: true });
+  assert.equal(state.active(), paths[2]); assert.equal(new URL(state.url()).searchParams.has("cached"), false);
+  assert.deepEqual(state.opens, []); assert.equal(state.entries.length, 1); assert.equal(state.writes.every(write => write.replace), true);
 });

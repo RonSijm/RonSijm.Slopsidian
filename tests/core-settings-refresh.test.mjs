@@ -20,6 +20,17 @@ after(async () => {
 });
 afterEach(() => { globalThis.fetch = realFetch; });
 
+test("conditional fields refresh without a plugin settings-version change and retain the accepted settings object", async () => {
+  const initial = snapshot("v1", "h1"); initial.plugins[0].fields = [{ key: "all", visible: false }];
+  const { core } = plugins(initial), settings = core.state("templates").settings;
+  let visible = true, changes = 0; core.on("changed", () => { changes++; });
+  globalThis.fetch = async () => { const next = snapshot("unversioned payload is not adopted", "h1"); next.plugins[0].fields = [{ key: "all", visible }]; return reply(200, next); };
+  assert.deepEqual(await core.refreshSettings(), ["templates"]); assert.equal(core.state("templates").fields[0].visible, true);
+  assert.equal(core.state("templates").settings, settings); assert.equal(settings.folder, "v1"); assert.equal(changes, 1);
+  assert.deepEqual(await core.refreshSettings(), []); assert.equal(changes, 1);
+  visible = false; assert.deepEqual(await core.refreshSettings(), ["templates"]); assert.equal(core.state("templates").fields[0].visible, false); assert.equal(changes, 2);
+});
+
 const state = (folder, version) => ({ id: "templates", name: "Templates", implemented: true, configuredEnabled: false, enabled: false, settingsSupport: "implemented", fields: [], settings: { folder }, settingsVersion: version });
 const snapshot = (folder, version) => ({ root: "/vault", plugins: [state(folder, version)] });
 

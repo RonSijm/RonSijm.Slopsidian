@@ -80,7 +80,7 @@ export async function checkLegacyNavigationMenus(tools){
  await press('ArrowDown','ArrowDown',40);const next=await menuStyle();assert.notEqual(next.selected,detail.observations.keyboardStyle.selected);assert.notEqual(next.background,'rgba(0, 0, 0, 0)');await press('Home','Home',36);
  pass('The real keyboard menu removes the redundant root outline, keeps its 8px corner radius and visibly selected row, and trusted Home/ArrowDown retain focus and move the selection.');
  detail.observations.files=await evaluate(inventory);
- assert.deepEqual(detail.observations.files.map(r=>r.title),['Sort files','Refresh files','Reveal active file','Current file actions','Auto-reveal active file','Collapse all folders','Expand all folders']);
+ assert.deepEqual(detail.observations.files.map(r=>r.title),['Sort files','Refresh files','Reveal active file','Current file actions','Recover vault trash','Auto-reveal active file','Collapse all folders','Expand all folders','Select files']);
  assert.ok(detail.observations.files.every(r=>r.icon));assert.equal(await evaluate('app.workspace.activeLeaf.id'),active);
  await click(files+' [data-menu-title="Sort files"]');await wait(`document.querySelector(${q(files+' [data-menu-title="Sort files"]')})?.getAttribute('aria-expanded')==='true'&&document.querySelectorAll('.menu [data-explorer-sort]').length===6`,'the actual sidebar sort submenu');
  detail.observations.sort=await evaluate(`[...document.querySelectorAll('.menu [data-explorer-sort]')].map(e=>({order:e.dataset.explorerSort,checked:e.getAttribute('aria-checked')}))`);
@@ -108,8 +108,8 @@ export async function checkFilesPaneMenus(tools,id){
  const initial=await evaluate(`app.workspace.getLeafById(${q(id)}).view.getState().sortOrder`);
  assert.equal(await evaluate(`document.querySelector(${q(selector)}).querySelectorAll('details,select').length`),0);
  await openExplorerOptions(tools,selector,{input:'keyboard'});detail.observations.menu=await evaluate(inventory);
- for(const title of ['Sort files','Filter files','Auto-reveal active file','Reveal active file','Expand all folders','Current file actions','Refresh files','Select notes','Recover trash notes'])assert.ok(detail.observations.menu.some(r=>r.title===title&&r.icon),title);
- assert.equal(detail.observations.menu.find(r=>r.title==='Recover trash notes').disabled,await evaluate('app.vault.readOnly'));await capture('files-pane-menu');await press('Escape','Escape',27);
+ for(const title of ['Sort files','Filter files','Auto-reveal active file','Reveal active file','Expand all folders','Current file actions','Refresh files','Select files','Recover vault trash'])assert.ok(detail.observations.menu.some(r=>r.title===title&&r.icon),title);
+ assert.equal(detail.observations.menu.find(r=>r.title==='Recover vault trash').disabled,await evaluate('app.vault.readOnly'));await capture('files-pane-menu');await press('Escape','Escape',27);
  pass('The dockable Files pane removes its details/select row and offers all existing secondary actions as an owned keyboard menu with real icons, checkboxes and read-only recovery availability.');
  const orders=['alphabetical','alphabeticalReverse','byModifiedTime','byModifiedTimeReverse','byCreatedTime','byCreatedTimeReverse'];
  for(const[index,order]of orders.entries())await chooseExplorerSort(tools,selector,order,{input:index%2?'pointer':'keyboard'});
@@ -122,7 +122,7 @@ export async function checkFilesPaneMenus(tools,id){
  const readonly=await evaluate('app.vault.readOnly');assert.equal(await evaluate(`document.querySelector(${q(selector+' [data-explorer-action=move-selected]')}).disabled`),readonly);
  await openExplorerOptions(tools,selector);assert.equal(await evaluate(`document.querySelector(${q(action('select-notes'))}).getAttribute('aria-checked')`),'true');await capture('files-selection-menu');await click(action('select-notes'));
  await wait(`document.querySelector(${q(selector+' [role=tree]')}).getAttribute('aria-multiselectable')==='false'&&document.querySelector(${q(selector+' [data-explorer-action=open-selected]')}).hidden`,'menu clears transient selection and hides its actions');
- pass('Select notes is an actual checked menu choice; a real note selection exposes the retained labelled controls with correct read-only write guards, and leaving the mode clears it without opening or writing a note.');
+ pass('Select files is an actual checked menu choice; a real note selection exposes the retained labelled controls with correct read-only write guards, and leaving the mode clears it without opening or writing a note.');
  detail.status='passed';
 }
 

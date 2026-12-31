@@ -1,0 +1,11 @@
+# H checkpoint collector v5: measured browser quit timeline
+
+Use `collect-batch-checkpoint-v5.mjs` with the identical arguments and inspection schema in [the v4 guide](COLLECT-BATCH-CHECKPOINT-V4.md). Provider selection stays H6 native/OPFS plus H10 cached, 79 inspected images and six normal sessions on source 2abde61dd4df3eec50dd3df770831f5d5fdda80dfe1083d70656f1347f26e8e8. No runtime, source, helper, provider, assertion or image is rerun or relabelled.
+
+V4's first execution failed before creating the durable destination because its metadata check looked for `shutdown.elapsedMs` on browser sessions. That scalar belongs to native shutdown records. The existing browser `acknowledgedQuit` instead records the measured exit in `shutdown.timeline` at `process-exited`. Keep the failed v4 execution metadata in the assigned review's existing `files` support descriptors; v4 itself remains immutable and is collected as provenance.
+
+V5 changes only this measurement check and the collector's own provenance entries. Native still requires finite nonnegative elapsedMs below 10,000ms, original deadline 10,000ms, exited true and forced false. Browser additionally requires committed/acknowledged true, early/deadlineHit false, the original drain/request/acknowledgement/process-exit phase order, monotonic finite nonnegative measurements below the same deadline, successful drain and actual process-exit code0/signalnull. Original session, raw host/window, complete error-journal and byte gates remain unchanged.
+
+One H10 browser quit records a closed CDP target while its console request is completing. The original quit helper retains that requestError diagnostically while independently observing the real nonce acknowledgement and process exit. V5 does not erase it or turn an unacknowledged request into success: acknowledgement, ordered actual exit, exit0/signalnull, no force/deadline and all application-error journals remain mandatory.
+
+`collector-v5-normal-check.json` binds the original six actual session records, the old/new collector bytes and a compile-only isolated invocation of their pure metadata-check functions. It launches no app, test suite or build and does not execute either collector. Root owns final collection and the requested pause after this batch.

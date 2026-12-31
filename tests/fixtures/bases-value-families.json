@@ -1,0 +1,7346 @@
+{
+  "version": "Obsidian1.12.7",
+  "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+  "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+  "adapter": "Original unmodified compiled grammar, boxed Values, all80 core registrations. Finite explicit metadata/catalog/frame ports, no full application, editor or filesystem bootstrap; resolution returns explicit unique fixture destinations.",
+  "clock": 1798630496000,
+  "properties": {
+    "local": "[[./Root]]",
+    "root": "[[Root]]",
+    "missing": "[[Absent]]",
+    "score": 3,
+    "items": [
+      1,
+      2,
+      3
+    ]
+  },
+  "vectors": [
+    {
+      "expression": "file(null)",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(null).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "null",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(null).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(false)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(false).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(false).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(true)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(true).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(true).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(0)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(0).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(0).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(-0)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(-0).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(-0).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(3)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(3).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(3).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "null",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"Root\")",
+      "expected": {
+        "ok": true,
+        "type": "File",
+        "text": "Root.md",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"Root\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root.md",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"Root\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"pic.png\")",
+      "expected": {
+        "ok": true,
+        "type": "File",
+        "text": "pic.png",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"pic.png\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "pic.png",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"pic.png\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"[[Root|Alias]]\")",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"[[Root|Alias]]\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "null",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"[[Root|Alias]]\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"https://example.test/a\")",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"https://example.test/a\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "null",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"https://example.test/a\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "file([])",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file([]).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file([]).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file([1,null])",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file([1,null]).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file([1,null]).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(file)",
+      "expected": {
+        "ok": true,
+        "type": "File",
+        "text": "Rows/Current.md",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(file).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Rows/Current.md",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(file).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(link(\"Root\"))",
+      "expected": {
+        "ok": true,
+        "type": "File",
+        "text": "Root.md",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(link(\"Root\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root.md",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(link(\"Root\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(link(\"https://example.test/a\"))",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(link(\"https://example.test/a\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "null",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(link(\"https://example.test/a\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(html(\"<b>x</b>\"))",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(html(\"<b>x</b>\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "null",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(html(\"<b>x</b>\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(image(\"pic.png\"))",
+      "expected": {
+        "ok": true,
+        "type": "File",
+        "text": "pic.png",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(image(\"pic.png\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "pic.png",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(image(\"pic.png\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(icon(\"star\"))",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(icon(\"star\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "null",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(icon(\"star\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(/a/i)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"RegExp\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(/a/i).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"RegExp\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(/a/i).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"file\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"RegExp\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(null)",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(null).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "null",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(null).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(false)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(false).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(false).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(true)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(true).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(true).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(0)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(0).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(0).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(-0)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(-0).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(-0).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(3)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(3).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(3).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "Image",
+        "text": "![[]]",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "![[]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"Root\")",
+      "expected": {
+        "ok": true,
+        "type": "Image",
+        "text": "![[Root]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"Root\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "![[Root]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"Root\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"pic.png\")",
+      "expected": {
+        "ok": true,
+        "type": "Image",
+        "text": "![[pic.png]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"pic.png\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "![[pic.png]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"pic.png\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"[[Root|Alias]]\")",
+      "expected": {
+        "ok": true,
+        "type": "Image",
+        "text": "![[[[Root|Alias]]]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"[[Root|Alias]]\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "![[[[Root|Alias]]]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"[[Root|Alias]]\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"https://example.test/a\")",
+      "expected": {
+        "ok": true,
+        "type": "Image",
+        "text": "![](https://example.test/a)",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"https://example.test/a\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "![](https://example.test/a)",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"https://example.test/a\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image([])",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image([]).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image([]).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image([1,null])",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image([1,null]).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image([1,null]).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(file)",
+      "expected": {
+        "ok": true,
+        "type": "Image",
+        "text": "![[Rows/Current.md]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(file).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "![[Rows/Current.md]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(file).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(link(\"Root\"))",
+      "expected": {
+        "ok": true,
+        "type": "Image",
+        "text": "![[Root.md]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(link(\"Root\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "![[Root.md]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(link(\"Root\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(link(\"https://example.test/a\"))",
+      "expected": {
+        "ok": true,
+        "type": "Image",
+        "text": "![](https://example.test/a)",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(link(\"https://example.test/a\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "![](https://example.test/a)",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(link(\"https://example.test/a\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(html(\"<b>x</b>\"))",
+      "expected": {
+        "ok": true,
+        "type": "Image",
+        "text": "![[<b>x</b>]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(html(\"<b>x</b>\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "![[<b>x</b>]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(html(\"<b>x</b>\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(image(\"pic.png\"))",
+      "expected": {
+        "ok": true,
+        "type": "Image",
+        "text": "![[pic.png]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(image(\"pic.png\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "![[pic.png]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(image(\"pic.png\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(icon(\"star\"))",
+      "expected": {
+        "ok": true,
+        "type": "Image",
+        "text": "![[star]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(icon(\"star\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "![[star]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(icon(\"star\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(/a/i)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"RegExp\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(/a/i).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"RegExp\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(/a/i).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"image\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"RegExp\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(null)",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(null).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "null",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(null).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(false)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(false).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(false).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(true)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(true).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(true).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(0)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(0).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(0).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(-0)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(-0).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(-0).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(3)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(3).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(3).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"Root\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"Root\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"Root\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"pic.png\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "pic.png",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"pic.png\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "pic.png",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"pic.png\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"[[Root|Alias]]\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[[Root|Alias]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"[[Root|Alias]]\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[[Root|Alias]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"[[Root|Alias]]\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"https://example.test/a\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "https://example.test/a",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"https://example.test/a\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "https://example.test/a",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"https://example.test/a\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon([])",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon([]).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon([]).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon([1,null])",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon([1,null]).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon([1,null]).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(file)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"File\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(file).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"File\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(file).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"File\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(link(\"Root\"))",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(link(\"Root\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(link(\"Root\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(link(\"https://example.test/a\"))",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "https://example.test/a",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(link(\"https://example.test/a\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "https://example.test/a",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(link(\"https://example.test/a\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(html(\"<b>x</b>\"))",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "<b>x</b>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(html(\"<b>x</b>\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "<b>x</b>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(html(\"<b>x</b>\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(image(\"pic.png\"))",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "pic.png",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(image(\"pic.png\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "pic.png",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(image(\"pic.png\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(icon(\"star\"))",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "star",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(icon(\"star\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "star",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(icon(\"star\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(/a/i)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"RegExp\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(/a/i).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"RegExp\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(/a/i).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"icon\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"RegExp\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(null)",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(null).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "null",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(null).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(false)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(false).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(false).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(true)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(true).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(true).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(0)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(0).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(0).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(-0)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(-0).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(-0).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(3)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(3).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(3).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "HTML",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"Root\")",
+      "expected": {
+        "ok": true,
+        "type": "HTML",
+        "text": "Root",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"Root\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"Root\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"pic.png\")",
+      "expected": {
+        "ok": true,
+        "type": "HTML",
+        "text": "pic.png",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"pic.png\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "pic.png",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"pic.png\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"[[Root|Alias]]\")",
+      "expected": {
+        "ok": true,
+        "type": "HTML",
+        "text": "[[Root|Alias]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"[[Root|Alias]]\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[[Root|Alias]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"[[Root|Alias]]\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"https://example.test/a\")",
+      "expected": {
+        "ok": true,
+        "type": "HTML",
+        "text": "https://example.test/a",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"https://example.test/a\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "https://example.test/a",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"https://example.test/a\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html([])",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html([]).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html([]).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html([1,null])",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html([1,null]).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html([1,null]).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(file)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"File\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(file).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"File\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(file).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"File\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(link(\"Root\"))",
+      "expected": {
+        "ok": true,
+        "type": "HTML",
+        "text": "Root",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(link(\"Root\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(link(\"Root\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(link(\"https://example.test/a\"))",
+      "expected": {
+        "ok": true,
+        "type": "HTML",
+        "text": "https://example.test/a",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(link(\"https://example.test/a\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "https://example.test/a",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(link(\"https://example.test/a\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(html(\"<b>x</b>\"))",
+      "expected": {
+        "ok": true,
+        "type": "HTML",
+        "text": "<b>x</b>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(html(\"<b>x</b>\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "<b>x</b>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(html(\"<b>x</b>\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(image(\"pic.png\"))",
+      "expected": {
+        "ok": true,
+        "type": "HTML",
+        "text": "pic.png",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(image(\"pic.png\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "pic.png",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(image(\"pic.png\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(icon(\"star\"))",
+      "expected": {
+        "ok": true,
+        "type": "HTML",
+        "text": "star",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(icon(\"star\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "star",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(icon(\"star\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(/a/i)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"RegExp\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(/a/i).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"RegExp\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(/a/i).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"html\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"RegExp\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(null)",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(null).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "null",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(null).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(false)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(false).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(false).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(true)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(true).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(true).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Boolean\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(0)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(0).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(0).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(-0)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(-0).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(-0).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(3)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(3).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(3).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"Number\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(\"\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(\"\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(\"Root\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(\"Root\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(\"Root\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(\"pic.png\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "pic.png",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(\"pic.png\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "pic.png",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(\"pic.png\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(\"[[Root|Alias]]\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[[Root|Alias]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(\"[[Root|Alias]]\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[[Root|Alias]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(\"[[Root|Alias]]\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(\"https://example.test/a\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "https://example.test/a",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(\"https://example.test/a\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "https://example.test/a",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(\"https://example.test/a\").isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML([])",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML([]).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML([]).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML([1,null])",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML([1,null]).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML([1,null]).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"List\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(file)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"File\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(file).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"File\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(file).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"File\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(link(\"Root\"))",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(link(\"Root\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(link(\"Root\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(link(\"https://example.test/a\"))",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "https://example.test/a",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(link(\"https://example.test/a\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "https://example.test/a",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(link(\"https://example.test/a\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(html(\"<b>x</b>\"))",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "&lt;b&gt;x&lt;/b&gt;",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(html(\"<b>x</b>\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "&lt;b&gt;x&lt;/b&gt;",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(html(\"<b>x</b>\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(image(\"pic.png\"))",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "pic.png",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(image(\"pic.png\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "pic.png",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(image(\"pic.png\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(icon(\"star\"))",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "star",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(icon(\"star\")).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "star",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(icon(\"star\")).isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(/a/i)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"RegExp\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(/a/i).toString()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"RegExp\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(/a/i).isTruthy()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"escapeHTML\",\"parameter\":\"input\",\"expected\":\"String\",\"given\":\"RegExp\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "local.asFile()",
+      "expected": {
+        "ok": true,
+        "type": "File",
+        "text": "Rows/Root.md",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "local.asFile().path",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Rows/Root.md",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "local.asFile().properties.score",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "11",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "local.linksTo(file(\"Root\"))",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "local.linksTo(file(\"Rows/Root\"))",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "local.linksTo(null)",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "local.linksTo(\"Root\")",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"linksTo\",\"parameter\":\"file\",\"expected\":\"File\",\"given\":\"String\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "local.asFile(1)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTooManyArguments {\"function\":\"asFile\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "root.asFile()",
+      "expected": {
+        "ok": true,
+        "type": "File",
+        "text": "Root.md",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "root.asFile().path",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root.md",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "root.asFile().properties.score",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "7",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "root.linksTo(file(\"Root\"))",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "root.linksTo(file(\"Rows/Root\"))",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "root.linksTo(null)",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "root.linksTo(\"Root\")",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"linksTo\",\"parameter\":\"file\",\"expected\":\"File\",\"given\":\"String\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "root.asFile(1)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTooManyArguments {\"function\":\"asFile\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "missing.asFile()",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "missing.asFile().path",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "missing.asFile().properties.score",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "missing.linksTo(file(\"Root\"))",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "missing.linksTo(file(\"Rows/Root\"))",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "missing.linksTo(null)",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "missing.linksTo(\"Root\")",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"linksTo\",\"parameter\":\"file\",\"expected\":\"File\",\"given\":\"String\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "missing.asFile(1)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTooManyArguments {\"function\":\"asFile\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"Root\").asFile()",
+      "expected": {
+        "ok": true,
+        "type": "File",
+        "text": "Root.md",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"Root\").asFile().path",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root.md",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"Root\").asFile().properties.score",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "7",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"Root\").linksTo(file(\"Root\"))",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"Root\").linksTo(file(\"Rows/Root\"))",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"Root\").linksTo(null)",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"Root\").linksTo(\"Root\")",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"linksTo\",\"parameter\":\"file\",\"expected\":\"File\",\"given\":\"String\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"Root\").asFile(1)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTooManyArguments {\"function\":\"asFile\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"Absent\").asFile()",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"Absent\").asFile().path",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"Absent\").asFile().properties.score",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"Absent\").linksTo(file(\"Root\"))",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"Absent\").linksTo(file(\"Rows/Root\"))",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"Absent\").linksTo(null)",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"Absent\").linksTo(\"Root\")",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"linksTo\",\"parameter\":\"file\",\"expected\":\"File\",\"given\":\"String\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"Absent\").asFile(1)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTooManyArguments {\"function\":\"asFile\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"./Root\").asFile()",
+      "expected": {
+        "ok": true,
+        "type": "File",
+        "text": "Root.md",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"./Root\").asFile().path",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root.md",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"./Root\").asFile().properties.score",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "7",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"./Root\").linksTo(file(\"Root\"))",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"./Root\").linksTo(file(\"Rows/Root\"))",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"./Root\").linksTo(null)",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"./Root\").linksTo(\"Root\")",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTypeError {\"function\":\"linksTo\",\"parameter\":\"file\",\"expected\":\"File\",\"given\":\"String\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"./Root\").asFile(1)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTooManyArguments {\"function\":\"asFile\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"star\").isType(\"Any\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"star\").isType(\"String\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"star\").isType(\"Icon\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"star\").isType(\"HTML\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"star\").isType(\"Image\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"star\").isType(\"RegExp\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"star\").isType(\"Number\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"star\").isType(\"Null\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"<b>x</b>\").isType(\"Any\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"<b>x</b>\").isType(\"String\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"<b>x</b>\").isType(\"Icon\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"<b>x</b>\").isType(\"HTML\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"<b>x</b>\").isType(\"Image\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"<b>x</b>\").isType(\"RegExp\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"<b>x</b>\").isType(\"Number\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"<b>x</b>\").isType(\"Null\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"pic.png\").isType(\"Any\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"pic.png\").isType(\"String\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"pic.png\").isType(\"Icon\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"pic.png\").isType(\"HTML\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"pic.png\").isType(\"Image\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"pic.png\").isType(\"RegExp\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"pic.png\").isType(\"Number\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"pic.png\").isType(\"Null\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/i.isType(\"Any\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/i.isType(\"String\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/i.isType(\"Icon\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/i.isType(\"HTML\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/i.isType(\"Image\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/i.isType(\"RegExp\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/i.isType(\"Number\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/i.isType(\"Null\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "[image(\"x\"),\"x\",image(\"x\")].unique().length",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "2",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "[html(\"x\"),\"x\",html(\"x\")].unique().length",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "2",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "[icon(\"x\"),\"x\",icon(\"x\")].unique().length",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "2",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"x\") == \"x\"",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"x\") != \"x\"",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"x\") + \"x\"",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "![[x]]x",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"x\") == null",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"x\") != null",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"x\") + null",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "![[x]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"x\") == false",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"x\") != false",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"x\") + false",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "![[x]]false",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"x\") == image(\"x\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"x\") != image(\"x\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"x\") + image(\"x\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "![[x]]![[x]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"x\") == /a/",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"x\") != /a/",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"x\") + /a/",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "![[x]]/a/",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"x\") == \"x\"",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"x\") != \"x\"",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"x\") + \"x\"",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "xx",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"x\") == null",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"x\") != null",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"x\") + null",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "x",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"x\") == false",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"x\") != false",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"x\") + false",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "xfalse",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"x\") == html(\"x\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"x\") != html(\"x\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"x\") + html(\"x\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "xx",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"x\") == /a/",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"x\") != /a/",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"x\") + /a/",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "x/a/",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"x\") == \"x\"",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"x\") != \"x\"",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"x\") + \"x\"",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "xx",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"x\") == null",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"x\") != null",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"x\") + null",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "x",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"x\") == false",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"x\") != false",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"x\") + false",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "xfalse",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"x\") == icon(\"x\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"x\") != icon(\"x\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"x\") + icon(\"x\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "xx",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"x\") == /a/",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"x\") != /a/",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"x\") + /a/",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "x/a/",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/ == \"x\"",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/ != \"x\"",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/ + \"x\"",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "/a/x",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/ == null",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/ != null",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/ + null",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/ == false",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/ != false",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/ + false",
+      "expected": {
+        "ok": false,
+        "error": "Error: Invalid operator between RegExp and Boolean"
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/ == /a/",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/ != /a/",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/ + /a/",
+      "expected": {
+        "ok": false,
+        "error": "Error: Invalid operator between RegExp and RegExp"
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/.matches(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"\".replace(/a/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/.matches(\"ababa\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ababa\".replace(/a/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]a$<part>baba",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/.matches(\"AA\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"AA\".replace(/a/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "AA",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/.matches(\"a\\nb\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"a\\nb\".replace(/a/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]a$<part>\nb",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/.matches(\"😀\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"😀\".replace(/a/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "😀",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/.matches(\"ä\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ä\".replace(/a/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "ä",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/g.matches(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"\".replace(/a/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/g.matches(\"ababa\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ababa\".replace(/a/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]a$<part>b[$1]a$<part>b[$1]a$<part>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/g.matches(\"AA\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"AA\".replace(/a/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "AA",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/g.matches(\"a\\nb\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"a\\nb\".replace(/a/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]a$<part>\nb",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/g.matches(\"😀\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"😀\".replace(/a/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "😀",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/g.matches(\"ä\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ä\".replace(/a/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "ä",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/i.matches(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"\".replace(/a/i, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/i.matches(\"ababa\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ababa\".replace(/a/i, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]a$<part>baba",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/i.matches(\"AA\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"AA\".replace(/a/i, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]A$<part>A",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/i.matches(\"a\\nb\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"a\\nb\".replace(/a/i, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]a$<part>\nb",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/i.matches(\"😀\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"😀\".replace(/a/i, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "😀",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/i.matches(\"ä\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ä\".replace(/a/i, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "ä",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(a)(b)?/g.matches(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"\".replace(/(a)(b)?/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(a)(b)?/g.matches(\"ababa\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ababa\".replace(/(a)(b)?/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[a]ab$<part>[a]ab$<part>[a]a$<part>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(a)(b)?/g.matches(\"AA\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"AA\".replace(/(a)(b)?/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "AA",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(a)(b)?/g.matches(\"a\\nb\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"a\\nb\".replace(/(a)(b)?/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[a]a$<part>\nb",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(a)(b)?/g.matches(\"😀\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"😀\".replace(/(a)(b)?/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "😀",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(a)(b)?/g.matches(\"ä\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ä\".replace(/(a)(b)?/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "ä",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(?<part>a+)/g.matches(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"\".replace(/(?<part>a+)/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(?<part>a+)/g.matches(\"ababa\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ababa\".replace(/(?<part>a+)/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[a]aab[a]aab[a]aa",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(?<part>a+)/g.matches(\"AA\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"AA\".replace(/(?<part>a+)/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "AA",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(?<part>a+)/g.matches(\"a\\nb\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"a\\nb\".replace(/(?<part>a+)/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[a]aa\nb",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(?<part>a+)/g.matches(\"😀\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"😀\".replace(/(?<part>a+)/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "😀",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(?<part>a+)/g.matches(\"ä\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ä\".replace(/(?<part>a+)/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "ä",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a+?/g.matches(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"\".replace(/a+?/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a+?/g.matches(\"ababa\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ababa\".replace(/a+?/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]a$<part>b[$1]a$<part>b[$1]a$<part>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a+?/g.matches(\"AA\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"AA\".replace(/a+?/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "AA",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a+?/g.matches(\"a\\nb\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"a\\nb\".replace(/a+?/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]a$<part>\nb",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a+?/g.matches(\"😀\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"😀\".replace(/a+?/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "😀",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a+?/g.matches(\"ä\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ä\".replace(/a+?/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "ä",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(?<=a)b/.matches(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"\".replace(/(?<=a)b/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(?<=a)b/.matches(\"ababa\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ababa\".replace(/(?<=a)b/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "a[$1]b$<part>aba",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(?<=a)b/.matches(\"AA\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"AA\".replace(/(?<=a)b/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "AA",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(?<=a)b/.matches(\"a\\nb\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"a\\nb\".replace(/(?<=a)b/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "a\nb",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(?<=a)b/.matches(\"😀\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"😀\".replace(/(?<=a)b/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "😀",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(?<=a)b/.matches(\"ä\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ä\".replace(/(?<=a)b/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "ä",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a(?=b)/.matches(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"\".replace(/a(?=b)/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a(?=b)/.matches(\"ababa\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ababa\".replace(/a(?=b)/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]a$<part>baba",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a(?=b)/.matches(\"AA\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"AA\".replace(/a(?=b)/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "AA",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a(?=b)/.matches(\"a\\nb\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"a\\nb\".replace(/a(?=b)/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "a\nb",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a(?=b)/.matches(\"😀\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"😀\".replace(/a(?=b)/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "😀",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a(?=b)/.matches(\"ä\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ä\".replace(/a(?=b)/, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "ä",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(a)\\1/g.matches(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"\".replace(/(a)\\1/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(a)\\1/g.matches(\"ababa\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ababa\".replace(/(a)\\1/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "ababa",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(a)\\1/g.matches(\"AA\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"AA\".replace(/(a)\\1/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "AA",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(a)\\1/g.matches(\"a\\nb\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"a\\nb\".replace(/(a)\\1/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "a\nb",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(a)\\1/g.matches(\"😀\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"😀\".replace(/(a)\\1/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "😀",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/(a)\\1/g.matches(\"ä\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ä\".replace(/(a)\\1/g, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "ä",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/^.*$/m.matches(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"\".replace(/^.*$/m, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]$<part>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/^.*$/m.matches(\"ababa\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ababa\".replace(/^.*$/m, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]ababa$<part>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/^.*$/m.matches(\"AA\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"AA\".replace(/^.*$/m, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]AA$<part>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/^.*$/m.matches(\"a\\nb\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"a\\nb\".replace(/^.*$/m, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]a$<part>\nb",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/^.*$/m.matches(\"😀\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"😀\".replace(/^.*$/m, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]😀$<part>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/^.*$/m.matches(\"ä\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ä\".replace(/^.*$/m, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]ä$<part>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/[A-Z]+/i.matches(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"\".replace(/[A-Z]+/i, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/[A-Z]+/i.matches(\"ababa\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ababa\".replace(/[A-Z]+/i, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]ababa$<part>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/[A-Z]+/i.matches(\"AA\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"AA\".replace(/[A-Z]+/i, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]AA$<part>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/[A-Z]+/i.matches(\"a\\nb\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"a\\nb\".replace(/[A-Z]+/i, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]a$<part>\nb",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/[A-Z]+/i.matches(\"😀\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"😀\".replace(/[A-Z]+/i, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "😀",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/[A-Z]+/i.matches(\"ä\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ä\".replace(/[A-Z]+/i, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "ä",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/\\p{Letter}+/u.matches(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"\".replace(/\\p{Letter}+/u, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/\\p{Letter}+/u.matches(\"ababa\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ababa\".replace(/\\p{Letter}+/u, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]ababa$<part>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/\\p{Letter}+/u.matches(\"AA\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"AA\".replace(/\\p{Letter}+/u, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]AA$<part>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/\\p{Letter}+/u.matches(\"a\\nb\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"a\\nb\".replace(/\\p{Letter}+/u, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]a$<part>\nb",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/\\p{Letter}+/u.matches(\"😀\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"😀\".replace(/\\p{Letter}+/u, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "😀",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/\\p{Letter}+/u.matches(\"ä\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ä\".replace(/\\p{Letter}+/u, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]ä$<part>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/./su.matches(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"\".replace(/./su, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/./su.matches(\"ababa\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ababa\".replace(/./su, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]a$<part>baba",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/./su.matches(\"AA\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"AA\".replace(/./su, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]A$<part>A",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/./su.matches(\"a\\nb\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"a\\nb\".replace(/./su, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]a$<part>\nb",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/./su.matches(\"😀\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"😀\".replace(/./su, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]😀$<part>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/./su.matches(\"ä\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ä\".replace(/./su, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]ä$<part>",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/d.matches(\"\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"\".replace(/a/d, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/d.matches(\"ababa\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ababa\".replace(/a/d, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]a$<part>baba",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/d.matches(\"AA\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"AA\".replace(/a/d, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "AA",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/d.matches(\"a\\nb\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"a\\nb\".replace(/a/d, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[$1]a$<part>\nb",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/d.matches(\"😀\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"😀\".replace(/a/d, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "😀",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/d.matches(\"ä\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ä\".replace(/a/d, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "ä",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "/[a-z&&[^b]]/v.matches(\"\")",
+      "expected": {
+        "ok": false,
+        "error": "Invalid regular expression: /[a-z&&[^b]]/v: Invalid set operation in character class"
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"\".replace(/[a-z&&[^b]]/v, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": false,
+        "error": "Invalid regular expression: /[a-z&&[^b]]/v: Invalid set operation in character class"
+      },
+      "extension": null
+    },
+    {
+      "expression": "/[a-z&&[^b]]/v.matches(\"ababa\")",
+      "expected": {
+        "ok": false,
+        "error": "Invalid regular expression: /[a-z&&[^b]]/v: Invalid set operation in character class"
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ababa\".replace(/[a-z&&[^b]]/v, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": false,
+        "error": "Invalid regular expression: /[a-z&&[^b]]/v: Invalid set operation in character class"
+      },
+      "extension": null
+    },
+    {
+      "expression": "/[a-z&&[^b]]/v.matches(\"AA\")",
+      "expected": {
+        "ok": false,
+        "error": "Invalid regular expression: /[a-z&&[^b]]/v: Invalid set operation in character class"
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"AA\".replace(/[a-z&&[^b]]/v, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": false,
+        "error": "Invalid regular expression: /[a-z&&[^b]]/v: Invalid set operation in character class"
+      },
+      "extension": null
+    },
+    {
+      "expression": "/[a-z&&[^b]]/v.matches(\"a\\nb\")",
+      "expected": {
+        "ok": false,
+        "error": "Invalid regular expression: /[a-z&&[^b]]/v: Invalid set operation in character class"
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"a\\nb\".replace(/[a-z&&[^b]]/v, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": false,
+        "error": "Invalid regular expression: /[a-z&&[^b]]/v: Invalid set operation in character class"
+      },
+      "extension": null
+    },
+    {
+      "expression": "/[a-z&&[^b]]/v.matches(\"😀\")",
+      "expected": {
+        "ok": false,
+        "error": "Invalid regular expression: /[a-z&&[^b]]/v: Invalid set operation in character class"
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"😀\".replace(/[a-z&&[^b]]/v, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": false,
+        "error": "Invalid regular expression: /[a-z&&[^b]]/v: Invalid set operation in character class"
+      },
+      "extension": null
+    },
+    {
+      "expression": "/[a-z&&[^b]]/v.matches(\"ä\")",
+      "expected": {
+        "ok": false,
+        "error": "Invalid regular expression: /[a-z&&[^b]]/v: Invalid set operation in character class"
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"ä\".replace(/[a-z&&[^b]]/v, \"[$1]$&$<part>\")",
+      "expected": {
+        "ok": false,
+        "error": "Invalid regular expression: /[a-z&&[^b]]/v: Invalid set operation in character class"
+      },
+      "extension": null
+    },
+    {
+      "expression": "[1,2,3].map(/a/g.matches(\"a\"))",
+      "expected": {
+        "ok": true,
+        "type": "List",
+        "text": "true, false, true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "[1,2,3].map(/a/y.matches(\"aa\"))",
+      "expected": {
+        "ok": true,
+        "type": "List",
+        "text": "true, true, false",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"abc\".replace(\"\",\"x\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "abc",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"aaaa\".replace(\"aa\",\"$&\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "$&$&",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"a\".replace(/a/,\"$$\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "$",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"Root\".FILE()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorInvalidInstanceFunction {\"function\":\"FILE\",\"type\":\"String\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorNotEnoughArguments {\"function\":\"file\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorNotEnoughArguments {\"function\":\"image\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorNotEnoughArguments {\"function\":\"icon\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "html()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorNotEnoughArguments {\"function\":\"html\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML()",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorNotEnoughArguments {\"function\":\"escapeHTML\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"Root\",1)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTooManyArguments {\"function\":\"file\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"x\",1)",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorTooManyArguments {\"function\":\"image\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "escapeHTML(\"<a \\\"x\\\"> & \\'\")",
+      "expected": {
+        "ok": false,
+        "error": "Bad escaped character in JSON at position 14 (line 1 column 15)"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"Root#Heading\").path",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "Root.md",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "local.linksTo(file)",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "local.asFile().asLink(\"T\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[[Rows/Root.md|T]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(local).toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "![[Rows/Root.md]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(missing)",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(file).length",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "15",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"\").isEmpty()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "icon(\"\").isEmpty()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"\").isEmpty()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "image(\"x\").replace(\"\",\"y\").isType(\"Image\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "html(\"x\").replace(\"\",\"y\").isType(\"HTML\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-02-29\").year",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "2024",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-02-29\").date().toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "2024-02-29",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-02-30\")",
+      "expected": {
+        "ok": true,
+        "type": "Date",
+        "text": "2024-03-01",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-01-31\") + duration(\"1 month\")",
+      "expected": {
+        "ok": true,
+        "type": "Date",
+        "text": "2024-03-02",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-03-01\")-date(\"2024-02-28\")",
+      "expected": {
+        "ok": true,
+        "type": "Duration",
+        "text": "2 days",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "duration(\"2 days 3 hours\").hours",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "now().time()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "12:34:56",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "today().format(\"YYYY-MM-DD\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "2026-12-30",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "null.toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "null",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "null.isType(\"Null\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "1+null",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "\"x\"+null",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "x",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "null == \"\"",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "null == false",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "[null].isTruthy()",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "[null,2].mean()",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "1",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "[1,\"1\",false,0].unique().length",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "4",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "[0,false] == [false,0]",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "0.1+0.2",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "0.30000000000000004",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "(1.005).round(2)",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "1",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "(-0.5).round()",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "0",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "9007199254740991",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "9007199254740991",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "1/0",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "Infinity",
+        "truthy": true
+      },
+      "extension": "Finite-number guard"
+    },
+    {
+      "expression": "number(\"invalid\")",
+      "expected": {
+        "ok": false,
+        "error": "Error: Unable to parse \"invalid\" as a number."
+      },
+      "extension": "NaN guard"
+    },
+    {
+      "expression": "9007199254740992",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "9007199254740992",
+        "truthy": true
+      },
+      "extension": "Exact integer guard"
+    },
+    {
+      "expression": "html(\"x\").constructor",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorInvalidObjectAccess {\"index\":\"constructor\",\"type\":\"HTML\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "/a/.constructor",
+      "expected": {
+        "ok": false,
+        "error": "Error: msgErrorInvalidObjectAccess {\"index\":\"constructor\",\"type\":\"RegExp\"}"
+      },
+      "extension": null
+    },
+    {
+      "expression": "file(\"Root\").properties.constructor",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": "No prototype/constructor expression escape"
+    },
+    {
+      "expression": "date(\"20240229\")",
+      "expected": {
+        "ok": true,
+        "type": "Date",
+        "text": "2024-02-29",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20240229\").timestamp",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "1709161200000",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20240229\").millisecond",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "0",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20240229\").time()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "00:00:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20240229\").format(\"YYYY-MM-DD HH:mm:ss.SSS Z\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "2024-02-29 00:00:00.000 +01:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20240230\")",
+      "expected": {
+        "ok": true,
+        "type": "Date",
+        "text": "2024-03-01",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20240230\").timestamp",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "1709247600000",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20240230\").millisecond",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "0",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20240230\").time()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "00:00:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20240230\").format(\"YYYY-MM-DD HH:mm:ss.SSS Z\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "2024-03-01 00:00:00.000 +01:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20241301\")",
+      "expected": {
+        "ok": true,
+        "type": "Date",
+        "text": "2025-01-01",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20241301\").timestamp",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "1735686000000",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20241301\").millisecond",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "0",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20241301\").time()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "00:00:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20241301\").format(\"YYYY-MM-DD HH:mm:ss.SSS Z\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "2025-01-01 00:00:00.000 +01:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20240000\")",
+      "expected": {
+        "ok": true,
+        "type": "Date",
+        "text": "2023-11-30",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20240000\").timestamp",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "1701298800000",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20240000\").millisecond",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "0",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20240000\").time()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "00:00:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20240000\").format(\"YYYY-MM-DD HH:mm:ss.SSS Z\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "2023-11-30 00:00:00.000 +01:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"00990101\")",
+      "expected": {
+        "ok": true,
+        "type": "Date",
+        "text": "1999-01-01",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"00990101\").timestamp",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "915145200000",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"00990101\").millisecond",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "0",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"00990101\").time()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "00:00:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"00990101\").format(\"YYYY-MM-DD HH:mm:ss.SSS Z\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "1999-01-01 00:00:00.000 +01:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"000001010130\")",
+      "expected": {
+        "ok": true,
+        "type": "Date",
+        "text": "1900-01-01T01:30:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"000001010130\").timestamp",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "-2208983400000",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"000001010130\").millisecond",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "0",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"000001010130\").time()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "01:30:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"000001010130\").format(\"YYYY-MM-DD HH:mm:ss.SSS Z\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "1900-01-01 01:30:00.000 +00:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"202401312459\")",
+      "expected": {
+        "ok": true,
+        "type": "Date",
+        "text": "2024-02-01T00:59:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"202401312459\").timestamp",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "1706745540000",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"202401312459\").millisecond",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "0",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"202401312459\").time()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "00:59:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"202401312459\").format(\"YYYY-MM-DD HH:mm:ss.SSS Z\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "2024-02-01 00:59:00.000 +01:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"202402291530\")",
+      "expected": {
+        "ok": true,
+        "type": "Date",
+        "text": "2024-02-29T15:30:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"202402291530\").timestamp",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "1709217000000",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"202402291530\").millisecond",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "0",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"202402291530\").time()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "15:30:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"202402291530\").format(\"YYYY-MM-DD HH:mm:ss.SSS Z\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "2024-02-29 15:30:00.000 +01:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-02-30\").timestamp",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "1709247600000",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-02-30\").millisecond",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "0",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-02-30\").time()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "00:00:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-02-30\").format(\"YYYY-MM-DD HH:mm:ss.SSS Z\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "2024-03-01 00:00:00.000 +01:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-04-31\")",
+      "expected": {
+        "ok": true,
+        "type": "Date",
+        "text": "2024-05-01",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-04-31\").timestamp",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "1714514400000",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-04-31\").millisecond",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "0",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-04-31\").time()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "00:00:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-04-31\").format(\"YYYY-MM-DD HH:mm:ss.SSS Z\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "2024-05-01 00:00:00.000 +02:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"0001-01-01\")",
+      "expected": {
+        "ok": true,
+        "type": "Date",
+        "text": "0001-01-01",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"0001-01-01\").timestamp",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "-62135597850000",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"0001-01-01\").millisecond",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "0",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"0001-01-01\").time()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "00:00:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"0001-01-01\").format(\"YYYY-MM-DD HH:mm:ss.SSS Z\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "0001-01-01 00:00:00.000 +00:17",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-01-01T00:00:00.123456789Z\")",
+      "expected": {
+        "ok": true,
+        "type": "Date",
+        "text": "2024-01-01T01:00:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-01-01T00:00:00.123456789Z\").timestamp",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "1704067200123",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-01-01T00:00:00.123456789Z\").millisecond",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "123",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-01-01T00:00:00.123456789Z\").time()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "01:00:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-01-01T00:00:00.123456789Z\").format(\"YYYY-MM-DD HH:mm:ss.SSS Z\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "2024-01-01 01:00:00.123 +01:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-01-01 02:03:04\")",
+      "expected": {
+        "ok": true,
+        "type": "Date",
+        "text": "2024-01-01T02:03:04",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-01-01 02:03:04\").timestamp",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "1704070984000",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-01-01 02:03:04\").millisecond",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "0",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-01-01 02:03:04\").time()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "02:03:04",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-01-01 02:03:04\").format(\"YYYY-MM-DD HH:mm:ss.SSS Z\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "2024-01-01 02:03:04.000 +01:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-01-01T12:34:56+02:30\")",
+      "expected": {
+        "ok": true,
+        "type": "Date",
+        "text": "2024-01-01T11:04:56",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-01-01T12:34:56+02:30\").timestamp",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "1704103496000",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-01-01T12:34:56+02:30\").millisecond",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "0",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-01-01T12:34:56+02:30\").time()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "11:04:56",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-01-01T12:34:56+02:30\").format(\"YYYY-MM-DD HH:mm:ss.SSS Z\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "2024-01-01 11:04:56.000 +01:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-03-31T02:30:00\")",
+      "expected": {
+        "ok": true,
+        "type": "Date",
+        "text": "2024-03-31T03:30:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-03-31T02:30:00\").timestamp",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "1711848600000",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-03-31T02:30:00\").millisecond",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "0",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-03-31T02:30:00\").time()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "03:30:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-03-31T02:30:00\").format(\"YYYY-MM-DD HH:mm:ss.SSS Z\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "2024-03-31 03:30:00.000 +02:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-10-27T02:30:00\")",
+      "expected": {
+        "ok": true,
+        "type": "Date",
+        "text": "2024-10-27T02:30:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-10-27T02:30:00\").timestamp",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "1729989000000",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-10-27T02:30:00\").millisecond",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "0",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-10-27T02:30:00\").time()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "02:30:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"2024-10-27T02:30:00\").format(\"YYYY-MM-DD HH:mm:ss.SSS Z\")",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "2024-10-27 02:30:00.000 +02:00",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"bad\")",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"bad\").timestamp",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"bad\").millisecond",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"bad\").time()",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"bad\").format(\"YYYY-MM-DD HH:mm:ss.SSS Z\")",
+      "expected": {
+        "ok": true,
+        "type": "Null",
+        "text": "null",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20240230\") == date(\"2024-03-01\")",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "true",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "date(\"20240230\") == \"20240301\"",
+      "expected": {
+        "ok": true,
+        "type": "Boolean",
+        "text": "false",
+        "truthy": false
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"[[Root|Inner]]\", \"Outer\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[[Root|Inner]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"[[Root|A|B]]\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[[Root|A|B]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"[[Root]]\", \"Outer\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[[Root]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "link(\"Root|Raw\").toString()",
+      "expected": {
+        "ok": true,
+        "type": "String",
+        "text": "[[Root|Raw]]",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "[link(\"Root\",0),link(\"Root\",\"0\")].unique().length",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "2",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "[file.asLink(false),file.asLink(\"false\")].unique().length",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "2",
+        "truthy": true
+      },
+      "extension": null
+    },
+    {
+      "expression": "[link(\"Root\",image(\"x\")),link(\"Root\",\"![[x]]\")].unique().length",
+      "expected": {
+        "ok": true,
+        "type": "Number",
+        "text": "2",
+        "truthy": true
+      },
+      "extension": null
+    }
+  ]
+}

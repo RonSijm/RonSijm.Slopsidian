@@ -1,21 +1,23 @@
 import assert from "node:assert/strict";
 import { readFile, readdir, stat } from "node:fs/promises";
-import { join } from "node:path";
+import { join,resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { brotliDecompressSync, gunzipSync } from "node:zlib";
 import { startWebServer } from "./serve-web.mjs";
 import { verifyOfflineManifest } from "./offline-manifest.mjs";
 
 const arguments_ = process.argv.slice(2);
-if (arguments_.length > 1 || arguments_[0] && !arguments_[0].startsWith("--base=")) {
-  throw new Error("Use verify:web with an optional --base=/RonSijm.Slopsidian/.");
+if (arguments_.some(argument=>!argument.startsWith("--base=")&&!argument.startsWith("--out=")) || new Set(arguments_.map(a=>a.split("=")[0])).size!==arguments_.length) {
+  throw new Error("Use verify:web with optional --base=/RonSijm.Slopsidian/ and --out=publish-path.");
 }
 const root = fileURLToPath(new URL("../", import.meta.url));
-const output = join(root, ".runtime", "web");
+const requestedOutput=arguments_.find(a=>a.startsWith("--out="))?.slice(6);
+const output = requestedOutput ? resolve(requestedOutput) : join(root, ".runtime", "web");
 const site = join(output, "wwwroot");
 const { basePath } = JSON.parse(await readFile(join(output, "publish-info.json"), "utf8"));
-if (arguments_.length) {
-  assert.equal(basePath, arguments_[0].slice("--base=".length), "The published base path must match the deployment URL.");
+const requestedBase=arguments_.find(a=>a.startsWith("--base="))?.slice(7);
+if (requestedBase!==undefined) {
+  assert.equal(basePath, requestedBase, "The published base path must match the deployment URL.");
 }
 const html = await readFile(join(site, "index.html"), "utf8");
 assert.equal([...html.matchAll(/<base href="[^"]*" \/>/g)].length, 1, "The site needs exactly one base path.");
@@ -33,7 +35,7 @@ assert.ok(offline.files.some(file => file.path === "offline-shell-ui.js") && off
 assert.ok(!offline.files.some(file => /\.(?:br|gz)$/.test(file.path) || file.path === "service-worker.js" || file.path === "offline-manifest.json"), "Control files and compressed siblings must stay outside the cached shell.");
 assert.ok(html.includes('src="offline-shell-ui.js"'), "The entry page must load the offline shell controls.");
 
-const host = await startWebServer({ port: 0 });
+const host = await startWebServer({ port: 0, output });
 try {
   const response = await fetch(host.endpoint);
   assert.equal(response.status, 200, "The published entry page must be served.");

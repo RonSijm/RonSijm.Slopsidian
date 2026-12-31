@@ -1,0 +1,18 @@
+{
+  "acceptance_criteria": "Verify the current advisory and affected/patched package scope from authoritative package/advisory sources; apply a compatible pinned remediation or document an evidence-backed disposition. Run TypeScript, Debug, native package, WASM publish/verification, default and separate GitHub regressions on the resulting source. Confirm the warning is resolved without suppressing vulnerability diagnostics, installing an unrequested SDK or changing signing/application-control policy. Retain the original successful-but-warning build log and record the precise package/runtime/version change and remaining release limits.",
+  "created_at": "2026-12-30T14:22:58.4518861Z",
+  "created_by": "RonSijm",
+  "description": "The frozen roadmap C2 publish-web build (source90b33c2c45d592267e24b65bc9339612e1dbff4fe133d4c90117fd2d1654784f, Code/.runtime/roadmap-next-2026-12-30/candidate-2/publish-web.log) succeeds but emits NU1903 for pinned Microsoft.Extensions.Validation10.0.13, identifying a high severity advisory GHSA-rqwp-67g9-2w53. This records the actual build warning, not an independently established exploit or a claim that the release is security-clean. No dependency, SDK or signing-policy change was made during this feature iteration. Assess and resolve it in the established pinned dependency workflow, preserving the existing native/WASM behavior and build tooling.",
+  "id": "Slopsidian-rwb",
+  "issue_type": "bug",
+  "labels": [
+    "area-security",
+    "remaining-work"
+  ],
+  "owner": "RonSijm",
+  "priority": 1,
+  "schema_version": 1,
+  "status": "open",
+  "title": "Resolve the WASM build-reported Microsoft.Extensions.Validation advisory",
+  "updated_at": "2026-12-30T14:22:58.4518861Z"
+}

@@ -81,6 +81,7 @@ const { readSandboxBootstrap, createSandboxController, installSandboxChildContro
 const { assertBackendExitedCleanly, finishPreparedShutdown } = require("./prepared-shutdown.cjs");
 const { installSpellcheck } = require("./spellcheck.cjs");
 const { installPropertyClipboard } = require("./property-clipboard.cjs");
+const { installNativeFileActions } = require("./native-file-actions.cjs");
 const { installPrintExport } = require("./print-export.cjs");
 
 const root = path.resolve(__dirname, "..");
@@ -356,6 +357,7 @@ async function main() {
       SLOPSIDIAN_TOKEN: token,
       SLOPSIDIAN_PARENT: "1",
       SLOPSIDIAN_VAULT: vault,
+      SLOPSIDIAN_PROFILE: profile,
     },
     stdio: ["pipe", "pipe", "pipe"],
     windowsHide: true,
@@ -447,6 +449,14 @@ async function main() {
   const popouts = installPopouts({ owner: window, ipcMain, localUrl, isClosing: () => stopping || allowQuit, log: message => console.error(message), background: backgroundSmoke, additionalWindowHost: auxiliaryWindows });
   installSpellcheck({ owner: window, ipcMain, localUrl, popouts, locale: app.getLocale(), languagesPath: path.join(profile, "spellcheck-languages.json"), isClosing: () => stopping || allowQuit });
   installPropertyClipboard({ owner: window, ipcMain, localUrl, popouts, isClosing: () => stopping || allowQuit });
+  installNativeFileActions({ owner: window, ipcMain, localUrl, popouts, isClosing: () => stopping || allowQuit, shell,
+    recordOnly: smoke && process.env.SLOPSIDIAN_NATIVE_FILE_SHELL_RECORD === "1",
+    resolveTarget: async (root, path) => {
+      const response = await fetch(endpoint + "/api/files/native-target?" + new URLSearchParams({ root, path }), { headers: { "X-Vault-Token": token } });
+      if (!response.ok) { throw new Error("The selected native file or vault is no longer available."); }
+      return response.json();
+    },
+  });
   installPrintExport({ window, ipcMain, dialog, isLocalUrl: localUrl, isClosing: () => stopping || allowQuit });
   draftRescuer = createDraftRescuer(captureWithDeadline, snapshot => writeDraftRescue(profile, snapshot));
   installMicrophonePermission(session.defaultSession, window, endpoint, dialog, syntheticAudio);
@@ -456,7 +466,7 @@ async function main() {
     }
   });
   window.webContents.on("will-attach-webview", event => event.preventDefault());
-  installWebViewer(window, endpoint, { popouts, inspect: smoke });
+  installWebViewer(window, endpoint, { popouts, inspect: smoke, offscreen: backgroundSmoke });
   window.on("close", event => {
     if (!allowQuit && !allowPreparedWindowClose) {
       event.preventDefault();

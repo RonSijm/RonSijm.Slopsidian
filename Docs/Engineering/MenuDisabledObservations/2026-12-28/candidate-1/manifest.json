@@ -1,0 +1,197 @@
+{
+  "sourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+  "syntheticLocalFixtures": true,
+  "unmodifiedImages": true,
+  "individuallyReviewedImages": 9,
+  "files": [
+    {
+      "host": "before",
+      "label": "web-reset-at100-old-observation",
+      "source": ".runtime/ui-menu-disabled-observations-2026-12-28/baseline/web-pane-main-inactive-menu-desktop.png",
+      "sourceFingerprint": "c12cc0471d015198f912049ba338c8f523a480cd36b93e7f8063bf3a64f36d74",
+      "sha256": "10f83096e578f87c0890ef2df996615f5173ec9472a2843569ca09d575bf4f83",
+      "bytes": 69188,
+      "width": 1400,
+      "height": 900,
+      "caption": "Previous actual native UI already greys Reset zoom at 100%, while its old Web collector recorded disabled:false. This is a diagnostic defect, not a visual product change. The image and raw report are rehashed from the preceding immutable accepted capsule.",
+      "reviewed": true,
+      "blockers": [],
+      "review": {
+        "index": 0,
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T04:14:41.339Z",
+        "sha256": "10f83096e578f87c0890ef2df996615f5173ec9472a2843569ca09d575bf4f83",
+        "note": "Opened original before capture: Reset zoom is visibly grey at 100%; the contained menu and independent peer remain readable. The old false diagnostic is supplied by its raw report, not inferred from pixels."
+      },
+      "path": "Docs/Engineering/MenuDisabledObservations/2026-12-28/candidate-1/before-web-reset-at100-old-observation.png"
+    },
+    {
+      "host": "webpane",
+      "label": "web-reset-at100",
+      "source": ".runtime/ui-menu-disabled-observations-2026-12-28/candidate-0-webpane/native-artifacts/web-pane-main-inactive-menu-desktop.png",
+      "sourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+      "sha256": "8ac86c60ba363bfc18dd611c7a2014b2cb2009696b8a67b77da3dcd9179bbf66",
+      "bytes": 69169,
+      "width": 1400,
+      "height": 900,
+      "caption": "Actual native Reset zoom button at 100%: disabled:true, aria-disabled absent. Trusted input changes neither zoom nor its revision.",
+      "reviewed": true,
+      "blockers": [],
+      "review": {
+        "index": 1,
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T04:14:41.340Z",
+        "sha256": "8ac86c60ba363bfc18dd611c7a2014b2cb2009696b8a67b77da3dcd9179bbf66",
+        "note": "Opened original current capture: Reset zoom is grey at 100%; menu text and icons fit inside the viewport. The native property/no-op click are corroborated by the actual report."
+      },
+      "path": "Docs/Engineering/MenuDisabledObservations/2026-12-28/candidate-1/webpane-web-reset-at100.png"
+    },
+    {
+      "host": "webpane",
+      "label": "web-reset-at110",
+      "source": ".runtime/ui-menu-disabled-observations-2026-12-28/candidate-0-webpane/native-artifacts/web-pane-main-reset-menu-desktop.png",
+      "sourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+      "sha256": "6626c04673393d3fde9bca4da70d4f581aeb4dcdc9cd7f43b73dc8a6ac1948de",
+      "bytes": 69262,
+      "width": 1400,
+      "height": 900,
+      "caption": "Actual native Reset zoom button after measured 110% page zoom: disabled:false. The real reset then returns the page to 100% and the row to disabled.",
+      "reviewed": true,
+      "blockers": [],
+      "review": {
+        "index": 2,
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T04:14:41.340Z",
+        "sha256": "6626c04673393d3fde9bca4da70d4f581aeb4dcdc9cd7f43b73dc8a6ac1948de",
+        "note": "Opened original current capture: Reset zoom is enabled at the measured 110% state. Menu labels and zoom controls are readable and contained."
+      },
+      "path": "Docs/Engineering/MenuDisabledObservations/2026-12-28/candidate-1/webpane-web-reset-at110.png"
+    },
+    {
+      "host": "image",
+      "label": "native-graph-unavailable",
+      "source": ".runtime/ui-menu-disabled-observations-2026-12-28/candidate-1-image/native-artifacts/view-image-clipboard-unavailable-menu-desktop.png",
+      "sourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+      "sha256": "a23c5cdcb0f27443932f3bfad23780699cd9e504f823c497aedfe63f8a24d7db",
+      "bytes": 63447,
+      "width": 1400,
+      "height": 900,
+      "caption": "Actual native Graph menu with only its pre-existing declared clipboard recording port temporarily unavailable. The real button is disabled; trusted input writes nothing and its exact original port restores before real PNG copying. No OS clipboard delivery is claimed.",
+      "reviewed": true,
+      "blockers": [],
+      "review": {
+        "index": 3,
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T04:14:41.340Z",
+        "sha256": "a23c5cdcb0f27443932f3bfad23780699cd9e504f823c497aedfe63f8a24d7db",
+        "note": "Opened original current native capture: Copy screenshot is grey in the real Graph menu; both independent typed peers are visible and menu bounds are contained. The narrow Graph toolbar scrolls; complete toolbar fidelity is outside this diagnostic scope."
+      },
+      "path": "Docs/Engineering/MenuDisabledObservations/2026-12-28/candidate-1/image-native-graph-unavailable.png"
+    },
+    {
+      "host": "opfs-image",
+      "label": "opfs-graph-unavailable",
+      "source": ".runtime/ui-menu-disabled-observations-2026-12-28/candidate-0-opfs-image/view-image-opfs-web-smoke-view-image-clipboard-unavailable-menu.png",
+      "sourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+      "sha256": "5fd66e54188e3b5736811d1c5c8ee42532af357d01f027212c85fbcce21d5c37",
+      "bytes": 66564,
+      "width": 1400,
+      "height": 900,
+      "caption": "Actual published-WASM Graph menu in genuine writable OPFS, with its declared clipboard recording port temporarily unavailable. The disabled button writes nothing; real encoded PNG/pixel checks continue after restoration.",
+      "reviewed": true,
+      "blockers": [],
+      "review": {
+        "index": 4,
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T04:14:41.341Z",
+        "sha256": "5fd66e54188e3b5736811d1c5c8ee42532af357d01f027212c85fbcce21d5c37",
+        "note": "Opened original current OPFS capture: Copy screenshot is grey with readable icon/text and a contained menu. Independent typed peers and the live Graph are visible. This records the declared clipboard-port boundary, not OS delivery."
+      },
+      "path": "Docs/Engineering/MenuDisabledObservations/2026-12-28/candidate-1/opfs-image-opfs-graph-unavailable.png"
+    },
+    {
+      "host": "readonly-image",
+      "label": "readonly-graph-unavailable",
+      "source": ".runtime/ui-menu-disabled-observations-2026-12-28/candidate-0-readonly-image/view-image-readonly-web-smoke-view-image-clipboard-unavailable-menu.png",
+      "sourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+      "sha256": "eea9862450bed31fecc77ebadf360c4119c200d261d45bfb7c16a4c992b566c5",
+      "bytes": 66739,
+      "width": 1400,
+      "height": 900,
+      "caption": "Actual published-WASM Graph menu in genuine cached-read-only storage, with only the declared clipboard recording port unavailable. The disabled button writes nothing; restoring that port permits read-only Graph export without a vault write.",
+      "reviewed": true,
+      "blockers": [],
+      "review": {
+        "index": 5,
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T04:14:41.341Z",
+        "sha256": "eea9862450bed31fecc77ebadf360c4119c200d261d45bfb7c16a4c992b566c5",
+        "note": "Opened original current cached-read-only capture: Copy screenshot is grey and the menu fits; the read-only/partial-index status is visible below the actual Graph and independent peers. No vault write or physical clipboard claim is inferred from this image."
+      },
+      "path": "Docs/Engineering/MenuDisabledObservations/2026-12-28/candidate-1/readonly-image-readonly-graph-unavailable.png"
+    },
+    {
+      "host": "entry",
+      "label": "native-copy-enabled",
+      "source": ".runtime/ui-menu-disabled-observations-2026-12-28/candidate-1-entry/native-artifacts/entry-copy-file-menu-dark-desktop.png",
+      "sourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+      "sha256": "760e87bd09240c5b3b6be56a3454c549cb47ccad8ebdc17a9de998c5ff5f6275",
+      "bytes": 67398,
+      "width": 1400,
+      "height": 900,
+      "caption": "Actual native writable file context menu: Make a copy is an enabled native button. The existing real copy/rename and exact stored-source/draft/history checks pass.",
+      "reviewed": true,
+      "blockers": [],
+      "review": {
+        "index": 6,
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T04:14:41.341Z",
+        "sha256": "760e87bd09240c5b3b6be56a3454c549cb47ccad8ebdc17a9de998c5ff5f6275",
+        "note": "Opened original current native file capture: Make a copy is bright/enabled; the right-click menu, separators and surrounding selected source/typed peer are readable and unclipped."
+      },
+      "path": "Docs/Engineering/MenuDisabledObservations/2026-12-28/candidate-1/entry-native-copy-enabled.png"
+    },
+    {
+      "host": "opfs-entry",
+      "label": "opfs-copy-enabled",
+      "source": ".runtime/ui-menu-disabled-observations-2026-12-28/candidate-1-opfs-entry/entry-copy-opfs-web-smoke-entry-copy-file-menu-dark.png",
+      "sourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+      "sha256": "f6a85e0bc5f04df3c605784a865e994758c1dd100c88cc516eff1e8e9b5e4dde",
+      "bytes": 70638,
+      "width": 1400,
+      "height": 900,
+      "caption": "Actual genuine writable OPFS file context menu: Make a copy is enabled, followed by the unchanged real copy/rename/storage/ownership checks.",
+      "reviewed": true,
+      "blockers": [],
+      "review": {
+        "index": 7,
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T04:14:41.341Z",
+        "sha256": "f6a85e0bc5f04df3c605784a865e994758c1dd100c88cc516eff1e8e9b5e4dde",
+        "note": "Opened original current OPFS file capture: Make a copy is bright/enabled; the menu fits in the viewport with readable icons/text and both independent typed panes visible."
+      },
+      "path": "Docs/Engineering/MenuDisabledObservations/2026-12-28/candidate-1/opfs-entry-opfs-copy-enabled.png"
+    },
+    {
+      "host": "readonly-entry",
+      "label": "readonly-copy-disabled",
+      "source": ".runtime/ui-menu-disabled-observations-2026-12-28/candidate-1-readonly-entry/entry-copy-readonly-web-smoke-entry-copy-file-menu-dark.png",
+      "sourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+      "sha256": "461a9391b008d673879bd4adacaab7ea8988d8035c6e0183106ef6e324e38d3f",
+      "bytes": 76641,
+      "width": 1400,
+      "height": 900,
+      "caption": "Actual genuine cached-read-only file context menu: Make a copy is a disabled native button. Trusted activation creates no copy or rename dialog and exact stored bytes remain unchanged. The earlier CSS fallback already observed this correctly.",
+      "reviewed": true,
+      "blockers": [],
+      "review": {
+        "index": 8,
+        "kind": "individually-opened-original",
+        "reviewedAt": "2026-12-28T04:14:41.341Z",
+        "sha256": "461a9391b008d673879bd4adacaab7ea8988d8035c6e0183106ef6e324e38d3f",
+        "note": "Opened original current cached-read-only file capture: Make a copy is visibly grey; navigation/Copy path remain readable and the menu is contained. The read-only status is visible; actual no-write evidence is in the report."
+      },
+      "path": "Docs/Engineering/MenuDisabledObservations/2026-12-28/candidate-1/readonly-entry-readonly-copy-disabled.png"
+    }
+  ]
+}

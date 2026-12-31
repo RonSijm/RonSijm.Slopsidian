@@ -1,0 +1,219 @@
+{
+  "status": "runtime-verified-awaiting-final-default-gate",
+  "sourceFingerprint": "90b33c2c45d592267e24b65bc9339612e1dbff4fe133d4c90117fd2d1654784f",
+  "sourceInputs": 1360,
+  "fullDefaultGateClaimed": false,
+  "accepted": [
+    {
+      "id": "folding-native-2",
+      "family": "folding",
+      "scope": "current",
+      "host": "native",
+      "report": ".runtime/roadmap-next-2026-12-30/folding-native-2/report.json",
+      "reportSha256": "74e919070b5b7aa5c2cb165cf5ae98cf6009caeb0702a1c469df5c055d710860",
+      "checks": 3,
+      "captures": 5,
+      "strictHiddenWindows": 1,
+      "session": {
+        "pointer": "/session",
+        "file": ".runtime/roadmap-next-2026-12-30/folding-native-2/session/session.json",
+        "log": ".runtime/roadmap-next-2026-12-30/folding-native-2/session/host.log",
+        "windows": 1
+      },
+      "auditedSession": {
+        "file": ".runtime/roadmap-next-2026-12-30/folding-native-2/session/session.json",
+        "host": "native",
+        "windows": 1,
+        "errorRecords": 0,
+        "finalTeardown": true,
+        "normalUnforcedShutdown": true
+      },
+      "executedCollectorSha256": "1f165345850a429c403dbcbb65b3079fa188f24e97ad6b975030b94abe3dbffb",
+      "errors": [
+        {
+          "path": ".runtime/roadmap-next-2026-12-30/folding-native-2/session/native-performance-errors.jsonl",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": ".runtime/roadmap-next-2026-12-30/folding-native-2/data/smoke-profile-budget/logs/errors-2026-12-30.jsonl",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "phases": [
+        {
+          "name": "canonical",
+          "initialLength": 79057,
+          "initialParserComplete": false,
+          "recoveryStateOnlySteps": 1,
+          "undoDepth": 1,
+          "seedRestored": true
+        },
+        {
+          "name": "stream",
+          "initialLength": 79057,
+          "initialParserComplete": false,
+          "recoveryStateOnlySteps": 1,
+          "undoDepth": 1,
+          "seedRestored": true
+        },
+        {
+          "name": "oversized",
+          "initialLength": 1231058,
+          "initialParserComplete": false,
+          "recoveryStateOnlySteps": null,
+          "undoDepth": 1,
+          "seedRestored": true
+        }
+      ]
+    },
+    {
+      "id": "folding-opfs-1",
+      "family": "folding",
+      "scope": "current",
+      "host": "opfs",
+      "report": ".runtime/roadmap-next-2026-12-30/folding-opfs-1/report.json",
+      "reportSha256": "3262fd16d6bb113c8f22e10e096649e41f0c5099b50ab2a41808a4411e1213dd",
+      "checks": 3,
+      "captures": 5,
+      "strictHiddenWindows": 1,
+      "session": {
+        "pointer": "/session",
+        "file": ".runtime/roadmap-next-2026-12-30/folding-opfs-1/session/session.json",
+        "log": ".runtime/roadmap-next-2026-12-30/folding-opfs-1/session/host.log",
+        "windows": 1
+      },
+      "auditedSession": {
+        "file": ".runtime/roadmap-next-2026-12-30/folding-opfs-1/session/session.json",
+        "host": "browser",
+        "windows": 1,
+        "errorRecords": 0,
+        "finalTeardown": true,
+        "normalUnforcedShutdown": true
+      },
+      "executedCollectorSha256": "1f165345850a429c403dbcbb65b3079fa188f24e97ad6b975030b94abe3dbffb",
+      "errors": [
+        {
+          "path": ".runtime/roadmap-next-2026-12-30/folding-opfs-1/session/browser-performance-errors.jsonl",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": ".runtime/roadmap-next-2026-12-30/folding-opfs-1/profile/logs/errors-web-host.jsonl",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "phases": [
+        {
+          "name": "canonical",
+          "initialLength": 79057,
+          "initialParserComplete": false,
+          "recoveryStateOnlySteps": 1,
+          "undoDepth": 1,
+          "seedRestored": true
+        },
+        {
+          "name": "stream",
+          "initialLength": 79057,
+          "initialParserComplete": false,
+          "recoveryStateOnlySteps": 1,
+          "undoDepth": 1,
+          "seedRestored": true
+        },
+        {
+          "name": "oversized",
+          "initialLength": 1231058,
+          "initialParserComplete": false,
+          "recoveryStateOnlySteps": null,
+          "undoDepth": 1,
+          "seedRestored": true
+        }
+      ]
+    }
+  ],
+  "selectedImages": [
+    {
+      "cohort": "folding-native-2",
+      "source": ".runtime/roadmap-next-2026-12-30/folding-native-2/canonical-recovered-gutter.png",
+      "target": "folding-native-canonical-recovered.png",
+      "sha256": "4662f5f992d1674aa4f7b035db41b3ee8a06ec54d24e9044131a7c34c6af9eec",
+      "caption": "Synthetic local native candidate2, default light theme: canonical Markdown recovered actual heading, nested-list and fenced-code gutter markers after parser/state-only progress.",
+      "reviewed": true,
+      "inspection": "Viewed at1280x900. ATX heading, list, code fence, setext heading, gutter and paused-autosave status are readable and unclipped. Long synthetic continuation text extends normally below the viewport.",
+      "capturePointer": "/captures/0/path",
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "cohort": "folding-native-2",
+      "source": ".runtime/roadmap-next-2026-12-30/folding-native-2/stream-disabled-heading-list-code-retained.png",
+      "target": "folding-native-stream-guards.png",
+      "sha256": "fd73093e2edf3901565829af111f1aa07eb0170ed5b56450bcf05786aeb3be44",
+      "caption": "Synthetic local native StreamLanguage fixture: heading/list fold controls are disabled while the fenced code remains folded and source/selection/Undo/plugin state are retained.",
+      "reviewed": true,
+      "inspection": "Viewed at1280x900. The absent heading/list chevrons and retained code chevron/placeholder are visible without clipping. Muted text is the intentional comment token style of the registered synthetic stream highlighter.",
+      "capturePointer": "/captures/3/path",
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "cohort": "folding-native-2",
+      "source": ".runtime/roadmap-next-2026-12-30/folding-native-2/oversized-conservative.png",
+      "target": "folding-native-large-conservative.png",
+      "sha256": "4e05f834100898018304a9f5fee3172397da207e02455b3d99bed1527dd72be4",
+      "caption": "Synthetic local native note above1MiB: disabled-kind guards conservatively refuse folding; actual Undo later restores the original clean seed bytes.",
+      "reviewed": true,
+      "inspection": "Viewed at1280x900. Header, list, fenced code and setext targets are readable and unclipped; the fold gutter is empty as expected. The deliberately long owned continuation is outside the viewport.",
+      "capturePointer": "/captures/4/path",
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "cohort": "folding-opfs-1",
+      "source": ".runtime/roadmap-next-2026-12-30/folding-opfs-1/canonical-recovered-gutter.png",
+      "target": "folding-opfs-canonical-recovered.png",
+      "sha256": "854f90a0dea55c9e31a014c8f78ba7afe91cd3e56a66800519e3dd14ffe832c9",
+      "caption": "Synthetic local WASM/genuine OPFS candidate2: canonical Markdown gutter recovery on the actual Workspace editor; source and provider bytes are verified separately in the report.",
+      "reviewed": true,
+      "inspection": "Viewed at1280x900. Heading/list/fence/setext targets, gutter and the browser/OPFS shell are readable without principal-target clipping. The long continuation scrolls below the viewport normally.",
+      "capturePointer": "/captures/0/path",
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "cohort": "folding-opfs-1",
+      "source": ".runtime/roadmap-next-2026-12-30/folding-opfs-1/stream-recovered-gutter.png",
+      "target": "folding-opfs-stream-recovered.png",
+      "sha256": "b9a4cfa023968981d25dd31dc3793f669da7f0c8f5a5b1584c763797492abdb3",
+      "caption": "Synthetic local WASM/genuine OPFS StreamLanguage fixture: the highest-priority registered stream grammar remains active while actual Markdown fold kinds recover.",
+      "reviewed": true,
+      "inspection": "Viewed at1280x900. All principal semantic targets and gutter markers are visible and unclipped. Muted source text is the intentional comment style of the synthetic highlighter, with the folding controls still visible.",
+      "capturePointer": "/captures/2/path",
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "cohort": "folding-opfs-1",
+      "source": ".runtime/roadmap-next-2026-12-30/folding-opfs-1/stream-disabled-heading-list-code-retained.png",
+      "target": "folding-opfs-stream-guards.png",
+      "sha256": "02f0d9d44b2527e62774d203196b5bdeec83f59031cf31466796871bd87b0520",
+      "caption": "Synthetic local WASM/genuine OPFS StreamLanguage fixture: disabled heading/list folding leaves the real fenced-code fold enabled and preserves the same Text/selection/Undo/plugin state.",
+      "reviewed": true,
+      "inspection": "Viewed at1280x900. Absent heading/list chevrons and the retained collapsed-code control are visible without clipping; intentional comment-token dimming is identified rather than presented as a default-theme change.",
+      "capturePointer": "/captures/3/path",
+      "width": 1280,
+      "height": 900
+    }
+  ],
+  "excluded": [
+    {
+      "directory": "folding-native-1",
+      "reason": "The tiny initial fixture completed parsing by its second transaction. Its strict pending assertion refused acceptance; it was force-aborted and frontend/backend PIDs were confirmed exited. The same strict assertion passed on a larger owned multiline fixture in retained revision2."
+    }
+  ],
+  "acceptedCases": 6,
+  "strictHiddenWindows": 2,
+  "acceptedErrorRecords": 0
+}

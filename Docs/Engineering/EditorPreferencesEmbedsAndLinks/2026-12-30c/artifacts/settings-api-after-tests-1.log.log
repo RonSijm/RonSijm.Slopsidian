@@ -1,0 +1,61 @@
+✔ actual Vault/App async route accepts focusNewTab=false and preserves the full acknowledged document (99.4983ms)
+✔ actual Vault/App async route accepts focusNewTab=true and preserves the full acknowledged document (0.5085ms)
+✔ actual Vault/App async route accepts strictLineBreaks=false and preserves the full acknowledged document (0.3539ms)
+✔ actual Vault/App async route accepts strictLineBreaks=true and preserves the full acknowledged document (0.3559ms)
+✔ actual Vault/App async route accepts propertiesInDocument="visible" and preserves the full acknowledged document (0.3702ms)
+✔ actual Vault/App async route accepts propertiesInDocument="hidden" and preserves the full acknowledged document (0.2453ms)
+✔ actual Vault/App async route accepts propertiesInDocument="source" and preserves the full acknowledged document (1.603ms)
+✔ actual Vault/App async route accepts showIndentGuide=false and preserves the full acknowledged document (0.265ms)
+✔ actual Vault/App async route accepts showIndentGuide=true and preserves the full acknowledged document (0.2481ms)
+✔ actual Vault/App async route accepts rightToLeft=false and preserves the full acknowledged document (0.2764ms)
+✔ actual Vault/App async route accepts rightToLeft=true and preserves the full acknowledged document (0.2815ms)
+✔ actual App route validates focusNewTab before any configuration IO (0.5009ms)
+✔ actual App route validates strictLineBreaks before any configuration IO (0.1825ms)
+✔ actual App route validates propertiesInDocument before any configuration IO (0.1686ms)
+✔ actual App route validates showIndentGuide before any configuration IO (0.1174ms)
+✔ actual App route validates rightToLeft before any configuration IO (0.1011ms)
+✔ the actual async API retains unknown-key refusal rather than an arbitrary private setter (0.1866ms)
+✔ new Editor keys share the actual held versioned configuration queue with no lost independent field (0.6553ms)
+✖ actual async Editor writes held across same-root owner replacement cannot adopt or queue into the new owner (0.4778ms)
+✖ actual async Editor writes held across foreign-root selection cannot adopt or queue into the new owner (1.0349ms)
+✖ an actual Editor async update held on its initial read refuses before writing after owner replacement (0.2366ms)
+✔ existing Editor-default and Files async routes retain their accepted behavior (0.3626ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 19
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 189.2208
+
+✖ failing tests:
+
+test at tests\editor-config-api.test.mjs:68:36
+✖ actual async Editor writes held across same-root owner replacement cannot adopt or queue into the new owner (0.4778ms)
+  Error: This vault's configuration selection changed. Reload the vault before adopting its new inventory.
+      at _Vault.setSnapshot (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-E181yD/actual-route.mjs:1287:13)
+      at Object.enter (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:46:99)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:72:164)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\editor-config-api.test.mjs:68:36
+✖ actual async Editor writes held across foreign-root selection cannot adopt or queue into the new owner (1.0349ms)
+  Error: Load the selected vault's configuration before reading its values.
+      at VaultConfiguration.get (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-E181yD/actual-route.mjs:2424:13)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:72:553)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\editor-config-api.test.mjs:75:1
+✖ an actual Editor async update held on its initial read refuses before writing after owner replacement (0.2366ms)
+  Error: This vault's configuration selection changed. Reload the vault before adopting its new inventory.
+      at _Vault.setSnapshot (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/.runtime/editor-config-api-tests-E181yD/actual-route.mjs:1287:13)
+      at Object.enter (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:46:99)
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/editor-config-api.test.mjs:77:157)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

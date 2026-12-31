@@ -1,0 +1,45 @@
+{
+  "status": "live-processes-remain",
+  "checkedAt": "2026-12-30T20:35:36.2210598Z",
+  "method": "Successful normal read-only CIM ancestry and exact direct Windows process-list lookup; preserve CIM-only retired record rather than claiming its absence",
+  "direct": [
+    {
+      "id": 7320,
+      "status": "present",
+      "name": "conhost",
+      "hasExited": false
+    },
+    {
+      "id": 47864,
+      "status": "absent",
+      "errorId": "NoProcessFoundForGivenId,Microsoft.PowerShell.Commands.GetProcessCommand",
+      "category": "ObjectNotFound",
+      "message": "Cannot find a process with the process identifier 47864."
+    },
+    {
+      "id": 66104,
+      "status": "absent",
+      "errorId": "NoProcessFoundForGivenId,Microsoft.PowerShell.Commands.GetProcessCommand",
+      "category": "ObjectNotFound",
+      "message": "Cannot find a process with the process identifier 66104."
+    },
+    {
+      "id": 73280,
+      "status": "absent",
+      "errorId": "NoProcessFoundForGivenId,Microsoft.PowerShell.Commands.GetProcessCommand",
+      "category": "ObjectNotFound",
+      "message": "Cannot find a process with the process identifier 73280."
+    }
+  ],
+  "cimOnlyRows": [
+    {
+      "ProcessId": 7320,
+      "ParentProcessId": 75024,
+      "Name": "conhost.exe",
+      "CreationDate": "2026-12-30T21:35:22.245172+01:00",
+      "ExecutablePath": "C:\\WINDOWS\\system32\\conhost.exe",
+      "CommandLine": "\\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4"
+    }
+  ],
+  "noTerminationAction": true
+}

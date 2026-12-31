@@ -1,0 +1,6 @@
+﻿# Large dependency corpus Ω
+filters: file.inFolder("Large")
+formulas:
+  Large renamed: "score * 2"
+  Derived: 'formula["Large renamed"] + formula[[selector].map(if(value.isType("String") && value.lower() == "old", "Large renamed", value))[0]]'
+views: [{type: table, name: Main, order: [file.name, formula.Derived], sort: [{property: file.name, direction: ASC}]}]

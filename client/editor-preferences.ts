@@ -12,6 +12,11 @@ import type { MarkdownView } from "./workspace";
 import { editorFolding, editorFoldingPreferences, editorFoldKeymap } from "./editor-folding";
 import { editorBracketKeymap, editorTyping } from "./editor-typing";
 import { editorMarkdownPairKeymap } from "./editor-markdown-pairing";
+import { EDITOR_OPTIONS, refreshEditorOptionViews } from "./editor-options";
+import { indentationGuides } from "./editor-indent-guides";
+import { EDITOR_INDENTATION, editorIndentUnit } from "./editor-indentation";
+import { editorIndentationKeys } from "./editor-indent-keymap";
+export { editorIndentationGuides } from "./editor-indent-guides";
 
 export interface EditorPreferences {
   showLineNumber: boolean;
@@ -24,11 +29,14 @@ export interface EditorPreferences {
   autoPairBrackets: boolean;
   autoPairMarkdown: boolean;
   smartIndentList: boolean;
+  showIndentGuide: boolean;
+  rightToLeft: boolean;
 }
 
 /** Preserve existing visual defaults; invalid stored values use these bounded defaults. */
 export const EDITOR_PREFERENCE_DEFAULTS: Readonly<EditorPreferences> = Object.freeze({
-  showLineNumber: false, lineWrap: true, readableLineLength: true, tabSize: 4, useTab: false, foldHeading: true, foldIndent: true, autoPairBrackets: true, autoPairMarkdown: true, smartIndentList: true,
+  showLineNumber: false, lineWrap: true, readableLineLength: true, ...EDITOR_INDENTATION, foldHeading: true, foldIndent: true, autoPairBrackets: true, autoPairMarkdown: true, smartIndentList: true,
+  showIndentGuide: EDITOR_OPTIONS.showIndentGuide, rightToLeft: EDITOR_OPTIONS.rightToLeft,
 });
 export const EDITOR_PREFERENCE_KEYS = Object.freeze(Object.keys(EDITOR_PREFERENCE_DEFAULTS) as (keyof EditorPreferences)[]);
 
@@ -54,7 +62,7 @@ export function readEditorPreferences(editor: Editor): EditorPreferences {
     try { return editorPreference(key, configuration?.get("app", key)).value; }
     catch { return EDITOR_PREFERENCE_DEFAULTS[key]; }
   };
-  return { showLineNumber: read("showLineNumber"), lineWrap: read("lineWrap"), readableLineLength: read("readableLineLength"), tabSize: read("tabSize"), useTab: read("useTab"), foldHeading: read("foldHeading"), foldIndent: read("foldIndent"), autoPairBrackets: read("autoPairBrackets"), autoPairMarkdown: read("autoPairMarkdown"), smartIndentList: read("smartIndentList") };
+  return { showLineNumber: read("showLineNumber"), lineWrap: read("lineWrap"), readableLineLength: read("readableLineLength"), tabSize: read("tabSize"), useTab: read("useTab"), foldHeading: read("foldHeading"), foldIndent: read("foldIndent"), autoPairBrackets: read("autoPairBrackets"), autoPairMarkdown: read("autoPairMarkdown"), smartIndentList: read("smartIndentList"), showIndentGuide: read("showIndentGuide"), rightToLeft: read("rightToLeft") };
 }
 
 /** A single theme-token fallback, rather than the library's light-only default colors. */
@@ -93,6 +101,7 @@ export const editorBaseSetup: Extension = [
   EditorState.allowMultipleSelections.of(true), indentOnInput(), syntaxHighlighting(editorHighlightStyle, { fallback: true }),
   bracketMatching(), autocompletion(), rectangularSelection(), crosshairCursor(), highlightActiveLine(),
   highlightSelectionMatches(), keymap.of([...editorMarkdownPairKeymap, ...editorBracketKeymap, ...defaultKeymap, ...searchKeymap, ...historyKeymap, ...editorFoldKeymap, ...completionKeymap, ...lintKeymap]),
+  editorIndentationKeys,
 ];
 
 /** Reconfiguration preserves the document, selection, plugin extensions and existing history field. */
@@ -100,19 +109,24 @@ export function editorPreferences(preferences: EditorPreferences): Extension {
   return [
     preferences.showLineNumber ? [lineNumbers(), highlightActiveLineGutter()] : [],
     preferences.lineWrap ? EditorView.lineWrapping : [],
-    EditorState.tabSize.of(preferences.tabSize), indentUnit.of(preferences.useTab ? "\t" : " ".repeat(preferences.tabSize)),
+    EditorState.tabSize.of(preferences.tabSize), indentUnit.of(editorIndentUnit(preferences.useTab)),
     editorFoldingPreferences.of({ foldHeading: preferences.foldHeading !== false, foldIndent: preferences.foldIndent !== false }),
     editorTyping(preferences),
+    preferences.showIndentGuide !== false ? indentationGuides() : [],
     EditorView.editorAttributes.of({ "data-editor-line-numbers": String(preferences.showLineNumber), "data-editor-line-wrap": String(preferences.lineWrap),
+      dir: preferences.rightToLeft === true ? "rtl" : "ltr", "data-editor-indent-guides": String(preferences.showIndentGuide !== false),
       "data-editor-readable-width": String(preferences.readableLineLength), "data-editor-tab-size": String(preferences.tabSize), "data-editor-use-tabs": String(preferences.useTab),
       "data-editor-fold-headings": String(preferences.foldHeading !== false), "data-editor-fold-lists": String(preferences.foldIndent !== false),
       "data-editor-auto-pairs": String(preferences.autoPairBrackets !== false), "data-editor-markdown-pairs": String(preferences.autoPairMarkdown !== false), "data-editor-smart-lists": String(preferences.smartIndentList !== false) }),
-    EditorView.theme({ ".cm-content": { maxWidth: preferences.readableLineLength ? "var(--file-line-width)" : "none" } }),
+    EditorView.theme({ "&": { direction: preferences.rightToLeft === true ? "rtl" : "ltr" }, ".cm-content": { maxWidth: preferences.readableLineLength ? "var(--file-line-width)" : "none" } }),
   ];
 }
 
 export function refreshEditorPreferences(app: App): void {
   for (const leaf of app.workspace.getLeavesOfType("markdown")) {
-    (leaf.view as MarkdownView).editor?.refreshPreferences();
+    const view = leaf.view as MarkdownView;
+    view.editor?.refreshPreferences();
+    view.refreshEditorPresentation();
   }
+  refreshEditorOptionViews(app);
 }

@@ -1,0 +1,1 @@
+function(){Ux.globalOptions.breaks=!this.app.vault.getConfig("strictLineBreaks"),this.rerender()}

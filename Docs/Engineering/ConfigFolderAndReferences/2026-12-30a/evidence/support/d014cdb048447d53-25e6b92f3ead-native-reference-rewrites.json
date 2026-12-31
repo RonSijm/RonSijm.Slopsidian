@@ -1,0 +1,139 @@
+{
+  "status": "verified-declared-ports",
+  "version": "1.12.7",
+  "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+  "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+  "callback": {
+    "at": 2335132,
+    "end": 2335482,
+    "sha256": "67eddf851ef7e5908ab956d8946b1e8c89a9112e50ea399f085244cdd102ea91",
+    "body": "function(e){var s,u=i.value.trim();if(u!==a.getDisplayName(t))if(n){if(\"formula\"===l){var h=null!==(s=o.formulas)&&void 0!==s?s:{},p=h[c];delete h[c],h[u]=p,o.setFormulas(h)}else\"note\"===l&&r.fileManager.renameProperty(c,u);var d=nY(l,u);a.setOrder(a.getOrder().map((function(e){return e===t?d:e}))),c=u}else a.getPropertyConfig(t).setDisplayName(u)}"
+  },
+  "helper": {
+    "at": 2177348,
+    "end": 2177398,
+    "sha256": "3eb5aef23b17109e7b0e1fbf87e259c5e588524be195c9b21e59436a1db04895",
+    "body": "function nY(e,t){return\"\".concat(e,\".\").concat(t)}"
+  },
+  "methods": [
+    {
+      "name": "renameProperty",
+      "at": 1617127,
+      "end": 1617892,
+      "sha256": "b2902d6b5436d60189a90fecbb7ce49585d7f83e3edeca13a81802140d96f6cd",
+      "body": "function(e,t){return y(this,void 0,void 0,(function(){var n,i,r,o,a,s,l,c,u,h;return b(this,(function(p){switch(p.label){case 0:n=this.app,i=n.metadataCache,r=n.metadataTypeManager,Object.hasOwn(r.assignedWidgets,e)&&(o=r.assignedWidgets[e].widget,Object.hasOwn(PL,e)||r.unsetType(e),r.setType(t,o)),a=0,s=i.getCachedFiles(),p.label=1;case 1:return a<s.length?(l=s[a],i.isUserIgnored(l)?[3,3]:(c=i.getCache(l))&&(u=c.frontmatter)&&Object.hasOwn(u,e)&&(h=this.vault.getAbstractFileByPath(l))&&h instanceof $T?[4,this.app.vault.process(h,(function(n){var i,r=bI(n),o=r.content,a=r.frontmatter;return Object.hasOwn(a,t)?(yI(a,((i={})[t]=a[e],i)),delete a[e]):bc(a,e,t),wI(a)+o}))]:[3,3]):[3,4];case 2:p.sent(),p.label=3;case 3:return a++,[3,1];case 4:return[2]}}))}))}"
+    },
+    {
+      "name": "renameFile",
+      "at": 1613652,
+      "end": 1613878,
+      "sha256": "0aabad1cd41dc54373cf12d8adcf10290d431405725f0c3fbcc8c0b0097f7345",
+      "body": "function(e,t){return y(this,void 0,Promise,(function(){var n=this;return b(this,(function(i){switch(i.label){case 0:return[4,this.runAsyncLinkUpdate((function(){return n.vault.rename(e,t)}))];case 1:return i.sent(),[2]}}))}))}"
+    }
+  ],
+  "results": [
+    {
+      "variant": {
+        "kind": "formula",
+        "name": "Old",
+        "target": "New",
+        "rename": true
+      },
+      "calls": [
+        {
+          "kind": "setFormulas",
+          "value": {
+            "derived": "formula.Old + 1",
+            "New": "score + 1"
+          }
+        },
+        {
+          "kind": "setOrder",
+          "value": [
+            "file.name",
+            "formula.New",
+            "note.old"
+          ]
+        }
+      ],
+      "formulas": {
+        "derived": "formula.Old + 1",
+        "New": "score + 1"
+      },
+      "finalName": "New"
+    },
+    {
+      "variant": {
+        "kind": "formula",
+        "name": "Old",
+        "target": "Old",
+        "rename": true
+      },
+      "calls": [],
+      "formulas": {
+        "Old": "score + 1",
+        "derived": "formula.Old + 1"
+      },
+      "finalName": "Old"
+    },
+    {
+      "variant": {
+        "kind": "formula",
+        "name": "Old",
+        "target": "Other",
+        "rename": false
+      },
+      "calls": [
+        {
+          "kind": "display",
+          "id": "formula.Old",
+          "value": "Other"
+        }
+      ],
+      "formulas": {
+        "Old": "score + 1",
+        "derived": "formula.Old + 1"
+      },
+      "finalName": "Old"
+    },
+    {
+      "variant": {
+        "kind": "note",
+        "name": "old",
+        "target": "next",
+        "rename": true
+      },
+      "calls": [
+        {
+          "kind": "renameProperty",
+          "from": "old",
+          "to": "next"
+        },
+        {
+          "kind": "setOrder",
+          "value": [
+            "file.name",
+            "formula.Old",
+            "note.next"
+          ]
+        }
+      ],
+      "formulas": {
+        "Old": "score + 1",
+        "derived": "formula.Old + 1"
+      },
+      "finalName": "next"
+    }
+  ],
+  "declaredPorts": [
+    "Input.value/getDisplayName/current name/property identifier/type",
+    "Formulas map and setFormulas recording; active order/setOrder recording",
+    "FileManager.renameProperty delegation recording and displayName setter recording",
+    "Exact original nY helper and callback execute unmodified; no original full application, filesystem or indexing bootstrap"
+  ],
+  "conclusions": [
+    "Formula Rename mutates the selected definition key and active view order; dependent formula expression strings remain formula.Old + 1.",
+    "Property Rename delegates to FileManager.renameProperty and updates active order; the selected original method migrates assigned widgets and cached Markdown frontmatter only.",
+    "The new preserve-reference writer is an explicit extension, not a reconstruction of native automatic expression rewriting."
+  ]
+}

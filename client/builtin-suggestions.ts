@@ -85,6 +85,7 @@ export class BuiltinEditorSuggestions extends EditorSuggest<Completion> {
     if (trigger.kind === "property") {
       const keys = new Set(["aliases", "cssclasses", "tags"]);
       for (const entry of this.app.metadataCache.getDocuments().slice(0, 2_000)) {
+        if (this.app.metadataCache.isUserIgnored(entry.document.file.path)) { continue; }
         const properties = entry.cache.frontmatter ?? {};
         for (const key in properties) {
           if (Object.hasOwn(properties, key)) { keys.add(key); }
@@ -100,6 +101,7 @@ export class BuiltinEditorSuggestions extends EditorSuggest<Completion> {
       // Only dirty open sessions need parsing; keep that work bounded as well.
       let parsedCharacters = 0;
       for (const entry of this.app.metadataCache.getDocuments().slice(0, MAX_COMPLETION_VALUE_DOCUMENTS)) {
+        if (this.app.metadataCache.isUserIgnored(entry.document.file.path)) { continue; }
         const path = entry.document.file.path, target = this.app.vault.getFileByPath(path);
         if (!target || target === context.file || !/\.md$/i.test(path) || entry.missing || target.vault !== this.app.vault) { continue; }
         const session = this.app.workspace.sessions?.get(path);
@@ -138,6 +140,7 @@ export class BuiltinEditorSuggestions extends EditorSuggest<Completion> {
       const sources: GlobalHeadingSource[] = [], targets = new Map<string, { target: TFile; targetText: string }>();
       let parsedCharacters = 0;
       for (const entry of this.app.metadataCache.getDocuments().slice(0, MAX_COMPLETION_GLOBAL_DOCUMENTS)) {
+        if (this.app.metadataCache.isUserIgnored(entry.document.file.path)) { continue; }
         const path = entry.document.file.path, target = this.app.vault.getFileByPath(path);
         if (!target || !/\.md$/i.test(path) || entry.missing || target.vault !== this.app.vault) { continue; }
         const session = this.app.workspace.sessions?.get(path);
@@ -167,7 +170,7 @@ export class BuiltinEditorSuggestions extends EditorSuggest<Completion> {
       });
     }
     const files = this.app.vault.getMarkdownFiles().slice(0, MAX_COMPLETION_CANDIDATES), identities = new Map(files.map(file => [file.path, file]));
-    const values: Completion[] = linkCompletions(trigger.query, files.map(file => ({ path: file.path, aliases: parseFrontMatterAliases(this.app.metadataCache.getFileCache(file)?.frontmatter) ?? [] })))
+    const values: Completion[] = linkCompletions(trigger.query, files.map(file => ({ path: file.path, aliases: parseFrontMatterAliases(this.app.metadataCache.getFileCache(file)?.frontmatter) ?? [], excluded: this.app.metadataCache.isUserIgnored(file.path) })))
       .map(value => ({ ...value, target: identities.get(value.path)! }));
     const create = this.createNoteChoice(context, trigger);
     return create ? [...values.slice(0, MAX_COMPLETION_RESULTS - 1), create] : values;
@@ -220,6 +223,7 @@ export class BuiltinEditorSuggestions extends EditorSuggest<Completion> {
   }
 
   override renderSuggestion(value: Completion, element: HTMLElement): void {
+    element.classList.toggle("is-downranked", value.kind === "link" && value.downranked === true);
     if (value.kind === "unresolved-heading" || value.kind === "create-block" || value.kind === "create-heading") {
       const title = document.createElement("div"); title.className = "suggestion-title";
       const path = document.createElement("small"); path.className = "suggestion-note";

@@ -1,0 +1,31 @@
+✔ callback query append retains native separators, duplicate keys, fragments and URI encoding (276.0654ms)
+✔ URI callbacks native: disabled is inert; enabled emits exact file fields and the active address (7.3239ms)
+✔ URI callbacks browser: disabled is inert; enabled emits exact file fields and the active address (4.3545ms)
+✔ the hook returns a native-shaped NotFound error only while the preference is enabled (1.1556ms)
+✔ an accepted callback refuses a changed disable before reaching the external host (1.5653ms)
+✔ an accepted callback refuses a changed epoch before reaching the external host (0.6458ms)
+✔ an accepted callback refuses a changed root before reaching the external host (0.5209ms)
+✔ an accepted callback refuses a changed file before reaching the external host (0.7819ms)
+✔ an accepted callback refuses a changed workspace before reaching the external host (0.6765ms)
+✔ callback refuses a renderer/local-file destination: file:///C:/Windows/ignored.txt (1.1156ms)
+✔ callback refuses a renderer/local-file destination: javascript:ignored() (1.0603ms)
+✔ callback refuses a renderer/local-file destination: data:text/plain,ignored (0.6154ms)
+✔ callback refuses a renderer/local-file destination: about:blank (0.452ms)
+✔ callback refuses a renderer/local-file destination: blob:https://example.invalid/fixture (0.3062ms)
+✔ callback refuses a renderer/local-file destination: not an absolute URI (0.2009ms)
+✔ protocol callbacks await the actual external acknowledgement and retained ingress refuses a same-root reset (6.768ms)
+✔ a failed save prevents cache reads, cache changes and native relaunch (0.5363ms)
+✔ a held pre-rebuild save refuses changed epoch without reading metadata (0.2469ms)
+✔ a held pre-rebuild save refuses changed root without reading metadata (0.0972ms)
+✔ a held pre-rebuild save refuses changed workspace without reading metadata (0.0638ms)
+✔ a held pre-rebuild save refuses changed dirty without reading metadata (0.0736ms)
+✔ a held pre-rebuild save refuses changed owner without reading metadata (0.0762ms)
+✔ cache rebuild reparses unchanged versions, retains old caches until success and preserves live document identity (29.3073ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 518.7931

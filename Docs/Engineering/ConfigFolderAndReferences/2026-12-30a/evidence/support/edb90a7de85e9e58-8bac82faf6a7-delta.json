@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "issue": "Slopsidian-kzw",
+  "status": "frozen-private-delta",
+  "baselineFingerprint": "a92125dec1d0d66868aba5342801b50331bc0dc1c89b8b59276f9efaf684df37",
+  "baselineInputs": 1381,
+  "privateRoot": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\mixed-eol-working-1",
+  "privateFingerprint": "985a1b0b5d1e06dd4e22a6e706d99528eac81056365eead6fe75166bd4159ad3",
+  "mainSourceUnchanged": true,
+  "paths": [
+    {
+      "path": "client/editor.ts",
+      "before": {
+        "bytes": 29357,
+        "raw": "00bc879918f598c4c18784e2db2803a050ba2a136bdb84a7a25f0dc83cfcbb52",
+        "normalized": "00bc879918f598c4c18784e2db2803a050ba2a136bdb84a7a25f0dc83cfcbb52"
+      },
+      "after": {
+        "bytes": 30107,
+        "raw": "3e48b79c339b5f0e2f24cd499f9e688a78333e364189c4a68d273c46cc0eb473",
+        "normalized": "3e48b79c339b5f0e2f24cd499f9e688a78333e364189c4a68d273c46cc0eb473"
+      }
+    },
+    {
+      "path": "tests/editor-api.test.mjs",
+      "before": {
+        "bytes": 9911,
+        "raw": "0322a0177c717c741bedf1f576739ffa1d7542989ffcb05af4642d34dd1d8889",
+        "normalized": "0322a0177c717c741bedf1f576739ffa1d7542989ffcb05af4642d34dd1d8889"
+      },
+      "after": {
+        "bytes": 16090,
+        "raw": "4272f79a952cef3bf2829e72c09281518bbf91cd4fe417d402faf1ec90213a6e",
+        "normalized": "4272f79a952cef3bf2829e72c09281518bbf91cd4fe417d402faf1ec90213a6e"
+      }
+    }
+  ],
+  "allOtherCoreInputsRawUnchanged": true,
+  "implementation": "Use explicit CRLF only when every LF belongs to CRLF; mixed source uses LF boundaries and retains original CR bytes. syncValue compares the actual current lineBreak before choosing safe slice vs full-line rebuild.",
+  "tests": {
+    "editorApiRed": {
+      "tests": 14,
+      "passed": 10,
+      "failed": 4
+    },
+    "editorApiGreen": {
+      "tests": 14,
+      "passed": 14,
+      "failed": 0
+    },
+    "relatedGreen": {
+      "tests": 92,
+      "passed": 92,
+      "failed": 0,
+      "editorApiOverlaps": true
+    },
+    "typecheck": {
+      "exitCode": 0,
+      "log": ".runtime/typecheck-2.log",
+      "initialFailedAttempt": "typecheck.log lacked four non-core reference/declaration input files; explicit byte-exact read-only copies are recorded in additional-readonly-inputs.json"
+    },
+    "actualStateProbe": {
+      "red": "MAIN/.runtime/roadmap-config-references-2026-12-30a/mixed-eol-regression/red-c6-1/report.json",
+      "redPass": 4,
+      "redFail": 4,
+      "green": ".runtime/roadmap-config-references-2026-12-30a/mixed-eol-regression/green-private-1/report.json",
+      "greenPass": 8,
+      "greenFail": 0,
+      "scope": "Actual Editor.state/syncValue and source decorations +actual CM history with declared rendering ports; no actual app host"
+    }
+  },
+  "logs": [
+    {
+      "path": ".runtime/mixed-eol-working-1/.runtime/editor-api-red.log",
+      "bytes": 7136,
+      "sha256": "068a67313f3991aff1e7ea53e3034643e53ababaf7f8152e830b43bc945b62da",
+      "tail": [
+        "ℹ tests 14",
+        "ℹ pass 10",
+        "ℹ fail 4"
+      ]
+    },
+    {
+      "path": ".runtime/mixed-eol-working-1/.runtime/editor-api-green-1.log",
+      "bytes": 1686,
+      "sha256": "2274c2b446526dbc7fa0c534c8056f95bc9b3f6a3e2176827611f41db91b800d",
+      "tail": [
+        "ℹ tests 14",
+        "ℹ pass 14",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "path": ".runtime/mixed-eol-working-1/.runtime/editor-related-green.log",
+      "bytes": 11095,
+      "sha256": "53763057543cbeac3bff563e327517e5ab36e6faabe3effa678766beb22a8e49",
+      "tail": [
+        "ℹ tests 92",
+        "ℹ pass 92",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "path": ".runtime/mixed-eol-working-1/.runtime/typecheck.log",
+      "bytes": 1769,
+      "sha256": "b78a837ecb30abe2e693ee601f8e93bf822450a8bec37aad24c65de226269f35",
+      "tail": []
+    },
+    {
+      "path": ".runtime/mixed-eol-working-1/.runtime/typecheck-2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": []
+    }
+  ],
+  "remainingAcceptance": "Root promotion/new frozen package+WASM/full default; final hidden browser OPFS/cache-only all4 workflow with unchanged intentional mixed-EOL fixture and inspected rendering. Standalone CR byte/noop/Undo existing behavior is retained; universal bare-CR layout parity is not claimed.",
+  "sourceEditsOutsidePrivate": 0,
+  "hostLaunchesAfterFailedC6": 0
+}

@@ -1,0 +1,165 @@
+{
+  "status": "isolated-candidate-passed-awaiting-parent-integration",
+  "issue": "Slopsidian-tyv.21",
+  "originalAcceptance": "Compare supported native item schemas and gestures, preserve unknown items/fields and exact guarded writes, and verify rename/path reuse/invalid targets, restart and cache-only readonly behavior.",
+  "sourceFingerprint": "300437736737fdfa25c9a5f2f0b3eabb8f91790d5d8ed448bc04104275317fa6",
+  "sourceInputs": 1332,
+  "delta": {
+    "status": "frozen",
+    "worktree": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\parallel-roadmap-2026-12-30\\bookmarks-worktree",
+    "baselineSourceFingerprint": "c478732b34dd9999c263936a027524f171ae6ca473fbe823f18b2682ab6b7512",
+    "finalSourceFingerprint": "300437736737fdfa25c9a5f2f0b3eabb8f91790d5d8ed448bc04104275317fa6",
+    "baselineInputs": 1330,
+    "finalInputs": 1332,
+    "changed": [
+      {
+        "path": "client/bookmark-clipboard.ts",
+        "baselineNormalizedSha256": null,
+        "finalNormalizedSha256": "36ee75d41fa94722106bc5a3c1049c559b00c0b0045fb5a1380d210dc8da2605",
+        "baselineRawSha256": null,
+        "finalRawSha256": "36ee75d41fa94722106bc5a3c1049c559b00c0b0045fb5a1380d210dc8da2605"
+      },
+      {
+        "path": "client/bookmarks.ts",
+        "baselineNormalizedSha256": "0e9ac001c8038ed9dd0fe5a3feeb6825281885675ea3e8f7a266dfc31b248e16",
+        "finalNormalizedSha256": "4a49bf9bb20e9db5ac6e83f0f59c3efa2a0d20f68e051510b2a72cd2c7211d05",
+        "baselineRawSha256": "0e9ac001c8038ed9dd0fe5a3feeb6825281885675ea3e8f7a266dfc31b248e16",
+        "finalRawSha256": "4a49bf9bb20e9db5ac6e83f0f59c3efa2a0d20f68e051510b2a72cd2c7211d05"
+      },
+      {
+        "path": "tests/bookmark-clipboard.test.mjs",
+        "baselineNormalizedSha256": null,
+        "finalNormalizedSha256": "f909835a4768f22fa889406112790f0648c6f84d86842d0ce683b0dd7a067b1e",
+        "baselineRawSha256": null,
+        "finalRawSha256": "f909835a4768f22fa889406112790f0648c6f84d86842d0ce683b0dd7a067b1e"
+      }
+    ],
+    "unchangedBaselineInputs": 1329,
+    "registrationNeeded": "tests/bookmark-clipboard.test.mjs (parent owns default-test-files)",
+    "scope": "Only these three source/test paths differ from the immutable C2 core. Generated UI/package/web outputs are local validation artifacts, not integration inputs."
+  },
+  "focused": {
+    "log": "focused-1.log",
+    "passed": 140,
+    "newClipboardTests": 33,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "typecheck": {
+    "exitCode": 0,
+    "log": "typecheck-1.log",
+    "bytes": 0
+  },
+  "reference": {
+    "report": "reference-3/matrix.json",
+    "passed": 36,
+    "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+    "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+    "adapters": "Selected unmodified original clipboard/tree/add/remove methods, explicit virtual group/tree/ClipboardEvent JSON ports; Object.assign supplies its TypeScript spread helper v. No original full bootstrap or latest equivalence."
+  },
+  "sourceArchive": {
+    "path": "source-30043773.zip",
+    "sha256": "dc9a09ef86e321a34218b48eaaf22bf081ec764e7edc49b5a54e4ad7a678a03a",
+    "entries": 1332,
+    "bytes": 6701668,
+    "allCrcAndRawBytesVerified": true,
+    "allNormalizedInputsVerified": true
+  },
+  "nativePackage": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\parallel-roadmap-2026-12-30\\bookmarks-worktree\\.runtime\\package\\run-YjbVhN\\out\\Slopsidian-0.1.0-win-x64-portable.zip",
+    "sha256": "d24cfa2549fcc0710fc968ded07c726043ee6d5874e5668b9d6a523c3b901a46",
+    "entries": 1134,
+    "allCrcAndStagedBytesVerified": true,
+    "log": "package-attempt-2.log"
+  },
+  "web": {
+    "output": "published-web",
+    "publishLog": "web-publish-1.log",
+    "verificationLog": "verify-web-1.log",
+    "status": "passed"
+  },
+  "cohorts": {
+    "apps-1": {
+      "checks": 15,
+      "hosts": {
+        "native": {
+          "checks": 6,
+          "strictSession": "passed",
+          "forcedShutdown": false
+        },
+        "opfs": {
+          "checks": 6,
+          "strictSession": "passed",
+          "forcedShutdown": false
+        },
+        "readonly": {
+          "checks": 3,
+          "strictSession": "passed",
+          "forcedShutdown": false
+        }
+      }
+    },
+    "restart-1": {
+      "checks": 12,
+      "hosts": {
+        "native": {
+          "checks": 4,
+          "strictSession": "passed",
+          "forcedShutdown": false
+        },
+        "opfs": {
+          "checks": 4,
+          "strictSession": "passed",
+          "forcedShutdown": false
+        },
+        "readonly": {
+          "checks": 4,
+          "strictSession": "passed",
+          "forcedShutdown": false
+        }
+      }
+    },
+    "before-1": {
+      "checks": 6,
+      "hosts": {
+        "native": {
+          "checks": 2,
+          "strictSession": "passed",
+          "forcedShutdown": false
+        },
+        "opfs": {
+          "checks": 2,
+          "strictSession": "passed",
+          "forcedShutdown": false
+        },
+        "readonly": {
+          "checks": 2,
+          "strictSession": "passed",
+          "forcedShutdown": false
+        }
+      }
+    }
+  },
+  "totalRuntimeChecks": 33,
+  "hiddenHostWindows": 9,
+  "imageReview": "image-review.json",
+  "failuresRetained": [
+    {
+      "attempt": "reference-1",
+      "failure": "Initial local comparison harness lacked its explicit TypeScript spread adapter v and threw ReferenceError before paste comparisons. Added Object.assign adapter, no production change; reference-2 and reference-3 passed."
+    },
+    {
+      "attempt": "package-attempt-1.log",
+      "failure": "Sandbox identity could not fetch normal NuGet repository signature metadata (NU1301 socket denied). Approved host execution preserved signature verification and existing dependency/SDK setup; attempt2 passed."
+    }
+  ],
+  "remaining": [
+    "Native private mutable Bookmarks controller/tree APIs and target provider families beyond this bounded JSON clipboard gesture remain unimplemented/unverified.",
+    "Unobserved or physically ambiguous replacement/path reuse, general filesystem identity and invalid persisted/native target families remain under original parent acceptance. Existing observed-rename regressions were rerun, not replaced by a physical identity claim.",
+    "Actual OS clipboard interoperability, arbitrary external/OS transfer, physical shortcut/drag/platform/mobile/DPI/formal accessibility and latest-original full-UI equivalence are unverified.",
+    "Clipboard paste deliberately rejects malformed known schemas, unsupported URL protocols and noncanonical relative paths, with 1 Mi-character/4,096-item/64-level bounds. Original component paste is more permissive; unknown JSON target types and fields within the supported bounds are preserved.",
+    "Parent must integrate the three delta files, register the new default test, run combined quality/runtime acceptance and update Beads. No issue was closed; no commit/push/PR/deployment."
+  ]
+}

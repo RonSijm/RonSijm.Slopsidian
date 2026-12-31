@@ -50,7 +50,7 @@ test("global and per-view nested and/or/not filters use real file/tag/property m
   const source = config('filters:\n  and:\n    - file.ext == "md"\n    - file.hasTag("book")\n    - not:\n        - status == "done"\n        - file.inFolder("Archive")\nformulas:\n  total: price * 2\n', '    filters:\n      or:\n        - price >= 4\n        - file.hasLink("Target")\n');
   const result = query(source, files);
   assert.deepEqual(result.rows.map(row => row.path), ["Projects/A.md"]);
-  assert.deepEqual(result.rows[0].cells.map(cell => cell.text), ["A.md", "open", "5", "10"]);
+  assert.deepEqual(result.rows[0].cells.map(cell => cell.text), ["A", "open", "5", "10"]);
   assert.deepEqual(result.errors, []);
 });
 
@@ -59,7 +59,7 @@ test("formulas support arithmetic, lazy conditionals, dependent formulas, quoted
   assert.equal(evaluate('if(true, "yes", missing.unsupported())'), "yes");
   assert.equal(evaluate('["one", "two"].contains("two") && title.lower().startsWith("note")', { title: "NOTE title" }), true);
   assert.equal(evaluate('number("2.5").toFixed(2) + " dollars"'), "2.50 dollars");
-  assert.equal(evaluate('file.asLink("Open").toString()'), "Open");
+  assert.equal(evaluate('file.asLink("Open").toString()'), "[[Projects/Note.md|Open]]");
   assert.equal(evaluate('this.file.folder'), "Projects");
   assert.equal(evaluate('(date("2025-01-01") + "1M").format("YYYY-MM-DD")'), "2025-02-01");
   assert.equal(evaluate('file.mtime > date("2025-01-09")'), true);
@@ -89,7 +89,7 @@ test("table sorting, grouping, limits, display names, search and 100-row pages u
   assert.equal(first.columns[3].label, "Amount");
   assert.equal(first.rows[0].path, "Note 128.md");
   assert.deepEqual(first.groups.map(({ label, count }) => ({ label, count })), [{ label: "done", count: 65 }, { label: "open", count: 55 }]);
-  assert.equal(query(source, files, { search: "Note 129.md" }).rows[0].path, "Note 129.md");
+  assert.equal(query(source, files, { search: "Note 129" }).rows[0].path, "Note 129.md");
   assert.equal(query(source, files, { page: 999 }).page, 1);
 });
 
@@ -110,7 +110,7 @@ test("the formula parser cannot reach JavaScript constructors, prototypes, assig
   for (const source of ['[].constructor', 'note["__proto__"]', 'file["constructor"]()', 'x = 2', 'require("node:fs")', 'globalThis.process.exit()', 'new Function("return 1")()', '(() => 1)()', 'file.name.match(/x/)']) { assert.throws(() => evaluate(source), undefined, source); }
   assert.throws(() => evaluate("(".repeat(60) + "1" + ")".repeat(60)), /nesting/);
   assert.throws(() => evaluate("9007199254740993"), /safely/);
-  assert.throws(() => evaluate('date("invalid")'), /Invalid date/);
+  assert.equal(evaluate('date("invalid")'), null);
   const input = file("A.md");
   const limited = new BaseEvaluator(input, input, new Map(), new Map(), { remaining: 2 }, 0);
   assert.throws(() => limited.evaluate(parseBaseExpression("1+2+3")), /budget/);
@@ -123,7 +123,7 @@ test("native explicit empty order remains empty in Table, List and Cards query r
     const model = new BaseDocument(source), result = query(source, files);
     assert.deepEqual(model.view("Table").order, []); assert.deepEqual(result.columns, []); assert.deepEqual(result.rows.map(row => row.cells), [[], []]);
     assert.deepEqual(result.rows.map(row => row.path), ["B.md", "A.md"]); assert.equal(result.total, 2); assert.deepEqual(result.summaries, []);
-    assert.equal(query(source, files, { search: "A.md" }).total, 0, "hidden file.name must not become an implicit displayed/searchable column");
+    assert.equal(query(source, files, { search: "A" }).total, 0, "hidden file.name must not become an implicit displayed/searchable column");
   }
   assert.deepEqual(new BaseDocument('views:\n  - type: table\n    name: Table\n').view("Table").order, ["file.name"], "only an absent order uses the native default");
 });
@@ -181,13 +181,14 @@ test("built-in numeric summaries use the pinned formulas, including population d
 test("date, checkbox and universal summaries retain null distinctions, empty scalar/list values, link identity and date ranges", () => {
   const dates = [file("A.md", { amount: "2025-03-01" }, { types: { amount: "date" } }), file("B.md", { amount: "2025-03-03" }, { types: { amount: "date" } }), file("C.md")];
   assert.match(summaryText("Earliest", dates), /^2025-03-01/); assert.match(summaryText("Latest", dates), /^2025-03-03/);
-  assert.equal(summaryText("Range", dates), String(2 * 86400000));
+  // The original date range is a Duration; its displayed value is humanized.
+  assert.equal(summaryText("Range", dates), "2 days");
   const values = [true, false, null, "", [], 0].map((amount, index) => file(index + ".md", { amount }));
-  assert.equal(summaryText("Checked", values), "1"); assert.equal(summaryText("Unchecked", values), "1");
+  assert.equal(summaryText("Checked", values), "1"); assert.equal(summaryText("Unchecked", values), "3");
   assert.equal(summaryText("Empty", values), "1"); assert.equal(summaryText("Filled", values), "5"); assert.equal(summaryText("Unique", values), "6");
   const links = [file("A.md", { amount: 1 }), file("B.md", { amount: 2 })];
   const source = 'formulas:\n  target: link("Target.md", file.name)\nviews:\n  - type: table\n    name: Table\n    order: [formula.target]\n    summaries: {formula.target: Unique}\n';
-  assert.equal(query(source, links).summaries[0].text, "1");
+  assert.equal(query(source, links).summaries[0].text, "2");
 });
 
 test("whole-result and per-group summaries include off-page rows and follow filtering, search, sorting and limits", () => {
@@ -198,7 +199,7 @@ test("whole-result and per-group summaries include off-page rows and follow filt
   assert.equal(first.summaries[1].text, "8515"); assert.equal(second.summaries[1].text, "8515");
   assert.deepEqual(first.groups.map(group => [group.label, group.count, group.summaries?.[1].text]), [["done", 65, "4225"], ["open", 65, "4290"]]);
   assert.equal(second.groups.find(group => group.label === "open").summaries[1].text, "4290", "group spans both pages");
-  assert.equal(query(source, files, { search: "Note 130.md" }).summaries[1].text, "130");
+  assert.equal(query(source, files, { search: "Note 130" }).summaries[1].text, "130");
   assert.equal(query(source + '    limit: 70\n', files).summaries[1].text, "4255");
   assert.equal(query('filters: status == "open"\n' + source, files).summaries[1].text, "4290");
   const broken = [...files]; broken[129] = file("Note 130.md", { amount: Number.MAX_SAFE_INTEGER + 1, status: "open" });
@@ -207,12 +208,10 @@ test("whole-result and per-group summaries include off-page rows and follow filt
   assert.match(result.summaries[1].error, /cell errors/); assert.equal(result.groups[0].summaries[1].text, "4225");
 });
 
-test("empty results and all-null columns produce zero counts or No value, preserving explicitly selected numeric/date summaries", () => {
+test("empty results and all-null columns retain native No value when no built-in summary type is available", () => {
   for (const files of [[], [file("A.md"), file("B.md")]]) {
     for (const name of ["Average", "Min", "Max", "Median", "Stddev", "Sum", "Range", "Earliest", "Latest"]) { assert.equal(summaryText(name, files), "No value", name); }
-    assert.equal(summaryText("Empty", files), String(files.length)); assert.equal(summaryText("Filled", files), "0");
-    assert.equal(summaryText("Unique", files), files.length ? "1" : "0");
-    assert.equal(summaryText("Checked", files), "0"); assert.equal(summaryText("Unchecked", files), "0");
+    for (const name of ["Empty", "Filled", "Unique", "Checked", "Unchecked"]) assert.equal(summaryText(name, files), "No value", name);
   }
   const source = 'views:\n  - type: table\n    name: Table\n    order: [file.name, amount]\n    limit: 0\n    summaries: {amount: Sum}\n';
   assert.equal(query(source.replace('    limit: 0\n', '    filters: "false"\n'), [file("A.md", { amount: 12 })]).summaries[1].text, "No value");
@@ -257,7 +256,7 @@ test("unknown/malformed/unsafe summaries fail explicitly without hiding valid ro
     assert.equal(result.rows.length, 2); assert.equal(result.summaries[0].text, "2"); assert.equal(result.summaries[1].text, "#ERROR", formula); assert.ok(result.errors.length);
   }
   assert.equal(summaryText("NotDefined", files), "#ERROR");
-  assert.match(summarized("Sum", [file("A.md", { amount: "two" })]).summaries[1].error, /incompatible/);
+  assert.equal(summaryText("Sum", [file("A.md", { amount: "two" })]), "No value");
   for (const summaries of ['{amount: Sum, note.amount: Min}', '[Sum]', '{amount: 4}', '{amount: ""}']) {
     assert.throws(() => new BaseDocument('views:\n  - type: table\n    name: Table\n    summaries: ' + summaries + '\n'));
   }
@@ -275,5 +274,6 @@ test("summary list work stays within query budgets, supports the full 10,000-row
   const reuse = evaluator({ remaining: 100000 });
   assert.throws(() => reuse.evaluateSummary(parseBaseExpression("values.map(1 / 0)"), [1]), /finite/);
   assert.equal(reuse.evaluate(parseBaseExpression("values")), "retained");
-  assert.throws(() => reuse.evaluate(parseBaseExpression("value.sum()")), /Unsupported method/);
+  assert.equal(reuse.evaluate(parseBaseExpression("value.sum()")), null);
+  assert.throws(() => reuse.evaluate(parseBaseExpression("values.sum()")), /Unsupported method/);
 });

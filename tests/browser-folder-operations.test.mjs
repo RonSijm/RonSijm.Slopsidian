@@ -90,6 +90,78 @@ const manifest = files => Object.entries(files).map(([path, bytes]) => ({ path, 
 const bytesOf = file => Buffer.from(file.bytes);
 const binary = Buffer.from([0, 255, 1, 254, 0, 13, 10, 0x1a]);
 const note = Buffer.from("\ufeffNote\r\n", "utf8");
+
+test("browser copies preserve raw file bytes and case-insensitive destination exclusion", async () => {
+  const f = await fixture();
+  for (const [path, bytes] of [["Source.md", note], ["Invalid.md", Buffer.from([0xef, 0xbb, 0xbf, 255, 0, 13, 10])], ["binary.bin", binary], ["Empty", Buffer.alloc(0)]]) {
+    const source = await put(f.folder, path, bytes), modified = source.modified;
+    const r = await f.host.request("/api/files/copy", "POST", { root: f.id, path, newPath: "Copy " + path, kind: "file" });
+    assert.equal(r.status, 200, r.error); assert.deepEqual(r.value.files, ["Copy " + path]); assert.equal(r.value.folder, false);
+    assert.equal(await lookup(f.folder, path), source); assert.equal(source.modified, modified); assert.deepEqual(bytesOf(source), bytes);
+    assert.deepEqual(bytesOf(await lookup(f.folder, "Copy " + path)), bytes);
+    const conflict = await f.host.request("/api/files/copy", "POST", { root: f.id, path, newPath: "COPY " + path, kind: "file" });
+    assert.equal(conflict.status, 409); assert.deepEqual(bytesOf(await lookup(f.folder, "Copy " + path)), bytes);
+  }
+});
+
+test("browser folder copies retain raw descendants and empty folders, and refuse hidden or overlapping trees", async () => {
+  const f = await fixture(), files = await populate(f.folder), source = await lookup(f.folder, "Projects");
+  const r = await f.host.request("/api/files/copy", "POST", { root: f.id, path: "Projects", newPath: "Projects 1", kind: "folder" });
+  assert.equal(r.status, 200, r.error); assert.equal(r.value.folder, true); assert.equal(await lookup(f.folder, "Projects"), source);
+  for (const [path, bytes] of Object.entries(files)) { assert.deepEqual(bytesOf(await lookup(f.folder, path)), bytes); assert.deepEqual(bytesOf(await lookup(f.folder, path.replace("Projects/", "Projects 1/"))), bytes); }
+  assert.equal((await lookup(f.folder, "Projects 1/Empty")).kind, "directory");
+  for (const destination of ["projects", "Projects/Inner", "Projects/Deep/Child"]) { assert.equal((await f.host.request("/api/files/copy", "POST", { root: f.id, path: "Projects", newPath: destination, kind: "folder" })).status, 409); }
+  await put(f.folder, "Projects/.hidden", "hidden source");
+  assert.equal((await f.host.request("/api/files/copy", "POST", { root: f.id, path: "Projects", newPath: "Rejected", kind: "folder" })).status, 409);
+  assert.equal(await lookup(f.folder, "Rejected"), null);
+  const empty = await f.folder.getDirectoryHandle("Empty folder", { create: true });
+  const e = await f.host.request("/api/files/copy", "POST", { root: f.id, path: "Empty folder", newPath: "Empty folder 1", kind: "folder" });
+  assert.equal(e.status, 200, e.error); assert.deepEqual(e.value.files, []); assert.deepEqual(e.value.folders, ["Empty folder 1"]); assert.equal(empty.children.size, 0);
+});
+
+test("browser copy refuses a changing source and removes only its owned new copies", async () => {
+  const f = await fixture(), files = await populate(f.folder), source = await lookup(f.folder, "Projects/a.md");
+  const original = DiskFile.prototype.createWritable;
+  DiskFile.prototype.createWritable = async function () {
+    const stream = await original.call(this), close = stream.close;
+    if (this.name === "a.md" && this !== source) { stream.close = async () => { await close(); source.set("External source draft"); }; }
+    return stream;
+  };
+  try {
+    const r = await f.host.request("/api/files/copy", "POST", { root: f.id, path: "Projects", newPath: "Copy", kind: "folder" });
+    assert.equal(r.status, 409, r.error); assert.match(r.error, /source file changed/); assert.equal(await lookup(f.folder, "Copy"), null);
+    assert.equal(bytesOf(source).toString(), "External source draft"); assert.deepEqual(bytesOf(await lookup(f.folder, "Projects/Deep/b.bin")), files["Projects/Deep/b.bin"]);
+  } finally { DiskFile.prototype.createWritable = original; }
+});
+
+test("browser copy retains an external destination replacement and reports the incomplete cleanup", async () => {
+  const f = await fixture(); await put(f.folder, "Source.md", note);
+  const original = DiskFile.prototype.createWritable;
+  let replacement;
+  DiskFile.prototype.createWritable = async function () {
+    const stream = await original.call(this), close = stream.close;
+    if (this.name === "Copy.md") { stream.close = async () => { await close(); replacement = new DiskFile("Copy.md", f.folder); replacement.set("External destination replacement"); f.folder.children.set("Copy.md", replacement); }; }
+    return stream;
+  };
+  try {
+    const r = await f.host.request("/api/files/copy", "POST", { root: f.id, path: "Source.md", newPath: "Copy.md", kind: "file" });
+    assert.equal(r.status, 500, r.error); assert.match(r.error, /retained.*Copy.md/s); assert.equal(await lookup(f.folder, "Copy.md"), replacement);
+    assert.equal(bytesOf(replacement).toString(), "External destination replacement"); assert.deepEqual(bytesOf(await lookup(f.folder, "Source.md")), note);
+  } finally { DiskFile.prototype.createWritable = original; }
+});
+
+test("browser copy bounds reads before allocation and rejects invalid queued roots and conflicting copies", async () => {
+  const f = await fixture(), source = await put(f.folder, "Source.bin", binary);
+  const getFile = source.getFile.bind(source);
+  source.getFile = async () => ({ size: 129 * 1024 * 1024, arrayBuffer() { assert.fail("An oversized source was allocated"); } });
+  assert.equal((await f.host.request("/api/files/copy", "POST", { root: f.id, path: "Source.bin", newPath: "Rejected.bin", kind: "file" })).status, 413);
+  assert.equal(await lookup(f.folder, "Rejected.bin"), null); source.getFile = getFile;
+  const send = body => f.host.request("/api/files/copy", "POST", { root: f.id, path: "Source.bin", newPath: "Copy.bin", kind: "file", ...body });
+  assert.equal((await send({ root: "previous" })).status, 409); assert.equal((await send({ path: "../Source.bin" })).status, 400);
+  assert.equal((await send({ newPath: ".obsidian/copy.bin" })).status, 400); assert.equal((await send({ kind: "unknown" })).status, 400);
+  const pair = await Promise.all([send({}), send({})]); assert.deepEqual(pair.map(r => r.status).sort(), [200, 409]);
+  assert.deepEqual(bytesOf(source), binary); assert.deepEqual(bytesOf(await lookup(f.folder, "Copy.bin")), binary);
+});
 async function populate(folder) {
   const files = { "Projects/a.md": note, "Projects/Deep/b.bin": binary, "Projects/Deep/Deeper/c.md": Buffer.from("c") };
   for (const [path, bytes] of Object.entries(files)) { await put(folder, path, bytes); }

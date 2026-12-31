@@ -1,0 +1,108 @@
+PASS A fresh regular profile with an existing Welcome note starts on a loaded EmptyView with no open Markdown pane or recent-file fallback.
+PASS The original labelled empty-tab controls retain reference spacing, scoped pill/hotkey variables and keyboard focus without a redundant renderer or native title tooltip.
+PASS Real empty-note containers cross all six 231/230/121/120/71/70px boundaries: two icon columns, one column and a hidden list retain the original controls, names, hotkey values and permission guards; an actual odd final action stays centred.
+PASS Trusted keyboard focus gives a compact icon its actual owned literal tooltip; expanding the same control suppresses that tooltip and keeps focus, with no duplicate native title.
+PASS Empty-tab presentation restores the exact original style attribute and focus without replacing the EmptyView, action nodes, shortcut values or permissions.
+PASS The actual empty tab has the four reference-backed canonical icon actions, current shortcut hints and no central heading or command-palette action.
+PASS Trusted Go to file opens the real keyboard-focused switcher and Escape retains the original empty view and leaf history.
+PASS The original labelled empty-tab controls retain reference spacing, scoped pill/hotkey variables and keyboard focus without a redundant renderer or native title tooltip.
+PASS Real empty-note containers cross all six 231/230/121/120/71/70px boundaries: two icon columns, one column and a hidden list retain the original controls, names, hotkey values and permission guards; an actual odd final action stays centred.
+PASS Trusted keyboard focus gives a compact icon its actual owned literal tooltip; expanding the same control suppresses that tooltip and keeps focus, with no duplicate native title.
+PASS Empty-tab presentation restores the exact original style attribute and focus without replacing the EmptyView, action nodes, shortcut values or permissions.
+PASS Real Bases disable/enable removes and restores only its empty action; controls disable during the core transition and the original view/New note node survives.
+PASS Real Canvas disable/enable changes its conditional empty action without replacing the owner view or surviving controls.
+PASS A versioned real hotkey override updates the existing EmptyView hint and restoring the prior override/default restores that hint without running New note.
+PASS The legacy Razor Files host exposes exactly the shared five named canonical primary controls with visible hit targets.
+PASS The six-choice checked sort menu drives the real Razor tree: Name 2 precedes Name 10 in ascending natural-name order.
+PASS The real reverse-name menu reverses the natural order to Name 10 before Name 2 without changing Source document, caret or history.
+PASS Modified-newest and modified-oldest choices use distinct actual filesystem mtimes in the Razor tree, then restore ascending name order with exact note bytes.
+PASS Legacy Files auto reveal updates its real saved view option and aria-pressed state, then restores the original state without navigating the note.
+PASS The same Files fold control collapses and expands actual Razor folders, changes its accessible action/expanded state and canonical glyph, and preserves source.
+PASS The Files tab opens a real keyboard/pointer pane menu with guarded Refresh/current-file actions; the menu dismisses, focus returns to its tab and Escape performs no file operation, without a disclosure row.
+PASS The legacy Outline exposes the same three named canonical primary actions as the dockable Outline metadata.
+PASS Legacy Outline searches accent and special-letter equivalents while retaining the actual input/focus and literal Unicode heading labels; Source and physical bytes stay exact.
+PASS Legacy Outline follow-cursor reflects both real pressed states and restores the prior state without moving the source caret.
+PASS The legacy Outline fold action toggles actual heading children and its offered action/glyph, then restores every visible heading without editing source.
+PASS The real keyboard menu removes the redundant root outline, keeps its 8px corner radius and visibly selected row, and trusted Home/ArrowDown retain focus and move the selection.
+PASS Files has five primary controls and no disclosure row; its selected tab opens a real keyboard menu with painted icons and a six-choice checked sort submenu without activating another editor.
+PASS Files menu auto reveal stays checked with the primary button; current-file browsing remains available and write actions reflect actual read-only permission, with Escape preserving the active note.
+PASS Outline has three primary controls and a real keyboard/pointer pane menu: Follow cursor stays checked with its toolbar, Filter focuses the owned input and Escape restores the compact panel.
+PASS A fresh regular host uses the reference-backed 300px left/right sidebar defaults; explicit saved-width restoration is covered separately by the real public restore method.
+PASS The actual pane ellipsis opens an anchored icon menu with checked view modes, splits, file actions and Find/Replace, without opening the former command-picker dialog.
+PASS The real View.onPaneMenu hook receives more-options and file-menu/leaf-menu receive the original file and leaf; an explicit fixture action runs once after dismissal.
+PASS Trusted Source mode selections toggle the real Source/Live Preview modes and their checkbox state without editing the note.
+PASS Reading view is checked, Source mode is absent and Replace is disabled; Find opens its actual Reading search, Escape closes it, and the menu returns to Source.
+PASS Rename opens the existing guarded confirmation dialog for the owned note and Escape cancels without a file operation.
+PASS A trusted tab-header context menu keeps its existing Close/Pin/Move actions and composes the view's pane actions with tab-header and the exact file/leaf owner.
+PASS The real public onTabMenu extension contributes its own icon row, receives the original view and runs its explicit fixture action once after menu dismissal.
+PASS Right-clicking a visible nonactive note beside an active empty pane keeps that peer active while offering owner-specific Export and writable-only Add property.
+PASS Selecting Add property activates the offered note only on invocation, opens its real Properties dialog and cancels without editing the note.
+PASS A trusted right-click on an inactive Markdown tab retains Close/Pin/Move and the explicit tab-hook extension, emits no pane/file/leaf hooks, and preserves both active pane and selected tab.
+PASS Split right creates an actual second view of the same note; the real tab Close removes only that split and restores the original pane.
+PASS A retained callback from the closed split refuses before dispatch; the original view, file, CodeMirror document, selection, Undo/Redo and navigation history remain exact.
+PASS A real docked Files view shares the legacy toolbar's five action IDs, accessible labels and canonical glyphs, with its original leaf/view owner intact.
+PASS Docked Files applies the shared accent/special-letter matcher to actual Unicode filenames without changing stored paths, losing filter focus or altering any source document.
+PASS The dockable Files pane removes its details/select row and offers all existing secondary actions as an owned keyboard menu with real icons, checkboxes and read-only recovery availability.
+PASS All six Files orders commit through the renderer menu with alternating trusted pointer/keyboard choices; the pane submenu agrees with the toolbar and the original sort preference is restored.
+PASS Select files is an actual checked menu choice; a real note selection exposes the retained labelled controls with correct read-only write guards, and leaving the mode clears it without opening or writing a note.
+PASS A real docked Outline shares the legacy toolbar's three IDs, labels and glyphs while following the explicitly owned source file.
+PASS Docked Outline uses the same accent/special-letter filtering as legacy Outline, retaining the exact filter node, focus, source mapping and literal heading text.
+PASS Dockable Outline keeps its three primary controls and replaces More with an owned keyboard/pointer menu; checked follow-note/cursor choices round-trip through actual view state while retaining its file, filter and folds.
+PASS Docked Outline follow/fold controls expose the same pressed/expanded/action-glyph behavior as legacy Outline and preserve the exact source document/caret/history.
+PASS The native run records real trusted pointer/key/input events and retains every original and owned source owner, CM Text, selection, Undo/Redo depth, history and physical note byte.
+PASS Cleanup restores the original EmptyView/tree/core flags/hotkey state and exact app/core/hotkey/layout bytes, removes only unchanged owned notes, and aborts/releases all fixture observers.
+PASS Actual Copy to menus support pointer/keyboard dispatch. Fuzzy folder choice reviews the complete normalized group without writing, destination edits invalidate confirmation, and cancellation plus a labelled disconnected-confirm replay leave every original owner intact.
+
+ERROR_LOG D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\parallel-roadmap-2026-12-30c\files-batches\.runtime\smoke-profile-navigation-controls-1798632818845\logs\errors-smoke-73db79f2-1fa8-479c-a767-d4669710c9e8.jsonl
+(node:68484) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `electron --trace-warnings ...` to show where the warning was created)
+
+DevTools listening on ws://127.0.0.1:55100/devtools/browser/2da64df4-9183-4dba-8584-9682253a96be
+ELECTRON_HOST_PID 68484
+DOTNET_HOST_PID 26056
+info: RonSijm.Slopsidian.Services.VaultService[0]
+      Opened vault D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\parallel-roadmap-2026-12-30c\files-batches\.runtime\smoke-vault-Pm3jxm
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:51018
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\parallel-roadmap-2026-12-30c\files-batches\src\RonSijm.Slopsidian
+VAULT_READY http://127.0.0.1:51018
+SMOKE_WINDOW_STATE {"id":1,"title":"Slopsidian","reason":"created","background":true,"at":"2026-12-30T12:13:42.549Z","destroyed":false,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+warn: Microsoft.AspNetCore.Builder.StaticAssetDevelopmentRuntimeHandler[1]
+      The static asset '/js/editor-host.css' was not found in the built time manifest. This file will not be available at runtime if it is not available at compile time during the publish process. If the file was not added to the project during development, and is created at runtime, use the StaticFiles middleware to serve it instead.
+SMOKE_DEADLINE {"milliseconds":300000,"defaultMilliseconds":90000,"configured":true,"scheduledAt":"2026-12-30T12:13:44.439Z"}
+warn: Microsoft.AspNetCore.Builder.StaticAssetDevelopmentRuntimeHandler[1]
+      The static asset '/js/editor-host.js' was not found in the built time manifest. This file will not be available at runtime if it is not available at compile time during the publish process. If the file was not added to the project during development, and is created at runtime, use the StaticFiles middleware to serve it instead.
+warn: Microsoft.AspNetCore.Builder.StaticAssetDevelopmentRuntimeHandler[1]
+      The static asset '/core-verification.json' was not found in the built time manifest. This file will not be available at runtime if it is not available at compile time during the publish process. If the file was not added to the project during development, and is created at runtime, use the StaticFiles middleware to serve it instead.
+SMOKE_WINDOW_STATE {"id":2,"title":"Slopsidian","reason":"created","background":true,"at":"2026-12-30T12:14:30.523Z","destroyed":false,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+SMOKE_WINDOW_STATE {"id":2,"title":"Slopsidian","reason":"closed","background":true,"at":"2026-12-30T12:15:18.732Z","destroyed":true,"isVisible":false,"isFocused":false,"events":{"show":0,"hide":0,"focus":0,"blur":0}}
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Error: Timed out waiting for whole selected transfer group
+    at waitFor (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/files-batches/.runtime/files-batches-2026-12-30/compatibility-native.mjs:700:9)
+    at async Object.waitExpression [as wait] (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/files-batches/.runtime/files-batches-2026-12-30/compatibility-native.mjs:846:3)
+    at async select (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/files-batches/tools/mixed-copyto-scenarios.mjs:31:319)
+    at async checkMixedCopyToProduct (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/files-batches/tools/mixed-copyto-product-scenarios.mjs:52:352)
+    at async checkMixedCopyTo (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/files-batches/tools/mixed-copyto-scenarios.mjs:48:93)
+    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/files-batches/.runtime/files-batches-2026-12-30/compatibility-native.mjs:1948:111
+
+'failed' !== 'passed'
+
+    at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/files-batches/.runtime/files-batches-2026-12-30/compatibility-native.mjs:2529:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'failed',
+  expected: 'passed',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.2

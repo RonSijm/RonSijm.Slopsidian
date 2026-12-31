@@ -3,8 +3,14 @@ import { HostError, requestJson, type AppearanceStylesheet, type VaultConfigurat
 import { reportError } from "./dom";
 import { SettingTab, type SettingDefinitionItem } from "./settings";
 import { MarkdownView } from "./workspace";
-import { APPEARANCE_CSS_BYTES, AppearanceError, appearanceAccent, appearanceAccentFromHsl, appearanceCssPath, appearanceFontCss, appearanceFontList, appearanceName, appearanceOptions, validateAppearanceCss, type AppearanceMode, type AppearanceOptions } from "./appearance-model";
+import { APPEARANCE_CSS_BYTES, AppearanceError, appearanceAccent, appearanceAccentFromHsl, appearanceCssPath, appearanceFontCss, appearanceName, appearanceOptions, validateAppearanceCss, type AppearanceMode, type AppearanceOptions } from "./appearance-model";
 import { appearanceAssetPath, APPEARANCE_ASSET_BYTES, APPEARANCE_ASSET_TOTAL_BYTES, inlineAppearanceResources, newAppearanceAssetBudget, type AppearanceAssetBudget, type AppearanceAssetPayload, type AppearanceAssetReader } from "./appearance-assets";
+import { AppearanceFontModal } from "./appearance-font-modal";
+import { detectLocalFont } from "./appearance-fonts";
+import { renderAppearanceTextSize } from "./appearance-text-size";
+import { icon } from "./icons";
+
+type AppearanceFontKey = "interfaceFontFamily" | "textFontFamily" | "monospaceFontFamily";
 
 import { rethemeMermaid } from "./mermaid-renderer";
 import { base64Bytes, fetchBounded, parseThemeCatalog, reviewThemeFiles, searchThemeCatalog, themeFileUrl, themeInstallState, themeResourceReferences, THEME_CATALOG_BYTES, THEME_CATALOG_URL, THEME_MANIFEST_BYTES, type ThemeCatalog, type ThemeCatalogEntry, type ThemeFileReview, type ThemeInstallState } from "./appearance-catalog";
@@ -20,14 +26,18 @@ export function isAppearanceFailure(error: unknown): boolean {
 }
 
 export class Appearance extends SettingTab {
+  private get configDir(): string { return this.app.vault.configDir ?? ".obsidian"; }
   private document: VaultConfigurationDocument | null = null;
   private assets: { themes: AppearanceAsset[]; snippets: AppearanceAsset[] } = { themes: [], snippets: [] };
   private styles: HTMLStyleElement[] = [];
   private accentStyles: { body: HTMLElement; markerBefore: string | null; properties: Map<string, { before: string; priority: string; written: string }> } | null = null;
   private writes: Promise<void> = Promise.resolve();
+  private controlDrains = new Set<() => void>();
   private assetEpoch = 0;
   private pageEpoch = 0;
-  private mode: AppearanceMode = "obsidian";
+  private fontManager: AppearanceFontModal | null = null;
+  private fontManagerButton: HTMLElement | null = null;
+  private mode: AppearanceMode = "system";
   private failure = "";
   private inventoryFailure = "";
   private readonly system = window.matchMedia("(prefers-color-scheme: dark)");
@@ -38,6 +48,7 @@ export class Appearance extends SettingTab {
   private reviewed: ReviewedTheme | null = null;
   private catalogEpoch = 0;
   private stopConfigurationWatch: (() => void) | null = null;
+  private configurationWatchOwner: object | null = null;
   private assetTimer: ReturnType<typeof setInterval> | null = null;
   private assetSignature: string | null = null;
   private resourcePaths: string[] = [];
@@ -55,6 +66,7 @@ export class Appearance extends SettingTab {
   }
 
   clear(): void {
+    this.fontManager?.dispose();
     this.assetEpoch++;
     this.stopWatching();
     this.lastWatchFailure = "";
@@ -65,7 +77,7 @@ export class Appearance extends SettingTab {
     this.styles.forEach(style => style.remove());
     this.styles = [];
     this.clearAccent();
-    this.mode = "obsidian";
+    this.mode = "system";
     this.failure = "";
     this.inventoryFailure = "";
     this.applyMode();
@@ -90,6 +102,7 @@ export class Appearance extends SettingTab {
 
   private stopWatching(): void {
     this.watching = false;
+    this.configurationWatchOwner = null;
     this.stopConfigurationWatch?.();
     this.stopConfigurationWatch = null;
     if (this.assetTimer !== null) { clearInterval(this.assetTimer); this.assetTimer = null; }
@@ -104,10 +117,19 @@ export class Appearance extends SettingTab {
     this.watching = true;
     const configuration = this.app.configuration as Partial<typeof this.app.configuration>;
     if (typeof configuration.watch === "function") {
+      const owner = {}; this.configurationWatchOwner = owner;
+      let observation = 0;
       this.stopConfigurationWatch = configuration.watch.call(this.app.configuration, "appearance",
-        document => { this.enqueue(() => this.adopt(document, root, epoch)).catch(error => this.watchFailure(error, root, epoch)); },
+        document => {
+          if (this.configurationWatchOwner !== owner || this.retired(root, epoch)) { return; }
+          const revision = ++observation;
+          const current = (): boolean => this.configurationWatchOwner === owner && observation === revision;
+          // A notification can wait behind a later save that publishes a newer
+          // document. Its older snapshot must not roll back that accepted save.
+          this.enqueue(() => this.adopt(document, root, epoch, current)).catch(error => { if (current()) { this.watchFailure(error, root, epoch); } });
+        },
         error => {
-          if (this.retired(root, epoch)) { return; }
+          if (this.configurationWatchOwner !== owner || this.retired(root, epoch)) { return; }
           const message = error instanceof Error ? error.message : String(error);
           if (message === this.lastWatchFailure) { return; }
           this.lastWatchFailure = message;
@@ -125,15 +147,18 @@ export class Appearance extends SettingTab {
   }
 
   /** Adopts an externally changed appearance.json only when it is valid and its styles prepare; otherwise the accepted styles stay. */
-  private async adopt(next: VaultConfigurationDocument, root: string | null, epoch: number): Promise<void> {
+  private async adopt(next: VaultConfigurationDocument, root: string | null, epoch: number, current?: () => boolean): Promise<void> {
     if (!this.watching || epoch !== this.assetEpoch || next.root !== root || root !== this.app.vault.rootPath || this.app.changingVault) { return; }
+    if (current && !current()) { return; }
     if (!this.document || next.version === this.document.version) { return; }
     this.lastWatchFailure = "";
     try {
       const options = appearanceOptions(next.data);
       await this.readInventory(root, epoch).catch(error => { if (!isAppearanceFailure(error)) { throw error; } });
+      if (current && !current()) { return; }
       const prepared = await this.prepareStyles(options, root, epoch);
       this.assertOwner(root, epoch);
+      if (current && !current()) { return; }
       this.document = next;
       this.mode = options.theme;
       this.applyStyles(prepared, false);
@@ -142,7 +167,7 @@ export class Appearance extends SettingTab {
       this.refreshDomState();
       this.updateIfOpen();
     } catch (error) {
-      if (this.retired(root, epoch)) { return; }
+      if (this.retired(root, epoch) || current && !current()) { return; }
       this.recordFailure(error instanceof AppearanceError || error instanceof HostError ? error : new AppearanceError(String(error)));
       this.updateIfOpen();
     }
@@ -158,12 +183,16 @@ export class Appearance extends SettingTab {
   }
 
   /** Drains started watcher/save work before host teardown; an unhandled operation failure must still refuse leaving. */
-  async whenIdle(): Promise<void> { await this.writes; }
+  async whenIdle(): Promise<void> {
+    let tail: Promise<void>;
+    do { tail = this.writes; await tail; } while (tail !== this.writes);
+    this.controlDrains?.forEach(drain => drain());
+  }
 
   private async assetSignatureOf(): Promise<string> {
     const adapter = this.app.vault.adapter, parts: string[] = [];
     const folder = async (path: string): Promise<{ files: string[]; folders: string[] }> => (await adapter.stat(path))?.type === "folder" ? adapter.list(path) : { files: [], folders: [] };
-    const [themes, snippets] = await Promise.all([folder(".obsidian/themes"), folder(".obsidian/snippets")]);
+    const [themes, snippets] = await Promise.all([folder(`${this.configDir}/themes`), folder(`${this.configDir}/snippets`)]);
     const files = [...themes.folders.slice(0, 256).map(path => path + "/theme.css"), ...snippets.files.slice(0, 256).filter(path => /\.css$/i.test(path)), ...this.resourcePaths];
     const stats = await Promise.all(files.map(path => adapter.stat(path)));
     files.forEach((path, index) => parts.push(path + "|" + (stats[index] ? `${stats[index]!.type}:${stats[index]!.mtime}:${stats[index]!.size}` : "-")));
@@ -228,7 +257,35 @@ export class Appearance extends SettingTab {
     await this.showSettings();
   }
 
-  override async closeSettings(): Promise<void> { await super.closeSettings(); this.pageEpoch++; }
+  override async closeSettings(): Promise<void> { this.fontManager?.dispose(); await super.closeSettings(); this.pageEpoch++; }
+
+  private manageFonts(key: AppearanceFontKey, title: string, button: HTMLElement, refresh: () => void): void {
+    const configuration = this.document, version = configuration?.version, originalValue = configuration?.data[key], service = this.app.configuration, root = this.app.vault.rootPath, vault = this.app.vault, adapter = vault.adapter, rootNode = vault.getRoot(), readOnly = vault.readOnly, epoch = this.assetEpoch, page = this.pageEpoch, doc = button.ownerDocument;
+    const pageCurrent = (): boolean => Boolean(configuration && root) && this.app.vault === vault && this.app.configuration === service && vault.rootPath === root && vault.getRoot() === rootNode && vault.adapter === adapter && vault.readOnly === readOnly && this.assetEpoch === epoch && this.pageEpoch === page
+      && !this.app.changingVault && this.containerEl.isConnected && this.containerEl.ownerDocument === doc && button.ownerDocument === doc && this.containerEl.contains(button) && Boolean(doc.defaultView && !doc.defaultView.closed);
+    const current = (): boolean => pageCurrent() && this.document === configuration && this.document?.version === version && configuration?.data[key] === originalValue;
+    if (!current() || !configuration) { return; }
+    this.fontManager?.dispose();
+    const manager = new AppearanceFontModal(this.app, {
+      title, value: appearanceOptions(configuration.data)[key], document: doc, current,
+      save: async value => {
+        const operation = this.change(data => {
+          if (!current()) { throw new AppearanceError("These font preferences changed. Cancel and reopen Manage before saving."); }
+          data[key] = value;
+        });
+        try { await operation; }
+        catch (error) {
+          // This still-owned dialog presents this exact failure inline. Never clear a later watcher/save failure.
+          if (this.writes === operation && this.fontManager === manager && pageCurrent()) { this.writes = Promise.resolve(); }
+          throw error;
+        }
+        if (this.fontManager === manager && pageCurrent()) { manager.dispose(); refresh(); }
+      },
+      closed: () => { if (this.fontManager === manager) { this.fontManager = null; this.fontManagerButton = null; } },
+    });
+    this.fontManager = manager; this.fontManagerButton = button;
+    manager.open(doc);
+  }
 
   override getControlValue(key: string): unknown {
     const options = appearanceOptions(this.document?.data ?? {});
@@ -258,10 +315,11 @@ export class Appearance extends SettingTab {
     if (!root || root !== this.app.vault.rootPath || epoch !== this.assetEpoch) { throw new AppearanceError("These appearance assets belong to an inactive vault."); }
   }
 
-  private change(update: (data: Record<string, unknown>) => void): Promise<void> {
+  private change(update: (data: Record<string, unknown>) => void, current?: () => boolean): Promise<void> {
     const root = this.app.vault.rootPath, epoch = this.assetEpoch, pageEpoch = this.pageEpoch;
     const save = async (): Promise<void> => {
       this.assertOwner(root, epoch);
+      if (current && !current()) { throw new AppearanceError("This Appearance control belongs to an inactive page or vault."); }
       const previous = this.document;
       if (!previous || previous.root !== root || pageEpoch !== this.pageEpoch || this.app.changingVault || !this.containerEl.isConnected) {
         throw new AppearanceError("These Appearance settings belong to an inactive page.");
@@ -271,6 +329,7 @@ export class Appearance extends SettingTab {
       const options = appearanceOptions(data);
       const prepared = await this.prepareStyles(options, root, epoch);
       this.assertOwner(root, epoch);
+      if (current && !current()) { throw new AppearanceError("This Appearance control belongs to an inactive page or vault."); }
       if (pageEpoch !== this.pageEpoch || this.app.changingVault || !this.containerEl.isConnected) { throw new AppearanceError("The Appearance settings page changed before saving."); }
       const saved = await this.app.configuration.write(previous, data);
       this.assertOwner(root, epoch);
@@ -297,15 +356,15 @@ export class Appearance extends SettingTab {
       if (stat.type !== "folder") { throw new AppearanceError("The appearance asset path is not a folder: " + path); }
       return this.app.vault.adapter.list(path);
     };
-    const [themes, snippets] = await Promise.all([list(".obsidian/themes"), list(".obsidian/snippets")]);
+    const [themes, snippets] = await Promise.all([list(`${this.configDir}/themes`), list(`${this.configDir}/snippets`)]);
     if (themes.folders.length + snippets.files.length > 256) { throw new AppearanceError("Appearance supports at most 256 installed themes and snippet files."); }
-    const found = await Promise.all(themes.folders.filter(folder => !folder.slice(".obsidian/themes/".length).startsWith(".")).map(async folder => {
-      const name = appearanceName(folder.slice(".obsidian/themes/".length)), path = appearanceCssPath(folder + "/theme.css");
+    const found = await Promise.all(themes.folders.filter(folder => !folder.slice(`${this.configDir}/themes/`.length).startsWith(".")).map(async folder => {
+      const name = appearanceName(folder.slice(`${this.configDir}/themes/`.length)), path = appearanceCssPath(folder + "/theme.css", this.configDir);
       return (await this.app.vault.adapter.stat(path))?.type === "file" ? { name, path } : null;
     }));
     const result = {
       themes: found.filter((asset): asset is AppearanceAsset => asset !== null).sort((a, b) => a.name.localeCompare(b.name)),
-      snippets: snippets.files.filter(path => /\.css$/i.test(path) && !path.slice(".obsidian/snippets/".length).startsWith(".")).map(path => ({ name: appearanceName(path.slice(".obsidian/snippets/".length, -4)), path: appearanceCssPath(path) })).sort((a, b) => a.name.localeCompare(b.name)),
+      snippets: snippets.files.filter(path => /\.css$/i.test(path) && !path.slice(`${this.configDir}/snippets/`.length).startsWith(".")).map(path => ({ name: appearanceName(path.slice(`${this.configDir}/snippets/`.length, -4)), path: appearanceCssPath(path, this.configDir) })).sort((a, b) => a.name.localeCompare(b.name)),
     };
     if (new Set(result.snippets.map(asset => asset.name)).size !== result.snippets.length) { throw new AppearanceError("Multiple CSS snippets have the same saved name. Give them distinct names before loading."); }
     return result;
@@ -331,8 +390,8 @@ export class Appearance extends SettingTab {
     if (!root) { throw new AppearanceError("Open a vault before loading appearance styles."); }
     this.assertOwner(root, epoch);
     const paths = [
-      ...(options.cssTheme ? [this.assets.themes.find(asset => asset.name === options.cssTheme)?.path ?? `.obsidian/themes/${options.cssTheme}/theme.css`] : []),
-      ...options.enabledCssSnippets.map(name => this.assets.snippets.find(asset => asset.name === name)?.path ?? `.obsidian/snippets/${name}.css`),
+      ...(options.cssTheme ? [this.assets.themes.find(asset => asset.name === options.cssTheme)?.path ?? `${this.configDir}/themes/${options.cssTheme}/theme.css`] : []),
+      ...options.enabledCssSnippets.map(name => this.assets.snippets.find(asset => asset.name === name)?.path ?? `${this.configDir}/snippets/${name}.css`),
     ];
     const prepared: HTMLStyleElement[] = [];
     // The baseline is taken before any file is read so an edit racing the read is still seen by the next poll.
@@ -344,7 +403,7 @@ export class Appearance extends SettingTab {
     let bytes = 0, failed = false, failure: unknown;
     try {
     for (const path of paths) {
-      const stylesheet: AppearanceStylesheet = await requestJson<AppearanceStylesheet>("/api/appearance/css?" + new URLSearchParams({ root, path: appearanceCssPath(path) }));
+      const stylesheet: AppearanceStylesheet = await requestJson<AppearanceStylesheet>("/api/appearance/css?" + new URLSearchParams({ root, path: appearanceCssPath(path, this.configDir) }));
       this.assertOwner(root, epoch);
       if (stylesheet.root !== root || stylesheet.path !== path || typeof stylesheet.content !== "string"
         || !Number.isSafeInteger(stylesheet.size) || stylesheet.size < 0 || stylesheet.size > APPEARANCE_CSS_BYTES
@@ -352,12 +411,12 @@ export class Appearance extends SettingTab {
       if (options.allowLocalResources) {
         const read: AppearanceAssetReader = async assetPath => {
           attempted.add(assetPath);
-          const asset = await requestJson<AppearanceAssetPayload>("/api/appearance/asset?" + new URLSearchParams({ root, path: appearanceAssetPath(assetPath) }));
+          const asset = await requestJson<AppearanceAssetPayload>("/api/appearance/asset?" + new URLSearchParams({ root, path: appearanceAssetPath(assetPath, this.configDir) }));
           this.assertOwner(root, epoch);
           if (asset.root !== root) { throw new AppearanceError("The host returned a resource for another vault."); }
           return asset;
         };
-        stylesheet.content = await inlineAppearanceResources(stylesheet.content, path, read, budget);
+        stylesheet.content = await inlineAppearanceResources(stylesheet.content, path, read, budget, this.configDir);
         this.assertOwner(root, epoch);
       } else { validateAppearanceCss(stylesheet.content); }
       bytes += stylesheet.size;
@@ -384,15 +443,15 @@ export class Appearance extends SettingTab {
     const typography = document.createElement("style");
     typography.dataset.appearancePreferences = "";
     const declarations = [`--font-text-size:${options.baseFontSize}px`];
-    for (const [family, property, fallback] of [
-      [options.interfaceFontFamily, "--font-interface", '"Segoe UI",sans-serif'],
-      [options.textFontFamily, "--font-text", '"Segoe UI",sans-serif'],
-      [options.monospaceFontFamily, "--font-monospace", "Consolas,monospace"],
+    for (const [family, property] of [
+      [options.interfaceFontFamily, "--font-interface-override"],
+      [options.textFontFamily, "--font-text-override"],
+      [options.monospaceFontFamily, "--font-monospace-override"],
     ]) {
-      if (family) { declarations.push(property + ":" + appearanceFontCss(family) + "," + fallback); }
+      if (family) { declarations.push(property + ":" + appearanceFontCss(family)); }
     }
-    typography.textContent = ":root{" + declarations.join(";") + "}";
-    return [typography, ...prepared];
+    typography.textContent = ":root,body{" + declarations.join(";") + "}";
+    return [...prepared, typography];
   }
 
   private applyStyles(prepared: HTMLStyleElement[], notify = true): void {
@@ -408,11 +467,16 @@ export class Appearance extends SettingTab {
   getAccentColor(): string {
     const saved = appearanceAccent(this.document?.data.accentColor);
     if (saved) { return saved.hex; }
-    const doc = this.containerEl.ownerDocument, body = doc.body;
-    const computed = doc.defaultView?.getComputedStyle(body);
-    if (!computed) { return "#000000"; }
-    return appearanceAccentFromHsl(computed.getPropertyValue("--accent-h"), computed.getPropertyValue("--accent-s"), computed.getPropertyValue("--accent-l"))
-      ?? appearanceAccent(computed.getPropertyValue("--interactive-accent").trim())?.hex ?? "#000000";
+    // A just-created or retiring Settings document may not have usable styles yet.
+    // Prefer its effective palette (including its own media queries), then the main document.
+    for (const doc of new Set([this.containerEl.ownerDocument, document])) {
+      if (!doc.body || !doc.defaultView || doc.defaultView.closed) { continue; }
+      const computed = doc.defaultView.getComputedStyle(doc.body);
+      const color = appearanceAccentFromHsl(computed.getPropertyValue("--accent-h"), computed.getPropertyValue("--accent-s"), computed.getPropertyValue("--accent-l"))
+        ?? appearanceAccent(computed.getPropertyValue("--interactive-accent").trim())?.hex;
+      if (color) { return color; }
+    }
+    return "#000000";
   }
 
   private clearAccent(): void {
@@ -582,7 +646,7 @@ export class Appearance extends SettingTab {
 
   private async finishReview(guard: { root: string; epoch: number; catalogEpoch: number }, entry: ThemeCatalogEntry, css: Uint8Array<ArrayBuffer>, manifest: Uint8Array<ArrayBuffer>, resources: Map<string, Uint8Array<ArrayBuffer>>, source: "github" | "files"): Promise<string> {
     const files = await reviewThemeFiles(css, manifest, resources);
-    const folder = `.obsidian/themes/${appearanceName(entry.name)}/`;
+    const folder = `${this.configDir}/themes/${appearanceName(entry.name)}/`;
     let installedVersion: string | null = null;
     try {
       installedVersion = (await requestJson<AppearanceStylesheet>("/api/appearance/css?" + new URLSearchParams({ root: guard.root, path: folder + "theme.css" }))).version;
@@ -693,17 +757,13 @@ export class Appearance extends SettingTab {
       ].join("");
       items.push(
         { name: `Reviewed: ${entry.name}`, desc: `${entry.author || "Selected folder"} · ${entry.repo || "local files"} · version ${files.themeVersion || "not stated"} · theme.css ${files.css.byteLength} bytes · SHA-256 ${files.cssVersion.slice(0, 16)}… · ${state === "new" ? "not installed" : state === "update" ? "differs from installed" : "already installed"}.${warnings} Themes can restyle the entire interface; only install CSS you trust.`, render: setting => { setting.settingEl.dataset.appearanceReviewed = entry.name; } },
-        { name: state === "update" ? `Update ${entry.name} with the reviewed files` : `Install ${entry.name} from the reviewed files`, desc: "Writes exactly the reviewed bytes to .obsidian/themes/" + entry.name + "/. It does not select the theme. Existing styles stay active if anything fails.", disabled: busy || readOnly || state === "unchanged", action: () => this.installReviewed() },
+        { name: state === "update" ? `Update ${entry.name} with the reviewed files` : `Install ${entry.name} from the reviewed files`, desc: `Writes exactly the reviewed bytes to ${this.configDir}/themes/` + entry.name + "/. It does not select the theme. Existing styles stay active if anything fails.", disabled: busy || readOnly || state === "unchanged", action: () => this.installReviewed() },
       );
     }
     return items;
   }
 
   override getSettingDefinitions(): SettingDefinitionItem[] {
-    const validateFont = (value: string): string | void => {
-      try { appearanceFontList(value); }
-      catch (error) { if (error instanceof AppearanceError) { return error.message; } throw error; }
-    };
     const resetFonts = (data: Record<string, unknown>): void => {
       delete data.interfaceFontFamily; delete data.textFontFamily; delete data.monospaceFontFamily; delete data.baseFontSize;
     };
@@ -712,6 +772,32 @@ export class Appearance extends SettingTab {
       try { options = appearanceOptions(this.document.data); }
       catch (error) { if (!(error instanceof AppearanceError)) { throw error; } this.failure = error.message; }
     }
+    const fontSetting = (key: AppearanceFontKey, name: string, desc: string): SettingDefinitionItem => ({
+      name, desc, disabled: !options,
+      render: setting => {
+        const doc = setting.settingEl.ownerDocument;
+        const refresh = (): void => {
+          const families = appearanceOptions(this.document?.data ?? {})[key], summary = doc.createDocumentFragment();
+          summary.append(desc);
+          if (families) {
+          const names = families.split(", "), list = doc.createElement(names.length === 1 ? "span" : "ul"), context = doc.createElement("canvas").getContext("2d");
+          list.className = "appearance-font-summary";
+          if (names.length === 1) { list.append(" Currently in use: "); }
+          for (const family of names) {
+            const entry = doc.createElement(names.length === 1 ? "span" : "li"); entry.textContent = family;
+            if (!detectLocalFont(family, context)) { const warning = icon("alert-circle"); warning.classList.add("mod-warning"); warning.setAttribute("aria-label", "Font not detected here"); entry.append(" ", warning); }
+            list.append(entry);
+          }
+            summary.append(list);
+          }
+          setting.setDesc(summary);
+        };
+        refresh(); setting.settingEl.dataset.settingKey = key;
+        let button: HTMLElement;
+        setting.addButton(component => { button = component.buttonEl; button.dataset.appearanceFontManage = key; component.setButtonText("Manage").onClick(() => this.manageFonts(key, name, button, refresh)); });
+        return () => { if (this.fontManagerButton === button) { this.fontManager?.dispose(); } };
+      },
+    });
     const refreshAction = (): Promise<void> => this.enqueue(async () => {
       try { await this.reload(); }
       catch (error) { this.recordFailure(error); }
@@ -728,9 +814,9 @@ export class Appearance extends SettingTab {
     };
     if (!options) {
       return [failure, refresh, {
-        name: "Reset supported appearance preferences", desc: "Explicitly restore dark mode, the default theme, no snippets and default fonts/text size. Unrelated keys and CSS files are retained; malformed JSON must be corrected on disk first.",
+        name: "Reset supported appearance preferences", desc: "Restore the system color scheme, default theme, no snippets and default fonts and text size. Unrelated preferences and CSS files are retained; malformed JSON must be corrected on disk first.",
         disabled: !this.document, action: async () => {
-          await this.change(data => { data.theme = "obsidian"; data.accentColor = ""; data.cssTheme = ""; data.enabledCssSnippets = []; delete data.allowLocalResources; resetFonts(data); });
+          await this.change(data => { data.theme = "system"; data.accentColor = ""; data.cssTheme = ""; data.enabledCssSnippets = []; delete data.allowLocalResources; resetFonts(data); });
           await refreshAction();
         },
       }];
@@ -740,26 +826,34 @@ export class Appearance extends SettingTab {
     const snippets = [...new Set([...this.assets.snippets.map(asset => asset.name), ...options.enabledCssSnippets])];
     return [
       { type: "group", heading: "Appearance", items: [
-        { name: "Base color scheme", desc: "Use a dark or light interface, or follow the operating system. Existing note text, selection and undo are retained.", control: { type: "dropdown", key: "theme", options: { obsidian: "Dark", moonstone: "Light", system: "Adapt to system" } } },
+        { name: "Base color scheme", desc: "Choose a light or dark interface, or adapt to your system.", control: { type: "dropdown", key: "theme", options: { obsidian: "Dark", moonstone: "Light", system: "Adapt to system" } } },
         { name: "Accent color", desc: "Choose the accent color used throughout the app.", aliases: ["highlight brand primary color"], render: setting => {
           setting.settingEl.dataset.settingKey = "accentColor"; setting.settingEl.classList.add("mod-toggle");
-          const root = this.app.vault.rootPath, epoch = this.assetEpoch, pageEpoch = this.pageEpoch;
-          let retired = false, swatch: import("./ui").ColorComponent, reset: import("./ui").ExtraButtonComponent;
-          const error = setting.settingEl.ownerDocument.createElement("div");
+          const root = this.app.vault.rootPath, epoch = this.assetEpoch, pageEpoch = this.pageEpoch, workspace = this.app.workspace, doc = setting.settingEl.ownerDocument;
+          let retired = false, revision = 0, pending = 0, failed = false, frame: number | undefined;
+          let swatch: import("./ui").ColorComponent, reset: import("./ui").ExtraButtonComponent;
+          const current = (): boolean => !retired && setting.settingEl.isConnected && setting.settingEl.ownerDocument === doc && !doc.defaultView?.closed
+            && this.containerEl.ownerDocument === doc && this.app.workspace === workspace && !this.app.changingVault && this.owns(root, epoch) && pageEpoch === this.pageEpoch;
+          const error = doc.createElement("div");
           error.className = "setting-validation-message"; error.setAttribute("role", "alert"); error.hidden = true; setting.infoEl.append(error);
           const refresh = (): void => {
+            if (!current() || pending || failed) { return; }
             swatch.setValue(this.getAccentColor());
             const disabled = !this.document?.data.accentColor;
             reset.extraSettingsEl.setAttribute("aria-disabled", String(disabled));
           };
           const save = async (value: string): Promise<void> => {
+            if (!current()) { throw new AppearanceError("This Appearance control belongs to an inactive page or vault."); }
+            const request = ++revision; pending++; failed = false;
             try {
-              if (retired || !setting.settingEl.isConnected || !this.owns(root, epoch) || pageEpoch !== this.pageEpoch) { throw new AppearanceError("This Appearance control belongs to an inactive page or vault."); }
               await this.setControlValue("accentColor", value);
-              if (!retired) { error.hidden = true; refresh(); }
+              if (current() && request === revision) { error.hidden = true; }
             } catch (failure) {
-              if (!retired) { error.textContent = failure instanceof Error ? failure.message : String(failure); error.hidden = false; }
+              if (current() && request === revision) { failed = true; error.textContent = failure instanceof Error ? failure.message : String(failure); error.hidden = false; }
               throw failure;
+            } finally {
+              pending--;
+              if (request === revision) { refresh(); }
             }
           };
           setting.addExtraButton(button => {
@@ -771,18 +865,37 @@ export class Appearance extends SettingTab {
             swatch.colorPickerEl.dataset.accentColor = ""; swatch.colorPickerEl.setAttribute("aria-label", "Accent color");
           });
           refresh();
-          return () => { retired = true; };
+          const cssChanged = (): void => {
+            refresh();
+            // The window mirror observes the main document's mutations in a microtask.
+            // Refresh again after its frame, without touching an unacknowledged choice.
+            if (frame !== undefined || !current() || !doc.defaultView) { return; }
+            const view = doc.defaultView;
+            frame = view.requestAnimationFrame(() => { frame = view.requestAnimationFrame(() => { frame = undefined; refresh(); }); });
+          };
+          const cssRef = workspace.on("css-change", cssChanged);
+          return () => { retired = true; workspace.offref(cssRef); if (frame !== undefined) { doc.defaultView?.cancelAnimationFrame(frame); frame = undefined; } };
         } },
-        { name: "Installed theme", desc: "Loads .obsidian/themes/<name>/theme.css. By default only self-contained CSS is supported. Only enable CSS you trust: it can restyle the entire interface. Complete native theme/DOM compatibility is not supplied.", control: { type: "dropdown", key: "cssTheme", options: themeOptions } },
+        { name: "Installed theme", desc: `Loads ${this.configDir}/themes/<name>/theme.css. By default only self-contained CSS is supported. Only enable CSS you trust: it can restyle the entire interface. Complete native theme/DOM compatibility is not supplied.`, control: { type: "dropdown", key: "cssTheme", options: themeOptions } },
         { name: "Allow trusted local theme resources", desc: "Off by default. When on, the selected theme and enabled snippets may reference local fonts (woff2, woff, ttf, otf) and images (png, jpg, gif, webp, avif) relative to the theme folder or snippets folder with url(). Remote URLs, imports, SVG, hidden or escaping paths and oversized files refuse and the previous styles are kept.", control: { type: "toggle", key: "allowLocalResources" } },
       ] },
       failure,
       ...(this.app.ribbon?.getSettingDefinitions() ?? []),
       { type: "group", heading: "Fonts", items: [
-        { name: "Interface font", desc: "Local family names in priority order, separated by commas. Leave empty for the default interface font. Fonts are not downloaded.", control: { type: "text", key: "interfaceFontFamily", placeholder: "Default interface font", validate: validateFont } },
-        { name: "Text font", desc: "Local families for note text in Source, Live Preview and Reading. Up to eight names; unavailable fonts use the host fallback.", control: { type: "text", key: "textFontFamily", placeholder: "Default text font", validate: validateFont } },
-        { name: "Monospace font", desc: "Local families for code and preformatted text. Use literal names without CSS quotes or resource URLs.", control: { type: "text", key: "monospaceFontFamily", placeholder: "Default monospace font", validate: validateFont } },
-        { name: "Note text size", desc: "12 to 32 whole CSS pixels. Existing editors, note contents, selection and undo are retained; themes may override these ordinary CSS variables.", control: { type: "number", key: "baseFontSize", min: 12, max: 32, step: 1, validate: value => Number.isInteger(value) ? undefined : "Choose a note text size from 12 to 32 whole pixels." } },
+        fontSetting("interfaceFontFamily", "Interface font", "Change the font used throughout the interface."),
+        fontSetting("textFontFamily", "Text font", "Change the font used in Source, Live Preview and Reading."),
+        fontSetting("monospaceFontFamily", "Monospace font", "Change the font used for code and preformatted text."),
+        { name: "Font size", desc: "Font size in pixels for notes.", aliases: ["note text size", "base font size", "restore default font size"], render: setting => {
+          const vault = this.app.vault, root = vault.rootPath, adapter = vault.adapter, rootNode = vault.getRoot?.(), readOnly = vault.readOnly;
+          const workspace = this.app.workspace, configuration = this.app.configuration, epoch = this.assetEpoch, pageEpoch = this.pageEpoch, doc = setting.settingEl.ownerDocument;
+          const current = (): boolean => this.app.vault === vault && vault.adapter === adapter && vault.getRoot?.() === rootNode && vault.readOnly === readOnly
+            && this.app.workspace === workspace && this.app.configuration === configuration && !this.app.changingVault && this.owns(root, epoch) && this.pageEpoch === pageEpoch
+            && this.document?.root === root && this.containerEl.isConnected && this.containerEl.ownerDocument === doc && this.containerEl.contains(setting.settingEl) && setting.settingEl.isConnected && setting.settingEl.ownerDocument === doc && !doc.defaultView?.closed;
+          return renderAppearanceTextSize(setting, { value: () => appearanceOptions(this.document?.data ?? {}).baseFontSize, current,
+            canEdit: () => !setting.settingEl.closest("[inert]"),
+            registerDrain: drain => { const drains = this.controlDrains ??= new Set(); drains.add(drain); return () => { drains.delete(drain); }; },
+            save: (value, owned) => this.change(data => { data.baseFontSize = value; }, owned) });
+        } },
         { name: "Restore default fonts", desc: "Remove only the three custom font choices and note text size. The current color scheme, selected theme/snippets and unrelated preferences are retained.", action: async () => {
           await this.change(resetFonts);
           this.update();
@@ -792,7 +905,7 @@ export class Appearance extends SettingTab {
       { type: "group", heading: "CSS snippets", items: snippets.map(name => ({
         name, desc: this.assets.snippets.find(asset => asset.name === name)?.path ?? "Missing snippet; its saved name is retained.",
         control: { type: "toggle", key: "snippet:" + name },
-      })), emptyState: "No top-level .css files were found in .obsidian/snippets. Add a trusted local file, then reload." },
+      })), emptyState: `No top-level .css files were found in ${this.configDir}/snippets. Add a trusted local file, then reload.` },
       refresh,
       { name: "Disable custom styles", desc: "Return to the default theme and disable every snippet. CSS files and unrelated appearance preferences are retained.", action: async () => {
         await this.change(data => { data.cssTheme = ""; data.enabledCssSnippets = []; });

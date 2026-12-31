@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "status": "passed-actual-ui-with-labelled-synthetic-active-port",
+  "sourceFingerprint": "f4325ad867d48527d74060a62d633751d2764a041ace914f173d7a30af7e379a",
+  "sourceInputs": 1419,
+  "scope": "Actual inline New/Review/Create/Cancel UI with one explicitly synthetic, exact-owned options.active=false callback. No physical read-only/owner retirement claim, no production current/getAdapterOwner guard probes, no writer replacement or invocation, no queued retry. All ordinary positive creates remain separate.",
+  "port": {
+    "property": "BaseEmbed.options.active",
+    "ownerToken": "9f812958-89e9-477f-8f33-4c20deaa20c3",
+    "kind": "Exact-owned data descriptor replacement with a false callback; original value/flags restored."
+  },
+  "observations": [
+    {
+      "label": "installed-before-real-create-gesture",
+      "value": {
+        "sameModal": true,
+        "sameHeldReview": true,
+        "sameWriter": true,
+        "open": true,
+        "connected": true,
+        "stale": false,
+        "terminal": false,
+        "busy": false,
+        "createDisabled": false,
+        "editDisabled": false,
+        "editorDisabled": true,
+        "status": "Review the full destination and exact text before creating the note.",
+        "actionText": "Create note",
+        "receipt": {
+          "path": "Rows/Unavailable guard Ω.md",
+          "attempted": false,
+          "document": null,
+          "completed": false
+        },
+        "portCalls": 0,
+        "createEvents": 0,
+        "eventPaths": [],
+        "descriptorRestored": false,
+        "portStillOwned": true,
+        "sourceBindingRetired": false,
+        "destinationPresent": false,
+        "owner": {
+          "sameView": true,
+          "sameEditor": true,
+          "sameSession": true,
+          "sameCM": true,
+          "sameCMDocument": true,
+          "sameSelection": true,
+          "sameSaved": true,
+          "sameText": true,
+          "sameDirty": true,
+          "sameParent": true,
+          "sameHistory": true
+        }
+      }
+    },
+    {
+      "label": "actual-visible-refusal",
+      "value": {
+        "sameModal": true,
+        "sameHeldReview": true,
+        "sameWriter": true,
+        "open": true,
+        "connected": true,
+        "stale": true,
+        "terminal": false,
+        "busy": false,
+        "createDisabled": true,
+        "editDisabled": true,
+        "editorDisabled": true,
+        "status": "Creation was not attempted. The base or its query changed. Close and review again.",
+        "actionText": "Create note",
+        "receipt": {
+          "path": "Rows/Unavailable guard Ω.md",
+          "attempted": false,
+          "document": null,
+          "completed": false
+        },
+        "portCalls": 1,
+        "createEvents": 0,
+        "eventPaths": [],
+        "descriptorRestored": false,
+        "portStillOwned": true,
+        "sourceBindingRetired": false,
+        "destinationPresent": false,
+        "owner": {
+          "sameView": true,
+          "sameEditor": true,
+          "sameSession": true,
+          "sameCM": true,
+          "sameCMDocument": true,
+          "sameSelection": true,
+          "sameSaved": true,
+          "sameText": true,
+          "sameDirty": true,
+          "sameParent": true,
+          "sameHistory": true
+        }
+      }
+    },
+    {
+      "label": "original-active-descriptor-restored",
+      "value": {
+        "sameModal": true,
+        "sameHeldReview": true,
+        "sameWriter": true,
+        "open": true,
+        "connected": true,
+        "stale": true,
+        "terminal": false,
+        "busy": false,
+        "createDisabled": true,
+        "editDisabled": true,
+        "editorDisabled": true,
+        "status": "Creation was not attempted. The base or its query changed. Close and review again.",
+        "actionText": "Create note",
+        "receipt": {
+          "path": "Rows/Unavailable guard Ω.md",
+          "attempted": false,
+          "document": null,
+          "completed": false
+        },
+        "portCalls": 1,
+        "createEvents": 0,
+        "eventPaths": [],
+        "descriptorRestored": true,
+        "portStillOwned": false,
+        "sourceBindingRetired": false,
+        "destinationPresent": false,
+        "owner": {
+          "sameView": true,
+          "sameEditor": true,
+          "sameSession": true,
+          "sameCM": true,
+          "sameCMDocument": true,
+          "sameSelection": true,
+          "sameSaved": true,
+          "sameText": true,
+          "sameDirty": true,
+          "sameParent": true,
+          "sameHistory": true
+        }
+      }
+    },
+    {
+      "label": "restored-condition-does-not-queue-replay",
+      "value": {
+        "sameModal": true,
+        "sameHeldReview": true,
+        "sameWriter": true,
+        "open": true,
+        "connected": true,
+        "stale": true,
+        "terminal": false,
+        "busy": false,
+        "createDisabled": true,
+        "editDisabled": true,
+        "editorDisabled": true,
+        "status": "Creation was not attempted. The base or its query changed. Close and review again.",
+        "actionText": "Create note",
+        "receipt": {
+          "path": "Rows/Unavailable guard Ω.md",
+          "attempted": false,
+          "document": null,
+          "completed": false
+        },
+        "portCalls": 1,
+        "createEvents": 0,
+        "eventPaths": [],
+        "descriptorRestored": true,
+        "portStillOwned": false,
+        "sourceBindingRetired": false,
+        "destinationPresent": false,
+        "owner": {
+          "sameView": true,
+          "sameEditor": true,
+          "sameSession": true,
+          "sameCM": true,
+          "sameCMDocument": true,
+          "sameSelection": true,
+          "sameSaved": true,
+          "sameText": true,
+          "sameDirty": true,
+          "sameParent": true,
+          "sameHistory": true
+        }
+      }
+    },
+    {
+      "label": "fresh-actual-review-after-restoration",
+      "value": {
+        "sameOriginalReview": false,
+        "open": true,
+        "createDisabled": false,
+        "stale": false,
+        "status": "Review the full destination and exact text before creating the note.",
+        "receipt": {
+          "path": "Rows/Fresh guard recovery Ω.md",
+          "attempted": false,
+          "document": null,
+          "completed": false
+        },
+        "destinationPresent": false,
+        "writerSame": true
+      }
+    },
+    {
+      "label": "fresh-review-cancelled-and-original-remains-unattempted",
+      "value": {
+        "sameModal": false,
+        "sameHeldReview": true,
+        "sameWriter": true,
+        "open": false,
+        "connected": false,
+        "stale": true,
+        "terminal": false,
+        "busy": false,
+        "createDisabled": true,
+        "editDisabled": true,
+        "editorDisabled": true,
+        "status": "Creation was not attempted. The base or its query changed. Close and review again.",
+        "actionText": "Create note",
+        "receipt": {
+          "path": "Rows/Unavailable guard Ω.md",
+          "attempted": false,
+          "document": null,
+          "completed": false
+        },
+        "portCalls": 1,
+        "createEvents": 0,
+        "eventPaths": [],
+        "descriptorRestored": true,
+        "portStillOwned": false,
+        "sourceBindingRetired": false,
+        "destinationPresent": false,
+        "owner": {
+          "sameView": true,
+          "sameEditor": true,
+          "sameSession": true,
+          "sameCM": true,
+          "sameCMDocument": true,
+          "sameSelection": true,
+          "sameSaved": true,
+          "sameText": true,
+          "sameDirty": true,
+          "sameParent": true,
+          "sameHistory": true
+        },
+        "freshDestinationPresent": false,
+        "anyCreationModal": false
+      }
+    }
+  ],
+  "captures": [
+    {
+      "name": "inline-unavailable-guard-visible-refusal",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-opfs-e-final-1\\inline-unavailable-guard-visible-refusal.png",
+      "scope": "Unedited synthetic local opfs hidden application, light theme"
+    },
+    {
+      "name": "inline-unavailable-guard-fresh-review",
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-bases-2026-12-30d\\.runtime\\parent-audit\\bases-creation-opfs-e-final-1\\inline-unavailable-guard-fresh-review.png",
+      "scope": "Unedited synthetic local opfs hidden application, light theme"
+    }
+  ],
+  "errors": [],
+  "result": {
+    "visibleRefusal": true,
+    "sameReviewedModal": true,
+    "disabledCreate": true,
+    "zeroCreateEvents": true,
+    "zeroAttemptedWrites": true,
+    "noQueuedReplay": true,
+    "exactDescriptorRestored": true,
+    "writerUnchanged": true,
+    "freshReviewOpenedAndCancelled": true,
+    "ownerPreserved": true,
+    "acknowledgedCreatesAdded": 0
+  },
+  "cleanup": {
+    "present": true,
+    "descriptorRestored": true,
+    "sameWriter": true,
+    "createEvents": 0,
+    "receipt": {
+      "path": "Rows/Unavailable guard Ω.md",
+      "attempted": false,
+      "document": null,
+      "completed": false
+    },
+    "refRemoved": true,
+    "globalRemoved": true,
+    "errors": []
+  },
+  "installationReturned": true
+}

@@ -1,0 +1,11 @@
+# Editor context formatting: final C4 acceptance
+
+Source 48b2424b9cc48a7c04bdbdf1df695185be31225a275928753f886e83bb110429 /1389 inputs. Both actual hidden native and genuine OPFS runs passed10groups each,20total,2normalclosed/unfocused windows,18actuallyinspected final captures,0error records and unchanged10-second shutdown limits. C8 baseline menu images are separate earlier Slopsidian evidence.
+
+The same actual editor/session supports Formatting/Paragraph/Insert, Source and Live Preview, shared Ctrl+B, ordinary separate Undo/Redo and exact CRLF restoration. A visible inactive editor operation retained its active dirty peer's DOM focus, CodeMirror document/selection/history and session identity. Temporary mutation locks disabled writers. Original synthetic saved files remained exact; OPFS verified5files and the same genuine directory. Clipboard menu rows were displayed without invoking physical OS clipboard actions.
+
+The corrected420px scene uses production appearance.applyMode on html and body, explicitly closes the restored clean peer and collapses the sidebar without persisting appearance. Actual Light submenu content is readable and fits, while overlapping part of the parent/editor; it is responsive desktop evidence, not physical mobile-device validation. Native ordinary states are Dark; OPFS ordinary states are Light.
+
+The469matched reference-port cases cover selected supplied local Obsidian1.12.7 line/link/block methods with declared ports; they are source-bound historical C3 evidence whose relevant production hashes remain unchanged on C4. They do not prove native inline-toggle-code or full original/latest equivalence.41focused tests and preserved red/green/review artifacts are included. Whole default/build gates, other issues (including unresolved native adapter shutdown Slopsidian-b98.9.2), durable Docs and Beads disposition belong to Root.
+
+Reproduce with Node editor-validation.mjs --host=native|opfs --config=runtime-hosts-4.json --out=<fresh editor-label> --run. The source-pinned executable/published-web, executed collector/config and immutable hidden helper are enumerated by the fragment. Every final screenshot has an inspected caption and raw report capture pointer. External empty Temp journal originals are unchanged; their retained copies and origin/profile mappings are explicit.

@@ -1,8 +1,9 @@
 using System.Text.RegularExpressions;
+using System.Text.Json;
 
 namespace RonSijm.Slopsidian.Services;
 
-public sealed record CreateBinaryRequest(string Path, string Base64, string? Root);
+public sealed record CreateBinaryRequest(string Path, string Base64, string? Root, JsonElement Options = default);
 public sealed record VaultBinaryDocument(string Root, VaultFile File, string Base64, string Version);
 
 public sealed partial class VaultService
@@ -11,6 +12,7 @@ public sealed partial class VaultService
 
     public async Task<VaultFileInfo> CreateBinaryAsync(CreateBinaryRequest request, CancellationToken cancellationToken)
     {
+        var options = ParseWriteOptions(request.Options);
         if (request.Base64 is null || request.Base64.Length > ((MaximumBinaryBytes + 2) / 3) * 4 || !Regex.IsMatch(request.Base64, @"\A(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?\z", RegexOptions.NonBacktracking))
         {
             throw new VaultException("Binary content must be valid Base64 within 16 MiB.");
@@ -26,7 +28,7 @@ public sealed partial class VaultService
             RequireCoreRoot(request.Root);
             var path = Resolve(request.Path);
             if (Path.Exists(path)) { throw new VaultException("A file or folder already exists at that path.", StatusCodes.Status409Conflict); }
-            await AtomicWriteAsync(path, bytes, false, cancellationToken);
+            await AtomicWriteAsync(path, bytes, false, cancellationToken, writeOptions: options);
             return new VaultFileInfo(RequireRoot(), Describe(RequireRoot(), path), Version(bytes));
         }
         finally { gate.Release(); }
@@ -34,6 +36,7 @@ public sealed partial class VaultService
 
     public async Task<VaultFileInfo> ModifyBinaryAsync(ModifyBinaryRequest request, CancellationToken cancellationToken)
     {
+        var options = ParseWriteOptions(request.Options);
         if (request.Base64 is null || request.Base64.Length > ((MaximumBinaryBytes + 2) / 3) * 4 || !Regex.IsMatch(request.Base64, @"\A(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?\z", RegexOptions.NonBacktracking))
         {
             throw new VaultException("Binary content must be valid Base64 within 16 MiB.");
@@ -56,7 +59,7 @@ public sealed partial class VaultService
             {
                 throw new VaultException("This file changed on disk. Reload it before saving binary content.", StatusCodes.Status409Conflict);
             }
-            await AtomicWriteAsync(path, bytes, true, cancellationToken);
+            await AtomicWriteAsync(path, bytes, true, cancellationToken, existing, writeOptions: options);
             return new VaultFileInfo(RequireRoot(), Describe(RequireRoot(), path), Version(bytes));
         }
         finally { gate.Release(); }

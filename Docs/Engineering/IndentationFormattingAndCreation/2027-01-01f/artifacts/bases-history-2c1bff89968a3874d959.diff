@@ -1,0 +1,21 @@
+--- frozen-observed-v6.mjs
++++ final-v8.mjs
+@@ -1,5 +1,6 @@
+ import assert from 'node:assert/strict';
++import {exerciseUnavailableUiGuard} from 'file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/exercise-unavailable-ui-guard-v2.mjs';
++import {beginRetainedAckObservation} from 'file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/observe-retained-ack-v2.mjs';
+-import {beginRetainedAckObservation} from 'file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-bases-2026-12-30d/.runtime/parent-audit/observe-retained-ack-v1.mjs';
+ import {readFile,writeFile,mkdir,readdir,copyFile,stat,appendFile} from 'node:fs/promises';
+ import {resolve,join,relative} from 'node:path';
+ import {createHash,randomUUID} from 'node:crypto';
+@@ -134,6 +135,10 @@
+ 
+  await phase('Narrow principal inline review');await page.wait('document.querySelectorAll(".notice").length===0','normal created notices expire before narrow principal gesture',30000);await page.send('Emulation.setDeviceMetricsOverride',{width:760,height:1000,deviceScaleFactor:1,mobile:false});await choose('inline');await open();plan=await review('Rows/Narrow review Ω');await capture('inline-narrow-review');await cancel();await page.send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});await currentWitness('inline');
+ 
++ await phase('Actual UI labelled synthetic inactive-embed guard fault port');
++ await exerciseUnavailableUiGuard({page,out,report,save,choose,open,review,cancel,capture,task});
++ await check('Labelled synthetic inline active=false port visibly invalidates the same actual reviewed modal, disables Create with zero writes/no queued replay, restores the exact descriptor and permits fresh Review/Cancel',report.unavailableUIGuard);
++
+  await phase('Actual popout renderer and realm retirement');const support=await page.evaluate('app.workspace.popoutSupport()');report.popoutSupport=support;
+  if(support.ok){await task('move real duplicate leaf to popout','(()=>{__bc.window=app.workspace.popoutLeaf(__bc.duplicate,{x:40,y:40,width:1000,height:850});return true})()');await page.wait('__bc.duplicate.view.containerEl.ownerDocument!==document&&__bc.window.surface?.document.body.isConnected','real popout adopted owner');await choose('duplicate');await page.evaluate('(()=>{__bc.embed.createNote.click();__bc.modal=__bc.embed.creationModal;return true})()');await page.wait('__bc.modal?.isOpen&&!__bc.modal.loading&&!__bc.modal.busy','actual popout New');const realm=await page.evaluate('({modal:__bc.modal.containerEl.ownerDocument===__bc.duplicate.view.containerEl.ownerDocument,main:__bc.modal.containerEl.ownerDocument===document,source:__bc.embed.sourcePath})');assert.equal(realm.modal,true);assert.equal(realm.main,false);await page.evaluate('(()=>{__bc.modal.name.value="Rows/Window owner refused Ω";__bc.modal.action.click();return true})()');await page.wait('!!__bc.modal.review&&!__bc.modal.busy','popout actual Review');await page.evaluate('(()=>{__bc.review=__bc.modal.review;return true})()');await task('return exact leaf to main','app.workspace.restoreLeafToMain(__bc.duplicate)');await task('retired realm create refuses','__bc.review.create()',true);assert.equal(await page.evaluate('__bc.review.receipt.attempted'),false);assert.equal(await page.evaluate('app.vault.getFileByPath("Rows/Window owner refused Ω.md")'),null);if(await page.evaluate('__bc.modal.isOpen'))await page.evaluate('__bc.modal.close()');await task('realm modal drain','__bc.modal.settled');await page.wait('app.workspace.windows.length===0','owned popout normal return closes window');report.popoutRealm=realm;await check('An existing actual popout renderer mounts New in its own document; returning that exact leaf retires the held review before any create',realm)}else await check('Host reports the precise existing popout limitation; no unsupported owner is fabricated',support);
+ 

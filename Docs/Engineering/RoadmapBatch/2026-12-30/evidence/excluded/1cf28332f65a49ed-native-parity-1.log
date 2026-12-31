@@ -1,0 +1,16 @@
+node:internal/fs/promises:1345
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open 'D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\roadmap-next-2026-12-30\files-main-c2\config-current-1.json'
+    at async open (node:internal/fs/promises:1345:25)
+    at async readFile (node:internal/fs/promises:2003:14)
+    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-next-2026-12-30/files-main-c2/files-main-config.mjs:21:27 {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\files-main-c2\\config-current-1.json'
+}
+
+Node.js v24.22.2
+{"schemaVersion":1,"startedAt":"2026-12-30T14:04:34.416Z","finishedAt":"2026-12-30T14:04:34.550Z","case":"native-parity","driver":"parity-native-c3-retained.mjs","driverSha256":"06a2bb9171e509c8375e608d81bb2235b633596d39a6e0d8501cd481edaf2e02","config":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\files-main-c2\\config-current-1.json","output":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\roadmap-next-2026-12-30\\files-main-c2\\runs\\native-parity-1","sourceFingerprint":"90b33c2c45d592267e24b65bc9339612e1dbff4fe133d4c90117fd2d1654784f","minimumFeatureGroups":4,"detail":"filesParity","exit":{"code":1,"signal":null},"limits":"Collector execution alone is not final acceptance; inspect all feature/source/bytes/error/hidden/normal-exit evidence."}

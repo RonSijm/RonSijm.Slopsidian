@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "status": "verified-before-current",
+  "baselineSource": "48b2424b9cc48a7c04bdbdf1df695185be31225a275928753f886e83bb110429",
+  "currentSource": "e82dacfc7d5d67c31bcae3e1fb7f33dfa006be1b8706f693813f7c5666ff1c16",
+  "currentInputs": 1393,
+  "mainSourceUnchanged": "48b2424b9cc48a7c04bdbdf1df695185be31225a275928753f886e83bb110429",
+  "sourceRestored": true,
+  "allCurrentRawInputsRetained": 1393,
+  "swaps": [
+    {
+      "path": "client/editor-preferences.ts",
+      "beforeSha256": "d8a8e0ae41fbc570e5efbb3995037a5024bfdc8a7e43448bf500c47d70f67f04",
+      "currentSha256": "f4f38ac3dabdefb235c3a046705eed4a9f747b24cce195fc21db00646d02d8f4",
+      "beforeBytes": 7558,
+      "currentBytes": 8350
+    },
+    {
+      "path": "client/editor-spellcheck.ts",
+      "beforeSha256": "67597a311a5aa145d1d7b2bb421a82f38624a952301de8b6d2a13b8a44c0a57b",
+      "currentSha256": "6c1faf571856a0ac8a5351172b0e83a5289512642af9591bf4717fb61f1108e0",
+      "beforeBytes": 23446,
+      "currentBytes": 25153
+    },
+    {
+      "path": "client/vault.ts",
+      "beforeSha256": "bfcd8354303892234f47713c4d8c5e7ef83fad37d9a1510f275e5e99bd27c944",
+      "currentSha256": "6396ce849890898d08053a14e4a22dd2046ddae7883ca3da9b2ab6573238161d",
+      "beforeBytes": 71358,
+      "currentBytes": 71430
+    },
+    {
+      "path": "client/workspace.ts",
+      "beforeSha256": "c7b1d245af463e4ff4222a51ec2e1ba3f6eee1e52cc69ab3b5a1eb2de088954a",
+      "currentSha256": "0035fec38df187627d8a5432d314267df4fe3413da8c2184d40e86ce60d20cb8",
+      "beforeBytes": 205567,
+      "currentBytes": 207190
+    },
+    {
+      "path": "client/reading.ts",
+      "beforeSha256": "d4c97340a82123555535c41a047381fb2a17588dc41f72dda5ba208e0804c9d6",
+      "currentSha256": "ff243382dc4778548b3086a4b4c39e6e42a9021b196e64517eda7435b1511a70",
+      "beforeBytes": 71899,
+      "currentBytes": 73574
+    },
+    {
+      "path": "client/live-preview.ts",
+      "beforeSha256": "947a0272447ec9a1ad231e4365171ad1ed0cb76b24f5c1e6d33dec7b9e293e76",
+      "currentSha256": "0a557eff5672a0882d78d6fc4e03c615c2f2fae4ae745ced3eb3230f2d34bf0f",
+      "beforeBytes": 66328,
+      "currentBytes": 67181
+    },
+    {
+      "path": "src/RonSijm.Slopsidian/wwwroot/app.css",
+      "beforeSha256": "92c8f8e50884d3062546b024231e1b2970f0c5835b720ac3203d7ca572c00e98",
+      "currentSha256": "15fa5d83996fe75acd41124b7d140b6dec5db255d6d89910851997ef53f89c2e",
+      "beforeBytes": 339087,
+      "currentBytes": 340451
+    }
+  ],
+  "runs": [
+    {
+      "name": "before",
+      "command": [
+        "C:/Users/Ron/AppData/Local/Programs/GitNexus/node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=spec",
+        "tests/editor-display-preferences.test.mjs",
+        "tests/markdown.test.mjs",
+        "tests/code-highlighting.test.mjs"
+      ],
+      "exitCode": 1,
+      "signal": null,
+      "summary": {
+        "tests": 541,
+        "pass": 200,
+        "fail": 341,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "stdout": {
+        "file": "before.stdout.log",
+        "bytes": 355967,
+        "sha256": "18dd8a2740a1cc32208d138cc1382dd9505ab95698b7e2e4f79cdf21c7cb7009"
+      },
+      "stderr": {
+        "file": "before.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "current",
+      "command": [
+        "C:/Users/Ron/AppData/Local/Programs/GitNexus/node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=spec",
+        "tests/editor-display-preferences.test.mjs",
+        "tests/markdown.test.mjs",
+        "tests/code-highlighting.test.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "summary": {
+        "tests": 541,
+        "pass": 541,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "stdout": {
+        "file": "current.stdout.log",
+        "bytes": 40496,
+        "sha256": "dfe7c7d9894b314ff4b3e81224a373cc839ae1280550380fd4a3826a5e5b60d9"
+      },
+      "stderr": {
+        "file": "current.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "ports": "The same default-compatible tests run against seven exact C4 production preimages, then restored current source. New helper files remain present but are not consumed by old modules except the explicit new test entry. Reference-only/DOM/provider ports are declared in the tests; no application or native UI is launched.",
+  "limits": "Focused source comparison only. Native guide extension has an additional independent exact324-vector port; full batch and actual hidden host acceptance remain Root-owned."
+}

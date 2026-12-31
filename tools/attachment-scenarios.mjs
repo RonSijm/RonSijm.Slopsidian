@@ -25,7 +25,7 @@ export async function checkAttachments({ directory, sourceDirectory = directory 
   await mkdir(join(directory, ".obsidian"), { recursive: true });
   const oldSettings = JSON.parse((await readFile(join(directory, ".obsidian", "app.json"), "utf8").catch(error => { if (error.code !== "ENOENT") { throw error; } return "{}"; })).replace(/^\ufeff/, ""));
   assert.equal(oldSettings.markdownAutosave ?? true, true);
-  await writeFile(join(directory, ".obsidian", "app.json"), "\ufeff" + JSON.stringify({ ...oldSettings, attachmentFolderPath: "./Assets", futureAttachmentFixture: { keep: [true, "中文"] } }) + "\r\n");
+  await writeFile(join(directory, ".obsidian", "app.json"), "\ufeff" + JSON.stringify({ ...oldSettings, attachmentFolderPath: "./Assets", useMarkdownLinks: true, newLinkFormat: "relative", futureAttachmentFixture: { keep: [true, "中文"] } }) + "\r\n");
   await evaluate('(async()=>{await app.configuration.read("app");app.markdownAutosave.configure();await app.vault.refresh()})()');
   await evaluate(`app.openFile(${JSON.stringify(note)},true)`); await evaluate('app.markdownView.setEditingMode("source")');
   await wait('!document.querySelector("#attach-files").disabled', "attachment action available in the Markdown editor");

@@ -1,18 +1,33 @@
+import { configurationDirectoryName, DEFAULT_CONFIG_DIRECTORY } from "../../client/config-directory";
+
 /** Browser-only GitHub storage shared by the Obsidian plugin and Slopsidian. */
 export interface GitHubLocation { repository: string; ref: string; folder: string; }
 export interface GitHubFile { path: string; repositoryPath: string; sha: string; size: number; }
-export interface GitHubMount extends GitHubLocation { id: string; commit: string; files: GitHubFile[]; configurationFiles?: GitHubFile[]; savedAt: number; }
+export interface GitHubMount extends GitHubLocation { id: string; commit: string; files: GitHubFile[]; configurationFiles?: GitHubFile[]; configDir?: string; savedAt: number; }
 export function githubMountFiles(mount: GitHubMount): GitHubFile[] { return [...mount.files, ...mount.configurationFiles ?? []]; }
 function visiblePath(path: string): boolean { return path.split("/").every(part => !part.startsWith(".")); }
-function configurationPath(path: string): boolean { return path.startsWith(".obsidian/") && visiblePath(path.slice(".obsidian/".length)); }
+function configurationPath(path: string, configDir: string): boolean { return path.startsWith(configDir + "/") && visiblePath(path.slice(configDir.length + 1)); }
+function mountedPath(path: string, configDir: string): string {
+  // The chosen physical folder name is exact, including its Unicode spelling.
+  // Canonicalize descendants as before without silently selecting an NFC alias.
+  return configurationPath(path, configDir) ? configDir + "/" + path.slice(configDir.length + 1).normalize("NFC") : path.normalize("NFC");
+}
 export interface GitHubCache {
   get<T>(key: string): Promise<T | undefined>;
   put(key: string, value: unknown): Promise<void>;
   list<T>(prefix: string): Promise<T[]>;
+  /** Atomic owner comparison and write in the cache's normal IndexedDB transaction. */
+  compareAndPut?(key: string, value: unknown, expectedOwner: string | null): Promise<boolean>;
 }
 export class GitHubError extends Error {
   constructor(message: string, readonly status = 400) { super(message); }
 }
+export function githubConfigurationDirectory(value: unknown): string {
+  if (typeof value !== "string") { throw new GitHubError("A configuration folder name is required."); }
+  try { return configurationDirectoryName(value); }
+  catch (error) { throw new GitHubError(error instanceof Error ? error.message : String(error)); }
+}
+const configurationMountKey = (id: string, configDir: string): string => "configuration-mount:" + id + ":" + encodeURIComponent(configDir);
 export const EXAMPLE_VAULT = "https://github.com/RonSijm/RonSijm.Slopsidian/tree/main/Example";
 export const MAX_GITHUB_FILE_BYTES = 16 * 1024 * 1024;
 const SHA = /^[a-f0-9]{40}$/;
@@ -79,6 +94,19 @@ export class IndexedDbGitHubCache implements GitHubCache {
     const entries = await this.transaction<{ value: T }[]>("readonly", store => store.getAll(IDBKeyRange.bound(prefix, prefix + "\uffff")));
     return entries.map(entry => entry.value);
   }
+  async compareAndPut(key: string, value: unknown, expectedOwner: string | null): Promise<boolean> {
+    const database = await this.open();
+    return new Promise((resolve, reject) => {
+      const transaction = database.transaction("entries", "readwrite"), store = transaction.objectStore("entries"), request = store.get(key);
+      let written = false;
+      request.onsuccess = () => {
+        const previous = request.result?.value as { configurationOwner?: unknown } | undefined;
+        if ((previous?.configurationOwner ?? null) === expectedOwner) { store.put({ key, value }); written = true; }
+      };
+      transaction.oncomplete = () => resolve(written);
+      transaction.onabort = transaction.onerror = () => reject(new GitHubError("The local vault selection could not be saved. Check browser storage; the prior active configuration was retained.", 507));
+    });
+  }
 }
 
 interface TreeEntry { path: string; type: string; mode: string; sha: string; size?: number; }
@@ -88,10 +116,13 @@ export class GitHubReader {
   private readonly pending = new Map<string, PendingRead>();
   constructor(readonly cache: GitHubCache = new IndexedDbGitHubCache(), private readonly fetcher: typeof fetch = globalThis.fetch.bind(globalThis)) {}
   async recent(): Promise<GitHubMount[]> { return (await this.cache.list<GitHubMount>("mount:")).sort((a, b) => b.savedAt - a.savedAt); }
-  async cached(location: GitHubLocation): Promise<GitHubMount> {
-    const mount = await this.cache.get<GitHubMount>("mount:" + githubMountId(location));
-    if (!mount) throw new GitHubError("This vault has no cached snapshot yet. Open it online first.", 404);
+  async cached(location: GitHubLocation, configDir = DEFAULT_CONFIG_DIRECTORY): Promise<GitHubMount> {
+    configDir = githubConfigurationDirectory(configDir);
+    const id = githubMountId(location), latest = await this.cache.get<GitHubMount>("mount:" + id);
+    const mount = latest && (latest.configDir ?? DEFAULT_CONFIG_DIRECTORY) === configDir ? latest : await this.cache.get<GitHubMount>(configurationMountKey(id, configDir));
+    if (!mount) throw new GitHubError(configDir === DEFAULT_CONFIG_DIRECTORY ? "This vault has no cached snapshot yet. Open it online first." : "This configuration folder has no bound cached inventory. Open that configuration online before selecting it in cache-only mode.", configDir === DEFAULT_CONFIG_DIRECTORY ? 404 : 503);
     this.validateMount(mount);
+    if ((mount.configDir ?? DEFAULT_CONFIG_DIRECTORY) !== configDir) { throw new GitHubError("The cached inventory belongs to a different configuration folder. No default folder was substituted.", 422); }
     return mount;
   }
   private async response(url: string, kind: "api" | "raw", signal?: AbortSignal): Promise<Response> {
@@ -106,7 +137,8 @@ export class GitHubReader {
     }
     return response;
   }
-  async discover(location: GitHubLocation): Promise<GitHubMount> {
+  async discover(location: GitHubLocation, configDir = DEFAULT_CONFIG_DIRECTORY): Promise<GitHubMount> {
+    configDir = githubConfigurationDirectory(configDir);
     location = parseGitHubLocation(location.repository, location.ref, location.folder);
     const api = `https://api.github.com/repos/${location.repository}`;
     const commit = await (await this.response(`${api}/commits/${encodeURIComponent(location.ref)}`, "api")).json() as { sha: string; commit: { tree: { sha: string } } };
@@ -138,7 +170,7 @@ export class GitHubReader {
           if (directory.truncated) throw new GitHubError("GitHub truncated a directory listing.", 413);
           for (const entry of directory.tree) {
             relativePath(entry.path);
-            if (entry.type === "tree" && (!entry.path.startsWith(".") || base === "" && entry.path === ".obsidian")) await walk(entry.sha, base + entry.path + "/");
+            if (entry.type === "tree" && (!entry.path.startsWith(".") || base === "" && entry.path === configDir)) await walk(entry.sha, base + entry.path + "/");
             else entries.push({ ...entry, path: base + entry.path });
             if (entries.length > 100000) throw new GitHubError("This vault contains too many files.", 413);
           }
@@ -152,27 +184,29 @@ export class GitHubReader {
     for (const entry of listing.tree) {
       if (entry.type !== "blob" || !["100644", "100755"].includes(entry.mode) || !entry.path.startsWith(prefix)) continue;
       const original = relativePath(entry.path.slice(prefix.length));
-      if (!visiblePath(original) && !configurationPath(original)) continue;
-      const path = original.normalize("NFC");
+      if (!visiblePath(original) && !configurationPath(original, configDir)) continue;
+      const path = mountedPath(original, configDir);
       if (names.has(path) || !SHA.test(entry.sha) || !Number.isSafeInteger(entry.size) || entry.size! < 0) throw new GitHubError("The GitHub tree contains ambiguous or invalid file entries.", 502);
       names.add(path);
-      (configurationPath(original) ? configurationFiles : files).push({ path, repositoryPath: location.folder ? location.folder + "/" + original : original, sha: entry.sha, size: entry.size! });
+      (configurationPath(original, configDir) ? configurationFiles : files).push({ path, repositoryPath: location.folder ? location.folder + "/" + original : original, sha: entry.sha, size: entry.size! });
     }
     if (!files.length) throw new GitHubError("No visible files were found in this GitHub vault folder.", 404);
-    const mount = { ...location, id: githubMountId(location), commit: commit.sha, savedAt: Date.now(), files: files.sort((a, b) => a.path.localeCompare(b.path)), configurationFiles: configurationFiles.sort((a, b) => a.path.localeCompare(b.path)) };
+    if (configDir !== DEFAULT_CONFIG_DIRECTORY && !configurationFiles.length) { throw new GitHubError("The requested configuration folder is unavailable in this GitHub snapshot. Repository folders cannot be created by this read-only provider; no default folder was substituted.", 404); }
+    const mount = { ...location, id: githubMountId(location), configDir, commit: commit.sha, savedAt: Date.now(), files: files.sort((a, b) => a.path.localeCompare(b.path)), configurationFiles: configurationFiles.sort((a, b) => a.path.localeCompare(b.path)) };
     this.validateMount(mount);
     await this.cache.put("mount:" + mount.id, mount);
+    await this.cache.put(configurationMountKey(mount.id, configDir), mount);
     return mount;
   }
   private validateMount(mount: GitHubMount): void {
     if (!mount || githubMountId(parseGitHubLocation(mount.repository, mount.ref, mount.folder)) !== mount.id || !SHA.test(mount.commit) || !Array.isArray(mount.files) || mount.configurationFiles !== undefined && !Array.isArray(mount.configurationFiles)) throw new GitHubError("The cached GitHub inventory is invalid. Refresh it online.", 422);
-    const names = new Set<string>();
+    const configDir = githubConfigurationDirectory(mount.configDir ?? DEFAULT_CONFIG_DIRECTORY), names = new Set<string>();
     const configuration = new Set(mount.configurationFiles ?? []);
     for (const file of githubMountFiles(mount)) {
       relativePath(file.path); relativePath(file.repositoryPath);
       const prefix = mount.folder ? mount.folder + "/" : "";
       const inConfiguration = configuration.has(file);
-      if (!file.repositoryPath.startsWith(prefix) || file.repositoryPath.slice(prefix.length).normalize("NFC") !== file.path || names.has(file.path) || !SHA.test(file.sha) || !Number.isSafeInteger(file.size) || file.size < 0 || (inConfiguration ? !configurationPath(file.path) : !visiblePath(file.path))) throw new GitHubError("The cached GitHub inventory contains an invalid file. Refresh it online.", 422);
+      if (!file.repositoryPath.startsWith(prefix) || mountedPath(file.repositoryPath.slice(prefix.length), configDir) !== file.path || names.has(file.path) || !SHA.test(file.sha) || !Number.isSafeInteger(file.size) || file.size < 0 || (inConfiguration ? !configurationPath(file.path, configDir) : !visiblePath(file.path))) throw new GitHubError("The cached GitHub inventory contains an invalid file. Refresh it online.", 422);
       names.add(file.path);
     }
   }

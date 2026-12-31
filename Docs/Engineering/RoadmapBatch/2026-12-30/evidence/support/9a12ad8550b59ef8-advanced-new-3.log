@@ -1,0 +1,32 @@
+✔ callback query append retains native separators, duplicate keys, fragments and URI encoding (1018.9812ms)
+✔ URI callbacks native: disabled is inert; enabled emits exact file fields and the active address (12.7624ms)
+✔ URI callbacks browser: disabled is inert; enabled emits exact file fields and the active address (5.0902ms)
+✔ the hook returns a native-shaped NotFound error only while the preference is enabled (1.1744ms)
+✔ an accepted callback refuses a changed disable before reaching the external host (2.2956ms)
+✔ an accepted callback refuses a changed epoch before reaching the external host (0.9503ms)
+✔ an accepted callback refuses a changed root before reaching the external host (0.539ms)
+✔ an accepted callback refuses a changed file before reaching the external host (0.5637ms)
+✔ an accepted callback refuses a changed workspace before reaching the external host (0.5312ms)
+✔ callback refuses a renderer/local-file destination: file:///C:/Windows/ignored.txt (0.8331ms)
+✔ callback refuses a renderer/local-file destination: javascript:ignored() (0.9584ms)
+✔ callback refuses a renderer/local-file destination: data:text/plain,ignored (0.7095ms)
+✔ callback refuses a renderer/local-file destination: about:blank (0.5773ms)
+✔ callback refuses a renderer/local-file destination: blob:https://example.invalid/fixture (0.4619ms)
+✔ callback refuses a renderer/local-file destination: not an absolute URI (0.4663ms)
+✔ protocol callbacks await the actual external acknowledgement and retained ingress refuses a same-root reset (8.6529ms)
+✔ a failed save prevents cache reads, cache changes and native relaunch (1.1259ms)
+✔ a held pre-rebuild save refuses changed epoch without reading metadata (0.5664ms)
+✔ a held pre-rebuild save refuses changed root without reading metadata (0.324ms)
+✔ a held pre-rebuild save refuses changed workspace without reading metadata (0.2489ms)
+✔ a held pre-rebuild save refuses changed dirty without reading metadata (0.2616ms)
+✔ a held pre-rebuild save refuses changed owner without reading metadata (0.2298ms)
+✔ an already dirty peer refuses rebuilding before any save or index I/O (0.3926ms)
+✔ cache rebuild reparses unchanged versions, retains old caches until success and preserves live document identity (49.47ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1444.3065

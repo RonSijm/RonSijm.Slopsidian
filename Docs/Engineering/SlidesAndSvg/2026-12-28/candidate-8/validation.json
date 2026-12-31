@@ -1,0 +1,4643 @@
+{
+  "status": "passed",
+  "beadsIssues": [
+    "Slopsidian-v16.14.11",
+    "Slopsidian-0iw.35.1"
+  ],
+  "parentsRemainOpen": [
+    "Slopsidian-v16.14",
+    "Slopsidian-0iw.35",
+    "Slopsidian-prl.14"
+  ],
+  "sourceFingerprint": "0b0e4f596a3f23d1aabd255c946c18802cd959d31317da333b58c963894b9f0d",
+  "sourceInputs": 1172,
+  "buildSteps": [
+    {
+      "name": "typecheck",
+      "exitCode": 0
+    },
+    {
+      "name": "ui",
+      "exitCode": 0
+    },
+    {
+      "name": "native",
+      "exitCode": 0
+    },
+    {
+      "name": "wasm",
+      "exitCode": 0
+    },
+    {
+      "name": "verify-web",
+      "exitCode": 0
+    }
+  ],
+  "defaultModules": 289,
+  "defaultTests": {
+    "tests": 5688,
+    "pass": 5688,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "githubTests": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "hosts": {
+    "native": {
+      "checks": 90,
+      "slides": {
+        "status": "passed",
+        "checks": [
+          "Inactive visible Markdown menus present the offered live/saved deck without activation or saves; actual nested/fenced/reference Markdown, local SVG/table, last-slide draft and blocked app shortcuts preserve exact source/caret/Undo owners.",
+          "The exact core command opens the captured main note; real keyboard navigation, Escape and 420×560 light presentation controls remain contained and restore source ownership.",
+          "Actual popup Ctrl+P presents its own source and decoded rich content in that popup, with main unchanged, trusted navigation/Escape and exact popup editor/Undo restoration.",
+          "Popup file-menu presentation belongs to the offered inactive pane and document while the independent main peer stays active; pointer Exit releases the owner document only.",
+          "A real Files target distinct from every open source presents its exact saved Markdown without activation; its actual link opens the real destination and releases the presentation rather than editing a different note.",
+          "Actual non-Markdown Files menus omit the presentation row; cached read-only eligibility remains independent of writer actions.",
+          "An actual isolated popup closes with its clean source while presenting: workspace release retires its leaf/window, deck renderer and keymap, with monitored pagehide and no unrelated draft save."
+        ],
+        "runs": [
+          {
+            "label": "main-inactive-first",
+            "title": "Presentation: Slides menus main",
+            "titleGeometry": {
+              "width": 1010.8250122070312,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides main Ω",
+            "progress": "1 / 3",
+            "text": "Slides main Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 1400,
+              "height": 900
+            },
+            "stage": {
+              "width": 1400,
+              "height": 842.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "main-rich-second",
+            "title": "Presentation: Slides menus main",
+            "titleGeometry": {
+              "width": 1010.8250122070312,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 1,
+            "count": 3,
+            "heading": "Local image and table",
+            "progress": "2 / 3",
+            "text": "Local image and table\n\n\n\n\nPart\nState\n\n\n\nSource\nPreserved Ω\n\n\n\n      \n      \n    Presenter noteRepresentative nested Markdown.\n",
+            "fenced": "",
+            "list": false,
+            "image": [
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true
+              }
+            ],
+            "table": "\n\n\nPart\nState\n\n\n\nSource\nPreserved Ω\n\n",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 1400,
+              "height": 900
+            },
+            "stage": {
+              "width": 1400,
+              "height": 842.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": false,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "2 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "main-final",
+            "title": "Presentation: Slides menus main",
+            "titleGeometry": {
+              "width": 1010.8250122070312,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 2,
+            "count": 3,
+            "heading": "Final slide",
+            "progress": "3 / 3",
+            "text": "Final slide\nSaved final content.\nUnwritten main presentation Ω\n",
+            "fenced": "",
+            "list": false,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 1400,
+              "height": 900
+            },
+            "stage": {
+              "width": 1400,
+              "height": 842.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": false,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "3 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": true,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "main-command-first",
+            "title": "Presentation: Slides menus main",
+            "titleGeometry": {
+              "width": 1010.8250122070312,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides main Ω",
+            "progress": "1 / 3",
+            "text": "Slides main Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 1400,
+              "height": 900
+            },
+            "stage": {
+              "width": 1400,
+              "height": 842.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "main-light-narrow",
+            "title": "Presentation: Slides menus main",
+            "titleGeometry": {
+              "width": 396,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 2,
+            "count": 3,
+            "heading": "Final slide",
+            "progress": "3 / 3",
+            "text": "Final slide\nSaved final content.\nUnwritten main presentation Ω\n",
+            "fenced": "",
+            "list": false,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 420,
+              "height": 560
+            },
+            "stage": {
+              "width": 420,
+              "height": 472,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": false,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "3 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": true,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-command-first",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides popup Ω",
+            "progress": "1 / 3",
+            "text": "Slides popup Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-rich-second",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 1,
+            "count": 3,
+            "heading": "Local image and table",
+            "progress": "2 / 3",
+            "text": "Local image and table\n\n\n\n\nPart\nState\n\n\n\nSource\nPreserved Ω\n\n\n\n      \n      \n    Presenter noteRepresentative nested Markdown.\n",
+            "fenced": "",
+            "list": false,
+            "image": [
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true
+              }
+            ],
+            "table": "\n\n\nPart\nState\n\n\n\nSource\nPreserved Ω\n\n",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": false,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "2 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-final",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 2,
+            "count": 3,
+            "heading": "Final slide",
+            "progress": "3 / 3",
+            "text": "Final slide\nSaved final content.\nUnwritten popup presentation Ω\n",
+            "fenced": "",
+            "list": false,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": false,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "3 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": true,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-inactive-menu",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides popup Ω",
+            "progress": "1 / 3",
+            "text": "Slides popup Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-inactive-menu-repeat-1",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides popup Ω",
+            "progress": "1 / 3",
+            "text": "Slides popup Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-inactive-menu-repeat-2",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides popup Ω",
+            "progress": "1 / 3",
+            "text": "Slides popup Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "files-selected-target",
+            "title": "Presentation: Slides menus selected",
+            "titleGeometry": {
+              "width": 1010.8250122070312,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 2,
+            "heading": "Files target Ω",
+            "progress": "1 / 2",
+            "text": "Files target Ω\nOpen the actual destination.\n",
+            "fenced": "",
+            "list": false,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 1400,
+              "height": 900
+            },
+            "stage": {
+              "width": 1400,
+              "height": 842.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 2",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "retiring-popup-first",
+            "title": "Presentation: Slides menus selected",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 2,
+            "heading": "Files target Ω",
+            "progress": "1 / 2",
+            "text": "Files target Ω\nOpen the actual destination.\n",
+            "fenced": "",
+            "list": false,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 2",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          }
+        ],
+        "owners": [
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ]
+        ],
+        "limits": [
+          "Synthetic local fixtures in hidden/offscreen main and popup documents; no OS fullscreen, picker, clipboard, Reveal animation or private API acceptance.",
+          "Normal trusted typing/navigation/menu/Exit inputs. Fixture preparation/restoration and isolated clean popup closure use actual workspace/model APIs, without patching application behavior."
+        ],
+        "initial": {
+          "main": "1e437495-62bd-4a3a-897a-007bf7e7901f",
+          "popup": "650d56d3-d0bb-44ec-a80f-8c8d9638d745",
+          "readOnly": false,
+          "active": "be0ccae1-de2a-45b7-a156-53d6190a306f",
+          "command": [
+            {
+              "id": "slides:start",
+              "name": "Start presentation",
+              "icon": "lucide-monitor"
+            }
+          ],
+          "mainOwner": {
+            "role": "main",
+            "path": "Slides menus main.md",
+            "dirty": true,
+            "undo": 1,
+            "redo": 0,
+            "documentOwn": true
+          },
+          "popupOwner": {
+            "role": "popup",
+            "path": "Slides menus popup.md",
+            "dirty": true,
+            "undo": 1,
+            "redo": 0,
+            "documentOwn": true
+          }
+        },
+        "link": {
+          "path": "Slides menus destination.md",
+          "clean": true,
+          "deckReleased": true
+        },
+        "nonMarkdown": {
+          "slides": false
+        },
+        "lifecycle": {
+          "id": "e280d092-80c1-4b34-97cf-1179928fe4c2",
+          "name": "slopsidian-popout-8991f68a-e6de-43d1-a34b-911bbf045fae",
+          "request": {
+            "leafGone": true,
+            "windowGone": false,
+            "surfaceClosed": false
+          },
+          "closed": {
+            "leafGone": true,
+            "windowGone": true,
+            "deckReleased": true,
+            "surfaceClosed": true,
+            "remainingDecks": 0
+          }
+        },
+        "cleanup": {
+          "sourcesRestored": true,
+          "sourceViewsClosed": true,
+          "activeRestored": true,
+          "recentsRestored": true,
+          "sidebarPreferencesRestored": true,
+          "leftRestored": true,
+          "themeRestored": true,
+          "deckReleased": true
+        }
+      },
+      "svg": {
+        "status": "passed",
+        "checks": [
+          "Actual reading decodes sanitized local SVG at its intrinsic size, strips and reports script/event/foreign/external content, rejects malformed XML visibly, and preserves source/session/version without executing or fetching active content.",
+          "Actual live-preview decodes sanitized local SVG at its intrinsic size, strips and reports script/event/foreign/external content, rejects malformed XML visibly, and preserves source/session/version without executing or fetching active content."
+        ],
+        "observations": [
+          {
+            "label": "reading",
+            "mode": "preview",
+            "source": false,
+            "images": [
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true,
+                "sanitized": "true",
+                "blocked": "",
+                "mime": "image/svg+xml",
+                "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"100\" viewBox=\"0 0 240 100\"><rect width=\"240\" height=\"100\" rx=\"12\" fill=\"#6754ae\"/><circle cx=\"48\" cy=\"50\" r=\"24\" fill=\"#cfc5ff\"/><text x=\"88\" y=\"58\" font-size=\"22\" fill=\"white\">Local Ω</text></svg>",
+                "ownerDocument": true
+              },
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true,
+                "sanitized": "true",
+                "blocked": "event handler, <script> element, <foreignObject> element, <p> element, external reference",
+                "mime": "image/svg+xml",
+                "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"100\"><image width=\"240\" height=\"100\"/><rect width=\"240\" height=\"100\" fill=\"#35634c\"/><text x=\"14\" y=\"58\" fill=\"white\" font-size=\"20\">Sanitized local Ω</text></svg>",
+                "ownerDocument": true
+              }
+            ],
+            "errors": [
+              "SVG embed malformed.svg: The file is not well-formed SVG XML with an svg root element."
+            ],
+            "warnings": [
+              {
+                "text": "SVG embed unsafe.svg: removed from display: event handler, <script> element, <foreignObject> element, <p> element, external reference",
+                "readable": true
+              }
+            ],
+            "executed": false,
+            "sourceExact": true
+          },
+          {
+            "label": "live-preview",
+            "mode": "source",
+            "source": false,
+            "images": [
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true,
+                "sanitized": "true",
+                "blocked": "",
+                "mime": "image/svg+xml",
+                "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"100\" viewBox=\"0 0 240 100\"><rect width=\"240\" height=\"100\" rx=\"12\" fill=\"#6754ae\"/><circle cx=\"48\" cy=\"50\" r=\"24\" fill=\"#cfc5ff\"/><text x=\"88\" y=\"58\" font-size=\"22\" fill=\"white\">Local Ω</text></svg>",
+                "ownerDocument": true
+              },
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true,
+                "sanitized": "true",
+                "blocked": "event handler, <script> element, <foreignObject> element, <p> element, external reference",
+                "mime": "image/svg+xml",
+                "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"100\"><image width=\"240\" height=\"100\"/><rect width=\"240\" height=\"100\" fill=\"#35634c\"/><text x=\"14\" y=\"58\" fill=\"white\" font-size=\"20\">Sanitized local Ω</text></svg>",
+                "ownerDocument": true
+              }
+            ],
+            "errors": [
+              "SVG embed malformed.svg: The file is not well-formed SVG XML with an svg root element."
+            ],
+            "warnings": [
+              {
+                "text": "SVG embed unsafe.svg: removed from display: event handler, <script> element, <foreignObject> element, <p> element, external reference",
+                "readable": true
+              }
+            ],
+            "executed": false,
+            "sourceExact": true
+          }
+        ],
+        "initial": {
+          "id": "322b4a70-2373-46c1-a0d5-618b943554c4",
+          "path": "SVG embed acceptance.md"
+        },
+        "cleanup": {
+          "sourceExact": true,
+          "ownedClosed": true,
+          "urlsRestored": true
+        }
+      },
+      "preserved": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true
+      },
+      "ports": {
+        "clipboardDescriptorsRestored": true,
+        "systemClipboardUntouched": true,
+        "objectUrlsReleased": true,
+        "knownCanvasDraftsRestored": true
+      },
+      "windowAudit": {
+        "mode": "background",
+        "offscreenRendering": true,
+        "nativeWindowFocusTested": false,
+        "rendererFocusEmulation": true,
+        "suppressedActivations": 345,
+        "states": [
+          {
+            "id": 1,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-28T01:47:47.709Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 2,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-28T01:48:26.103Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 3,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-28T01:48:40.370Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 3,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-28T01:48:40.853Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 2,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-28T01:48:41.191Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 1,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-28T01:48:41.415Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          }
+        ]
+      }
+    },
+    "opfs": {
+      "checks": 36,
+      "slides": {
+        "status": "passed",
+        "checks": [
+          "Inactive visible Markdown menus present the offered live/saved deck without activation or saves; actual nested/fenced/reference Markdown, local SVG/table, last-slide draft and blocked app shortcuts preserve exact source/caret/Undo owners.",
+          "The exact core command opens the captured main note; real keyboard navigation, Escape and 420×560 light presentation controls remain contained and restore source ownership.",
+          "Actual popup Ctrl+P presents its own source and decoded rich content in that popup, with main unchanged, trusted navigation/Escape and exact popup editor/Undo restoration.",
+          "Popup file-menu presentation belongs to the offered inactive pane and document while the independent main peer stays active; pointer Exit releases the owner document only.",
+          "A real Files target distinct from every open source presents its exact saved Markdown without activation; its actual link opens the real destination and releases the presentation rather than editing a different note.",
+          "Actual non-Markdown Files menus omit the presentation row; cached read-only eligibility remains independent of writer actions.",
+          "An actual isolated popup closes with its clean source while presenting: workspace release retires its leaf/window, deck renderer and keymap, with monitored pagehide and no unrelated draft save."
+        ],
+        "runs": [
+          {
+            "label": "main-inactive-first",
+            "title": "Presentation: Slides menus main",
+            "titleGeometry": {
+              "width": 1010.8250122070312,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides main Ω",
+            "progress": "1 / 3",
+            "text": "Slides main Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 1400,
+              "height": 900
+            },
+            "stage": {
+              "width": 1400,
+              "height": 842.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "main-rich-second",
+            "title": "Presentation: Slides menus main",
+            "titleGeometry": {
+              "width": 1010.8250122070312,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 1,
+            "count": 3,
+            "heading": "Local image and table",
+            "progress": "2 / 3",
+            "text": "Local image and table\n\n\n\n\nPart\nState\n\n\n\nSource\nPreserved Ω\n\n\n\n      \n      \n    Presenter noteRepresentative nested Markdown.\n",
+            "fenced": "",
+            "list": false,
+            "image": [
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true
+              }
+            ],
+            "table": "\n\n\nPart\nState\n\n\n\nSource\nPreserved Ω\n\n",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 1400,
+              "height": 900
+            },
+            "stage": {
+              "width": 1400,
+              "height": 842.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": false,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "2 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "main-final",
+            "title": "Presentation: Slides menus main",
+            "titleGeometry": {
+              "width": 1010.8250122070312,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 2,
+            "count": 3,
+            "heading": "Final slide",
+            "progress": "3 / 3",
+            "text": "Final slide\nSaved final content.\nUnwritten main presentation Ω\n",
+            "fenced": "",
+            "list": false,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 1400,
+              "height": 900
+            },
+            "stage": {
+              "width": 1400,
+              "height": 842.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": false,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "3 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": true,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "main-command-first",
+            "title": "Presentation: Slides menus main",
+            "titleGeometry": {
+              "width": 1010.8250122070312,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides main Ω",
+            "progress": "1 / 3",
+            "text": "Slides main Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 1400,
+              "height": 900
+            },
+            "stage": {
+              "width": 1400,
+              "height": 842.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "main-light-narrow",
+            "title": "Presentation: Slides menus main",
+            "titleGeometry": {
+              "width": 396,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 2,
+            "count": 3,
+            "heading": "Final slide",
+            "progress": "3 / 3",
+            "text": "Final slide\nSaved final content.\nUnwritten main presentation Ω\n",
+            "fenced": "",
+            "list": false,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 420,
+              "height": 560
+            },
+            "stage": {
+              "width": 420,
+              "height": 472,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": false,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "3 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": true,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-command-first",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides popup Ω",
+            "progress": "1 / 3",
+            "text": "Slides popup Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-rich-second",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 1,
+            "count": 3,
+            "heading": "Local image and table",
+            "progress": "2 / 3",
+            "text": "Local image and table\n\n\n\n\nPart\nState\n\n\n\nSource\nPreserved Ω\n\n\n\n      \n      \n    Presenter noteRepresentative nested Markdown.\n",
+            "fenced": "",
+            "list": false,
+            "image": [
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true
+              }
+            ],
+            "table": "\n\n\nPart\nState\n\n\n\nSource\nPreserved Ω\n\n",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": false,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "2 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-final",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 2,
+            "count": 3,
+            "heading": "Final slide",
+            "progress": "3 / 3",
+            "text": "Final slide\nSaved final content.\nUnwritten popup presentation Ω\n",
+            "fenced": "",
+            "list": false,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": false,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "3 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": true,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-inactive-menu",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides popup Ω",
+            "progress": "1 / 3",
+            "text": "Slides popup Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-inactive-menu-repeat-1",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides popup Ω",
+            "progress": "1 / 3",
+            "text": "Slides popup Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-inactive-menu-repeat-2",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides popup Ω",
+            "progress": "1 / 3",
+            "text": "Slides popup Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "files-selected-target",
+            "title": "Presentation: Slides menus selected",
+            "titleGeometry": {
+              "width": 1010.8250122070312,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 2,
+            "heading": "Files target Ω",
+            "progress": "1 / 2",
+            "text": "Files target Ω\nOpen the actual destination.\n",
+            "fenced": "",
+            "list": false,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 1400,
+              "height": 900
+            },
+            "stage": {
+              "width": 1400,
+              "height": 842.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 2",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "retiring-popup-first",
+            "title": "Presentation: Slides menus selected",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 2,
+            "heading": "Files target Ω",
+            "progress": "1 / 2",
+            "text": "Files target Ω\nOpen the actual destination.\n",
+            "fenced": "",
+            "list": false,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 2",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          }
+        ],
+        "owners": [
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": true,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ]
+        ],
+        "limits": [
+          "Synthetic local fixtures in hidden/offscreen main and popup documents; no OS fullscreen, picker, clipboard, Reveal animation or private API acceptance.",
+          "Normal trusted typing/navigation/menu/Exit inputs. Fixture preparation/restoration and isolated clean popup closure use actual workspace/model APIs, without patching application behavior."
+        ],
+        "initial": {
+          "main": "7e5dbfef-713b-489a-a83d-d1aa34f216b3",
+          "popup": "3fc091a9-7c3c-492d-84b4-82320b92423f",
+          "readOnly": false,
+          "active": "a5c6c584-4e54-4653-b632-7f84953c0376",
+          "command": [
+            {
+              "id": "slides:start",
+              "name": "Start presentation",
+              "icon": "lucide-monitor"
+            }
+          ],
+          "mainOwner": {
+            "role": "main",
+            "path": "Slides menus main.md",
+            "dirty": true,
+            "undo": 1,
+            "redo": 0,
+            "documentOwn": true
+          },
+          "popupOwner": {
+            "role": "popup",
+            "path": "Slides menus popup.md",
+            "dirty": true,
+            "undo": 1,
+            "redo": 0,
+            "documentOwn": true
+          }
+        },
+        "link": {
+          "path": "Slides menus destination.md",
+          "clean": true,
+          "deckReleased": true
+        },
+        "nonMarkdown": {
+          "slides": false
+        },
+        "lifecycle": {
+          "id": "16a60d12-7b84-453e-b9dd-461d6eb354d5",
+          "name": "slopsidian-popout-bdf3705f-3d93-4ce8-9e7a-e9fc9c157724",
+          "request": {
+            "leafGone": true,
+            "windowGone": true,
+            "surfaceClosed": true
+          },
+          "closed": {
+            "leafGone": true,
+            "windowGone": true,
+            "deckReleased": true,
+            "surfaceClosed": true,
+            "remainingDecks": 0
+          }
+        },
+        "cleanup": {
+          "sourcesRestored": true,
+          "sourceViewsClosed": true,
+          "activeRestored": true,
+          "recentsRestored": true,
+          "sidebarPreferencesRestored": true,
+          "leftRestored": true,
+          "themeRestored": true,
+          "deckReleased": true
+        }
+      },
+      "svg": {
+        "status": "passed",
+        "checks": [
+          "Actual reading decodes sanitized local SVG at its intrinsic size, strips and reports script/event/foreign/external content, rejects malformed XML visibly, and preserves source/session/version without executing or fetching active content.",
+          "Actual live-preview decodes sanitized local SVG at its intrinsic size, strips and reports script/event/foreign/external content, rejects malformed XML visibly, and preserves source/session/version without executing or fetching active content."
+        ],
+        "observations": [
+          {
+            "label": "reading",
+            "mode": "preview",
+            "source": false,
+            "images": [
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true,
+                "sanitized": "true",
+                "blocked": "",
+                "mime": "image/svg+xml",
+                "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"100\" viewBox=\"0 0 240 100\"><rect width=\"240\" height=\"100\" rx=\"12\" fill=\"#6754ae\"/><circle cx=\"48\" cy=\"50\" r=\"24\" fill=\"#cfc5ff\"/><text x=\"88\" y=\"58\" font-size=\"22\" fill=\"white\">Local Ω</text></svg>",
+                "ownerDocument": true
+              },
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true,
+                "sanitized": "true",
+                "blocked": "event handler, <script> element, <foreignObject> element, <p> element, external reference",
+                "mime": "image/svg+xml",
+                "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"100\"><image width=\"240\" height=\"100\"/><rect width=\"240\" height=\"100\" fill=\"#35634c\"/><text x=\"14\" y=\"58\" fill=\"white\" font-size=\"20\">Sanitized local Ω</text></svg>",
+                "ownerDocument": true
+              }
+            ],
+            "errors": [
+              "SVG embed malformed.svg: The file is not well-formed SVG XML with an svg root element."
+            ],
+            "warnings": [
+              {
+                "text": "SVG embed unsafe.svg: removed from display: event handler, <script> element, <foreignObject> element, <p> element, external reference",
+                "readable": true
+              }
+            ],
+            "executed": false,
+            "sourceExact": true
+          },
+          {
+            "label": "live-preview",
+            "mode": "source",
+            "source": false,
+            "images": [
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true,
+                "sanitized": "true",
+                "blocked": "",
+                "mime": "image/svg+xml",
+                "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"100\" viewBox=\"0 0 240 100\"><rect width=\"240\" height=\"100\" rx=\"12\" fill=\"#6754ae\"/><circle cx=\"48\" cy=\"50\" r=\"24\" fill=\"#cfc5ff\"/><text x=\"88\" y=\"58\" font-size=\"22\" fill=\"white\">Local Ω</text></svg>",
+                "ownerDocument": true
+              },
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true,
+                "sanitized": "true",
+                "blocked": "event handler, <script> element, <foreignObject> element, <p> element, external reference",
+                "mime": "image/svg+xml",
+                "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"100\"><image width=\"240\" height=\"100\"/><rect width=\"240\" height=\"100\" fill=\"#35634c\"/><text x=\"14\" y=\"58\" fill=\"white\" font-size=\"20\">Sanitized local Ω</text></svg>",
+                "ownerDocument": true
+              }
+            ],
+            "errors": [
+              "SVG embed malformed.svg: The file is not well-formed SVG XML with an svg root element."
+            ],
+            "warnings": [
+              {
+                "text": "SVG embed unsafe.svg: removed from display: event handler, <script> element, <foreignObject> element, <p> element, external reference",
+                "readable": true
+              }
+            ],
+            "executed": false,
+            "sourceExact": true
+          }
+        ],
+        "initial": {
+          "id": "f8255155-c4bb-443b-a530-00d438e06741",
+          "path": "SVG embed acceptance.md"
+        },
+        "cleanup": {
+          "sourceExact": true,
+          "ownedClosed": true,
+          "urlsRestored": true
+        }
+      },
+      "preserved": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true
+      },
+      "ports": {
+        "clipboardDescriptorsRestored": true,
+        "systemClipboardUntouched": true,
+        "objectUrlsReleased": true,
+        "knownCanvasDraftsRestored": true
+      },
+      "windowAudit": {
+        "status": "passed",
+        "records": 6,
+        "windows": 3,
+        "show": 0,
+        "focus": 0
+      }
+    },
+    "readonly": {
+      "checks": 34,
+      "slides": {
+        "status": "passed",
+        "checks": [
+          "Inactive visible Markdown menus present the offered live/saved deck without activation or saves; actual nested/fenced/reference Markdown, local SVG/table, last-slide draft and blocked app shortcuts preserve exact source/caret/Undo owners.",
+          "The exact core command opens the captured main note; real keyboard navigation, Escape and 420×560 light presentation controls remain contained and restore source ownership.",
+          "Actual popup Ctrl+P presents its own source and decoded rich content in that popup, with main unchanged, trusted navigation/Escape and exact popup editor/Undo restoration.",
+          "Popup file-menu presentation belongs to the offered inactive pane and document while the independent main peer stays active; pointer Exit releases the owner document only.",
+          "A real Files target distinct from every open source presents its exact saved Markdown without activation; its actual link opens the real destination and releases the presentation rather than editing a different note.",
+          "Actual non-Markdown Files menus omit the presentation row; cached read-only eligibility remains independent of writer actions.",
+          "An actual isolated popup closes with its clean source while presenting: workspace release retires its leaf/window, deck renderer and keymap, with monitored pagehide and no unrelated draft save."
+        ],
+        "runs": [
+          {
+            "label": "main-inactive-first",
+            "title": "Presentation: Slides menus main",
+            "titleGeometry": {
+              "width": 1010.8250122070312,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides main Ω",
+            "progress": "1 / 3",
+            "text": "Slides main Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 1400,
+              "height": 900
+            },
+            "stage": {
+              "width": 1400,
+              "height": 842.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "main-rich-second",
+            "title": "Presentation: Slides menus main",
+            "titleGeometry": {
+              "width": 1010.8250122070312,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 1,
+            "count": 3,
+            "heading": "Local image and table",
+            "progress": "2 / 3",
+            "text": "Local image and table\n\n\n\n\nPart\nState\n\n\n\nSource\nPreserved Ω\n\n\n\n      \n      \n    Presenter noteRepresentative nested Markdown.\n",
+            "fenced": "",
+            "list": false,
+            "image": [
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true
+              }
+            ],
+            "table": "\n\n\nPart\nState\n\n\n\nSource\nPreserved Ω\n\n",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 1400,
+              "height": 900
+            },
+            "stage": {
+              "width": 1400,
+              "height": 842.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": false,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "2 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "main-final",
+            "title": "Presentation: Slides menus main",
+            "titleGeometry": {
+              "width": 1010.8250122070312,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 2,
+            "count": 3,
+            "heading": "Final slide",
+            "progress": "3 / 3",
+            "text": "Final slide\nSaved final content.\n",
+            "fenced": "",
+            "list": false,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 1400,
+              "height": 900
+            },
+            "stage": {
+              "width": 1400,
+              "height": 842.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": false,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "3 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": true,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "main-command-first",
+            "title": "Presentation: Slides menus main",
+            "titleGeometry": {
+              "width": 1010.8250122070312,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides main Ω",
+            "progress": "1 / 3",
+            "text": "Slides main Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 1400,
+              "height": 900
+            },
+            "stage": {
+              "width": 1400,
+              "height": 842.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "main-light-narrow",
+            "title": "Presentation: Slides menus main",
+            "titleGeometry": {
+              "width": 396,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 2,
+            "count": 3,
+            "heading": "Final slide",
+            "progress": "3 / 3",
+            "text": "Final slide\nSaved final content.\n",
+            "fenced": "",
+            "list": false,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 420,
+              "height": 560
+            },
+            "stage": {
+              "width": 420,
+              "height": 472,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": false,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "3 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": true,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-command-first",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides popup Ω",
+            "progress": "1 / 3",
+            "text": "Slides popup Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-rich-second",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 1,
+            "count": 3,
+            "heading": "Local image and table",
+            "progress": "2 / 3",
+            "text": "Local image and table\n\n\n\n\nPart\nState\n\n\n\nSource\nPreserved Ω\n\n\n\n      \n      \n    Presenter noteRepresentative nested Markdown.\n",
+            "fenced": "",
+            "list": false,
+            "image": [
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true
+              }
+            ],
+            "table": "\n\n\nPart\nState\n\n\n\nSource\nPreserved Ω\n\n",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": false,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "2 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-final",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 2,
+            "count": 3,
+            "heading": "Final slide",
+            "progress": "3 / 3",
+            "text": "Final slide\nSaved final content.\n",
+            "fenced": "",
+            "list": false,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": false,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "3 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": true,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-inactive-menu",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides popup Ω",
+            "progress": "1 / 3",
+            "text": "Slides popup Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-inactive-menu-repeat-1",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides popup Ω",
+            "progress": "1 / 3",
+            "text": "Slides popup Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "popup-inactive-menu-repeat-2",
+            "title": "Presentation: Slides menus popup",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 3,
+            "heading": "Slides popup Ω",
+            "progress": "1 / 3",
+            "text": "Slides popup Ω\nA real presentation and document reference.\n\nNested list\nChild with an inner rule\n\n\n\n\n\n---\nLiteral fenced separator\n\n      \n      \n    \n",
+            "bold": "real",
+            "fenced": "---\nLiteral fenced separator\n",
+            "list": true,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 3",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "files-selected-target",
+            "title": "Presentation: Slides menus selected",
+            "titleGeometry": {
+              "width": 1010.8250122070312,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 2,
+            "heading": "Files target Ω",
+            "progress": "1 / 2",
+            "text": "Files target Ω\nOpen the actual destination.\n",
+            "fenced": "",
+            "list": false,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 1400,
+              "height": 900
+            },
+            "stage": {
+              "width": 1400,
+              "height": 842.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 2",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          },
+          {
+            "label": "retiring-popup-first",
+            "title": "Presentation: Slides menus selected",
+            "titleGeometry": {
+              "width": 510.82501220703125,
+              "height": 18.80000114440918,
+              "contained": true,
+              "lineHeight": 21
+            },
+            "index": 0,
+            "count": 2,
+            "heading": "Files target Ω",
+            "progress": "1 / 2",
+            "text": "Files target Ω\nOpen the actual destination.\n",
+            "fenced": "",
+            "list": false,
+            "image": [],
+            "table": "",
+            "documentOwn": true,
+            "focusInside": true,
+            "viewport": {
+              "width": 900,
+              "height": 700
+            },
+            "stage": {
+              "width": 900,
+              "height": 642.7999877929688,
+              "contained": true
+            },
+            "controls": [
+              {
+                "text": "Previous",
+                "disabled": true,
+                "width": 77.79375457763672,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "1 / 2",
+                "disabled": false,
+                "width": 56,
+                "height": 18.80000114440918,
+                "contained": true
+              },
+              {
+                "text": "Next",
+                "disabled": false,
+                "width": 54.56875228881836,
+                "height": 32.400001525878906,
+                "contained": true
+              },
+              {
+                "text": "Exit presentation",
+                "disabled": false,
+                "width": 128.8125,
+                "height": 32.400001525878906,
+                "contained": true
+              }
+            ]
+          }
+        ],
+        "owners": [
+          [
+            {
+              "role": "main",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ],
+          [
+            {
+              "role": "main",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            },
+            {
+              "role": "popup",
+              "dirty": false,
+              "exact": true,
+              "fields": {
+                "leaf": true,
+                "view": true,
+                "editor": true,
+                "session": true,
+                "saved": true,
+                "doc": true,
+                "selection": true,
+                "undo": true,
+                "redo": true,
+                "history": true,
+                "historyText": true,
+                "index": true,
+                "pinned": true,
+                "group": true,
+                "parent": true,
+                "root": true,
+                "document": true,
+                "cmRoot": true,
+                "text": true
+              }
+            }
+          ]
+        ],
+        "limits": [
+          "Synthetic local fixtures in hidden/offscreen main and popup documents; no OS fullscreen, picker, clipboard, Reveal animation or private API acceptance.",
+          "Normal trusted typing/navigation/menu/Exit inputs. Fixture preparation/restoration and isolated clean popup closure use actual workspace/model APIs, without patching application behavior."
+        ],
+        "initial": {
+          "main": "0f39b667-6da8-4c6f-81ec-38568cf08825",
+          "popup": "321c666d-b095-4b66-91f5-b5a616496e8b",
+          "readOnly": true,
+          "active": "6f5206f2-33c8-48d2-8c34-fcab85c54b20",
+          "command": [
+            {
+              "id": "slides:start",
+              "name": "Start presentation",
+              "icon": "lucide-monitor"
+            }
+          ],
+          "mainOwner": {
+            "role": "main",
+            "path": "Slides menus main.md",
+            "dirty": false,
+            "undo": 0,
+            "redo": 0,
+            "documentOwn": true
+          },
+          "popupOwner": {
+            "role": "popup",
+            "path": "Slides menus popup.md",
+            "dirty": false,
+            "undo": 0,
+            "redo": 0,
+            "documentOwn": true
+          }
+        },
+        "link": {
+          "path": "Slides menus destination.md",
+          "clean": true,
+          "deckReleased": true
+        },
+        "nonMarkdown": {
+          "slides": false
+        },
+        "lifecycle": {
+          "id": "32b32244-4daa-4b02-87eb-1d0a4871e936",
+          "name": "slopsidian-popout-91a599f7-97a4-4521-a1bb-eff9e6daa204",
+          "request": {
+            "leafGone": true,
+            "windowGone": true,
+            "surfaceClosed": true
+          },
+          "closed": {
+            "leafGone": true,
+            "windowGone": true,
+            "deckReleased": true,
+            "surfaceClosed": true,
+            "remainingDecks": 0
+          }
+        },
+        "cleanup": {
+          "sourcesRestored": true,
+          "sourceViewsClosed": true,
+          "activeRestored": true,
+          "recentsRestored": true,
+          "sidebarPreferencesRestored": true,
+          "leftRestored": true,
+          "themeRestored": true,
+          "deckReleased": true
+        }
+      },
+      "svg": {
+        "status": "passed",
+        "checks": [
+          "Actual reading decodes sanitized local SVG at its intrinsic size, strips and reports script/event/foreign/external content, rejects malformed XML visibly, and preserves source/session/version without executing or fetching active content.",
+          "Actual live-preview decodes sanitized local SVG at its intrinsic size, strips and reports script/event/foreign/external content, rejects malformed XML visibly, and preserves source/session/version without executing or fetching active content."
+        ],
+        "observations": [
+          {
+            "label": "reading",
+            "mode": "preview",
+            "source": false,
+            "images": [
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true,
+                "sanitized": "true",
+                "blocked": "",
+                "mime": "image/svg+xml",
+                "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"100\" viewBox=\"0 0 240 100\"><rect width=\"240\" height=\"100\" rx=\"12\" fill=\"#6754ae\"/><circle cx=\"48\" cy=\"50\" r=\"24\" fill=\"#cfc5ff\"/><text x=\"88\" y=\"58\" font-size=\"22\" fill=\"white\">Local Ω</text></svg>",
+                "ownerDocument": true
+              },
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true,
+                "sanitized": "true",
+                "blocked": "event handler, <script> element, <foreignObject> element, <p> element, external reference",
+                "mime": "image/svg+xml",
+                "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"100\"><image width=\"240\" height=\"100\"/><rect width=\"240\" height=\"100\" fill=\"#35634c\"/><text x=\"14\" y=\"58\" fill=\"white\" font-size=\"20\">Sanitized local Ω</text></svg>",
+                "ownerDocument": true
+              }
+            ],
+            "errors": [
+              "SVG embed malformed.svg: The file is not well-formed SVG XML with an svg root element."
+            ],
+            "warnings": [
+              {
+                "text": "SVG embed unsafe.svg: removed from display: event handler, <script> element, <foreignObject> element, <p> element, external reference",
+                "readable": true
+              }
+            ],
+            "executed": false,
+            "sourceExact": true
+          },
+          {
+            "label": "live-preview",
+            "mode": "source",
+            "source": false,
+            "images": [
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true,
+                "sanitized": "true",
+                "blocked": "",
+                "mime": "image/svg+xml",
+                "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"100\" viewBox=\"0 0 240 100\"><rect width=\"240\" height=\"100\" rx=\"12\" fill=\"#6754ae\"/><circle cx=\"48\" cy=\"50\" r=\"24\" fill=\"#cfc5ff\"/><text x=\"88\" y=\"58\" font-size=\"22\" fill=\"white\">Local Ω</text></svg>",
+                "ownerDocument": true
+              },
+              {
+                "width": 240,
+                "height": 100,
+                "complete": true,
+                "sanitized": "true",
+                "blocked": "event handler, <script> element, <foreignObject> element, <p> element, external reference",
+                "mime": "image/svg+xml",
+                "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"100\"><image width=\"240\" height=\"100\"/><rect width=\"240\" height=\"100\" fill=\"#35634c\"/><text x=\"14\" y=\"58\" fill=\"white\" font-size=\"20\">Sanitized local Ω</text></svg>",
+                "ownerDocument": true
+              }
+            ],
+            "errors": [
+              "SVG embed malformed.svg: The file is not well-formed SVG XML with an svg root element."
+            ],
+            "warnings": [
+              {
+                "text": "SVG embed unsafe.svg: removed from display: event handler, <script> element, <foreignObject> element, <p> element, external reference",
+                "readable": true
+              }
+            ],
+            "executed": false,
+            "sourceExact": true
+          }
+        ],
+        "initial": {
+          "id": "679f5f68-4cf9-4b0a-90d7-81c2b1e39399",
+          "path": "SVG embed acceptance.md"
+        },
+        "cleanup": {
+          "sourceExact": true,
+          "ownedClosed": true,
+          "urlsRestored": true
+        }
+      },
+      "preserved": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true
+      },
+      "ports": {
+        "clipboardDescriptorsRestored": true,
+        "systemClipboardUntouched": true,
+        "objectUrlsReleased": true,
+        "knownCanvasDraftsRestored": true
+      },
+      "windowAudit": {
+        "status": "passed",
+        "records": 6,
+        "windows": 3,
+        "show": 0,
+        "focus": 0
+      }
+    }
+  },
+  "newSlidesChecks": 21,
+  "newSvgChecks": 6,
+  "retainedImageChecks": 79,
+  "actualPresentations": 24,
+  "repeatedPopupExitCycles": 9,
+  "windowsAudited": 9,
+  "windowShow": 0,
+  "windowFocus": 0,
+  "individualImageReviews": 41,
+  "reference": {
+    "kind": "Retained default 1.15.1 static JS, not latest-upstream runtime",
+    "appSha256": "31c39502ad7ca49b003ea3fb2fef5889b00160c0290e548e3cc5c6506b8c4d31",
+    "commandOffset": 3125622,
+    "id": "slides:start",
+    "name": "Start presentation",
+    "icon": "lucide-monitor",
+    "fileMenuSection": "view",
+    "fileMenuScope": "Markdown TFile, including file-navigation target without a matching pane",
+    "document": "activeDocument.body",
+    "limits": "No Reveal animation/private API or upstream pixel-equivalence acceptance."
+  },
+  "baseline": "Code/.runtime/ui-slides-ownership-2026-12-28/baseline-opfs-2/view-image-opfs-web-smoke.json",
+  "beforeSource": "03c708ecd01f71407f3876b99344c7e5fd50b21df717a2bfaea1e4a4422be4f6",
+  "receipt": ".runtime/evidence/slides-svg-validated-2026-12-28/receipt.json",
+  "limits": [
+    "Retained default 1.15.1 static reference confirms the Slides command/file-menu/icon/document contract; no fresh latest-upstream runtime or pixel equivalence.",
+    "Existing independent Markdown presentation, not complete Reveal.js animations, notes/transitions/private APIs or all richer embed types.",
+    "Supported local SVG uses the existing bounded viewer sanitizer. Full SVG grammar, sizing, export/interaction and original-native equivalence remain open.",
+    "Trusted renderer keyboard/pointer and DOM focus in hidden/offscreen windows, not physical OS focus, fullscreen, native picker, clipboard or deployment evidence.",
+    "Canvas Undo/Redo seeds use actual model APIs in disposable fixtures without requestSave; source note/deck drafts use trusted typing and Undo, with writable deck carets explicitly placed at the start.",
+    "Retained Graph clipboard writes stop at a declared recording boundary; actual rendering, decoding, Canvas conversion/files/downloads and source/resource preservation remain real."
+  ]
+}

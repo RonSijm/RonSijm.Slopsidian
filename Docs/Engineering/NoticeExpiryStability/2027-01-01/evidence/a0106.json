@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-one-path-private-delta-Root-already-promoted",
+  "issue": "Slopsidian-v16.14.25",
+  "baseline": {
+    "sourceFingerprint": "96a12aec54ba74cdd3b3e2d2d3fccbeec9b5d5952a13cae04806931ac5cde84a",
+    "sourceInputs": 1419,
+    "head": "18bd076ba5cb39a49cebc6e6350c417c1cb02061",
+    "sourcePinCheckedAtPreparation": true
+  },
+  "currentPromotedSource": {
+    "sourceFingerprint": "f4325ad867d48527d74060a62d633751d2764a041ace914f173d7a30af7e379a",
+    "sourceInputs": 1419,
+    "onlyChangedPathFromBaseline": "src/RonSijm.Slopsidian/wwwroot/app.css"
+  },
+  "payloads": [
+    {
+      "relative": "src/RonSijm.Slopsidian/wwwroot/app.css",
+      "before": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\settings-shelf-fix-current-1\\app.before.css",
+        "bytes": 341124,
+        "sha256": "f35a7d3d00750d118a2537bd7ab992798c5d375c7ede2ba4bc1b7fd38f1087b4",
+        "normalizedSha256": "c3a57035f8c3a4a95f67133fe4178c888167ae47df1daf2cd41e5ffb6b8868a1"
+      },
+      "after": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\settings-shelf-fix-current-1\\app.css",
+        "bytes": 341175,
+        "sha256": "28a865aae336c70865b127c0b8ef1bb48b483cdf3f80f03f2564c842986bb4d1",
+        "normalizedSha256": "d10cd4015646a942adf41f2ffbfee25a02b864da775b64dbb438c022a341ea1e"
+      },
+      "exactEdit": {
+        "from": ".modal.mod-has-notice-shelf, dialog[open].mod-has-notice-shelf {",
+        "to": ".modal.mod-has-notice-shelf, dialog[open].mod-has-notice-shelf, dialog.settings-dialog[open].mod-has-notice-shelf {",
+        "count": 1,
+        "reverseRestoresPreimage": true,
+        "addedBytes": 51
+      }
+    }
+  ],
+  "tests": {
+    "scope": "Private actual-stylesheet cascade port only; no browser/layout assertion. Original30production ownership tests are unchanged; two private controls compute actual selector specificity/order and ordinary/closed Settings/generic Modal values.",
+    "test": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\settings-shelf-fix-current-1\\notice-layout.test.mjs",
+      "bytes": 27655,
+      "sha256": "6606187b93b9e308cf2bac766355a39ebfc7c63f9edb76a9cf009441e0610882",
+      "normalizedSha256": "6606187b93b9e308cf2bac766355a39ebfc7c63f9edb76a9cf009441e0610882"
+    },
+    "testPreimage": {
+      "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\settings-shelf-fix-current-1\\notice-layout.before.test.mjs",
+      "bytes": 23216,
+      "sha256": "23ffb445127ff334f4cd58093a78cb7371be51e748de2dfc8dc3653aa11390dd",
+      "normalizedSha256": "23ffb445127ff334f4cd58093a78cb7371be51e748de2dfc8dc3653aa11390dd"
+    },
+    "red": {
+      "exitCode": 1,
+      "tests": 32,
+      "pass": 31,
+      "fail": 1,
+      "css": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\settings-shelf-fix-current-1\\app.before.css",
+        "bytes": 341124,
+        "sha256": "f35a7d3d00750d118a2537bd7ab992798c5d375c7ede2ba4bc1b7fd38f1087b4",
+        "normalizedSha256": "c3a57035f8c3a4a95f67133fe4178c888167ae47df1daf2cd41e5ffb6b8868a1"
+      },
+      "log": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\settings-shelf-fix-current-1\\red-1.log",
+        "bytes": 4634,
+        "sha256": "ecfd2011e897d1d7f3c2cbb415f78c61d4799cb0417c15b681dd627c0513afa1",
+        "normalizedSha256": "b5d72ed4d1780c2ec04fd1139799ebca367fbbb690fc81e861a3d51ecd662e66"
+      }
+    },
+    "green": {
+      "exitCode": 0,
+      "tests": 32,
+      "pass": 32,
+      "fail": 0,
+      "css": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\settings-shelf-fix-current-1\\app.css",
+        "bytes": 341175,
+        "sha256": "28a865aae336c70865b127c0b8ef1bb48b483cdf3f80f03f2564c842986bb4d1",
+        "normalizedSha256": "d10cd4015646a942adf41f2ffbfee25a02b864da775b64dbb438c022a341ea1e"
+      },
+      "log": {
+        "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\settings-shelf-fix-current-1\\green-1.log",
+        "bytes": 3567,
+        "sha256": "be078eb370b54fe882c66bd59bdfb17115bbbe236224c05d3e1bbd0979f86d09",
+        "normalizedSha256": "b709bd892d5b8e02dc5abbad7c99790742550e4c51b89ebaa644a2f3d20fa855"
+      }
+    },
+    "command": {
+      "executable": "C:/Users/Ron/AppData/Local/Programs/GitNexus/node.exe",
+      "arguments": [
+        "--test",
+        "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\settings-shelf-fix-current-1\\notice-layout.test.mjs"
+      ],
+      "workingDirectory": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code",
+      "environment": "SLOPSIDIAN_NOTICE_CSS points to the declared preimage/candidate; same test bytes",
+      "login": false
+    },
+    "promoteTest": false
+  },
+  "collectorCorrection": {
+    "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-context-menus-2026-12-30d\\.runtime\\context-formatting\\notice-geometry-d4-collector-correction-2.json",
+    "bytes": 6725,
+    "sha256": "488aecc0f8f4258e5205aa07e85a98d99ebe9335dad50fef4c5c90f18107564d",
+    "normalizedSha256": "488aecc0f8f4258e5205aa07e85a98d99ebe9335dad50fef4c5c90f18107564d"
+  },
+  "noticeProductionUnchanged": "025e4c66b96be811962bc7fbfcb649540a6645fbd7f14c95babda9d52149b827",
+  "preservedUserPackagingPaths": "All five user packaging-retention paths are unchanged from96a12aec; current1419-source comparison differs only atCSS.",
+  "runtimeAcceptance": "Pending fresh Root package/source readiness and GO.13cases only; real default5sNotice expiry/removal, visible bounded shelf and stable exact action/oldhit, exact trusted safe-action delivery, no Create/note writes, unchanged strict hidden/unfocused normal10s exit.",
+  "actors": 0,
+  "mainWritesByThisRole": 0
+}

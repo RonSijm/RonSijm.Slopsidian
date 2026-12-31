@@ -1,0 +1,1 @@
+function(t){return t.setValue(e.app.vault.getConfig("rightToLeft")).onChange((function(t){return e.app.vault.setConfig("rightToLeft",t)}))}

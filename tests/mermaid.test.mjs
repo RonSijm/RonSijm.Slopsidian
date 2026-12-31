@@ -55,12 +55,15 @@ test("The native renderer asset permits only same-origin embedding and carries a
     const rootPage = await host.request("/");
     assert.match(rootPage.headers.get("content-security-policy"), /frame-ancestors 'none'/);
     assert.match(rootPage.headers.get("content-security-policy"), /worker-src 'self' blob:;/);
+    await rootPage.arrayBuffer();
     const frame = await host.request("/mermaid-frame.html"); assert.equal(frame.status, 200);
     assert.match(frame.headers.get("content-security-policy"), /frame-ancestors 'self'/);
     const html = await frame.text();
     assert.match(html, /connect-src 'none'/); assert.match(html, /script-src 'self'/);
     assert.match(html, /worker-src 'none'/);
     assert.match(html, /js\/mermaid-frame.js/); assert.ok(!/https?:\/\//.test(html));
-    assert.equal((await host.request("/js/mermaid-frame.js")).status, 200);
+    const renderer = await host.request("/js/mermaid-frame.js");
+    assert.equal(renderer.status, 200);
+    await renderer.arrayBuffer();
   } finally { await host.stop(); }
 });

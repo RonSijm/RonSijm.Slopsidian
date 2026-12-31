@@ -1,0 +1,1584 @@
+{
+  "status": "passed",
+  "issue": "Slopsidian-v16.14.15",
+  "parentsRemainOpen": [
+    "Slopsidian-v16.14",
+    "Slopsidian-tyv.21",
+    "Slopsidian-17l.41"
+  ],
+  "sourceFingerprint": "7278bc57d759db5f1e3be900267d9daf9efbb2ba945193ed0ace2262a64086cc",
+  "sourceInputs": 1183,
+  "added": [
+    "client/bookmark-view-actions.ts",
+    "tools/bookmark-view-actions-scenarios.mjs"
+  ],
+  "changed": [
+    "client/bookmarks.ts",
+    "client/web-viewer.ts",
+    "tests/bookmark-file-actions.test.mjs",
+    "tests/bookmarks.test.mjs",
+    "tests/web-pane-menu.test.mjs",
+    "tools/bookmark-file-actions-scenarios.mjs",
+    "tools/document-actions-web-smoke.mjs",
+    "tools/settings-web-smoke.mjs",
+    "tools/smoke.mjs"
+  ],
+  "defaultModules": 293,
+  "defaultTests": {
+    "tests": 5732,
+    "pass": 5732,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "githubTests": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "focusedTests": {
+    "tests": 47,
+    "pass": 47,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "focusedModules": 3,
+  "buildSteps": [
+    {
+      "name": "typecheck",
+      "exitCode": 0
+    },
+    {
+      "name": "ui",
+      "exitCode": 0
+    },
+    {
+      "name": "native",
+      "exitCode": 0
+    },
+    {
+      "name": "wasm",
+      "exitCode": 0
+    },
+    {
+      "name": "verify-web",
+      "exitCode": 0
+    }
+  ],
+  "totalUiChecks": 90,
+  "newBookmarkViewChecks": 20,
+  "retainedFileBookmarkChecks": 16,
+  "nativeChecks": 69,
+  "opfsChecks": 12,
+  "readonlyChecks": 9,
+  "windowCount": 6,
+  "windowShow": 0,
+  "windowFocus": 0,
+  "beforeImages": 2,
+  "currentImages": 19,
+  "individuallyReviewedImages": 21,
+  "actualSavedJson": [
+    {
+      "label": "bookmark-view-graph-main-saved",
+      "path": "Docs/Engineering/BookmarkViewActions/2026-12-28/candidate-4/native-bookmark-view-graph-main-saved.json",
+      "sha256": "4b601306875fd31dc86dcccf830d9bd8fc3854c557485b9cd1bbf10cd159e2da",
+      "bytes": 1277,
+      "host": "native",
+      "source": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-bookmark-view-actions-2026-12-28\\candidate-4-native\\bookmark-view-graph-main-saved.json"
+    },
+    {
+      "label": "bookmark-view-graph-popup-saved",
+      "path": "Docs/Engineering/BookmarkViewActions/2026-12-28/candidate-4/native-bookmark-view-graph-popup-saved.json",
+      "sha256": "74cc9a2047bce813c6586d8e6f5fe1e7ee325e32e9dc2c3b9ab56adf4fc27201",
+      "bytes": 2122,
+      "host": "native",
+      "source": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-bookmark-view-actions-2026-12-28\\candidate-4-native\\bookmark-view-graph-popup-saved.json"
+    },
+    {
+      "label": "bookmark-view-web-main-edited",
+      "path": "Docs/Engineering/BookmarkViewActions/2026-12-28/candidate-4/native-bookmark-view-web-main-edited.json",
+      "sha256": "9e5420764ba3d24c656faad42292671548aed7ecb24b3a42048b6aceb5d6a1bf",
+      "bytes": 2288,
+      "host": "native",
+      "source": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-bookmark-view-actions-2026-12-28\\candidate-4-native\\bookmark-view-web-main-edited.json"
+    },
+    {
+      "label": "bookmark-view-web-popup-saved",
+      "path": "Docs/Engineering/BookmarkViewActions/2026-12-28/candidate-4/native-bookmark-view-web-popup-saved.json",
+      "sha256": "3e99297aa17a83cd82d707a8cba6b1673b583c78ff9eab319d38649d4f188848",
+      "bytes": 2287,
+      "host": "native",
+      "source": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-bookmark-view-actions-2026-12-28\\candidate-4-native\\bookmark-view-web-popup-saved.json"
+    },
+    {
+      "label": "bookmark-view-graph-main-saved",
+      "path": "Docs/Engineering/BookmarkViewActions/2026-12-28/candidate-4/opfs-bookmark-view-graph-main-saved.json",
+      "sha256": "25605eea647e2005f999396dbf4b208b59002cf958894bb586030dee1553629b",
+      "bytes": 1219,
+      "host": "opfs",
+      "source": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-bookmark-view-actions-2026-12-28\\candidate-4-opfs\\bookmark-view-graph-main-saved.json"
+    },
+    {
+      "label": "bookmark-view-graph-popup-saved",
+      "path": "Docs/Engineering/BookmarkViewActions/2026-12-28/candidate-4/opfs-bookmark-view-graph-popup-saved.json",
+      "sha256": "322ec0e8273a8df488617d58c9f32c1f004a53c5eb0659991128dc11fd41cecb",
+      "bytes": 2031,
+      "host": "opfs",
+      "source": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-bookmark-view-actions-2026-12-28\\candidate-4-opfs\\bookmark-view-graph-popup-saved.json"
+    }
+  ],
+  "processesAudited": 15,
+  "reference": {
+    "kind": "Retained default 1.15.1 static JS; not fresh latest-upstream runtime",
+    "appSha256": "31c39502ad7ca49b003ea3fb2fef5889b00160c0290e548e3cc5c6506b8c4d31",
+    "anchors": [
+      {
+        "needle": "function Rf(",
+        "offset": 2608982
+      },
+      {
+        "needle": "findBookmarkByView(e){",
+        "offset": 2821470
+      },
+      {
+        "needle": "onLeafMenu(e,i){if(i.view instanceof Kc)",
+        "offset": 2827567
+      },
+      {
+        "needle": "updateTabHeaders(){",
+        "offset": 2821752
+      }
+    ],
+    "behavior": {
+      "graph": "Leaf-menu Bookmark captures options and always creates an independent graph item; no options-based identity lookup or filled Graph header.",
+      "web": "Leaf-menu Bookmark/Edit bookmark and filled header use exact URL and last cached matching URL item.",
+      "commands": "Current-view command edits existing file/URL items before creating graph/search/file/URL targets. Remove current view applies only where the reference can find an existing item."
+    },
+    "limits": "No copied upstream implementation or new native/private/physical/platform equivalence claim."
+  },
+  "observations": {
+    "native": {
+      "status": "passed",
+      "bookmarkViews": {
+        "status": "passed",
+        "host": "desktop",
+        "checks": [
+          "Actual inactive Graph tab offers one painted Bookmark action for its own options without activating or changing the independent peer.",
+          "Keyboard-opened Graph Bookmark saves exact captured options and unknown configuration fields; an existing Graph snapshot does not invent an Edit action or filled Graph header.",
+          "Actual inactive popup Graph Bookmark opens and saves its fixed-target title-focused dialog in that popup, preserving the main peer and independent Graph snapshots.",
+          "Actual popup Graph menus retain painted, contained Bookmark controls in transient light mode at 420px; theme and viewport changes preserve the independent editor.",
+          "A genuinely hidden Graph tab omits the pane-specific Bookmark contribution and retains its ordinary tab menu.",
+          "Actual native Web Bookmark captures its committed URL/title; the saved filled header opens Edit without peer activation, and real saving updates the one URL item with exact persisted JSON.",
+          "Actual current-view command edits the existing URL instead of duplicating it; the removal command uses its real review and hides the header only after acknowledged removal.",
+          "Actual inactive popup Web Bookmark and filled-header Edit retain the popup's own committed URL/document while main has no dialog and the independent draft stays exact.",
+          "Actual reviewed removals restore all original bookmark items/unknown fields; only acknowledged synthetic configuration bytes are restored before the real provider reloads, preserving exact source bytes and independent drafts."
+        ],
+        "menus": [
+          {
+            "label": "bookmark-view-graph-main-dark",
+            "tag": "BUTTON",
+            "title": "Bookmark...",
+            "disabled": false,
+            "icon": true,
+            "count": 1,
+            "contained": true
+          },
+          {
+            "label": "bookmark-view-graph-main-keyboard",
+            "tag": "BUTTON",
+            "title": "Bookmark...",
+            "disabled": false,
+            "icon": true,
+            "count": 1,
+            "contained": true
+          },
+          {
+            "label": "bookmark-view-graph-new-snapshot",
+            "tag": "BUTTON",
+            "title": "Bookmark...",
+            "disabled": false,
+            "icon": true,
+            "count": 1,
+            "contained": true
+          },
+          {
+            "label": "bookmark-view-graph-popup-dark",
+            "tag": "BUTTON",
+            "title": "Bookmark...",
+            "disabled": false,
+            "icon": true,
+            "count": 1,
+            "contained": true
+          },
+          {
+            "label": "bookmark-view-graph-popup-light-narrow",
+            "tag": "BUTTON",
+            "title": "Bookmark...",
+            "disabled": false,
+            "icon": true,
+            "count": 1,
+            "contained": true
+          },
+          {
+            "label": "bookmark-view-web-main-menu",
+            "tag": "BUTTON",
+            "title": "Bookmark...",
+            "disabled": false,
+            "icon": true,
+            "count": 1,
+            "contained": true
+          },
+          {
+            "label": "bookmark-view-web-popup-menu",
+            "tag": "BUTTON",
+            "title": "Bookmark...",
+            "disabled": false,
+            "icon": true,
+            "count": 1,
+            "contained": true
+          }
+        ],
+        "products": [
+          {
+            "label": "bookmark-view-graph-main-saved",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-bookmark-view-actions-2026-12-28\\candidate-4-native\\bookmark-view-graph-main-saved.json",
+            "sha256": "4b601306875fd31dc86dcccf830d9bd8fc3854c557485b9cd1bbf10cd159e2da",
+            "bytes": 1277
+          },
+          {
+            "label": "bookmark-view-graph-popup-saved",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-bookmark-view-actions-2026-12-28\\candidate-4-native\\bookmark-view-graph-popup-saved.json",
+            "sha256": "74cc9a2047bce813c6586d8e6f5fe1e7ee325e32e9dc2c3b9ab56adf4fc27201",
+            "bytes": 2122
+          },
+          {
+            "label": "bookmark-view-web-main-edited",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-bookmark-view-actions-2026-12-28\\candidate-4-native\\bookmark-view-web-main-edited.json",
+            "sha256": "9e5420764ba3d24c656faad42292671548aed7ecb24b3a42048b6aceb5d6a1bf",
+            "bytes": 2288
+          },
+          {
+            "label": "bookmark-view-web-popup-saved",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-bookmark-view-actions-2026-12-28\\candidate-4-native\\bookmark-view-web-popup-saved.json",
+            "sha256": "3e99297aa17a83cd82d707a8cba6b1673b583c78ff9eab319d38649d4f188848",
+            "bytes": 2287
+          }
+        ],
+        "limits": [
+          "Synthetic local fixtures; trusted CDP input in hidden/offscreen/unfocused application windows.",
+          "Graph runs use actual native/OPFS/cached-read-only storage. Native Web uses an owned local HTTP page and real native guests; WASM has no native Web provider.",
+          "No OS clipboard, picker, external-browser launch, physical input or fresh latest-upstream equivalence claim."
+        ],
+        "initial": {
+          "graph": "99c87cc2-f007-44bc-ae7c-7c1db18e37e7",
+          "peer": "37ad4e50-2092-47a0-9151-61710d2a6bed",
+          "source": "138f2c7c-003d-4a40-82f9-37a013d1ec5f",
+          "readOnly": false,
+          "options": {
+            "search": "",
+            "showAttachments": true,
+            "showOrphans": true,
+            "colorGroups": [],
+            "showTags": false,
+            "hideUnresolved": false,
+            "localJumps": 1,
+            "localBacklinks": true,
+            "localForelinks": true,
+            "localInterlinks": false,
+            "showArrow": false,
+            "textFadeMultiplier": 0,
+            "nodeSizeMultiplier": 1,
+            "lineSizeMultiplier": 1,
+            "centerStrength": 0.5,
+            "repelStrength": 10,
+            "linkStrength": 1,
+            "linkDistance": 250,
+            "collapse-filter": false,
+            "collapse-color-groups": true,
+            "collapse-display": true,
+            "collapse-forces": true
+          },
+          "popupName": null
+        },
+        "peer": {
+          "dirty": true,
+          "undo": 1,
+          "redo": 0
+        },
+        "popup": {
+          "id": "36342aa7-8a25-4558-a0a9-62f05feb532e",
+          "name": "slopsidian-popout-a79d6b90-a3b6-48ee-8f94-c99eaae4cef3"
+        },
+        "cover": "b10b9d19-cd85-47c7-b60f-ad72dbd93225",
+        "web": {
+          "id": "30efb2c2-7363-45e4-a19c-aa155d7c1d2f"
+        },
+        "organizer": "cbcbbf4c-de27-4b2f-b4f7-2a03da68ade6",
+        "configuration": {
+          "before": "50b0e451fbc0f85838a7f669eea8fb802e2495f6adb0a8ea2d72c28eeaf94794",
+          "afterReviewedRemovals": "88ee4a6e1e91a79498d3f61691b4fe63e03c155edb3dde3021587c4ff50df35f",
+          "logicalDataExact": true,
+          "physicalRestoreNeeded": true,
+          "physicalBytesRestored": true
+        },
+        "cleanup": {
+          "originalsExact": true,
+          "sourceContentsExact": true,
+          "bookmarkDataExact": true,
+          "layoutExact": true,
+          "recentsExact": true,
+          "activeExact": true,
+          "ownedClosed": true,
+          "themeRestored": true,
+          "popupReleaseAcknowledged": true
+        },
+        "realmAudit": {
+          "restored": true,
+          "records": [
+            {
+              "name": "slopsidian-popout-a79d6b90-a3b6-48ee-8f94-c99eaae4cef3",
+              "errors": [],
+              "pageHidden": true
+            }
+          ]
+        }
+      },
+      "retainedFileBookmarks": [
+        "The visible pinned nonactive file tab receives exactly its own Bookmark row and painted icon without activation; an existing saved file alone displays the filled header indicator.",
+        "Keyboard context dispatch opens a title-focused fixed-file dialog; trusted title/group controls save the actual offered file in the existing group and expose its filled header indicator without activating it.",
+        "Existing file/header entry points open Edit bookmark, cancellation preserves the exact configuration version, and a later save edits the same item/creation identity without duplicating it.",
+        "The real Files folder context routes Bookmark to the selected non-root folder with its own type/path; the read-only counterpart remains disabled.",
+        "Light and 420px states keep the actual contextual menu or edit dialog within the viewport, with no full mobile or OS foreground claim.",
+        "Actual reviewed bookmark removals restore all original logical items/unknown fields; only acknowledged synthetic configuration bytes are restored before the real provider reloads."
+      ],
+      "errors": 0,
+      "windowAudit": {
+        "mode": "background",
+        "offscreenRendering": true,
+        "nativeWindowFocusTested": false,
+        "rendererFocusEmulation": true,
+        "suppressedActivations": 272,
+        "states": [
+          {
+            "id": 1,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-28T04:45:35.202Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 2,
+            "title": "Slopsidian",
+            "reason": "created",
+            "background": true,
+            "at": "2026-12-28T04:45:51.260Z",
+            "destroyed": false,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 2,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-28T04:45:56.502Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          },
+          {
+            "id": 1,
+            "title": "Slopsidian",
+            "reason": "closed",
+            "background": true,
+            "at": "2026-12-28T04:45:56.737Z",
+            "destroyed": true,
+            "isVisible": false,
+            "isFocused": false,
+            "events": {
+              "show": 0,
+              "hide": 0,
+              "focus": 0,
+              "blur": 0
+            }
+          }
+        ]
+      },
+      "shutdown": {
+        "exitCode": 0,
+        "signal": null
+      }
+    },
+    "opfs": {
+      "status": "passed",
+      "bookmarkViews": {
+        "status": "passed",
+        "host": "browser-writable-opfs",
+        "checks": [
+          "Actual inactive Graph tab offers one painted Bookmark action for its own options without activating or changing the independent peer.",
+          "Keyboard-opened Graph Bookmark saves exact captured options and unknown configuration fields; an existing Graph snapshot does not invent an Edit action or filled Graph header.",
+          "Actual inactive popup Graph Bookmark opens and saves its fixed-target title-focused dialog in that popup, preserving the main peer and independent Graph snapshots.",
+          "Actual popup Graph menus retain painted, contained Bookmark controls in transient light mode at 420px; theme and viewport changes preserve the independent editor.",
+          "A genuinely hidden Graph tab omits the pane-specific Bookmark contribution and retains its ordinary tab menu.",
+          "Actual reviewed removals restore all original bookmark items/unknown fields; only acknowledged synthetic configuration bytes are restored before the real provider reloads, preserving exact source bytes and independent drafts."
+        ],
+        "menus": [
+          {
+            "label": "bookmark-view-graph-main-dark",
+            "tag": "BUTTON",
+            "title": "Bookmark...",
+            "disabled": false,
+            "icon": true,
+            "count": 1,
+            "contained": true
+          },
+          {
+            "label": "bookmark-view-graph-main-keyboard",
+            "tag": "BUTTON",
+            "title": "Bookmark...",
+            "disabled": false,
+            "icon": true,
+            "count": 1,
+            "contained": true
+          },
+          {
+            "label": "bookmark-view-graph-new-snapshot",
+            "tag": "BUTTON",
+            "title": "Bookmark...",
+            "disabled": false,
+            "icon": true,
+            "count": 1,
+            "contained": true
+          },
+          {
+            "label": "bookmark-view-graph-popup-dark",
+            "tag": "BUTTON",
+            "title": "Bookmark...",
+            "disabled": false,
+            "icon": true,
+            "count": 1,
+            "contained": true
+          },
+          {
+            "label": "bookmark-view-graph-popup-light-narrow",
+            "tag": "BUTTON",
+            "title": "Bookmark...",
+            "disabled": false,
+            "icon": true,
+            "count": 1,
+            "contained": true
+          }
+        ],
+        "products": [
+          {
+            "label": "bookmark-view-graph-main-saved",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-bookmark-view-actions-2026-12-28\\candidate-4-opfs\\bookmark-view-graph-main-saved.json",
+            "sha256": "25605eea647e2005f999396dbf4b208b59002cf958894bb586030dee1553629b",
+            "bytes": 1219
+          },
+          {
+            "label": "bookmark-view-graph-popup-saved",
+            "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-bookmark-view-actions-2026-12-28\\candidate-4-opfs\\bookmark-view-graph-popup-saved.json",
+            "sha256": "322ec0e8273a8df488617d58c9f32c1f004a53c5eb0659991128dc11fd41cecb",
+            "bytes": 2031
+          }
+        ],
+        "limits": [
+          "Synthetic local fixtures; trusted CDP input in hidden/offscreen/unfocused application windows.",
+          "Graph runs use actual native/OPFS/cached-read-only storage. Native Web uses an owned local HTTP page and real native guests; WASM has no native Web provider.",
+          "No OS clipboard, picker, external-browser launch, physical input or fresh latest-upstream equivalence claim."
+        ],
+        "initial": {
+          "graph": "df01cfa7-d9e5-4f22-aeb6-55979416c952",
+          "peer": "bffa37bc-42e2-47c6-9ed0-3f552a330e6f",
+          "source": "490aae26-c3b9-45d8-b081-74cd3253498f",
+          "readOnly": false,
+          "options": {
+            "search": "",
+            "showAttachments": true,
+            "showOrphans": true,
+            "colorGroups": [],
+            "showTags": false,
+            "hideUnresolved": false,
+            "localJumps": 1,
+            "localBacklinks": true,
+            "localForelinks": true,
+            "localInterlinks": false,
+            "showArrow": false,
+            "textFadeMultiplier": 0,
+            "nodeSizeMultiplier": 1,
+            "lineSizeMultiplier": 1,
+            "centerStrength": 0.5,
+            "repelStrength": 10,
+            "linkStrength": 1,
+            "linkDistance": 250,
+            "collapse-filter": false,
+            "collapse-color-groups": true,
+            "collapse-display": true,
+            "collapse-forces": true
+          },
+          "popupName": null
+        },
+        "peer": {
+          "dirty": true,
+          "undo": 1,
+          "redo": 0
+        },
+        "popup": {
+          "id": "8f30823b-f85d-4e27-b396-0dd43083ebbb",
+          "name": "slopsidian-popout-dfa513fe-9dda-4c2c-b89a-08082e1846fe"
+        },
+        "cover": "da378613-dc18-4b74-86a3-36dd58577d71",
+        "organizer": "af812e01-1cae-476c-b660-32f48cab2767",
+        "configuration": {
+          "before": "50b0e451fbc0f85838a7f669eea8fb802e2495f6adb0a8ea2d72c28eeaf94794",
+          "afterReviewedRemovals": "bb76b479ac95a2c51bef1eb7ab572e6b429281a76b2111d4326793096bb9ce8e",
+          "logicalDataExact": true,
+          "physicalRestoreNeeded": true,
+          "physicalBytesRestored": true
+        },
+        "cleanup": {
+          "originalsExact": true,
+          "sourceContentsExact": true,
+          "bookmarkDataExact": true,
+          "layoutExact": true,
+          "recentsExact": true,
+          "activeExact": true,
+          "ownedClosed": true,
+          "themeRestored": true,
+          "popupReleaseAcknowledged": true
+        },
+        "realmAudit": {
+          "restored": true,
+          "records": [
+            {
+              "name": "slopsidian-popout-dfa513fe-9dda-4c2c-b89a-08082e1846fe",
+              "errors": [],
+              "pageHidden": true
+            }
+          ]
+        }
+      },
+      "retainedFileBookmarks": [
+        "The visible pinned nonactive file tab receives exactly its own Bookmark row and painted icon without activation; an existing saved file alone displays the filled header indicator.",
+        "Keyboard context dispatch opens a title-focused fixed-file dialog; trusted title/group controls save the actual offered file in the existing group and expose its filled header indicator without activating it.",
+        "Existing file/header entry points open Edit bookmark, cancellation preserves the exact configuration version, and a later save edits the same item/creation identity without duplicating it.",
+        "The real Files folder context routes Bookmark to the selected non-root folder with its own type/path; the read-only counterpart remains disabled.",
+        "Light and 420px states keep the actual contextual menu or edit dialog within the viewport, with no full mobile or OS foreground claim.",
+        "Actual reviewed bookmark removals restore all original logical items/unknown fields; only acknowledged synthetic configuration bytes are restored before the real provider reloads."
+      ],
+      "errors": 0,
+      "windowAudit": {
+        "status": "passed",
+        "records": 4,
+        "windows": 2,
+        "show": 0,
+        "focus": 0
+      },
+      "shutdown": {
+        "exitCode": 0,
+        "signal": null,
+        "forced": false,
+        "quit": {
+          "drain": {
+            "app": true,
+            "lifecycle": [
+              {
+                "name": "workspace",
+                "idle": true
+              },
+              {
+                "name": "configuration",
+                "idle": true
+              }
+            ],
+            "polls": 0,
+            "drained": true,
+            "opfsCleanup": {
+              "installed": true,
+              "preparedClose": true,
+              "watchersCleared": true,
+              "sameEntry": true,
+              "directoryRemoved": true,
+              "storedHandleRemoved": true,
+              "chooserRestored": true
+            }
+          },
+          "committed": true,
+          "acknowledged": true,
+          "exited": true,
+          "forced": false,
+          "early": false,
+          "deadlineHit": false,
+          "requestError": null
+        },
+        "rejected": null
+      },
+      "storagePreservation": {
+        "kind": "real OPFS",
+        "sentinel": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\document-actions-web-fixture-ZmEHlS\\opfs-vault-sentinel",
+        "opfsName": "Document-actions-119bd97b-dbfe-4887-803b-3710bcedd467",
+        "inputs": [
+          {
+            "path": "Welcome.md",
+            "bytes": 44,
+            "sha256": "2c314efbe1d3cffdc3f33057b51c19dd874970992884b72270bf5369627421e3",
+            "base64": "77u/IyBXZWxjb21lDQoNClJlYWwgd3JpdGFibGUgT1BGUyBzb3VyY2UuDQo="
+          },
+          {
+            "path": "CRLF.md",
+            "bytes": 53,
+            "sha256": "be604abdaf12ab225ed1e278a2be6355ee7c27f987c161ea8b318f1177c3ba3b",
+            "base64": "77u/IyBDUkxGIG5vdGUgzrvwn5iADQoNCktlZXAgZXhhY3Qgb3JpZ2luYWwgYnl0ZXMuDQo="
+          },
+          {
+            "path": "Attachment.bin",
+            "bytes": 4,
+            "sha256": "d7c309cb895033e0b0ecab1093e0769f48ae8f59552dc1161f41910e04080cd7",
+            "base64": "/wCACQ=="
+          },
+          {
+            "path": ".obsidian/app.json",
+            "bytes": 134,
+            "sha256": "313b16826c526340dbbed39b92669e9ad059be1ede8a3b4ac4ce30ac65fdcbf4",
+            "base64": "eyJzZXR0aW5nc1BvcG91dFdpbmRvdyI6ZmFsc2UsImxpdmVQcmV2aWV3Ijp0cnVlLCJhdXRvQ29udmVydEh0bWwiOnRydWUsIm9wZnNVbmtub3duIjp7ImtlZXAiOltmYWxzZSwizrsiXX0sIm1hcmtkb3duQXV0b3NhdmUiOmZhbHNlfQo="
+          },
+          {
+            "path": ".obsidian/appearance.json",
+            "bytes": 49,
+            "sha256": "fc5eb9e2702896beeea1ff066ef4bca34319358f343098b0d73c3d008eadf814",
+            "base64": "eyJ0aGVtZSI6Im9ic2lkaWFuIiwib3Bmc1Vua25vd24iOnsia2VlcCI6dHJ1ZX19Cg=="
+          },
+          {
+            "path": ".obsidian/community-plugins.json",
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "base64": "W10K"
+          },
+          {
+            "path": ".obsidian/core-plugins.json",
+            "bytes": 154,
+            "sha256": "57f808b0000e7fcaac9c368980619a35631312dc4755d12add071e067c37b62b",
+            "base64": "WyJmaWxlLWV4cGxvcmVyIiwiZ2xvYmFsLXNlYXJjaCIsInN3aXRjaGVyIiwiY29tbWFuZC1wYWxldHRlIiwiZ3JhcGgiLCJiYWNrbGluayIsIm91dGdvaW5nLWxpbmsiLCJvdXRsaW5lIiwiYm9va21hcmtzIiwid29yZC1jb3VudCIsInByb3BlcnRpZXMiLCJiYXNlcyJdCg=="
+          },
+          {
+            "path": "Bookmark view peer.md",
+            "bytes": 59,
+            "sha256": "e331585f957b0153b56b2244643ea9579c1dd1d747b1e6bb00f40acd2c577853",
+            "base64": "IyBJbmRlcGVuZGVudCBib29rbWFyayBwZWVyIM6pCgpPcmlnaW5hbCBzdG9yZWQgcGVlciB0ZXh0Lgo="
+          },
+          {
+            "path": "Bookmark folder/Child.md",
+            "bytes": 24,
+            "sha256": "362c3913081aab45ca794ebf77de727d50cff2f9fc2c72419d5b08443d61764c",
+            "base64": "IyBTeW50aGV0aWMgZm9sZGVyIG5vdGUK"
+          },
+          {
+            "path": ".obsidian/bookmarks.json",
+            "bytes": 409,
+            "sha256": "50b0e451fbc0f85838a7f669eea8fb802e2495f6adb0a8ea2d72c28eeaf94794",
+            "base64": "ewogICJpdGVtcyI6IFsKICAgIHsKICAgICAgInR5cGUiOiAiZ3JvdXAiLAogICAgICAidGl0bGUiOiAiUGlubmVkIiwKICAgICAgImN0aW1lIjogMSwKICAgICAgIml0ZW1zIjogWwogICAgICAgIHsKICAgICAgICAgICJ0eXBlIjogImZpbGUiLAogICAgICAgICAgInBhdGgiOiAiV2VsY29tZS5tZCIsCiAgICAgICAgICAidGl0bGUiOiAiU2F2ZWQgV2VsY29tZSIsCiAgICAgICAgICAiY3RpbWUiOiAyLAogICAgICAgICAgImZ1dHVyZSI6IHsKICAgICAgICAgICAgImtlZXAiOiBbCiAgICAgICAgICAgICAgMSwKICAgICAgICAgICAgICBmYWxzZQogICAgICAgICAgICBdCiAgICAgICAgICB9CiAgICAgICAgfQogICAgICBdCiAgICB9CiAgXSwKICAiZnV0dXJlIjogewogICAgImtlZXAiOiAib3JpZ2luYWwiCiAgfQp9Cg=="
+          }
+        ],
+        "before": {
+          "files": [
+            {
+              "path": ".obsidian/app.json",
+              "bytes": 134,
+              "sha256": "313b16826c526340dbbed39b92669e9ad059be1ede8a3b4ac4ce30ac65fdcbf4"
+            },
+            {
+              "path": ".obsidian/appearance.json",
+              "bytes": 49,
+              "sha256": "fc5eb9e2702896beeea1ff066ef4bca34319358f343098b0d73c3d008eadf814"
+            },
+            {
+              "path": ".obsidian/bookmarks.json",
+              "bytes": 409,
+              "sha256": "50b0e451fbc0f85838a7f669eea8fb802e2495f6adb0a8ea2d72c28eeaf94794"
+            },
+            {
+              "path": ".obsidian/community-plugins.json",
+              "bytes": 3,
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": ".obsidian/core-plugins.json",
+              "bytes": 154,
+              "sha256": "57f808b0000e7fcaac9c368980619a35631312dc4755d12add071e067c37b62b"
+            },
+            {
+              "path": ".obsidian/vault-dotnet-workspace.json",
+              "bytes": 2189,
+              "sha256": "5a0edf85dfdc848e9504492331c6baae1b9cdb090ae7412cf843e372e7a742ed"
+            },
+            {
+              "path": "Attachment.bin",
+              "bytes": 4,
+              "sha256": "d7c309cb895033e0b0ecab1093e0769f48ae8f59552dc1161f41910e04080cd7"
+            },
+            {
+              "path": "Bookmark folder/Child.md",
+              "bytes": 24,
+              "sha256": "362c3913081aab45ca794ebf77de727d50cff2f9fc2c72419d5b08443d61764c"
+            },
+            {
+              "path": "Bookmark view peer.md",
+              "bytes": 59,
+              "sha256": "e331585f957b0153b56b2244643ea9579c1dd1d747b1e6bb00f40acd2c577853"
+            },
+            {
+              "path": "CRLF.md",
+              "bytes": 53,
+              "sha256": "be604abdaf12ab225ed1e278a2be6355ee7c27f987c161ea8b318f1177c3ba3b"
+            },
+            {
+              "path": "Welcome.md",
+              "bytes": 44,
+              "sha256": "2c314efbe1d3cffdc3f33057b51c19dd874970992884b72270bf5369627421e3"
+            }
+          ],
+          "folders": [
+            ".obsidian",
+            "Bookmark folder"
+          ]
+        },
+        "layout": "{\"version\":1,\"main\":{\"id\":\"d11d0f10-55ac-4fa4-94b0-ccb7e34e62ed\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"5851b114-ea27-49aa-bd2e-9ca1d5ec333e\",\"type\":\"tabs\",\"children\":[{\"id\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-navigation\":{\"lastMainLeaf\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"lastFile\":\"Welcome.md\"}}}",
+        "originalOwnerProofBefore": {
+          "current": true,
+          "tree": true,
+          "active": true,
+          "leaves": true,
+          "sessions": true
+        },
+        "workspaceSerialization": {
+          "path": ".obsidian/vault-dotnet-workspace.json",
+          "excludedFromExactByteComparison": ".obsidian/vault-dotnet-workspace.json",
+          "before": {
+            "path": ".obsidian/vault-dotnet-workspace.json",
+            "bytes": 2189,
+            "sha256": "5a0edf85dfdc848e9504492331c6baae1b9cdb090ae7412cf843e372e7a742ed",
+            "base64": "ewogICJ2ZXJzaW9uIjogMSwKICAibWFpbiI6IHsKICAgICJpZCI6ICJkMTFkMGYxMC01NWFjLTRmYTQtOTRiMC1jY2I3ZTM0ZTYyZWQiLAogICAgInR5cGUiOiAic3BsaXQiLAogICAgImRpcmVjdGlvbiI6ICJ2ZXJ0aWNhbCIsCiAgICAiY2hpbGRyZW4iOiBbCiAgICAgIHsKICAgICAgICAiaWQiOiAiNTg1MWIxMTQtZWEyNy00OWFhLWJkMmUtOWNhMWQ1ZWMzMzNlIiwKICAgICAgICAidHlwZSI6ICJ0YWJzIiwKICAgICAgICAiY2hpbGRyZW4iOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJpZCI6ICJhNjFhOTk3OC1mZDQwLTRjYzctYjE3OC1lYjYxZjdjNTQ2ZmEiLAogICAgICAgICAgICAidHlwZSI6ICJsZWFmIiwKICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICJ0eXBlIjogIm1hcmtkb3duIiwKICAgICAgICAgICAgICAic3RhdGUiOiB7CiAgICAgICAgICAgICAgICAiZmlsZSI6ICJXZWxjb21lLm1kIiwKICAgICAgICAgICAgICAgICJtb2RlIjogInNvdXJjZSIsCiAgICAgICAgICAgICAgICAic291cmNlIjogZmFsc2UKICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICJwaW5uZWQiOiBmYWxzZQogICAgICAgICAgICB9CiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiY3VycmVudFRhYiI6IDAKICAgICAgfQogICAgXQogIH0sCiAgImFjdGl2ZSI6ICJhNjFhOTk3OC1mZDQwLTRjYzctYjE3OC1lYjYxZjdjNTQ2ZmEiLAogICJsZWZ0IjogewogICAgIndpZHRoIjogMzAwLAogICAgImNvbGxhcHNlZCI6IGZhbHNlCiAgfSwKICAicmlnaHQiOiB7CiAgICAid2lkdGgiOiAzMDAsCiAgICAiY29sbGFwc2VkIjogdHJ1ZQogIH0sCiAgInZpZXdzIjogewogICAgIndvcmtzcGFjZS1oaXN0b3J5IjogewogICAgICAidmVyc2lvbiI6IDEsCiAgICAgICJsZWF2ZXMiOiB7CiAgICAgICAgImE2MWE5OTc4LWZkNDAtNGNjNy1iMTc4LWViNjFmN2M1NDZmYSI6IHsKICAgICAgICAgICJpbmRleCI6IDAsCiAgICAgICAgICAiZW50cmllcyI6IFsKICAgICAgICAgICAgewogICAgICAgICAgICAgICJ0aXRsZSI6ICJXZWxjb21lIiwKICAgICAgICAgICAgICAiaWNvbiI6ICJmaWxlIiwKICAgICAgICAgICAgICAidHlwZSI6ICJtYXJrZG93biIsCiAgICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICAgImZpbGUiOiAiV2VsY29tZS5tZCIsCiAgICAgICAgICAgICAgICAibW9kZSI6ICJzb3VyY2UiLAogICAgICAgICAgICAgICAgInNvdXJjZSI6IGZhbHNlCiAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAiZVN0YXRlIjogewogICAgICAgICAgICAgICAgImN1cnNvciI6IHsKICAgICAgICAgICAgICAgICAgImZyb20iOiB7CiAgICAgICAgICAgICAgICAgICAgImxpbmUiOiAwLAogICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgInRvIjogewogICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgICAic2VsZWN0aW9ucyI6IFsKICAgICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgICJhbmNob3IiOiB7CiAgICAgICAgICAgICAgICAgICAgICAibGluZSI6IDAsCiAgICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgICAiaGVhZCI6IHsKICAgICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIF0sCiAgICAgICAgICAgICAgICAibWFpbiI6IDAsCiAgICAgICAgICAgICAgICAic2Nyb2xsIjogMAogICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgICAgXQogICAgICAgIH0KICAgICAgfQogICAgfSwKICAgICJ3b3Jrc3BhY2UtbmF2aWdhdGlvbiI6IHsKICAgICAgImxhc3RNYWluTGVhZiI6ICJhNjFhOTk3OC1mZDQwLTRjYzctYjE3OC1lYjYxZjdjNTQ2ZmEiLAogICAgICAibGFzdEZpbGUiOiAiV2VsY29tZS5tZCIKICAgIH0sCiAgICAid29ya3NwYWNlLXJlY2VudC1maWxlcyI6IHsKICAgICAgInBhdGhzIjogW10KICAgIH0KICB9Cn0="
+          },
+          "liveSerializedLayoutBefore": "{\"version\":1,\"main\":{\"id\":\"d11d0f10-55ac-4fa4-94b0-ccb7e34e62ed\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"5851b114-ea27-49aa-bd2e-9ca1d5ec333e\",\"type\":\"tabs\",\"children\":[{\"id\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-history\":{\"version\":1,\"leaves\":{\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\":{\"index\":0,\"entries\":[{\"title\":\"Welcome\",\"icon\":\"file\",\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"eState\":{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"selections\":[{\"anchor\":{\"line\":0,\"ch\":0},\"head\":{\"line\":0,\"ch\":0}}],\"main\":0,\"scroll\":0}}]}}},\"workspace-navigation\":{\"lastMainLeaf\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"lastFile\":\"Welcome.md\"}}}",
+          "reason": "The actual managed WorkspaceLayout is saved with a freshly captured current-entry location. Full public layout, recents, history indices/types/states and opaque data remain exact; only known current cursor/selections/main/scroll captures may differ, with every difference retained.",
+          "after": {
+            "path": ".obsidian/vault-dotnet-workspace.json",
+            "bytes": 2189,
+            "sha256": "5a0edf85dfdc848e9504492331c6baae1b9cdb090ae7412cf843e372e7a742ed",
+            "base64": "ewogICJ2ZXJzaW9uIjogMSwKICAibWFpbiI6IHsKICAgICJpZCI6ICJkMTFkMGYxMC01NWFjLTRmYTQtOTRiMC1jY2I3ZTM0ZTYyZWQiLAogICAgInR5cGUiOiAic3BsaXQiLAogICAgImRpcmVjdGlvbiI6ICJ2ZXJ0aWNhbCIsCiAgICAiY2hpbGRyZW4iOiBbCiAgICAgIHsKICAgICAgICAiaWQiOiAiNTg1MWIxMTQtZWEyNy00OWFhLWJkMmUtOWNhMWQ1ZWMzMzNlIiwKICAgICAgICAidHlwZSI6ICJ0YWJzIiwKICAgICAgICAiY2hpbGRyZW4iOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJpZCI6ICJhNjFhOTk3OC1mZDQwLTRjYzctYjE3OC1lYjYxZjdjNTQ2ZmEiLAogICAgICAgICAgICAidHlwZSI6ICJsZWFmIiwKICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICJ0eXBlIjogIm1hcmtkb3duIiwKICAgICAgICAgICAgICAic3RhdGUiOiB7CiAgICAgICAgICAgICAgICAiZmlsZSI6ICJXZWxjb21lLm1kIiwKICAgICAgICAgICAgICAgICJtb2RlIjogInNvdXJjZSIsCiAgICAgICAgICAgICAgICAic291cmNlIjogZmFsc2UKICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICJwaW5uZWQiOiBmYWxzZQogICAgICAgICAgICB9CiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiY3VycmVudFRhYiI6IDAKICAgICAgfQogICAgXQogIH0sCiAgImFjdGl2ZSI6ICJhNjFhOTk3OC1mZDQwLTRjYzctYjE3OC1lYjYxZjdjNTQ2ZmEiLAogICJsZWZ0IjogewogICAgIndpZHRoIjogMzAwLAogICAgImNvbGxhcHNlZCI6IGZhbHNlCiAgfSwKICAicmlnaHQiOiB7CiAgICAid2lkdGgiOiAzMDAsCiAgICAiY29sbGFwc2VkIjogdHJ1ZQogIH0sCiAgInZpZXdzIjogewogICAgIndvcmtzcGFjZS1oaXN0b3J5IjogewogICAgICAidmVyc2lvbiI6IDEsCiAgICAgICJsZWF2ZXMiOiB7CiAgICAgICAgImE2MWE5OTc4LWZkNDAtNGNjNy1iMTc4LWViNjFmN2M1NDZmYSI6IHsKICAgICAgICAgICJpbmRleCI6IDAsCiAgICAgICAgICAiZW50cmllcyI6IFsKICAgICAgICAgICAgewogICAgICAgICAgICAgICJ0aXRsZSI6ICJXZWxjb21lIiwKICAgICAgICAgICAgICAiaWNvbiI6ICJmaWxlIiwKICAgICAgICAgICAgICAidHlwZSI6ICJtYXJrZG93biIsCiAgICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICAgImZpbGUiOiAiV2VsY29tZS5tZCIsCiAgICAgICAgICAgICAgICAibW9kZSI6ICJzb3VyY2UiLAogICAgICAgICAgICAgICAgInNvdXJjZSI6IGZhbHNlCiAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAiZVN0YXRlIjogewogICAgICAgICAgICAgICAgImN1cnNvciI6IHsKICAgICAgICAgICAgICAgICAgImZyb20iOiB7CiAgICAgICAgICAgICAgICAgICAgImxpbmUiOiAwLAogICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgInRvIjogewogICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgICAic2VsZWN0aW9ucyI6IFsKICAgICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgICJhbmNob3IiOiB7CiAgICAgICAgICAgICAgICAgICAgICAibGluZSI6IDAsCiAgICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgICAiaGVhZCI6IHsKICAgICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIF0sCiAgICAgICAgICAgICAgICAibWFpbiI6IDAsCiAgICAgICAgICAgICAgICAic2Nyb2xsIjogMAogICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgICAgXQogICAgICAgIH0KICAgICAgfQogICAgfSwKICAgICJ3b3Jrc3BhY2UtbmF2aWdhdGlvbiI6IHsKICAgICAgImxhc3RNYWluTGVhZiI6ICJhNjFhOTk3OC1mZDQwLTRjYzctYjE3OC1lYjYxZjdjNTQ2ZmEiLAogICAgICAibGFzdEZpbGUiOiAiV2VsY29tZS5tZCIKICAgIH0sCiAgICAid29ya3NwYWNlLXJlY2VudC1maWxlcyI6IHsKICAgICAgInBhdGhzIjogW10KICAgIH0KICB9Cn0="
+          },
+          "liveSerializedLayoutAfter": "{\"version\":1,\"main\":{\"id\":\"d11d0f10-55ac-4fa4-94b0-ccb7e34e62ed\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"5851b114-ea27-49aa-bd2e-9ca1d5ec333e\",\"type\":\"tabs\",\"children\":[{\"id\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-history\":{\"version\":1,\"leaves\":{\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\":{\"index\":0,\"entries\":[{\"title\":\"Welcome\",\"icon\":\"file\",\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"eState\":{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"selections\":[{\"anchor\":{\"line\":0,\"ch\":0},\"head\":{\"line\":0,\"ch\":0}}],\"main\":0,\"scroll\":0}}]}}},\"workspace-navigation\":{\"lastMainLeaf\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"lastFile\":\"Welcome.md\"}}}",
+          "semanticLayoutExact": true,
+          "recentsExact": true,
+          "opaqueFieldsExact": true,
+          "savedHistoryMatchesLiveSerializerCapture": true,
+          "originalHistoriesExactExceptCurrentLocationCapture": true,
+          "permittedCurrentLocationChanges": []
+        },
+        "exclusiveCreate": "serialized absence check and actual OPFS create; not an external-folder atomicity claim",
+        "preferenceCleanup": {
+          "status": "passed",
+          "before": {
+            "entries": [
+              {
+                "id": "file-explorer-sidebar",
+                "present": false
+              },
+              {
+                "id": "sidebars",
+                "present": false
+              }
+            ],
+            "folders": [
+              "Bookmark folder"
+            ],
+            "capturedBeforeScenarioFixtures": true
+          },
+          "beforeRestore": {
+            "stableFrames": 3,
+            "folders": [
+              "Bookmark folder"
+            ],
+            "events": [],
+            "layout": "{\"version\":1,\"main\":{\"id\":\"d11d0f10-55ac-4fa4-94b0-ccb7e34e62ed\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"5851b114-ea27-49aa-bd2e-9ca1d5ec333e\",\"type\":\"tabs\",\"children\":[{\"id\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-navigation\":{\"lastMainLeaf\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"lastFile\":\"Welcome.md\"}}}",
+            "entries": [
+              {
+                "id": "file-explorer-sidebar",
+                "present": false
+              },
+              {
+                "id": "sidebars",
+                "present": false
+              }
+            ],
+            "owner": {
+              "current": true,
+              "tree": true,
+              "active": true,
+              "leaves": true,
+              "sessions": true
+            }
+          },
+          "inventoryBeforeRestore": {
+            "files": [
+              {
+                "path": ".obsidian/app.json",
+                "bytes": 134,
+                "sha256": "313b16826c526340dbbed39b92669e9ad059be1ede8a3b4ac4ce30ac65fdcbf4"
+              },
+              {
+                "path": ".obsidian/appearance.json",
+                "bytes": 49,
+                "sha256": "fc5eb9e2702896beeea1ff066ef4bca34319358f343098b0d73c3d008eadf814"
+              },
+              {
+                "path": ".obsidian/bookmarks.json",
+                "bytes": 409,
+                "sha256": "50b0e451fbc0f85838a7f669eea8fb802e2495f6adb0a8ea2d72c28eeaf94794"
+              },
+              {
+                "path": ".obsidian/community-plugins.json",
+                "bytes": 3,
+                "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+              },
+              {
+                "path": ".obsidian/core-plugins.json",
+                "bytes": 154,
+                "sha256": "57f808b0000e7fcaac9c368980619a35631312dc4755d12add071e067c37b62b"
+              },
+              {
+                "path": ".obsidian/vault-dotnet-workspace.json",
+                "bytes": 2189,
+                "sha256": "5a0edf85dfdc848e9504492331c6baae1b9cdb090ae7412cf843e372e7a742ed"
+              },
+              {
+                "path": "Attachment.bin",
+                "bytes": 4,
+                "sha256": "d7c309cb895033e0b0ecab1093e0769f48ae8f59552dc1161f41910e04080cd7"
+              },
+              {
+                "path": "Bookmark folder/Child.md",
+                "bytes": 24,
+                "sha256": "362c3913081aab45ca794ebf77de727d50cff2f9fc2c72419d5b08443d61764c"
+              },
+              {
+                "path": "Bookmark view peer.md",
+                "bytes": 59,
+                "sha256": "e331585f957b0153b56b2244643ea9579c1dd1d747b1e6bb00f40acd2c577853"
+              },
+              {
+                "path": "CRLF.md",
+                "bytes": 53,
+                "sha256": "be604abdaf12ab225ed1e278a2be6355ee7c27f987c161ea8b318f1177c3ba3b"
+              },
+              {
+                "path": "Welcome.md",
+                "bytes": 44,
+                "sha256": "2c314efbe1d3cffdc3f33057b51c19dd874970992884b72270bf5369627421e3"
+              }
+            ],
+            "folders": [
+              ".obsidian",
+              "Bookmark folder"
+            ]
+          },
+          "managedWorkspaceBeforeRestore": {
+            "path": ".obsidian/vault-dotnet-workspace.json",
+            "bytes": 2189,
+            "sha256": "5a0edf85dfdc848e9504492331c6baae1b9cdb090ae7412cf843e372e7a742ed",
+            "base64": "ewogICJ2ZXJzaW9uIjogMSwKICAibWFpbiI6IHsKICAgICJpZCI6ICJkMTFkMGYxMC01NWFjLTRmYTQtOTRiMC1jY2I3ZTM0ZTYyZWQiLAogICAgInR5cGUiOiAic3BsaXQiLAogICAgImRpcmVjdGlvbiI6ICJ2ZXJ0aWNhbCIsCiAgICAiY2hpbGRyZW4iOiBbCiAgICAgIHsKICAgICAgICAiaWQiOiAiNTg1MWIxMTQtZWEyNy00OWFhLWJkMmUtOWNhMWQ1ZWMzMzNlIiwKICAgICAgICAidHlwZSI6ICJ0YWJzIiwKICAgICAgICAiY2hpbGRyZW4iOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJpZCI6ICJhNjFhOTk3OC1mZDQwLTRjYzctYjE3OC1lYjYxZjdjNTQ2ZmEiLAogICAgICAgICAgICAidHlwZSI6ICJsZWFmIiwKICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICJ0eXBlIjogIm1hcmtkb3duIiwKICAgICAgICAgICAgICAic3RhdGUiOiB7CiAgICAgICAgICAgICAgICAiZmlsZSI6ICJXZWxjb21lLm1kIiwKICAgICAgICAgICAgICAgICJtb2RlIjogInNvdXJjZSIsCiAgICAgICAgICAgICAgICAic291cmNlIjogZmFsc2UKICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICJwaW5uZWQiOiBmYWxzZQogICAgICAgICAgICB9CiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiY3VycmVudFRhYiI6IDAKICAgICAgfQogICAgXQogIH0sCiAgImFjdGl2ZSI6ICJhNjFhOTk3OC1mZDQwLTRjYzctYjE3OC1lYjYxZjdjNTQ2ZmEiLAogICJsZWZ0IjogewogICAgIndpZHRoIjogMzAwLAogICAgImNvbGxhcHNlZCI6IGZhbHNlCiAgfSwKICAicmlnaHQiOiB7CiAgICAid2lkdGgiOiAzMDAsCiAgICAiY29sbGFwc2VkIjogdHJ1ZQogIH0sCiAgInZpZXdzIjogewogICAgIndvcmtzcGFjZS1oaXN0b3J5IjogewogICAgICAidmVyc2lvbiI6IDEsCiAgICAgICJsZWF2ZXMiOiB7CiAgICAgICAgImE2MWE5OTc4LWZkNDAtNGNjNy1iMTc4LWViNjFmN2M1NDZmYSI6IHsKICAgICAgICAgICJpbmRleCI6IDAsCiAgICAgICAgICAiZW50cmllcyI6IFsKICAgICAgICAgICAgewogICAgICAgICAgICAgICJ0aXRsZSI6ICJXZWxjb21lIiwKICAgICAgICAgICAgICAiaWNvbiI6ICJmaWxlIiwKICAgICAgICAgICAgICAidHlwZSI6ICJtYXJrZG93biIsCiAgICAgICAgICAgICAgInN0YXRlIjogewogICAgICAgICAgICAgICAgImZpbGUiOiAiV2VsY29tZS5tZCIsCiAgICAgICAgICAgICAgICAibW9kZSI6ICJzb3VyY2UiLAogICAgICAgICAgICAgICAgInNvdXJjZSI6IGZhbHNlCiAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAiZVN0YXRlIjogewogICAgICAgICAgICAgICAgImN1cnNvciI6IHsKICAgICAgICAgICAgICAgICAgImZyb20iOiB7CiAgICAgICAgICAgICAgICAgICAgImxpbmUiOiAwLAogICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgInRvIjogewogICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgICAic2VsZWN0aW9ucyI6IFsKICAgICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgICJhbmNob3IiOiB7CiAgICAgICAgICAgICAgICAgICAgICAibGluZSI6IDAsCiAgICAgICAgICAgICAgICAgICAgICAiY2giOiAwCiAgICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgICAiaGVhZCI6IHsKICAgICAgICAgICAgICAgICAgICAgICJsaW5lIjogMCwKICAgICAgICAgICAgICAgICAgICAgICJjaCI6IDAKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIF0sCiAgICAgICAgICAgICAgICAibWFpbiI6IDAsCiAgICAgICAgICAgICAgICAic2Nyb2xsIjogMAogICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgICAgXQogICAgICAgIH0KICAgICAgfQogICAgfSwKICAgICJ3b3Jrc3BhY2UtbmF2aWdhdGlvbiI6IHsKICAgICAgImxhc3RNYWluTGVhZiI6ICJhNjFhOTk3OC1mZDQwLTRjYzctYjE3OC1lYjYxZjdjNTQ2ZmEiLAogICAgICAibGFzdEZpbGUiOiAiV2VsY29tZS5tZCIKICAgIH0sCiAgICAid29ya3NwYWNlLXJlY2VudC1maWxlcyI6IHsKICAgICAgInBhdGhzIjogW10KICAgIH0KICB9Cn0="
+          },
+          "projectedLayoutExact": true,
+          "declaredKeys": [
+            "file-explorer-sidebar",
+            "sidebars"
+          ],
+          "changes": [],
+          "restore": {
+            "restored": true,
+            "entries": [
+              {
+                "id": "file-explorer-sidebar",
+                "present": false
+              },
+              {
+                "id": "sidebars",
+                "present": false
+              }
+            ]
+          },
+          "afterRestore": {
+            "stableFrames": 3,
+            "folders": [
+              "Bookmark folder"
+            ],
+            "events": [],
+            "layout": "{\"version\":1,\"main\":{\"id\":\"d11d0f10-55ac-4fa4-94b0-ccb7e34e62ed\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"5851b114-ea27-49aa-bd2e-9ca1d5ec333e\",\"type\":\"tabs\",\"children\":[{\"id\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-navigation\":{\"lastMainLeaf\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"lastFile\":\"Welcome.md\"}}}",
+            "entries": [
+              {
+                "id": "file-explorer-sidebar",
+                "present": false
+              },
+              {
+                "id": "sidebars",
+                "present": false
+              }
+            ],
+            "owner": {
+              "current": true,
+              "tree": true,
+              "active": true,
+              "leaves": true,
+              "sessions": true
+            }
+          }
+        },
+        "recentsCleanup": {
+          "status": "passed",
+          "before": {
+            "paths": [],
+            "state": {},
+            "root": "browser-vault:4c3dd2b6-b746-4894-a7e6-32d88c899c66",
+            "capturedBeforeScenarioFixtures": true
+          },
+          "beforeRestore": {
+            "paths": [],
+            "state": {},
+            "root": "browser-vault:4c3dd2b6-b746-4894-a7e6-32d88c899c66",
+            "modelCurrent": true,
+            "owner": {
+              "current": true,
+              "tree": true,
+              "active": true,
+              "leaves": true,
+              "sessions": true
+            }
+          },
+          "exclusiveCreates": [],
+          "ownedFixturePaths": [],
+          "ownershipExact": true,
+          "removedFixturePaths": [],
+          "restore": {
+            "restored": true,
+            "paths": [],
+            "modelCurrent": true
+          },
+          "afterRestore": {
+            "paths": [],
+            "state": {},
+            "root": "browser-vault:4c3dd2b6-b746-4894-a7e6-32d88c899c66",
+            "modelCurrent": true,
+            "owner": {
+              "current": true,
+              "tree": true,
+              "active": true,
+              "leaves": true,
+              "sessions": true
+            }
+          },
+          "persistedWrapperExact": true
+        },
+        "after": {
+          "files": [
+            {
+              "path": ".obsidian/app.json",
+              "bytes": 134,
+              "sha256": "313b16826c526340dbbed39b92669e9ad059be1ede8a3b4ac4ce30ac65fdcbf4"
+            },
+            {
+              "path": ".obsidian/appearance.json",
+              "bytes": 49,
+              "sha256": "fc5eb9e2702896beeea1ff066ef4bca34319358f343098b0d73c3d008eadf814"
+            },
+            {
+              "path": ".obsidian/bookmarks.json",
+              "bytes": 409,
+              "sha256": "50b0e451fbc0f85838a7f669eea8fb802e2495f6adb0a8ea2d72c28eeaf94794"
+            },
+            {
+              "path": ".obsidian/community-plugins.json",
+              "bytes": 3,
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": ".obsidian/core-plugins.json",
+              "bytes": 154,
+              "sha256": "57f808b0000e7fcaac9c368980619a35631312dc4755d12add071e067c37b62b"
+            },
+            {
+              "path": ".obsidian/vault-dotnet-workspace.json",
+              "bytes": 2189,
+              "sha256": "5a0edf85dfdc848e9504492331c6baae1b9cdb090ae7412cf843e372e7a742ed"
+            },
+            {
+              "path": "Attachment.bin",
+              "bytes": 4,
+              "sha256": "d7c309cb895033e0b0ecab1093e0769f48ae8f59552dc1161f41910e04080cd7"
+            },
+            {
+              "path": "Bookmark folder/Child.md",
+              "bytes": 24,
+              "sha256": "362c3913081aab45ca794ebf77de727d50cff2f9fc2c72419d5b08443d61764c"
+            },
+            {
+              "path": "Bookmark view peer.md",
+              "bytes": 59,
+              "sha256": "e331585f957b0153b56b2244643ea9579c1dd1d747b1e6bb00f40acd2c577853"
+            },
+            {
+              "path": "CRLF.md",
+              "bytes": 53,
+              "sha256": "be604abdaf12ab225ed1e278a2be6355ee7c27f987c161ea8b318f1177c3ba3b"
+            },
+            {
+              "path": "Welcome.md",
+              "bytes": 44,
+              "sha256": "2c314efbe1d3cffdc3f33057b51c19dd874970992884b72270bf5369627421e3"
+            }
+          ],
+          "folders": [
+            ".obsidian",
+            "Bookmark folder"
+          ]
+        },
+        "portCalls": [
+          {
+            "operation": "readFile",
+            "path": "Welcome.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "CRLF.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "Attachment.bin"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/app.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/appearance.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/community-plugins.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/core-plugins.json"
+          },
+          {
+            "operation": "readFile",
+            "path": "Bookmark view peer.md"
+          },
+          {
+            "operation": "readFile",
+            "path": "Bookmark folder/Child.md"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/bookmarks.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/vault-dotnet-workspace.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/bookmarks.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/bookmarks.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/bookmarks.json"
+          },
+          {
+            "operation": "writeFile",
+            "path": ".obsidian/bookmarks.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/bookmarks.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/bookmarks.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/bookmarks.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/bookmarks.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/bookmarks.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/bookmarks.json"
+          },
+          {
+            "operation": "writeFile",
+            "path": ".obsidian/bookmarks.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/bookmarks.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/vault-dotnet-workspace.json"
+          },
+          {
+            "operation": "readFile",
+            "path": ".obsidian/vault-dotnet-workspace.json"
+          }
+        ],
+        "layoutAfter": "{\"version\":1,\"main\":{\"id\":\"d11d0f10-55ac-4fa4-94b0-ccb7e34e62ed\",\"type\":\"split\",\"direction\":\"vertical\",\"children\":[{\"id\":\"5851b114-ea27-49aa-bd2e-9ca1d5ec333e\",\"type\":\"tabs\",\"children\":[{\"id\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"type\":\"leaf\",\"state\":{\"type\":\"markdown\",\"state\":{\"file\":\"Welcome.md\",\"mode\":\"source\",\"source\":false},\"pinned\":false}}],\"currentTab\":0}]},\"active\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"left\":{\"width\":300,\"collapsed\":false},\"right\":{\"width\":300,\"collapsed\":true},\"views\":{\"workspace-navigation\":{\"lastMainLeaf\":\"a61a9978-fd40-4cc7-b178-eb61f7c546fa\",\"lastFile\":\"Welcome.md\"}}}",
+        "originalOwnerProofAfter": {
+          "current": true,
+          "tree": true,
+          "active": true,
+          "leaves": true,
+          "sessions": true
+        },
+        "protectedBytesUnchanged": true,
+        "layoutUnchanged": true,
+        "inventoryUnchanged": true,
+        "originalOwnersUnchanged": true
+      },
+      "opfsCleanup": {
+        "installed": true,
+        "preparedClose": true,
+        "watchersCleared": true,
+        "sameEntry": true,
+        "directoryRemoved": true,
+        "storedHandleRemoved": true,
+        "chooserRestored": true
+      }
+    },
+    "readonly": {
+      "status": "passed",
+      "bookmarkViews": {
+        "status": "passed",
+        "host": "browser-cached-readonly",
+        "checks": [
+          "Actual inactive Graph tab offers one painted Bookmark action for its own options without activating or changing the independent peer.",
+          "Genuine cached-read-only Graph Bookmark is a disabled native button: trusted input opens no writer and changes no data; the current-view writing command is unavailable.",
+          "The actual cached-read-only popup Graph keeps the offered Bookmark button disabled with no dialog or vault write.",
+          "Actual popup Graph menus retain painted, contained Bookmark controls in transient light mode at 420px; theme and viewport changes preserve the independent editor.",
+          "A genuinely hidden Graph tab omits the pane-specific Bookmark contribution and retains its ordinary tab menu."
+        ],
+        "menus": [
+          {
+            "label": "bookmark-view-graph-main-dark",
+            "tag": "BUTTON",
+            "title": "Bookmark...",
+            "disabled": true,
+            "icon": true,
+            "count": 1,
+            "contained": true
+          },
+          {
+            "label": "bookmark-view-graph-popup-dark",
+            "tag": "BUTTON",
+            "title": "Bookmark...",
+            "disabled": true,
+            "icon": true,
+            "count": 1,
+            "contained": true
+          },
+          {
+            "label": "bookmark-view-graph-popup-light-narrow",
+            "tag": "BUTTON",
+            "title": "Bookmark...",
+            "disabled": true,
+            "icon": true,
+            "count": 1,
+            "contained": true
+          }
+        ],
+        "products": [],
+        "limits": [
+          "Synthetic local fixtures; trusted CDP input in hidden/offscreen/unfocused application windows.",
+          "Graph runs use actual native/OPFS/cached-read-only storage. Native Web uses an owned local HTTP page and real native guests; WASM has no native Web provider.",
+          "No OS clipboard, picker, external-browser launch, physical input or fresh latest-upstream equivalence claim."
+        ],
+        "initial": {
+          "graph": "1b9f6942-b95d-4808-8ba0-93a39afa228b",
+          "peer": "d2ac66f4-938c-4015-9ba0-badd32f1a3a1",
+          "source": "0482f28b-fe35-4748-9e70-4b7ac819cef5",
+          "readOnly": true,
+          "options": {
+            "search": "",
+            "showAttachments": true,
+            "showOrphans": true,
+            "colorGroups": [],
+            "showTags": false,
+            "hideUnresolved": false,
+            "localJumps": 1,
+            "localBacklinks": true,
+            "localForelinks": true,
+            "localInterlinks": false,
+            "showArrow": false,
+            "textFadeMultiplier": 0,
+            "nodeSizeMultiplier": 1,
+            "lineSizeMultiplier": 1,
+            "centerStrength": 0.5,
+            "repelStrength": 10,
+            "linkStrength": 1,
+            "linkDistance": 250,
+            "collapse-filter": false,
+            "collapse-color-groups": true,
+            "collapse-display": true,
+            "collapse-forces": true
+          },
+          "popupName": null
+        },
+        "peer": {
+          "dirty": false,
+          "undo": 0,
+          "redo": 0
+        },
+        "popup": {
+          "id": "b6bbcbc6-0049-499f-b933-6548e838857a",
+          "name": "slopsidian-popout-551ad4d3-7170-4d42-9117-743f2f0931a5"
+        },
+        "cover": "0917b330-1c4a-48bb-ba4e-641fe511ce47",
+        "cleanup": {
+          "originalsExact": true,
+          "sourceContentsExact": true,
+          "bookmarkDataExact": true,
+          "layoutExact": true,
+          "recentsExact": true,
+          "activeExact": true,
+          "ownedClosed": true,
+          "themeRestored": true,
+          "popupReleaseAcknowledged": true
+        },
+        "realmAudit": {
+          "restored": true,
+          "records": [
+            {
+              "name": "slopsidian-popout-551ad4d3-7170-4d42-9117-743f2f0931a5",
+              "errors": [],
+              "pageHidden": true
+            }
+          ]
+        }
+      },
+      "retainedFileBookmarks": [
+        "The visible pinned nonactive file tab receives exactly its own Bookmark row and painted icon without activation; an existing saved file alone displays the filled header indicator.",
+        "Cached read-only notes keep Bookmark visibly disabled, and the existing filled header indicator is disabled; no write dialog is offered.",
+        "The real Files folder context routes Bookmark to the selected non-root folder with its own type/path; the read-only counterpart remains disabled.",
+        "Light and 420px states keep the actual contextual menu or edit dialog within the viewport, with no full mobile or OS foreground claim."
+      ],
+      "errors": 0,
+      "windowAudit": {
+        "status": "passed",
+        "records": 4,
+        "windows": 2,
+        "show": 0,
+        "focus": 0
+      },
+      "shutdown": {
+        "exitCode": 0,
+        "signal": null,
+        "forced": false,
+        "quit": {
+          "drain": {
+            "app": true,
+            "lifecycle": [
+              {
+                "name": "workspace",
+                "idle": true
+              },
+              {
+                "name": "configuration",
+                "idle": true
+              }
+            ],
+            "polls": 0,
+            "drained": true
+          },
+          "committed": true,
+          "acknowledged": true,
+          "exited": true,
+          "forced": false,
+          "early": false,
+          "deadlineHit": false,
+          "requestError": null
+        },
+        "rejected": null
+      },
+      "storagePreservation": {
+        "mount": {
+          "repository": "slopsidian-fixtures/navigation-controls-1798433136202",
+          "ref": "main",
+          "folder": "",
+          "commit": "cccccccccccccccccccccccccccccccccccccccc",
+          "savedAt": 1798433136202,
+          "files": [
+            {
+              "path": "Welcome.md",
+              "repositoryPath": "Welcome.md",
+              "sha": "f9adefbcb76c03117100f45cd5f91defd0f03339",
+              "size": 43
+            },
+            {
+              "path": "CRLF.md",
+              "repositoryPath": "CRLF.md",
+              "sha": "fa58800678a146ac7e372eeed1b0551c1b53afd9",
+              "size": 44
+            },
+            {
+              "path": "Attachment.bin",
+              "repositoryPath": "Attachment.bin",
+              "sha": "2ccd4691ea456903839e7e29f5b5fa2830d3f851",
+              "size": 4
+            },
+            {
+              "path": "Navigation 2.md",
+              "repositoryPath": "Navigation 2.md",
+              "sha": "2ef7ae0ba281f41b5555f93438a3f55bcce4ce81",
+              "size": 6
+            },
+            {
+              "path": "Navigation 10.md",
+              "repositoryPath": "Navigation 10.md",
+              "sha": "a7617e850358ad4f4ec3b34312e62a4283ce3199",
+              "size": 6
+            },
+            {
+              "path": "Łódź.md",
+              "repositoryPath": "Łódź.md",
+              "sha": "7648747f0d05889b8a659ff8c2515d112adbce94",
+              "size": 10
+            },
+            {
+              "path": "Folder/Nested.md",
+              "repositoryPath": "Folder/Nested.md",
+              "sha": "165d45ab7eed11ba3734e0201c437ed5f38bf160",
+              "size": 40
+            },
+            {
+              "path": "Syntax.md",
+              "repositoryPath": "Syntax.md",
+              "sha": "13d623768c319456081fb6b730791dab2a8e4b1f",
+              "size": 1456
+            },
+            {
+              "path": "Code controls.md",
+              "repositoryPath": "Code controls.md",
+              "sha": "a07c75da052de93976e2f489fe4f9069b808b694",
+              "size": 156
+            },
+            {
+              "path": "Docs/Document controls.md",
+              "repositoryPath": "Docs/Document controls.md",
+              "sha": "0b0b95edf7ad9ab1e3f6e8b27ab9b25b79ef5e36",
+              "size": 881
+            },
+            {
+              "path": "Bookmark view peer.md",
+              "repositoryPath": "Bookmark view peer.md",
+              "sha": "e91b1f1080454f3c3e60ead74d4afd949cb78570",
+              "size": 59
+            },
+            {
+              "path": "Bookmark folder/Child.md",
+              "repositoryPath": "Bookmark folder/Child.md",
+              "sha": "b4d561968cc39df491f75230a9275ea0e37c8457",
+              "size": 24
+            },
+            {
+              "path": "Readonly inline controls.base",
+              "repositoryPath": "Readonly inline controls.base",
+              "sha": "35e2617dcf145719eab261cf8c932d07153c5933",
+              "size": 313
+            }
+          ],
+          "configurationFiles": [
+            {
+              "path": ".obsidian/app.json",
+              "repositoryPath": ".obsidian/app.json",
+              "sha": "46a8ed186140c9cb0616c9c9f00559a2d17424f4",
+              "size": 31
+            },
+            {
+              "path": ".obsidian/community-plugins.json",
+              "repositoryPath": ".obsidian/community-plugins.json",
+              "sha": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+              "size": 3
+            },
+            {
+              "path": ".obsidian/core-plugins.json",
+              "repositoryPath": ".obsidian/core-plugins.json",
+              "sha": "1803eb7e5dbe9f77fd34f9ec52607c34b97e762e",
+              "size": 120
+            },
+            {
+              "path": ".obsidian/bookmarks.json",
+              "repositoryPath": ".obsidian/bookmarks.json",
+              "sha": "22f0633bad4858bd3cc6adf7033029d2278d24e5",
+              "size": 409
+            }
+          ],
+          "id": "github-vault:%5B%22slopsidian-fixtures%2Fnavigation-controls-1798433136202%22%2C%22main%22%2C%22%22%5D"
+        },
+        "inputs": [
+          {
+            "path": "Welcome.md",
+            "bytes": 43,
+            "sha256": "342f02f91ec51aa45827fad4ce89def1cb4a606db5010c4df1710be5c76ad8a0",
+            "base64": "IyBXZWxjb21lCgpBIHZhdWx0IG9uIHRoZSByZWFsIGZpbGVzeXN0ZW0uCg=="
+          },
+          {
+            "path": "CRLF.md",
+            "bytes": 44,
+            "sha256": "ee4877e7d960e113ea1f10afc4749ddd0f5da856ae012c74a21965099eef7f0b",
+            "base64": "77u/IyBDUkxGIG5vdGUNCg0KS2VlcCB0aGUgb3JpZ2luYWwgYnl0ZXMuDQo="
+          },
+          {
+            "path": "Attachment.bin",
+            "bytes": 4,
+            "sha256": "d7c309cb895033e0b0ecab1093e0769f48ae8f59552dc1161f41910e04080cd7",
+            "base64": "/wCACQ=="
+          },
+          {
+            "path": ".obsidian/app.json",
+            "bytes": 31,
+            "sha256": "d157dfef808315386493aa3e3feb1f9f01123f4fff3f55838b4000e81c1709d2",
+            "base64": "eyJzZXR0aW5nc1BvcG91dFdpbmRvdyI6ZmFsc2V9Cg=="
+          },
+          {
+            "path": ".obsidian/community-plugins.json",
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "base64": "W10K"
+          },
+          {
+            "path": ".obsidian/core-plugins.json",
+            "bytes": 120,
+            "sha256": "2a22f0b3d6c2ec41d4f7fda5528f588bff19f23c708bd4f071f48e45cbd1be15",
+            "base64": "WyJmaWxlLWV4cGxvcmVyIiwic3dpdGNoZXIiLCJjb21tYW5kLXBhbGV0dGUiLCJvdXRsaW5lIiwid29yZC1jb3VudCIsImNhbnZhcyIsImJhc2VzIiwicHJvcGVydGllcyIsImdyYXBoIiwiYm9va21hcmtzIl0K"
+          },
+          {
+            "path": "Navigation 2.md",
+            "bytes": 6,
+            "sha256": "9bddb161f35580d46abd4d4391535309621452d89daf8d9ed939ec642d1ee9df",
+            "base64": "IyBUd28K"
+          },
+          {
+            "path": "Navigation 10.md",
+            "bytes": 6,
+            "sha256": "60e1bf39f9d22a31aa536616c59c9fe44540b83c63250028e87a7e4486630b6c",
+            "base64": "IyBUZW4K"
+          },
+          {
+            "path": "Łódź.md",
+            "bytes": 10,
+            "sha256": "a22d3226d79118c29a750a2e36ca9069b1390bb20bcaa25381af7fd0689df9d6",
+            "base64": "IyDFgcOzZMW6Cg=="
+          },
+          {
+            "path": "Folder/Nested.md",
+            "bytes": 40,
+            "sha256": "f479f3f341b2ba79ac4561a6e863bfcd4d906c93abcbc7784158ae4473a50dce",
+            "base64": "IyBSb290CgojIyBDYWbDqQoKIyMjIFN0cmHDn2UKCiMjIE90aGVyCg=="
+          },
+          {
+            "path": "Syntax.md",
+            "bytes": 1456,
+            "sha256": "0956e00860238e24f95ec6c3e3589bf6ff08581cd8f37fcfe23d389b3cc82aaf",
+            "base64": "77u/LS0tDQp0aXRsZTogJyMgTGl0ZXJhbCBZQU1MJw0KY291bnQ6IDQyDQplbmFibGVkOiB0cnVlDQojIFlBTUwgY29tbWVudA0KLS0tDQoNCiMgSGVhZGluZyBvbmUgKipzdHJvbmcqKiAqZW1waGFzaXMqIH5+ZGVsZXRlZH5+IFt0YXJnZXQgbGFiZWxdKFRhcmdldC5tZCkgYGNvZGVgDQoNCiMjIEhlYWRpbmcgdHdvDQoNCiMjIyBIZWFkaW5nIHRocmVlDQoNCiMjIyMgSGVhZGluZyBmb3VyDQoNCiMjIyMjIEhlYWRpbmcgZml2ZQ0KDQojIyMjIyMgSGVhZGluZyBzaXgNCg0KU2V0ZXh0IG9uZQ0KPT09DQoNClNldGV4dCB0d28NCi0tLQ0KDQpCb2R5ICoqYm9keSBzdHJvbmcqKiBhbmQgKmJvZHkgZW1waGFzaXMqIHdpdGggI3Byb2plY3QvbmVzdGVkLg0KDQpgYGBtZA0KIyBMaXRlcmFsIGZlbmNlZA0KYGBgDQoNCiAgICAjIExpdGVyYWwgaW5kZW50ZWQNCg0KYGBgSlMgZXh0cmENCmNvbnN0IGNvdW50ID0gNDI7IC8vIGNvZGUgY29tbWVudA0KZnVuY3Rpb24gZGVtbygpIHsgcmV0dXJuIGNvdW50OyB9DQpjb25zdCByZXN1bHQgPSBvYmplY3QuYW5zd2VyICsgZGVtbyhjb3VudCk7DQpjb25zdCBwYXR0ZXJuID0gL2FiKy87DQovLyBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgbG9uZyBjb21tZW50IGxvbmcgY29tbWVudCBsb25nIGNvbW1lbnQgDQpgYGANCg0KYGBganNvbg0KeyJjb3VudCI6IDQyLCAicmVhZHkiOiB0cnVlfQ0KYGBgDQoNCmBgYHltbA0KbmFtZTogImZlbmNlIFlBTUwiDQpgYGANCg0KYGBgcHl0aG9uMw0KZGVmIGRlbW8oKToNCiAgICByZXR1cm4gInZhbHVlIiAjIHB5dGhvbiBjb21tZW50DQpgYGANCg0KYGBgbWFkZS11cA0KY29uc3QgdW5rbm93biA9IDc7DQpgYGANCg0KYGBgaHRtbA0KPGEgdGl0bGU9InRleHQiPkxpbms8L2E+DQpgYGANCg0KPiBgYGBqcw0KPiBjb25zdCBxdW90ZWQgPSA0MjsNCj4gYGBgDQoNCi0gYGBganMNCiAgY29uc3QgbGlzdGVkID0gNDI7DQogIGBgYA0KDQpFbmQgzrsg8J+YgC4gSW5saW5lIGB0ZXh0YC4NCg=="
+          },
+          {
+            "path": "Code controls.md",
+            "bytes": 156,
+            "sha256": "763f9010f40cbda7e7f1bc7eacf2d04f7588a20bf5d932541013fc37ae064210",
+            "base64": "77u/IyBDb2RlIGNvbnRyb2xzDQoNCmBgYGpzIGV4dHJhDQpjb25zdCBjYWbDqSA9ICI8dGFnPiAqKmxpdGVyYWwqKiI7DQpjb25zb2xlLmxvZyhjYWbDqSk7DQoNCmBgYA0KDQpBZnRlciB0aGUgYmxvY2suDQoNCn5+fg0KVW5jbG9zZWQgc291cmNlIHN0YXlzIGxpdGVyYWwu"
+          },
+          {
+            "path": "Docs/Document controls.md",
+            "bytes": 881,
+            "sha256": "e131e3aaa3c74104bde4d555d3a04cd33f675da1a7a6a2034e19e308a84a48d0",
+            "base64": "77u/LS0tDQp6MTA6IDB4MUYgIyByZXRhaW4gbnVtZXJpYyB0b2tlbg0KejI6IDEuNTANCnRpdGxlOiBCcm93c2VyIGRvY3VtZW50IGNvbnRyb2xzDQpuYXRpdmVfY291bnQ6IDcNCmRvbmU6IGZhbHNlDQp3aGVuOiAiMjAyOC0wMi0yOSINCmF0OiAiMjAyOC0wMi0yOVQxMjozNCINCmFsaWFzZXM6IFtGaXJzdCwgU2Vjb25kXQ0KdGFnczogW3JlYWRvbmx5XQ0KY3NzY2xhc3NlczogW2N1c3RvbV0NCi0tLQ0KIyBCcm93c2VyIGRvY3VtZW50IGNvbnRyb2xzDQoNCkFscGhhDQphbHBoYSBhbHBoYQ0KDQpMaXRlcmFsIHBhdGggXG4gc3RheXMgbGl0ZXJhbC4NCg0KPiBbISAgQnJvd3NlciBDdXN0b20gfCAgd2VifG1ldGEgXSsgKipSaWNoKiogYHRpdGxlYA0KPiBSaWNoICoqYm9keSoqIHdpdGggW1tXZWxjb21lfFJlbmRlcmVkIGFsaWFzXV0gYW5kIGBpbmxpbmVgLg0KPiAtIFsgXSBPcmlnaW5hbCByZWFkLW9ubHkgdGFzaw0KPg0KPiA+IFshVElQXS0gTmVzdGVkIGNvbnRlbnQNCj4gPiBOZXN0ZWQgKipjb250ZW50KiouDQoNCj4gWyFDVVNUT00tTE9ORy1UWVBFXQ0KPiBEZWZhdWx0IG5vcm1hbGl6ZWQgdGl0bGUgYm9keS4NCg0KPiBbIW5vdGVdLSAqKlRpdGxlIHdpdGhvdXQgYSBib2R5KioNCg0KPiBbIXF1b3RlXSBRdW90YXRpb24NCj4gUXVvdGUgZ2x5cGggYm9keS4NCg0KPiBbIW5vdGVdKyBBIGRlbGliZXJhdGVseSBsb25nIGNhbGxvdXQgdGl0bGUgd3JhcHMgYWNyb3NzIHNldmVyYWwgbGluZXMgaW4gYSBuYXJyb3cgc2VjdGlvbiB3aGlsZSBpdHMgb3JpZ2luYWwgaWNvbiBhbmQgY2hldnJvbiByZW1haW4gYWxpZ25lZA0KPiBOYXJyb3cgYm9keSByZW1haW5zIGF2YWlsYWJsZS4NCg0KVGFpbCBjYXJldCBzdGF5cyBoZXJlIM67IPCfmIAuDQo="
+          },
+          {
+            "path": "Bookmark view peer.md",
+            "bytes": 59,
+            "sha256": "e331585f957b0153b56b2244643ea9579c1dd1d747b1e6bb00f40acd2c577853",
+            "base64": "IyBJbmRlcGVuZGVudCBib29rbWFyayBwZWVyIM6pCgpPcmlnaW5hbCBzdG9yZWQgcGVlciB0ZXh0Lgo="
+          },
+          {
+            "path": "Bookmark folder/Child.md",
+            "bytes": 24,
+            "sha256": "362c3913081aab45ca794ebf77de727d50cff2f9fc2c72419d5b08443d61764c",
+            "base64": "IyBTeW50aGV0aWMgZm9sZGVyIG5vdGUK"
+          },
+          {
+            "path": ".obsidian/bookmarks.json",
+            "bytes": 409,
+            "sha256": "50b0e451fbc0f85838a7f669eea8fb802e2495f6adb0a8ea2d72c28eeaf94794",
+            "base64": "ewogICJpdGVtcyI6IFsKICAgIHsKICAgICAgInR5cGUiOiAiZ3JvdXAiLAogICAgICAidGl0bGUiOiAiUGlubmVkIiwKICAgICAgImN0aW1lIjogMSwKICAgICAgIml0ZW1zIjogWwogICAgICAgIHsKICAgICAgICAgICJ0eXBlIjogImZpbGUiLAogICAgICAgICAgInBhdGgiOiAiV2VsY29tZS5tZCIsCiAgICAgICAgICAidGl0bGUiOiAiU2F2ZWQgV2VsY29tZSIsCiAgICAgICAgICAiY3RpbWUiOiAyLAogICAgICAgICAgImZ1dHVyZSI6IHsKICAgICAgICAgICAgImtlZXAiOiBbCiAgICAgICAgICAgICAgMSwKICAgICAgICAgICAgICBmYWxzZQogICAgICAgICAgICBdCiAgICAgICAgICB9CiAgICAgICAgfQogICAgICBdCiAgICB9CiAgXSwKICAiZnV0dXJlIjogewogICAgImtlZXAiOiAib3JpZ2luYWwiCiAgfQp9Cg=="
+          },
+          {
+            "path": "Readonly inline controls.base",
+            "bytes": 313,
+            "sha256": "3bee44e9b44092b54d209dd1c58cbbe38203805c01f475f0fba4250daa988a71",
+            "base64": "77u/IyBDYWNoZWQgcmVhZC1vbmx5IGlubGluZSBjb250cm9sczsgcmV0YWluIHRoaXMgY29tbWVudCBhbmQgbnVtZXJpYyBzcGVsbGluZy4NCm9wYXF1ZTogMHgxRg0KZmlsdGVyczogJ2ZpbGUuZXh0ID09ICJtZCInDQp2aWV3czoNCiAgLSB0eXBlOiB0YWJsZQ0KICAgIG5hbWU6IFJlYWRvbmx5IHRhYmxlIM67DQogICAgb3JkZXI6DQogICAgICAtIGZpbGUubmFtZQ0KICAgIGxpbWl0OiAxDQogIC0gdHlwZTogbGlzdA0KICAgIG5hbWU6IFJlYWRvbmx5IGxpc3QgzqkNCiAgICBvcmRlcjoNCiAgICAgIC0gZmlsZS5uYW1lDQogICAgbGltaXQ6IDENCg=="
+          }
+        ],
+        "cachedBlobsUnchanged": true
+      }
+    }
+  },
+  "limits": [
+    "Reference is retained default Obsidian 1.15.1 static JS. No fresh latest-upstream runtime, physical-platform, private API or pixel-equivalence acceptance is claimed.",
+    "Graph bookmarks are independent options snapshots, excluding transient camera; there is no invented options-based existing-item lookup or filled Graph header. Local graph retains its existing file target contract.",
+    "Web targets are committed HTTP/S native pages with exact URL/title/navigation ownership. Actual native main/popup flows are writable; read-only native Web availability/guards are focused-test evidence, not genuine read-only native-host integration. WASM intentionally has no native Web provider.",
+    "Current-view removal retains the existing explicit Slopsidian review; the reference removes its found item directly. Search capture and broader file/URL command guards have focused tests; this collection does not claim exhaustive Search-result, tab-group or private-target UI parity.",
+    "All images are unmodified local synthetic captures. Before/current fixtures and viewport sizes differ. Some later native popup originals have physical DPR-scaled 2250x1750 pixels; they are not resized or presented as a change in application zoom.",
+    "The inspected menus and dialogs fit and are readable. Dense background note headings and Graph/Web toolbars still wrap/scroll; complete toolbar, mobile, native gesture/input, drag/drop, target/path identity and upstream presentation remain in broader Beads parents.",
+    "Browser runs use actual published WASM with genuine writable OPFS handles or cached read-only blobs. The chooser boundary returns only the owned OPFS handle; no system picker, physical clipboard, external browser or fresh remote GitHub integration is used.",
+    "Hidden/offscreen/unfocused window event records show zero show/focus. Lifecycle audit checks only the exact 15 recorded final build/test/driver/host PIDs, without global foreground inventory or process termination."
+  ]
+}

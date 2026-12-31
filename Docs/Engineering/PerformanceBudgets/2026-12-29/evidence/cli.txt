@@ -1,0 +1,18 @@
+BUILD typecheck
+BUILD build-ui
+BUILD publish-web
+BUILD verify-web
+BUILD package-release
+MEASURE native-cold-0 notes=5000
+MEASURE native-cold-1 notes=5000
+MEASURE native-cold-2 notes=5000
+MEASURE native-warm-3 notes=5000
+MEASURE native-warm-4 notes=5000
+MEASURE native-warm-5 notes=5000
+MEASURE browser-cold-0 notes=5000
+MEASURE browser-cold-1 notes=5000
+MEASURE browser-cold-2 notes=5000
+MEASURE browser-warm-3 notes=5000
+MEASURE browser-warm-4 notes=5000
+MEASURE browser-warm-5 notes=5000
+{"status":"passed","source":"7490700124c0823eacf00b6459f7a84bb76c3c823cbc6df8822cf294fea40598","output":"D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-performance-budgets-2026-12-28\\candidate-11\\runtime","checks":566}

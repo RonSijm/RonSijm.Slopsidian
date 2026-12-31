@@ -19,22 +19,23 @@ export class CanvasJumpModal extends Modal {
     current(): boolean;
     apply(id: string): (() => void) | void;
     closed(): void;
-  }) {
-    super(app); this.setTitle("Jump to Canvas card"); this.modalEl.dataset.canvasJump = "";
+  }, private readonly groupsOnly = false) {
+    super(app); this.setTitle(groupsOnly ? "Jump to group" : "Jump to Canvas card"); this.modalEl.dataset.canvasJump = groupsOnly ? "groups" : "";
     this.modalEl.classList.add("canvas-jump-modal");
     const help = document.createElement("p"), limits = document.createElement("p"), actions = document.createElement("div"), cancel = document.createElement("button");
-    help.textContent = "Find an existing card or group, then center it on this Canvas. This changes only your selection and view.";
-    limits.textContent = "Search checks the first 1,024 characters of each card’s text, path, address or group label. Up to 100 matches are shown. Very large cards stay centered at minimum zoom.";
+    help.textContent = groupsOnly ? "Find a group, then center it on this Canvas. This changes only your selection and view." : "Find an existing card or group, then center it on this Canvas. This changes only your selection and view.";
+    limits.textContent = groupsOnly ? "Search checks the first 1,024 characters of each group label. Up to 100 matches are shown. Very large groups stay centered at minimum zoom." : "Search checks the first 1,024 characters of each card’s text, path, address or group label. Up to 100 matches are shown. Very large cards stay centered at minimum zoom.";
     const label = (title: string, control: HTMLElement): HTMLLabelElement => { const element = document.createElement("label"); element.append(title, control); return element; };
-    this.search.type = "search"; this.search.maxLength = 256; this.search.dataset.canvasJumpSearch = ""; this.search.setAttribute("aria-label", "Search Canvas cards and groups");
+    this.search.type = "search"; this.search.maxLength = 256; this.search.dataset.canvasJumpSearch = ""; this.search.setAttribute("aria-label", groupsOnly ? "Search Canvas groups" : "Search Canvas cards and groups");
     this.kind.dataset.canvasJumpKind = ""; this.kind.setAttribute("aria-label", "Card type");
-    for (const [value, title] of [["all", "All cards and groups"], ["Text card", "Text cards"], ["File card", "File cards"], ["Website", "Websites"], ["Group", "Groups"], ["Other card", "Other cards"]]) { const option = document.createElement("option"); option.value = value; option.textContent = title; this.kind.append(option); }
-    this.results.size = 8; this.results.dataset.canvasJumpResults = ""; this.results.setAttribute("aria-label", "Matching Canvas cards");
+    for (const [value, title] of groupsOnly ? [["Group", "Groups"]] : [["all", "All cards and groups"], ["Text card", "Text cards"], ["File card", "File cards"], ["Website", "Websites"], ["Group", "Groups"], ["Other card", "Other cards"]]) { const option = document.createElement("option"); option.value = value; option.textContent = title; this.kind.append(option); }
+    this.results.size = 8; this.results.dataset.canvasJumpResults = ""; this.results.setAttribute("aria-label", groupsOnly ? "Matching Canvas groups" : "Matching Canvas cards");
     this.status.dataset.canvasJumpStatus = ""; this.status.setAttribute("role", "status");
     this.error.className = "plugin-error"; this.error.dataset.canvasJumpError = ""; this.error.setAttribute("role", "alert");
-    this.action.type = cancel.type = "button"; this.action.textContent = "Jump to card"; this.action.dataset.canvasJumpApply = ""; cancel.textContent = "Cancel"; cancel.dataset.canvasJumpCancel = "";
+    this.action.type = cancel.type = "button"; this.action.textContent = groupsOnly ? "Jump to group" : "Jump to card"; this.action.dataset.canvasJumpApply = ""; cancel.textContent = "Cancel"; cancel.dataset.canvasJumpCancel = "";
     actions.className = "canvas-jump-actions"; actions.append(this.action, cancel);
-    this.contentEl.append(help, label("Search cards", this.search), label("Card type", this.kind), label("Matches", this.results), this.status, this.error, limits, actions);
+    const kindLabel = label("Card type", this.kind); kindLabel.hidden = groupsOnly;
+    this.contentEl.append(help, label(groupsOnly ? "Search groups" : "Search cards", this.search), kindLabel, label("Matches", this.results), this.status, this.error, limits, actions);
     const owned = { signal: this.events.signal };
     this.search.addEventListener("input", () => this.refresh(), owned);
     this.kind.addEventListener("change", () => this.refresh(), owned);
@@ -62,12 +63,13 @@ export class CanvasJumpModal extends Modal {
   private refresh(): void {
     if (!this.current()) { this.invalidate(); return; }
     try {
-      const selected = this.results.value, result = canvasJumpChoices(this.choices, this.search.value, this.kind.value);
+      const selected = this.results.value, result = canvasJumpChoices(this.choices, this.search.value, this.groupsOnly ? "Group" : this.kind.value);
       this.visible = result.values; this.results.replaceChildren();
       for (const choice of this.visible) { const option = document.createElement("option"); option.value = choice.id; option.textContent = choice.label; this.results.append(option); }
       this.results.value = this.visible.some(choice => choice.id === selected) ? selected : this.visible[0]?.id ?? "";
       this.results.disabled = !this.visible.length;
-      this.status.textContent = !result.total ? "No matching cards or groups." : result.total > this.visible.length ? "Showing 100 of " + result.total + " matching cards and groups. Refine your search." : result.total + " matching cards and groups.";
+      const noun = this.groupsOnly ? "groups" : "cards and groups";
+      this.status.textContent = !result.total ? this.groupsOnly ? "No matching groups." : "No matching cards or groups." : result.total > this.visible.length ? "Showing 100 of " + result.total + " matching " + noun + ". Refine your search." : result.total + " matching " + noun + ".";
       if (result.fuzzyExhausted) { this.status.textContent += " The fuzzy search limit was reached; refine the search for more matches."; }
       this.error.textContent = ""; this.updateAction();
     } catch (error) { this.visible = []; this.results.replaceChildren(); this.action.disabled = true; this.error.textContent = error instanceof Error ? error.message : String(error); }

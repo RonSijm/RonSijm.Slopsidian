@@ -1,0 +1,1 @@
+function(t){return t.setValue(e.app.vault.getConfig("showIndentGuide")).onChange((function(t){return e.app.vault.setConfig("showIndentGuide",t)}))}

@@ -1,0 +1,24 @@
+{
+  "status": "verified-native-config-serialization",
+  "scope": "Read-only comparison of retained failed native2 fixture after two deliberate public type writes, not successful app acceptance",
+  "sourceFingerprint": "c1f5a62ca847f479c9b9b653ea5a5b6725fa731c0ce2c26eb48118f9e7a65e94",
+  "actual": {
+    "bytes": 71,
+    "sha256": "3b152c6fc8e21e7a28d46a3f1dd30d6f7da8a82f447d90cc271b110928da5aef",
+    "content": "{\r\n  \"types\": {\r\n    \"selected\": \"checkbox\",\r\n    \"day\": \"date\"\r\n  }\r\n}"
+  },
+  "lfSeed": {
+    "bytes": 66,
+    "sha256": "a5862a3ab887f3e05b29ddc7343f4e80cca2a56d6407ba302cd94d083a05b52e"
+  },
+  "nativeWriterExpected": {
+    "bytes": 71,
+    "sha256": "3b152c6fc8e21e7a28d46a3f1dd30d6f7da8a82f447d90cc271b110928da5aef"
+  },
+  "jsonDataAndOrderExact": true,
+  "onlyDifference": "Five CR characters in the ordinary Windows indented JSON serialization; no key/value/order/newline terminator changes",
+  "source": [
+    "src/RonSijm.Slopsidian/Services/VaultService.Configuration.cs:49",
+    "src/RonSijm.Slopsidian/Services/VaultService.cs:14"
+  ]
+}

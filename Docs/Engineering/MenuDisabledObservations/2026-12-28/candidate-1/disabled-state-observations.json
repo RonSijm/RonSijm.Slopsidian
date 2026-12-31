@@ -1,0 +1,717 @@
+{
+  "sourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+  "baselineSourceFingerprint": "c12cc0471d015198f912049ba338c8f523a480cd36b93e7f8063bf3a64f36d74",
+  "changedSourceInputs": [
+    "tools/entry-copy-scenarios.mjs",
+    "tools/view-image-menu-scenarios.mjs",
+    "tools/web-pane-menu-scenarios.mjs"
+  ],
+  "productSourcesUnchanged": true,
+  "priorCounterfactual": {
+    "receiptSha256": "25a29fe6a278958ba2150dad9504d825ec67aec051bd401dfd464ce55ed009d9",
+    "sourceFingerprint": "c12cc0471d015198f912049ba338c8f523a480cd36b93e7f8063bf3a64f36d74",
+    "report": "baseline/navigation-controls-smoke.json",
+    "rawResetDisabled": false,
+    "beforeImage": "baseline/web-pane-main-inactive-menu-desktop.png",
+    "finding": "The Web collector used only aria-disabled; its actual native Reset zoom button is disabled at 100%, as its prior screenshot shows. The new live same-row DOM proof will record native state and legacy ARIA reading together.",
+    "scopeCorrection": "Entry-copy and view-image collectors already had is-disabled CSS fallbacks. Their historic read-only/availability checks were not proven false; replacing the style/ARIA fallback with the native property hardens the canonical observation. Immutable receipts are retained unchanged."
+  },
+  "scopeAudit": {
+    "scope": "The three existing MenuItem button collectors named in Slopsidian-v16.14.14, including the Web failure-state diagnostic",
+    "nativeProducer": "client/menu.ts: MenuItem.dom is document.createElement('button'); update writes dom.disabled and its is-disabled presentation class. aria-disabled is not separately set.",
+    "corrections": [
+      {
+        "path": "tools/web-pane-menu-scenarios.mjs",
+        "before": "Pure aria-disabled observation; recorded false for disabled Reset at 100%",
+        "after": "Actual HTMLButtonElement.disabled, including failure-state rows and runtime 100/110/restored100 proof"
+      },
+      {
+        "path": "tools/entry-copy-scenarios.mjs",
+        "before": "is-disabled CSS fallback plus ARIA already preserved current read-only behavior",
+        "after": "Actual HTMLButtonElement.disabled and real native-tag proof, with unchanged genuine read-only/writable action checks"
+      },
+      {
+        "path": "tools/view-image-menu-scenarios.mjs",
+        "before": "ARIA plus is-disabled CSS fallback already preserved current enabled-row checks",
+        "after": "Actual HTMLButtonElement.disabled, native-tag evidence and unavailable declared clipboard-boundary negative-input proof before real PNG copies"
+      }
+    ],
+    "intentionallyUnchangedAriaExamples": [
+      {
+        "collector": "tools/file-explorer-scenarios.mjs",
+        "producer": "client/file-explorer-view.ts: explicit aria-disabled for extension-unavailable tree rows"
+      },
+      {
+        "collector": "tools/bases-inline-readonly-scenarios.mjs",
+        "producer": "client/bases-inline-views.ts: explicit aria-disabled on the custom Add view control, alongside native disabled controls"
+      },
+      {
+        "collector": "tools/settings-defaults-scenarios.mjs",
+        "producer": "client/appearance.ts: explicit aria-disabled on the reset extra-settings element"
+      },
+      {
+        "collector": "tools/canvas-workflow-scenarios.mjs",
+        "reason": "Native disabled is already observed separately from explicit ARIA availability on file/tree targets"
+      },
+      {
+        "collectors": "Property authoring/workflow probes",
+        "producer": "client/properties.ts and client/property-list-controls.ts explicitly set ARIA on custom metadata flairs/glyphs/pills"
+      }
+    ],
+    "limits": "This is a bounded current-source literal/producer audit, not a claim that all repository or private/plugin ARIA behavior is complete. Product behavior and historical immutable receipts are unchanged."
+  },
+  "webReset": {
+    "availability": {
+      "at100": {
+        "tag": "BUTTON",
+        "disabled": true,
+        "ariaDisabled": null,
+        "cssDisabled": true,
+        "zoomFactor": 1
+      },
+      "at110": {
+        "tag": "BUTTON",
+        "disabled": false,
+        "ariaDisabled": null,
+        "cssDisabled": false,
+        "zoomFactor": 1.1
+      },
+      "restored100": {
+        "tag": "BUTTON",
+        "disabled": true,
+        "ariaDisabled": null,
+        "cssDisabled": true,
+        "zoomFactor": 1
+      }
+    },
+    "disabledClick": {
+      "before": {
+        "zoom": 1,
+        "revision": 0
+      },
+      "after": {
+        "zoom": 1,
+        "revision": 0
+      }
+    }
+  },
+  "graph": {
+    "image": {
+      "unavailableClipboard": {
+        "boundary": "Only the existing owned navigator.clipboard.write recording port is temporarily unavailable; no OS clipboard access.",
+        "nativeButtonDisabled": true,
+        "noWrite": true,
+        "activePeerPreserved": true,
+        "restored": true
+      },
+      "menuAvailability": [
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": "view-image-clipboard-unavailable-menu",
+          "expectedDisabled": true,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": true,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": true
+        },
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": "view-image-graph-menu-dark",
+          "expectedDisabled": false,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": null,
+          "expectedDisabled": false,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": null,
+          "expectedDisabled": false,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": "view-image-local-menu-light",
+          "expectedDisabled": false,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-canvas-pane-export=\"image\"]",
+          "state": "view-image-canvas-menu",
+          "expectedDisabled": false,
+          "title": "Export as image",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-canvas-pane-export=\"image\"]",
+          "state": null,
+          "expectedDisabled": false,
+          "title": "Export as image",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-canvas-pane-export=\"image\"]",
+          "state": null,
+          "expectedDisabled": false,
+          "title": "Export as image",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": "view-image-popup-graph-menu",
+          "expectedDisabled": false,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-canvas-pane-export=\"image\"]",
+          "state": "view-image-popup-canvas-menu",
+          "expectedDisabled": false,
+          "title": "Export as image",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        }
+      ],
+      "checks": [
+        "The actual Graph screenshot menu uses the native disabled button when its declared clipboard boundary is unavailable; trusted input writes nothing, preserves the active peer and restores the exact port before real PNG copying.",
+        "Actual global Graph tab menu copies its rendered camera as a transparent PNG with computed group alpha and keeps the independent dirty/pinned pane owners and active pane.",
+        "Actual PNG clipboard denial is visible; a deferred platform acknowledgement after scene retirement reports the completed copy without a rollback or a redirected second write.",
+        "A hidden Graph tab retains ordinary tab actions and omits the screenshot pane hook.",
+        "Keyboard Local graph copying uses its own center and current light paint at the owning document's actual 2× pixel ratio, without forcing a complete-index export or fetching notes.",
+        "The ordinary Canvas image review initially shows its actual PNG preview, primary choices, status and actions without scrolling; content/details disclosures start closed.",
+        "Trusted Tab/Enter opens native Content options and pointer opens Export details without rebuilding the snapshot or reading optional content; status and actions remain outside the scroll area.",
+        "Explicit local-content/Markdown choices review the current source note and one missing-card omission, preserve independent drafts and keep omission feedback visible outside optional details.",
+        "JPEG transparency errors are visible beside disabled download, recover after an explicit background choice, and JPEG/WebP/SVG previews show the exact prepared blobs with lossy warnings where applicable.",
+        "Light, 420×900 narrow and 420×560 short reviews keep readable contained controls; status/download/cancel remain fully visible while content scrolls or optional details expand.",
+        "Changing the offered Canvas pin owner retires its review and preview before download; restoring the pane and reopening creates a fresh PNG review without saving source or peer drafts.",
+        "An actual independent Markdown owner omits Canvas Export as image from the palette without activating or saving the inactive Canvas.",
+        "Actual hidden and empty Canvas states omit the command; their temporary tabs close cleanly while the pinned dirty source Canvas and independent editors remain intact.",
+        "Actual Ctrl+P search and Enter invoke the exact Canvas command, producing its own PNG preview without saving the unsaved board or independent note drafts.",
+        "Pointer and keyboard palette selection work in light and 420px narrow layouts; each real PNG preview matches its prepared bytes and leaves status/download/cancel reachable.",
+        "The exact main Jump to group command searches only real groups, retains duplicate/untitled labels, and centers the keyboard/pointer-selected group without changing the model or either Undo/Redo branch.",
+        "An actual empty Canvas still offers Jump to group and presents an honest no-groups result with disabled acceptance; its temporary tab closes cleanly.",
+        "The main conversion command requires exactly one writable text card; its source-document destination/text review cancels without a file write or a model/history change.",
+        "The actual main conversion crosses its own file transaction, creates exact UTF-8 bytes and replaces only the reviewed card; trusted Undo restores the original card while retaining its confirmed file.",
+        "The Canvas pane menu opens a PNG review of its actual unsaved board and produces an exact real PNG download, retaining source bytes and independent drafts with local-content opt-ins off.",
+        "The real 420px Canvas context menu keeps its painted export row and principal controls contained; complete mobile presentation remains outside this check.",
+        "The actual popup Canvas review initially shows its PNG preview, primary choices, status and actions inside its own 900×700 document without scrolling.",
+        "A real popup Ctrl+P palette stays in the popup document; pointer selection opens its exact prepared PNG review there, preserving independent main-window owners.",
+        "The exact popup Jump to group command searches only real groups, retains duplicate/untitled labels, and centers the keyboard/pointer-selected group without changing the model or either Undo/Redo branch.",
+        "The popup conversion command requires exactly one writable text card; its source-document destination/text review cancels without a file write or a model/history change.",
+        "The actual popup conversion crosses its own file transaction, creates exact UTF-8 bytes and replaces only the reviewed card; trusted Undo restores the original card while retaining its confirmed file.",
+        "Actual popup Graph PNG capture uses the popup's computed styles, and Canvas opens its PNG review in that popup document while independent main-window drafts remain exact.",
+        "After actual popup command/export use, Ctrl+P returns the same owned palette to the main document without a duplicate or stranded popup dialog.",
+        "Actual reading decodes sanitized local SVG at its intrinsic size, strips and reports script/event/foreign/external content, rejects malformed XML visibly, and preserves source/session/version without executing or fetching active content.",
+        "Actual live-preview decodes sanitized local SVG at its intrinsic size, strips and reports script/event/foreign/external content, rejects malformed XML visibly, and preserves source/session/version without executing or fetching active content.",
+        "Inactive visible Markdown menus present the offered live/saved deck without activation or saves; actual nested/fenced/reference Markdown, local SVG/table, last-slide draft and blocked app shortcuts preserve exact source/caret/Undo owners.",
+        "The exact core command opens the captured main note; real keyboard navigation, Escape and 420×560 light presentation controls remain contained and restore source ownership.",
+        "Actual popup Ctrl+P presents its own source and decoded rich content in that popup, with main unchanged, trusted navigation/Escape and exact popup editor/Undo restoration.",
+        "Popup file-menu presentation belongs to the offered inactive pane and document while the independent main peer stays active; pointer Exit releases the owner document only.",
+        "A real Files target distinct from every open source presents its exact saved Markdown without activation; its actual link opens the real destination and releases the presentation rather than editing a different note.",
+        "Actual non-Markdown Files menus omit the presentation row; cached read-only eligibility remains independent of writer actions.",
+        "An actual isolated popup closes with its clean source while presenting: workspace release retires its leaf/window, deck renderer and keymap, with monitored pagehide and no unrelated draft save."
+      ],
+      "cleanup": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true
+      }
+    },
+    "opfs-image": {
+      "unavailableClipboard": {
+        "boundary": "Only the existing owned navigator.clipboard.write recording port is temporarily unavailable; no OS clipboard access.",
+        "nativeButtonDisabled": true,
+        "noWrite": true,
+        "activePeerPreserved": true,
+        "restored": true
+      },
+      "menuAvailability": [
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": "view-image-clipboard-unavailable-menu",
+          "expectedDisabled": true,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": true,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": true
+        },
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": "view-image-graph-menu-dark",
+          "expectedDisabled": false,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": null,
+          "expectedDisabled": false,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": null,
+          "expectedDisabled": false,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": "view-image-local-menu-light",
+          "expectedDisabled": false,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-canvas-pane-export=\"image\"]",
+          "state": "view-image-canvas-menu",
+          "expectedDisabled": false,
+          "title": "Export as image",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-canvas-pane-export=\"image\"]",
+          "state": null,
+          "expectedDisabled": false,
+          "title": "Export as image",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-canvas-pane-export=\"image\"]",
+          "state": null,
+          "expectedDisabled": false,
+          "title": "Export as image",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": "view-image-popup-graph-menu",
+          "expectedDisabled": false,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-canvas-pane-export=\"image\"]",
+          "state": "view-image-popup-canvas-menu",
+          "expectedDisabled": false,
+          "title": "Export as image",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        }
+      ],
+      "checks": [
+        "The actual Graph screenshot menu uses the native disabled button when its declared clipboard boundary is unavailable; trusted input writes nothing, preserves the active peer and restores the exact port before real PNG copying.",
+        "Actual global Graph tab menu copies its rendered camera as a transparent PNG with computed group alpha and keeps the independent dirty/pinned pane owners and active pane.",
+        "Actual PNG clipboard denial is visible; a deferred platform acknowledgement after scene retirement reports the completed copy without a rollback or a redirected second write.",
+        "A hidden Graph tab retains ordinary tab actions and omits the screenshot pane hook.",
+        "Keyboard Local graph copying uses its own center and current light paint at the owning document's actual 2× pixel ratio, without forcing a complete-index export or fetching notes.",
+        "The ordinary Canvas image review initially shows its actual PNG preview, primary choices, status and actions without scrolling; content/details disclosures start closed.",
+        "Trusted Tab/Enter opens native Content options and pointer opens Export details without rebuilding the snapshot or reading optional content; status and actions remain outside the scroll area.",
+        "Explicit local-content/Markdown choices review the current source note and one missing-card omission, preserve independent drafts and keep omission feedback visible outside optional details.",
+        "JPEG transparency errors are visible beside disabled download, recover after an explicit background choice, and JPEG/WebP/SVG previews show the exact prepared blobs with lossy warnings where applicable.",
+        "Light, 420×900 narrow and 420×560 short reviews keep readable contained controls; status/download/cancel remain fully visible while content scrolls or optional details expand.",
+        "Changing the offered Canvas pin owner retires its review and preview before download; restoring the pane and reopening creates a fresh PNG review without saving source or peer drafts.",
+        "An actual independent Markdown owner omits Canvas Export as image from the palette without activating or saving the inactive Canvas.",
+        "Actual hidden and empty Canvas states omit the command; their temporary tabs close cleanly while the pinned dirty source Canvas and independent editors remain intact.",
+        "Actual Ctrl+P search and Enter invoke the exact Canvas command, producing its own PNG preview without saving the unsaved board or independent note drafts.",
+        "Pointer and keyboard palette selection work in light and 420px narrow layouts; each real PNG preview matches its prepared bytes and leaves status/download/cancel reachable.",
+        "The exact main Jump to group command searches only real groups, retains duplicate/untitled labels, and centers the keyboard/pointer-selected group without changing the model or either Undo/Redo branch.",
+        "An actual empty Canvas still offers Jump to group and presents an honest no-groups result with disabled acceptance; its temporary tab closes cleanly.",
+        "The main conversion command requires exactly one writable text card; its source-document destination/text review cancels without a file write or a model/history change.",
+        "The actual main conversion crosses its own file transaction, creates exact UTF-8 bytes and replaces only the reviewed card; trusted Undo restores the original card while retaining its confirmed file.",
+        "The Canvas pane menu opens a PNG review of its actual unsaved board and produces an exact real PNG download, retaining source bytes and independent drafts with local-content opt-ins off.",
+        "The real 420px Canvas context menu keeps its painted export row and principal controls contained; complete mobile presentation remains outside this check.",
+        "The actual popup Canvas review initially shows its PNG preview, primary choices, status and actions inside its own 900×700 document without scrolling.",
+        "A real popup Ctrl+P palette stays in the popup document; pointer selection opens its exact prepared PNG review there, preserving independent main-window owners.",
+        "The exact popup Jump to group command searches only real groups, retains duplicate/untitled labels, and centers the keyboard/pointer-selected group without changing the model or either Undo/Redo branch.",
+        "The popup conversion command requires exactly one writable text card; its source-document destination/text review cancels without a file write or a model/history change.",
+        "The actual popup conversion crosses its own file transaction, creates exact UTF-8 bytes and replaces only the reviewed card; trusted Undo restores the original card while retaining its confirmed file.",
+        "Actual popup Graph PNG capture uses the popup's computed styles, and Canvas opens its PNG review in that popup document while independent main-window drafts remain exact.",
+        "After actual popup command/export use, Ctrl+P returns the same owned palette to the main document without a duplicate or stranded popup dialog.",
+        "Actual reading decodes sanitized local SVG at its intrinsic size, strips and reports script/event/foreign/external content, rejects malformed XML visibly, and preserves source/session/version without executing or fetching active content.",
+        "Actual live-preview decodes sanitized local SVG at its intrinsic size, strips and reports script/event/foreign/external content, rejects malformed XML visibly, and preserves source/session/version without executing or fetching active content.",
+        "Inactive visible Markdown menus present the offered live/saved deck without activation or saves; actual nested/fenced/reference Markdown, local SVG/table, last-slide draft and blocked app shortcuts preserve exact source/caret/Undo owners.",
+        "The exact core command opens the captured main note; real keyboard navigation, Escape and 420×560 light presentation controls remain contained and restore source ownership.",
+        "Actual popup Ctrl+P presents its own source and decoded rich content in that popup, with main unchanged, trusted navigation/Escape and exact popup editor/Undo restoration.",
+        "Popup file-menu presentation belongs to the offered inactive pane and document while the independent main peer stays active; pointer Exit releases the owner document only.",
+        "A real Files target distinct from every open source presents its exact saved Markdown without activation; its actual link opens the real destination and releases the presentation rather than editing a different note.",
+        "Actual non-Markdown Files menus omit the presentation row; cached read-only eligibility remains independent of writer actions.",
+        "An actual isolated popup closes with its clean source while presenting: workspace release retires its leaf/window, deck renderer and keymap, with monitored pagehide and no unrelated draft save."
+      ],
+      "cleanup": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true
+      }
+    },
+    "readonly-image": {
+      "unavailableClipboard": {
+        "boundary": "Only the existing owned navigator.clipboard.write recording port is temporarily unavailable; no OS clipboard access.",
+        "nativeButtonDisabled": true,
+        "noWrite": true,
+        "activePeerPreserved": true,
+        "restored": true
+      },
+      "menuAvailability": [
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": "view-image-clipboard-unavailable-menu",
+          "expectedDisabled": true,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": true,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": true
+        },
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": "view-image-graph-menu-dark",
+          "expectedDisabled": false,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": null,
+          "expectedDisabled": false,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": null,
+          "expectedDisabled": false,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": "view-image-local-menu-light",
+          "expectedDisabled": false,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-canvas-pane-export=\"image\"]",
+          "state": "view-image-canvas-menu",
+          "expectedDisabled": false,
+          "title": "Export as image",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-canvas-pane-export=\"image\"]",
+          "state": null,
+          "expectedDisabled": false,
+          "title": "Export as image",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-canvas-pane-export=\"image\"]",
+          "state": null,
+          "expectedDisabled": false,
+          "title": "Export as image",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-graph-screenshot=\"copy\"]",
+          "state": "view-image-popup-graph-menu",
+          "expectedDisabled": false,
+          "title": "Copy screenshot",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        },
+        {
+          "selector": ".menu [data-canvas-pane-export=\"image\"]",
+          "state": "view-image-popup-canvas-menu",
+          "expectedDisabled": false,
+          "title": "Export as image",
+          "painted": true,
+          "disabled": false,
+          "tag": "BUTTON",
+          "ariaDisabled": null,
+          "cssDisabled": false
+        }
+      ],
+      "checks": [
+        "The actual Graph screenshot menu uses the native disabled button when its declared clipboard boundary is unavailable; trusted input writes nothing, preserves the active peer and restores the exact port before real PNG copying.",
+        "Actual global Graph tab menu copies its rendered camera as a transparent PNG with computed group alpha and keeps the independent dirty/pinned pane owners and active pane.",
+        "Actual PNG clipboard denial is visible; a deferred platform acknowledgement after scene retirement reports the completed copy without a rollback or a redirected second write.",
+        "A hidden Graph tab retains ordinary tab actions and omits the screenshot pane hook.",
+        "Keyboard Local graph copying uses its own center and current light paint at the owning document's actual 2× pixel ratio, without forcing a complete-index export or fetching notes.",
+        "The ordinary Canvas image review initially shows its actual PNG preview, primary choices, status and actions without scrolling; content/details disclosures start closed.",
+        "Trusted Tab/Enter opens native Content options and pointer opens Export details without rebuilding the snapshot or reading optional content; status and actions remain outside the scroll area.",
+        "Explicit local-content/Markdown choices review the current source note and one missing-card omission, preserve independent drafts and keep omission feedback visible outside optional details.",
+        "JPEG transparency errors are visible beside disabled download, recover after an explicit background choice, and JPEG/WebP/SVG previews show the exact prepared blobs with lossy warnings where applicable.",
+        "Light, 420×900 narrow and 420×560 short reviews keep readable contained controls; status/download/cancel remain fully visible while content scrolls or optional details expand.",
+        "Changing the offered Canvas pin owner retires its review and preview before download; restoring the pane and reopening creates a fresh PNG review without saving source or peer drafts.",
+        "An actual independent Markdown owner omits Canvas Export as image from the palette without activating or saving the inactive Canvas.",
+        "Actual hidden and empty Canvas states omit the command; their temporary tabs close cleanly while the pinned dirty source Canvas and independent editors remain intact.",
+        "Actual Ctrl+P search and Enter invoke the exact Canvas command, producing its own PNG preview without saving the unsaved board or independent note drafts.",
+        "Pointer and keyboard palette selection work in light and 420px narrow layouts; each real PNG preview matches its prepared bytes and leaves status/download/cancel reachable.",
+        "The exact main Jump to group command searches only real groups, retains duplicate/untitled labels, and centers the keyboard/pointer-selected group without changing the model or either Undo/Redo branch.",
+        "An actual empty Canvas still offers Jump to group and presents an honest no-groups result with disabled acceptance; its temporary tab closes cleanly.",
+        "The actual cached read-only main palette omits text-card conversion, while group navigation remains available and reads no remote content.",
+        "The Canvas pane menu opens a PNG review of its actual unsaved board and produces an exact real PNG download, retaining source bytes and independent drafts with local-content opt-ins off.",
+        "The real 420px Canvas context menu keeps its painted export row and principal controls contained; complete mobile presentation remains outside this check.",
+        "The actual popup Canvas review initially shows its PNG preview, primary choices, status and actions inside its own 900×700 document without scrolling.",
+        "A real popup Ctrl+P palette stays in the popup document; pointer selection opens its exact prepared PNG review there, preserving independent main-window owners.",
+        "The exact popup Jump to group command searches only real groups, retains duplicate/untitled labels, and centers the keyboard/pointer-selected group without changing the model or either Undo/Redo branch.",
+        "The actual cached read-only popup palette omits text-card conversion, while group navigation remains available and reads no remote content.",
+        "Actual popup Graph PNG capture uses the popup's computed styles, and Canvas opens its PNG review in that popup document while independent main-window drafts remain exact.",
+        "After actual popup command/export use, Ctrl+P returns the same owned palette to the main document without a duplicate or stranded popup dialog.",
+        "Actual reading decodes sanitized local SVG at its intrinsic size, strips and reports script/event/foreign/external content, rejects malformed XML visibly, and preserves source/session/version without executing or fetching active content.",
+        "Actual live-preview decodes sanitized local SVG at its intrinsic size, strips and reports script/event/foreign/external content, rejects malformed XML visibly, and preserves source/session/version without executing or fetching active content.",
+        "Inactive visible Markdown menus present the offered live/saved deck without activation or saves; actual nested/fenced/reference Markdown, local SVG/table, last-slide draft and blocked app shortcuts preserve exact source/caret/Undo owners.",
+        "The exact core command opens the captured main note; real keyboard navigation, Escape and 420×560 light presentation controls remain contained and restore source ownership.",
+        "Actual popup Ctrl+P presents its own source and decoded rich content in that popup, with main unchanged, trusted navigation/Escape and exact popup editor/Undo restoration.",
+        "Popup file-menu presentation belongs to the offered inactive pane and document while the independent main peer stays active; pointer Exit releases the owner document only.",
+        "A real Files target distinct from every open source presents its exact saved Markdown without activation; its actual link opens the real destination and releases the presentation rather than editing a different note.",
+        "Actual non-Markdown Files menus omit the presentation row; cached read-only eligibility remains independent of writer actions.",
+        "An actual isolated popup closes with its clean source while presenting: workspace release retires its leaf/window, deck renderer and keymap, with monitored pagehide and no unrelated draft save."
+      ],
+      "cleanup": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true
+      }
+    }
+  },
+  "entryCopy": {
+    "entry": {
+      "readOnly": false,
+      "fileMenu": {
+        "title": "Make a copy",
+        "disabled": false,
+        "tag": "BUTTON",
+        "ariaDisabled": null,
+        "cssDisabled": false,
+        "painted": true,
+        "count": 1
+      },
+      "checks": [
+        "Pointer Make a copy allocates the next free name, copies stored BOM/CRLF bytes into a new tab beside the dirty source, and its real rename preserves independent dirty editors and their Undo/history owners.",
+        "Keyboard Make a copy preserves a folder's Markdown, binary descendant and empty directory, avoids an existing folder name and renames only the new tree.",
+        "An unregistered binary file copies exact bytes and receives the new entry's rename dialog while retaining the current editor.",
+        "The exact file-explorer:duplicate-file command runs through the actual palette and always opens a new tab, preserving its original source draft.",
+        "Ordinary contextual copying reuses its clean file destination; trusted Mod-click instead retains that owner and opens another tab.",
+        "The current-file copy of a real popup source stays in that window, binds its new editor to the popup document and presents rename there while retaining all dirty owners.",
+        "Stored source/collision bytes, independent editor identities, live drafts, cursor selections, Undo/Redo, pins, groups and navigation histories remain exact; light and 420px menus remain contained."
+      ],
+      "cleanup": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true
+      }
+    },
+    "opfs-entry": {
+      "readOnly": false,
+      "fileMenu": {
+        "title": "Make a copy",
+        "disabled": false,
+        "tag": "BUTTON",
+        "ariaDisabled": null,
+        "cssDisabled": false,
+        "painted": true,
+        "count": 1
+      },
+      "checks": [
+        "Pointer Make a copy allocates the next free name, copies stored BOM/CRLF bytes into a new tab beside the dirty source, and its real rename preserves independent dirty editors and their Undo/history owners.",
+        "Keyboard Make a copy preserves a folder's Markdown, binary descendant and empty directory, avoids an existing folder name and renames only the new tree.",
+        "An unregistered binary file copies exact bytes and receives the new entry's rename dialog while retaining the current editor.",
+        "The exact file-explorer:duplicate-file command runs through the actual palette and always opens a new tab, preserving its original source draft.",
+        "Ordinary contextual copying reuses its clean file destination; trusted Mod-click instead retains that owner and opens another tab.",
+        "The current-file copy of a real popup source stays in that window, binds its new editor to the popup document and presents rename there while retaining all dirty owners.",
+        "Stored source/collision bytes, independent editor identities, live drafts, cursor selections, Undo/Redo, pins, groups and navigation histories remain exact; light and 420px menus remain contained."
+      ],
+      "cleanup": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true
+      }
+    },
+    "readonly-entry": {
+      "readOnly": true,
+      "fileMenu": {
+        "title": "Make a copy",
+        "disabled": true,
+        "tag": "BUTTON",
+        "ariaDisabled": null,
+        "cssDisabled": true,
+        "painted": true,
+        "count": 1
+      },
+      "checks": [
+        "Cached read-only file and folder menus paint a disabled Make a copy row; the current-file command is unavailable and trusted activation creates nothing.",
+        "Stored source/collision bytes, independent editor identities, live drafts, cursor selections, Undo/Redo, pins, groups and navigation histories remain exact; light and 420px menus remain contained."
+      ],
+      "cleanup": {
+        "originalsExact": true,
+        "sourceContentsExact": true,
+        "layoutExact": true,
+        "recentsExact": true,
+        "activeExact": true,
+        "ownedClosed": true,
+        "themeRestored": true
+      }
+    }
+  },
+  "acceptedRunSelection": {
+    "build": "candidate-0",
+    "tests": "candidate-0",
+    "webpane": "candidate-0",
+    "image": "candidate-1",
+    "entry": "candidate-1",
+    "opfs-image": "candidate-0",
+    "readonly-image": "candidate-0",
+    "opfs-entry": "candidate-1",
+    "readonly-entry": "candidate-1"
+  },
+  "invocationCorrection": {
+    "kind": "private invocation correction only",
+    "recordedAt": "2026-12-28T04:05:18.454Z",
+    "sourceFingerprint": "a16ecd2f9d4c3a977e954f2605faf709d3f1761afa34a3191b41612b87892ec2",
+    "oldSwitch": "--entry-copies",
+    "correctSwitch": "--entry-copy",
+    "failed": [
+      "candidate-0-entry",
+      "candidate-0-opfs-entry",
+      "candidate-0-readonly-entry"
+    ],
+    "cause": "The incorrect switch was rejected by the native background guard and browser argument validation before any application window launched. All terminal logs remain retained and unaccepted.",
+    "reuse": "Already-green same-source build/focused/Web/image runs remain valid. Only failed entry invocations are rerun, using fresh output directories."
+  }
+}

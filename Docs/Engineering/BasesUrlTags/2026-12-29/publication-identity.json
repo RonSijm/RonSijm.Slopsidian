@@ -1,0 +1,26 @@
+{
+  "status": "verified",
+  "cause": "The first direct publish ran against shared generated UI assets while native packaging was attempting to rebuild them; its catalog was current but its physical JavaScript bundle retained the before source. This was an invalid publication, not accepted browser evidence. After native packaging completed, a serial fresh publication contains current catalog and compiled JavaScript identities. The npm build:web script already orders UI build before publication; this campaign invoked the lower-level publisher directly.",
+  "beforeSource": "7dfac84c035ddd2363657beac225b9e5f3904448fc47e4da1a962a4dcc4f6e5c",
+  "currentSource": "9046dc90f44094fad1eba72c21bbd1545221a803cc967c2cc74be12409a7f2a6",
+  "entries": [
+    {
+      "publication": ".runtime/bases-url-tags-2026-12-29/candidate-2/published-web/wwwroot",
+      "catalogSource": "9046dc90f44094fad1eba72c21bbd1545221a803cc967c2cc74be12409a7f2a6",
+      "catalogSha256": "fe4e3742d7aac01a0a6503d047224b421591e4862ceda8b5c9768336c378d0b6",
+      "javaScriptSha256": "b5525b544162369b0a3aaa95b88ccc886c626692dd203b43ad54f6db2d97b0da",
+      "javaScriptContainsBeforeSource": true,
+      "javaScriptContainsCurrentSource": false
+    },
+    {
+      "publication": ".runtime/bases-url-tags-2026-12-29/candidate-2/published-web-2/wwwroot",
+      "catalogSource": "9046dc90f44094fad1eba72c21bbd1545221a803cc967c2cc74be12409a7f2a6",
+      "catalogSha256": "fe4e3742d7aac01a0a6503d047224b421591e4862ceda8b5c9768336c378d0b6",
+      "javaScriptSha256": "ed80e2a58abdfc72de23a537cf04c5124d5cfff7f3d7a636d575537487250367",
+      "javaScriptContainsBeforeSource": false,
+      "javaScriptContainsCurrentSource": true
+    }
+  ],
+  "failedCohort": "actual-apps-1",
+  "disposition": "Retain the failed run and both publications. Require matching catalog and compiled JavaScript before launching a fresh accepted cohort."
+}

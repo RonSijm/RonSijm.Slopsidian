@@ -1,0 +1,483 @@
+{
+  "reference": {
+    "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+    "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+    "i18nSha256": "d21c841f151b6b3696b8e940c6afebe605d328f8c1ad8d60359574c7afb6ace9",
+    "definitions": [
+      {
+        "name": "Workspace.handleLinkContextMenu",
+        "at": 2732948,
+        "end": 2734230,
+        "byteAt": 2737719,
+        "byteEnd": 2739001,
+        "sha256": "86164e3f356245b9f740c5d26d13eb326caf683054eb91820412bca4728fdf86"
+      },
+      {
+        "name": "Workspace.handleExternalLinkContextMenu",
+        "at": 2734273,
+        "end": 2734710,
+        "byteAt": 2739044,
+        "byteEnd": 2739481,
+        "sha256": "2e90d451075a30134dac75bda41a9573dc9597d9c5adfbc95f267bd281596829"
+      },
+      {
+        "name": "MarkdownEditor.onContextMenu",
+        "at": 2423666,
+        "end": 2432779,
+        "byteAt": 2428383,
+        "byteEnd": 2437496,
+        "sha256": "3554c275d882d04d4efdf31e369b5e60d8954bea63348630ced748ede82155e6"
+      },
+      {
+        "name": "y",
+        "at": 257249,
+        "end": 257542,
+        "byteAt": 261600,
+        "byteEnd": 261893,
+        "sha256": "90e9def6107b0c58217c26e168d44602bb462c03785721bc1bc035bbc2ce6f21"
+      },
+      {
+        "name": "b",
+        "at": 257542,
+        "end": 258625,
+        "byteAt": 261893,
+        "byteEnd": 262976,
+        "sha256": "290e79d8ad70a3ba2e8ed9e02d515ba39aca141332c0d436c6da4263acda9254"
+      }
+    ],
+    "scope": "Unmodified original shared internal/external menu and onContextMenu bodies with exact y/b helpers and actual static English dictionary. Finite target/MT/plain-link/modifier/translation/Menu/cache/select/copy/external ports only; actual LF CM applies original footnote two-span callback. onContextMenu mobile-presentation flag skips unrelated desktop spellcheck/formatting setup; no original app/runtime/host/OS delivery or full original token-finder claim. Current CRLF/mixed behavior and stronger owner/read-only guards are integration contracts."
+  },
+  "scenarios": [
+    {
+      "spec": {
+        "id": "existing-passive",
+        "reference": "Target"
+      },
+      "expected": {
+        "result": true,
+        "rows": [
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Open in new tab",
+            "icon": "lucide-file-plus"
+          },
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Open to the right",
+            "icon": "lucide-separator-vertical"
+          },
+          {
+            "disabled": false,
+            "section": "action",
+            "title": "Rename...",
+            "icon": "lucide-edit-3"
+          }
+        ],
+        "composed": [
+          {
+            "kind": "event",
+            "name": "file-menu",
+            "target": "Notes/Target.md",
+            "source": "link-context-menu"
+          }
+        ],
+        "calls": [
+          {
+            "kind": "event",
+            "name": "file-menu",
+            "target": "Notes/Target.md",
+            "source": "link-context-menu"
+          }
+        ]
+      }
+    },
+    {
+      "spec": {
+        "id": "missing-passive",
+        "reference": "Missing",
+        "missing": true
+      },
+      "expected": {
+        "result": true,
+        "rows": [
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Create this file",
+            "icon": "lucide-file"
+          }
+        ],
+        "composed": [],
+        "calls": []
+      }
+    },
+    {
+      "spec": {
+        "id": "tab",
+        "reference": "Target",
+        "action": "Open in new tab"
+      },
+      "expected": {
+        "result": true,
+        "rows": [
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Open in new tab",
+            "icon": "lucide-file-plus"
+          },
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Open to the right",
+            "icon": "lucide-separator-vertical"
+          },
+          {
+            "disabled": false,
+            "section": "action",
+            "title": "Rename...",
+            "icon": "lucide-edit-3"
+          }
+        ],
+        "composed": [
+          {
+            "kind": "event",
+            "name": "file-menu",
+            "target": "Notes/Target.md",
+            "source": "link-context-menu"
+          }
+        ],
+        "calls": [
+          {
+            "kind": "event",
+            "name": "file-menu",
+            "target": "Notes/Target.md",
+            "source": "link-context-menu"
+          },
+          {
+            "kind": "open",
+            "value": "Target",
+            "source": "Notes/Source.md",
+            "mode": "tab"
+          }
+        ]
+      }
+    },
+    {
+      "spec": {
+        "id": "split",
+        "reference": "Target",
+        "action": "Open to the right"
+      },
+      "expected": {
+        "result": true,
+        "rows": [
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Open in new tab",
+            "icon": "lucide-file-plus"
+          },
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Open to the right",
+            "icon": "lucide-separator-vertical"
+          },
+          {
+            "disabled": false,
+            "section": "action",
+            "title": "Rename...",
+            "icon": "lucide-edit-3"
+          }
+        ],
+        "composed": [
+          {
+            "kind": "event",
+            "name": "file-menu",
+            "target": "Notes/Target.md",
+            "source": "link-context-menu"
+          }
+        ],
+        "calls": [
+          {
+            "kind": "event",
+            "name": "file-menu",
+            "target": "Notes/Target.md",
+            "source": "link-context-menu"
+          },
+          {
+            "kind": "open",
+            "value": "Target",
+            "source": "Notes/Source.md",
+            "mode": "split"
+          }
+        ]
+      }
+    },
+    {
+      "spec": {
+        "id": "rename",
+        "reference": "Target",
+        "action": "Rename..."
+      },
+      "expected": {
+        "result": true,
+        "rows": [
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Open in new tab",
+            "icon": "lucide-file-plus"
+          },
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Open to the right",
+            "icon": "lucide-separator-vertical"
+          },
+          {
+            "disabled": false,
+            "section": "action",
+            "title": "Rename...",
+            "icon": "lucide-edit-3"
+          }
+        ],
+        "composed": [
+          {
+            "kind": "event",
+            "name": "file-menu",
+            "target": "Notes/Target.md",
+            "source": "link-context-menu"
+          }
+        ],
+        "calls": [
+          {
+            "kind": "event",
+            "name": "file-menu",
+            "target": "Notes/Target.md",
+            "source": "link-context-menu"
+          },
+          {
+            "kind": "rename",
+            "path": "Notes/Target.md"
+          }
+        ]
+      }
+    },
+    {
+      "spec": {
+        "id": "create-tab",
+        "reference": "Missing",
+        "missing": true,
+        "action": "Create this file",
+        "mode": "tab"
+      },
+      "expected": {
+        "result": true,
+        "rows": [
+          {
+            "disabled": false,
+            "section": "open",
+            "title": "Create this file",
+            "icon": "lucide-file"
+          }
+        ],
+        "composed": [],
+        "calls": [
+          {
+            "kind": "open",
+            "value": "Missing",
+            "source": "Notes/Source.md",
+            "mode": "tab"
+          }
+        ]
+      }
+    },
+    {
+      "spec": {
+        "id": "copy-url",
+        "external": true,
+        "reference": "https://example.test/a?x=1#h",
+        "action": "Copy URL"
+      },
+      "expected": {
+        "result": true,
+        "rows": [
+          {
+            "disabled": false,
+            "title": "Copy URL",
+            "section": "info",
+            "icon": "lucide-link"
+          },
+          {
+            "disabled": false,
+            "title": "Open link in default browser",
+            "icon": "lucide-globe-2",
+            "section": "open"
+          }
+        ],
+        "composed": [
+          {
+            "kind": "event",
+            "name": "url-menu",
+            "target": "https://example.test/a?x=1#h"
+          }
+        ],
+        "calls": [
+          {
+            "kind": "event",
+            "name": "url-menu",
+            "target": "https://example.test/a?x=1#h"
+          },
+          {
+            "kind": "copy",
+            "value": "https://example.test/a?x=1#h"
+          }
+        ]
+      }
+    },
+    {
+      "spec": {
+        "id": "open-url",
+        "external": true,
+        "reference": "https://example.test/a?x=1#h",
+        "action": "Open link in default browser"
+      },
+      "expected": {
+        "result": true,
+        "rows": [
+          {
+            "disabled": false,
+            "title": "Copy URL",
+            "section": "info",
+            "icon": "lucide-link"
+          },
+          {
+            "disabled": false,
+            "title": "Open link in default browser",
+            "icon": "lucide-globe-2",
+            "section": "open"
+          }
+        ],
+        "composed": [
+          {
+            "kind": "event",
+            "name": "url-menu",
+            "target": "https://example.test/a?x=1#h"
+          }
+        ],
+        "calls": [
+          {
+            "kind": "event",
+            "name": "url-menu",
+            "target": "https://example.test/a?x=1#h"
+          },
+          {
+            "kind": "external",
+            "value": "https://example.test/a?x=1#h",
+            "mode": "_external"
+          }
+        ]
+      }
+    },
+    {
+      "spec": {
+        "id": "empty-internal",
+        "reference": ""
+      },
+      "expected": {
+        "result": false,
+        "rows": [],
+        "composed": [],
+        "calls": []
+      }
+    },
+    {
+      "spec": {
+        "id": "empty-external",
+        "external": true,
+        "reference": ""
+      },
+      "expected": {
+        "result": false,
+        "rows": [],
+        "composed": [],
+        "calls": []
+      }
+    }
+  ],
+  "editorCallbacks": {
+    "tag": {
+      "rows": [
+        {
+          "disabled": false,
+          "section": "selection",
+          "title": "Edit tag",
+          "icon": "lucide-text-cursor-input"
+        }
+      ],
+      "events": [
+        {
+          "kind": "focus"
+        },
+        {
+          "kind": "select",
+          "anchor": {
+            "line": 0,
+            "ch": 6
+          },
+          "head": {
+            "line": 0,
+            "ch": 15
+          }
+        }
+      ],
+      "text": "Keep #project/λ."
+    },
+    "footnote": {
+      "rows": [
+        {
+          "disabled": false,
+          "section": "action",
+          "title": "Delete footnote and reference",
+          "icon": "lucide-file-signature"
+        }
+      ],
+      "events": [
+        {
+          "kind": "dispatch",
+          "changes": [
+            {
+              "from": 6,
+              "to": 12,
+              "insert": ""
+            },
+            {
+              "from": 26,
+              "to": 56,
+              "insert": ""
+            }
+          ]
+        }
+      ],
+      "text": "Start  keep [^one].\n\n\nTail.\n"
+    }
+  },
+  "copyFeedback": {
+    "message": "URL copied to your clipboard",
+    "template": "{{item}} copied to your clipboard",
+    "port": "Exact static default dictionary; ordinary item=URL translation parameter substitution is declared. Default CI uses this saved measured value.",
+    "reference": {
+      "member": "i18n.js",
+      "at": 30042,
+      "end": 30084,
+      "literal": "copied:\"{{item}} copied to your clipboard\"",
+      "sha256": "4e49b9fccca5f7847ea208bc2b6cfe9bec9a92b545ad7f538cffd52e91d2acfb",
+      "byteAt": 30142,
+      "byteEnd": 30184
+    }
+  }
+}

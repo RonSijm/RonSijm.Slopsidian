@@ -1,0 +1,15 @@
+node:internal/fs/promises:1571
+  return await PromisePrototypeThen(
+         ^
+
+Error: EEXIST: file already exists, mkdir 'D:\Source\RonSijm\RonSijm.Slopsidian\Code\.runtime\parallel-roadmap-2026-12-30c\files-batches\.runtime\web'
+    at async mkdir (node:internal/fs/promises:1571:10)
+    at async createFreshWebOutput (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/files-batches/tools/web-output.mjs:17:3)
+    at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/files-batches/tools/publish-web.mjs:37:34 {
+  errno: -4075,
+  code: 'EEXIST',
+  syscall: 'mkdir',
+  path: 'D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\parallel-roadmap-2026-12-30c\\files-batches\\.runtime\\web'
+}
+
+Node.js v24.22.2

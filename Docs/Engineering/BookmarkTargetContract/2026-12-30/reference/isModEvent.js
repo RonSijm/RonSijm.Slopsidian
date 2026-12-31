@@ -1,0 +1,1 @@
+function(t){return!!t&&(function(e){return(e.instanceOf(MouseEvent)||e.instanceOf(PointerEvent))&&1===e.button}(t)?"tab":!!e.isModifier(t,"Mod")&&(e.isModifier(t,"Alt")?e.isModifier(t,"Shift")?"window":"split":"tab"))}

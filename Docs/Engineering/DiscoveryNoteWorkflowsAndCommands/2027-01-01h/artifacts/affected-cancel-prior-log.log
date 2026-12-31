@@ -1,0 +1,33 @@
+✔ sequential writes follow the reviewed order and inverse uses ACK versions in reverse order (1.6417ms)
+✔ Cancel during an in-flight save retains that ACK and stops before the next note (0.1775ms)
+✔ cancelled or retired before a run performs no writes (0.1673ms)
+✔ first pre-ACK error stops without retry and Undo covers only confirmed prefix (0.2681ms)
+✔ post-ACK refresh failure retains saved content/version and exposes acknowledged error (0.1924ms)
+✔ owner retirement after ACK stops next write without forgetting original-vault receipt (0.1451ms)
+✔ partial Undo cancellation leaves remaining exact inverses available without replay (0.2146ms)
+✔ captured inputs/timestamps are immutable and failed apply cannot be automatically replayed (0.4252ms)
+✔ an ACK mismatch is an explicit failure and never invents an inverse (0.1666ms)
+✔ concurrent operations are refused while the exact pending run retains its own receipt (0.2552ms)
+✔ actual converter previews all saved notes in path order without writing and default batch remains atomic (20.7105ms)
+✔ actual sequential UI Cancel retains in-flight ACK, exact partial counts and reopen Undo (9.12ms)
+✔ post-ACK error is visibly partial, retains receipt, and stops without retry (2.5763ms)
+✔ keeping confirmed changes explicitly clears only the receipt and permits a new preview (2.5368ms)
+✔ inverse conversion refuses an externally changed note and retains its exact remaining receipt (6.0019ms)
+✔ closing an in-flight sequential dialog retains its old ACK and clears only its old busy state (3.0663ms)
+✔ changing link preferences during refresh or after preview refuses instead of adopting them (2.4473ms)
+✔ numeric conversion uses actual FileManager Markdown/wiki preferences without touching existing captioned links (1.8225ms)
+✔ native timestamp retention is explicit and captures original values through apply and Undo (3.6908ms)
+✔ single-note guard rechecks dirty views after metadata await before any write (0.3126ms)
+✔ single-note ACK survives newer dirty view or root replacement without overwriting its draft (0.4181ms)
+✔ single-note refusal preserves default write options, owner/version/create guards and workspace acknowledgement (0.1775ms)
+✔ frontmatter conversion preserves unknown data and byte-sensitive untouched notes (11.3734ms)
+✔ browser timestamp retention is unavailable and refuses before the first write (2.076ms)
+✔ Cancel during single-note planning remains cancellation and stops after that attempted note (2.1857ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 434.8381

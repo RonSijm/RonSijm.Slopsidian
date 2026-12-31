@@ -1,0 +1,43 @@
+✔ Markdown classification separates ATX/setext headings, nested list items, code text and opaque frontmatter (1474.4676ms)
+✖ default heading/list/code ranges remain available and independent (48.8538ms)
+✔ embedded Markdown folds remain code folds when note heading and list folding are disabled (7.2337ms)
+✔ disabling headings expands only heading folds and hides their available ranges (16.908ms)
+✔ disabling lists retains heading and code folds; restoring the setting does not silently recollapse (9.5896ms)
+✔ foldAll and direct fold effects refuse disabled kinds while code folding still works (5.5388ms)
+✔ filtered fold effects retain arbitrary plugin annotations, selection and document changes (8.9565ms)
+✔ actual Editor snapshot restore obeys current settings without source or history changes (30.5657ms)
+✔ a stream-language plugin retains Markdown fold classification and preference guards (5.6709ms)
+✔ oversized Markdown declines classification with disabled preferences instead of misclassifying partial syntax (1330.1548ms)
+✔ changing fold settings preserves prior dirty CRLF Undo/Redo and retained plugin state (15.0018ms)
+✔ a plugin's ordinary prose fold remains available when heading/list controls are disabled (2.993ms)
+✔ the filtered fold-code command preserves CodeMirror's localized public announcement effect (2.9205ms)
+✔ restored secondary selections reveal their folds while preserving independent code, source and Undo (4.6875ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3659.4129
+
+✖ failing tests:
+
+test at tests\editor-folding.test.mjs:50:1
+✖ default heading/list/code ranges remain available and independent (48.8538ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(range && range.to > range.from)
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/parallel-roadmap-2026-12-30c/bookmarks-contract/tests/editor-folding.test.mjs:52:100)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

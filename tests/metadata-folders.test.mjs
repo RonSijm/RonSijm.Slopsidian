@@ -73,8 +73,8 @@ async function fixture(t, kind) {
     const second = join(owned, "Second");
     await mkdir(selected); await mkdir(join(second, "Fresh"), { recursive: true });
     server = await startHost(selected);
-    source = { request: async (...args) => {
-      const response = await server.request(...args), value = await response.json();
+    source = { request: async (path, method, body, options) => {
+      const response = await server.request(path, method, body, undefined, options), value = await response.json();
       return { status: response.status, value, error: value.error };
     } };
     makeFolder = path => mkdir(join(selected, path), { recursive: true });
@@ -197,7 +197,8 @@ for (const kind of ["native", "browser"]) {
     events.length = 0;
     await makeFolder("Unrelated");
     await vault.rename(vault.getFolderByPath("Managed"), "Moved"); await cache.pause();
-    assert.deepEqual(summary(events), [["create", "Unrelated"], ["rename", "Moved"]]);
+    assert.deepEqual(summary(events), [["create", "Unrelated"], ["rename", "Moved"], ["rename", "Moved/Nested"]]);
+    assert.equal(events.filter(event => event.name === "rename" && event.file === nested).length, 1, "A moved descendant folder publishes its own rename exactly once.");
     assert.equal(vault.getFolderByPath("Moved/Nested"), nested);
     events.length = 0; await cache.refresh(); assert.deepEqual(events, []);
     await vault.delete(vault.getFolderByPath("Moved"), true); await cache.pause();

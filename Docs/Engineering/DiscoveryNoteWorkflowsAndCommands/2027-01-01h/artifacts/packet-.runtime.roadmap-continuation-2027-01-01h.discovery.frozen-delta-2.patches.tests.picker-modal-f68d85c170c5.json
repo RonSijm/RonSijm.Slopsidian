@@ -1,0 +1,19 @@
+{
+  "path": "tests/picker-modal-polish.test.mjs",
+  "exactForward": true,
+  "exactReverse": true,
+  "edits": [
+    {
+      "before": "f.picker.onPickerKeyDown(key(\"Enter\", { ctrlKey: true })); assert.equal(newTab, true);",
+      "after": "f.picker.onPickerKeyDown(key(\"Enter\", { ctrlKey: true })); assert.equal(newTab, \"tab\");"
+    },
+    {
+      "before": "name: \"Note\", detail: \"Folder/Note.md\", action:",
+      "after": "name: \"Note\", path: \"Folder/Note.md\", detail: \"Folder/Note.md\", action:"
+    },
+    {
+      "before": "test(\"Current custom, disabled, restored",
+      "after": "test(\"Quick switcher uses native tab, split and window modifier intents without treating modified window-open as creation\", async () => {\n  const f = pickerFixture(), opened = []; f.picker.picker.dataset.picker = \"files\";\n  for (const [values, expected] of [[{}, false], [{ ctrlKey: true }, \"tab\"], [{ ctrlKey: true, altKey: true }, \"split\"], [{ ctrlKey: true, altKey: true, shiftKey: true }, \"window\"]]) {\n    f.picker.picker.showModal(); f.picker.visible = [{ action: async pane => opened.push(pane) }]; f.picker.onPickerKeyDown(key(\"Enter\", values)); await Promise.resolve();\n    assert.equal(opened.at(-1), expected);\n  }\n  f.picker.picker.showModal(); f.picker.input.value = \"Explicit new note\"; f.picker.onPickerKeyDown(key(\"Enter\", { ctrlKey: true, shiftKey: true }));\n  assert.deepEqual(f.created, [[\"Explicit new note\", \"tab\"]]); assert.equal(opened.length, 4);\n});\n\ntest(\"Quick switcher actual result rows dispatch middle-click and modifier intent once with current row ownership\", async () => {\n  const f = pickerFixture(), opened = []; f.picker.picker.dataset.picker = \"files\"; f.picker.picker.showModal();\n  f.picker.items = [{ id: \"file\", name: \"Note\", path: \"Note.md\", detail: \"Note.md\", action: async pane => opened.push(pane) }]; f.picker.input.value = \"Note\"; f.picker.renderResults();\n  const row = f.picker.results.children[0], middle = { button: 1, preventDefault() { this.prevented = true; } }; assert.equal(row.dataset.switcherPath, \"Note.md\"); row.fire(\"auxclick\", middle); await Promise.resolve(); assert.equal(middle.prevented, true); assert.deepEqual(opened, [\"tab\"]);\n  row.fire(\"click\", { ctrlKey: true, altKey: true }); await Promise.resolve(); assert.deepEqual(opened, [\"tab\"], \"closed owner blocks a second dispatch\");\n  f.picker.picker.showModal(); f.picker.renderResults(); f.picker.results.children[0].fire(\"click\", { ctrlKey: true, altKey: true }); await Promise.resolve(); assert.deepEqual(opened, [\"tab\", \"split\"]);\n});\n\ntest(\"Current custom, disabled, restored"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "status": "observed",
+  "scope": "Actual Editor.state, Editor.syncValue and source decorations with actual installed CM fields/transactions; rendering/physical CR display remain separate actual-host evidence.",
+  "productSource": {
+    "path": "client/editor.ts",
+    "sha256": "00bc879918f598c4c18784e2db2803a050ba2a136bdb84a7a25f0dc83cfcbb52"
+  },
+  "fixtureSha256": "331a59788703fd740ecf7620070b2bf798e9098d0116c2dee0141d23750f7c9b",
+  "cases": [
+    {
+      "id": "exact-failed-driver7-fixture",
+      "source": "---\ntags: [visible-configuration]\nstatus: visible-configuration\n---\n# Default configuration\r\n\nSynthetic local default workspace.\nconfiguration-advanced-sentinel [[Archive/Hidden]]\n",
+      "sourceSha256": "331a59788703fd740ecf7620070b2bf798e9098d0116c2dee0141d23750f7c9b",
+      "status": "failed",
+      "error": "RangeError: Invalid line number 5 in 2-line document\n    at TextLeaf.line (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:20:19)\n    at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/mixed-eol-regression/red-c6-1/editor.mjs:4775:22\n    at Array.map (<anonymous>)\n    at markdownSourceDecorations (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/mixed-eol-regression/red-c6-1/editor.mjs:4773:60)\n    at StateField.create (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:1774:91)\n    at Object.create (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:1783:42)\n    at EditorState.computeSlot (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2768:129)\n    at ensureAddr (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2033:25)\n    at new EditorState (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2569:13)\n    at EditorState.create (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2768:16)"
+    },
+    {
+      "id": "mixed-lf-then-crlf",
+      "source": "---\ntags: [fixture]\n---\n# Heading\r\n\nTail Ω\n",
+      "sourceSha256": "dc07e881cab0e20e3e8835d0111f86e8f41d9ef7bfaf93745eff375efbc357e2",
+      "status": "failed",
+      "error": "RangeError: Invalid line number 4 in 2-line document\n    at TextLeaf.line (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:20:19)\n    at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/mixed-eol-regression/red-c6-1/editor.mjs:4775:22\n    at Array.map (<anonymous>)\n    at markdownSourceDecorations (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/mixed-eol-regression/red-c6-1/editor.mjs:4773:60)\n    at StateField.create (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:1774:91)\n    at Object.create (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:1783:42)\n    at EditorState.computeSlot (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2768:129)\n    at ensureAddr (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2033:25)\n    at new EditorState (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2569:13)\n    at EditorState.create (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2768:16)"
+    },
+    {
+      "id": "mixed-crlf-then-lf",
+      "source": "# First\r\n\n## Second\nTail\r\n",
+      "sourceSha256": "e46bb458b6cc57cf844b56a489a2c340de1556857b0d9b59f15acf7972b4b450",
+      "lines": 3,
+      "separator": "\r\n",
+      "rawRoundTrip": true,
+      "edited": "#OWNED Ω  First\r\n\n## Second\nTail\r\n",
+      "status": "passed"
+    },
+    {
+      "id": "uniform-lf",
+      "source": "# First\n\n## Second\nTail\n",
+      "sourceSha256": "e73360177576e77cf04da8eeb7f9a5952b6d5c77d77873cf51f8c92d3f079ff8",
+      "lines": 5,
+      "separator": "\n",
+      "rawRoundTrip": true,
+      "edited": "#OWNED Ω  First\n\n## Second\nTail\n",
+      "status": "passed"
+    },
+    {
+      "id": "uniform-crlf",
+      "source": "# First\r\n\r\n## Second\r\nTail\r\n",
+      "sourceSha256": "585077cb3f81307187e7aebbf298792d4bf001f3a0d11711487ba7ab3f91b91c",
+      "lines": 5,
+      "separator": "\r\n",
+      "rawRoundTrip": true,
+      "edited": "#OWNED Ω  First\r\n\r\n## Second\r\nTail\r\n",
+      "status": "passed"
+    },
+    {
+      "id": "standalone-cr-existing-policy",
+      "source": "# CR only\rTail Ω\r",
+      "sourceSha256": "f124512fbdd1b4a13d56bf461598a4074c3f4d01f83ad63aa059f38ad7f5b261",
+      "lines": 1,
+      "separator": "\n",
+      "rawRoundTrip": true,
+      "edited": "#OWNED Ω  CR only\rTail Ω\r",
+      "status": "passed"
+    },
+    {
+      "id": "sync-uniform-crlf-to-mixed",
+      "before": "# Old\r\nTail\r\n",
+      "after": "---\ntags: [visible-configuration]\nstatus: visible-configuration\n---\n# Default configuration\r\n\nSynthetic local default workspace.\nconfiguration-advanced-sentinel [[Archive/Hidden]]\n",
+      "status": "failed",
+      "error": "RangeError: Invalid line number 5 in 3-line document\n    at TextLeaf.line (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:20:19)\n    at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/mixed-eol-regression/red-c6-1/editor.mjs:4775:22\n    at Array.map (<anonymous>)\n    at markdownSourceDecorations (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/mixed-eol-regression/red-c6-1/editor.mjs:4773:60)\n    at StateField.update [as updateF] (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/mixed-eol-regression/red-c6-1/editor.mjs:4830:62)\n    at Object.update (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:1788:34)\n    at EditorState.computeSlot (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2633:88)\n    at ensureAddr (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2033:25)\n    at new EditorState (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2569:13)\n    at EditorState.applyTransaction (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2633:9)"
+    },
+    {
+      "id": "sync-uniform-lf-to-mixed",
+      "before": "# Old\nTail\n",
+      "after": "---\ntags: [visible-configuration]\nstatus: visible-configuration\n---\n# Default configuration\r\n\nSynthetic local default workspace.\nconfiguration-advanced-sentinel [[Archive/Hidden]]\n",
+      "status": "failed",
+      "error": "RangeError: Invalid line number 5 in 2-line document\n    at TextLeaf.line (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:20:19)\n    at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/mixed-eol-regression/red-c6-1/editor.mjs:4775:22\n    at Array.map (<anonymous>)\n    at markdownSourceDecorations (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/mixed-eol-regression/red-c6-1/editor.mjs:4773:60)\n    at StateField.update [as updateF] (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-config-references-2026-12-30a/mixed-eol-regression/red-c6-1/editor.mjs:4830:62)\n    at Object.update (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:1788:34)\n    at EditorState.computeSlot (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2633:88)\n    at ensureAddr (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2033:25)\n    at new EditorState (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2569:13)\n    at EditorState.applyTransaction (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/node_modules/@codemirror/state/dist/index.js:2633:9)"
+    }
+  ],
+  "passed": 4,
+  "failed": 4
+}

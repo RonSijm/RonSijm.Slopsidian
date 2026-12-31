@@ -1,0 +1,63 @@
+{
+  "accepted": [
+    "apps-8",
+    "restart-2",
+    "epochs-3",
+    "before-3"
+  ],
+  "intermediateOnly": [
+    "frozen-1",
+    "apps-6",
+    "apps-7",
+    "restart-1",
+    "before-1"
+  ],
+  "excluded": [
+    {
+      "path": "package-sandbox.log",
+      "reason": "NU1301 signature-metadata sockets blocked by sandbox; normal host build kept verification enabled."
+    },
+    {
+      "path": "apps-1",
+      "reason": "Sandbox GPU helper termination/debugger connection failure."
+    },
+    {
+      "path": "apps-2",
+      "reason": "Collector escaped string failed evaluation."
+    },
+    {
+      "path": "apps-3",
+      "reason": "Collector array-assignment error."
+    },
+    {
+      "path": "apps-4",
+      "reason": "Collector attempted to serialize a TFile across CDP; fixed to return its path."
+    },
+    {
+      "path": "apps-5",
+      "reason": "Explicit legacy Vault.rename delegates to FileManager's save-all default and saved the controlled Peer draft; actual counterexample retained. Final scoped preserving rename uses real adapter namespace API. This is not claimed fixed by Bookmarks."
+    },
+    {
+      "path": "before-2",
+      "reason": "Browser acknowledged quit/closed windows but missed strict process-exit deadline under concurrent builds; not accepted. Owned process subsequently verified exited."
+    },
+    {
+      "path": "epochs-1",
+      "reason": "Collector assumed a new provider instance; CorePlugins correctly reuses it with a fresh document. Cleanup deadline failed; owned process subsequently verified exited."
+    },
+    {
+      "path": "epochs-2",
+      "reason": "Collector called a receipt Promise as a function, leaving its declared gate held; cleanup deadline failed and owned process subsequently verified exited."
+    }
+  ],
+  "nativeInstrumentationAttempts": [
+    "native-reference-attempt-1.log",
+    "native-reference-attempt-2.log",
+    "native-reference-attempt-3.log"
+  ],
+  "fullGateFailuresAreNotExcluded": [
+    "default-tests.log",
+    "editor-folding-isolated.log"
+  ],
+  "policy": "No failed, partial, intermediate, forced-termination or stale-source cohort contributes to the 100 accepted runtime checks or 15 strict hidden windows. A later pass does not erase the retained failures or prove universal reliability."
+}

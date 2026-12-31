@@ -1,0 +1,116 @@
+✔ held commit success retains a foreign root without adopting, resuming, locking or replaying (225.4636ms)
+✔ held commit success retains a new same-root owner without adopting, resuming, locking or replaying (0.73ms)
+✔ held commit success retains a same-provider epoch without adopting, resuming, locking or replaying (0.3538ms)
+✔ held commit error retains a foreign root without adopting, resuming, locking or replaying (0.3745ms)
+✔ held commit error retains a new same-root owner without adopting, resuming, locking or replaying (0.5151ms)
+✔ held commit error retains a same-provider epoch without adopting, resuming, locking or replaying (0.2466ms)
+✔ held reconciliation success cannot affect a foreign root (0.473ms)
+✔ held reconciliation success cannot affect a new same-root owner (0.186ms)
+✔ held reconciliation success cannot affect a same-provider epoch (0.2659ms)
+✔ held reconciliation error cannot affect a foreign root (0.2781ms)
+✔ held reconciliation error cannot affect a new same-root owner (0.5666ms)
+✔ held reconciliation error cannot affect a same-provider epoch (0.4543ms)
+✔ malformed preparation foreign root never closes or commits (0.5993ms)
+✔ malformed preparation wrong selected folder never closes or commits (0.3708ms)
+✔ malformed preparation foreign owner never closes or commits (0.4113ms)
+✔ malformed preparation missing token never closes or commits (0.3029ms)
+✔ malformed preparation unsupported existence never closes or commits (0.1367ms)
+✔ malformed commit object owner is reconciled before any adoption (0.4735ms)
+✔ malformed commit numeric owner is reconciled before any adoption (0.1939ms)
+✔ malformed commit unchanged owner is reconciled before any adoption (0.1158ms)
+✔ malformed commit missing files is reconciled before any adoption (0.1002ms)
+✔ malformed commit invalid folder is reconciled before any adoption (0.1233ms)
+✔ malformed commit foreign root is reconciled before any adoption (0.0981ms)
+✔ malformed authoritative object owner keeps editing locked without adopting (0.317ms)
+✔ malformed authoritative numeric owner keeps editing locked without adopting (0.1302ms)
+✔ malformed authoritative missing files keeps editing locked without adopting (0.1422ms)
+✔ malformed authoritative invalid folder keeps editing locked without adopting (0.1308ms)
+✔ malformed authoritative foreign root keeps editing locked without adopting (0.1197ms)
+✔ an unconfirmed restart lock survives actual close-veto, public resume and close-preflight functions (2.8315ms)
+✔ failed App restoration cannot clear the durable lock; a complete confirmed restoration can (1.8697ms)
+✖ the actual host drain saves before the one commit and sends only the agreed preparation wire fields (2.3869ms)
+✔ actual vaultReady preserves initial deep links and adopts configuration workspaces: false (1.3692ms)
+✖ actual vaultReady preserves initial deep links and adopts configuration workspaces: true (1.755ms)
+✔ a failed owned switch retains the real row draft and offers a fresh direct retry without replaying commit (2.5753ms)
+✔ a closed old row cannot restart and its late failure cannot replace a newer vault's draft or message (1.1793ms)
+✔ the row keeps a failed draft across a same-selection reopen and clears it for a new same-root configuration owner (1.2448ms)
+✔ transport fences late transition acknowledgements while bootstrap remains readable under the old owner (0.8004ms)
+✔ FSA/OPFS selection CAS admits one of two concurrent old-owner updates and preserves unknown record fields (91.8217ms)
+✔ GitHub local selection CAS is atomic, rejects a retired owner and retains the prior record on transaction abort (1.8622ms)
+✖ an aborted browser selection reports recovery guidance even before IndexedDB supplies a transaction error (1.9244ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 37
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 711.4382
+
+✖ failing tests:
+
+test at tests\config-directory-integration.test.mjs:188:1
+✖ the actual host drain saves before the one commit and sends only the agreed preparation wire fields (2.3869ms)
+  AssertionError [ERR_ASSERTION]: Only configuration restarts must adopt the selected folder's workspace
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/config-directory-integration.test.mjs:193:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\config-directory-integration.test.mjs:196:45
+✖ actual vaultReady preserves initial deep links and adopts configuration workspaces: true (1.755ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'checkpoint',
+  +   'pending-file',
+  +   'suppressed',
+  -   'startup',
+      'navigation-ready'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/config-directory-integration.test.mjs:206:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'checkpoint', 'pending-file', 'suppressed', 'navigation-ready' ],
+    expected: [ 'checkpoint', 'startup', 'navigation-ready' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\provider-config-directory-storage.test.mjs:82:1
+✖ an aborted browser selection reports recovery guidance even before IndexedDB supplies a transaction error (1.9244ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /storage|prior.*selection/i. Input:
+  
+  "Cannot save this vault's configuration selection: undefined"
+  
+      at Object.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/provider-config-directory-storage.test.mjs:87:69)
+      at expectedException (node:assert:578:17)
+      at expectsError (node:assert:703:21)
+      at strict.rejects (node:assert:769:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/provider-config-directory-storage.test.mjs:86:3
+      at async withIndexedDb (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/provider-config-directory-storage.test.mjs:60:227)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "Cannot save this vault's configuration selection: undefined",
+    expected: /storage|prior.*selection/i,
+    operator: 'match',
+    diff: 'simple'
+  }

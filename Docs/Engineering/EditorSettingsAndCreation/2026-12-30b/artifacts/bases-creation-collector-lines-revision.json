@@ -1,0 +1,16 @@
+{
+  "scope": "Root-approved provider-specific initial fixture spelling only; no main production/tests changed",
+  "beforeSha256": "455f5aa08820364288c764e0aaa057aee16f7975624681f4979a7e0a701b7e1d",
+  "afterSha256": "348072e56a912a64a721b11b41b8b812115cbbd1afbc23fcc4aeda7a06c7903b",
+  "failedRun": "creation-native-2/report.json",
+  "failedSource": "c1f5a62ca847f479c9b9b653ea5a5b6725fa731c0ce2c26eb48118f9e7a65e94",
+  "classification": "Collector fixture native indented JSON newline assumption; failed forced session remains excluded from acceptance",
+  "reason": "The workflow intentionally calls public setType twice. Existing native WorkspaceJson serializes indented JSON with Windows CRLF; existing browser writer uses JSON.stringify LF. Seed each provider with its known writer spelling so exact byte restoration is meaningful. Every final original-byte equality, typed data, file count, timeout and ownership assertion is retained.",
+  "proof": "native-config-encoding-diagnostic.json",
+  "ownedAbsenceProof": "creation-native-2-owned-processes-after.json",
+  "nextOutputs": [
+    "creation-native-3",
+    "creation-opfs-1"
+  ],
+  "hold": "No application launch until Root final C3GO/config"
+}

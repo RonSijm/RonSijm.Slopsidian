@@ -1,0 +1,32 @@
+{
+  "status": "passed-negative-control",
+  "sourceFingerprint": "7490700124c0823eacf00b6459f7a84bb76c3c823cbc6df8822cf294fea40598",
+  "originalReportSha256": "02070d1d847b0e8e14d4a78cd919196d124df2542eb5e735a1e06896c28946ee",
+  "expectedCliExitCode": 1,
+  "failedChecks": [
+    {
+      "name": "native 0 indexed startup ms",
+      "ok": false,
+      "actual": 30001,
+      "limit": 30000
+    }
+  ],
+  "step": {
+    "command": "C:\\Users\\Ron\\AppData\\Local\\Programs\\GitNexus\\node.exe",
+    "args": [
+      "tools/check-performance-budgets.mjs",
+      "--report=D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-performance-budgets-2026-12-28\\negative-control\\report.json",
+      "--out=D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-performance-budgets-2026-12-28\\negative-control\\verdict.json"
+    ],
+    "pid": 31076,
+    "startedAt": "2026-12-29T01:10:39.936Z",
+    "completedAt": "2026-12-29T01:10:42.486Z",
+    "exitCode": 1,
+    "signal": null,
+    "deadlineExpired": false,
+    "forcedCleanup": null,
+    "spawnError": null,
+    "logPath": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\ui-performance-budgets-2026-12-28\\negative-control\\cli.log"
+  },
+  "checkedAt": "2026-12-29T01:10:42.720Z"
+}

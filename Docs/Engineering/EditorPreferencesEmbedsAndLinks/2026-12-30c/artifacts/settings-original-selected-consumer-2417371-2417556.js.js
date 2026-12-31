@@ -1,0 +1,1 @@
+function(e){"useTab"!==e&&"tabSize"!==e&&"rightToLeft"!==e&&"spellcheck"!==e&&"autoPairBrackets"!==e&&"autoPairMarkdown"!==e&&"smartIndentList"!==e&&"vimMode"!==e||this.updateOptions()}

@@ -1,0 +1,1 @@
+function(e){var t;if(!Uc(e)&&"file"===this.item.type){var n=this.view.app,i=n.vault.getAbstractFileByPath(this.item.path);i instanceof $T&&n.workspace.trigger("hover-link",{event:e,source:n3,hoverParent:this,targetEl:this.selfEl,linktext:i.path+(null!==(t=this.item.subpath)&&void 0!==t?t:"")})}}

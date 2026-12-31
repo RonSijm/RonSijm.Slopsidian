@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "status": "verified-selected-native-private-setter-contract",
+  "original": {
+    "version": "1.12.7",
+    "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+    "appJsSha256": "cc6d0c363cba3935207fb70e7d78736c9f0c2024545787871095288a1b185851",
+    "definitions": []
+  },
+  "setter": {
+    "at": 1341386,
+    "end": 1341530,
+    "offsetUnit": "UTF-16 code units in UTF8-decoded app.js",
+    "bytes": 144,
+    "sha256": "21bb7003af3e9baf80cbaf34f9c359b253116d078310c67e216e26575294fa7a",
+    "file": "native-setConfig-1.12.7.js"
+  },
+  "validCases": [
+    {
+      "key": "focusNewTab",
+      "value": false,
+      "savedInMemory": false,
+      "requestSaveConfig": 1,
+      "events": [
+        [
+          "config-changed",
+          "focusNewTab"
+        ]
+      ],
+      "returnedUndefined": true
+    },
+    {
+      "key": "focusNewTab",
+      "value": true,
+      "savedInMemory": true,
+      "requestSaveConfig": 1,
+      "events": [
+        [
+          "config-changed",
+          "focusNewTab"
+        ]
+      ],
+      "returnedUndefined": true
+    },
+    {
+      "key": "strictLineBreaks",
+      "value": false,
+      "savedInMemory": false,
+      "requestSaveConfig": 1,
+      "events": [
+        [
+          "config-changed",
+          "strictLineBreaks"
+        ]
+      ],
+      "returnedUndefined": true
+    },
+    {
+      "key": "strictLineBreaks",
+      "value": true,
+      "savedInMemory": true,
+      "requestSaveConfig": 1,
+      "events": [
+        [
+          "config-changed",
+          "strictLineBreaks"
+        ]
+      ],
+      "returnedUndefined": true
+    },
+    {
+      "key": "propertiesInDocument",
+      "value": "visible",
+      "savedInMemory": "visible",
+      "requestSaveConfig": 1,
+      "events": [
+        [
+          "config-changed",
+          "propertiesInDocument"
+        ]
+      ],
+      "returnedUndefined": true
+    },
+    {
+      "key": "propertiesInDocument",
+      "value": "hidden",
+      "savedInMemory": "hidden",
+      "requestSaveConfig": 1,
+      "events": [
+        [
+          "config-changed",
+          "propertiesInDocument"
+        ]
+      ],
+      "returnedUndefined": true
+    },
+    {
+      "key": "propertiesInDocument",
+      "value": "source",
+      "savedInMemory": "source",
+      "requestSaveConfig": 1,
+      "events": [
+        [
+          "config-changed",
+          "propertiesInDocument"
+        ]
+      ],
+      "returnedUndefined": true
+    },
+    {
+      "key": "showIndentGuide",
+      "value": false,
+      "savedInMemory": false,
+      "requestSaveConfig": 1,
+      "events": [
+        [
+          "config-changed",
+          "showIndentGuide"
+        ]
+      ],
+      "returnedUndefined": true
+    },
+    {
+      "key": "showIndentGuide",
+      "value": true,
+      "savedInMemory": true,
+      "requestSaveConfig": 1,
+      "events": [
+        [
+          "config-changed",
+          "showIndentGuide"
+        ]
+      ],
+      "returnedUndefined": true
+    },
+    {
+      "key": "rightToLeft",
+      "value": false,
+      "savedInMemory": false,
+      "requestSaveConfig": 1,
+      "events": [
+        [
+          "config-changed",
+          "rightToLeft"
+        ]
+      ],
+      "returnedUndefined": true
+    },
+    {
+      "key": "rightToLeft",
+      "value": true,
+      "savedInMemory": true,
+      "requestSaveConfig": 1,
+      "events": [
+        [
+          "config-changed",
+          "rightToLeft"
+        ]
+      ],
+      "returnedUndefined": true
+    }
+  ],
+  "callers": [
+    {
+      "key": "focusNewTab",
+      "at": 3621013,
+      "context": "ame(gm.setting.editor.optionOpenTabInForeground()).setDesc(gm.setting.editor.optionOpenTabInForegroundDescription()).addToggle((function(t){return t.setValue(e.app.vault.getConfig(\"focusNewTab\")).onChange((function(t){e.app.vault.setConfig(\"focusNewTab\",t)}))}))})).addSetting((function(t){return t.setName(gm.setting.editor.optionDefaultNewTabView()).setDesc(gm.setting.editor.optionDefaultNewTabViewDescription()).addDropdown((function(t){return t.addOption(\"source\",gm.setting.editor.optionDefaultNewTabViewEditing()).addOption(\"preview\"",
+      "owner": {
+        "path": "reference-1/consumer-3620961-3621093.js",
+        "at": 3620961,
+        "end": 3621093,
+        "node": "FunctionExpression",
+        "bytes": 132,
+        "sha256": "6da2c546976702b009451f25fc952bca7d020aecd80ce01abfbef5a51ca23c56"
+      }
+    },
+    {
+      "key": "strictLineBreaks",
+      "at": 3623065,
+      "context": "n t.setName(gm.setting.editor.optionStrictLineBreak()).setDesc(gm.setting.editor.optionStrictLineBreakDescription()).addToggle((function(t){return t.setValue(e.app.vault.getConfig(\"strictLineBreaks\")).onChange((function(t){return e.app.vault.setConfig(\"strictLineBreaks\",t)}))}))})).addSetting((function(t){return t.setName(gm.setting.editor.optionPropertiesInDocument()).setDesc(gm.setting.editor.optionPropertiesInDocumentDescription()).addDropdown((function(t){return t.addOption(\"visible\",gm.setting.editor.optionPropertiesVisible()).ad",
+      "owner": {
+        "path": "reference-1/consumer-3623013-3623162.js",
+        "at": 3623013,
+        "end": 3623162,
+        "node": "FunctionExpression",
+        "bytes": 149,
+        "sha256": "d281cdbc398ea5db4560f33961d1487d083f44a7fb9e0a6c518f7f0c2c199d02"
+      }
+    },
+    {
+      "key": "propertiesInDocument",
+      "at": 3623580,
+      "context": "onPropertiesVisible()).addOption(\"hidden\",gm.setting.editor.optionPropertiesHidden()).addOption(\"source\",gm.setting.editor.optionPropertiesSource()).setValue(e.app.vault.getConfig(\"propertiesInDocument\")).onChange((function(t){e.app.vault.setConfig(\"propertiesInDocument\",t)}))}))})).addSetting((function(t){return t.setName(gm.setting.editor.optionFoldHeading()).setDesc(gm.setting.editor.optionFoldHeadingDescription()).addToggle((function(t){return t.setValue(e.app.vault.getConfig(\"foldHeading\")).onChange((function(t){return e.app.vaul",
+      "owner": {
+        "path": "reference-1/consumer-3623337-3623678.js",
+        "at": 3623337,
+        "end": 3623678,
+        "node": "FunctionExpression",
+        "bytes": 341,
+        "sha256": "762bbd39875dfd579b70d079a4aa4c69f97e1c6a7c9330fcfa8a2693a9e17907"
+      }
+    },
+    {
+      "key": "showIndentGuide",
+      "at": 3624785,
+      "context": "t.setName(gm.setting.editor.optionIndentationGuide()).setDesc(gm.setting.editor.optionIndentationGuideDescription()).addToggle((function(t){return t.setValue(e.app.vault.getConfig(\"showIndentGuide\")).onChange((function(t){return e.app.vault.setConfig(\"showIndentGuide\",t)}))}))})).addSetting((function(t){return t.setName(gm.setting.editor.optionRtl()).setDesc(gm.setting.editor.optionRtlDescription()).addToggle((function(t){return t.setValue(e.app.vault.getConfig(\"rightToLeft\")).onChange((function(t){return e.app.vault.setConfig(\"rightT",
+      "owner": {
+        "path": "reference-1/consumer-3624733-3624880.js",
+        "at": 3624733,
+        "end": 3624880,
+        "node": "FunctionExpression",
+        "bytes": 147,
+        "sha256": "454471548d74859254212bfdc1d20dcb1baf96c845de8e9a54e218e508fd1952"
+      }
+    },
+    {
+      "key": "rightToLeft",
+      "at": 3625071,
+      "context": "tting((function(t){return t.setName(gm.setting.editor.optionRtl()).setDesc(gm.setting.editor.optionRtlDescription()).addToggle((function(t){return t.setValue(e.app.vault.getConfig(\"rightToLeft\")).onChange((function(t){return e.app.vault.setConfig(\"rightToLeft\",t)}))}))}));var t,n=new qk(this.containerEl).setHeading(gm.setting.editor.sectionBehavior()).addSetting((function(t){return t.setName(gm.setting.editor.optionSpellcheck()).setDesc(gm.setting.editor.optionSpellcheckDescription()),Yl.isDesktopApp&&t.addExtraButton((function(t){ret",
+      "owner": {
+        "path": "reference-1/consumer-3625019-3625158.js",
+        "at": 3625019,
+        "end": 3625158,
+        "node": "FunctionExpression",
+        "bytes": 139,
+        "sha256": "44ff92d971b6b31feb72039359c566c7868bc2725e333c658c231d2f6e3d23f7"
+      }
+    }
+  ],
+  "inventory": {
+    "file": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-settings-2026-12-30c\\.runtime\\editor-preferences\\reference-inventory.json",
+    "bytes": 71448,
+    "sha256": "3fcbb53786379f20fa53a0f47041999f5654cec09a9787453b8abe9be1909d51"
+  },
+  "additionalDeclaredPort": {
+    "arbitraryPrivateKeyAccepted": true,
+    "undefinedDeletes": true,
+    "savesRequested": 2,
+    "events": [
+      [
+        "config-changed",
+        "synthetic-future-key"
+      ],
+      [
+        "config-changed",
+        "synthetic-future-key"
+      ]
+    ]
+  },
+  "nativeAsyncLiteralMatches": 0,
+  "c1Route": {
+    "appFile": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c\\.runtime\\editor-config-api\\before\\app.ts",
+    "appBytes": 21859,
+    "appSha256": "df8293863ecfc186c0a074e2844f477a59fd20a88128a7ecebf83c8e0a64bdc5",
+    "anchors": [
+      "Vault.setConfigAsync delegates to injected writeConfiguration",
+      "App constructor accepts showRibbon and three editor-default keys before validateFileSetting",
+      "validateFileSetting rejects all five new keys before the bounded fix"
+    ],
+    "redFinalAssertions": "before-final-assertions.stdout.log",
+    "red": {
+      "tests": 22,
+      "pass": 2,
+      "fail": 20
+    }
+  },
+  "boundedCorrection": {
+    "file": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\continuation-menus-2026-12-30c\\.runtime\\editor-config-api\\frozen\\delta.json",
+    "bytes": 6863,
+    "sha256": "ef2890c5afce32bb7517696c2cf01d03bddfddde0625b0c2b1a3c184f6919264",
+    "scope": "Five existing typed EditorOptions in Slopsidian's awaited/owned/versioned async extension.11accepted values,strict invalid values,unknown refusal,queues,late reads/writes and owner retirement are tested. No arbitrary/synchronous setter added."
+  },
+  "remainingForParent": "Slopsidian-wng.15 remains responsible for broader private SDK configuration coverage. Original setConfig is synchronous, accepts arbitrary keys/values and schedules persistence; it is not equivalent to our deliberately validated awaited extension. Other earlier Editor visual keys and arbitrary future/private keys are still rejected by our bounded async route.",
+  "limits": "Exact selected method body plus declared config/requestSaveConfig/event ports. This does not execute original disk persistence, plugin boot or the complete original application. No native setConfigAsync prototype literal appears; this is a finite source observation, not an exhaustive public/private API absence claim."
+}

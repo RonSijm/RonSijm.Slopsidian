@@ -1,0 +1,3126 @@
+{
+  "version": "Retained Obsidian1.15.1 pure navigation matcher; static local function execution only",
+  "source": {
+    "relativePath": ".runtime/ui-reading-outline-2026-11-28/reference-1.15.1/app.js",
+    "sha256": "31c39502ad7ca49b003ea3fb2fef5889b00160c0290e548e3cc5c6506b8c4d31",
+    "anchors": [
+      {
+        "name": "pe",
+        "from": 385003,
+        "to": 385072
+      },
+      {
+        "name": "E1e",
+        "from": 1165873,
+        "to": 1165889
+      },
+      {
+        "name": "wc",
+        "from": 1165993,
+        "to": 1166165
+      },
+      {
+        "name": "Pb",
+        "from": 1166345,
+        "to": 1166412
+      },
+      {
+        "name": "RO",
+        "from": 1166416,
+        "to": 1166420
+      },
+      {
+        "name": "lT",
+        "from": 1166424,
+        "to": 1166506
+      },
+      {
+        "name": "x1e",
+        "from": 1166511,
+        "to": 1166577
+      },
+      {
+        "name": "vX",
+        "from": 1166581,
+        "to": 1166642
+      },
+      {
+        "name": "wX",
+        "from": 1166646,
+        "to": 1166664
+      },
+      {
+        "name": "PO",
+        "from": 1166668,
+        "to": 1166888
+      },
+      {
+        "name": "C1e",
+        "from": 1166893,
+        "to": 1166896
+      },
+      {
+        "name": "gk",
+        "from": 1166900,
+        "to": 1166904
+      },
+      {
+        "name": "cT",
+        "from": 1166905,
+        "to": 1167118
+      },
+      {
+        "name": "Il",
+        "from": 1167118,
+        "to": 1167304
+      },
+      {
+        "name": "sT",
+        "from": 1168501,
+        "to": 1168505
+      },
+      {
+        "name": "FO",
+        "from": 1168509,
+        "to": 1168511
+      },
+      {
+        "name": "M1e",
+        "from": 1168516,
+        "to": 1168519
+      },
+      {
+        "name": "T1e",
+        "from": 1168520,
+        "to": 1168764
+      },
+      {
+        "name": "kX",
+        "from": 1168764,
+        "to": 1169008
+      },
+      {
+        "name": "I1e",
+        "from": 1169008,
+        "to": 1169321
+      },
+      {
+        "name": "dT",
+        "from": 1169321,
+        "to": 1169434
+      },
+      {
+        "name": "OO",
+        "from": 1169434,
+        "to": 1169547
+      },
+      {
+        "name": "HO",
+        "from": 1169547,
+        "to": 1169817
+      },
+      {
+        "name": "Gi",
+        "from": 1169817,
+        "to": 1170163
+      },
+      {
+        "name": "is",
+        "from": 1170163,
+        "to": 1170208
+      },
+      {
+        "name": "Ep",
+        "from": 1170208,
+        "to": 1170373
+      },
+      {
+        "name": "bX",
+        "from": 1170373,
+        "to": 1170896
+      },
+      {
+        "name": "Ki",
+        "from": 1170896,
+        "to": 1171105
+      },
+      {
+        "name": "Zm",
+        "from": 1171163,
+        "to": 1171216
+      },
+      {
+        "name": "FR",
+        "from": 1617684,
+        "to": 1617792
+      }
+    ]
+  },
+  "controlPort": "Isolated Array.last with standard last-element semantics; no app/DOM/runtime hooks",
+  "cases": [
+    {
+      "query": "abc",
+      "text": "abc",
+      "match": {
+        "matches": [
+          [
+            0,
+            3
+          ]
+        ],
+        "score": -0.0103
+      }
+    },
+    {
+      "query": "abc",
+      "text": "aBigCat",
+      "match": {
+        "matches": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "score": -1.0307
+      }
+    },
+    {
+      "query": "abc",
+      "text": "AlphaBetaChars",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "score": -2.0814
+      }
+    },
+    {
+      "query": "abc",
+      "text": "Folder/abc",
+      "match": {
+        "matches": [
+          [
+            7,
+            10
+          ]
+        ],
+        "score": -0.018000000000000002
+      }
+    },
+    {
+      "query": "abc",
+      "text": "abcabc",
+      "match": {
+        "matches": [
+          [
+            0,
+            3
+          ]
+        ],
+        "score": -0.0106
+      }
+    },
+    {
+      "query": "abc",
+      "text": "FooBar",
+      "match": null
+    },
+    {
+      "query": "abc",
+      "text": "Foo Bar",
+      "match": null
+    },
+    {
+      "query": "abc",
+      "text": "folder/foo-bar",
+      "match": null
+    },
+    {
+      "query": "abc",
+      "text": "folder/foo/bar",
+      "match": null
+    },
+    {
+      "query": "abc",
+      "text": "café",
+      "match": null
+    },
+    {
+      "query": "abc",
+      "text": "cafe",
+      "match": null
+    },
+    {
+      "query": "abc",
+      "text": "cafeteria",
+      "match": null
+    },
+    {
+      "query": "abc",
+      "text": "Straße",
+      "match": null
+    },
+    {
+      "query": "abc",
+      "text": "Strasse",
+      "match": null
+    },
+    {
+      "query": "abc",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "abc",
+      "text": "áb",
+      "match": null
+    },
+    {
+      "query": "abc",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "abc",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "abc",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "abc",
+      "text": "😀abc",
+      "match": {
+        "matches": [
+          [
+            2,
+            5
+          ]
+        ],
+        "score": -0.1125
+      }
+    },
+    {
+      "query": "abc",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "abc",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": null
+    },
+    {
+      "query": "ab",
+      "text": "abc",
+      "match": {
+        "matches": [
+          [
+            0,
+            2
+          ]
+        ],
+        "score": -0.0103
+      }
+    },
+    {
+      "query": "ab",
+      "text": "aBigCat",
+      "match": {
+        "matches": [
+          [
+            0,
+            2
+          ]
+        ],
+        "score": -0.0107
+      }
+    },
+    {
+      "query": "ab",
+      "text": "AlphaBetaChars",
+      "match": {
+        "matches": [
+          [
+            4,
+            6
+          ]
+        ],
+        "score": -0.1154
+      }
+    },
+    {
+      "query": "ab",
+      "text": "Folder/abc",
+      "match": {
+        "matches": [
+          [
+            7,
+            9
+          ]
+        ],
+        "score": -0.018000000000000002
+      }
+    },
+    {
+      "query": "ab",
+      "text": "abcabc",
+      "match": {
+        "matches": [
+          [
+            0,
+            2
+          ]
+        ],
+        "score": -0.0106
+      }
+    },
+    {
+      "query": "ab",
+      "text": "FooBar",
+      "match": null
+    },
+    {
+      "query": "ab",
+      "text": "Foo Bar",
+      "match": null
+    },
+    {
+      "query": "ab",
+      "text": "folder/foo-bar",
+      "match": null
+    },
+    {
+      "query": "ab",
+      "text": "folder/foo/bar",
+      "match": null
+    },
+    {
+      "query": "ab",
+      "text": "café",
+      "match": null
+    },
+    {
+      "query": "ab",
+      "text": "cafe",
+      "match": null
+    },
+    {
+      "query": "ab",
+      "text": "cafeteria",
+      "match": null
+    },
+    {
+      "query": "ab",
+      "text": "Straße",
+      "match": null
+    },
+    {
+      "query": "ab",
+      "text": "Strasse",
+      "match": null
+    },
+    {
+      "query": "ab",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "ab",
+      "text": "áb",
+      "match": {
+        "matches": [
+          [
+            0,
+            3
+          ]
+        ],
+        "score": -0.0102
+      }
+    },
+    {
+      "query": "ab",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "ab",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "ab",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "ab",
+      "text": "😀abc",
+      "match": {
+        "matches": [
+          [
+            2,
+            4
+          ]
+        ],
+        "score": -0.1125
+      }
+    },
+    {
+      "query": "ab",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "ab",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": null
+    },
+    {
+      "query": "fb",
+      "text": "abc",
+      "match": null
+    },
+    {
+      "query": "fb",
+      "text": "aBigCat",
+      "match": null
+    },
+    {
+      "query": "fb",
+      "text": "AlphaBetaChars",
+      "match": null
+    },
+    {
+      "query": "fb",
+      "text": "Folder/abc",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "score": -1.181
+      }
+    },
+    {
+      "query": "fb",
+      "text": "abcabc",
+      "match": null
+    },
+    {
+      "query": "fb",
+      "text": "FooBar",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "score": -1.0306
+      }
+    },
+    {
+      "query": "fb",
+      "text": "Foo Bar",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "score": -1.0407
+      }
+    },
+    {
+      "query": "fb",
+      "text": "folder/foo-bar",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "score": -1.1114000000000002
+      }
+    },
+    {
+      "query": "fb",
+      "text": "folder/foo/bar",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "score": -1.1114000000000002
+      }
+    },
+    {
+      "query": "fb",
+      "text": "café",
+      "match": null
+    },
+    {
+      "query": "fb",
+      "text": "cafe",
+      "match": null
+    },
+    {
+      "query": "fb",
+      "text": "cafeteria",
+      "match": null
+    },
+    {
+      "query": "fb",
+      "text": "Straße",
+      "match": null
+    },
+    {
+      "query": "fb",
+      "text": "Strasse",
+      "match": null
+    },
+    {
+      "query": "fb",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "fb",
+      "text": "áb",
+      "match": null
+    },
+    {
+      "query": "fb",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "fb",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "fb",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "fb",
+      "text": "😀abc",
+      "match": null
+    },
+    {
+      "query": "fb",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "fb",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": null
+    },
+    {
+      "query": "FB",
+      "text": "abc",
+      "match": null
+    },
+    {
+      "query": "FB",
+      "text": "aBigCat",
+      "match": null
+    },
+    {
+      "query": "FB",
+      "text": "AlphaBetaChars",
+      "match": null
+    },
+    {
+      "query": "FB",
+      "text": "Folder/abc",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "score": -1.181
+      }
+    },
+    {
+      "query": "FB",
+      "text": "abcabc",
+      "match": null
+    },
+    {
+      "query": "FB",
+      "text": "FooBar",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "score": -1.0306
+      }
+    },
+    {
+      "query": "FB",
+      "text": "Foo Bar",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "score": -1.0407
+      }
+    },
+    {
+      "query": "FB",
+      "text": "folder/foo-bar",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "score": -1.1114000000000002
+      }
+    },
+    {
+      "query": "FB",
+      "text": "folder/foo/bar",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "score": -1.1114000000000002
+      }
+    },
+    {
+      "query": "FB",
+      "text": "café",
+      "match": null
+    },
+    {
+      "query": "FB",
+      "text": "cafe",
+      "match": null
+    },
+    {
+      "query": "FB",
+      "text": "cafeteria",
+      "match": null
+    },
+    {
+      "query": "FB",
+      "text": "Straße",
+      "match": null
+    },
+    {
+      "query": "FB",
+      "text": "Strasse",
+      "match": null
+    },
+    {
+      "query": "FB",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "FB",
+      "text": "áb",
+      "match": null
+    },
+    {
+      "query": "FB",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "FB",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "FB",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "FB",
+      "text": "😀abc",
+      "match": null
+    },
+    {
+      "query": "FB",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "FB",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "abc",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "aBigCat",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "AlphaBetaChars",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "Folder/abc",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "abcabc",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "FooBar",
+      "match": {
+        "matches": [
+          [
+            0,
+            6
+          ]
+        ],
+        "score": -0.0006
+      }
+    },
+    {
+      "query": "foo bar",
+      "text": "Foo Bar",
+      "match": {
+        "matches": [
+          [
+            0,
+            3
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "score": -1.0107
+      }
+    },
+    {
+      "query": "foo bar",
+      "text": "folder/foo-bar",
+      "match": {
+        "matches": [
+          [
+            7,
+            10
+          ],
+          [
+            11,
+            14
+          ]
+        ],
+        "score": -1.0184
+      }
+    },
+    {
+      "query": "foo bar",
+      "text": "folder/foo/bar",
+      "match": {
+        "matches": [
+          [
+            7,
+            10
+          ],
+          [
+            11,
+            14
+          ]
+        ],
+        "score": -1.0184
+      }
+    },
+    {
+      "query": "foo bar",
+      "text": "café",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "cafe",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "cafeteria",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "Straße",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "Strasse",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "áb",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "😀abc",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "foo bar",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "abc",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "aBigCat",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "AlphaBetaChars",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "Folder/abc",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "abcabc",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "FooBar",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "Foo Bar",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "folder/foo-bar",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "folder/foo/bar",
+      "match": {
+        "matches": [
+          [
+            7,
+            14
+          ]
+        ],
+        "score": -0.0184
+      }
+    },
+    {
+      "query": "foo/bar",
+      "text": "café",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "cafe",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "cafeteria",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "Straße",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "Strasse",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "áb",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "😀abc",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "foo/bar",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "abc",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "aBigCat",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "AlphaBetaChars",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "Folder/abc",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "abcabc",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "FooBar",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "Foo Bar",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "folder/foo-bar",
+      "match": {
+        "matches": [
+          [
+            7,
+            14
+          ]
+        ],
+        "score": -0.0184
+      }
+    },
+    {
+      "query": "foo-bar",
+      "text": "folder/foo/bar",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "café",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "cafe",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "cafeteria",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "Straße",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "Strasse",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "áb",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "😀abc",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "foo-bar",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "abc",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "aBigCat",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "AlphaBetaChars",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "Folder/abc",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "abcabc",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "FooBar",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "Foo Bar",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "folder/foo-bar",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "folder/foo/bar",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "café",
+      "match": {
+        "matches": [
+          [
+            0,
+            4
+          ]
+        ],
+        "score": -0.0104
+      }
+    },
+    {
+      "query": "café",
+      "text": "cafe",
+      "match": {
+        "matches": [
+          [
+            0,
+            4
+          ]
+        ],
+        "score": -0.0604
+      }
+    },
+    {
+      "query": "café",
+      "text": "cafeteria",
+      "match": {
+        "matches": [
+          [
+            0,
+            4
+          ]
+        ],
+        "score": -0.0609
+      }
+    },
+    {
+      "query": "café",
+      "text": "Straße",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "Strasse",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "áb",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "😀abc",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "café",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": {
+        "matches": [
+          [
+            1002,
+            1006
+          ]
+        ],
+        "score": -1.2126000000000001
+      }
+    },
+    {
+      "query": "cafe",
+      "text": "abc",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "aBigCat",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "AlphaBetaChars",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "Folder/abc",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "abcabc",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "FooBar",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "Foo Bar",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "folder/foo-bar",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "folder/foo/bar",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "café",
+      "match": {
+        "matches": [
+          [
+            0,
+            4
+          ]
+        ],
+        "score": -0.0104
+      }
+    },
+    {
+      "query": "cafe",
+      "text": "cafe",
+      "match": {
+        "matches": [
+          [
+            0,
+            4
+          ]
+        ],
+        "score": -0.0104
+      }
+    },
+    {
+      "query": "cafe",
+      "text": "cafeteria",
+      "match": {
+        "matches": [
+          [
+            0,
+            4
+          ]
+        ],
+        "score": -0.0109
+      }
+    },
+    {
+      "query": "cafe",
+      "text": "Straße",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "Strasse",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "áb",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "😀abc",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "cafe",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": {
+        "matches": [
+          [
+            1002,
+            1006
+          ]
+        ],
+        "score": -1.2126000000000001
+      }
+    },
+    {
+      "query": "strasse",
+      "text": "abc",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "aBigCat",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "AlphaBetaChars",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "Folder/abc",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "abcabc",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "FooBar",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "Foo Bar",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "folder/foo-bar",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "folder/foo/bar",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "café",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "cafe",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "cafeteria",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "Straße",
+      "match": {
+        "matches": [
+          [
+            0,
+            6
+          ]
+        ],
+        "score": -0.0107
+      }
+    },
+    {
+      "query": "strasse",
+      "text": "Strasse",
+      "match": {
+        "matches": [
+          [
+            0,
+            7
+          ]
+        ],
+        "score": -0.0107
+      }
+    },
+    {
+      "query": "strasse",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "áb",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "😀abc",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "strasse",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "abc",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "aBigCat",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "AlphaBetaChars",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "Folder/abc",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "abcabc",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "FooBar",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "Foo Bar",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "folder/foo-bar",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "folder/foo/bar",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "café",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "cafe",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "cafeteria",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "Straße",
+      "match": {
+        "matches": [
+          [
+            0,
+            6
+          ]
+        ],
+        "score": -0.0207
+      }
+    },
+    {
+      "query": "straße",
+      "text": "Strasse",
+      "match": {
+        "matches": [
+          [
+            0,
+            7
+          ]
+        ],
+        "score": -0.0707
+      }
+    },
+    {
+      "query": "straße",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "áb",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "😀abc",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "straße",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": null
+    },
+    {
+      "query": "Å",
+      "text": "abc",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ]
+        ],
+        "score": -0.060300000000000006
+      }
+    },
+    {
+      "query": "Å",
+      "text": "aBigCat",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ]
+        ],
+        "score": -0.060700000000000004
+      }
+    },
+    {
+      "query": "Å",
+      "text": "AlphaBetaChars",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ]
+        ],
+        "score": -0.0614
+      }
+    },
+    {
+      "query": "Å",
+      "text": "Folder/abc",
+      "match": {
+        "matches": [
+          [
+            7,
+            8
+          ]
+        ],
+        "score": -0.068
+      }
+    },
+    {
+      "query": "Å",
+      "text": "abcabc",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ]
+        ],
+        "score": -0.0606
+      }
+    },
+    {
+      "query": "Å",
+      "text": "FooBar",
+      "match": {
+        "matches": [
+          [
+            4,
+            5
+          ]
+        ],
+        "score": -0.16460000000000002
+      }
+    },
+    {
+      "query": "Å",
+      "text": "Foo Bar",
+      "match": {
+        "matches": [
+          [
+            5,
+            6
+          ]
+        ],
+        "score": -0.16570000000000001
+      }
+    },
+    {
+      "query": "Å",
+      "text": "folder/foo-bar",
+      "match": {
+        "matches": [
+          [
+            12,
+            13
+          ]
+        ],
+        "score": -0.1734
+      }
+    },
+    {
+      "query": "Å",
+      "text": "folder/foo/bar",
+      "match": {
+        "matches": [
+          [
+            12,
+            13
+          ]
+        ],
+        "score": -0.1734
+      }
+    },
+    {
+      "query": "Å",
+      "text": "café",
+      "match": {
+        "matches": [
+          [
+            1,
+            2
+          ]
+        ],
+        "score": -0.1614
+      }
+    },
+    {
+      "query": "Å",
+      "text": "cafe",
+      "match": {
+        "matches": [
+          [
+            1,
+            2
+          ]
+        ],
+        "score": -0.1614
+      }
+    },
+    {
+      "query": "Å",
+      "text": "cafeteria",
+      "match": {
+        "matches": [
+          [
+            1,
+            2
+          ]
+        ],
+        "score": -0.1619
+      }
+    },
+    {
+      "query": "Å",
+      "text": "Straße",
+      "match": {
+        "matches": [
+          [
+            3,
+            4
+          ]
+        ],
+        "score": -0.1637
+      }
+    },
+    {
+      "query": "Å",
+      "text": "Strasse",
+      "match": {
+        "matches": [
+          [
+            3,
+            4
+          ]
+        ],
+        "score": -0.1637
+      }
+    },
+    {
+      "query": "Å",
+      "text": "Ångström",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ]
+        ],
+        "score": -0.0108
+      }
+    },
+    {
+      "query": "Å",
+      "text": "áb",
+      "match": {
+        "matches": [
+          [
+            0,
+            2
+          ]
+        ],
+        "score": -0.060200000000000004
+      }
+    },
+    {
+      "query": "Å",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "Å",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "Å",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "Å",
+      "text": "😀abc",
+      "match": {
+        "matches": [
+          [
+            2,
+            3
+          ]
+        ],
+        "score": -0.1625
+      }
+    },
+    {
+      "query": "Å",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "Å",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ]
+        ],
+        "score": -0.1606
+      }
+    },
+    {
+      "query": "á",
+      "text": "abc",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ]
+        ],
+        "score": -0.050300000000000004
+      }
+    },
+    {
+      "query": "á",
+      "text": "aBigCat",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ]
+        ],
+        "score": -0.0507
+      }
+    },
+    {
+      "query": "á",
+      "text": "AlphaBetaChars",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ]
+        ],
+        "score": -0.0514
+      }
+    },
+    {
+      "query": "á",
+      "text": "Folder/abc",
+      "match": {
+        "matches": [
+          [
+            7,
+            8
+          ]
+        ],
+        "score": -0.058
+      }
+    },
+    {
+      "query": "á",
+      "text": "abcabc",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ]
+        ],
+        "score": -0.050600000000000006
+      }
+    },
+    {
+      "query": "á",
+      "text": "FooBar",
+      "match": {
+        "matches": [
+          [
+            4,
+            5
+          ]
+        ],
+        "score": -0.15460000000000002
+      }
+    },
+    {
+      "query": "á",
+      "text": "Foo Bar",
+      "match": {
+        "matches": [
+          [
+            5,
+            6
+          ]
+        ],
+        "score": -0.1557
+      }
+    },
+    {
+      "query": "á",
+      "text": "folder/foo-bar",
+      "match": {
+        "matches": [
+          [
+            12,
+            13
+          ]
+        ],
+        "score": -0.1634
+      }
+    },
+    {
+      "query": "á",
+      "text": "folder/foo/bar",
+      "match": {
+        "matches": [
+          [
+            12,
+            13
+          ]
+        ],
+        "score": -0.1634
+      }
+    },
+    {
+      "query": "á",
+      "text": "café",
+      "match": {
+        "matches": [
+          [
+            1,
+            2
+          ]
+        ],
+        "score": -0.1514
+      }
+    },
+    {
+      "query": "á",
+      "text": "cafe",
+      "match": {
+        "matches": [
+          [
+            1,
+            2
+          ]
+        ],
+        "score": -0.1514
+      }
+    },
+    {
+      "query": "á",
+      "text": "cafeteria",
+      "match": {
+        "matches": [
+          [
+            1,
+            2
+          ]
+        ],
+        "score": -0.1519
+      }
+    },
+    {
+      "query": "á",
+      "text": "Straße",
+      "match": {
+        "matches": [
+          [
+            3,
+            4
+          ]
+        ],
+        "score": -0.1537
+      }
+    },
+    {
+      "query": "á",
+      "text": "Strasse",
+      "match": {
+        "matches": [
+          [
+            3,
+            4
+          ]
+        ],
+        "score": -0.1537
+      }
+    },
+    {
+      "query": "á",
+      "text": "Ångström",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ]
+        ],
+        "score": -0.050800000000000005
+      }
+    },
+    {
+      "query": "á",
+      "text": "áb",
+      "match": {
+        "matches": [
+          [
+            0,
+            2
+          ]
+        ],
+        "score": -0.0002
+      }
+    },
+    {
+      "query": "á",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "á",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "á",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "á",
+      "text": "😀abc",
+      "match": {
+        "matches": [
+          [
+            2,
+            3
+          ]
+        ],
+        "score": -0.15250000000000002
+      }
+    },
+    {
+      "query": "á",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "á",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": {
+        "matches": [
+          [
+            0,
+            1
+          ]
+        ],
+        "score": -0.1506
+      }
+    },
+    {
+      "query": "λ",
+      "text": "abc",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "aBigCat",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "AlphaBetaChars",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "Folder/abc",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "abcabc",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "FooBar",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "Foo Bar",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "folder/foo-bar",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "folder/foo/bar",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "café",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "cafe",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "cafeteria",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "Straße",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "Strasse",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "áb",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "😀abc",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "λ",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "abc",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "aBigCat",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "AlphaBetaChars",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "Folder/abc",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "abcabc",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "FooBar",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "Foo Bar",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "folder/foo-bar",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "folder/foo/bar",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "café",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "cafe",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "cafeteria",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "Straße",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "Strasse",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "áb",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "ΟΣ",
+      "match": {
+        "matches": [
+          [
+            0,
+            2
+          ]
+        ],
+        "score": -0.0102
+      }
+    },
+    {
+      "query": "ΟΣ",
+      "text": "ος",
+      "match": {
+        "matches": [
+          [
+            0,
+            2
+          ]
+        ],
+        "score": -0.0102
+      }
+    },
+    {
+      "query": "ΟΣ",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "😀abc",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "ΟΣ",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "abc",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "aBigCat",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "AlphaBetaChars",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "Folder/abc",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "abcabc",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "FooBar",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "Foo Bar",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "folder/foo-bar",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "folder/foo/bar",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "café",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "cafe",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "cafeteria",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "Straße",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "Strasse",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "áb",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "中文",
+      "match": {
+        "matches": [
+          [
+            0,
+            2
+          ]
+        ],
+        "score": -0.0002
+      }
+    },
+    {
+      "query": "中 文",
+      "text": "😀abc",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "中 文",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "abc",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "aBigCat",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "AlphaBetaChars",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "Folder/abc",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "abcabc",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "FooBar",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "Foo Bar",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "folder/foo-bar",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "folder/foo/bar",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "café",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "cafe",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "cafeteria",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "Straße",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "Strasse",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "áb",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "😀abc",
+      "match": {
+        "matches": [
+          [
+            0,
+            3
+          ]
+        ],
+        "score": -0.0105
+      }
+    },
+    {
+      "query": "😀a",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "😀a",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "abc",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "aBigCat",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "AlphaBetaChars",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "Folder/abc",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "abcabc",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "FooBar",
+      "match": {
+        "matches": [
+          [
+            0,
+            6
+          ]
+        ],
+        "score": 0.0094
+      }
+    },
+    {
+      "query": "foo  bar",
+      "text": "Foo Bar",
+      "match": {
+        "matches": [
+          [
+            0,
+            3
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "score": -1.0007
+      }
+    },
+    {
+      "query": "foo  bar",
+      "text": "folder/foo-bar",
+      "match": {
+        "matches": [
+          [
+            7,
+            10
+          ],
+          [
+            11,
+            14
+          ]
+        ],
+        "score": -1.0084
+      }
+    },
+    {
+      "query": "foo  bar",
+      "text": "folder/foo/bar",
+      "match": {
+        "matches": [
+          [
+            7,
+            10
+          ],
+          [
+            11,
+            14
+          ]
+        ],
+        "score": -1.0084
+      }
+    },
+    {
+      "query": "foo  bar",
+      "text": "café",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "cafe",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "cafeteria",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "Straße",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "Strasse",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "áb",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "😀abc",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "foo  bar",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "abc",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "aBigCat",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "AlphaBetaChars",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "Folder/abc",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "abcabc",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "FooBar",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "Foo Bar",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "folder/foo-bar",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "folder/foo/bar",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "café",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "cafe",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "cafeteria",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "Straße",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "Strasse",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "áb",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "😀abc",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "x_y",
+      "match": null
+    },
+    {
+      "query": "  ",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "abc",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "aBigCat",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "AlphaBetaChars",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "Folder/abc",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "abcabc",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "FooBar",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "Foo Bar",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "folder/foo-bar",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "folder/foo/bar",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "café",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "cafe",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "cafeteria",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "Straße",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "Strasse",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "Ångström",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "áb",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "ΟΣ",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "ος",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "中文",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "😀abc",
+      "match": null
+    },
+    {
+      "query": "x_y",
+      "text": "x_y",
+      "match": {
+        "matches": [
+          [
+            0,
+            3
+          ]
+        ],
+        "score": -0.0103
+      }
+    },
+    {
+      "query": "x_y",
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacafé",
+      "match": null
+    }
+  ]
+}

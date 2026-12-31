@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(state.snapshotProbe.records[0].methods.every(r=>r.status==='rejected'&&r.error.name==='NotFoundError'))
+
+    at file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/settings-deletion-2026-12-30/preferences-runtime-snapshot-probe.mjs:45:3492 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.2

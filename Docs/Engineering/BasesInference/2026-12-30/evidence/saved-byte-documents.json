@@ -1,0 +1,205 @@
+{
+  "kind": "Complete synthetic saved-byte documents, including original hidden configuration, source/template BOM, EOL and exact acknowledged created text. Actual provider/raw native or OPFS byte verification is retained in actual-apps.json.",
+  "documents": [
+    {
+      "host": "native",
+      "path": "Peer.md",
+      "evidence": "fixtures/native/Peer.md",
+      "bytes": 49,
+      "sha256": "6c59947960c5e3c730df793473bd6ea0a5902500c9c7693545a364b0225ba516",
+      "hasBom": false,
+      "content": "# Unchanged saved peer Ω\r\n\r\nSynthetic fixture.\r\n",
+      "created": false
+    },
+    {
+      "host": "native",
+      "path": "Create.base",
+      "evidence": "fixtures/native/Create.base",
+      "bytes": 319,
+      "sha256": "907f13480e7a685755c2ebbf1c96e21aad68d38f6291545d695547bf00974ff7",
+      "hasBom": true,
+      "content": "﻿# Synthetic scalar inference fixture λ\r\nnewItemFolder: Rows\r\nfilters: \"file.inFolder(\\\"Rows\\\") && span == duration(\\\"1d\\\") && elapsed == duration(\\\"1d\\\").hours && nested == [duration(\\\"2d\\\"), null, -0, false]\"\r\nviews:\r\n  - type: table\r\n    name: Table\r\n    order: [file.name, note.span, note.elapsed, note.nested]\r\n",
+      "created": false
+    },
+    {
+      "host": "native",
+      "path": "Template.base",
+      "evidence": "fixtures/native/Template.base",
+      "bytes": 349,
+      "sha256": "ecf4a8611e9032ed600f2c7de291d2d79051da11345126b7e072c9f51024f314",
+      "hasBom": true,
+      "content": "﻿# Synthetic scalar inference fixture λ\r\nnewItemTemplate: Template.md\r\nnewItemFolder: Rows\r\nfilters: \"file.inFolder(\\\"Rows\\\") && span == duration(\\\"1d\\\") && elapsed == duration(\\\"1d\\\").hours && nested == [duration(\\\"2d\\\"), null, -0, false]\"\r\nviews:\r\n  - type: table\r\n    name: Table\r\n    order: [file.name, note.span, note.elapsed, note.nested]\r\n",
+      "created": false
+    },
+    {
+      "host": "native",
+      "path": "Template.md",
+      "evidence": "fixtures/native/Template.md",
+      "bytes": 93,
+      "sha256": "26fbe10173644e1f99aba7bb8a1be72c62d7d9cbd54bd8e9eef2e52a54b17627",
+      "hasBom": true,
+      "content": "﻿---\r\nspan: \"template {{date}}\"\r\nopaque: {keep: null, negative: -0}\r\n---\r\n# BODY EXCLUDED\r\n",
+      "created": false
+    },
+    {
+      "host": "native",
+      "path": "Rows/Existing.md",
+      "evidence": "fixtures/native/Rows/Existing.md",
+      "bytes": 84,
+      "sha256": "bbbd032de20182f88f78db24ce7857e4742db54ac5589f5916977619dc1cf784",
+      "hasBom": false,
+      "content": "---\r\nspan: \"1d\"\r\nelapsed: 24\r\nnested: [\"2d\", null, -0, false]\r\n---\r\n# Existing row\r\n",
+      "created": false
+    },
+    {
+      "host": "native",
+      "path": ".obsidian/app.json",
+      "evidence": "fixtures/native/.obsidian/app.json",
+      "bytes": 51,
+      "sha256": "ec95fea2179f71d0889ce4c3b4742829ec4c4817d57d144787f956d026138e68",
+      "hasBom": false,
+      "content": "{\"markdownAutosave\":false,\"newFileLocation\":\"root\"}",
+      "created": false
+    },
+    {
+      "host": "native",
+      "path": ".obsidian/core-plugins.json",
+      "evidence": "fixtures/native/.obsidian/core-plugins.json",
+      "bytes": 69,
+      "sha256": "cc70428978e6d3d89f2a00dae06985068f7f472ffbd2b1c87efd1c82bdd552b3",
+      "hasBom": false,
+      "content": "[\"file-explorer\",\"bases\",\"properties\",\"word-count\",\"command-palette\"]",
+      "created": false
+    },
+    {
+      "host": "native",
+      "path": ".obsidian/appearance.json",
+      "evidence": "fixtures/native/.obsidian/appearance.json",
+      "bytes": 20,
+      "sha256": "0fcd3c67dc832afe78eef18d46bbdbe71a207d617caf4402fcd260fcdd11f356",
+      "hasBom": false,
+      "content": "{\"theme\":\"obsidian\"}",
+      "created": false
+    },
+    {
+      "host": "native",
+      "path": "Rows/Created λ.md",
+      "evidence": "fixtures/native/Rows/Created λ.md",
+      "bytes": 101,
+      "sha256": "d9a48306c5d3f70964f7263096e27d3d3dc5985f873a9b91b2845adba6e2add3",
+      "hasBom": false,
+      "content": "---\r\n\"span\": \"a day\"\r\n\"elapsed\": 24\r\n\"nested\": [\"2 days\", null, -0, false]\r\n---\r\n# Explicit body λ\r\n",
+      "created": true
+    },
+    {
+      "host": "native",
+      "path": "Rows/Retained λ.md",
+      "evidence": "fixtures/native/Rows/Retained λ.md",
+      "bytes": 81,
+      "sha256": "89bc2a9d9406e094e3c70bdec0b1f0c9420468f26535ae9892a8b8cbc10f98d6",
+      "hasBom": false,
+      "content": "---\r\n\"span\": \"a day\"\r\n\"elapsed\": 24\r\n\"nested\": [\"2 days\", null, -0, false]\r\n---\r\n",
+      "created": true
+    },
+    {
+      "host": "browser",
+      "path": "Peer.md",
+      "evidence": "fixtures/browser/Peer.md",
+      "bytes": 49,
+      "sha256": "6c59947960c5e3c730df793473bd6ea0a5902500c9c7693545a364b0225ba516",
+      "hasBom": false,
+      "content": "# Unchanged saved peer Ω\r\n\r\nSynthetic fixture.\r\n",
+      "created": false
+    },
+    {
+      "host": "browser",
+      "path": "Create.base",
+      "evidence": "fixtures/browser/Create.base",
+      "bytes": 319,
+      "sha256": "907f13480e7a685755c2ebbf1c96e21aad68d38f6291545d695547bf00974ff7",
+      "hasBom": true,
+      "content": "﻿# Synthetic scalar inference fixture λ\r\nnewItemFolder: Rows\r\nfilters: \"file.inFolder(\\\"Rows\\\") && span == duration(\\\"1d\\\") && elapsed == duration(\\\"1d\\\").hours && nested == [duration(\\\"2d\\\"), null, -0, false]\"\r\nviews:\r\n  - type: table\r\n    name: Table\r\n    order: [file.name, note.span, note.elapsed, note.nested]\r\n",
+      "created": false
+    },
+    {
+      "host": "browser",
+      "path": "Template.base",
+      "evidence": "fixtures/browser/Template.base",
+      "bytes": 349,
+      "sha256": "ecf4a8611e9032ed600f2c7de291d2d79051da11345126b7e072c9f51024f314",
+      "hasBom": true,
+      "content": "﻿# Synthetic scalar inference fixture λ\r\nnewItemTemplate: Template.md\r\nnewItemFolder: Rows\r\nfilters: \"file.inFolder(\\\"Rows\\\") && span == duration(\\\"1d\\\") && elapsed == duration(\\\"1d\\\").hours && nested == [duration(\\\"2d\\\"), null, -0, false]\"\r\nviews:\r\n  - type: table\r\n    name: Table\r\n    order: [file.name, note.span, note.elapsed, note.nested]\r\n",
+      "created": false
+    },
+    {
+      "host": "browser",
+      "path": "Template.md",
+      "evidence": "fixtures/browser/Template.md",
+      "bytes": 93,
+      "sha256": "26fbe10173644e1f99aba7bb8a1be72c62d7d9cbd54bd8e9eef2e52a54b17627",
+      "hasBom": true,
+      "content": "﻿---\r\nspan: \"template {{date}}\"\r\nopaque: {keep: null, negative: -0}\r\n---\r\n# BODY EXCLUDED\r\n",
+      "created": false
+    },
+    {
+      "host": "browser",
+      "path": "Rows/Existing.md",
+      "evidence": "fixtures/browser/Rows/Existing.md",
+      "bytes": 84,
+      "sha256": "bbbd032de20182f88f78db24ce7857e4742db54ac5589f5916977619dc1cf784",
+      "hasBom": false,
+      "content": "---\r\nspan: \"1d\"\r\nelapsed: 24\r\nnested: [\"2d\", null, -0, false]\r\n---\r\n# Existing row\r\n",
+      "created": false
+    },
+    {
+      "host": "browser",
+      "path": ".obsidian/app.json",
+      "evidence": "fixtures/browser/.obsidian/app.json",
+      "bytes": 51,
+      "sha256": "ec95fea2179f71d0889ce4c3b4742829ec4c4817d57d144787f956d026138e68",
+      "hasBom": false,
+      "content": "{\"markdownAutosave\":false,\"newFileLocation\":\"root\"}",
+      "created": false
+    },
+    {
+      "host": "browser",
+      "path": ".obsidian/core-plugins.json",
+      "evidence": "fixtures/browser/.obsidian/core-plugins.json",
+      "bytes": 69,
+      "sha256": "cc70428978e6d3d89f2a00dae06985068f7f472ffbd2b1c87efd1c82bdd552b3",
+      "hasBom": false,
+      "content": "[\"file-explorer\",\"bases\",\"properties\",\"word-count\",\"command-palette\"]",
+      "created": false
+    },
+    {
+      "host": "browser",
+      "path": ".obsidian/appearance.json",
+      "evidence": "fixtures/browser/.obsidian/appearance.json",
+      "bytes": 21,
+      "sha256": "f8e7f5c5e046fc780e63d42463019aeb82a06ed7ce1ea6a39b57fcf36fe5ea8a",
+      "hasBom": false,
+      "content": "{\"theme\":\"moonstone\"}",
+      "created": false
+    },
+    {
+      "host": "browser",
+      "path": "Rows/Created λ.md",
+      "evidence": "fixtures/browser/Rows/Created λ.md",
+      "bytes": 101,
+      "sha256": "d9a48306c5d3f70964f7263096e27d3d3dc5985f873a9b91b2845adba6e2add3",
+      "hasBom": false,
+      "content": "---\r\n\"span\": \"a day\"\r\n\"elapsed\": 24\r\n\"nested\": [\"2 days\", null, -0, false]\r\n---\r\n# Explicit body λ\r\n",
+      "created": true
+    },
+    {
+      "host": "browser",
+      "path": "Rows/Retained λ.md",
+      "evidence": "fixtures/browser/Rows/Retained λ.md",
+      "bytes": 81,
+      "sha256": "89bc2a9d9406e094e3c70bdec0b1f0c9420468f26535ae9892a8b8cbc10f98d6",
+      "hasBom": false,
+      "content": "---\r\n\"span\": \"a day\"\r\n\"elapsed\": 24\r\n\"nested\": [\"2 days\", null, -0, false]\r\n---\r\n",
+      "created": true
+    }
+  ]
+}

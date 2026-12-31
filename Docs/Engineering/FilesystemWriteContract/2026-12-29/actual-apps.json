@@ -1,0 +1,305 @@
+{
+  "status": "passed",
+  "sourceFingerprint": "435fe73de17e081c517d642ccdaf19f7e2e34a75aee33c9e0b97fdd354ea4504",
+  "kind": "Actual hidden unsigned native Release and standalone WASM, synthetic local fixtures; no deployment or upstream-comparison acceptance.",
+  "hosts": {
+    "native": {
+      "checks": [
+        "create options reach real native metadata",
+        "plugin append retains actual dirty editor, saved base, selection and undo history",
+        "saved append excludes the unrelated local draft",
+        "stale dirty-session save rejects without discarding its buffer",
+        "real-host mixed FIFO appends preserve Unicode and captured binary input",
+        "callback failure does not strand later queued operations",
+        "actual binary APIs retain exact non-UTF8 bytes",
+        "independent Windows file reads confirm exact bytes and requested timestamps",
+        "custom options reject before a callback",
+        "physical native text bytes retain BOM, CRLF and Unicode after mixed appends"
+      ],
+      "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\swc-7yb09P",
+      "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\filesystem-write-contract-2026-12-29\\candidate-2\\actual-apps\\native\\fixture",
+      "physicalBinary": {
+        "ctime": 1577836800789,
+        "mtime": 1609459200789,
+        "bytes": [
+          0,
+          255,
+          128,
+          254,
+          13,
+          10,
+          0
+        ]
+      },
+      "final": {
+        "text": "# SDK write contract Ω 😀\r\nPlugin append\r\nFirst\r\nBinary 😀\r\nProcess\r\nRecovered\r\n",
+        "textStat": {
+          "ctime": 1577836800123,
+          "mtime": 1798509177468,
+          "size": 88
+        },
+        "binaryStat": {
+          "ctime": 1577836800789,
+          "mtime": 1609459200789,
+          "size": 7
+        },
+        "hasBom": true,
+        "dirty": false,
+        "autosaveErrors": 0
+      },
+      "originals": {
+        "files": 2,
+        "originalBytesExact": true
+      },
+      "session": {
+        "host": "native",
+        "status": "passed",
+        "startedAt": "2026-12-29T01:52:54.354Z",
+        "mode": "background",
+        "exceptions": [],
+        "consoleErrors": [],
+        "dialogs": [],
+        "pid": 14672,
+        "shellMs": 1894.9034000000001,
+        "exit": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "shutdown": {
+          "exited": true,
+          "forced": false,
+          "elapsedMs": 304.36910000000034,
+          "deadlineMs": 10000
+        },
+        "windows": {
+          "count": 1,
+          "show": 0,
+          "focus": 0,
+          "states": [
+            {
+              "id": 1,
+              "title": "Slopsidian",
+              "reason": "created",
+              "background": true,
+              "at": "2026-12-29T01:52:55.415Z",
+              "destroyed": false,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              }
+            },
+            {
+              "id": 1,
+              "title": "Slopsidian",
+              "reason": "closed",
+              "background": true,
+              "at": "2026-12-29T01:52:57.941Z",
+              "destroyed": true,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              }
+            }
+          ]
+        },
+        "errorLogAudit": {
+          "status": "passed",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\filesystem-write-contract-2026-12-29\\candidate-2\\actual-apps\\native\\session\\native-performance-errors.jsonl",
+          "nativePaths": [
+            "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\filesystem-write-contract-2026-12-29\\candidate-2\\actual-apps\\native\\data\\smoke-profile-budget\\logs\\errors-2026-12-29.jsonl"
+          ],
+          "records": 0,
+          "expected": 0,
+          "unexpected": [],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "includesFinalTeardown": true
+        }
+      },
+      "status": "passed"
+    },
+    "browser": {
+      "checks": [
+        "plugin append retains actual dirty editor, saved base, selection and undo history",
+        "saved append excludes the unrelated local draft",
+        "stale dirty-session save rejects without discarding its buffer",
+        "real-host mixed FIFO appends preserve Unicode and captured binary input",
+        "callback failure does not strand later queued operations",
+        "actual binary APIs retain exact non-UTF8 bytes",
+        "browser timestamp requests reject before a callback or file creation",
+        "genuine OPFS file reads independently confirm exact bytes and physical lastModified",
+        "custom options reject before a callback",
+        "physical OPFS text bytes retain BOM, CRLF and Unicode after mixed appends"
+      ],
+      "profile": "C:\\Users\\Ron\\AppData\\Local\\Temp\\swc-9fevtt",
+      "fixture": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\filesystem-write-contract-2026-12-29\\candidate-2\\actual-apps\\browser\\fixture",
+      "physicalBinary": {
+        "bytes": [
+          0,
+          255,
+          128,
+          254,
+          13,
+          10,
+          0
+        ],
+        "mtime": 1798509181382,
+        "model": {
+          "ctime": 0,
+          "mtime": 1798509181382,
+          "size": 7
+        }
+      },
+      "final": {
+        "text": "# SDK write contract Ω 😀\r\nPlugin append\r\nFirst\r\nBinary 😀\r\nProcess\r\nRecovered\r\n",
+        "textStat": {
+          "ctime": 0,
+          "mtime": 1798509181150,
+          "size": 88
+        },
+        "binaryStat": {
+          "ctime": 0,
+          "mtime": 1798509181382,
+          "size": 7
+        },
+        "hasBom": true,
+        "dirty": false,
+        "autosaveErrors": 0
+      },
+      "originals": {
+        "files": 2,
+        "originalBytesExact": true,
+        "sameDirectory": true
+      },
+      "session": {
+        "host": "browser",
+        "status": "passed",
+        "startedAt": "2026-12-29T01:52:58.464Z",
+        "mode": "background",
+        "exceptions": [],
+        "consoleErrors": [],
+        "dialogs": [],
+        "pid": 24456,
+        "shellMs": 1296.5376000000006,
+        "shutdown": {
+          "drain": {
+            "app": true,
+            "lifecycle": [
+              {
+                "name": "workspace",
+                "idle": true
+              },
+              {
+                "name": "configuration",
+                "idle": true
+              }
+            ],
+            "polls": 0,
+            "drained": true,
+            "preparedClose": true
+          },
+          "committed": true,
+          "acknowledged": true,
+          "exited": true,
+          "forced": false,
+          "early": false,
+          "deadlineHit": false,
+          "requestError": null,
+          "deadlineMs": 10000,
+          "timeline": [
+            {
+              "phase": "drain-started",
+              "at": "2026-12-29T01:53:01.679Z",
+              "elapsedMs": 0.04970000000048458
+            },
+            {
+              "phase": "drain-finished",
+              "at": "2026-12-29T01:53:01.679Z",
+              "elapsedMs": 0.07320000000072469,
+              "drained": true
+            },
+            {
+              "phase": "request-dispatched",
+              "at": "2026-12-29T01:53:01.679Z",
+              "elapsedMs": 0.09870000000046275
+            },
+            {
+              "phase": "acknowledged",
+              "at": "2026-12-29T01:53:01.682Z",
+              "elapsedMs": 3.0981000000001586
+            },
+            {
+              "phase": "process-exited",
+              "at": "2026-12-29T01:53:02.028Z",
+              "elapsedMs": 349.02010000000064,
+              "exitCode": 0,
+              "signal": null
+            }
+          ]
+        },
+        "windows": {
+          "count": 1,
+          "show": 0,
+          "focus": 0,
+          "states": [
+            {
+              "id": 1,
+              "title": "",
+              "reason": "created",
+              "background": true,
+              "at": "2026-12-29T01:52:58.648Z",
+              "destroyed": false,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              },
+              "windowCount": 1
+            },
+            {
+              "id": 1,
+              "title": "",
+              "reason": "closed",
+              "background": true,
+              "at": "2026-12-29T01:53:01.686Z",
+              "destroyed": true,
+              "isVisible": false,
+              "isFocused": false,
+              "events": {
+                "show": 0,
+                "hide": 0,
+                "focus": 0,
+                "blur": 0
+              },
+              "windowCount": 0
+            }
+          ]
+        },
+        "errorLogAudit": {
+          "status": "passed",
+          "path": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\.runtime\\filesystem-write-contract-2026-12-29\\candidate-2\\actual-apps\\browser\\session\\browser-performance-errors.jsonl",
+          "nativePaths": [
+            "C:\\Users\\Ron\\AppData\\Local\\Temp\\swc-9fevtt\\logs\\errors-web-host.jsonl"
+          ],
+          "records": 0,
+          "expected": 0,
+          "unexpected": [],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "includesFinalTeardown": true
+        }
+      },
+      "status": "passed"
+    }
+  },
+  "completedAt": "2026-12-29T01:53:02.231Z"
+}

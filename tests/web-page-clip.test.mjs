@@ -77,12 +77,18 @@ test("Concurrent or timed-out main-document extraction stays bounded and frees t
 function viewFixture() {
   const view = Object.create(WebViewerView.prototype), calls = [], app = { vault: { rootPath: "vault-a" }, changingVault: false, core: { isEnabled: () => true } };
   Object.defineProperty(view, "_loaded", { value: true, configurable: true });
+  Object.defineProperty(view, "isLoaded", { get: () => view._loaded });
   Object.assign(view, { app, provider: { id: "webviewer", options: { markdownPath: "Clips", clipIncludeProperties: true, clipDefaultTags: "page" } },
     created: true, disposed: false, url, navigationId: 1, loading: false, readerBusy: false, readerWanted: false,
     message: { textContent: "" }, reader: null, scheduleBounds() {}, request: async (action, values) => {
       calls.push({ action, values }); return { url, title: "Page", markdown: "# Page\n\nX\n", navigationId: 1 };
     } });
-  view.leaf = { view }; return { view, app, calls };
+  const document = { defaultView: { closed: false } }, vaultRoot = {}, tree = {}, parent = {}, creator = () => {};
+  Object.assign(app.vault, { adapter: {}, readOnly: false, getRoot: () => vaultRoot });
+  const workspace = app.workspace = { rootSplit: { containerEl: { ownerDocument: document } }, windows: [], registeredViewCreators: { webviewer: creator }, getGroup: () => null, canUseLeaf: () => true, getLeafById: () => view.leaf };
+  Object.assign(app.core, { getEnabledPluginById: () => view.provider });
+  Object.assign(view, { containerEl: { ownerDocument: document, isConnected: true }, contentEl: { isConnected: true } });
+  view.leaf = { id: "offered", view, workspace, parent, getRoot: () => tree, isVisible: () => true }; return { view, app, calls };
 }
 test("Save page uses its own preview kind and original-page native action even when Reader is displayed, with the existing defaults/folder/final-source check", async () => {
   const f = viewFixture(); f.view.reader = { documentRevision: 1, captureSelection() { throw new Error("Reader selection must not be read"); } }; f.view.readerWanted = true;

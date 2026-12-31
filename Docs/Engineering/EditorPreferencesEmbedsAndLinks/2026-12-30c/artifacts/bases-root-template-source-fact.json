@@ -1,0 +1,12 @@
+{
+  "artifactSha256": "2b2483b2e1246772e0d25367ec055cbc5047ea2f0091b667c35656678f86d712",
+  "name": "Vault.root initialization",
+  "at": 1339525,
+  "end": 1339599,
+  "byteAt": 1344146,
+  "byteEnd": 1344220,
+  "body": "n.root=new ZT(n,\"\"),n.onChange(\"folder-created\",\"/\"),n.root=n.fileMap[\"/\"]",
+  "sha256": "275243dfc2974720737cd33468091f3ec347146d330c1aa4c9d54951df82830e",
+  "finding": "The actual selected root folder is the instance created by folder-created at path /, not the initial empty placeholder. A template at root therefore contributes parent.path / to original New.open and overrides inferred/normal folder.",
+  "scope": "Source-bound original initialization expression; no original application/storage bootstrap."
+}

@@ -140,7 +140,7 @@ test("core metadata uses current visible typed fields, stable identities, and re
   f.enabled.add("templates"); adapter.getSearchDefinitions(); f.app.vault.rootPath = "/other"; assert.equal(adapter.navigateToSearchResult([0, 0]), false); assert.deepEqual(f.writes, []);
 });
 
-test("same-plugin navigation preserves the edited form and original save baseline across document moves and stale notices", async () => {
+test("same-plugin navigation preserves the edited form across document moves and refuses a stale submission before IO", async () => {
   const f = await fixture(), adapter = f.coreSettings, definitions = adapter.getSearchDefinitions();
   assert.equal(adapter.navigateToSearchResult([0, 0], definitions[0].items[0]), true);
   const form = adapter.containerEl.querySelector("[data-core-form]"), input = field(adapter, "folder"); input.value = "Unsaved draft"; fire(input, "input");
@@ -151,7 +151,24 @@ test("same-plugin navigation preserves the edited form and original save baselin
   const notice = adapter.containerEl.querySelector("[data-core-stale]"); assert.ok(notice); assert.equal(notice.ownerDocument, f.popup);
   adapter.mount(f.mainHost); assert.equal(adapter.containerEl.querySelector("[data-core-stale]"), notice); assert.equal(field(adapter, "folder"), input);
   const renewed = adapter.getSearchDefinitions(); assert.equal(adapter.navigateToSearchResult([0, 0], renewed[0].items[0]), true); assert.equal(input.value, "Unsaved draft");
-  fire(form, "submit"); await adapter.whenIdle(); assert.equal(f.writes.length, 1); assert.equal(f.writes[0].values.folder, "Unsaved draft"); assert.equal(f.writes[0].baseline, "baseline-v1");
+  fire(form, "submit"); await adapter.whenIdle(); assert.deepEqual(f.writes, []); assert.equal(input.value, "Unsaved draft"); assert.equal(form.querySelector("[data-core-save]").disabled, true); assert.equal(f.state.settings.folder, "External");
+});
+
+test("a field visibility change at the same plugin version hides stale controls, retains other drafts and requires explicit reopen", async () => {
+  const f = await fixture(), adapter = f.coreSettings; adapter.getSearchDefinitions(); adapter.navigateToSearchResult([0, 0]);
+  const form = adapter.containerEl.querySelector("[data-core-form]"), input = field(adapter, "folder"), conditional = field(adapter, "enabled"); input.value = "Retain λ"; fire(input, "input");
+  f.state.fields[1].visible = false; f.changed(); assert.equal(conditional.parentElement.hidden, true); assert.equal(field(adapter, "folder"), input); assert.equal(input.value, "Retain λ"); assert.ok(adapter.containerEl.querySelector("[data-core-stale]"));
+  assert.equal(adapter.getSearchDefinitions()[0].items.some(item => item.name === "Use template"), false); fire(form, "submit"); await adapter.whenIdle(); assert.deepEqual(f.writes, []);
+  f.state.fields[1].visible = true; f.changed(); assert.equal(conditional.parentElement.hidden, false); assert.equal(form.querySelector("[data-core-save]").disabled, true); assert.equal(input.value, "Retain λ");
+  adapter.containerEl.querySelector("#core-settings-back").click(); adapter.getSearchDefinitions(); adapter.navigateToSearchResult([0, 0]); const fresh = adapter.containerEl.querySelector("[data-core-form]"); assert.notEqual(fresh, form); assert.equal(fresh.querySelector("[data-core-save]").disabled, false);
+  field(adapter, "folder").value = "Explicit fresh choice"; fire(fresh, "submit"); await adapter.whenIdle(); assert.equal(f.writes.length, 1); assert.equal(f.writes[0].baseline, "baseline-v1"); assert.equal(f.writes[0].values.folder, "Explicit fresh choice");
+});
+
+test("retained core forms and a replaced root, vault, adapter or config directory cannot dispatch into their replacement owner", async () => {
+  for (const replace of [f => { f.app.vault.rootPath = "/replacement"; }, f => { f.app.vault = { ...f.app.vault }; }, f => { f.app.vault.adapter = {}; }, f => { f.app.vault.configDir = ".other"; }]) {
+    const f = await fixture(), adapter = f.coreSettings; adapter.getSearchDefinitions(); adapter.navigateToSearchResult([0, 0]); const form = adapter.containerEl.querySelector("[data-core-form]"); replace(f); fire(form, "submit"); await adapter.whenIdle(); assert.deepEqual(f.writes, []);
+  }
+  const f = await fixture(), adapter = f.coreSettings; adapter.getSearchDefinitions(); adapter.navigateToSearchResult([0, 0]); const form = adapter.containerEl.querySelector("[data-core-form]"); adapter.navigateToSearchResult([1, 0]); fire(form, "submit"); await adapter.whenIdle(); assert.deepEqual(f.writes, []);
 });
 
 test("core navigation keeps busy/hidden/enabled guards and cross-plugin manual navigation never saves implicitly", async () => {

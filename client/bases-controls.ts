@@ -11,6 +11,7 @@ interface ControlsOptions {
   search: HTMLInputElement;
   actions: Readonly<Record<Action, HTMLButtonElement>>;
   activate: (button: HTMLButtonElement) => void;
+  configureNew?: () => void;
   captureOwner: () => () => boolean;
   selectView: (name: string) => void;
   group: (property: string) => void;
@@ -44,6 +45,7 @@ export class BasesControls {
   private readonly adapterObserver: MutationObserver | null;
   private popup: Popup | null = null;
   private disposed = false;
+  private newSettingsButton?: HTMLButtonElement;
 
   constructor(private readonly options: ControlsOptions) {
     const doc = this.document = options.container.ownerDocument;
@@ -64,6 +66,10 @@ export class BasesControls {
       const text = doc.createElement("span"); text.className = "text-button-label"; text.textContent = label;
       button.append(symbol, text); this.labels.set(name, text); this.controls.set(name, button); item.append(button); this.toolbar.append(item);
       if (name === "views") { const chevron = doc.createElement("span"); chevron.className = "text-button-icon mod-aux"; chevron.append(icon("lucide-chevrons-up-down")); button.append(chevron); }
+      if (name === "new" && options.configureNew) {
+        const settings = this.newSettingsButton = doc.createElement("button"); settings.type = "button"; settings.className = "text-icon-button bases-new-settings"; settings.dataset.basesNewSettings = ""; settings.setAttribute("aria-label", "New note defaults"); settings.setAttribute("aria-haspopup", "dialog"); settings.title = "New note defaults"; settings.append(icon("lucide-chevron-down"));
+        settings.addEventListener("click", () => { if (!this.current() || options.actions["configure-view"].disabled) return; this.close(false); options.configureNew!(); }, { signal: this.abort.signal }); item.append(settings);
+      }
       if (name !== "search" && name !== "new") { button.setAttribute("aria-haspopup", options.openInline ? "dialog" : "menu"); button.setAttribute("aria-expanded", "false"); }
       button.addEventListener("click", () => {
         if (!this.current() || button.disabled) return;
@@ -72,9 +78,13 @@ export class BasesControls {
         else this.open(name);
       }, { signal: this.abort.signal });
       button.addEventListener("keydown", event => {
+        if (name === "new" && options.configureNew && !event.isComposing && !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.altKey && (event.key === "ArrowDown" || event.key === "ContextMenu" || event.key === "F10" && event.shiftKey)) {
+          event.preventDefault(); event.stopPropagation(); if (this.current() && !button.disabled) { this.close(false); options.configureNew(); } return;
+        }
         if (event.isComposing || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.key !== "ArrowDown" || name === "search" || name === "new") return;
         event.preventDefault(); if (!button.disabled && this.current()) this.open(name, true);
       }, { signal: this.abort.signal });
+      if (name === "new" && options.configureNew) button.addEventListener("contextmenu", event => { if (!this.current() || button.disabled) return; event.preventDefault(); event.stopPropagation(); this.close(false); options.configureNew!(); }, { signal: this.abort.signal });
     }
     this.controls.get("views")!.addEventListener("contextmenu", event => {
       if (!this.current()) return; event.preventDefault();
@@ -108,6 +118,7 @@ export class BasesControls {
       sort: actions["configure-view"].disabled, group: this.options.grouping.disabled, filter: actions.filters.disabled,
       properties: actions["configure-view"].disabled, search: this.options.views.disabled, new: actions["new-note"].disabled };
     for (const [name, button] of this.controls) button.disabled = disabled[name];
+    if (this.newSettingsButton) this.newSettingsButton.disabled = actions["configure-view"].disabled;
     if (this.popup && (!this.popup.current() || this.popup.anchor.disabled)) this.close(false);
   }
 

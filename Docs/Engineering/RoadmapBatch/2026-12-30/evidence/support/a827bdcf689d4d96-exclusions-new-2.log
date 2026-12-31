@@ -1,0 +1,39 @@
+✔ native exclusion null / Draft/Note.md (173.144ms)
+✔ native exclusion null / archive.md (0.2195ms)
+✔ native exclusion ["Archive/"] / Archive/Note.md (0.2097ms)
+✔ native exclusion ["Archive/"] / archive/Note.md (0.144ms)
+✔ native exclusion ["Archive/"] / Archives/Note.md (0.1092ms)
+✔ native exclusion ["Archive/"] / X/Archive/Note.md (0.1217ms)
+✔ native exclusion ["Note"] / Note.md (0.0917ms)
+✔ native exclusion ["Note"] / notes/a.md (0.1137ms)
+✔ native exclusion ["Note"] / X/Note.md (0.1192ms)
+✔ native exclusion ["Note"] / Another Note.md (0.0983ms)
+✔ native exclusion ["a.b","a*b"] / a.b.md (0.0872ms)
+✔ native exclusion ["a.b","a*b"] / axb.md (0.0816ms)
+✔ native exclusion ["a.b","a*b"] / a*b.md (0.0631ms)
+✔ native exclusion ["a.b","a*b"] / aaab.md (0.0347ms)
+✔ native exclusion [" /drafts?\\// ",""] / Draft/One.md (1.3315ms)
+✔ native exclusion [" /drafts?\\// ",""] / x/drafts/a.md (0.2756ms)
+✔ native exclusion [" /drafts?\\// ",""] / a.md (0.1246ms)
+✔ native exclusion ["/[/","Good/"] / Bad/a.md (0.1436ms)
+✔ native exclusion ["/[/","Good/"] / Good/a.md (0.0658ms)
+✔ native exclusion ["/x/i","//","  "] / /x/i.md (0.0513ms)
+✔ native exclusion ["/x/i","//","  "] / xx.md (0.053ms)
+✔ native exclusion ["/x/i","//","  "] / //a.md (0.0704ms)
+✔ native exclusion ["/\\.png$/"] / asset.PNG (0.2055ms)
+✔ native exclusion ["/\\.png$/"] / x.png.md (0.1144ms)
+✔ native exclusion ["/\\.png$/"] / x/asset.png (0.0773ms)
+✔ filter replacement invalidates positive and negative cached matches without changing raw imported values (1.0138ms)
+✔ unsupported imports are reported without inventing exclusion rules or rewriting their values (0.5338ms)
+✔ queued filters own their input and merge acknowledged opaque configuration without saved aliases (1.0244ms)
+✔ retired queued exclusion edits never reach their configuration provider (0.4752ms)
+✔ exclusions retain full metadata/link resolution while tags and graph omit the excluded node (27.4826ms)
+✔ empty link suggestions hide excluded notes; typed queries retain and downrank their names and aliases (0.7985ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 325.0472

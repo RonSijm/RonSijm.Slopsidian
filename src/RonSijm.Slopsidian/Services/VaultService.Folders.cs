@@ -45,6 +45,7 @@ public sealed partial class VaultService
             var destinationPath = FileOperationRelativePath(destination);
             var manifest = RequireManifest(request.Manifest, sourcePath);
             var edits = request.Edits ?? [];
+            if (request.Folders is not null) { CompareRemovalDirectories(EnumerateFolderTree(source), sourcePath, request.Folders, "rename or move"); }
             foreach (var edit in edits)
             {
                 if (edit.Create)
@@ -78,6 +79,11 @@ public sealed partial class VaultService
             {
                 CreateFileOperationDirectories(Path.GetDirectoryName(destination)!, created, cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
+                if (request.Folders is not null)
+                {
+                    await VerifyFolderAsync(source, sourcePath, manifest, null, cancellationToken);
+                    CompareRemovalDirectories(EnumerateFolderTree(source), sourcePath, request.Folders, "rename or move");
+                }
                 MoveFolderDirectory(source, destination, caseOnly);
             }
             catch (Exception exception)
@@ -102,6 +108,7 @@ public sealed partial class VaultService
             try
             {
                 await VerifyFolderAsync(destination, destinationPath, manifest, sourcePath, cancellationToken);
+                if (request.Folders is not null) { CompareRemovalDirectories(EnumerateFolderTree(destination), destinationPath, request.Folders.Select(path => destinationPath + path[sourcePath.Length..]).ToArray(), "rename or move"); }
             }
             catch (Exception exception)
             {
@@ -138,6 +145,7 @@ public sealed partial class VaultService
             }
 
             var tree = EnumerateFolderTree(source);
+            if (request.Folders is not null) { CompareRemovalDirectories(tree, sourcePath, request.Folders); }
             var handles = new List<(string Path, FileStream Stream)>();
             var deleted = new List<string>();
             var pending = new List<string>();
@@ -159,6 +167,7 @@ public sealed partial class VaultService
 
                 // Entries added while handles were being opened must also cancel the operation.
                 CompareManifest(EnumerateFolderTree(source), sourcePath, manifest);
+                if (request.Folders is not null) { CompareRemovalDirectories(EnumerateFolderTree(source), sourcePath, request.Folders); }
                 cancellationToken.ThrowIfCancellationRequested();
                 foreach (var (path, stream) in handles)
                 {
@@ -300,7 +309,7 @@ public sealed partial class VaultService
         return manifest;
     }
 
-    private FolderTree EnumerateFolderTree(string folder)
+    private FolderTree EnumerateFolderTree(string folder, bool allowHidden = false)
     {
         var files = new List<string>();
         var directories = new List<string>();
@@ -311,7 +320,11 @@ public sealed partial class VaultService
         {
             foreach (var entry in Directory.EnumerateFileSystemEntries(pending.Pop()))
             {
-                if (Path.GetFileName(entry).StartsWith('.'))
+                if (allowHidden && !string.Equals(Resolve(FileOperationRelativePath(entry), allowHidden: true), entry, StringComparison.Ordinal))
+                {
+                    throw new VaultException("The adapter tree contains a path that cannot be represented without changing its name.");
+                }
+                if (!allowHidden && Path.GetFileName(entry).StartsWith('.'))
                 {
                     throw new VaultException("The folder contains hidden entries that this operation cannot verify: " + FileOperationRelativePath(entry), StatusCodes.Status409Conflict);
                 }
@@ -359,14 +372,14 @@ public sealed partial class VaultService
         }
     }
 
-    private async Task VerifyFolderAsync(string folder, string folderPath, IReadOnlyList<FolderManifestEntry> manifest, string? previousPath, CancellationToken cancellationToken)
+    private async Task VerifyFolderAsync(string folder, string folderPath, IReadOnlyList<FolderManifestEntry> manifest, string? previousPath, CancellationToken cancellationToken, bool allowHidden = false)
     {
         var tree = EnumerateFolderTree(folder);
         var current = previousPath is null ? manifest : manifest.Select(entry => entry with { Path = folderPath + entry.Path[previousPath.Length..] }).ToArray();
         CompareManifest(tree, folderPath, current);
         foreach (var entry in current)
         {
-            var bytes = await File.ReadAllBytesAsync(Resolve(entry.Path), cancellationToken);
+            var bytes = await File.ReadAllBytesAsync(Resolve(entry.Path, allowHidden), cancellationToken);
             if (!string.Equals(entry.Version, Version(bytes), StringComparison.Ordinal))
             {
                 throw new VaultException("'" + entry.Path + "' changed on disk. Nothing was changed; reload the folder.", StatusCodes.Status409Conflict);

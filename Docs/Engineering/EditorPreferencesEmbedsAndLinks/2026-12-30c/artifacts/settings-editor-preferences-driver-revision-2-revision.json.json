@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-collector-correction-no-host",
+  "failedRun": "editor-preferences-apps-1/report.json",
+  "classification": "Collector contract mistake; no product defect inferred",
+  "error": "The final cache-only assertion expected EditorState.readOnly=true. Current implementation intentionally uses EditorView.editable(false), a read-only transactionFilter and Editor.canReplace guarding instead.",
+  "source": {
+    "file": "D:\\Source\\RonSijm\\RonSijm.Slopsidian\\Code\\client\\editor.ts",
+    "bytes": 30107,
+    "sha256": "3e48b79c339b5f0e2f24cd499f9e688a78333e364189c4a68d273c46cc0eb473",
+    "anchors": [
+      "editableCompartment EditorView.editable",
+      "EditorState.transactionFilter",
+      "setEditable",
+      "searchWritable/canReplace"
+    ]
+  },
+  "preserved": [
+    {
+      "file": "editor-preferences-validation.mjs",
+      "bytes": 22018,
+      "sha256": "cb446d793b2bf15fdddd309b7aa6286b189e548c6048fd861ba554ec9aac1faf"
+    },
+    {
+      "file": "editor-preferences-workflow.mjs",
+      "bytes": 25885,
+      "sha256": "6b91b7cd69668a832a5b5121e045f662cbb65af38e9e81297e5acf812ae21a90"
+    },
+    {
+      "file": "editor-preferences-fixture.mjs",
+      "bytes": 4497,
+      "sha256": "a1b3bae500b14c82b188d478f7e20e577f94a35b4ea06726ee8f290f19893af7"
+    },
+    {
+      "file": "editor-preferences-review.mjs",
+      "bytes": 15659,
+      "sha256": "2f805a88a29dbce406f2a21dd06a94b45c22f732c6178d6d409269452330688d"
+    },
+    {
+      "file": "editor-preferences-ready-1.json",
+      "bytes": 4259,
+      "sha256": "8cbad267a7c0675fd8670cdef3cb0297b44703f0b2dee404020cb2774eeba5fd"
+    }
+  ],
+  "changed": [
+    {
+      "file": "editor-preferences-workflow.mjs",
+      "bytes": 27203,
+      "sha256": "aa7174a537023e4c2e23a451c47af4a622e2f62a9588840af2ff067691b9fcd6"
+    },
+    {
+      "file": "editor-preferences-review.mjs",
+      "bytes": 16070,
+      "sha256": "b104d7975b8e7faa9953df011dbf50f3cb3116942c5c14712d748ed9759597e8"
+    }
+  ],
+  "assertions": "The replacement strengthens actual effective-editability/provider/control checks and adds an attempted actual CM6 document transaction which must be filtered without changing doc/selection/text/session/dirty state. The unused readOnly facet remains recorded honestly as readOnlyFacet; no diagnostic arrays are cleared.",
+  "previousOutcomes": "Native and OPFS each12groups/18focuscases/13captures normal hidden/error-free; readonly11groups/allfocus/allcaptures failed final collector check and was aborted/excluded. Entire failed aggregate remains immutable. Root requests all3provider replay on corrected C2 source.",
+  "next": "Await Root C2 runtime GO; no source changes or launches by this revision."
+}

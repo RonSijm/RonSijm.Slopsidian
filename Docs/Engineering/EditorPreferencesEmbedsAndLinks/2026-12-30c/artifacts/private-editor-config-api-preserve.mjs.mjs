@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {createHash} from 'node:crypto';
+const root=resolve(import.meta.dirname,'../..'),main=resolve(root,'../..'),sha=value=>createHash('sha256').update(value).digest('hex'),path='client/app.ts',current=await readFile(join(root,path)),baseline=await readFile(join(main,path));assert.deepEqual(current,baseline,'Private App matches frozen C1 before this amendment');await mkdir(join(import.meta.dirname,'before'));await writeFile(join(import.meta.dirname,'before/app.ts'),current,{flag:'wx'});const record={schemaVersion:1,status:'preimage-retained',path,root,main,bytes:current.length,sha256:sha(current),normalizedSha256:sha(current.toString('utf8').replace(/\r\n/gu,'\n')),scope:'App.ts only, bounded five-key asynchronous Editor option routing; Root owns workspace/other integration.'};await writeFile(join(import.meta.dirname,'before.json'),JSON.stringify(record,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(record));

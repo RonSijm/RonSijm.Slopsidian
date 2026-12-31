@@ -1,0 +1,57 @@
+✔ wiki owners include all brackets while native editing selects the body including alias (11.3876ms)
+✔ inline Markdown URL owns its label, title and delimiters but only the destination is edited (2.0195ms)
+✔ external Markdown links normalize URL hosts, Unicode and entities without changing edit offsets (0.9035ms)
+✔ escaped balanced destination delimiters are decoded only in their semantic value (1.1687ms)
+✔ bare and angle autolinks support URL and mail tokens with source-specific destinations (2.2302ms)
+✔ explicit, collapsed and shortcut references resolve first mixed-case definition without editing it (2.0527ms)
+✔ relative reference destinations retain native external-ref classification and literal href normalization (0.4323ms)
+✔ reference labels use Unicode case folding and collapsed internal whitespace (0.5041ms)
+✔ unresolved references and malformed percent-encoded internal links remain ordinary text (0.5777ms)
+✔ tags preserve the hashtag owner and select only the editable name (0.8331ms)
+✔ tags and footnote-shaped strings in a real URL belong to the URL token (0.5162ms)
+✔ footrefs find the first case-folded definition and expose only its exact raw definition span (1.0794ms)
+✔ missing footnote definitions do not disable the clicked ref token or borrow another definition (0.4307ms)
+✔ block IDs at repeated positions keep the exact clicked marker rather than the cache's last duplicate (0.3112ms)
+✔ code, raw HTML, YAML, math and closed or unclosed comments never manufacture clicked links/tags/refs (7.1368ms)
+✔ escaped markup stays plain while valid atoms outside comments and code remain available (0.8158ms)
+✔ wiki-like strings in URL/title and footrefs in inline footnotes cannot retarget another owner (0.5439ms)
+✔ mixed line endings and astral Unicode preserve original UTF-16 owner and edit ranges (0.8497ms)
+✔ adjacent duplicate owners and endpoint offsets select a deterministic exact source occurrence (0.3459ms)
+✖ closing comments override hidden URL/code/math states, while literal percent markers in real owners stay literal (1.0042ms)
+✔ references ignore hidden definitions and comment masks preserve exact visible footnote ownership (0.9026ms)
+✔ native escaped wiki alias spelling and literal URI-percent filenames keep their separate semantics (0.3732ms)
+✔ cached results retain source identity and cannot be corrupted by a caller editing its returned token (1.3449ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 22
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 467.361
+
+✖ failing tests:
+
+test at tests\markdown-context.test.mjs:117:1
+✖ closing comments override hidden URL/code/math states, while literal percent markers in real owners stay literal (1.0042ms)
+  AssertionError [ERR_ASSERTION]: %% https://example.com/%% [[Visible]]
+  + actual - expected
+  
+  + undefined
+  - 'Visible'
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/continuation-menus-2026-12-30c/tests/markdown-context.test.mjs:118:219)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'Visible',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

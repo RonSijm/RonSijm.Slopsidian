@@ -1,0 +1,201 @@
+✔ callback query append retains native separators, duplicate keys, fragments and URI encoding (363.2857ms)
+✔ URI callbacks native: disabled is inert; enabled emits exact file fields and the active address (8.0844ms)
+✔ URI callbacks browser: disabled is inert; enabled emits exact file fields and the active address (3.2822ms)
+✔ the hook returns a native-shaped NotFound error only while the preference is enabled (2.5909ms)
+✔ unsupported callback import "true" remains disabled without rewriting it (1.1985ms)
+✔ unsupported callback import "false" remains disabled without rewriting it (0.7683ms)
+✔ unsupported callback import 1 remains disabled without rewriting it (0.6477ms)
+✔ unsupported callback import null remains disabled without rewriting it (0.7465ms)
+✔ unsupported callback import {} remains disabled without rewriting it (0.7782ms)
+✔ an accepted callback refuses a changed disable before reaching the external host (1.72ms)
+✔ an accepted callback refuses a changed epoch before reaching the external host (0.7905ms)
+✔ an accepted callback refuses a changed root before reaching the external host (0.4816ms)
+✔ an accepted callback refuses a changed file before reaching the external host (0.271ms)
+✔ an accepted callback refuses a changed workspace before reaching the external host (0.236ms)
+✔ an accepted callback refuses a changed configuration before reaching the external host (0.9016ms)
+✔ callback refuses a renderer/local-file destination: file:///C:/Windows/ignored.txt (0.9935ms)
+✔ callback refuses a renderer/local-file destination: javascript:ignored() (0.5996ms)
+✔ callback refuses a renderer/local-file destination: data:text/plain,ignored (0.6018ms)
+✔ callback refuses a renderer/local-file destination: about:blank (0.6323ms)
+✔ callback refuses a renderer/local-file destination: blob:https://example.invalid/fixture (0.5198ms)
+✔ callback refuses a renderer/local-file destination: not an absolute URI (0.6015ms)
+✔ protocol callbacks await the actual external acknowledgement and retained ingress refuses a same-root reset (10.5084ms)
+✔ a failed save prevents cache reads, cache changes and native relaunch (1.1052ms)
+✔ a held pre-rebuild save refuses changed epoch without reading metadata (0.7004ms)
+✔ a held pre-rebuild save refuses changed root without reading metadata (0.2061ms)
+✔ a held pre-rebuild save refuses changed workspace without reading metadata (0.1224ms)
+✔ a held pre-rebuild save refuses changed dirty without reading metadata (0.1034ms)
+✔ a held pre-rebuild save refuses changed owner without reading metadata (0.0946ms)
+✔ an already dirty peer refuses rebuilding before any save or index I/O (0.4715ms)
+✔ cache rebuild reparses unchanged versions, retains old caches until success and preserves live document identity (39.8704ms)
+✖ queued cache rebuild refuses a changed settings owner before new I/O (included snapshot) (19.5603ms)
+✖ queued cache rebuild refuses a changed dirty peer before new I/O (included snapshot) (9.0555ms)
+✖ queued cache rebuild refuses a changed settings owner before new I/O (separate snapshot) (4.0229ms)
+✖ queued cache rebuild refuses a changed dirty peer before new I/O (separate snapshot) (4.2259ms)
+✖ refused forced refresh cannot turn an ordinary queued revision poll into an index read (2.5504ms)
+✖ cache rebuild refuses a changed settings owner before a sequential fallback snapshot read (3.2625ms)
+✖ cache rebuild refuses a changed dirty peer before a sequential fallback snapshot read (1.8745ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 30
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 730.4241
+
+✖ failing tests:
+
+test at tests\files-advanced-preferences.test.mjs:112:3
+✖ queued cache rebuild refuses a changed settings owner before new I/O (included snapshot) (19.5603ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '/api/metadata/documents?root=browser-vault%3Asynthetic',
+      '/api/metadata/documents?root=browser-vault%3Asynthetic',
+  +   '/api/metadata/documents?root=browser-vault%3Asynthetic'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:126:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/metadata/documents?root=browser-vault%3Asynthetic' ],
+    expected: [ '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/metadata/documents?root=browser-vault%3Asynthetic' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\files-advanced-preferences.test.mjs:112:3
+✖ queued cache rebuild refuses a changed dirty peer before new I/O (included snapshot) (9.0555ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '/api/metadata/documents?root=browser-vault%3Asynthetic',
+      '/api/metadata/documents?root=browser-vault%3Asynthetic',
+  +   '/api/metadata/documents?root=browser-vault%3Asynthetic'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:126:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/metadata/documents?root=browser-vault%3Asynthetic' ],
+    expected: [ '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/metadata/documents?root=browser-vault%3Asynthetic' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\files-advanced-preferences.test.mjs:112:3
+✖ queued cache rebuild refuses a changed settings owner before new I/O (separate snapshot) (4.0229ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '/api/metadata/documents?root=browser-vault%3Asynthetic',
+      '/api/vault',
+      '/api/metadata/documents?root=browser-vault%3Asynthetic',
+      '/api/vault',
+  +   '/api/metadata/documents?root=browser-vault%3Asynthetic',
+  +   '/api/vault'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:126:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/vault', '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/vault', '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/vault' ],
+    expected: [ '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/vault', '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/vault' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\files-advanced-preferences.test.mjs:112:3
+✖ queued cache rebuild refuses a changed dirty peer before new I/O (separate snapshot) (4.2259ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '/api/metadata/documents?root=browser-vault%3Asynthetic',
+      '/api/vault',
+      '/api/metadata/documents?root=browser-vault%3Asynthetic',
+      '/api/vault',
+  +   '/api/metadata/documents?root=browser-vault%3Asynthetic',
+  +   '/api/vault'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:126:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/vault', '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/vault', '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/vault' ],
+    expected: [ '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/vault', '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/vault' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\files-advanced-preferences.test.mjs:139:1
+✖ refused forced refresh cannot turn an ordinary queued revision poll into an index read (2.5504ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:143:32)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /inactive|changed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\files-advanced-preferences.test.mjs:153:3
+✖ cache rebuild refuses a changed settings owner before a sequential fallback snapshot read (3.2625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '/api/metadata/documents?root=browser-vault%3Asynthetic',
+      '/api/vault',
+      '/api/metadata/documents?root=browser-vault%3Asynthetic',
+  +   '/api/vault'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:163:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/vault', '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/vault' ],
+    expected: [ '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/vault', '/api/metadata/documents?root=browser-vault%3Asynthetic' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\files-advanced-preferences.test.mjs:153:3
+✖ cache rebuild refuses a changed dirty peer before a sequential fallback snapshot read (1.8745ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '/api/metadata/documents?root=browser-vault%3Asynthetic',
+      '/api/vault',
+      '/api/metadata/documents?root=browser-vault%3Asynthetic',
+  +   '/api/vault'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/tests/files-advanced-preferences.test.mjs:163:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/vault', '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/vault' ],
+    expected: [ '/api/metadata/documents?root=browser-vault%3Asynthetic', '/api/vault', '/api/metadata/documents?root=browser-vault%3Asynthetic' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

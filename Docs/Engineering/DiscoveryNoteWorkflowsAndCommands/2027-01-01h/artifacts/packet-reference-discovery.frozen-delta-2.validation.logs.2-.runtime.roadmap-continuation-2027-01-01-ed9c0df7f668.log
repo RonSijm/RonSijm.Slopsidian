@@ -1,0 +1,69 @@
+✖ Tags chooses the strongest authored case while preserving canonical count totals and stable ties (365.4362ms)
+✖ Tags literal boolean filters retain only matching branches and their ancestors (0.9499ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 589.5636
+
+✖ failing tests:
+
+test at tests\discovery-panes.test.mjs:40:1
+✖ Tags chooses the strongest authored case while preserving canonical count totals and stable ties (365.4362ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+        '#mixed',
+  +     '#mixed',
+  -     '#MIXED',
+        9
+      ],
+      [
+        '#mixed/child',
+  +     '#mixed/child',
+  -     '#MIXED/Child',
+        9
+      ]
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/discovery/source/tests/discovery-panes.test.mjs:42:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '#mixed', '#mixed', 9 ], [ '#mixed/child', '#mixed/child', 9 ] ],
+    expected: [ [ '#mixed', '#MIXED', 9 ], [ '#mixed/child', '#MIXED/Child', 9 ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\discovery-panes.test.mjs:45:1
+✖ Tags literal boolean filters retain only matching branches and their ancestors (0.9499ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   '#work',
+  -   '#work/urgent'
+  - ]
+  
+      at TestContext.<anonymous> (file:///D:/Source/RonSijm/RonSijm.Slopsidian/Code/.runtime/roadmap-continuation-2027-01-01h/discovery/source/tests/discovery-panes.test.mjs:47:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ '#work', '#work/urgent' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
